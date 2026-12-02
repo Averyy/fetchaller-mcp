@@ -1,5 +1,12 @@
 # Changelog
 
+## 3.8.19 (2026-12-01)
+
+- An AliExpress search that answers "no results" now shows AliExpress's own
+  explanation (the page's `searchTips` message and type), so a query it
+  refuses ("Carlinkit CCPA-C2Air": `forbidden_keywords`) no longer reads as a
+  failed fetch. Applies to `search_aliexpress` and `fetch` of a search URL.
+
 ## 3.8.18 (2026-11-25)
 
 Pins wafer 0.7.19.

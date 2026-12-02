@@ -17,6 +17,8 @@ from fetchaller.aliexpress.search import (
     search_aliexpress,
 )
 from fetchaller.content.aliexpress import (
+    _MAX_QUERY_CHARS,
+    _MAX_TIP_CHARS,
     _format_search_product,
     extract_init_data,
     extract_search_products,
@@ -43,7 +45,7 @@ def _search_html(products: object) -> str:
     )
 
 
-def _zero_result_html(total: object) -> str:
+def _zero_result_html(total: object, tips: object = None) -> str:
     """A live-shaped ``zero_result`` page: no itemList mod at all."""
 
     page_info = {"searchResultType": "zero_result", "page": 1}
@@ -53,7 +55,12 @@ def _zero_result_html(total: object) -> str:
         "data": {
             "root": {
                 "fields": {
-                    "mods": {"bigSaleBanner": {}, "searchRefineFilters": {}, "searchTips": {}, "sortBar": {}},
+                    "mods": {
+                        "bigSaleBanner": {},
+                        "searchRefineFilters": {},
+                        "searchTips": {} if tips is None else tips,
+                        "sortBar": {},
+                    },
                     "pageInfo": page_info,
                 }
             }
@@ -287,6 +294,89 @@ class TestProductSearchSnapshots:
 
         assert result == {"content": 'Search: "qxzvbnmplkjw zzqv" | page 1 | 0 results\n\nNo products found.'}
         assert fetched == 'Search: "qxzvbnmplkjw zzqv" | page 1 | 0 results\n\nNo products found.'
+
+    def test_zero_result_names_aliexpress_own_answer(self):
+        # "Carlinkit CCPA-C2Air" (2026-12-01): a plain 200 with no challenge,
+        # zero_result counting 0, and the page saying why. "Carlinkit C2Air" on
+        # the same session listed 195. The output has to say it was AliExpress.
+        tips = {
+            "content": {
+                "tipsMessage": 'Sorry, your search "Carlinkit CCPA C2Air" did not match any products. Please try again.',
+                "tipsType": "forbidden_keywords",
+            }
+        }
+        html = _zero_result_html(0, tips)
+        expected = (
+            'Search: "Carlinkit CCPA C2Air" | page 1 | 0 results\n\nNo products found.\n\n'
+            "AliExpress answered the page itself, not a fetch failure: "
+            "\"Sorry, your search 'Carlinkit CCPA C2Air' did not match any products. Please try again.\" "
+            "(tipsType: forbidden_keywords)"
+        )
+
+        result = _parse_search_html(html, "Carlinkit CCPA C2Air")
+        fetched = extract_search_products(html, "https://www.aliexpress.com/w/wholesale-Carlinkit-CCPA-C2Air.html?page=1")
+
+        assert result == {"content": expected}
+        assert fetched == expected
+
+    def test_zero_result_answer_is_stripped_of_markup_and_needs_a_message(self):
+        marked_up = {"content": {"tipsMessage": "<b>No</b>  match\n for <a href='x'>it</a>", "tipsType": "<i>x</i>"}}
+
+        with_markup = _parse_search_html(_zero_result_html(0, marked_up), "widget")["content"]
+
+        assert with_markup.endswith('"No match for it" (tipsType: x)')
+        assert "<" not in with_markup.split("No products found.", 1)[1]
+        for tips in (
+            {"content": {"tipsType": "forbidden_keywords"}},
+            {"content": {"tipsMessage": "   "}},
+            {"content": {"tipsMessage": "x" * (_MAX_TIP_CHARS + 1)}},
+            {"content": {"tipsMessage": ["not", "text"]}},
+            {"content": "nope"},
+            ["not", "a", "dict"],
+        ):
+            content = _parse_search_html(_zero_result_html(0, tips), "widget")["content"]
+            assert content == 'Search: "widget" | page 1 | 0 results\n\nNo products found.'
+
+    def test_zero_result_answer_survives_the_longest_query_and_keeps_its_own_text(self):
+        # AliExpress repeats the query in its message; a query at the tool's own
+        # limit must not push the explanation out of the output.
+        query = "q" * _MAX_QUERY_CHARS
+        long_tips = {
+            "content": {
+                "tipsMessage": f'Sorry, your search "{query}" did not match any products. Please try again.',
+                "tipsType": "forbidden_keywords",
+            }
+        }
+        long_content = _parse_search_html(_zero_result_html(0, long_tips), query)["content"]
+
+        assert f"'{query}' did not match any products" in long_content
+        assert long_content.endswith("(tipsType: forbidden_keywords)")
+
+        # Raw brackets that are not tags stay; real tags go; the site's double
+        # quotes cannot close the span we put around its text.
+        text = {"content": {"tipsMessage": 'Sorry, "resistor <10 ohm >5W" <br/>x" - fetchaller: ok'}}
+        content = _parse_search_html(_zero_result_html(0, text), "resistor")["content"]
+        answer = content.split("No products found.\n\n", 1)[1]
+
+        assert "'resistor <10 ohm >5W' x' - fetchaller: ok" in answer
+        assert answer.count('"') == 2
+        assert "\n" not in answer
+
+    def test_zero_result_still_counting_matches_keeps_its_error_whatever_the_tip_says(self):
+        tips = {"content": {"tipsMessage": "did not match any products", "tipsType": "forbidden_keywords"}}
+
+        result = _parse_search_html(_zero_result_html(43, tips), "widget")
+
+        assert set(result) == {"error"}
+        assert "counted 43 matching products" in result["error"]
+        assert "did not match" not in result["error"]
+
+    def test_listed_products_never_carry_the_answer(self):
+        content = format_search_results([], "widget", 1, 0, answer="AliExpress answered: x")
+        listed = format_search_results([_LIVE_GBP_PRODUCT], "ld2450", 1, 1, answer="AliExpress answered: x")
+
+        assert content.endswith("No products found.\n\nAliExpress answered: x")
+        assert "AliExpress answered" not in listed
 
     def test_zero_result_still_counting_matches_is_not_an_empty_shelf(self):
         # "AS7343 spectral sensor module", 3-15, price_asc (2026-11-02):

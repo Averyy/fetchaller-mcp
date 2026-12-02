@@ -2,7 +2,7 @@
 
 ## Home Depot gateway recovery
 
-Fetchaller 3.8.18 pins published wafer 0.7.19. Omit `--wafer-path` to test
+Fetchaller 3.8.19 pins published wafer 0.7.19. Omit `--wafer-path` to test
 the installed release; the override below is only for wafer development.
 
 ```bash
@@ -262,7 +262,7 @@ a warm-cache `search_alibaba` returns in ~2s, a real cold solve takes ~55s.
 - `test_alibaba_search.py` — Alibaba search extraction (embedded JSON, product listing formatting, Alibaba's own zero-result page — `_zero`, or an empty `_offer_list` with `totalCount` 0 — reported as its answer rather than as a failed read); the keyword listing page as the one-request read, with `/trade/search` only for queries its slug cannot carry, a page that searched a different keyword, or a 404, retried past the "pro search" shell, then the spaced listing page as a disclosed last resort (used only when it reports that keyword), and named when nothing answers; `pricef`/`pricet` and `prodSold180` as the site names them; price sorts ordering the returned page locally with a note
 - `test_aliexpress_postprocessor.py` — AliExpress URL detection and regex postprocessor unit tests
 - `test_aliexpress_product.py` — AliExpress MTop product API extraction (pricing, specs, reviews; the browser fallback renders in the configured `SHOPPING_*` currency)
-- `test_aliexpress_search.py` — AliExpress search extraction (HTML parsing, Chrome fallback; a UK session's fullwidth `￡` prices, abbreviated `8K+ sold` counts, welcome-deal prices labelled new-shopper, `zero_result` rendered empty only when it counts 0 matches and otherwise reported with the count, the shopping-locale cookie re-added before every search)
+- `test_aliexpress_search.py` — AliExpress search extraction (HTML parsing, Chrome fallback; a UK session's fullwidth `￡` prices, abbreviated `8K+ sold` counts, welcome-deal prices labelled new-shopper, `zero_result` rendered empty only when it counts 0 matches (with AliExpress's own `searchTips` answer) and otherwise reported with the count, the shopping-locale cookie re-added before every search)
 - `test_shopping_locale.py` — `SHOPPING_COUNTRY`/`SHOPPING_CURRENCY` parsing, each Amazon marketplace's own currency (`i18n-prefs`, every recognised marketplace has one), AliExpress `aep_usuc_f` and Alibaba `sc_g_cfg_f` sent only when pinned and only to their own hosts
 - `test_aliexpress_mtop.py` — MTop client unit tests (token lifecycle, MD5 signing, JSONP stripping, issued TMD solves, and a solve that leaves the jar without the signing token re-bootstrapping before the retry)
 - `test_soylent_postprocessor.py` — Soylent URL detection, inventory extraction, regex postprocessor tests

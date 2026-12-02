@@ -318,7 +318,7 @@ Get AliExpress product details: price, specifications, ratings, and recent revie
 
 ### search_aliexpress(query, page?, sort?, min_price?, max_price?, timeout?)
 
-Search AliExpress products. Returns listings with prices, ratings, and links. Priced in SHOPPING_CURRENCY when set, otherwise in the currency the site picks for the server's IP; a first-order "welcome deal" price is labelled as a new-shopper price. A "No search results" page that still counts matches (AliExpress does this to some price-sorted searches with a price filter) is reported as an error naming the count, not as an empty result.
+Search AliExpress products. Returns listings with prices, ratings, and links. Priced in SHOPPING_CURRENCY when set, otherwise in the currency the site picks for the server's IP; a first-order "welcome deal" price is labelled as a new-shopper price. A "No search results" page that still counts matches (AliExpress does this to some price-sorted searches with a price filter) is reported as an error naming the count, not as an empty result. A search AliExpress answers with no results shows AliExpress's own explanation (e.g. a refused query, `forbidden_keywords`) under "No products found."
 
 | Param | Type | Default | Description |
 |-------|------|---------|-------------|

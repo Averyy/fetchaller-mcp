@@ -67,6 +67,8 @@ _MAX_QUERY_CHARS = 512
 _MAX_TITLE_CHARS = 500
 _MAX_PRICE_CHARS = 256
 _MAX_METADATA_CHARS = 256
+# AliExpress repeats the query inside its message, so leave room for it.
+_MAX_TIP_CHARS = _MAX_QUERY_CHARS + 256
 _MAX_INIT_DATA_CHARS = 2_000_000
 
 
@@ -276,6 +278,44 @@ def zero_result_matches(page_info: object) -> int | None:
     return total
 
 
+# A real tag opens with a letter (or "/"): "resistor <10 ohm >5W" is not one.
+_TIP_TAG_RE = re.compile(r"</?[A-Za-z][^<>]{0,500}>")
+
+
+def zero_result_answer(mods: object) -> str | None:
+    """AliExpress's own explanation on a ``zero_result`` page, or None.
+
+    The page carries it in ``mods.searchTips.content`` (``tipsMessage`` and
+    ``tipsType``). "Carlinkit CCPA-C2Air" (2026-12-01) was a normal 200 with
+    no challenge, ``tipsType: "forbidden_keywords"`` and "did not match any
+    products", while "Carlinkit C2Air" on the same session listed 195. Without
+    this the answer read "No products found.", the same as a query nothing
+    matches and as a scrape that failed. Site text, so bounded, on one line,
+    stripped of markup and with its own double quotes turned to single ones,
+    which keeps the quoted span ours to delimit.
+    """
+
+    if not isinstance(mods, dict):
+        return None
+    tips = mods.get("searchTips")
+    content = tips.get("content") if isinstance(tips, dict) else None
+    if not isinstance(content, dict):
+        return None
+
+    def tip_text(value: object, maximum: int) -> str:
+        if not isinstance(value, str):
+            return ""
+        text = " ".join(_TIP_TAG_RE.sub(" ", value).split()).replace('"', "'")
+        return _bounded_scalar(text, maximum)
+
+    message = tip_text(content.get("tipsMessage"), _MAX_TIP_CHARS)
+    if not message:
+        return None
+    tips_type = tip_text(content.get("tipsType"), _MAX_METADATA_CHARS)
+    kind = f" (tipsType: {tips_type})" if tips_type else ""
+    return f'AliExpress answered the page itself, not a fetch failure: "{message}"{kind}'
+
+
 #: ``sortType`` values whose price-banded searches can answer ``zero_result``
 #: while counting matches (``zero_result_matches``).
 PRICE_SORT_TYPES = frozenset({"price_asc", "price_desc"})
@@ -480,8 +520,19 @@ def _page_number(page: object) -> int:
     return page if isinstance(page, int) and not isinstance(page, bool) and page >= 1 else 1
 
 
-def format_search_results(products: list[dict], query: str, page: int, total: int) -> str:
-    """Format search results into numbered list."""
+def format_search_results(
+    products: list[dict],
+    query: str,
+    page: int,
+    total: int,
+    *,
+    answer: str | None = None,
+) -> str:
+    """Format search results into numbered list.
+
+    ``answer`` is AliExpress's own explanation of an empty page
+    (``zero_result_answer``); it is shown only when nothing is listed.
+    """
     products = valid_search_products(products)
     query_text = _query_text(query)
     page_number = _page_number(page)
@@ -492,7 +543,7 @@ def format_search_results(products: list[dict], query: str, page: int, total: in
     )
     header = f'Search: "{query_text}" | page {page_number} | {total_count} results'
     if not products:
-        return f"{header}\n\nNo products found."
+        return f"{header}\n\nNo products found." + (f"\n\n{answer}" if answer else "")
 
     prefix = f"{header}\n\n"
     formatted: list[str] = []
@@ -565,7 +616,13 @@ def extract_search_products(html: str, url: str) -> str | None:
         )
         return f'Search: "{_query_text(query)}" | page {_page_number(page)}\n\n{message}'
 
-    return format_search_results(products, query, page, total if products else 0)
+    return format_search_results(
+        products,
+        query,
+        page,
+        total if products else 0,
+        answer=None if products else zero_result_answer(mods),
+    )
 
 
 # ---------------------------------------------------------------------------

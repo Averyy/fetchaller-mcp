@@ -27,6 +27,7 @@ from ..content.aliexpress import (
     search_product_snapshot,
     unlisted_matches_message,
     valid_search_products,
+    zero_result_answer,
     zero_result_matches,
 )
 from ..ratelimit import aliexpress_limiter
@@ -182,7 +183,7 @@ def _parse_search_html(html: str, query: str, *, price_sorted_band: bool = False
         if is_zero_result(page_info):
             matches = zero_result_matches(page_info)
             if matches == 0:
-                return {"content": format_search_results([], query, page, 0)}
+                return {"content": format_search_results([], query, page, 0, answer=zero_result_answer(mods))}
             _log(f"zero_result page still counting {matches} matches")
             return {
                 "error": unlisted_matches_message(
