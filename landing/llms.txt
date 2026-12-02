@@ -309,7 +309,7 @@ Search Canadian homes for sale or rent on realtor.ca with full filters. Returns 
 
 ### get_aliexpress_product(product_id, timeout?)
 
-Get AliExpress product details: price, specifications, ratings, and recent reviews. Priced in SHOPPING_CURRENCY for SHOPPING_COUNTRY when set, otherwise USD for the US.
+Get AliExpress product details: price, specifications, ratings, and recent reviews. Priced in SHOPPING_CURRENCY for SHOPPING_COUNTRY when set, otherwise USD for the US (a bare `$` reads `US $`). A fallback read names its source, and a failed reviews call says so.
 
 | Param | Type | Description |
 |-------|------|-------------|

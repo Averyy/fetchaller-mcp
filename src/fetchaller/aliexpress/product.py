@@ -112,6 +112,25 @@ def _mtop_locale() -> tuple[str, str]:
     return shopping_locale() or ("US", "USD")
 
 
+# A "$" with no country in front of it: not "US $", "C$", "A$" or "S$".
+_BARE_DOLLAR_RE = re.compile(r"(?<![A-Za-z])(?<![A-Za-z] )\$(?=\s?\d)")
+
+
+def _display_price(text: str) -> str:
+    """Fullwidth signs mapped, and a bare ``$`` named when MTop was asked for USD.
+
+    The search page prices in the egress IP's currency ("C$ 38.02" from Canada)
+    while MTop is asked for USD, so a bare "$1.09" beside it reads as the same
+    currency. It is not: say "US $" when USD is what was asked for. Any other
+    requested currency keeps the sign MTop gave it.
+    """
+
+    text = normalize_currency_signs(text)
+    if _mtop_locale()[1] == "USD":
+        text = _BARE_DOLLAR_RE.sub("US $", text)
+    return text
+
+
 def _normalized_mtop_price(
     *formatted_values: object,
     raw_value: object = None,
@@ -128,7 +147,7 @@ def _normalized_mtop_price(
             value = value.get("formatedAmount") or value.get("formattedAmount")
         text = _bounded_scalar(value, _MAX_FIELD_CHARS)
         if has_positive_price(text, require_currency=True):
-            return normalize_currency_signs(text)
+            return _display_price(text)
 
     if isinstance(raw_value, dict):
         formatted = (
@@ -137,11 +156,11 @@ def _normalized_mtop_price(
         )
         formatted_text = _bounded_scalar(formatted, _MAX_FIELD_CHARS)
         if has_positive_price(formatted_text, require_currency=True):
-            return normalize_currency_signs(formatted_text)
+            return _display_price(formatted_text)
         raw_value = raw_value.get("value")
     raw_text = _bounded_scalar(raw_value, _MAX_FIELD_CHARS)
     if has_positive_price(raw_text, require_currency=True):
-        return normalize_currency_signs(raw_text)
+        return _display_price(raw_text)
     if has_positive_price(raw_value, require_currency=False):
         return f"{_mtop_locale()[1]} {raw_text}"
     return ""
@@ -777,6 +796,8 @@ async def _fetch_browser_product(
             return None
         product_data = await asyncio.to_thread(_extract_from_chrome_html, html)
         product_data["product_id"] = product_id
+        # Read from the rendered page, not MTop's modules: the formatter says so.
+        product_data["_source"] = "browser_render"
         if _has_useful_product_data(
             product_data,
             expected_product_id=product_id,
@@ -880,6 +901,12 @@ def _format_output(
                 "Source: verified AliExpress search listing snapshot; "
                 "full product modules were unavailable."
             )
+        elif product_data.get("_source") == "browser_render":
+            lines.append(
+                "Source: the product page as AliExpress rendered it in a browser; "
+                "its product API (MTop) was unavailable, so SKU pricing, shipping "
+                "and the store's positive rate may be missing."
+            )
 
         lines.append("")
 
@@ -942,6 +969,16 @@ def _format_output(
         if formatted_reviews:
             lines.append("Recent reviews:")
             lines.extend(formatted_reviews.splitlines())
+    elif (
+        isinstance(product_data, dict)
+        and isinstance(reviews_data, dict)
+        and "error" in reviews_data
+    ):
+        # A failed reviews call is not "no reviews": say which it was.
+        lines.append(
+            "Reviews: unavailable - AliExpress's reviews service did not answer, "
+            "so none are shown."
+        )
 
     if not lines:
         return ""

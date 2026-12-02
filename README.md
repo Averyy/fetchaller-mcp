@@ -516,7 +516,7 @@ covering transport retries, queueing, and browser solving.
 | Challenge | Method | Speed |
 |-----------|--------|-------|
 | Alibaba Cloud WAF (ACW) | Inline Python solver | ~1ms |
-| Alibaba Cloud WAF (TMD) | wafer browser solver | ~5-60s |
+| Alibaba TMD / Baxia (AliExpress, Alibaba.com) | wafer browser solver | ~5-65s (reCAPTCHA grids add rounds) |
 | Cloudflare Managed Challenge | Patchright browser solver | ~3-30s |
 | Akamai Bot Manager | Patchright browser solver | ~3-15s |
 | Amazon rate-limit/CAPTCHA | Inline form parse + follow (no browser) | ~100ms |

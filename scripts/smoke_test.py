@@ -675,15 +675,20 @@ async def run_live_tool_suite(
             )
         else:
             await _pace_domain(last_call, "aliexpress.com")
-            results.append(
-                await _call(
-                    session,
-                    "get_aliexpress_product",
-                    {"product_id": aliexpress_id},
-                    minimum_chars=100,
-                    semantic_check=_validate_aliexpress_product(aliexpress_id),
-                )
+            product = await _call(
+                session,
+                "get_aliexpress_product",
+                {"product_id": aliexpress_id},
+                minimum_chars=100,
+                semantic_check=_validate_aliexpress_product(aliexpress_id),
             )
+            # The product tool falls back, and says so; a pass through a
+            # fallback must not read as MTop having been exercised.
+            if "Source: verified AliExpress search listing snapshot" in product.text:
+                product.detail += " [served from the search snapshot: MTop NOT exercised]"
+            elif "Source: the product page as AliExpress rendered it" in product.text:
+                product.detail += " [served from the browser-rendered page: MTop NOT exercised]"
+            results.append(product)
 
     if not skip_alibaba:
         await _pace_domain(last_call, "alibaba.com")

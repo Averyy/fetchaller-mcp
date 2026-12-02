@@ -391,7 +391,7 @@ wheels = [
 
 [[package]]
 name = "fetchaller-mcp"
-version = "3.8.19"
+version = "3.8.20"
 source = { editable = "." }
 dependencies = [
     { name = "beautifulsoup4" },
@@ -431,7 +431,7 @@ requires-dist = [
     { name = "pytest-cov", marker = "extra == 'dev'", specifier = ">=7.1.0" },
     { name = "ruff", marker = "extra == 'dev'", specifier = ">=0.15.12" },
     { name = "uvicorn", specifier = ">=0.46.0" },
-    { name = "wafer-py", extras = ["browser"], specifier = "==0.7.19" },
+    { name = "wafer-py", extras = ["browser"], specifier = "==0.7.20" },
 ]
 provides-extras = ["dev"]
 
@@ -1656,15 +1656,15 @@ wheels = [
 
 [[package]]
 name = "wafer-py"
-version = "0.7.19"
+version = "0.7.20"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "cryptography" },
     { name = "wreq" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/b5/89/078de42973686b65a6b8033fbc7f6e3d2c4a7dab2e2626652049fcfed2dc/wafer_py-0.7.19.tar.gz", hash = "sha256:fa4e08069ba9ea170e7898fb05b6531d3f7cffcd2d169d966e3f25fd97589cfb", size = 1998476, upload-time = "2026-11-25T19:48:27.536Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/d3/99/e74227422b8fc275e8b2ab60fee248adb72889f31a59cfc1054776f865c7/wafer_py-0.7.20.tar.gz", hash = "sha256:05ab2d310a25e58081b30a93d42e19d23d5e835a00c0ddd5f23f09c4c0975495", size = 2024317, upload-time = "2026-12-02T16:05:59.794Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/20/da/4bcd672e4de0335e96c3f20eebf0cac1afb95302a66aefe88cbf79c9f9e9/wafer_py-0.7.19-py3-none-any.whl", hash = "sha256:7cc5839ab9b05fd734080e7f0c93d3c8c84b5afdfa332a38422b06ff2add2c21", size = 700696, upload-time = "2026-11-25T19:48:25.707Z" },
+    { url = "https://files.pythonhosted.org/packages/2d/bc/11ab298cc448e4a54d3083348e40d003075b41363c366412f456ef53341f/wafer_py-0.7.20-py3-none-any.whl", hash = "sha256:424bdb774da3d2b34f8fec25e55308c86c430a45a3bc0b3e2e6ea8fe1530ef09", size = 711260, upload-time = "2026-12-02T16:05:58.362Z" },
 ]
 
 [package.optional-dependencies]

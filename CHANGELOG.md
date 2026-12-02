@@ -1,5 +1,26 @@
 # Changelog
 
+## 3.8.20 (2026-12-02)
+
+Pins wafer 0.7.20.
+
+- `fetch` of a page that merely quotes an AliExpress `/_____tmd_____/punish`
+  URL (a bug report, a scraper's README) returns the page. It was read as a
+  TMD gate and failed after about a minute with "protected by tmd bot
+  detection". The fix is wafer's: a page counts as a TMD gate only when the
+  punish URL is its own redirect or load target (on AliExpress, Alibaba,
+  Taobao, Tmall and 1688 the URL alone still decides).
+- `get_aliexpress_product` now says when it read the page AliExpress rendered
+  in a browser because MTop was unavailable (as it already did for the search
+  snapshot), and says "Reviews: unavailable" when the reviews call failed,
+  instead of showing no reviews.
+- Its prices read `US $` where MTop answered a bare `$`: MTop is asked for USD
+  while the search beside it prices in the egress IP's currency (`C$` from
+  Canada), so a bare `$` read as the same currency. Any other requested
+  currency keeps the sign MTop gave it.
+- The smoke gate marks a product read served from a fallback, so a pass no
+  longer implies MTop was exercised.
+
 ## 3.8.19 (2026-12-01)
 
 - An AliExpress search that answers "no results" now shows AliExpress's own

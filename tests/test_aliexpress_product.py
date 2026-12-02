@@ -110,9 +110,47 @@ class TestExtractProductData:
             }
         }
         data = _extract_product_data(result)
-        assert data["sale_price"] == "$12.99"
-        assert data["original_price"] == "$25.98"
+        # MTop was asked for USD, and the search beside it prices in the egress
+        # IP's currency ("C$ 38.02"): a bare "$" would read as that currency.
+        assert data["sale_price"] == "US $12.99"
+        assert data["original_price"] == "US $25.98"
         assert data["discount"] == "50"
+
+    @pytest.mark.parametrize(
+        ("given", "shown"),
+        [
+            ("$1.09", "US $1.09"),
+            ("$1.09 - $9.81", "US $1.09 - US $9.81"),
+            ("US $1.09", "US $1.09"),
+            ("C$ 38.02", "C$ 38.02"),
+            ("CAD $17.50", "CAD $17.50"),
+            ("A$12.00", "A$12.00"),
+        ],
+    )
+    def test_a_bare_dollar_is_named_but_a_labelled_one_is_left_alone(self, given, shown):
+        result = {
+            "data": {
+                "result": {
+                    "PRICE": {
+                        "targetSkuPriceInfo": {"salePriceString": given},
+                        "skuPriceInfoMap": {"sku-1": {"salePriceString": given}},
+                    }
+                }
+            }
+        }
+
+        data = _extract_product_data(result)
+
+        assert data["sale_price"] == shown
+        assert data["sku_prices"] == f"  SKU sku-1: {shown}"
+
+    def test_a_bare_dollar_keeps_its_sign_when_another_currency_was_requested(self, monkeypatch):
+        # Only a USD request makes a bare "$" the US dollar.
+        monkeypatch.setenv("SHOPPING_COUNTRY", "CA")
+        monkeypatch.setenv("SHOPPING_CURRENCY", "CAD")
+        result = {"data": {"result": {"PRICE": {"targetSkuPriceInfo": {"salePriceString": "$17.50"}}}}}
+
+        assert _extract_product_data(result)["sale_price"] == "$17.50"
 
     @pytest.mark.parametrize("raw_price", [12.99, "12.99"])
     def test_normalizes_currency_bound_raw_mtop_prices(self, raw_price):
@@ -412,6 +450,41 @@ class TestBrowserProductFallback:
             url,
         )
         session.render.assert_awaited_once()
+
+    @pytest.mark.asyncio
+    @patch("fetchaller.aliexpress.product.wafer.AsyncSession")
+    async def test_browser_fallback_product_is_marked_as_browser_rendered(
+        self,
+        session_factory,
+    ):
+        session = AsyncMock()
+        session.__aenter__.return_value = session
+        session.__aexit__.return_value = None
+        session.add_cookie = MagicMock()
+        session.render.return_value.status_code = 200
+        session.render.return_value.url = (
+            "https://www.aliexpress.com/item/1005006367324382.html"
+        )
+        session.render.return_value.text = """
+            <html><head><script type="application/ld+json">
+              {"@type": "Product", "name": "Braided USB C Cable - AliExpress",
+               "offers": {"@type": "Offer", "priceCurrency": "USD", "price": "9.99",
+                          "seller": {"@type": "Organization", "name": "Cable Store"}}}
+            </script></head><body></body></html>
+        """
+        session_factory.return_value = session
+
+        result = await _fetch_browser_product(
+            "1005006367324382",
+            browser_solver=object(),
+            deadline=asyncio.get_running_loop().time() + 10,
+        )
+
+        assert result is not None
+        assert result["_source"] == "browser_render"
+        assert "Source: the product page as AliExpress rendered it" in _format_output(
+            "1005006367324382", result, None
+        )
 
 
 class TestUsefulProductData:
@@ -741,6 +814,53 @@ class TestFormatOutput:
         result = _format_output("123456789", None, {"error": "API error"})
         assert result == ""
 
+    def test_failed_reviews_call_is_disclosed_next_to_a_product(self):
+        # "No reviews shown" must not read as "no reviews exist".
+        product_data = {
+            "title": "LD2450 radar module",
+            "sale_price": "US $4.99",
+            "store_name": "Radar Store",
+        }
+
+        result = _format_output(
+            "1005006121923099",
+            product_data,
+            {"error": "Reviews API returned HTTP 503"},
+        )
+
+        assert "Reviews: unavailable" in result
+        assert "HTTP 503" not in result
+
+    def test_unreviewed_item_and_working_reviews_carry_no_unavailable_line(self):
+        product_data = {"title": "Antenna mast", "sale_price": "US $4.99", "store_name": "Mast Store"}
+        unreviewed = {
+            "productEvaluationStatistic": {"totalNum": 0, "evarageStar": 0.0},
+            "evaViewList": [],
+        }
+
+        assert "unavailable" not in _format_output("4000085910726", product_data, unreviewed)
+        assert "unavailable" not in _format_output("4000085910726", product_data, None)
+
+    def test_browser_rendered_product_names_its_source(self):
+        product_data = {
+            "_source": "browser_render",
+            "product_id": "1005006121923099",
+            "title": "LD2450 radar module",
+            "sale_price": "US $4.99",
+            "store_name": "Radar Store",
+        }
+
+        result = _format_output("1005006121923099", product_data, None)
+
+        assert "Source: the product page as AliExpress rendered it in a browser" in result
+        assert "MTop" in result
+        assert "search listing snapshot" not in result
+
+    def test_mtop_product_has_no_source_line(self):
+        product_data = {"title": "LD2450 radar module", "sale_price": "US $4.99", "store_name": "Radar Store"}
+
+        assert "Source:" not in _format_output("1005006121923099", product_data, None)
+
     def test_invalid_optional_numeric_metadata_is_omitted(self):
         product_data = {
             "title": "USB Hub",
@@ -1011,6 +1131,30 @@ class TestGetProductMTopFailure:
         assert result["content"].startswith("Braided USB C Cable")
         assert "Price: USD 9.99" in result["content"]
         assert "Brand: CableCo" in result["content"]
+        # The reviews call failed too: the read says so rather than showing none.
+        assert "Reviews: unavailable" in result["content"]
+
+    @pytest.mark.asyncio
+    @patch("fetchaller.aliexpress.product.fetch_reviews", new_callable=AsyncMock)
+    @patch("fetchaller.aliexpress.product._fetch_mtop", new_callable=AsyncMock)
+    async def test_mtop_product_with_failed_reviews_says_reviews_are_unavailable(
+        self,
+        mock_mtop,
+        mock_reviews,
+    ):
+        mock_mtop.return_value = {
+            "product_id": "1005006367324382",
+            "title": "Braided USB C Cable",
+            "sale_price": "USD 9.99",
+            "store_name": "Cable Store",
+        }
+        mock_reviews.return_value = {"error": "Reviews API returned HTTP 503"}
+
+        result = await get_product("1005006367324382")
+
+        assert "Store: Cable Store" in result["content"]
+        assert "Reviews: unavailable" in result["content"]
+        assert "Source:" not in result["content"]
 
     @pytest.mark.asyncio
     @patch("fetchaller.aliexpress.product._get_recent_search_product")

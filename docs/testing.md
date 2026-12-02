@@ -2,7 +2,7 @@
 
 ## Home Depot gateway recovery
 
-Fetchaller 3.8.19 pins published wafer 0.7.19. Omit `--wafer-path` to test
+Fetchaller 3.8.20 pins published wafer 0.7.20. Omit `--wafer-path` to test
 the installed release; the override below is only for wafer development.
 
 ```bash
@@ -261,7 +261,7 @@ a warm-cache `search_alibaba` returns in ~2s, a real cold solve takes ~55s.
 - `test_alibaba_product.py` — Alibaba product JSON extraction (detailData, SSE data, tiered pricing, supplier info)
 - `test_alibaba_search.py` — Alibaba search extraction (embedded JSON, product listing formatting, Alibaba's own zero-result page — `_zero`, or an empty `_offer_list` with `totalCount` 0 — reported as its answer rather than as a failed read); the keyword listing page as the one-request read, with `/trade/search` only for queries its slug cannot carry, a page that searched a different keyword, or a 404, retried past the "pro search" shell, then the spaced listing page as a disclosed last resort (used only when it reports that keyword), and named when nothing answers; `pricef`/`pricet` and `prodSold180` as the site names them; price sorts ordering the returned page locally with a note
 - `test_aliexpress_postprocessor.py` — AliExpress URL detection and regex postprocessor unit tests
-- `test_aliexpress_product.py` — AliExpress MTop product API extraction (pricing, specs, reviews; the browser fallback renders in the configured `SHOPPING_*` currency)
+- `test_aliexpress_product.py` — AliExpress MTop product API extraction (pricing, specs, reviews; the browser fallback renders in the configured `SHOPPING_*` currency and names itself on a `Source:` line; a failed reviews call prints `Reviews: unavailable`; a bare `$` reads `US $`)
 - `test_aliexpress_search.py` — AliExpress search extraction (HTML parsing, Chrome fallback; a UK session's fullwidth `￡` prices, abbreviated `8K+ sold` counts, welcome-deal prices labelled new-shopper, `zero_result` rendered empty only when it counts 0 matches (with AliExpress's own `searchTips` answer) and otherwise reported with the count, the shopping-locale cookie re-added before every search)
 - `test_shopping_locale.py` — `SHOPPING_COUNTRY`/`SHOPPING_CURRENCY` parsing, each Amazon marketplace's own currency (`i18n-prefs`, every recognised marketplace has one), AliExpress `aep_usuc_f` and Alibaba `sc_g_cfg_f` sent only when pinned and only to their own hosts
 - `test_aliexpress_mtop.py` — MTop client unit tests (token lifecycle, MD5 signing, JSONP stripping, issued TMD solves, and a solve that leaves the jar without the signing token re-bootstrapping before the retry)
@@ -376,7 +376,7 @@ copied into the docs as a constant, only as a dated measurement.
   already hidden a bug:
   - store product: `https://ca.store.ui.com/ca/en/category/wifi-wall/products/u7-pro-wall`
   - **collection**-routed product (door access / cameras): `https://ca.store.ui.com/ca/en/category/all-door-access/products/ua-g3-pro`
-  - zero-decimal currency: `https://jp.store.ui.com/jp/en/category/wifi-wall/products/u7-pro-wall` (¥36,391, must not render as 363.91)
+  - zero-decimal currency: `https://jp.store.ui.com/jp/en/category/wifi-wall/products/u7-pro-wall` (whole yen, never divided by 100: ¥36,391 on 2026-11-03, ¥37,167 with the memory surcharge on 2026-12-02)
   - multi-variant price: `https://ca.store.ui.com/ca/en/category/switching-utility/products/usw-flex-mini` (must say "from")
   - unknown category soft 404: `https://ca.store.ui.com/ca/en/category/all-cameras` (200 + home page)
   - techspecs product/listing: `https://techspecs.ui.com/unifi/wifi/u7-pro-wall`, `https://techspecs.ui.com/unifi/wifi`
@@ -396,7 +396,7 @@ copied into the docs as a constant, only as a dated measurement.
   - US keyword the site redirects (must follow and say so): `https://www.homedepot.com/s/dewalt`
   - US category, paged and sorted: `https://www.homedepot.com/b/Tools-Power-Tools-Drills-Hammer-Drills/N-5yc1vZc8wt?Nao=24&sortby=price&sortorder=asc`
   - US price range (must not appear in the category trail): `https://www.homedepot.com/b/Tools-Power-Tools-Drills/N-5yc1vZc27f?lowerbound=50&upperbound=150`
-  - US reviews page 2 (statistics must be the product's own and identical on every page, 4.7 from 17,411 on 2026-11-03; sibling reviews marked): `https://www.homedepot.com/p/reviews/DEWALT-20V-MAX-Cordless-1-2-in-Drill-Driver-2-20V-1-3Ah-Batteries-Charger-and-Bag-DCD771C2/204279858/2`
+  - US reviews page 2 (statistics must be the product's own and identical on every page: 4.7 from 17,411 on 2026-11-03, 4.6 from 11,466 on 2026-12-02, the same on pages 1-3; sibling reviews marked): `https://www.homedepot.com/p/reviews/DEWALT-20V-MAX-Cordless-1-2-in-Drill-Driver-2-20V-1-3Ah-Batteries-Charger-and-Bag-DCD771C2/204279858/2`
   - US store, and a relocated one: `https://www.homedepot.com/l/Cumberland/GA/Atlanta/30339/121`, `https://www.homedepot.com/l/Manhattan-59th-Street/NY/New-York/10022/6177`
   - US unknown item / category must be errors: `https://www.homedepot.com/p/999999999`, `https://www.homedepot.com/b/Nope/N-5yc1vZzzzzzz`
   - CA product with specs, options and reviews: `https://www.homedepot.ca/product/milwaukee-tool-m12-12v-lithium-ion-brushless-cordless-3-8-in-drill-driver-w-2-2-0-ah-batteries/1001918582`
