@@ -7,6 +7,7 @@ import time
 from collections.abc import Awaitable, Callable
 from datetime import UTC, datetime
 
+import wafer
 from bs4 import BeautifulSoup
 
 from ..content._isolated import IsolatedProcessingError, run_isolated
@@ -219,6 +220,11 @@ async def fetch_brave(
                     # process any resulting cooldown. The orchestrator detaches
                     # this task so the MCP caller still cancels immediately.
                     cancelled = True
+        except wafer.RateLimited as e:
+            duration = max(float(e.retry_after or 0.0), 60.0)
+            _backoff_until = time.monotonic() + duration
+            _log(f"WARNING brave HTTP 429 (raised); backing off {duration:.0f}s")
+            return [], f"HTTP 429; Brave rate-limit/block backoff ({duration:.0f}s)"
         except Exception as e:
             _log(f"brave request error: {type(e).__name__}")
             return [], _error_detail(e)
@@ -330,6 +336,11 @@ async def resolve_result_link(session, token: str) -> tuple[str | None, str | No
                     # wrapper, so keep the gate until the bounded wafer call
                     # completes and record any cooldown it earned.
                     cancelled = True
+        except wafer.RateLimited as e:
+            duration = max(float(e.retry_after or 0.0), 60.0)
+            _backoff_until = time.monotonic() + duration
+            _log(f"WARNING brave link HTTP 429 (raised); backing off {duration:.0f}s")
+            return None, f"HTTP 429; Brave rate-limit/block backoff ({duration:.0f}s)"
         except Exception as e:
             _log(f"brave link request error: {type(e).__name__}")
             return None, _error_detail(e)

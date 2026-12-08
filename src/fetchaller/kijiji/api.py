@@ -551,6 +551,9 @@ async def get_listing(url: str) -> dict:
 
     except wafer.WaferTimeout:
         return {"error": "Kijiji API request timed out."}
+    except wafer.RateLimited as e:
+        wait = f" Retry after {e.retry_after:.0f} seconds." if e.retry_after else ""
+        return {"error": f"Kijiji rate limited the request (HTTP 429).{wait}"}
     except wafer.WaferError as e:
         return {"error": f"Kijiji API error: {e}"}
     except Exception as e:

@@ -577,6 +577,20 @@ class TestSessionPolicy:
         result = await get_linkedin_job(job_id)
         assert "error" in result and "6-20 digits" in result["error"]
 
+    async def test_page_without_a_posting_is_logged_by_title(self, monkeypatch, capsys):
+        from unittest.mock import AsyncMock
+
+        from fetchaller.linkedin import api
+        from fetchaller.linkedin.search import get_linkedin_job
+
+        wall = "<html><head><title>Sign Up | LinkedIn</title></head><body>authwall</body></html>"
+        monkeypatch.setattr(api, "_get_session", AsyncMock(return_value=object()))
+        monkeypatch.setattr(api, "fetch_job_detail", AsyncMock(return_value=wall))
+        result = await get_linkedin_job("4494695092")
+        assert result == {"error": "LinkedIn returned no readable detail for job 4494695092."}
+        log = capsys.readouterr().err
+        assert "'Sign Up | LinkedIn'" in log and "authwall=True" in log
+
 
 class TestApplicationFilters:
     """`f_AL` and `f_EA` are labelled by LinkedIn's own logged-out filter bar as

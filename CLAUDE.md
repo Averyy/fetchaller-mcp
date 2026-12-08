@@ -45,9 +45,13 @@ Brave receives the
 server's existing guarded, audited BrowserSolver (default solve budget 120s);
 its wafer request is bounded to 150s including solving, with a 180s provider
 budget for queueing, pacing and parsing. Google and DDG remain browser-free.
-Only wafer handles Brave PoW/blind tokens. Fetchaller 3.8.20 pins published
-wafer 0.7.20 (a page that merely quotes a TMD punish URL, such as a bug
-report, is no longer read as a TMD gate; 0.7.19 a generic solve that lands on a `cf-mitigated: challenge`
+Only wafer handles Brave PoW/blind tokens. Fetchaller 3.8.21 pins published
+wafer 0.7.22 (DataDome is met without SwiftShader's WebGL on Linux without a
+GPU, and a cold Amazon GET that draws its 503 page visits the homepage once
+and resends; 0.7.21 raises `RateLimited` at once when Retry-After outlasts the
+time left, and names a certificate that does not cover the host; 0.7.20 a page
+that merely quotes a TMD punish URL, such as a bug report, is no longer read as
+a TMD gate; 0.7.19 a generic solve that lands on a `cf-mitigated: challenge`
 page waits for Cloudflare's clearance; 0.7.18 `browser_outcome` on a
 challenge says how its browser attempt ended, and `fetch` skips the render
 only when it was `refused`; the audited

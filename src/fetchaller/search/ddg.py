@@ -10,6 +10,7 @@ from datetime import UTC, datetime
 from html import unescape
 from urllib.parse import quote, quote_plus, unquote
 
+import wafer
 from bs4 import BeautifulSoup
 
 from ..content._isolated import IsolatedProcessingError, run_isolated
@@ -247,6 +248,11 @@ async def _fetch_page(
                 response = await session.get(_ENDPOINT, params={"q": query, "kp": "-2"}, headers=headers, timeout=10)
             else:
                 response = await session.post(_ENDPOINT, form={**form, "kp": "-2"}, headers=headers, timeout=10)
+        except wafer.RateLimited as e:
+            duration = max(float(e.retry_after or 0.0), 60.0)
+            _backoff_until = time.monotonic() + duration
+            _log(f"WARNING ddg HTTP 429 (raised); backing off {duration:.0f}s")
+            return [], None, f"HTTP 429; DuckDuckGo rate-limit/block backoff ({duration:.0f}s)"
         except Exception as e:
             _log(f"ddg request error: {type(e).__name__}")
             return [], None, _error_detail(e)

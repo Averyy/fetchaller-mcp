@@ -14,6 +14,7 @@ form. Two things are deliberately NOT offered:
 from __future__ import annotations
 
 import asyncio
+import re
 import sys
 from datetime import UTC, datetime
 
@@ -323,6 +324,13 @@ async def get_linkedin_job(
                 return {"error": f"LinkedIn job {job_id} was not found (it may be closed)."}
             detail = parse_job_detail(html, job_id)
             if detail is None:
+                # Say what came back, so a sign-in wall or other page is identifiable.
+                title = re.search(r"<title[^>]*>([^<]{0,120})", html, re.IGNORECASE)
+                _log(
+                    f"job {job_id}: HTTP 200 without a posting; chars={len(html)} "
+                    f"title={title.group(1).strip() if title else '-'!r} "
+                    f"authwall={'authwall' in html or 'sign-in' in html.lower()}"
+                )
                 return {"error": f"LinkedIn returned no readable detail for job {job_id}."}
             return {
                 "content": render_job_detail(detail, max_tokens=max_tokens),

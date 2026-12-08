@@ -39,6 +39,9 @@ def _wafer_error(e: wafer.WaferError) -> dict:
         return {"error": f"realtor.ca blocked the request ({e.challenge_type} challenge). Try again shortly."}
     if isinstance(e, wafer.WaferTimeout):
         return {"error": "realtor.ca request timed out."}
+    if isinstance(e, wafer.RateLimited):
+        wait = f" Retry after {e.retry_after:.0f} seconds." if e.retry_after else ""
+        return {"error": f"realtor.ca rate limited the request (HTTP 429).{wait}"}
     return {"error": f"realtor.ca error: {e}"}
 
 

@@ -79,6 +79,9 @@ async def get_wellfound(url: str, browser_solver=None, timeout: float | None = N
         return {"error": f"wellfound.com blocked the request ({e.challenge_type} challenge). Try again shortly."}
     except wafer.WaferTimeout:
         return {"error": "wellfound.com request timed out."}
+    except wafer.RateLimited as e:
+        wait = f" Retry after {e.retry_after:.0f} seconds." if e.retry_after else ""
+        return {"error": f"wellfound.com rate limited the request (HTTP 429).{wait}"}
     except wafer.WaferError as e:
         return {"error": f"wellfound.com error: {e}"}
     except Exception as e:  # noqa: BLE001 — surface a clean message to the LLM

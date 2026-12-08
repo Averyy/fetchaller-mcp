@@ -13,6 +13,7 @@ from html import unescape
 from pathlib import Path
 from urllib.parse import urlsplit
 
+import wafer
 from bs4 import BeautifulSoup
 
 from ..content._isolated import IsolatedProcessingError, run_isolated
@@ -24,11 +25,28 @@ _COUNT = 10
 _LANGUAGE = "en"
 _MAX_RESPONSE_CHARS = 2 * 1024 * 1024
 _MIN_INTERVAL = 6.0
-_REQUEST_BUDGET = 3  # Total attempts, including document failover and transient retries.
+# Total attempts, including document failover and transient retries. Docs' own
+# client stops at four; one more covers a run of 500s, and _SEARCH_DEADLINE
+# still stops any attempt that could not finish in time.
+_REQUEST_BUDGET = 5
+_REQUEST_TIMEOUT = 10.0
+# The provider's 50 s budget in search/__init__.py also counts time queued for
+# _lock; an attempt that cannot finish inside this is not started, so the real
+# error is reported instead of being cancelled into the fallback.
+_SEARCH_DEADLINE = 45.0
 _DOCUMENT_COOLDOWN = 900.0
+# Google answers 500 to 20-30% of web-search requests (2026-12-08), whatever the
+# query, session, headers or spacing, and failures sometimes cluster on one
+# document. So a retry moves to another document, and a document rests only
+# briefly: ten attempts a minute can rest at most ten of the pool.
+_SERVER_ERROR_COOLDOWN = 60.0
 _CURSOR_TTL = 300.0
 _MAX_CURSORS = 1000
 _document_unavailable: dict[str, float] = {}
+# 5xx rests are kept apart: a rested document is still used when nothing else
+# is free, because Google's error is retryable and a small pool must not lock
+# Google out for a minute over one burst.
+_document_resting: dict[str, float] = {}
 _cursors: dict[tuple[str, str, int, int], tuple[str | None, float]] = {}
 _lock = asyncio.Lock()
 _last_request = 0.0
@@ -160,6 +178,7 @@ async def search_google(
     0.5 s answer). The session holds no cookies, so a new one loses nothing.
     """
     global _last_request, _last_document, _backoff_until, _throttle_count
+    started = time.monotonic()
     async with _lock:
         now = time.monotonic()
         if now < _backoff_until:
@@ -168,10 +187,13 @@ async def search_google(
             ids = document_ids()
         except (ValueError, KeyError, OSError, TypeError):
             return [], False, "Invalid Google document pool configuration"
-        healthy = [doc for doc in ids if _document_unavailable.get(doc, 0) <= now]
+        usable = [doc for doc in ids if _document_unavailable.get(doc, 0) <= now]
+        healthy = [doc for doc in usable if _document_resting.get(doc, 0) <= now]
         random.shuffle(healthy)
         if len(healthy) > 1 and healthy[0] == _last_document:
             healthy.append(healthy.pop(0))
+        # Rested documents last, the one whose rest ends soonest first.
+        healthy += sorted((doc for doc in usable if doc not in healthy), key=lambda doc: _document_resting[doc])
         if not healthy:
             return [], False, "All Google document IDs are in cooldown"
         for key, (_, saved) in list(_cursors.items()):
@@ -183,8 +205,14 @@ async def search_google(
             return [], False, None
         document = healthy.pop(0)
         error = "Google request budget exhausted"
+        transport_retried = False
         for attempt in range(_REQUEST_BUDGET):
             wait = _MIN_INTERVAL - (time.monotonic() - _last_request)
+            if time.monotonic() - started + max(wait, 0.0) + _REQUEST_TIMEOUT > _SEARCH_DEADLINE:
+                if not attempt:
+                    error = "Google queue: no time left for a request"
+                _log(f"WARNING {error}; no time left for attempt {attempt + 1}")
+                return [], False, error
             if wait > 0:
                 await asyncio.sleep(wait)
             _last_request = time.monotonic()
@@ -204,17 +232,29 @@ async def search_google(
                             ensure_ascii=False,
                         )
                     },
-                    timeout=10,
+                    timeout=_REQUEST_TIMEOUT,
                 )
+            except wafer.RateLimited as exc:
+                # A raised 429 (wafer 0.7.21 raises at once when Retry-After is
+                # longer than the time left) is Google-wide throttling, exactly
+                # as a returned 429 is.
+                duration = max(
+                    float(exc.retry_after or 0.0), (120, 300, 900)[min(_throttle_count, 2)]
+                )
+                _throttle_count += 1
+                _backoff_until = time.monotonic() + duration
+                _log(f"WARNING Google HTTP 429 (raised); global backoff={duration:.0f}s")
+                return [], True, f"HTTP 429; Google rate-limit backoff ({duration:.0f}s)"
             except Exception as exc:
                 error = f"Google request failed ({type(exc).__name__})"
                 _log(f"WARNING {error}; attempt={attempt + 1}")
-                if attempt == 0:
+                if not transport_retried and attempt < _REQUEST_BUDGET - 1:
+                    transport_retried = True
                     if renew_session is not None and _is_timeout(exc):
                         # A hung connection: retry on a fresh one.
                         session = await renew_session()
                         _log("Google session renewed after a timed-out request")
-                    continue  # At most one transient retry, same document/cursor.
+                    continue  # At most one transport retry, same document/cursor.
                 return [], False, error
             status = response.status_code
             if status == 429:
@@ -239,9 +279,16 @@ async def search_google(
                 return [], False, error
             if status != 200:
                 error = f"Google HTTP {status}"
-                if 500 <= status < 600 and attempt == 0:
-                    _log(f"WARNING {error}; retrying once")
-                    continue
+                if 500 <= status < 600:
+                    # ["er",...,500,...,13]: see _SERVER_ERROR_COOLDOWN. The same
+                    # request usually succeeds next time; retry within the budget,
+                    # on another document when one is healthy.
+                    _document_resting[document] = time.monotonic() + _SERVER_ERROR_COOLDOWN
+                    if attempt < _REQUEST_BUDGET - 1:
+                        if healthy:
+                            document = healthy.pop(0)
+                        _log(f"WARNING {error}; retrying on document {document[:8]}…")
+                        continue
                 return [], False, error
             if len(response.text) > _MAX_RESPONSE_CHARS:
                 return [], False, "Google response exceeded the safe JSON size limit"
@@ -251,6 +298,7 @@ async def search_google(
                 _log(f"WARNING Google protocol error; HTTP 200; response_chars={len(response.text)}")
                 return [], False, "Unexpected Google response structure (HTTP 200)"
             _document_unavailable.pop(document, None)
+            _document_resting.pop(document, None)
             _throttle_count = 0
             if len(_cursors) >= _MAX_CURSORS:
                 del _cursors[min(_cursors, key=lambda k: _cursors[k][1])]

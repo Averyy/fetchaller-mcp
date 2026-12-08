@@ -39,6 +39,7 @@ from scripts.reddit_parity import (
     _valid_raw_new_reddit_html,
     _validated_fetch_next_page,
     _validated_fetch_previous_page,
+    _validated_tool_next_cursor,
     load_corpus,
     main_async,
 )
@@ -2214,6 +2215,26 @@ def test_fetch_next_page_requires_one_cursor_count_and_exact_route_scope():
         valid.replace("/search/", "/search/;session=x"),
     ):
         assert _validated_fetch_next_page(invalid, expected) is None
+
+
+def test_search_pages_by_searchposts_offset_cursor_and_listings_by_fullname():
+    # Post search moved to SearchPosts GraphQL on 2026-11-22; its cursor is an
+    # opaque base64 offset (NA== is "4"), never a fullname.
+    search = (
+        "https://www.reddit.com/r/Python/search/"
+        "?q=asyncio&sort=new&t=all&type=link&limit=5"
+    )
+    page = f"[Next page: {search}&after=NA%3D%3D&count=5]"
+    assert _validated_fetch_next_page(page, search) == (f"{search}&after=NA%3D%3D&count=5", "NA==", 5)
+    assert _validated_fetch_next_page(page.replace("NA%3D%3D", "%21%21"), search) is None
+    listing = "https://www.reddit.com/r/Python/new/?limit=5"
+    assert _validated_fetch_next_page(f"[Next page: {listing}&after=NA%3D%3D&count=5]", listing) is None
+    assert _validated_fetch_next_page(f"[Next page: {listing}&after=t3_abc123&count=5]", listing) is not None
+
+    assert _validated_tool_next_cursor("[Next page: after=MA==]", search=True).group(1) == "MA=="
+    assert _validated_tool_next_cursor("[Next page: after=MA==]", search=False) is None
+    assert _validated_tool_next_cursor("[Next page: after=t3_abc123]", search=False).group(1) == "t3_abc123"
+    assert _validated_tool_next_cursor("[Next page: after=AAAA]", search=True) is None  # decodes to NULs
 
 
 def test_fetch_previous_page_requires_one_cursor_count_and_exact_route_scope():

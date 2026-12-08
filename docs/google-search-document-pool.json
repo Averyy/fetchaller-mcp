@@ -1,8 +1,29 @@
 {
-  "validated_on": "2026-10-25",
+  "validated_on": "2026-12-08",
   "endpoint_template": "https://docs.google.com/document/d/{document_id}/explore/search",
-  "note": "These are publicly linked Kubernetes community documents, not verified Google-owned documents. Inclusion records observed acceptance, not a guarantee of future availability.",
+  "note": "These are publicly linked Kubernetes community documents, not verified Google-owned documents. Inclusion records observed acceptance, not a guarantee of future availability. Google answers HTTP 500 ([\"er\",...,500,...,13]) to 20-30% of web-search requests whatever the query or session (2026-12-08); failures cluster at times, on one document (2026-12-07: two failed every query for hours, then answered again) or across several. The client rests a document for 60 seconds and retries on another, so a 5xx is never a reason to remove one.",
   "documents": [
+    {
+      "id": "1HtTI0rJEGP_MSf6eO87aCmx_tzpovPAAg7U2Zxwm8FE",
+      "title": "Kube SIG Arch: Code Organization",
+      "source_url": "https://github.com/kubernetes/community/blob/master/sig-architecture/README.md",
+      "preview_url": "https://docs.google.com/document/d/1HtTI0rJEGP_MSf6eO87aCmx_tzpovPAAg7U2Zxwm8FE/preview",
+      "verified_on": "2026-10-25",
+      "verification": {
+        "client": "macOS /usr/bin/curl 8.7.1 with -q",
+        "cookies": false,
+        "custom_user_agent": false,
+        "browser_impersonation": false,
+        "query": "site:reddit.com mechanical keyboard recommendations",
+        "requested_count": 10,
+        "page_1_http_status": 200,
+        "page_1_results": 10,
+        "page_2_http_status": 200,
+        "page_2_results": 10,
+        "url_overlap": 0,
+        "public_preview_http_status": 200
+      }
+    },
     {
       "id": "1RvhQAEIrVLHbyNnuaT99-6u9ZUMp7BfkPupT2LAZK7w",
       "title": "Kubernetes SIG Autoscaling Agenda",
@@ -46,16 +67,583 @@
       }
     },
     {
-      "id": "1HtTI0rJEGP_MSf6eO87aCmx_tzpovPAAg7U2Zxwm8FE",
-      "title": "Kube SIG Arch: Code Organization",
-      "source_url": "https://github.com/kubernetes/community/blob/master/sig-architecture/README.md",
-      "preview_url": "https://docs.google.com/document/d/1HtTI0rJEGP_MSf6eO87aCmx_tzpovPAAg7U2Zxwm8FE/preview",
-      "verified_on": "2026-10-25",
+      "id": "1-X4TQBLrGrVhUMTZokwaMil94aA-gXqdJj4Sp3Asdps",
+      "title": "Kubernetes SIG Cluster Lifecycle subproject meeting notes and agenda",
+      "source_url": "https://github.com/kubernetes/community/blob/master/sig-cluster-lifecycle/README.md",
+      "preview_url": "https://docs.google.com/document/d/1-X4TQBLrGrVhUMTZokwaMil94aA-gXqdJj4Sp3Asdps/preview",
+      "verified_on": "2026-12-07",
       "verification": {
-        "client": "macOS /usr/bin/curl 8.7.1 with -q",
+        "client": "wafer 0.7.21 AsyncSession (no retries, rotations or redirects)",
         "cookies": false,
         "custom_user_agent": false,
-        "browser_impersonation": false,
+        "browser_impersonation": true,
+        "query": "site:reddit.com mechanical keyboard recommendations",
+        "requested_count": 10,
+        "page_1_http_status": 200,
+        "page_1_results": 10,
+        "page_2_http_status": 200,
+        "page_2_results": 10,
+        "url_overlap": 0,
+        "public_preview_http_status": 200
+      }
+    },
+    {
+      "id": "13mwye7nvrmV11q9_Eg77z-1w3X7Q1GTbslpml4J7F3A",
+      "title": "Kubernetes SIG Scheduling meeting notes and agenda",
+      "source_url": "https://github.com/kubernetes/community/blob/master/sig-scheduling/README.md",
+      "preview_url": "https://docs.google.com/document/d/13mwye7nvrmV11q9_Eg77z-1w3X7Q1GTbslpml4J7F3A/preview",
+      "verified_on": "2026-12-07",
+      "verification": {
+        "client": "wafer 0.7.21 AsyncSession (no retries, rotations or redirects)",
+        "cookies": false,
+        "custom_user_agent": false,
+        "browser_impersonation": true,
+        "query": "site:reddit.com mechanical keyboard recommendations",
+        "requested_count": 10,
+        "page_1_http_status": 200,
+        "page_1_results": 10,
+        "page_2_http_status": 200,
+        "page_2_results": 10,
+        "url_overlap": 0,
+        "public_preview_http_status": 200
+      }
+    },
+    {
+      "id": "18BT0AIMugpNpiSPJNlcAL2rv69yAE6Z06gUVj7v_clg",
+      "title": "Kubernetes SIG Autoscaling subproject meeting notes and agenda",
+      "source_url": "https://github.com/kubernetes/community/blob/master/sig-autoscaling/README.md",
+      "preview_url": "https://docs.google.com/document/d/18BT0AIMugpNpiSPJNlcAL2rv69yAE6Z06gUVj7v_clg/preview",
+      "verified_on": "2026-12-07",
+      "verification": {
+        "client": "wafer 0.7.21 AsyncSession (no retries, rotations or redirects)",
+        "cookies": false,
+        "custom_user_agent": false,
+        "browser_impersonation": true,
+        "query": "site:reddit.com mechanical keyboard recommendations",
+        "requested_count": 10,
+        "page_1_http_status": 200,
+        "page_1_results": 10,
+        "page_2_http_status": 200,
+        "page_2_results": 10,
+        "url_overlap": 0,
+        "public_preview_http_status": 200
+      }
+    },
+    {
+      "id": "1AtWQy2fNa4qXRag9cCp5_HsefD7bxKe3ea2RPn8jnSs",
+      "title": "Kubernetes SIG Network meeting notes and agenda",
+      "source_url": "https://github.com/kubernetes/community/blob/master/sig-network/README.md",
+      "preview_url": "https://docs.google.com/document/d/1AtWQy2fNa4qXRag9cCp5_HsefD7bxKe3ea2RPn8jnSs/preview",
+      "verified_on": "2026-12-07",
+      "verification": {
+        "client": "wafer 0.7.21 AsyncSession (no retries, rotations or redirects)",
+        "cookies": false,
+        "custom_user_agent": false,
+        "browser_impersonation": true,
+        "query": "site:reddit.com mechanical keyboard recommendations",
+        "requested_count": 10,
+        "page_1_http_status": 200,
+        "page_1_results": 10,
+        "page_2_http_status": 200,
+        "page_2_results": 10,
+        "url_overlap": 0,
+        "public_preview_http_status": 200
+      }
+    },
+    {
+      "id": "1bEA0F8WddLMnQp7zUfr1rZOwRqX6g2y4kcylEcGATHo",
+      "title": "Kubernetes SIG Network subproject meeting notes and agenda",
+      "source_url": "https://github.com/kubernetes/community/blob/master/sig-network/README.md",
+      "preview_url": "https://docs.google.com/document/d/1bEA0F8WddLMnQp7zUfr1rZOwRqX6g2y4kcylEcGATHo/preview",
+      "verified_on": "2026-12-07",
+      "verification": {
+        "client": "wafer 0.7.21 AsyncSession (no retries, rotations or redirects)",
+        "cookies": false,
+        "custom_user_agent": false,
+        "browser_impersonation": true,
+        "query": "site:reddit.com mechanical keyboard recommendations",
+        "requested_count": 10,
+        "page_1_http_status": 200,
+        "page_1_results": 10,
+        "page_2_http_status": 200,
+        "page_2_results": 10,
+        "url_overlap": 0,
+        "public_preview_http_status": 200
+      }
+    },
+    {
+      "id": "1DKlpcV6DAW0DsBrzh-OLkZvJQmABCVfRIRWBWjc4zOs",
+      "title": "Kubernetes SIG Network subproject meeting notes and agenda",
+      "source_url": "https://github.com/kubernetes/community/blob/master/sig-network/README.md",
+      "preview_url": "https://docs.google.com/document/d/1DKlpcV6DAW0DsBrzh-OLkZvJQmABCVfRIRWBWjc4zOs/preview",
+      "verified_on": "2026-12-07",
+      "verification": {
+        "client": "wafer 0.7.21 AsyncSession (no retries, rotations or redirects)",
+        "cookies": false,
+        "custom_user_agent": false,
+        "browser_impersonation": true,
+        "query": "site:reddit.com mechanical keyboard recommendations",
+        "requested_count": 10,
+        "page_1_http_status": 200,
+        "page_1_results": 10,
+        "page_2_http_status": 200,
+        "page_2_results": 10,
+        "url_overlap": 0,
+        "public_preview_http_status": 200
+      }
+    },
+    {
+      "id": "1_mqv_T7i5k7_HgcQihEuFdq7ZCIf3AAGyAo9axzdAGI",
+      "title": "Kubernetes sig-scalability meeting notes and agenda",
+      "source_url": "https://github.com/kubernetes/community/blob/master/sig-scalability/README.md",
+      "preview_url": "https://docs.google.com/document/d/1_mqv_T7i5k7_HgcQihEuFdq7ZCIf3AAGyAo9axzdAGI/preview",
+      "verified_on": "2026-12-07",
+      "verification": {
+        "client": "wafer 0.7.21 AsyncSession (no retries, rotations or redirects)",
+        "cookies": false,
+        "custom_user_agent": false,
+        "browser_impersonation": true,
+        "query": "site:reddit.com mechanical keyboard recommendations",
+        "requested_count": 10,
+        "page_1_http_status": 200,
+        "page_1_results": 10,
+        "page_2_http_status": 200,
+        "page_2_results": 10,
+        "url_overlap": 0,
+        "public_preview_http_status": 200
+      }
+    },
+    {
+      "id": "16GPnmukPqbTkauWb3CtXzA3aEDUXoVKY34gA41YQmPk",
+      "title": "Kubernetes wg-workload-conformance meeting notes and agenda",
+      "source_url": "https://github.com/kubernetes/community/blob/master/wg-workload-conformance/README.md",
+      "preview_url": "https://docs.google.com/document/d/16GPnmukPqbTkauWb3CtXzA3aEDUXoVKY34gA41YQmPk/preview",
+      "verified_on": "2026-12-07",
+      "verification": {
+        "client": "wafer 0.7.21 AsyncSession (no retries, rotations or redirects)",
+        "cookies": false,
+        "custom_user_agent": false,
+        "browser_impersonation": true,
+        "query": "site:reddit.com mechanical keyboard recommendations",
+        "requested_count": 10,
+        "page_1_http_status": 200,
+        "page_1_results": 10,
+        "page_2_http_status": 200,
+        "page_2_results": 10,
+        "url_overlap": 0,
+        "public_preview_http_status": 200
+      }
+    },
+    {
+      "id": "16XEGyPBisZvmmoIHSZzv__LoyOeluC5a4x353CX0SIM",
+      "title": "Kubernetes sig-etcd meeting notes and agenda",
+      "source_url": "https://github.com/kubernetes/community/blob/master/sig-etcd/README.md",
+      "preview_url": "https://docs.google.com/document/d/16XEGyPBisZvmmoIHSZzv__LoyOeluC5a4x353CX0SIM/preview",
+      "verified_on": "2026-12-07",
+      "verification": {
+        "client": "wafer 0.7.21 AsyncSession (no retries, rotations or redirects)",
+        "cookies": false,
+        "custom_user_agent": false,
+        "browser_impersonation": true,
+        "query": "site:reddit.com mechanical keyboard recommendations",
+        "requested_count": 10,
+        "page_1_http_status": 200,
+        "page_1_results": 10,
+        "page_2_http_status": 200,
+        "page_2_results": 10,
+        "url_overlap": 0,
+        "public_preview_http_status": 200
+      }
+    },
+    {
+      "id": "1GgmmNYN88IZ2v2NBiO3gdU8Riomm0upge_XNVxEYXp0",
+      "title": "Kubernetes sig-security meeting notes and agenda",
+      "source_url": "https://github.com/kubernetes/community/blob/master/sig-security/README.md",
+      "preview_url": "https://docs.google.com/document/d/1GgmmNYN88IZ2v2NBiO3gdU8Riomm0upge_XNVxEYXp0/preview",
+      "verified_on": "2026-12-07",
+      "verification": {
+        "client": "wafer 0.7.21 AsyncSession (no retries, rotations or redirects)",
+        "cookies": false,
+        "custom_user_agent": false,
+        "browser_impersonation": true,
+        "query": "site:reddit.com mechanical keyboard recommendations",
+        "requested_count": 10,
+        "page_1_http_status": 200,
+        "page_1_results": 10,
+        "page_2_http_status": 200,
+        "page_2_results": 10,
+        "url_overlap": 0,
+        "public_preview_http_status": 200
+      }
+    },
+    {
+      "id": "1n-dXXvCbHsPfO1yrKwT1qoC80KhsxHYKbRdChdzqeXY",
+      "title": "Kubernetes sig-storage meeting notes and agenda",
+      "source_url": "https://github.com/kubernetes/community/blob/master/sig-storage/README.md",
+      "preview_url": "https://docs.google.com/document/d/1n-dXXvCbHsPfO1yrKwT1qoC80KhsxHYKbRdChdzqeXY/preview",
+      "verified_on": "2026-12-07",
+      "verification": {
+        "client": "wafer 0.7.21 AsyncSession (no retries, rotations or redirects)",
+        "cookies": false,
+        "custom_user_agent": false,
+        "browser_impersonation": true,
+        "query": "site:reddit.com mechanical keyboard recommendations",
+        "requested_count": 10,
+        "page_1_http_status": 200,
+        "page_1_results": 10,
+        "page_2_http_status": 200,
+        "page_2_results": 10,
+        "url_overlap": 0,
+        "public_preview_http_status": 200
+      }
+    },
+    {
+      "id": "1OZE-ub-v6B8y-GuaWejL-vU_f9jsjBbrim4LtTfxssw",
+      "title": "Kubernetes sig-cloud-provider meeting notes and agenda",
+      "source_url": "https://github.com/kubernetes/community/blob/master/sig-cloud-provider/README.md",
+      "preview_url": "https://docs.google.com/document/d/1OZE-ub-v6B8y-GuaWejL-vU_f9jsjBbrim4LtTfxssw/preview",
+      "verified_on": "2026-12-07",
+      "verification": {
+        "client": "wafer 0.7.21 AsyncSession (no retries, rotations or redirects)",
+        "cookies": false,
+        "custom_user_agent": false,
+        "browser_impersonation": true,
+        "query": "site:reddit.com mechanical keyboard recommendations",
+        "requested_count": 10,
+        "page_1_http_status": 200,
+        "page_1_results": 10,
+        "page_2_http_status": 200,
+        "page_2_results": 10,
+        "url_overlap": 0,
+        "public_preview_http_status": 200
+      }
+    },
+    {
+      "id": "1q74nboAg0GSPcom3kLWCIoWg43Qg3mr306KNL58f2hg",
+      "title": "Kubernetes sig-auth meeting notes and agenda",
+      "source_url": "https://github.com/kubernetes/community/blob/master/sig-auth/README.md",
+      "preview_url": "https://docs.google.com/document/d/1q74nboAg0GSPcom3kLWCIoWg43Qg3mr306KNL58f2hg/preview",
+      "verified_on": "2026-12-07",
+      "verification": {
+        "client": "wafer 0.7.21 AsyncSession (no retries, rotations or redirects)",
+        "cookies": false,
+        "custom_user_agent": false,
+        "browser_impersonation": true,
+        "query": "site:reddit.com mechanical keyboard recommendations",
+        "requested_count": 10,
+        "page_1_http_status": 200,
+        "page_1_results": 10,
+        "page_2_http_status": 200,
+        "page_2_results": 10,
+        "url_overlap": 0,
+        "public_preview_http_status": 200
+      }
+    },
+    {
+      "id": "1qxI87VqGtgN7EAJlqVfxx86HGKEAc2A3SKru8nJHNkQ",
+      "title": "Kubernetes wg-device-management meeting notes and agenda",
+      "source_url": "https://github.com/kubernetes/community/blob/master/wg-device-management/README.md",
+      "preview_url": "https://docs.google.com/document/d/1qxI87VqGtgN7EAJlqVfxx86HGKEAc2A3SKru8nJHNkQ/preview",
+      "verified_on": "2026-12-07",
+      "verification": {
+        "client": "wafer 0.7.21 AsyncSession (no retries, rotations or redirects)",
+        "cookies": false,
+        "custom_user_agent": false,
+        "browser_impersonation": true,
+        "query": "site:reddit.com mechanical keyboard recommendations",
+        "requested_count": 10,
+        "page_1_http_status": 200,
+        "page_1_results": 10,
+        "page_2_http_status": 200,
+        "page_2_results": 10,
+        "url_overlap": 0,
+        "public_preview_http_status": 200
+      }
+    },
+    {
+      "id": "1ZMtHBibXfTw4cQerM4O4DJonzVs3W7Hp2K5ml6pTufs",
+      "title": "Kubernetes wg-checkpoint-restore meeting notes and agenda",
+      "source_url": "https://github.com/kubernetes/community/blob/master/wg-checkpoint-restore/README.md",
+      "preview_url": "https://docs.google.com/document/d/1ZMtHBibXfTw4cQerM4O4DJonzVs3W7Hp2K5ml6pTufs/preview",
+      "verified_on": "2026-12-07",
+      "verification": {
+        "client": "wafer 0.7.21 AsyncSession (no retries, rotations or redirects)",
+        "cookies": false,
+        "custom_user_agent": false,
+        "browser_impersonation": true,
+        "query": "site:reddit.com mechanical keyboard recommendations",
+        "requested_count": 10,
+        "page_1_http_status": 200,
+        "page_1_results": 10,
+        "page_2_http_status": 200,
+        "page_2_results": 10,
+        "url_overlap": 0,
+        "public_preview_http_status": 200
+      }
+    },
+    {
+      "id": "15tLCV3csvjHbKb16DVk-mfUmFry_Rlwo-2uG6KNGsfw",
+      "title": "Kubernetes wg-data-protection meeting notes and agenda",
+      "source_url": "https://github.com/kubernetes/community/blob/master/wg-data-protection/README.md",
+      "preview_url": "https://docs.google.com/document/d/15tLCV3csvjHbKb16DVk-mfUmFry_Rlwo-2uG6KNGsfw/preview",
+      "verified_on": "2026-12-07",
+      "verification": {
+        "client": "wafer 0.7.21 AsyncSession (no retries, rotations or redirects)",
+        "cookies": false,
+        "custom_user_agent": false,
+        "browser_impersonation": true,
+        "query": "site:reddit.com mechanical keyboard recommendations",
+        "requested_count": 10,
+        "page_1_http_status": 200,
+        "page_1_results": 10,
+        "page_2_http_status": 200,
+        "page_2_results": 10,
+        "url_overlap": 0,
+        "public_preview_http_status": 200
+      }
+    },
+    {
+      "id": "15UwgLbEyZyXXxVtsThcSuPiJru4CuqU9p3ttZSfTaY4",
+      "title": "Kubernetes sig-cloud-provider meeting notes and agenda",
+      "source_url": "https://github.com/kubernetes/community/blob/master/sig-cloud-provider/README.md",
+      "preview_url": "https://docs.google.com/document/d/15UwgLbEyZyXXxVtsThcSuPiJru4CuqU9p3ttZSfTaY4/preview",
+      "verified_on": "2026-12-07",
+      "verification": {
+        "client": "wafer 0.7.21 AsyncSession (no retries, rotations or redirects)",
+        "cookies": false,
+        "custom_user_agent": false,
+        "browser_impersonation": true,
+        "query": "site:reddit.com mechanical keyboard recommendations",
+        "requested_count": 10,
+        "page_1_http_status": 200,
+        "page_1_results": 10,
+        "page_2_http_status": 200,
+        "page_2_results": 10,
+        "url_overlap": 0,
+        "public_preview_http_status": 200
+      }
+    },
+    {
+      "id": "1gUq424F658_TxXWmhbcJbFkROWucrqSEjrFFl9Fcvuw",
+      "title": "Kubernetes sig-network meeting notes and agenda",
+      "source_url": "https://github.com/kubernetes/community/blob/master/sig-network/README.md",
+      "preview_url": "https://docs.google.com/document/d/1gUq424F658_TxXWmhbcJbFkROWucrqSEjrFFl9Fcvuw/preview",
+      "verified_on": "2026-12-07",
+      "verification": {
+        "client": "wafer 0.7.21 AsyncSession (no retries, rotations or redirects)",
+        "cookies": false,
+        "custom_user_agent": false,
+        "browser_impersonation": true,
+        "query": "site:reddit.com mechanical keyboard recommendations",
+        "requested_count": 10,
+        "page_1_http_status": 200,
+        "page_1_results": 10,
+        "page_2_http_status": 200,
+        "page_2_results": 10,
+        "url_overlap": 0,
+        "public_preview_http_status": 200
+      }
+    },
+    {
+      "id": "1iW-kqcX-IhzVGFrRKTSPGBPOc-0aUvygOVoJ5ETfEZU",
+      "title": "Kubernetes sig-cluster-lifecycle meeting notes and agenda",
+      "source_url": "https://github.com/kubernetes/community/blob/master/sig-cluster-lifecycle/README.md",
+      "preview_url": "https://docs.google.com/document/d/1iW-kqcX-IhzVGFrRKTSPGBPOc-0aUvygOVoJ5ETfEZU/preview",
+      "verified_on": "2026-12-07",
+      "verification": {
+        "client": "wafer 0.7.21 AsyncSession (no retries, rotations or redirects)",
+        "cookies": false,
+        "custom_user_agent": false,
+        "browser_impersonation": true,
+        "query": "site:reddit.com mechanical keyboard recommendations",
+        "requested_count": 10,
+        "page_1_http_status": 200,
+        "page_1_results": 10,
+        "page_2_http_status": 200,
+        "page_2_results": 10,
+        "url_overlap": 0,
+        "public_preview_http_status": 200
+      }
+    },
+    {
+      "id": "1pe_0aOsI35BEsQJ-FhFH9Z_pWQcU2uqwAnOx2NIx6OY",
+      "title": "Kubernetes sig-network meeting notes and agenda",
+      "source_url": "https://github.com/kubernetes/community/blob/master/sig-network/README.md",
+      "preview_url": "https://docs.google.com/document/d/1pe_0aOsI35BEsQJ-FhFH9Z_pWQcU2uqwAnOx2NIx6OY/preview",
+      "verified_on": "2026-12-07",
+      "verification": {
+        "client": "wafer 0.7.21 AsyncSession (no retries, rotations or redirects)",
+        "cookies": false,
+        "custom_user_agent": false,
+        "browser_impersonation": true,
+        "query": "site:reddit.com mechanical keyboard recommendations",
+        "requested_count": 10,
+        "page_1_http_status": 200,
+        "page_1_results": 10,
+        "page_2_http_status": 200,
+        "page_2_results": 10,
+        "url_overlap": 0,
+        "public_preview_http_status": 200
+      }
+    },
+    {
+      "id": "1SpxvmOgHDhnA72Z0lbhBffrfe9inQxZkU9xqlafOW9k",
+      "title": "Kubernetes sig-cloud-provider meeting notes and agenda",
+      "source_url": "https://github.com/kubernetes/community/blob/master/sig-cloud-provider/README.md",
+      "preview_url": "https://docs.google.com/document/d/1SpxvmOgHDhnA72Z0lbhBffrfe9inQxZkU9xqlafOW9k/preview",
+      "verified_on": "2026-12-07",
+      "verification": {
+        "client": "wafer 0.7.21 AsyncSession (no retries, rotations or redirects)",
+        "cookies": false,
+        "custom_user_agent": false,
+        "browser_impersonation": true,
+        "query": "site:reddit.com mechanical keyboard recommendations",
+        "requested_count": 10,
+        "page_1_http_status": 200,
+        "page_1_results": 10,
+        "page_2_http_status": 200,
+        "page_2_results": 10,
+        "url_overlap": 0,
+        "public_preview_http_status": 200
+      }
+    },
+    {
+      "id": "1XSPdK4L3zkAFhAZ3hBQJr2k7JX9CpGD7NeQfujM1PT4",
+      "title": "Kubernetes wg-workload-aware-scheduling meeting notes and agenda",
+      "source_url": "https://github.com/kubernetes/community/blob/master/wg-workload-aware-scheduling/README.md",
+      "preview_url": "https://docs.google.com/document/d/1XSPdK4L3zkAFhAZ3hBQJr2k7JX9CpGD7NeQfujM1PT4/preview",
+      "verified_on": "2026-12-07",
+      "verification": {
+        "client": "wafer 0.7.21 AsyncSession (no retries, rotations or redirects)",
+        "cookies": false,
+        "custom_user_agent": false,
+        "browser_impersonation": true,
+        "query": "site:reddit.com mechanical keyboard recommendations",
+        "requested_count": 10,
+        "page_1_http_status": 200,
+        "page_1_results": 10,
+        "page_2_http_status": 200,
+        "page_2_results": 10,
+        "url_overlap": 0,
+        "public_preview_http_status": 200
+      }
+    },
+    {
+      "id": "1aCcqSDBuXQ2gTbBg6QuGvLxCmzlSrAbTfflCTmo-960",
+      "title": "Kubernetes sig-windows meeting notes and agenda",
+      "source_url": "https://github.com/kubernetes/community/blob/master/sig-windows/README.md",
+      "preview_url": "https://docs.google.com/document/d/1aCcqSDBuXQ2gTbBg6QuGvLxCmzlSrAbTfflCTmo-960/preview",
+      "verified_on": "2026-12-08",
+      "verification": {
+        "client": "wafer 0.7.22 AsyncSession (no retries, rotations or redirects)",
+        "cookies": false,
+        "custom_user_agent": false,
+        "browser_impersonation": true,
+        "query": "site:reddit.com mechanical keyboard recommendations",
+        "requested_count": 10,
+        "page_1_http_status": 200,
+        "page_1_results": 10,
+        "page_2_http_status": 200,
+        "page_2_results": 10,
+        "url_overlap": 2,
+        "public_preview_http_status": 200
+      }
+    },
+    {
+      "id": "1eg-YjOHaQ7UD28htdNxBR3zufebozXKyI28cl2E11tU",
+      "title": "Kubernetes sig-network meeting notes and agenda",
+      "source_url": "https://github.com/kubernetes/community/blob/master/sig-network/README.md",
+      "preview_url": "https://docs.google.com/document/d/1eg-YjOHaQ7UD28htdNxBR3zufebozXKyI28cl2E11tU/preview",
+      "verified_on": "2026-12-08",
+      "verification": {
+        "client": "wafer 0.7.22 AsyncSession (no retries, rotations or redirects)",
+        "cookies": false,
+        "custom_user_agent": false,
+        "browser_impersonation": true,
+        "query": "site:reddit.com mechanical keyboard recommendations",
+        "requested_count": 10,
+        "page_1_http_status": 200,
+        "page_1_results": 10,
+        "page_2_http_status": 200,
+        "page_2_results": 10,
+        "url_overlap": 1,
+        "public_preview_http_status": 200
+      }
+    },
+    {
+      "id": "1ey4zTTRvtCVJJP2vjF95VjG-sAKlNTcqB2HdmC18Lfc",
+      "title": "Kubernetes wg-etcd-operator meeting notes and agenda",
+      "source_url": "https://github.com/kubernetes/community/blob/master/wg-etcd-operator/README.md",
+      "preview_url": "https://docs.google.com/document/d/1ey4zTTRvtCVJJP2vjF95VjG-sAKlNTcqB2HdmC18Lfc/preview",
+      "verified_on": "2026-12-08",
+      "verification": {
+        "client": "wafer 0.7.22 AsyncSession (no retries, rotations or redirects)",
+        "cookies": false,
+        "custom_user_agent": false,
+        "browser_impersonation": true,
+        "query": "site:reddit.com mechanical keyboard recommendations",
+        "requested_count": 10,
+        "page_1_http_status": 200,
+        "page_1_results": 10,
+        "page_2_http_status": 200,
+        "page_2_results": 10,
+        "url_overlap": 2,
+        "public_preview_http_status": 200
+      }
+    },
+    {
+      "id": "1NwO1AN8Ea2zlK8uAdaDAKf1-LZDAFvSewIfrKqfl5No",
+      "title": "Kubernetes sig-docs meeting notes and agenda",
+      "source_url": "https://github.com/kubernetes/community/blob/master/sig-docs/README.md",
+      "preview_url": "https://docs.google.com/document/d/1NwO1AN8Ea2zlK8uAdaDAKf1-LZDAFvSewIfrKqfl5No/preview",
+      "verified_on": "2026-12-08",
+      "verification": {
+        "client": "wafer 0.7.22 AsyncSession (no retries, rotations or redirects)",
+        "cookies": false,
+        "custom_user_agent": false,
+        "browser_impersonation": true,
+        "query": "site:reddit.com mechanical keyboard recommendations",
+        "requested_count": 10,
+        "page_1_http_status": 200,
+        "page_1_results": 10,
+        "page_2_http_status": 200,
+        "page_2_results": 10,
+        "url_overlap": 1,
+        "public_preview_http_status": 200
+      }
+    },
+    {
+      "id": "1W31nXh9RYAb_VaYkwuPLd1hFxuRX3iU0DmaQ4lkCsX8",
+      "title": "Kubernetes sig-architecture meeting notes and agenda",
+      "source_url": "https://github.com/kubernetes/community/blob/master/sig-architecture/README.md",
+      "preview_url": "https://docs.google.com/document/d/1W31nXh9RYAb_VaYkwuPLd1hFxuRX3iU0DmaQ4lkCsX8/preview",
+      "verified_on": "2026-12-08",
+      "verification": {
+        "client": "wafer 0.7.22 AsyncSession (no retries, rotations or redirects)",
+        "cookies": false,
+        "custom_user_agent": false,
+        "browser_impersonation": true,
+        "query": "site:reddit.com mechanical keyboard recommendations",
+        "requested_count": 10,
+        "page_1_http_status": 200,
+        "page_1_results": 10,
+        "page_2_http_status": 200,
+        "page_2_results": 10,
+        "url_overlap": 0,
+        "public_preview_http_status": 200
+      }
+    },
+    {
+      "id": "1yHbW0hxHehQzdaL7AWSl81OW4f2OcBoskXTbezx92-U",
+      "title": "Kubernetes wg-data-protection meeting notes and agenda",
+      "source_url": "https://github.com/kubernetes/community/blob/master/wg-data-protection/README.md",
+      "preview_url": "https://docs.google.com/document/d/1yHbW0hxHehQzdaL7AWSl81OW4f2OcBoskXTbezx92-U/preview",
+      "verified_on": "2026-12-08",
+      "verification": {
+        "client": "wafer 0.7.22 AsyncSession (no retries, rotations or redirects)",
+        "cookies": false,
+        "custom_user_agent": false,
+        "browser_impersonation": true,
         "query": "site:reddit.com mechanical keyboard recommendations",
         "requested_count": 10,
         "page_1_http_status": 200,
@@ -66,5 +654,12 @@
         "public_preview_http_status": 200
       }
     }
-  ]
+  ],
+  "retry_candidates": {
+    "note": "Answered HTTP 500 three times in a row on 2026-12-08 (and on both probes 2026-12-07); not verified, so not in the pool. Retry them before adding.",
+    "ids": [
+      "1K3vjCZ9C3LwYrOJOhztQtFuDQCe-urv-ewx1bI8IPVQ",
+      "1o9w0rlwo1lKO2zcfX7Kp8E7sIt1L-Z8frScLj30kpRw"
+    ]
+  }
 }

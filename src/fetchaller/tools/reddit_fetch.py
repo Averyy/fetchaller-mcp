@@ -1516,6 +1516,14 @@ async def _fetch_reddit_html(
         return {"error": "Request timed out."}
     except wafer.ResponseTooLarge:
         return {"error": "Reddit response too large (exceeds 50MB limit)."}
+    except wafer.RateLimited as exc:
+        # A raised 429 sets the same backoff as a returned one.
+        applied_delay = 60.0 if exc.retry_after is None else exc.retry_after
+        if queue is not None:
+            queue.set_backoff(429, retry_after=exc.retry_after)
+        else:
+            reddit_limiter.defer(applied_delay)
+        return {"error": f"Rate limited by Reddit. Retry after {applied_delay:g}s."}
     except Exception:
         return {"error": "New Reddit HTML fetch failed."}
 
@@ -1653,6 +1661,13 @@ async def _post_wiki_page_revisions(
         return {"error": "Request timed out."}
     except wafer.ResponseTooLarge:
         return {"error": "Reddit wiki page index response too large."}
+    except wafer.RateLimited as exc:
+        applied_delay = 60.0 if exc.retry_after is None else exc.retry_after
+        if queue is not None:
+            queue.set_backoff(429, retry_after=exc.retry_after)
+        else:
+            reddit_limiter.defer(applied_delay)
+        return {"error": f"Rate limited by Reddit. Retry after {applied_delay:g}s."}
     except Exception:
         return {"error": "Reddit anonymous wiki page index fetch failed."}
 

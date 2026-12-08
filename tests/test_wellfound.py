@@ -284,3 +284,13 @@ class TestWaferErrorTyped:
                    side_effect=wafer.WaferTimeout("https://wellfound.com/", 90)):
             out = await get_wellfound("https://wellfound.com/company/foo")
         assert "timed out" in out["error"].lower()
+
+    async def test_raised_rate_limit_is_named_not_generic(self):
+        import wafer
+
+        from fetchaller.wellfound.page import get_wellfound
+        with patch("fetchaller.wellfound.page.api.fetch_html", new_callable=AsyncMock,
+                   side_effect=wafer.RateLimited("https://wellfound.com/", retry_after=45.0)):
+            out = await get_wellfound("https://wellfound.com/company/foo")
+        assert "rate limited" in out["error"].lower() and "45" in out["error"]
+        assert "timed out" not in out["error"].lower()

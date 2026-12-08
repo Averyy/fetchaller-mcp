@@ -29,6 +29,10 @@ _MAX_RESULT_URL_CHARS = 8192
 _MAX_RESULT_SNIPPET_CHARS = 1000
 _MAX_RESULTS_OUTPUT_CHARS = 240_000
 _cache: dict[tuple[str, int, str], tuple[dict, float]] = {}
+# URLs each provider has shown for a query, through each page (cumulative), so a
+# later page can drop what the engine repeats: Google's page 2 often repeats one
+# or two page-1 results (2026-12-08, every document tested).
+_shown: dict[tuple[str, str, int], tuple[frozenset[str], float]] = {}
 _sessions: dict[str, object] = {}
 _session_solvers: dict[str, object] = {}
 _session_lock = asyncio.Lock()
@@ -236,7 +240,34 @@ async def _run_engine(
         return [], _safe_error(error)
 
 
-def _render(query: str, page: int, provider: str, outcomes: dict) -> dict:
+def _drop_earlier_page_repeats(query: str, page: int, outcomes: dict) -> list[str]:
+    """Drop results an earlier page of the same query and provider showed; say so.
+
+    Only while that page is remembered (``_CACHE_TTL``): a page asked for cold
+    has nothing to compare with and is left as the engine sent it.
+    """
+    now = time_module.monotonic()
+    for key, (_, saved) in list(_shown.items()):
+        if now - saved >= _CACHE_TTL:
+            del _shown[key]
+    notices = []
+    for name, (results, error) in list(outcomes.items()):
+        if error is not None or not results:
+            continue
+        earlier = _shown[(query, name, page - 1)][0] if (query, name, page - 1) in _shown else frozenset()
+        kept = [result for result in results if _dedup_key(result.url) not in earlier]
+        if dropped := len(results) - len(kept):
+            outcomes[name] = (kept, error)
+            notices.append(
+                f"{name}: dropped {dropped} result{'s' if dropped != 1 else ''} an earlier page already showed."
+            )
+        if len(_shown) >= _CACHE_MAX_SIZE:
+            del _shown[min(_shown, key=lambda key: _shown[key][1])]
+        _shown[(query, name, page)] = (earlier | {_dedup_key(result.url) for result in kept}, now)
+    return notices
+
+
+def _render(query: str, page: int, provider: str, outcomes: dict, notices: list[str] | None = None) -> dict:
     merged = []
     seen = set()
     columns = []
@@ -271,7 +302,7 @@ def _render(query: str, page: int, provider: str, outcomes: dict) -> dict:
                     )
                 )
     summary = f"Search: {json.dumps(query, ensure_ascii=False)} | requested: {provider} | page {page} | {' | '.join(columns)} | {len(merged)} total"
-    notices = []
+    notices = list(notices or ())
     if "ddg" in outcomes and page > MAX_DDG_PAGE:
         notices.append(f"DuckDuckGo supports pages 1-{MAX_DDG_PAGE}; skipped page {page}.")
     if provider == "google" and len(outcomes) > 1:
@@ -346,7 +377,8 @@ async def search(query: str, page: int = 1, provider: str = "google", *, browser
                 outcomes[name] = ([], _safe_error(error))
             if outcomes[name][1] is None:
                 break  # An honest zero answers the query and does not trigger fallback.
-    result = _render(query, page, provider, outcomes)
+    repeats = _drop_earlier_page_repeats(query, page, outcomes)
+    result = _render(query, page, provider, outcomes, repeats)
     _log(
         f"search query_len={len(query)} provider={provider} "
         + " ".join(f"{name}={len(rows)} failed={error is not None}" for name, (rows, error) in outcomes.items())

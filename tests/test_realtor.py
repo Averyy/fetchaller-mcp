@@ -336,6 +336,14 @@ class TestWaferErrorTyped:
         out = _wafer_error(wafer.WaferTimeout("https://www.realtor.ca/", 60))
         assert "timed out" in out["error"].lower()
 
+    def test_raised_rate_limit_is_named_not_a_timeout(self):
+        import wafer
+
+        from fetchaller.realtor.search import _wafer_error
+        out = _wafer_error(wafer.RateLimited("https://www.realtor.ca/", retry_after=30.0))
+        assert "rate limited" in out["error"].lower() and "30" in out["error"]
+        assert "timed out" not in out["error"].lower()
+
 
 class TestOriginClearance:
     """api2 is only reachable after www.realtor.ca has been loaded on the jar.

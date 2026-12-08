@@ -451,3 +451,11 @@ class TestConnectionFailureMessages:
 
     def test_empty_reason_still_says_something(self):
         assert self._d("") .startswith("Connection error:")
+
+
+def test_describe_connection_failure_passes_a_certificate_mismatch_reason_through():
+    from fetchaller.content.connection_errors import describe_connection_failure
+
+    out = describe_connection_failure("the server's certificate does not cover shop.example.org")
+    assert "certificate does not cover shop.example.org" in out
+    assert out.startswith("Connection error:")

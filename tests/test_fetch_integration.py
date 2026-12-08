@@ -3179,3 +3179,34 @@ async def test_a_reddit_timeout_names_the_shared_budget():
 
     assert "10 a minute" in reddit["error"]
     assert "slow servers" in other["error"]
+
+
+class TestWafer0721Behaviours:
+    @_PATCH_SSRF
+    async def test_raised_rate_limit_names_the_wait(self, _mock_ssrf):
+        import wafer
+
+        from fetchaller.tools.fetch import fetch_url
+
+        session = MockWaferSession()
+        session.get = AsyncMock(side_effect=wafer.RateLimited("https://api.example.com/x", retry_after=90.0))
+        with _patch_wafer(session):
+            result = await fetch_url("https://api.example.com/x")
+        assert "Rate limited (HTTP 429)" in result["error"] and "90" in result["error"]
+        assert "timed out" not in result["error"]
+
+    @_PATCH_SSRF
+    async def test_certificate_mismatch_reason_is_passed_through(self, _mock_ssrf):
+        import wafer
+
+        from fetchaller.tools.fetch import fetch_url
+
+        session = MockWaferSession()
+        session.get = AsyncMock(
+            side_effect=wafer.ConnectionFailed(
+                "https://example.com/", "the server's certificate does not cover example.com"
+            )
+        )
+        with _patch_wafer(session):
+            result = await fetch_url("https://example.com/")
+        assert "certificate does not cover example.com" in result["error"]

@@ -525,6 +525,15 @@ class TestGetListing:
             assert "timed out" in result["error"].lower()
 
     @pytest.mark.asyncio
+    async def test_raised_rate_limit_is_named_not_generic(self):
+        from wafer import RateLimited
+
+        with _mock_session_error(RateLimited("https://www.kijiji.ca/", retry_after=40.0)):
+            _reset_limiter()
+            result = await get_listing("https://www.kijiji.ca/v-cars-trucks/city/slug/1234567890")
+            assert "rate limited" in result["error"].lower() and "40" in result["error"]
+
+    @pytest.mark.asyncio
     async def test_listing_missing_id_returns_error(self):
         result = await get_listing("https://www.kijiji.ca/v-cars-trucks/city/slug/abc")
         assert "error" in result

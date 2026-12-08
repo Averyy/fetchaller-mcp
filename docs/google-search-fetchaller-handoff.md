@@ -44,24 +44,43 @@ pool. Do not include rejected candidates merely because their preview loads.
 
 ## Verified active pool
 
-```json
-[
-  "1RvhQAEIrVLHbyNnuaT99-6u9ZUMp7BfkPupT2LAZK7w",
-  "10QkXwiZfBL7wBKHHFslooXvGDKHA75jkkgiIXuKFryM",
-  "1HtTI0rJEGP_MSf6eO87aCmx_tzpovPAAg7U2Zxwm8FE"
-]
-```
+31 documents; the IDs are in [google-search-document-pool.json](google-search-document-pool.json), which is the source of truth.
 
 | Document | ID | Verified results |
 |---|---|---|
-| Kubernetes SIG Autoscaling Agenda | `1RvhQAEIrVLHbyNnuaT99-6u9ZUMp7BfkPupT2LAZK7w` | 10 + 10, zero overlap |
-| SIG Arch - Production Readiness Agenda and Notes | `10QkXwiZfBL7wBKHHFslooXvGDKHA75jkkgiIXuKFryM` | 10 + 10, zero overlap |
-| Kube SIG Arch: Code Organization | `1HtTI0rJEGP_MSf6eO87aCmx_tzpovPAAg7U2Zxwm8FE` | 10 + 10, zero overlap |
+| Kube SIG Arch: Code Organization | `1HtTI0rJEGP_MSf6eO87aCmx_tzpovPAAg7U2Zxwm8FE` | 10 + 10, zero overlap (2026-10-25) |
+| Kubernetes SIG Autoscaling Agenda | `1RvhQAEIrVLHbyNnuaT99-6u9ZUMp7BfkPupT2LAZK7w` | 10 + 10, zero overlap (2026-10-25) |
+| SIG Arch - Production Readiness Agenda and Notes | `10QkXwiZfBL7wBKHHFslooXvGDKHA75jkkgiIXuKFryM` | 10 + 10, zero overlap (2026-10-25) |
+| Kubernetes SIG Cluster Lifecycle subproject meeting notes and agenda | `1-X4TQBLrGrVhUMTZokwaMil94aA-gXqdJj4Sp3Asdps` | 10 + 10, zero overlap (2026-12-07) |
+| Kubernetes SIG Scheduling meeting notes and agenda | `13mwye7nvrmV11q9_Eg77z-1w3X7Q1GTbslpml4J7F3A` | 10 + 10, zero overlap (2026-12-07) |
+| Kubernetes SIG Autoscaling subproject meeting notes and agenda | `18BT0AIMugpNpiSPJNlcAL2rv69yAE6Z06gUVj7v_clg` | 10 + 10, zero overlap (2026-12-07) |
+| Kubernetes SIG Network meeting notes and agenda | `1AtWQy2fNa4qXRag9cCp5_HsefD7bxKe3ea2RPn8jnSs` | 10 + 10, zero overlap (2026-12-07) |
+| Kubernetes SIG Network subproject meeting notes and agenda | `1bEA0F8WddLMnQp7zUfr1rZOwRqX6g2y4kcylEcGATHo` | 10 + 10, zero overlap (2026-12-07) |
+| Kubernetes SIG Network subproject meeting notes and agenda | `1DKlpcV6DAW0DsBrzh-OLkZvJQmABCVfRIRWBWjc4zOs` | 10 + 10, zero overlap (2026-12-07) |
+| Kubernetes sig-scalability meeting notes and agenda | `1_mqv_T7i5k7_HgcQihEuFdq7ZCIf3AAGyAo9axzdAGI` | 10 + 10, zero overlap (2026-12-07) |
+| Kubernetes wg-workload-conformance meeting notes and agenda | `16GPnmukPqbTkauWb3CtXzA3aEDUXoVKY34gA41YQmPk` | 10 + 10, zero overlap (2026-12-07) |
+| Kubernetes sig-etcd meeting notes and agenda | `16XEGyPBisZvmmoIHSZzv__LoyOeluC5a4x353CX0SIM` | 10 + 10, zero overlap (2026-12-07) |
+| Kubernetes sig-security meeting notes and agenda | `1GgmmNYN88IZ2v2NBiO3gdU8Riomm0upge_XNVxEYXp0` | 10 + 10, zero overlap (2026-12-07) |
+| Kubernetes sig-storage meeting notes and agenda | `1n-dXXvCbHsPfO1yrKwT1qoC80KhsxHYKbRdChdzqeXY` | 10 + 10, zero overlap (2026-12-07) |
+| Kubernetes sig-cloud-provider meeting notes and agenda | `1OZE-ub-v6B8y-GuaWejL-vU_f9jsjBbrim4LtTfxssw` | 10 + 10, zero overlap (2026-12-07) |
+| Kubernetes sig-auth meeting notes and agenda | `1q74nboAg0GSPcom3kLWCIoWg43Qg3mr306KNL58f2hg` | 10 + 10, zero overlap (2026-12-07) |
+| Kubernetes wg-device-management meeting notes and agenda | `1qxI87VqGtgN7EAJlqVfxx86HGKEAc2A3SKru8nJHNkQ` | 10 + 10, zero overlap (2026-12-07) |
+| Kubernetes wg-checkpoint-restore meeting notes and agenda | `1ZMtHBibXfTw4cQerM4O4DJonzVs3W7Hp2K5ml6pTufs` | 10 + 10, zero overlap (2026-12-07) |
+| Kubernetes wg-data-protection meeting notes and agenda | `15tLCV3csvjHbKb16DVk-mfUmFry_Rlwo-2uG6KNGsfw` | 10 + 10, zero overlap (2026-12-07) |
+| Kubernetes sig-cloud-provider meeting notes and agenda | `15UwgLbEyZyXXxVtsThcSuPiJru4CuqU9p3ttZSfTaY4` | 10 + 10, zero overlap (2026-12-07) |
+| Kubernetes sig-network meeting notes and agenda | `1gUq424F658_TxXWmhbcJbFkROWucrqSEjrFFl9Fcvuw` | 10 + 10, zero overlap (2026-12-07) |
+| Kubernetes sig-cluster-lifecycle meeting notes and agenda | `1iW-kqcX-IhzVGFrRKTSPGBPOc-0aUvygOVoJ5ETfEZU` | 10 + 10, zero overlap (2026-12-07) |
+| Kubernetes sig-network meeting notes and agenda | `1pe_0aOsI35BEsQJ-FhFH9Z_pWQcU2uqwAnOx2NIx6OY` | 10 + 10, zero overlap (2026-12-07) |
+| Kubernetes sig-cloud-provider meeting notes and agenda | `1SpxvmOgHDhnA72Z0lbhBffrfe9inQxZkU9xqlafOW9k` | 10 + 10, zero overlap (2026-12-07) |
+| Kubernetes wg-workload-aware-scheduling meeting notes and agenda | `1XSPdK4L3zkAFhAZ3hBQJr2k7JX9CpGD7NeQfujM1PT4` | 10 + 10, zero overlap (2026-12-07) |
+| Kubernetes sig-windows meeting notes and agenda | `1aCcqSDBuXQ2gTbBg6QuGvLxCmzlSrAbTfflCTmo-960` | 10 + 10, overlap 2 (2026-12-08) |
+| Kubernetes sig-network meeting notes and agenda | `1eg-YjOHaQ7UD28htdNxBR3zufebozXKyI28cl2E11tU` | 10 + 10, overlap 1 (2026-12-08) |
+| Kubernetes wg-etcd-operator meeting notes and agenda | `1ey4zTTRvtCVJJP2vjF95VjG-sAKlNTcqB2HdmC18Lfc` | 10 + 10, overlap 2 (2026-12-08) |
+| Kubernetes sig-docs meeting notes and agenda | `1NwO1AN8Ea2zlK8uAdaDAKf1-LZDAFvSewIfrKqfl5No` | 10 + 10, overlap 1 (2026-12-08) |
+| Kubernetes sig-architecture meeting notes and agenda | `1W31nXh9RYAb_VaYkwuPLd1hFxuRX3iU0DmaQ4lkCsX8` | 10 + 10, zero overlap (2026-12-08) |
+| Kubernetes wg-data-protection meeting notes and agenda | `1yHbW0hxHehQzdaL7AWSl81OW4f2OcBoskXTbezx92-U` | 10 + 10, zero overlap (2026-12-08) |
 
-All three are publicly linked by the official Kubernetes community repository.
-Their preview pages returned 200, and each search endpoint returned pages 1 and
-2 through stock curl with no cookies or impersonation. Their account ownership
-was not established; do not describe them as Google-owned.
+All are publicly linked by the official Kubernetes community repository (SIG, WG and committee READMEs); their previews returned 200. Google answers HTTP 500 (`["er",...,500,...,13]`) to 20-30% of requests whatever the query, session or headers; failures sometimes cluster on one document, and the same request usually passes on another (2026-12-08). It is the same generic INTERNAL (13) error an unknown request type gets. The current Docs client sends only type 2 (dictionary) and never retries that call: nothing in Docs uses web search (type 1), so expect it to stay unreliable. Never remove a document for a 5xx; the client rests it 60 seconds and retries on another. Candidates that answered 500 while being verified are kept under `retry_candidates` to retry later. A 401 (not anonymously searchable) or 410 (deleted) is a reason to leave a candidate out. Overlap is not: on 2026-12-08 Google repeated one or two page-1 results on page 2 for pool documents too, so it is Google's ranking moving between requests, not the document. A larger pool adds resilience, not throughput: every document shares one lock and six-second pacing.
 
 ## Request format
 
@@ -94,7 +113,7 @@ Minimal reproduction, using the verified Kubernetes SIG Autoscaling document:
 ```sh
 curl -q --silent --show-error --max-time 30 --max-redirs 0 \
   --data-urlencode 'request=["documentsuggest.search.search_request","site:reddit.com mechanical keyboard recommendations",[10,"CAA="],["en","en"],1]' \
-  'https://docs.google.com/document/d/1RvhQAEIrVLHbyNnuaT99-6u9ZUMp7BfkPupT2LAZK7w/explore/search'
+  'https://docs.google.com/document/d/10QkXwiZfBL7wBKHHFslooXvGDKHA75jkkgiIXuKFryM/explore/search'
 ```
 
 Do not add `--location`: redirects must not be followed. `-q` prevents curl from
@@ -190,7 +209,8 @@ Retry the **same query and cursor** when changing documents.
 | 401 / 403 / 404 | Mark that document unavailable for a cooldown; try the next configured ID within a small bounded budget |
 | Any redirect | Do not follow it; record failure and its destination host/path |
 | 429 | Honor `Retry-After` and the existing Google-wide backoff; do not cycle document IDs to evade throttling |
-| 5xx / timeout | Use bounded transient retries/backoff, then report Google unavailable |
+| Timeout | One retry on the same document with a fresh session, then report Google unavailable |
+| 5xx | Rest the document 60 seconds and retry on another document (a rested one only when none is free), up to five attempts in all and only while the 45-second search deadline allows, then report Google unavailable |
 | HTML or unexpected response structure | Report a provider/protocol error; retain useful diagnostics without logging cookies |
 
 Apply the request budget and rate limit across **all** document IDs. Do not

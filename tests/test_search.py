@@ -626,6 +626,7 @@ class TestDedupKey:
 @pytest.fixture
 def google_state(monkeypatch):
     google._document_unavailable.clear()
+    google._document_resting.clear()
     google._cursors.clear()
     monkeypatch.setattr(google, "_last_request", 0)
     monkeypatch.setattr(google, "_backoff_until", 0)
@@ -635,6 +636,7 @@ def google_state(monkeypatch):
     monkeypatch.delenv("FETCHALLER_GOOGLE_DOCUMENT_IDS", raising=False)
     yield
     google._document_unavailable.clear()
+    google._document_resting.clear()
     google._cursors.clear()
 
 
@@ -734,7 +736,10 @@ class TestGoogleDocs:
         assert "WARNING" in log and "cooling down and skipping" in log
         assert "secret=ignored" not in log
 
-    async def test_all_documents_unavailable_is_bounded(self, google_state):
+    async def test_all_documents_unavailable_is_bounded(self, google_state, monkeypatch):
+        # A pool exactly as large as the request budget, so one search cools every ID down.
+        three = [f"{'a' * 40}{n}" for n in range(3)]
+        monkeypatch.setenv("FETCHALLER_GOOGLE_DOCUMENT_IDS", json.dumps(three))
         session = SimpleNamespace(post=AsyncMock(return_value=captured_response(status=403)))
         result = await google.search_google(session, "query")
         assert result[2] == "Google document unavailable (HTTP 403)"
@@ -752,12 +757,87 @@ class TestGoogleDocs:
         assert second[1] and "backoff" in second[2]
         assert session.post.await_count == 1
 
-    @pytest.mark.parametrize("failure", [captured_response(status=503), TimeoutError("deadline")])
-    async def test_transient_failure_retries_once_same_document(self, google_state, failure):
-        session = SimpleNamespace(post=AsyncMock(side_effect=[failure, captured_response()]))
+    async def test_timeout_retries_once_same_document(self, google_state):
+        session = SimpleNamespace(post=AsyncMock(side_effect=[TimeoutError("deadline"), captured_response()]))
         result = await google.search_google(session, "query")
         assert len(result[0]) == 10 and result[2] is None
         assert session.post.call_args_list[0] == session.post.call_args_list[1]
+
+    @pytest.mark.parametrize("status", [500, 503])
+    async def test_server_errors_retry_on_other_documents(self, google_state, status):
+        # Google answers ["er",...,500,...,13] to 20-30% of requests, whatever
+        # the document or query; the same request usually passes next time.
+        session = SimpleNamespace(
+            post=AsyncMock(
+                side_effect=[captured_response(status=status), captured_response(status=status), captured_response()]
+            )
+        )
+        result = await google.search_google(session, "query")
+        assert len(result[0]) == 10 and result[2] is None
+        calls = session.post.call_args_list
+        assert len({call.args[0] for call in calls}) == 3
+        assert calls[0].kwargs["form"] == calls[1].kwargs["form"] == calls[2].kwargs["form"]
+        failed = calls[0].args[0].split("/d/")[1].split("/")[0]
+        assert google._document_resting[failed] > google.time.monotonic()
+
+    async def test_server_errors_are_bounded_by_the_request_budget(self, google_state):
+        session = SimpleNamespace(post=AsyncMock(return_value=captured_response(status=500)))
+        result = await google.search_google(session, "query")
+        assert result[2] == "Google HTTP 500"
+        assert session.post.await_count == 5
+
+    async def test_timeout_then_server_error_uses_the_whole_budget(self, google_state):
+        session = SimpleNamespace(
+            post=AsyncMock(side_effect=[TimeoutError("deadline"), captured_response(status=500), captured_response()])
+        )
+        result = await google.search_google(session, "query")
+        assert len(result[0]) == 10 and result[2] is None
+        assert session.post.await_count == 3
+
+    async def test_transport_failure_is_retried_only_once(self, google_state):
+        session = SimpleNamespace(
+            post=AsyncMock(
+                side_effect=[captured_response(status=500), TimeoutError("deadline"), TimeoutError("deadline")]
+            )
+        )
+        result = await google.search_google(session, "query")
+        assert result[2] == "Google request failed (TimeoutError)"
+        assert session.post.await_count == 3
+        session = SimpleNamespace(post=AsyncMock(side_effect=[TimeoutError("deadline")] * 3))
+        await google.search_google(session, "other query")
+        assert session.post.await_count == 2
+
+    @pytest.mark.parametrize(("answer_takes", "posts"), [(40.0, 1), (30.0, 2)])
+    async def test_no_retry_starts_past_the_search_deadline(self, google_state, monkeypatch, answer_takes, posts):
+        clock = [1000.0]
+        monkeypatch.setattr(google.time, "monotonic", lambda: clock[0])
+
+        async def slow_500(*args, **kwargs):
+            clock[0] += answer_takes
+            return captured_response(status=500)
+
+        session = SimpleNamespace(post=AsyncMock(side_effect=slow_500))
+        result = await google.search_google(session, "query")
+        assert result[2] == "Google HTTP 500"
+        assert session.post.await_count == posts
+
+    @pytest.mark.parametrize(("queued", "posts"), [(36.0, 0), (34.0, 1)])
+    async def test_time_queued_for_the_lock_counts_against_the_deadline(
+        self, google_state, monkeypatch, queued, posts
+    ):
+        clock = [1000.0]
+        monkeypatch.setattr(google.time, "monotonic", lambda: clock[0])
+        monkeypatch.setattr(google, "_lock", asyncio.Lock())
+        session = SimpleNamespace(post=AsyncMock(return_value=captured_response()))
+        await google._lock.acquire()
+        search = asyncio.create_task(google.search_google(session, "query"))
+        await asyncio.sleep(0)
+        clock[0] += queued  # Another search held the lock this long.
+        google._lock.release()
+        result = await search
+        assert session.post.await_count == posts
+        if not posts:
+            assert result[2] == "Google queue: no time left for a request"
 
     async def test_protocol_failure_does_not_rotate(self, google_state):
         response = captured_response()
@@ -788,6 +868,7 @@ class TestGoogleDocs:
 @pytest.fixture
 def search_state():
     _cache.clear()
+    search_mod._shown.clear()
     search_mod._sessions.clear()
     search_mod._session_solvers.clear()
     yield
@@ -880,6 +961,27 @@ class TestUnifiedSearch:
         assert "Search FAILED" in result["error"]
         assert "No results found." not in result["error"]
         assert all(f"{name}: RuntimeError: broken" in result["error"] for name in search_mod.PROVIDERS)
+
+    async def test_later_page_drops_what_an_earlier_page_showed(self, search_state):
+        rows, _ = google.parse_response(captured_response().text)
+        page_one, page_two = rows[:5], [rows[3], rows[4], *rows[5:8]]  # Google repeats two.
+        page_three = [rows[0], *rows[8:]]  # A page-1 result again on page 3.
+        with patch.object(
+            search_mod, "_run_engine", AsyncMock(side_effect=[(page_one, None), (page_two, None), (page_three, None)])
+        ):
+            await search("query")
+            second = await search("query", page=2)
+            third = await search("query", page=3)
+        assert "google: dropped 2 results an earlier page already showed." in second["content"]
+        assert rows[3].url not in second["content"] and rows[5].url in second["content"]
+        assert "google: 3 | 3 total" in second["content"]
+        assert "dropped 1 result an earlier page" in third["content"] and rows[0].url not in third["content"]
+
+    async def test_page_asked_cold_is_left_as_sent(self, search_state):
+        rows, _ = google.parse_response(captured_response().text)
+        with patch.object(search_mod, "_run_engine", AsyncMock(return_value=(rows, None))):
+            result = await search("query", page=2)
+        assert "dropped" not in result["content"] and "| 10 total" in result["content"]
 
     async def test_cache_separates_providers_pages_and_retains_source(self, search_state):
         rows, _ = google.parse_response(captured_response().text)
@@ -1001,6 +1103,22 @@ async def test_google_document_recovers_after_cooldown(google_state, monkeypatch
     results, throttled, error = await google.search_google(session, "query")
     assert len(results) == 10 and not throttled and error is None
     assert session.post.await_count == 2
+
+
+async def test_server_error_rest_prefers_other_documents_but_never_locks_google_out(google_state, monkeypatch):
+    clock = [1000.0]
+    monkeypatch.setattr(google.time, "monotonic", lambda: clock[0])
+    rested, other = google.document_ids()[:2]
+    monkeypatch.setenv("FETCHALLER_GOOGLE_DOCUMENT_IDS", json.dumps([rested, other]))
+    google._document_resting[rested] = clock[0] + 60
+    session = SimpleNamespace(post=AsyncMock(return_value=captured_response()))
+    assert (await google.search_google(session, "query"))[2] is None
+    assert other in session.post.call_args.args[0]
+    # With the only document resting, Google is still asked, on that document.
+    monkeypatch.setenv("FETCHALLER_GOOGLE_DOCUMENT_IDS", json.dumps([rested]))
+    results, _, error = await google.search_google(session, "another query")
+    assert len(results) == 10 and error is None
+    assert rested in session.post.call_args.args[0] and rested not in google._document_resting
 
 
 async def test_google_global_backoff_honors_http_date(google_state, monkeypatch):
@@ -1484,3 +1602,38 @@ async def test_google_does_not_renew_for_an_ordinary_failure(search_state, monke
     renew.assert_not_awaited()
     assert broken.post.await_count == 2
     assert results == [] and "ConnectionError" in error
+
+
+# --- wafer 0.7.21: a 429 wafer raises (Retry-After longer than the time left) ---
+
+
+async def test_google_raised_rate_limit_sets_global_backoff(google_state):
+    import wafer
+
+    session = SimpleNamespace(post=AsyncMock(side_effect=wafer.RateLimited("https://docs.google.com/", retry_after=600.0)))
+    results, throttled, error = await google.search_google(session, "query")
+    assert results == [] and throttled is True
+    assert "HTTP 429" in error and "600s" in error
+    # The backoff holds the next search without a request.
+    again = await google.search_google(session, "query")
+    assert again[1] is True and "backoff" in again[2]
+    assert session.post.await_count == 1
+
+
+async def test_ddg_raised_rate_limit_sets_backoff_not_a_generic_error():
+    import wafer
+
+    session = SimpleNamespace(get=AsyncMock(side_effect=wafer.RateLimited("https://html.duckduckgo.com/", retry_after=200.0)))
+    results, error = await ddg_search(session, "query")
+    assert results == [] and "HTTP 429" in error and "200s" in error
+    assert ddg_mod._backoff_until > 0.0
+    assert session.get.await_count == 1
+
+
+async def test_brave_raised_rate_limit_sets_backoff_not_a_generic_error():
+    import wafer
+
+    session = SimpleNamespace(get=AsyncMock(side_effect=wafer.RateLimited("https://search.brave.com/", retry_after=None)))
+    results, error = await fetch_brave(session, "query")
+    assert results == [] and "HTTP 429" in error and "60s" in error
+    assert brave_mod._backoff_until > 0.0

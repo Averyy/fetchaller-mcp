@@ -85,6 +85,7 @@ _LOCAL_PATH_RE = re.compile(
     r"|\b[A-Za-z]:\\(?:[^\\\s,:{}\[\]()\"']+\\)+[^\\\s,:{}\[\]()\"']+"
 )
 _MAX_RAW_CHARS = 200
+_CERT_NOT_COVER_RE = re.compile(r"the server['\u2019]s certificate does not cover\b", re.I)
 
 
 def describe_connection_failure(reason: str) -> str:
@@ -97,6 +98,11 @@ def describe_connection_failure(reason: str) -> str:
     text = " ".join((reason or "").split())
     if not text:
         return "Connection error: the request failed before a response arrived."
+
+    # wafer (>= 0.7.21) names a certificate that does not cover the host in its
+    # own words, host included: pass that through rather than a generic line.
+    if _CERT_NOT_COVER_RE.match(text):
+        return f"Connection error: TLS {_LOCAL_PATH_RE.sub('[redacted-path]', redact_secrets_for_log(text[:_MAX_RAW_CHARS]))}"
 
     for pattern, explanation in _PATTERNS:
         if pattern.search(text):

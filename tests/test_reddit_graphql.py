@@ -1023,3 +1023,33 @@ class TestRedditSortOption:
             "best", "top", "new", "old", "controversial", "qa",
         }
         assert "redditSort" in server._TOOL_ARGUMENTS["fetch"]
+
+
+class TestRaisedRateLimitOnHtmlAndWikiReads:
+    """wafer raises RateLimited (0.7.21: at once when Retry-After exceeds the time left)."""
+
+    async def test_html_read_sets_the_queue_backoff(self):
+        from fetchaller.tools.reddit_fetch import _fetch_reddit_html
+
+        queue = AsyncMock()
+        queue.enqueue.side_effect = _run_now
+        session = _Session([wafer.RateLimited("https://www.reddit.com/r/x/", retry_after=45.0)])
+        result = await _fetch_reddit_html(
+            "https://www.reddit.com/r/x/", session, queue, time.monotonic() + 30
+        )
+        assert "Rate limited by Reddit. Retry after 45s." in result["error"]
+        queue.set_backoff.assert_called_once_with(429, retry_after=45.0)
+
+    async def test_html_read_without_a_queue_defers_the_limiter(self):
+        from fetchaller.tools.reddit_fetch import _fetch_reddit_html
+
+        session = _Session([wafer.RateLimited("https://www.reddit.com/r/x/", retry_after=None)])
+        with (
+            patch("fetchaller.tools.reddit_fetch.reddit_limiter.wait", AsyncMock()),
+            patch("fetchaller.tools.reddit_fetch.reddit_limiter.defer") as defer,
+        ):
+            result = await _fetch_reddit_html(
+                "https://www.reddit.com/r/x/", session, None, time.monotonic() + 30
+            )
+        assert "Retry after 60s." in result["error"]
+        defer.assert_called_once_with(60.0)

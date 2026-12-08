@@ -1,5 +1,32 @@
 # Changelog
 
+## 3.8.21 (2026-12-08)
+
+Pins wafer 0.7.22 (Patchright 1.64.4).
+
+- Google search retries an HTTP 500 up to five attempts in all, each on
+  another document. Google answers 500 to 20-30% of these requests whatever
+  the query, document or session, and the same request usually passes on the
+  next try; it used to retry once and then fall back to DuckDuckGo. A document
+  rests 60 seconds after a 500 (was 5 minutes) and is still used when no other
+  is free. No attempt starts that could not finish within 45 seconds of the
+  call, so time queued behind other searches no longer gets a late request cut
+  off and its error lost.
+- The Google document pool grows from 3 to 31 verified documents.
+- A later page of a search drops results an earlier page of the same query and
+  provider showed in the last five minutes, and says how many: Google's page 2
+  often repeats one or two page-1 results.
+- A rate limit wafer raises (it now does so at once when Retry-After is longer
+  than the time left) is reported as a rate limit with its wait, and backs off,
+  in Google, DuckDuckGo, Brave, Reddit, Kijiji, realtor.ca and Wellfound reads,
+  instead of surfacing as a generic failure.
+- A connection refused because the server's certificate does not cover the
+  host says so.
+- `get_linkedin_job` logs the title of a page LinkedIn answers without a
+  posting, so a sign-in wall can be told from a parsing fault.
+- The Reddit parity gate accepts the SearchPosts offset cursors post search
+  now pages by.
+
 ## 3.8.20 (2026-12-02)
 
 Pins wafer 0.7.20.

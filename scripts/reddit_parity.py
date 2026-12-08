@@ -29,6 +29,7 @@ from mcp import ClientSession
 from mcp.client.stdio import stdio_client
 
 from fetchaller.content.reddit import route_reddit_url
+from fetchaller.content.reddit_graphql import valid_search_cursor
 
 if __package__:
     from scripts.smoke_test import (
@@ -94,7 +95,16 @@ LEGACY_SURFACE_VARIANTS = _load_legacy_surface_variants()
 _LEGACY_VARIANT_BY_ID = {
     variant["id"]: variant for variant in LEGACY_SURFACE_VARIANTS
 }
-_CURSOR = re.compile(r"\[Next page: after=(t[1-6]_[A-Za-z0-9]{2,16})\]")
+# Listings page by fullname; post search (SearchPosts GraphQL, since 2026-11-22)
+# pages by an opaque base64 offset cursor such as ``NA==``.
+_FULLNAME = re.compile(r"t[1-6]_[A-Za-z0-9]{2,16}")
+_CURSOR = re.compile(r"\[Next page: after=(t[1-6]_[A-Za-z0-9]{2,16}|[A-Za-z0-9+/]{1,256}={0,2})\]")
+
+
+def _valid_cursor(value: str, *, search: bool) -> bool:
+    """A fullname anywhere; a SearchPosts cursor only on a post-search route."""
+
+    return _FULLNAME.fullmatch(value) is not None or (search and valid_search_cursor(value))
 _FETCH_NEXT_PAGE = re.compile(
     r"(?m)^\[Next page: "
     r"(?P<url>https://www\.reddit\.com/[^\]\s]+)\]$"
@@ -1692,11 +1702,13 @@ def _counted_output_error(entry: CorpusEntry, text: str) -> str | None:
     return None
 
 
-def _validated_tool_next_cursor(text: str) -> re.Match[str] | None:
+def _validated_tool_next_cursor(text: str, *, search: bool = False) -> re.Match[str] | None:
     """Require exactly one unambiguous browse/search continuation cursor."""
 
     matches = list(_CURSOR.finditer(text))
-    return matches[0] if len(matches) == 1 else None
+    if len(matches) != 1 or not _valid_cursor(matches[0].group(1), search=search):
+        return None
+    return matches[0]
 
 
 def _pagination_scope(url: str) -> tuple[str, tuple[tuple[str, str], ...]] | None:
@@ -1756,11 +1768,7 @@ def _validated_fetch_next_page(
         or re.fullmatch(r"\d{1,4}", count_values[0]) is None
         or int(count_values[0]) <= 0
         or int(count_values[0]) > 1000
-        or re.fullmatch(
-            r"t[1-6]_[A-Za-z0-9]{2,16}",
-            after_values[0],
-        )
-        is None
+        or not _valid_cursor(after_values[0], search=parsed.path.rstrip("/").endswith("/search"))
     ):
         return None
     return url, after_values[0], int(count_values[0])
@@ -2719,7 +2727,8 @@ def _semantic_contract_error(entry: CorpusEntry, text: str) -> str | None:
                     "validated tool cursor",
                     re.compile(
                         r"(?m)^\[Next page: after="
-                        r"t[1-6]_[A-Za-z0-9]{2,16}\]$"
+                        + (r"t[1-6]_[A-Za-z0-9]{2,16}" if entry.id == "browse_page_1" else r"[A-Za-z0-9+/]{1,256}={0,2}")
+                        + r"\]$"
                     ),
                 ),
             )
@@ -2935,7 +2944,11 @@ async def _call(session: ClientSession, entry: CorpusEntry, directory: Path, sta
         return evidence
     evidence.status, evidence.detail = "passed", "useful non-error MCP content"
     if entry.pagination:
-        tool_cursor = _validated_tool_next_cursor(text) if entry.tool else None
+        tool_cursor = (
+            _validated_tool_next_cursor(text, search=entry.id.startswith("search"))
+            if entry.tool
+            else None
+        )
         fetch_next = (
             _validated_fetch_next_page(text, entry.url or "")
             if entry.tool is None
@@ -3052,7 +3065,7 @@ async def _call(session: ClientSession, entry: CorpusEntry, directory: Path, sta
                 )
             else:
                 next_cursor = (
-                    _validated_tool_next_cursor(next_text)
+                    _validated_tool_next_cursor(next_text, search=entry.id.startswith("search"))
                     if entry.tool
                     else _validated_fetch_next_page(next_text, next_url)
                 )
