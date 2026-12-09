@@ -733,7 +733,9 @@ def test_real_chromium_can_reach_approved_nonstandard_port():
     assert canary_port not in (80, 443)
     assert status == 200
     assert body == "nonstandard-port-ok"
-    assert hits == ["/nonstandard"]
+    # Chrome (Patchright 1.64) also asks the page's host for its favicon, through
+    # the same guarded proxy; nothing else may reach the canary.
+    assert hits[0] == "/nonstandard" and set(hits[1:]) <= {"/favicon.ico"}
     assert proxy.allowed_connections >= 1
 
 
