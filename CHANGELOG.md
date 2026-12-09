@@ -1,5 +1,12 @@
 # Changelog
 
+## 3.8.22 (2026-12-09)
+
+- The Docker image runs Python 3.14.11 (was 3.12.12), the version wafer now
+  standardises on. CI and local development use 3.14 through
+  `.python-version`; the floor stays `>=3.12`. Never use 3.14.0-3.14.4, which
+  shipped the incremental garbage collector that 3.14.5 reverted.
+
 ## 3.8.21 (2026-12-08)
 
 Pins wafer 0.7.22 (Patchright 1.64.4).

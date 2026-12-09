@@ -9,7 +9,7 @@ pin the replacement reads and their translation, and that a refusal is final.
 from __future__ import annotations
 
 import time
-from unittest.mock import AsyncMock, patch
+from unittest.mock import AsyncMock, MagicMock, patch
 from urllib.parse import parse_qs, urlparse
 
 import pytest
@@ -23,6 +23,7 @@ from fetchaller.content.reddit_graphql import (
     user_profile_about,
     user_profile_request,
 )
+from fetchaller.queue.reddit_queue import RedditRequestQueue
 from fetchaller.tools.browse_reddit import (
     REDDIT_REFUSED_MESSAGE,
     fetch_reddit_graphql,
@@ -404,7 +405,7 @@ class TestRefusedReadsAreFinal:
         gate = _Response(None, 403, emulation="reddit_app")
         gate.challenge_type = "reddit"
         session = _Session([gate])
-        queue = AsyncMock()
+        queue = MagicMock(spec=RedditRequestQueue)
         queue.enqueue.side_effect = _run_now
         result = await fetch_reddit_json(
             "https://www.reddit.com/user/spez/about.json",
@@ -469,7 +470,7 @@ class TestGraphQLTransport:
 
     async def test_rate_limit_backs_off_the_shared_queue(self, no_limiter):
         session = _Session([_gql(None, 429, {"retry-after": "12"})])
-        queue = AsyncMock()
+        queue = MagicMock(spec=RedditRequestQueue)
         queue.enqueue.side_effect = _run_now
         result = await fetch_reddit_graphql(
             user_profile_request("spez"), session, queue, timeout=10
@@ -479,7 +480,7 @@ class TestGraphQLTransport:
         queue.set_backoff.assert_called_once_with(429, retry_after=12.0)
 
     async def test_raised_rate_limit_backs_off_like_a_429(self, no_limiter):
-        queue = AsyncMock()
+        queue = MagicMock(spec=RedditRequestQueue)
         queue.enqueue.side_effect = _run_now
         graphql = await fetch_reddit_graphql(
             user_profile_request("spez"),
@@ -1031,7 +1032,7 @@ class TestRaisedRateLimitOnHtmlAndWikiReads:
     async def test_html_read_sets_the_queue_backoff(self):
         from fetchaller.tools.reddit_fetch import _fetch_reddit_html
 
-        queue = AsyncMock()
+        queue = MagicMock(spec=RedditRequestQueue)
         queue.enqueue.side_effect = _run_now
         session = _Session([wafer.RateLimited("https://www.reddit.com/r/x/", retry_after=45.0)])
         result = await _fetch_reddit_html(

@@ -1,4 +1,7 @@
-FROM python:3.12.12-slim-bookworm@sha256:593bd06efe90efa80dc4eee3948be7c0fde4134606dd40d8dd8dbcade98e669c
+# Python 3.14 to match wafer; never a 3.14 patch below 3.14.5 (3.14.0-3.14.4
+# shipped the incremental GC that 3.14.5 reverted). .python-version sets the
+# same minor for CI and local venvs.
+FROM python:3.14.11-slim-bookworm@sha256:b295aff0442bf828c71e01c8e6f4eab2076635fd84acc31099132efda6baffb7
 
 ARG TARGETARCH
 ARG CHROME_VERSION=158.0.8127.88

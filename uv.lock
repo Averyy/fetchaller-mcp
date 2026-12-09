@@ -391,7 +391,7 @@ wheels = [
 
 [[package]]
 name = "fetchaller-mcp"
-version = "3.8.21"
+version = "3.8.22"
 source = { editable = "." }
 dependencies = [
     { name = "beautifulsoup4" },
