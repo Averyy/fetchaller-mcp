@@ -37,13 +37,17 @@ Key gotchas:
 - Product pages are CSR (`isCSR: true`). `window.runParams` is declared empty — full modules come from MTop `mtop.aliexpress.pdp.pc.query`, not raw HTTP HTML. A wafer browser render may expose JSON-LD/DOM detail and is the final fallback after MTop and an exact recent search snapshot.
 - MTop response may be JSONP (`mtopjsonp1({...})`). Always strip wrapper before JSON.parse.
 - MTop needs locale params: `_lang`, `_currency`, `country`, `clientType` required in data dict.
+  **`_lang` carries the ship-to region** (`en_CA`, as the page builds it) and MTop takes the location from
+  it: `country: CA` with `_lang: en_US` is answered for the US. An item not sold there answers `SUCCESS`
+  with only `GLOBAL_DATA` (`bigBossBan`, `SITEM_BAN_NO_AVAIL_SKU`, "unavailable in your location"): the
+  answer for that country, reported, never a block (2026-12-11).
 - `SITEM_NOT_EXIST`: Delisted products return `ret: ["SUCCESS"]` but `errorCode == "SITEM_NOT_EXIST"`.
 - TMD = session-based block (not rate limit). Wafer solves this transparently.
 - **MTop answers a distrusted session with a Google reCAPTCHA, even on the token bootstrap** (observed 2026-10-05): `FAIL_SYS_USER_VALIDATE` plus an issued `/h5/<api>/<ver>/_____tmd_____/punish?x5secdata=..&x5step=2&action=captcharecaptcha` URL, so no `_m_h5_tk` is minted until it is solved. `mtop.py` hands that URL to wafer's `browser_solve_challenge(.., "tmd")`; wafer **0.7.1** is the first version that recognises the solve (0.7.0 solved the checkbox, then reported a failure after 150 s). The first product read after a restart therefore needs the browser solver, about 7-9 s cold; the earned x5sec makes the next reads plain (~0.3 s). With no browser solver, AliExpress product reads fail. In the Linux image every fresh session drew the reCAPTCHA on 2026-10-08 (wafer 0.7.6): 1 to 12 image rounds, ~29-130 s.
 - **Sign only with a token the jar still carries.** On wafer 0.7.6 a TMD solve left the session without the `_m_h5_tk` it held before (x5sec present, same session), and the retry, signed with the remembered token, answered `FAIL_SYS_TOKEN_EMPTY`; the next APIs then hit `FAIL_SYS_TRAFFIC_LIMIT`. `mtop.py` now checks the jar after a solve and bootstraps when the token is gone. A failed MTop call logs its `ret` code, which is how this was found. wafer 0.7.7 keeps the session's cookies across a solve (8 primed runs in the image, the check never fired); the check stays as the guard.
 - **Priming the origin first did not avoid the captcha.** wafer 0.7.6 suggests `browser_prime("https://www.aliexpress.com/")` before the first MTop call, to import `_baxia_sec_cookie_`. In the Linux image that imported both `_baxia_sec_cookie_` and `_m_h5_tk` (~19 s) in 4 of 4 runs, and the first MTop call was punished in 4 of 4 anyway. wafer 0.7.7 then reported that the browser's clock decides it (a UTC container punished, the same container on the IP's zone passed). In fetchaller's image (amd64 under emulation on Apple Silicon, 2026-10-08) `TZ=America/Toronto` reached the browser (no UTC warning) and the primed call was still punished in 2 of 2, as on UTC (2 of 2). A cold product read on macOS drew no captcha then (~0.5 s) but does now: on 2026-12-01 four plain cold MTop calls there were all punished with the issued reCAPTCHA URL, and the smoke's cold product read took 63 s (one browser solve). So the prime is still not done up front; it remains only the recovery for a block with no issued challenge URL. Setting `TZ` to the egress IP's zone is still recommended for Docker deployments (README).
 - An item with no reviews reports `totalNum: 0` and `evarageStar: 0.0`; it renders as "no reviews yet", never as a zero-star rating.
-- **Currency and ship-to country follow the egress IP unless pinned.** One Proton VPN exit in Frankfurt drew GBP (20% VAT) from search in the morning and EUR (`"€ 9,89"`, 19% VAT) that night; a Canadian IP draws `C$`. The site's own display-preference cookie decides it: `aep_usuc_f=site=glo&c_tp=GBP&region=GB&b_locale=en_US` (verified from Canada 2026-11-02: every item `currencyCode: "GBP"`, and the response echoes the pin). `shopping_locale.py` sends it only when `SHOPPING_COUNTRY`/`SHOPPING_CURRENCY` are set. Up to wafer 0.7.10 a browser render or solve started without it and the browser's cookie then replaced it (pinned `get()` GBP, `render()` CAD, the next `get()` CAD). wafer 0.7.11 seeds the browser with the session's `add_cookie()` cookies (GBP, GBP, GBP, through fetchaller's audited solver too). The search still re-adds it before every request on the shared session, because a fingerprint rotation or session retirement starts an empty jar. A price band (`minPrice`/`maxPrice`) is in the currency the page is priced in. MTop takes the same locale as `_currency`/`country` (verified: `GBP`/`GB` answers "£3.79 (was £4.74)" with every SKU in `￡`; before `_price.py` knew `￡`, that read rendered no sale price and labelled the raw amount "USD 4.74"). Pages read through the browser are pinned too since wafer 0.7.11: the fetch path's render fallback on an Alibaba product page read £ pinned and CA$ unpinned (2026-11-02), where the PR author had seen € on the read that solved TMD.
+- **Currency and ship-to country follow the egress IP unless pinned, so they are always pinned** (`SHOPPING_*`, default US/USD). One Proton VPN exit in Frankfurt drew GBP (20% VAT) from search in the morning and EUR (`"€ 9,89"`, 19% VAT) that night; a Canadian IP draws `C$`. The site's own display-preference cookie decides it: `aep_usuc_f=site=glo&c_tp=GBP&region=GB&b_locale=en_US` (verified from Canada 2026-11-02: every item `currencyCode: "GBP"`, and the response echoes the pin). `shopping_locale.py` always sends it: `SHOPPING_COUNTRY`/`SHOPPING_CURRENCY`, or US/USD. Up to wafer 0.7.10 a browser render or solve started without it and the browser's cookie then replaced it (pinned `get()` GBP, `render()` CAD, the next `get()` CAD). wafer 0.7.11 seeds the browser with the session's `add_cookie()` cookies (GBP, GBP, GBP, through fetchaller's audited solver too). The search still re-adds it before every request on the shared session, because a fingerprint rotation or session retirement starts an empty jar. A price band (`minPrice`/`maxPrice`) is in the currency the page is priced in. MTop takes the same locale as `_currency`/`country` (verified: `GBP`/`GB` answers "£3.79 (was £4.74)" with every SKU in `￡`; before `_price.py` knew `￡`, that read rendered no sale price and labelled the raw amount "USD 4.74"). Pages read through the browser are pinned too since wafer 0.7.11: the fetch path's render fallback on an Alibaba product page read £ pinned and CA$ unpinned (2026-11-02), where the PR author had seen € on the read that solved TMD.
 - **`zero_result` is not always "nothing matches".** The page carries `pageInfo.searchResultType: "zero_result"`, "No search results" in `searchTips`, and no `itemList` mod at all. A nonsense query answers it with `totalResults: 0`, and that alone renders as "0 results / No products found". But "AS7343 spectral sensor module" with a 3-15 band answered it **sorted by price** (`price_asc` and `price_desc`) while counting 30-49 matches, 4 of 4 times on 2026-11-02, where the same band in the default or orders sort was `few_result` with 16-19 listings (the PR that first handled this read that count as the unfiltered total; it is not, since unfiltered was 100). "usb c cable" with the same band and sort was normal. So a `zero_result` that counts matches, or whose count is unreadable, is an error naming the count and, for a price-sorted banded search, the sorts that list them. It is never an empty shelf. An empty answer prints the page's own `mods.searchTips.content` (`tipsMessage`, `tipsType`, e.g. `forbidden_keywords`) under "No products found.", so a refused query is not mistaken for a failed fetch (`zero_result_answer`).
 - **A search page is priced in the egress IP's currency, and GBP uses the fullwidth pound sign.** A UK session's `_init_data_` prices every item `formattedPrice: "￡0.99"` (U+FFE1, `currencySymbol: "￡"`), not `£`. `has_positive_price` knew only the standard signs, so every item failed validation and the search answered "Could not extract product data" on a page holding 60 good products (2026-10-31). `_price.py` maps the fullwidth `＄￡￥￦` to `$£¥₩` before validating and for display. Cards with `prices: null` (e.g. `itemCardType: app_us_local_card`) are still dropped, correctly.
 - **Two sessions can be served two versions of the same card.** On the same day, a cookieless session got `"4,000+ sold"`, an `originalPrice` and the item's normal price, while the server's cookie-carrying session got `"4K+ sold"`, `originalPrice: null` and a first-order **welcome deal** price (£0.99 for a £2.23 item). Nothing in `prices` marks the deal. Only `sellingPoints` does, with tag IDs containing `welcomedeal` (`welcomedeal_test` "New shoppers - ￡1.24", `welcomedeal_save_atm`, `card_new_user_welcomedeal_atm`). So abbreviated counts are accepted, and a tagged price renders as "(new-shopper price, £5.01 off)", including in the search snapshot, so it is never compared as the item's ordinary price. The saving comes from `welcomedeal_save_atm` ("<strong>￡5.01</strong> saved"); the sale price already has it taken off, and it can be as little as ￡0.01, which is why the amount is shown. A missing original price is omitted, never invented.
@@ -167,8 +171,8 @@ eBay search pages are SSR — no API intercept needed. Search results are extrac
 **costco.com is behind Kasada (2026-11-03).** Every costco.com catalogue POST (`client_id: USBC`) answered an empty `text/plain` **429** carrying `x-kpsdk-ct`, `x-kpsdk-r` and `KP_UIDz` cookies (4 of 4 over ten minutes, including one alone after a pause), while costco.ca's identical request answered 200, and the Fusion fallback answered 403. The site's own page, captured in the hardened discovery browser, sends the same body plus per-request Kasada headers (`x-kpsdk-ct`, `-cd`, `-h`, `-v`) and gets 200. The search page's HTML carries no results to fall back on. Cookies alone do not pass. wafer 0.7.12 classifies the refusal as `kasada` and, with a browser solver, opens the request's `Referer` page (`https://www.costco.com/`) and makes the call there, so the site's own script signs it; the search session therefore carries the server's solver. Measured 2026-11-03 through fetchaller: 3-9 s per search on macOS (a redirected keyword makes two calls), 19.6-25.6 s cold in the Linux image.
 
 - **The browser's clock decides it in a container.** In the image, with the browser on UTC, Kasada refused even the page's own signed call (0 of 4, and 2 of 2 again with `TZ=UTC`); with `TZ=America/Toronto` (the IP's zone) it passed every time. wafer 0.7.12 runs a browser that would inherit a UTC system clock on Europe/London, and with no `TZ` set the same image and IP passed 6 of 6 reads (15.7-21.5 s at `timeout=90`). wafer keeps a `TZ` that names UTC, and only then does the refusal message name `TZ`.
-- **The clock is not the whole verdict, and it moves.** On 2026-11-04, with the browser on Europe/London, the image passed 7 of 7 cold searches through 09:43 (19-23 s), then Kasada refused the page-signed call 2 of 2 at 11:24 and 11:30 on the same wafer code (the image's installed 0.7.12 matched the tree those runs mounted, file for file), while a macOS search at 11:28 passed in 8.5 s. The guarded proxy denied only trackers during the refused solve (Criteo, Dynatrace, Adobe, LogRocket, `smetrics.costco.com`). It is open with wafer (`../wafer/todo-kasada-costco-linux-image-refused.md`); eBay's verdict on the image moved the same way. Do not loop costco.com to measure it.
-- **A refusal does not say whether anything was signed.** wafer hands back the unsigned 429 whenever the browser does not get the call through: a signed call refused, a solve that ran out of time, or a browser that failed before signing anything. The last happened right after a solve cut off in the Kasada SDK wait: the next call failed in 0.1-0.4 s with `TargetClosedError`, whatever its timeout (`../wafer/todo-kasada-sdk-wait-swallows-timeout-recovery.md`). So a refused POST with less than 5 s of its timeout left says the browser did not finish within the timeout and to retry with a larger one, and any other refusal with a browser says the browser did not get it through, never that a signed call was refused. In the image (amd64 under emulation), where a signed search takes 15-25 s, a costco.com read at `fetch`'s 10 s default failed 6 of 6 (2026-11-03/04); macOS signs one in 3-9 s.
+- **The clock is not the whole verdict, and it moves.** On 2026-11-04, with the browser on Europe/London, the image passed 7 of 7 cold searches through 09:43 (19-23 s), then Kasada refused the page-signed call 2 of 2 at 11:24 and 11:30 on the same wafer code (the image's installed 0.7.12 matched the tree those runs mounted, file for file), while a macOS search at 11:28 passed in 8.5 s. The guarded proxy denied only trackers during the refused solve (Criteo, Dynatrace, Adobe, LogRocket, `smetrics.costco.com`). It is open with wafer (tracked as a wafer issue); eBay's verdict on the image moved the same way. Do not loop costco.com to measure it.
+- **A refusal does not say whether anything was signed.** wafer hands back the unsigned 429 whenever the browser does not get the call through: a signed call refused, a solve that ran out of time, or a browser that failed before signing anything. The last happened right after a solve cut off in the Kasada SDK wait: the next call failed in 0.1-0.4 s with `TargetClosedError`, whatever its timeout (tracked as a wafer issue). So a refused POST with less than 5 s of its timeout left says the browser did not finish within the timeout and to retry with a larger one, and any other refusal with a browser says the browser did not get it through, never that a signed call was refused. In the image (amd64 under emulation), where a signed search takes 15-25 s, a costco.com read at `fetch`'s 10 s default failed 6 of 6 (2026-11-03/04); macOS signs one in 3-9 s.
 - **One deadline for the whole read.** `search_costco` hands the page config, location, search and redirect-follow calls what is left of the caller's timeout, not the whole of it each (`grs.search` counts the limiter's wait against it too). Each call used to get the full timeout, so together they overran `fetch`'s own deadline, which cancelled wafer in the middle of a browser solve. The keyword fallback to Fusion runs inside the same deadline, ends 0.5 s short of it, and is skipped when under 4 s are left (its request first waits out Costco's 2-3 s spacing): on 2026-11-04 the catalogue gave up at 9.4 s of a 10 s read, the fallback ran on, and `fetch`'s bare "Request timed out" replaced the catalogue's reason and its advice to raise the timeout.
 - **No cookies on the service calls, as on the site's.** The page calls gdx-api and ecom-api cross-origin with `fetch()`'s default credentials: a capture of a real page load shows `cookie_names=[]` on every such request, each carrying `x-kpsdk-ct/h/v` (and `-cd` on the POST). The browser that signs a search brings back the page's cookies, among them the consent record `tcm` (`Domain=.costco.com`, a raw JSON value, expiring 2027-12-09), and wafer saves them to `cache_dir`. ecom-api answers a request carrying `tcm` with a bare 403 (134 B), every time; `BCO` and `dtCookie` alone are accepted. On one shared session that broke every later location read: costco.ca's at once, costco.com's when its six-hour location cache lapsed, and any session on the same `cache_dir`, across restarts. So `api.py` keeps three sessions: pages and Fusion (shared cache), ecom-api (no browser, no cache, nothing ever written to its jar but ecom-api's own) and gdx-api (browser solver, no cache). wafer 0.7.12 no longer hands the page's cookies back from a signed call: on macOS, after a signed search, `tcm`, `BCO` and `dtCookie` were in neither the jar nor `cache_dir`, and the same session's next location read answered 200 (2026-11-03). The sessions stay apart anyway, because the site's own calls carry no cookies.
 - A refusal that survives all of that is an error naming Kasada (and whether a browser was available), never an empty shelf.
@@ -953,25 +957,31 @@ writing) with salary published on most listings. Two of its parameters are
 normal successful search.
 
 **A location only filters when it carries the city's numeric id.** The obvious
-`?locationstring=St.+Catharines%2C+ON` returns the entire national result set.
-Measured: that URL, `locationstring=Toronto%2C+ON`, `locationstring=nonsensexyz`
-and omitting the parameter altogether all returned **64,017**. The filter is
-`locationparam` (the site's own pagination spells the same value `mid`),
-carrying the numeric `city_id` from the Solr autocomplete the search box uses:
+`?locationstring=<city>%2C+ON` returns the entire national result set.
+Measured: a mid-size Ontario city's URL, `locationstring=Toronto%2C+ON`,
+`locationstring=nonsensexyz` and omitting the parameter altogether all returned
+**64,017**. The filter is `locationparam` (the site's own pagination spells the
+same value `mid`), carrying the numeric `city_id` from the Solr autocomplete the
+search box uses:
 
 ```
-GET /core/ta-cityprovsuggest_en/select?q=St.+Catharines&fq=NOT postalcode_cnt:0&wt=json&rows=25
-    -> {"name":"St. Catharines","city_id":"22415","province_cd":"ON"}
-GET /jobsearch/jobsearch?locationparam=22415&d=25   -> 424
+GET /core/ta-cityprovsuggest_en/select?q=Ottawa&fq=NOT postalcode_cnt:0&wt=json&rows=25
+    -> {"name":"Ottawa","city_id":"22409","province_cd":"ON"}, then Ottawa Brook (NS),
+       Ottawa West and Ottawa East (ON)                           (2026-12-10)
+GET /jobsearch/jobsearch?locationparam=22409&d=25
 ```
 
-So an unresolvable place name sends **no** location filter at all and says so.
-Falling back to the bare string would look like a filter and be none.
+The autocomplete matches across provinces ("Ottawa" also answers Ottawa Brook, NS), so the
+client keeps the caller's province, prefers the exact name, and resolves a
+province that matches none to nothing. An unresolvable place name sends **no**
+location filter at all and says so: falling back to the bare string would look
+like a filter and be none.
 
-**`searchstring` is dropped for some terms.** Within 25 km of St. Catharines,
-"driver" gives 11, "nurse" 6, "welder" 3, "clerk" 40 — but **"assistant"
-returned 424, byte-identical to the unfiltered page down to the first five
-titles** ("material handler", "groom - horse race track", …). Same failure
+**`searchstring` is dropped for some terms.** Within 25 km of that mid-size
+city (424 postings with no keyword), "driver" gives 11, "nurse" 6, "welder" 3,
+"clerk" 40 — but **"assistant" returned 424, byte-identical to the unfiltered
+page down to the first five titles** ("material handler", "groom - horse race
+track", …). Same failure
 shape as the location: no error, no marker, just the whole slice under a query
 heading. A search for "assistant" reported 1 match where the unfiltered pool
 holds 15 assistant-titled jobs.
@@ -983,8 +993,8 @@ keyword-less total; if the two match, the board's figure is suppressed and the
 caller is told the keyword was ignored.
 
 **Radius is real and is part of the answer.** `d` defaults to 50 km, and the
-board searches *near* a city by design, so a St. Catharines search legitimately
-returns Thorold and Hamilton postings. Measured from St. Catharines: 10 km →
+board searches *near* a city by design, so a city search legitimately returns
+postings from the towns around it. Measured from that mid-size city: 10 km →
 152, 25 km → 424, 50 km → 1,036, 100 km → 10,327. The radius used is always
 stated, because otherwise nearby towns read as a broken location filter.
 `strict_location` defaults to False for the same reason.
@@ -1026,16 +1036,17 @@ session can be the search.
 
 **The init flag *is* the search.** Criteria travel in the query string exactly
 as the page's GET form sends them — the input names, not the `critMap`
-button indexes an earlier probe sent (`wLocation=232` is accepted and ignored;
-`addedLocation=W232` narrowed the board from 414 to 84):
+button indexes an earlier probe sent (`wLocation=268` is accepted and ignored;
+`addedLocation=W268` filters, and a mid-size Ontario city's code narrowed the
+board from 414 to 84). Ottawa is `W268` (2026-12-10):
 
 ```
-GET page2440?toggleLanguage=en&tab=1&title=anal&addedLocation=W232
+GET page2440?toggleLanguage=en&tab=1&title=anal&addedLocation=W268
     &department=75&jobSalaryRange=7&jobSalaryRange=8&officialLanguage=1
     &variousLocation=variousLocation&search=Search+jobs
     &isSecondPartOfPage=1&isInitialNetworkCheck=1
-GET page2440?ajaxFilter=st+catharines
-    -> [{"LOCATION_CD":"W","LOCATION_DESC":"St. Catharines (Ontario)","LOCATION_ID":232}]
+GET page2440?ajaxFilter=Ottawa
+    -> [{"LOCATION_CD":"W","LOCATION_DESC":"Ottawa (Ontario)","LOCATION_ID":268}]
 ```
 
 `LOCATION_CD` is `P` for a province, `W` for a place; the value sent is the
@@ -1058,7 +1069,7 @@ anchoring on `page1800?` parsed the first search a process ran to zero rows.
 
 **The page echoes the criteria it applied**, one `addTopSearchCritButton(...)`
 call each — a province as `"addedLocation"+"P"+ 4`, a city as
-`"addedLocation"+"W" + "232"`, a band as `"jobSalaryRange7"`. That echo is the
+`"addedLocation"+"W" + "268"`, a band as `"jobSalaryRange7"`. That echo is the
 only proof a filter was honoured (an ignored parameter yields a normal page of
 the whole board), so `applied_criteria` reads it and a filter the board did not
 echo is reported as unscoped and re-applied locally.
@@ -1075,13 +1086,12 @@ echo is reported as unscoped and re-applied locally.
   floors from $70,338 to $78,909. A minimum salary selects every band whose
   top reaches it and the floor is re-checked here, since a band starts below
   the figure asked for. Hourly postings are left as the board classed them.
-- **A city filter is loose.** St. Catharines returned 84, of which 73 were
-  "Various Locations" and 6 named places in Nova Scotia and Quebec; 4 named
-  the city. The local re-check drops the 6, keeps "Various Locations" (a
+- **A city filter is loose.** A mid-size Ontario city returned 84, of which 73
+  were "Various Locations" and 6 named places in Nova Scotia and Quebec; 4
+  named the city. The local re-check drops the 6, keeps "Various Locations" (a
   posting open in many places may include the city; the posting lists them)
   and says how many there were. `exclude_various_locations` sends the board's
-  own "Exclude various locations" checkbox, which took St. Catharines from 84
-  to 4.
+  own "Exclude various locations" checkbox, which took that city from 84 to 4.
 - **"English" as a language facet includes "English or French" and "Various
   language requirements" rows** (302 of 414); it is a board facet, trusted as
   scoped and labelled as such.

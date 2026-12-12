@@ -1,0 +1,3 @@
+302 Found
+
+The resource was found at https://oauth.reddit.com/subreddits/search.json?q=fetchallernosub9; you should be redirected automatically.  

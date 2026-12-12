@@ -1,0 +1,99 @@
+{
+ "product": {
+  "productId": "d4677a59-9806-438b-a485-88f8d409638f",
+  "retailerProductId": "940713EA",
+  "type": "REGULAR",
+  "name": "Greenhouse Organic Kombucha Lime Lemongrass 340 ml (bottle)",
+  "brand": "Greenhouse",
+  "packSizeDescription": "325ml",
+  "price": {
+   "amount": "4.99",
+   "currency": "CAD"
+  },
+  "unitPrice": {
+   "price": {
+    "amount": "1.54",
+    "currency": "CAD"
+   },
+   "unit": "fop.price.per.100ml",
+   "unitName": "PER_100ML"
+  },
+  "available": true,
+  "isVerifiedPurchase": false,
+  "quantityInBasket": 0,
+  "maxQuantityReached": false,
+  "taxCodesDisplayNames": [],
+  "iconAttributes": [
+   {
+    "label": "Kosher",
+    "file": "kosher"
+   },
+   {
+    "label": "Organic",
+    "file": "organic"
+   }
+  ],
+  "icons": [],
+  "basketLines": [],
+  "quickAddEligible": true,
+  "timeRestricted": false,
+  "alternatives": [],
+  "isInShoppingList": false,
+  "isInCurrentCatalog": true,
+  "medicalQuestionnaireRequired": false,
+  "retailerFinancingPlanIds": [],
+  "alcohol": false,
+  "categoryPath": [
+   "Fresh Fruits & Vegetables",
+   "Refrigerated Juices, Smoothies & Kombucha"
+  ],
+  "isNew": false
+ },
+ "bopData": {
+  "detailedDescription": "",
+  "fields": [
+   {
+    "title": "brand",
+    "content": "Greenhouse"
+   },
+   {
+    "title": "packageType",
+    "content": "GLASS <OR=500ML"
+   },
+   {
+    "title": "furtherDescription",
+    "content": "Filtered Water, Organic: Lemongrass, Cold-Pressed Lime, Cane Sugar, Spirulina, Active Culture* (*Non-Organic Ingredient)"
+   },
+   {
+    "title": "otherInformation",
+    "content": "Local Product"
+   },
+   {
+    "title": "preparationAndUsage",
+    "content": "Don't Shake - Sway Gently and Keep Chilled"
+   },
+   {
+    "title": "nutritionalData",
+    "content": "﻿\n<br />\n<table><tbody></tbody><tbody><tr><td><b>Calories 25</b></td><td>                     \n\t\t% Daily Value</td></tr><tr><td><b>Fat</b> </td><td>                     </td></tr><tr><td> Saturated </td><td>                     </td></tr><tr><td> + Trans </td><td></td></tr><tr><td> Polyunsaturated </td><td></td></tr><tr><td>  Omega6 </td><td></td></tr><tr><td>  Omega3 </td><td></td></tr><tr><td> Monounsaturated  </td><td></td></tr><tr><td><b>Carbohydrate</b> 10 g</td><td>                     </td></tr><tr><td> Fibre </td><td>                     </td></tr><tr><td> Sugars 5 g</td><td>                     5 %</td></tr><tr><td> SugarAlcohols </td><td></td></tr><tr><td><b>Protein</b> 0.1 g</td><td></td></tr><tr><td><b>Cholesterol</b> </td><td></td></tr><tr><td><b>Sodium</b> 1 mg</td><td>                     1 %</td></tr><tr><td>Potassium 30 mg</td><td>                     1 %</td></tr><tr><td>Calcium </td><td>                     </td></tr><tr><td>Iron </td><td>                     </td></tr></tbody></table>"
+   },
+   {
+    "title": "recyclingInformation",
+    "content": "We seek to be accurate with respect to the ingredients, nutritional information, product images and descriptions listed on our website, however, this information may change from time to time. Please always refer to the product package for the most current and accurate ingredient and nutrition information or other product information."
+   }
+  ],
+  "breadcrumbs": [
+   {
+    "categoryName": "Fresh Fruits & Vegetables",
+    "categoryId": "43a936d1-df1d-4bf1-a09c-b23c6a8edf63"
+   },
+   {
+    "categoryName": "Refrigerated Juices, Smoothies & Kombucha",
+    "categoryId": "4ca6003f-67ca-441a-a3ee-3bdb71f10d33"
+   }
+  ]
+ },
+ "bopPromotions": [],
+ "similarProducts": [],
+ "relatedProducts": [],
+ "detailedImages": []
+}

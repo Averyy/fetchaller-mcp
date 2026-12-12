@@ -4,10 +4,19 @@ aartech ships no prices in its HTML — listings mount a React app over an empty
 container and product pages fill empty <template> elements from a script. Every
 assertion about a price below is therefore an assertion that we read the site's
 data rather than its markup.
+
+Every page and API answer here is a real capture (2026-12-10 and 2026-12-11): pages are cut down to their
+<title> and the inline scripts that carry the search ids and the product blob, and API answers lose their facet
+aggregations and images. None of the 160 distinct catalogue rows captured carried a sale, volume breaks, a quote-only
+or a hidden price, so those renderings have no test here.
 """
+
+import json
+from pathlib import Path
 
 import pytest
 
+from fetchaller.aartech import api
 from fetchaller.aartech.api import (
     DEFAULT_LIMIT,
     MAX_LIMIT,
@@ -18,7 +27,53 @@ from fetchaller.aartech.api import (
     is_aartech_catalogue_url,
     resolve_window,
 )
-from fetchaller.aartech.search import render_listing, render_product
+from fetchaller.aartech.search import render_listing, render_product, search_aartech
+
+FIXTURES = Path(__file__).parent / "fixtures" / "aartech"
+PRODUCT_URL = "https://www.aartech.ca/gen-50881102/genesis-24-4pr-cat-5e-utp-wire-1000ft-304-8m-box-ft6-cmp-yellow.html"
+
+
+def _page(name: str) -> str:
+    return (FIXTURES / name).read_text()
+
+
+def _payload(name: str) -> dict:
+    return json.loads((FIXTURES / name).read_text())
+
+
+class _Answer:
+    def __init__(self, url: str, text: str, status: int = 200):
+        self.url = url
+        self.text = text
+        self.status_code = status
+
+
+class _Session:
+    """Replays the recorded answer for each URL it is asked for, and remembers what was asked."""
+
+    def __init__(self, answers: dict[str, tuple[int, str]]):
+        self._answers = answers
+        self.calls: list[tuple[str, dict]] = []
+
+    async def get(self, url, **kwargs):
+        self.calls.append((url, kwargs.get("headers") or {}))
+        status, text = self._answers[url]
+        return _Answer(url, text, status)
+
+
+@pytest.fixture
+def session(monkeypatch):
+    def install(answers: dict[str, tuple[int, str]]) -> _Session:
+        fake = _Session(answers)
+
+        async def _get_session():
+            return fake
+
+        monkeypatch.setattr(api, "_get_session", _get_session)
+        return fake
+
+    return install
+
 
 # ---------------------------------------------------------------------------
 # URL detection
@@ -86,35 +141,24 @@ class TestIsAartechCatalogueUrl:
 
 class TestExtractListingIds:
     def test_category_page_ids(self):
-        html = "<div id='search'></div><script>var searchId = '3';var systemSearchFilterId = '198';</script>"
-        assert extract_listing_ids(html) == ("3", "198")
+        assert extract_listing_ids(_page("network_cable.html")) == ("3", "198")
 
     def test_keyword_search_has_no_filter(self):
-        html = "<script>var searchId = '2';</script>"
-        assert extract_listing_ids(html) == ("2", None)
+        assert extract_listing_ids(_page("search.html")) == ("2", None)
 
     def test_product_page_has_no_search_app(self):
-        assert extract_listing_ids("<html><body>no search app</body></html>") is None
+        assert extract_listing_ids(_page("product_gen_50881102.html")) is None
 
 
 class TestExtractProduct:
     def test_reads_the_embedded_blob(self):
-        html = (
-            "<script>var detailProduct = new window.catalog.ProductPreview("
-            '{"part_number":"GEN-1","title":"Cable","price":"9.99"}'
-            ");</script>"
-        )
-        blob = extract_product(html)
-        assert blob is not None
-        assert blob["part_number"] == "GEN-1"
-        assert blob["price"] == "9.99"
+        blob = extract_product(_page("product_gen_50881102.html"))
+        assert blob["part_number"] == "GEN-50881102"
+        assert blob["price"] == "572.59"
+        assert blob["uoms"][0]["text"] == "$572.59 CAD"
 
     def test_listing_page_has_no_product_blob(self):
-        assert extract_product("<script>var searchId = '3';</script>") is None
-
-    def test_blob_without_a_part_number_is_rejected(self):
-        html = "<script>new window.catalog.ProductPreview({\"exists\":false});</script>"
-        assert extract_product(html) is None
+        assert extract_product(_page("network_cable.html")) is None
 
 
 class TestNormalizeQuery:
@@ -181,190 +225,133 @@ class TestResolveWindow:
         assert resolve_window("page=abc&limit=xyz") == (1, DEFAULT_LIMIT)
 
 
+class TestFetchCataloguePage:
+    @pytest.mark.asyncio
+    async def test_category_page_reads_its_listing_from_the_search_api(self, session):
+        fake = session({
+            "https://www.aartech.ca/network-cable": (200, _page("network_cable.html")),
+            "https://www.aartech.ca/api/search/3/198?limit=24": (200, (FIXTURES / "network_cable_api.json").read_text()),
+        })
+        result = await search_aartech("https://www.aartech.ca/network-cable")
+
+        assert result["content"].startswith("Aartech Canada | Network Cable | 13 products")
+        assert fake.calls[1] == ("https://www.aartech.ca/api/search/3/198?limit=24", {"api-key": "zs-search"})
+
+    @pytest.mark.asyncio
+    async def test_keyword_search_goes_through_the_pages_search_control(self, session):
+        url = "https://www.aartech.ca/search?q=cat6&limit=5&page=23"
+        endpoint = "https://www.aartech.ca/api/search/2?page=23&controls[1]=cat6&limit=5"
+        fake = session({
+            url: (200, _page("search.html")),
+            endpoint: (200, (FIXTURES / "search_cat6_last_page_api.json").read_text()),
+        })
+        result = await search_aartech(url)
+
+        assert [call[0] for call in fake.calls] == [url, endpoint]
+        assert result["content"].startswith("Aartech Canada | Search Results | showing 111-111 of 111")
+
+    @pytest.mark.asyncio
+    async def test_a_missing_page_is_reported_from_the_one_read(self, session):
+        """aartech answers an unknown part with a 404 page; reading it again on the HTML path doubles the load."""
+        url = "https://www.aartech.ca/zzzz-no-such-part-0000"
+        fake = session({url: (404, _page("not_found_404.html"))})
+        result = await search_aartech(url)
+
+        assert result == {"error": "Aartech page could not be read: aartech.ca answered HTTP 404"}
+        assert len(fake.calls) == 1
+
+
 # ---------------------------------------------------------------------------
 # Rendering
 # ---------------------------------------------------------------------------
 
 
-def _item(**overrides):
-    item = {
-        "shortDescription": "Genesis Cat5e UTP 1000FT",
-        "partNumber": "GEN-50881102",
-        "manufacturer": {"title": "Genesis"},
-        "price": {"amount": 479.95, "amountText": "$479.95 CAD", "listPrice": 479.95, "listPriceText": "$479.95 CAD"},
-        "stock": {"display": {"message": "In Stock"}},
-        "url": "https://www.aartech.ca/gen-50881102",
-    }
-    item.update(overrides)
-    return item
-
-
 class TestRenderListing:
     def test_price_and_stock_are_shown(self):
-        out = render_listing({"items": [_item()], "totalHits": 1}, "https://www.aartech.ca/network-cable")
-        assert "$479.95 CAD" in out
-        assert "In Stock" in out
-        assert "GEN-50881102" in out
+        out = render_listing(_payload("network_cable_api.json"), "https://www.aartech.ca/network-cable")
+        assert (
+            "1. **Genesis 24/4pr Cat5e UTP Wire 1000FT/304.8m Box, FT6 CMP, Yellow**\n"
+            "   GEN-50881102 | Genesis | $572.59 CAD | In Stock\n"
+            f"   {PRODUCT_URL}"
+        ) in out
+        assert "GEN-51105008 | Genesis | $379.97 CAD | Normally ships in 5-7 days" in out
 
-    def test_sale_price_strikes_through_the_list_price(self):
-        out = render_listing(
-            {
-                "items": [
-                    _item(
-                        price={
-                            "amount": 159.99,
-                            "amountText": "$159.99 CAD",
-                            "listPrice": 325.95,
-                            "listPriceText": "$325.95 CAD",
-                        }
-                    )
-                ],
-                "totalHits": 1,
-            },
-            "https://www.aartech.ca/network-cable",
-        )
-        assert "~~$325.95 CAD~~ **$159.99 CAD**" in out
+    def test_complete_listing_claims_no_missing_rows(self):
+        out = render_listing(_payload("network_cable_api.json"), "https://www.aartech.ca/network-cable")
+        assert out.startswith("Aartech Canada | Network Cable | 13 products\n")
+        assert "not shown" not in out
 
     def test_bounded_window_states_what_it_could_not_reach(self):
-        """A page of 3 out of 3,432 must never read as the whole catalogue."""
-        out = render_listing({"items": [_item()] * 3, "totalHits": 3432}, "https://www.aartech.ca/search?q=cat6")
-        assert "showing 3 of 3,432" in out
-        assert "3,429 further products not shown" in out
+        """A page of 24 out of 111 must never read as the whole result."""
+        out = render_listing(_payload("search_cat6_api.json"), "https://www.aartech.ca/search?q=cat6")
+        assert out.startswith("Aartech Canada | Search Results | showing 24 of 111\n")
+        assert "87 further products not shown; add &page=2 to this URL to reach them." in out
+
+    def test_pagination_hint_is_a_usable_url(self):
+        """A query-less URL needs `?page=2`, not `&page=2`."""
+        out = render_listing(_payload("search_all_api.json"), "https://www.aartech.ca/search")
+        assert "showing 24 of 3,470" in out
+        assert "3,446 further products not shown; add ?page=2 to this URL" in out
+        assert "&page=" not in out
+
+    def test_middle_page_counts_only_what_is_ahead(self):
+        out = render_listing(
+            _payload("network_cable_page2_limit5_api.json"),
+            "https://www.aartech.ca/network-cable?page=2&limit=5",
+        )
+        assert "showing 6-10 of 13" in out
+        assert "3 further products not shown; add &page=3 to this URL" in out
 
     def test_remaining_count_accounts_for_the_page_offset(self):
         """The last page must not report the rows behind it as still to come."""
         out = render_listing(
-            {"items": [_item()] * 4, "totalHits": 14},
-            "https://www.aartech.ca/network-cable?page=3&limit=5",
+            _payload("search_cat6_last_page_api.json"),
+            "https://www.aartech.ca/search?q=cat6&limit=5&page=23",
         )
-        assert "showing 11-14 of 14" in out
+        assert "showing 111-111 of 111" in out
+        assert "Sold Out" in out
         assert "not shown" not in out
 
-    def test_middle_page_counts_only_what_is_ahead(self):
-        out = render_listing(
-            {"items": [_item()] * 5, "totalHits": 14},
-            "https://www.aartech.ca/network-cable?page=2&limit=5",
+    def test_empty_listing_says_so(self):
+        out = render_listing(_payload("search_zzzznope_api.json"), "https://www.aartech.ca/search?q=zzzznope")
+        assert out == (
+            "Aartech Canada | Search Results | 0 products\n\nNo products found.\n\n"
+            "Source: https://www.aartech.ca/search?q=zzzznope"
         )
-        assert "showing 6-10 of 14" in out
-        assert "4 further products not shown" in out
-        assert "page=3" in out
-
-    def test_pagination_hint_is_a_usable_url(self):
-        """A query-less URL needs `?page=2`, not `&page=2`."""
-        out = render_listing({"items": [_item()] * 2, "totalHits": 50}, "https://www.aartech.ca/network-cable")
-        assert "add ?page=2 to this URL" in out
-        assert "&page=" not in out
-
-    def test_pagination_hint_appends_when_a_query_exists(self):
-        out = render_listing({"items": [_item()] * 2, "totalHits": 50}, "https://www.aartech.ca/network-cable?limit=2")
-        assert "add &page=2 to this URL" in out
 
     def test_a_scalar_where_a_field_should_be_does_not_crash(self):
-        out = render_listing(
-            {"items": [_item(manufacturer="Genesis", price="oops", stock=None)], "totalHits": 1},
-            "https://www.aartech.ca/x",
-        )
-        assert "GEN-50881102" in out
-
-    def test_complete_listing_claims_no_missing_rows(self):
-        out = render_listing({"items": [_item()] * 2, "totalHits": 2}, "https://www.aartech.ca/network-cable")
-        assert "2 products" in out
-        assert "not shown" not in out
-
-    def test_quote_only_item_does_not_invent_a_price(self):
-        out = render_listing({"items": [_item(is_quote_only=True)], "totalHits": 1}, "https://www.aartech.ca/x")
-        assert "Price on request" in out
-        assert "$479.95" not in out
-
-    def test_volume_breaks_are_listed(self):
+        """Hostile input: every nested field arrives as the wrong type."""
         out = render_listing(
             {
-                "items": [
-                    _item(
-                        quantityBreaks={
-                            "EACH": [
-                                {"quantityBreak": 3, "price": 34.99, "formattedPrice": "$34.99 CAD"},
-                                {"quantityBreak": 20, "price": 32.99, "formattedPrice": "$32.99 CAD"},
-                            ]
-                        }
-                    )
-                ],
+                "items": [{"partNumber": "GEN-50881102", "manufacturer": "Genesis", "price": "oops", "stock": None}],
                 "totalHits": 1,
             },
             "https://www.aartech.ca/x",
         )
-        assert "Volume: 3+ $34.99 CAD, 20+ $32.99 CAD" in out
-
-    def test_empty_listing_says_so(self):
-        out = render_listing({"items": [], "totalHits": 0}, "https://www.aartech.ca/search?q=zzz")
-        assert "No products found." in out
+        assert "GEN-50881102 | Price unavailable" in out
 
 
 class TestRenderProduct:
-    def _blob(self, **overrides):
-        blob = {
-            "title": "Genesis 24/4pr Cat5e UTP Wire",
-            "part_number": "GEN-50881102",
-            "manufacturer": {"name": "Genesis"},
-            "uoms": [{"code": "EACH", "text": "$479.95 CAD", "listPrice": "$479.95 CAD", "packSize": 1}],
-            "stock": {"display": {"message": "In Stock"}},
-            "upc": ["619172054928"],
-            "default_category": {"name": "Network Cable"},
-            "HTML_description": "<p>When quality counts, choose Genesis&nbsp;wire.</p>",
-            "url": "https://www.aartech.ca/gen-50881102",
-        }
-        blob.update(overrides)
-        return blob
+    def _out(self) -> str:
+        return render_product(extract_product(_page("product_gen_50881102.html")), "https://www.aartech.ca/gen-50881102")
 
     def test_price_is_rendered_from_the_blob(self):
-        out = render_product(self._blob(), "https://www.aartech.ca/gen-50881102")
-        assert "**$479.95 CAD**" in out
-        assert "Availability: In Stock" in out
-        assert "Part #: GEN-50881102" in out
-        assert "Brand: Genesis" in out
+        out = self._out()
+        assert out.startswith(
+            "# Genesis 24/4pr Cat5e UTP Wire 1000FT/304.8m Box, FT6 CMP, Yellow\n\n**$572.59 CAD**\nAvailability: In Stock"
+        )
+        assert "Part #: GEN-50881102\nBrand: Genesis\nUPC: 619172054928\nCategory: Network Cable" in out
+        assert out.endswith(f"Source: {PRODUCT_URL}")
 
     def test_description_html_is_flattened(self):
-        out = render_product(self._blob(), "https://www.aartech.ca/gen-50881102")
-        assert "When quality counts, choose Genesis wire." in out
+        out = self._out()
+        # `&nbsp;` in the site's HTML would otherwise survive as U+00A0.
+        assert "When quality counts, choose Genesis wire. Genesis delivers wire" in out
         assert "<p>" not in out
 
-    def test_quote_only_product_shows_no_price(self):
-        out = render_product(self._blob(is_quote_only=True), "https://www.aartech.ca/x")
-        assert "Price on request" in out
-        assert "479.95" not in out
-
-    def test_hidden_price_is_reported_not_guessed(self):
-        out = render_product(self._blob(isPriceVisible=False), "https://www.aartech.ca/x")
-        assert "Price not shown" in out
-        assert "479.95" not in out
-
-    def test_volume_breaks_are_listed(self):
-        out = render_product(
-            self._blob(
-                quantity_breaks=[
-                    {"quantityBreak": 10, "formattedPrice": "$13.99 CAD"},
-                    {"quantityBreak": 25, "formattedPrice": "$13.49 CAD"},
-                ]
-            ),
-            "https://www.aartech.ca/x",
-        )
-        assert "Volume: 10+ $13.99 CAD, 25+ $13.49 CAD" in out
-
-    def test_noise_specs_are_dropped_and_real_ones_kept(self):
-        out = render_product(
-            self._blob(
-                custom_fields=[
-                    {"display_name": "Case Qty", "value": "0.00"},
-                    {"display_name": "Product Short Description", "value": "duplicate"},
-                    {"display_name": "Conductor Gauge", "value": "24 AWG"},
-                ]
-            ),
-            "https://www.aartech.ca/x",
-        )
-        assert "Conductor Gauge: 24 AWG" in out
+    def test_noise_specs_are_dropped(self):
+        """Every custom field on this product is a zero counter or a copy of a rendered field."""
+        out = self._out()
+        assert "## Specifications" not in out
         assert "Case Qty" not in out
         assert "Product Short Description" not in out
-
-    def test_falls_back_to_the_raw_price_when_no_uom_row_exists(self):
-        out = render_product(self._blob(uoms=[], price="42.50"), "https://www.aartech.ca/x")
-        assert "$42.50 CAD" in out

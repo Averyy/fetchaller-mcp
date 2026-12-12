@@ -73,6 +73,12 @@ def is_amazon_store(url: str) -> bool:
 # CSS selectors for elements to remove before markdown conversion
 # ---------------------------------------------------------------------------
 
+# Amabot slots are Amazon's merchandising placements (ads, promos, upsells),
+# each a ``*_feature_div`` named for it (``pocdAmabot_feature_div``,
+# ``ad-endcap-1-dramabot_feature_div``). None carries the product's own data,
+# and some ship an empty skeleton the page fills after load.
+AMABOT_SLOT_SELECTOR = '[id$="_feature_div"][id*="amabot" i]'
+
 SELECTORS_LIST = [
     # --- Navigation & chrome ---
     "#navbar",
@@ -237,7 +243,29 @@ SELECTORS_LIST = [
     '[data-component-type="sp-detail"]',
     '[data-component-type="sp-detail-2"]',
     '[data-ad-details]',
+
+    # --- Amabot merchandising slots ---
+    AMABOT_SLOT_SELECTOR,
 ]
+
+
+def collect_shell_evidence(html: str) -> tuple[tuple[str, ...], dict[str, object]]:
+    """``js_render.collect_shell_evidence`` for the page fetch renders.
+
+    The JS-render check reads the raw document, and an Amabot slot can ship an
+    empty skeleton spinner (amazon.com's ``#pocdAmabot_feature_div``) that read
+    as a section still loading. The slots are dropped from the output, so they
+    are dropped here too. Runs in the isolated parser process.
+    """
+    from . import js_render
+
+    soup = BeautifulSoup(html, "lxml")
+    slots = soup.select(AMABOT_SLOT_SELECTOR)
+    if not slots:
+        return js_render.collect_shell_evidence(html)
+    for slot in slots:
+        slot.decompose()
+    return js_render.collect_shell_evidence(str(soup))
 
 
 # ---------------------------------------------------------------------------
@@ -469,10 +497,11 @@ _POSTPROCESS_PATTERNS: list[tuple[re.Pattern, str]] = [
     (re.compile(r"(?:^|\n)#### Select to learn more\n"), "\n"),
     # "View Image Gallery" link
     (re.compile(r"(?:^|\n)View Image Gallery\n"), "\n"),
-    # "Verified Purchase" labels (redundant noise). Lookahead on the trailing \n
-    # so back-to-back occurrences don't leak (a match that eats the \n strips the
-    # next line's own (?:^|\n) anchor — the pitfall the sibling modules avoid).
-    (re.compile(r"(?:^|\n)[ \t]*Verified Purchase(?=\n|$)"), ""),
+    # "Verified Purchase" labels (redundant noise), bare or, as review blocks
+    # carry it since 2026-12, a link to the help page. Lookahead on the trailing
+    # \n so back-to-back occurrences don't leak (a match that eats the \n strips
+    # the next line's own (?:^|\n) anchor — the pitfall the sibling modules avoid).
+    (re.compile(r"(?:^|\n)[ \t]*(?:Verified Purchase|\[Verified Purchase\]\([^\)\n]*\))(?=\n|$)"), ""),
     # Bare "Back to top" link
     (re.compile(r"(?:^|\n)Back to top\n"), "\n"),
     # Footer section headers (use lookahead to avoid consuming the \n needed by next match)
@@ -516,8 +545,8 @@ _POSTPROCESS_PATTERNS: list[tuple[re.Pattern, str]] = [
     (re.compile(r"(?:^|\n)[A-Z][a-z ]+\(\d+\)(?=\n|$)"), ""),
     # "Brief/Full content visible" toggle instructions
     (re.compile(r"(?:^|\n)(?:Brief|Full) content visible[^\n]*\n"), "\n"),
-    # "Report an issue with this product" (no link variant)
-    (re.compile(r"(?:^|\n)Report an issue with this product\n"), "\n"),
+    # "Report an issue with this product[ or seller]" (no link variant)
+    (re.compile(r"(?:^|\n)Report an issue with this product(?: or seller)?\n"), "\n"),
     # "Documents and guides" header (under Safety section, no content)
     (re.compile(r"(?:^|\n)Documents and guides\n"), "\n"),
     # "Safety Information (PDF)" link text

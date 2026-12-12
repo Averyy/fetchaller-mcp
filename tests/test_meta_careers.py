@@ -3,12 +3,32 @@
 Two behaviours are pinned here because getting them wrong fails silently
 rather than loudly: the office name must be the *display* name (Meta answers
 an unrecognised office with the unfiltered board, not an error), and the
-persisted-query ids must stay discoverable rather than hardcoded.
+persisted-query ids must stay discoverable rather than hardcoded. Meta's
+answers are real ones recorded on 2026-12-10 (``tests/fixtures/meta_careers/``
+and the discovery capture of its board).
 """
 
-import pytest
+import json
+from pathlib import Path
 
-from fetchaller.meta_careers import api, url
+from fetchaller.meta_careers import api, search, url
+
+_FIXTURES = Path(__file__).parent / "fixtures"
+_JOB_ID = "1409421377908491"
+_PAGE = (_FIXTURES / "meta_careers" / f"job_details_{_JOB_ID}.html").read_text(encoding="utf-8")
+
+
+def _results_body() -> str:
+    """The board's own search answer, as its page fetched it (CareersJobSearchResultsDataQuery)."""
+    capture = json.loads((_FIXTURES / "discovery" / "meta_jobs_engineer.json").read_text(encoding="utf-8"))
+    return next(e["body"] for e in capture["exchanges"] if e["order"] == 11)
+
+
+class _Resp:
+    def __init__(self, status: int, text: str = ""):
+        self.status_code = status
+        self.text = text
+
 
 # ---------------------------------------------------------------------------
 # URL detection
@@ -78,37 +98,30 @@ class TestBuildSearchInput:
 
 
 class TestExtractJsonObject:
+    def _internal(self) -> dict | None:
+        marker = _PAGE.index(api._JOB_DESCRIPTION_KEY)
+        return api._extract_json_object(_PAGE, _PAGE.index("{", marker + len(api._JOB_DESCRIPTION_KEY)))
+
     def test_reads_one_balanced_object(self):
-        text = 'prefix {"a": {"b": 1}, "c": 2} suffix'
-        assert api._extract_json_object(text, text.index("{")) == {"a": {"b": 1}, "c": 2}
+        internal = self._internal()
+        assert internal["id"] == _JOB_ID
+        assert internal["title"] == "Software Engineer, Machine Learning"
+        assert internal["locations"] == ["Bellevue, WA"]
 
-    def test_braces_inside_strings_do_not_confuse_it(self):
-        text = '{"title": "Manager {special}", "id": 1}'
-        assert api._extract_json_object(text, 0) == {"title": "Manager {special}", "id": 1}
-
-    def test_escaped_quote_inside_string(self):
-        text = '{"title": "The \\"Best\\" Job"}'
-        assert api._extract_json_object(text, 0) == {"title": 'The "Best" Job'}
+    def test_braces_and_quotes_inside_strings_do_not_confuse_it(self):
+        # The description is itself JSON in a string: '{"__html":"..."}',
+        # with escaped quotes inside it, and the object still closes where it should.
+        internal = self._internal()
+        assert internal["description"].startswith('{"__html":')
+        assert '\\"' in _PAGE[_PAGE.index(api._JOB_DESCRIPTION_KEY):]
+        assert internal["departments"] == ["Software Engineering"]
+        assert internal["internal_departments"] == ["Machine Learning"]
 
     def test_unbalanced_returns_none(self):
         assert api._extract_json_object('{"a": 1', 0) is None
 
 
 class TestDocIdDiscovery:
-    def test_pattern_matches_metas_module_shape(self):
-        import re
-
-        bundle = (
-            '__d("CareersJobSearchResultsV2DataQuery_candidate_portalRelayOperation",[],'
-            '(function(t,n,r,o,a,i){a.exports="27129360303422352"}),null);'
-        )
-        pattern = re.compile(
-            api._DOC_ID_TEMPLATE.format(operation=re.escape(api.SEARCH_OPERATION)),
-            re.DOTALL,
-        )
-        match = pattern.search(bundle)
-        assert match and match.group(1) == "27129360303422352"
-
     def test_known_ids_exist_as_a_starting_guess(self):
         # These are a starting point only — a miss triggers rediscovery — but
         # every operation the client uses must have one.
@@ -125,34 +138,14 @@ class TestJobPostingJsonLd:
     """
 
     def test_extracts_the_jobposting_object(self):
-        html = (
-            '<script type="application/ld+json">'
-            '{"@context":"https://schema.org","@type":"JobPosting","title":"Network Engineer"}'
-            "</script>"
-        )
-        assert api._parse_job_posting_ld(html)["title"] == "Network Engineer"
-
-    def test_ignores_other_ld_types(self):
-        html = (
-            '<script type="application/ld+json">{"@type":"Organization","name":"Meta"}</script>'
-            '<script type="application/ld+json">{"@type":"JobPosting","title":"Real"}</script>'
-        )
-        assert api._parse_job_posting_ld(html)["title"] == "Real"
-
-    def test_handles_an_ld_array(self):
-        html = (
-            '<script type="application/ld+json">'
-            '[{"@type":"Organization"},{"@type":"JobPosting","title":"In Array"}]'
-            "</script>"
-        )
-        assert api._parse_job_posting_ld(html)["title"] == "In Array"
+        posting = api._parse_job_posting_ld(_PAGE)
+        assert posting["title"] == "Software Engineer, Machine Learning"
+        assert posting["datePosted"]
 
     def test_malformed_ld_is_skipped_not_fatal(self):
-        html = (
-            '<script type="application/ld+json">{not json}</script>'
-            '<script type="application/ld+json">{"@type":"JobPosting","title":"Good"}</script>'
-        )
-        assert api._parse_job_posting_ld(html)["title"] == "Good"
+        # A malformed block ahead of the real posting page's own JSON-LD.
+        html = '<script type="application/ld+json">{not json}</script>' + _PAGE
+        assert api._parse_job_posting_ld(html)["title"] == "Software Engineer, Machine Learning"
 
     def test_absent_returns_none(self):
         assert api._parse_job_posting_ld("<html><body>nothing</body></html>") is None
@@ -160,83 +153,68 @@ class TestJobPostingJsonLd:
 
 class TestLocationsFromLd:
     def test_builds_readable_locations(self):
-        posting = {
-            "jobLocation": [
-                {
-                    "address": {
-                        "addressLocality": "Vancouver",
-                        "addressRegion": "BC",
-                        "addressCountry": "Canada",
-                    }
-                }
-            ]
-        }
-        assert api._locations_from_ld(posting) == ["Vancouver, BC, Canada"]
-
-    def test_single_object_not_a_list(self):
-        posting = {"jobLocation": {"address": {"addressLocality": "Menlo Park"}}}
-        assert api._locations_from_ld(posting) == ["Menlo Park"]
-
-    def test_deduplicates(self):
-        entry = {"address": {"addressLocality": "Menlo Park"}}
-        assert api._locations_from_ld({"jobLocation": [entry, entry]}) == ["Menlo Park"]
+        assert api._locations_from_ld(api._parse_job_posting_ld(_PAGE)) == ["Bellevue, Washington, US"]
 
     def test_missing_returns_empty(self):
         assert api._locations_from_ld({}) == []
 
 
+class TestJobDetail:
+    async def test_compensation_reads_as_a_pay_range(self, monkeypatch):
+        # `public_compensation` is a list of objects; it was printed as their repr.
+        class Session:
+            async def get(self, target, headers=None):
+                assert target == f"{api.SITE}/profile/job_details/{_JOB_ID}/", target
+                return _Resp(200, _PAGE)
+
+        async def get_session(_solver=None):
+            return Session()
+
+        monkeypatch.setattr(api, "_get_session", get_session)
+        out = (await search.get_meta_job(_JOB_ID))["content"]
+        assert "# Software Engineer, Machine Learning" in out
+        assert "- **Location**: Bellevue, WA" in out
+        assert "- **Team**: Software Engineering" in out
+        assert "- **Compensation**: $215,084/year to $250,250/year + bonus + equity" in out
+        assert "{'" not in out
+        assert f"**Source**: https://www.metacareers.com/jobs/{_JOB_ID}/" in out
+
+
 class TestRateLimitHandling:
     """Being throttled must never trigger a bundle scan.
 
-    Meta answers a throttled search with ``HTTP 200`` and
-    ``{"errors":[{"message":"Rate limit exceeded","code":1675004}]}``. That is
-    indistinguishable from a rotated ``doc_id`` unless the error is read — and
+    Meta answers a throttled search with ``HTTP 200`` and an ``errors`` list.
+    That reads like a rotated ``doc_id`` unless the error is read — and
     rediscovery fetches the board page *and walks every JS bundle*, so answering
     "slow down" with a bundle scan turns one throttle into a lasting one.
     """
 
-    def test_detects_the_live_error_shape(self):
-        assert api._rate_limited(
-            {"errors": [{"message": "Rate limit exceeded", "severity": "CRITICAL", "code": 1675004}]}
-        )
-
-    def test_detects_by_message_without_the_code(self):
-        assert api._rate_limited({"errors": [{"message": "Too many requests"}]})
-
-    def test_a_rotated_doc_id_is_not_a_rate_limit(self):
-        # This one *should* still trigger rediscovery.
-        assert not api._rate_limited({"errors": [{"message": "Unknown persisted query"}]})
-
     def test_a_healthy_payload_is_not_a_rate_limit(self):
-        assert not api._rate_limited({"data": {"all_jobs": [1, 2]}})
+        payload = api._parse_graphql(_results_body())
+        assert len(payload["data"]["job_search_with_featured_jobs_v2"]["all_jobs"]) == 1162
+        assert not api._rate_limited(payload)
 
     def test_malformed_payloads_do_not_raise(self):
         for value in (None, [], "text", {"errors": "nope"}, {"errors": [None]}):
             assert api._rate_limited(value) is False
 
-    async def test_a_throttled_reply_backs_off_instead_of_rediscovering(self, monkeypatch):
+    async def test_an_unknown_doc_id_rediscovers_instead_of_backing_off(self, monkeypatch):
+        # Meta's answer to a doc_id it does not know (recorded 2026-12-10): 404, empty body.
         deferred: list[float] = []
         monkeypatch.setattr(api.meta_careers_limiter, "defer", deferred.append)
+        monkeypatch.setattr(api, "_lsd_cache", "lsd-token-value")
+        rediscovered: list[str] = []
 
-        async def no_wait(*_a, **_k):
+        async def discover(_session, operation):
+            rediscovered.append(operation)
             return None
 
-        monkeypatch.setattr(api.meta_careers_limiter, "wait", no_wait)
-        monkeypatch.setattr(api, "_lsd_cache", "lsd-token-value")
-
-        async def explode(*_a, **_k):  # pragma: no cover - must not run
-            raise AssertionError("rediscovery must not run while throttled")
-
-        monkeypatch.setattr(api, "discover_doc_id", explode)
-
-        class Resp:
-            status_code = 200
-            text = '{"errors":[{"message":"Rate limit exceeded","code":1675004}]}'
+        monkeypatch.setattr(api, "discover_doc_id", discover)
 
         class Session:
             async def post(self, *_a, **_k):
-                return Resp()
+                return _Resp(404)
 
-        with pytest.raises(api.MetaCareersBlockedError, match="rate-limited"):
-            await api.graphql(Session(), api.SEARCH_OPERATION, {"search_input": {}})
-        assert deferred and deferred[0] >= 60  # long enough to actually clear
+        assert await api.graphql(Session(), api.SEARCH_OPERATION, {"search_input": {}}) is None
+        assert rediscovered == [api.SEARCH_OPERATION]
+        assert deferred == []

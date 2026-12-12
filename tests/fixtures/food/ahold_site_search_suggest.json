@@ -1,0 +1,20 @@
+{
+ "response": {
+  "hasNutrition": false,
+  "runId": [],
+  "modelId": [],
+  "invocationId": [],
+  "reranked": [],
+  "facets": {},
+  "products": [],
+  "simpleFacets": [],
+  "productGroups": {},
+  "keywords": "chereos",
+  "suggestedKeywords": "cheerios",
+  "pagination": {
+   "rows": 40,
+   "start": 0,
+   "total": 0
+  }
+ }
+}

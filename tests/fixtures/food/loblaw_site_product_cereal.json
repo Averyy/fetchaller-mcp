@@ -1,0 +1,577 @@
+{
+ "code": "21103492_EA",
+ "name": "Cinnamon Toast Crunch Breakfast Cereal, Family Size, Whole Grains",
+ "description": "<p>Wake up to the epic combination of cinnamon and sugar in Cinnamon Toast Crunch Breakfast Cereal. Every crispy square is blasted with Cinnadust, the irresistible mix of real cinnamon and sugar that makes your mouth happy. Parents like that each crispy square is made with whole grain wheat, and without artificial flavours or colours. Plus, every serving provides vitamins and minerals as part of a delicious kids breakfast. The classic kids snack is a favourite with grown-ups, too. This cereal is perfect for breakfast with milk, as an afternoon snack, or added to your favourite cereal bars or party mix. Contains one 591 gram Family Size cereal box in total. 1 cup</p><ul><li>BREAKFAST CEREAL: Wake up to the epic combination of cinnamon and sugar in Cinnamon Toast Crunch Breakfast Cereal; Perfect for breakfast with milk, as an afternoon snack, or added to your favourite cereal bars or party mix</li><li>SWEET CINNAMON SUGAR: Crispy, sweetened whole wheat and rice squares are blasted with Cinnadust, the irresistible mix of real cinnamon and sugar that makes your mouth happy</li><li>WHOLE GRAINS: Made with whole grains as the first ingredient and made with real cinnamon; No artificial flavours or colours</li><li>PANTRY FAVOURITE: A pantry and kids snacking favourite; Family Size box is a perfect addition to your weekly groceries and on-the-go snack</li><li>CONTAINS: 591 g, one ct</li></ul>",
+ "brand": "General Mills",
+ "isPrimaryVariant": false,
+ "packageSize": "591 g",
+ "mchCode": "M10210102",
+ "offers": [
+  {
+   "price": {
+    "value": 7.0,
+    "unit": "ea",
+    "quantity": 1,
+    "reasonCode": 1,
+    "type": "SPECIAL",
+    "expiryDate": "2026-12-16T00:00"
+   },
+   "wasPrice": null,
+   "comparisonPrices": [
+    {
+     "value": 1.18,
+     "unit": "g",
+     "quantity": 100,
+     "reasonCode": null,
+     "type": "REGULAR",
+     "expiryDate": null
+    }
+   ],
+   "memberOnlyPrice": null,
+   "memberOnlyComparisonPrices": [],
+   "sellerId": "",
+   "sellerName": null,
+   "promotions": [],
+   "stockStatus": "OK",
+   "fees": null,
+   "shoppable": true,
+   "specifications": null,
+   "offerId": null,
+   "offerType": "OG",
+   "status": null,
+   "badges": {
+    "loyaltyBadge": null,
+    "dealBadge": null,
+    "newItemBadge": null,
+    "hotmBadge": null,
+    "promotionalBadge": null,
+    "recyclingFeeBadge": null,
+    "subscribeEarnBadge": null,
+    "mustTryBadge": null,
+    "preparedInCanadaBadge": null,
+    "madeInCanadaBadge": null,
+    "productOfCanadaBadge": null,
+    "tariffAppliedBadge": null,
+    "preparedInQuebecBadge": null
+   },
+   "dealPrice": null,
+   "mopDealPrice": null,
+   "ehfTotal": null,
+   "deposit": null,
+   "environmentalHandlingFee": null,
+   "taxInfo": ""
+  }
+ ],
+ "pricingUnits": {
+  "type": "SOLD_BY_EACH",
+  "unit": "ea",
+  "interval": 1,
+  "minOrderQuantity": 1,
+  "maxOrderQuantity": 24,
+  "weighted": false
+ },
+ "breadcrumbs": [
+  {
+   "categoryCode": "27985",
+   "name": "Food",
+   "url": "/food/c/27985"
+  },
+  {
+   "categoryCode": "28006",
+   "name": "Pantry",
+   "url": "/food/pantry/c/28006"
+  },
+  {
+   "categoryCode": "28183",
+   "name": "Cereal & Breakfast",
+   "url": "/food/pantry/cereal-breakfast/c/28183"
+  },
+  {
+   "categoryCode": "29892",
+   "name": "Kids Cereals",
+   "url": "/food/pantry/cereal-breakfast/kids-cereals/c/29892"
+  }
+ ],
+ "articleNumber": "21103492",
+ "ingredients": "Whole Grain Wheat, Sugars (sugar And/or Golden Sugar, Fructose, Maltodextrin, Dextrose), Rice Flour, High Monounsaturated Canola, Canola And/or High Monounsaturated Sunflower Oil, Salt, Cinnamon, Calcium Carbonate, Trisodium Phosphate, Soy Lecithin, Caramel (colour), Rosemary Extract, Bht, Sodium Benzoate, Vitamins And Minerals: Iron, Niacinamide (vitamin B3), Calcium Pantothenate (vitamin B5), Pyridoxine Hydrochloride (vitamin B6), Folate.\nContains: Wheat, Soy.",
+ "nutritionFacts": [
+  {
+   "topNutrition": [
+    {
+     "code": "servingSizeEN",
+     "valueInGram": "41 g",
+     "valuePercent": null,
+     "subNutrients": null
+    },
+    {
+     "code": "houseHoldServingSize",
+     "valueInGram": "1.0 cup",
+     "valuePercent": null,
+     "subNutrients": null
+    }
+   ],
+   "calories": {
+    "code": "calories",
+    "valueInGram": "170 cal",
+    "valuePercent": null,
+    "subNutrients": null
+   },
+   "totalFat": {
+    "code": "totalFat",
+    "valueInGram": "4.0 g",
+    "valuePercent": "5 %",
+    "subNutrients": [
+     {
+      "code": "saturatedFat",
+      "valueInGram": "0.3 g",
+      "valuePercent": null,
+      "subNutrients": null
+     },
+     {
+      "code": "transFat",
+      "valueInGram": "0.0 g",
+      "valuePercent": "5 %",
+      "subNutrients": null
+     },
+     {
+      "code": "saturatedTransFat",
+      "valueInGram": null,
+      "valuePercent": "2 %",
+      "subNutrients": null
+     }
+    ]
+   },
+   "totalCarbohydrate": {
+    "code": "totalCarbohydrate",
+    "valueInGram": "33 g",
+    "valuePercent": "0 %",
+    "subNutrients": [
+     {
+      "code": "sugar",
+      "valueInGram": "12 g",
+      "valuePercent": "12 %",
+      "subNutrients": null
+     },
+     {
+      "code": "dietaryFiber",
+      "valueInGram": "2 g",
+      "valuePercent": "7 %",
+      "subNutrients": null
+     }
+    ]
+   },
+   "protein": {
+    "code": "protein",
+    "valueInGram": "2 g",
+    "valuePercent": null,
+    "subNutrients": null
+   },
+   "potassium": {
+    "code": "potassium",
+    "valueInGram": "75 mg",
+    "valuePercent": "2 %",
+    "subNutrients": null
+   },
+   "microNutrition": [
+    {
+     "code": "vitaminA",
+     "valueInGram": "0.0 µg",
+     "valuePercent": "0 %",
+     "subNutrients": null
+    },
+    {
+     "code": "vitaminC",
+     "valueInGram": null,
+     "valuePercent": "0 %",
+     "subNutrients": null
+    },
+    {
+     "code": "calcium",
+     "valueInGram": "150 mg",
+     "valuePercent": "12 %",
+     "subNutrients": null
+    },
+    {
+     "code": "iron",
+     "valueInGram": "5.5 mg",
+     "valuePercent": "31 %",
+     "subNutrients": null
+    },
+    {
+     "code": "vitaminD",
+     "valueInGram": "0.0 µg",
+     "valuePercent": "0 %",
+     "subNutrients": null
+    },
+    {
+     "code": "thiamine",
+     "valueInGram": "0.075 mg",
+     "valuePercent": "6 %",
+     "subNutrients": null
+    },
+    {
+     "code": "riboflavin",
+     "valueInGram": "0.03 mg",
+     "valuePercent": "2 %",
+     "subNutrients": null
+    },
+    {
+     "code": "niacin",
+     "valueInGram": "2.0 mg",
+     "valuePercent": "13 %",
+     "subNutrients": null
+    },
+    {
+     "code": "vitaminB6",
+     "valueInGram": "0.25 mg",
+     "valuePercent": "15 %",
+     "subNutrients": null
+    },
+    {
+     "code": "vitaminB12",
+     "valueInGram": "0.0 µg",
+     "valuePercent": "0 %",
+     "subNutrients": null
+    },
+    {
+     "code": "pantothenate",
+     "valueInGram": "0.7 mg",
+     "valuePercent": "14 %",
+     "subNutrients": null
+    },
+    {
+     "code": "phosphorous",
+     "valueInGram": "100.0 mg",
+     "valuePercent": "8 %",
+     "subNutrients": null
+    },
+    {
+     "code": "magnesium",
+     "valueInGram": "25.0 mg",
+     "valuePercent": "6 %",
+     "subNutrients": null
+    },
+    {
+     "code": "zinc",
+     "valueInGram": "0.5 mg",
+     "valuePercent": "5 %",
+     "subNutrients": null
+    }
+   ],
+   "disclaimer": "GM CINN TOAST CRUNCH CRL",
+   "ingredients": "Whole Grain Wheat, Sugars (sugar And/or Golden Sugar, Fructose, Maltodextrin, Dextrose), Rice Flour, High Monounsaturated Canola, Canola And/or High Monounsaturated Sunflower Oil, Salt, Cinnamon, Calcium Carbonate, Trisodium Phosphate, Soy Lecithin, Caramel (colour), Rosemary Extract, Bht, Sodium Benzoate, Vitamins And Minerals: Iron, Niacinamide (vitamin B3), Calcium Pantothenate (vitamin B5), Pyridoxine Hydrochloride (vitamin B6), Folate.\nContains: Wheat, Soy.",
+   "cholesterol": {
+    "code": "cholesterol",
+    "valueInGram": "0 mg",
+    "valuePercent": null,
+    "subNutrients": null
+   },
+   "sodium": {
+    "code": "sodium",
+    "valueInGram": "220 mg",
+    "valuePercent": "10 %",
+    "subNutrients": null
+   }
+  }
+ ],
+ "isVariant": false,
+ "variantTheme": null,
+ "variantGroupId": null,
+ "uom": "EA",
+ "variants": [
+  {
+   "code": "21103492_EA",
+   "name": "Cinnamon Toast Crunch Breakfast Cereal, Family Size, Whole Grains",
+   "description": "<p>Wake up to the epic combination of cinnamon and sugar in Cinnamon Toast Crunch Breakfast Cereal. Every crispy square is blasted with Cinnadust, the irresistible mix of real cinnamon and sugar that makes your mouth happy. Parents like that each crispy square is made with whole grain wheat, and without artificial flavours or colours. Plus, every serving provides vitamins and minerals as part of a delicious kids breakfast. The classic kids snack is a favourite with grown-ups, too. This cereal is perfect for breakfast with milk, as an afternoon snack, or added to your favourite cereal bars or party mix. Contains one 591 gram Family Size cereal box in total. 1 cup</p><ul><li>BREAKFAST CEREAL: Wake up to the epic combination of cinnamon and sugar in Cinnamon Toast Crunch Breakfast Cereal; Perfect for breakfast with milk, as an afternoon snack, or added to your favourite cereal bars or party mix</li><li>SWEET CINNAMON SUGAR: Crispy, sweetened whole wheat and rice squares are blasted with Cinnadust, the irresistible mix of real cinnamon and sugar that makes your mouth happy</li><li>WHOLE GRAINS: Made with whole grains as the first ingredient and made with real cinnamon; No artificial flavours or colours</li><li>PANTRY FAVOURITE: A pantry and kids snacking favourite; Family Size box is a perfect addition to your weekly groceries and on-the-go snack</li><li>CONTAINS: 591 g, one ct</li></ul>",
+   "brand": "General Mills",
+   "isPrimaryVariant": false,
+   "packageSize": "591 g",
+   "mchCode": "M10210102",
+   "offers": [
+    {
+     "price": {
+      "value": 7.0,
+      "unit": "ea",
+      "quantity": 1,
+      "reasonCode": 1,
+      "type": "SPECIAL",
+      "expiryDate": "2026-12-16T00:00"
+     },
+     "wasPrice": null,
+     "comparisonPrices": [
+      {
+       "value": 1.18,
+       "unit": "g",
+       "quantity": 100,
+       "reasonCode": null,
+       "type": "REGULAR",
+       "expiryDate": null
+      }
+     ],
+     "memberOnlyPrice": null,
+     "memberOnlyComparisonPrices": [],
+     "sellerId": "",
+     "sellerName": null,
+     "promotions": [],
+     "stockStatus": "OK",
+     "fees": null,
+     "shoppable": true,
+     "specifications": null,
+     "offerId": null,
+     "offerType": "OG",
+     "status": null,
+     "badges": {
+      "loyaltyBadge": null,
+      "dealBadge": null,
+      "newItemBadge": null,
+      "hotmBadge": null,
+      "promotionalBadge": null,
+      "recyclingFeeBadge": null,
+      "subscribeEarnBadge": null,
+      "mustTryBadge": null,
+      "preparedInCanadaBadge": null,
+      "madeInCanadaBadge": null,
+      "productOfCanadaBadge": null,
+      "tariffAppliedBadge": null,
+      "preparedInQuebecBadge": null
+     },
+     "dealPrice": null,
+     "mopDealPrice": null,
+     "ehfTotal": null,
+     "deposit": null,
+     "environmentalHandlingFee": null,
+     "taxInfo": ""
+    }
+   ],
+   "pricingUnits": {
+    "type": "SOLD_BY_EACH",
+    "unit": "ea",
+    "interval": 1,
+    "minOrderQuantity": 1,
+    "maxOrderQuantity": 24,
+    "weighted": false
+   },
+   "breadcrumbs": [
+    {
+     "categoryCode": "27985",
+     "name": "Food",
+     "url": "/food/c/27985"
+    },
+    {
+     "categoryCode": "28006",
+     "name": "Pantry",
+     "url": "/food/pantry/c/28006"
+    },
+    {
+     "categoryCode": "28183",
+     "name": "Cereal & Breakfast",
+     "url": "/food/pantry/cereal-breakfast/c/28183"
+    },
+    {
+     "categoryCode": "29892",
+     "name": "Kids Cereals",
+     "url": "/food/pantry/cereal-breakfast/kids-cereals/c/29892"
+    }
+   ],
+   "articleNumber": "21103492",
+   "ingredients": "Whole Grain Wheat, Sugars (sugar And/or Golden Sugar, Fructose, Maltodextrin, Dextrose), Rice Flour, High Monounsaturated Canola, Canola And/or High Monounsaturated Sunflower Oil, Salt, Cinnamon, Calcium Carbonate, Trisodium Phosphate, Soy Lecithin, Caramel (colour), Rosemary Extract, Bht, Sodium Benzoate, Vitamins And Minerals: Iron, Niacinamide (vitamin B3), Calcium Pantothenate (vitamin B5), Pyridoxine Hydrochloride (vitamin B6), Folate.\nContains: Wheat, Soy.",
+   "nutritionFacts": [
+    {
+     "topNutrition": [
+      {
+       "code": "servingSizeEN",
+       "valueInGram": "41 g",
+       "valuePercent": null,
+       "subNutrients": null
+      },
+      {
+       "code": "houseHoldServingSize",
+       "valueInGram": "1.0 cup",
+       "valuePercent": null,
+       "subNutrients": null
+      }
+     ],
+     "calories": {
+      "code": "calories",
+      "valueInGram": "170 cal",
+      "valuePercent": null,
+      "subNutrients": null
+     },
+     "totalFat": {
+      "code": "totalFat",
+      "valueInGram": "4.0 g",
+      "valuePercent": "5 %",
+      "subNutrients": [
+       {
+        "code": "saturatedFat",
+        "valueInGram": "0.3 g",
+        "valuePercent": null,
+        "subNutrients": null
+       },
+       {
+        "code": "transFat",
+        "valueInGram": "0.0 g",
+        "valuePercent": "5 %",
+        "subNutrients": null
+       },
+       {
+        "code": "saturatedTransFat",
+        "valueInGram": null,
+        "valuePercent": "2 %",
+        "subNutrients": null
+       }
+      ]
+     },
+     "totalCarbohydrate": {
+      "code": "totalCarbohydrate",
+      "valueInGram": "33 g",
+      "valuePercent": "0 %",
+      "subNutrients": [
+       {
+        "code": "sugar",
+        "valueInGram": "12 g",
+        "valuePercent": "12 %",
+        "subNutrients": null
+       },
+       {
+        "code": "dietaryFiber",
+        "valueInGram": "2 g",
+        "valuePercent": "7 %",
+        "subNutrients": null
+       }
+      ]
+     },
+     "protein": {
+      "code": "protein",
+      "valueInGram": "2 g",
+      "valuePercent": null,
+      "subNutrients": null
+     },
+     "potassium": {
+      "code": "potassium",
+      "valueInGram": "75 mg",
+      "valuePercent": "2 %",
+      "subNutrients": null
+     },
+     "microNutrition": [
+      {
+       "code": "vitaminA",
+       "valueInGram": "0.0 µg",
+       "valuePercent": "0 %",
+       "subNutrients": null
+      },
+      {
+       "code": "vitaminC",
+       "valueInGram": null,
+       "valuePercent": "0 %",
+       "subNutrients": null
+      },
+      {
+       "code": "calcium",
+       "valueInGram": "150 mg",
+       "valuePercent": "12 %",
+       "subNutrients": null
+      },
+      {
+       "code": "iron",
+       "valueInGram": "5.5 mg",
+       "valuePercent": "31 %",
+       "subNutrients": null
+      },
+      {
+       "code": "vitaminD",
+       "valueInGram": "0.0 µg",
+       "valuePercent": "0 %",
+       "subNutrients": null
+      },
+      {
+       "code": "thiamine",
+       "valueInGram": "0.075 mg",
+       "valuePercent": "6 %",
+       "subNutrients": null
+      },
+      {
+       "code": "riboflavin",
+       "valueInGram": "0.03 mg",
+       "valuePercent": "2 %",
+       "subNutrients": null
+      },
+      {
+       "code": "niacin",
+       "valueInGram": "2.0 mg",
+       "valuePercent": "13 %",
+       "subNutrients": null
+      },
+      {
+       "code": "vitaminB6",
+       "valueInGram": "0.25 mg",
+       "valuePercent": "15 %",
+       "subNutrients": null
+      },
+      {
+       "code": "vitaminB12",
+       "valueInGram": "0.0 µg",
+       "valuePercent": "0 %",
+       "subNutrients": null
+      },
+      {
+       "code": "pantothenate",
+       "valueInGram": "0.7 mg",
+       "valuePercent": "14 %",
+       "subNutrients": null
+      },
+      {
+       "code": "phosphorous",
+       "valueInGram": "100.0 mg",
+       "valuePercent": "8 %",
+       "subNutrients": null
+      },
+      {
+       "code": "magnesium",
+       "valueInGram": "25.0 mg",
+       "valuePercent": "6 %",
+       "subNutrients": null
+      },
+      {
+       "code": "zinc",
+       "valueInGram": "0.5 mg",
+       "valuePercent": "5 %",
+       "subNutrients": null
+      }
+     ],
+     "disclaimer": "GM CINN TOAST CRUNCH CRL",
+     "ingredients": "Whole Grain Wheat, Sugars (sugar And/or Golden Sugar, Fructose, Maltodextrin, Dextrose), Rice Flour, High Monounsaturated Canola, Canola And/or High Monounsaturated Sunflower Oil, Salt, Cinnamon, Calcium Carbonate, Trisodium Phosphate, Soy Lecithin, Caramel (colour), Rosemary Extract, Bht, Sodium Benzoate, Vitamins And Minerals: Iron, Niacinamide (vitamin B3), Calcium Pantothenate (vitamin B5), Pyridoxine Hydrochloride (vitamin B6), Folate.\nContains: Wheat, Soy.",
+     "cholesterol": {
+      "code": "cholesterol",
+      "valueInGram": "0 mg",
+      "valuePercent": null,
+      "subNutrients": null
+     },
+     "sodium": {
+      "code": "sodium",
+      "valueInGram": "220 mg",
+      "valuePercent": "10 %",
+      "subNutrients": null
+     }
+    }
+   ],
+   "isVariant": false,
+   "variantTheme": null,
+   "variantGroupId": null,
+   "uom": "EA",
+   "variants": null,
+   "link": "/cinnamon-toast-crunch-breakfast-cereal-family-size/p/21103492_EA",
+   "averageWeight": null,
+   "upcomingSubscriptionDate": null,
+   "subscriptionPoints": null,
+   "subscriptionAvailableCadences": [],
+   "gtin": "00065633134423"
+  }
+ ],
+ "link": "/cinnamon-toast-crunch-breakfast-cereal-family-size/p/21103492_EA",
+ "averageWeight": null,
+ "upcomingSubscriptionDate": null,
+ "subscriptionPoints": null,
+ "subscriptionAvailableCadences": [],
+ "gtin": "00065633134423"
+}

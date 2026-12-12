@@ -1,0 +1,26 @@
+{
+  "ui": {
+    "pdpModal": {
+      "pdpError": false
+    }
+  },
+  "product": {
+    "sku": "4084",
+    "name": "Artichokes - Large",
+    "brand": "Artichokes",
+    "ingredients": "",
+    "servingSize": {
+      "description": "",
+      "size": 0,
+      "type": ""
+    },
+    "numberOfServings": 0,
+    "unitOfSize": {
+      "abbreviation": "",
+      "label": "Each",
+      "size": 1,
+      "type": "each"
+    },
+    "nutritionProfiles": {}
+  }
+}

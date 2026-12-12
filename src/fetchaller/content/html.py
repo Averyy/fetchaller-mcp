@@ -727,6 +727,8 @@ def _extract_generic_jsonld(soup: BeautifulSoup) -> None:
                     if avail:
                         avail_label = avail.rsplit("/", 1)[-1]
                         lines.append(f"**Availability:** {avail_label}")
+                if len(offers) > _MAX_GENERIC_JSONLD_OFFERS:
+                    lines.append(f"**Offers:** +{len(offers) - _MAX_GENERIC_JSONLD_OFFERS} more")
 
             # Specifications from additionalProperty
             specs = item.get("additionalProperty", [])
@@ -742,6 +744,8 @@ def _extract_generic_jsonld(soup: BeautifulSoup) -> None:
                 spec_value = _bounded_jsonld_scalar(spec.get("value"), 1_000)
                 if spec_name and spec_value:
                     spec_lines.append(f"- **{spec_name}:** {spec_value}")
+            if spec_lines and len(specs) > _MAX_GENERIC_JSONLD_SPECS:
+                spec_lines.append(f"- +{len(specs) - _MAX_GENERIC_JSONLD_SPECS} more")
 
             if spec_lines:
                 lines.append("")
@@ -1189,77 +1193,121 @@ def _html_worker_from_pipe(
     _html_worker(send_connection, *task)
 
 
-def _close_and_stop_html_process(
-    process: multiprocessing.Process,
-    *connections: Connection,
-) -> None:
-    """Close parser IPC and reap a process from a non-event-loop thread."""
+class _ParserStart:
+    """One parser process's start, and who reaps the child if its caller is cancelled during it.
 
-    for connection in connections:
-        connection.close()
-    _stop_process(process)
+    Shared by the HTML, PDF and isolated boundaries. ``process.start()`` runs
+    on an executor thread that cancellation cannot stop, so a child can appear
+    after its caller has gone. The caller transfers its slot before it
+    publishes the cancellation, and whichever side sees the start end reaps
+    the child and releases the slot, once. Releasing on cancellation instead
+    ran one parser over the cap for each timeout that landed in a slow start.
 
-
-def _defer_html_process_cleanup(
-    process: multiprocessing.Process,
-    handle: SlotHandle,
-    *connections: Connection,
-) -> None:
-    """Reap after cancellation, then hand the parser slot back.
-
-    Without the handle the caller's ``finally`` released the slot while this
-    thread was still reaping, so a cancellation storm could run more children
-    than the cap allows.
+    Await ``run`` through ``asyncio.shield``: cancelling a start still queued
+    for a thread meant it never ran, and the slot left to it was lost for good.
     """
 
-    def _close_stop_and_release() -> None:
-        try:
-            _close_and_stop_html_process(process, *connections)
-        finally:
-            handle.release_from_thread()
+    def __init__(
+        self,
+        process: multiprocessing.Process,
+        connections: tuple[Connection, ...],
+        handle: SlotHandle,
+        cleanup_thread_name: str,
+    ) -> None:
+        self._process = process
+        self._connections = connections
+        self._handle = handle
+        self._cleanup_thread_name = cleanup_thread_name
+        self._lock = threading.Lock()
+        self._started = False
+        self._finished = False
+        self._cancelled = False
+        self._cleanup_claimed = False
 
-    cleanup_thread = threading.Thread(
-        target=_close_stop_and_release,
-        name="fetchaller-html-parser-cleanup",
-        daemon=True,
-    )
-    handle.transfer()
-    try:
-        cleanup_thread.start()
-    except RuntimeError:
-        handle.untransfer()
-        _close_and_stop_html_process(process, *connections)
-
-
-def _start_html_process(
-    process: multiprocessing.Process,
-    connections: tuple[Connection, ...],
-    state: dict[str, bool],
-    state_lock: threading.Lock,
-) -> bool:
-    """Start a parser and retain cleanup ownership if startup was cancelled."""
-
-    try:
-        process.start()
-    except BaseException:
-        _close_and_stop_html_process(
-            process,
-            *connections,
-        )
-        raise
-    cleanup = False
-    with state_lock:
-        state["started"] = True
-        if state["cancelled"] and not state["cleanup_claimed"]:
-            state["cleanup_claimed"] = True
-            cleanup = True
-    if cleanup:
-        _close_and_stop_html_process(
-            process,
-            *connections,
-        )
+    def _claim_cleanup(self) -> bool:
+        """Under the lock: whether this side reaps the child and frees the slot."""
+        if self._cancelled and not self._cleanup_claimed:
+            self._cleanup_claimed = True
+            return True
         return False
-    return True
+
+    def _close_and_stop(self) -> None:
+        for connection in self._connections:
+            connection.close()
+        _stop_process(self._process)
+
+    def _close_stop_and_release(self) -> None:
+        try:
+            self._close_and_stop()
+        finally:
+            self._handle.release_from_thread()
+
+    def run(self) -> bool:
+        """Start the child on a worker thread.
+
+        False when the caller was cancelled: the child is already reaped and
+        the slot released here.
+        """
+        with self._lock:
+            abandoned = self._claim_cleanup()
+            if abandoned:
+                self._finished = True
+        if abandoned:
+            # Cancelled while still queued for a thread: start no child at all.
+            self._close_stop_and_release()
+            return False
+        try:
+            self._process.start()
+        except BaseException:
+            release_slot = False
+            try:
+                self._close_and_stop()
+            finally:
+                with self._lock:
+                    self._finished = True
+                    release_slot = self._claim_cleanup()
+                if release_slot:
+                    self._handle.release_from_thread()
+            raise
+        with self._lock:
+            self._started = self._finished = True
+            cleanup = self._claim_cleanup()
+        if cleanup:
+            self._close_stop_and_release()
+            return False
+        return True
+
+    def cancel(self) -> None:
+        """On the event loop: the caller was cancelled before ``run`` returned to it."""
+        # Transfer before publishing the cancellation, so the side that claims
+        # the cleanup holds the slot until the child is gone.
+        self._handle.transfer()
+        with self._lock:
+            self._cancelled = True
+            claimed = self._finished and self._claim_cleanup()
+            started = self._started
+        if not claimed:
+            return  # still starting: run() reaps the child and releases the slot
+        if not started:
+            # process.start() failed and was cleaned up; only the slot is left.
+            self._handle.release_from_thread()
+            return
+        cleanup_thread = threading.Thread(
+            target=self._close_stop_and_release,
+            name=self._cleanup_thread_name,
+            daemon=True,
+        )
+        try:
+            cleanup_thread.start()
+        except RuntimeError:
+            # No thread to reap it: the owner's release() returns the slot.
+            self._handle.untransfer()
+            self._close_and_stop()
+
+
+def _start_html_process(start: _ParserStart) -> bool:
+    """Start an HTML parser on a worker thread (see ``_ParserStart``)."""
+    return start.run()
 
 
 async def _html_to_markdown_in_process(
@@ -1287,39 +1335,16 @@ async def _html_to_markdown_in_process(
     except (OSError, RuntimeError):
         raise HtmlProcessingError("HTML processing failed because an isolated parser could not be started.") from None
 
-    state = {
-        "started": False,
-        "cancelled": False,
-        "cleanup_claimed": False,
-    }
-    state_lock = threading.Lock()
-    connections = (
-        receive_connection,
-        send_connection,
-        task_receive_connection,
-        task_send_connection,
+    start = _ParserStart(
+        process,
+        (receive_connection, send_connection, task_receive_connection, task_send_connection),
+        handle,
+        "fetchaller-html-parser-cleanup",
     )
     try:
-        started = await asyncio.to_thread(
-            _start_html_process,
-            process,
-            connections,
-            state,
-            state_lock,
-        )
+        started = await asyncio.shield(asyncio.to_thread(_start_html_process, start))
     except asyncio.CancelledError:
-        cleanup = False
-        with state_lock:
-            state["cancelled"] = True
-            if state["started"] and not state["cleanup_claimed"]:
-                state["cleanup_claimed"] = True
-                cleanup = True
-        if cleanup:
-            _defer_html_process_cleanup(
-                process,
-                handle,
-                *connections,
-            )
+        start.cancel()
         raise
     except (AssertionError, OSError, RuntimeError):
         send_connection.close()

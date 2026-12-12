@@ -1,0 +1,78 @@
+{
+ "product": {
+  "productId": "bf036a7a-ac12-40ed-9b3e-cb2c550f1d9f",
+  "retailerProductId": "1294506EA",
+  "type": "REGULAR",
+  "name": "Farm Boy Croutons Garlic Seasoned 125 g",
+  "brand": "Farm Boy",
+  "packSizeDescription": "125g",
+  "price": {
+   "amount": "2.99",
+   "currency": "CAD"
+  },
+  "unitPrice": {
+   "price": {
+    "amount": "2.39",
+    "currency": "CAD"
+   },
+   "unit": "fop.price.per.100gram",
+   "unitName": "PER_100G"
+  },
+  "available": true,
+  "isVerifiedPurchase": false,
+  "quantityInBasket": 0,
+  "maxQuantityReached": false,
+  "taxCodesDisplayNames": [],
+  "iconAttributes": [],
+  "icons": [],
+  "basketLines": [],
+  "quickAddEligible": true,
+  "timeRestricted": false,
+  "alternatives": [],
+  "isInShoppingList": false,
+  "isInCurrentCatalog": true,
+  "medicalQuestionnaireRequired": false,
+  "retailerFinancingPlanIds": [],
+  "alcohol": false,
+  "categoryPath": [
+   "Fresh Fruits & Vegetables",
+   "Fresh Packaged Salads & Dressing",
+   "Croutons & Toppings"
+  ],
+  "isNew": false
+ },
+ "bopData": {
+  "fields": [
+   {
+    "title": "brand",
+    "content": "Farm Boy"
+   },
+   {
+    "title": "nutritionalData",
+    "content": "﻿\n<br />\n<table><tbody></tbody><tbody><tr><td><b>Calories </b></td><td>                     \n\t\t% Daily Value</td></tr><tr><td><b>Fat</b> </td><td>                     </td></tr><tr><td> Saturated </td><td>                     </td></tr><tr><td> + Trans </td><td></td></tr><tr><td> Polyunsaturated </td><td></td></tr><tr><td>  Omega6 </td><td></td></tr><tr><td>  Omega3 </td><td></td></tr><tr><td> Monounsaturated  </td><td></td></tr><tr><td><b>Carbohydrate</b> </td><td>                     </td></tr><tr><td> Fibre </td><td>                     </td></tr><tr><td> Sugars </td><td>                     </td></tr><tr><td> SugarAlcohols </td><td></td></tr><tr><td><b>Protein</b> </td><td></td></tr><tr><td><b>Cholesterol</b> </td><td></td></tr><tr><td><b>Sodium</b> </td><td>                     </td></tr><tr><td>Potassium </td><td>                     </td></tr><tr><td>Calcium </td><td>                     </td></tr><tr><td>Iron </td><td>                     </td></tr></tbody></table>"
+   },
+   {
+    "title": "recyclingInformation",
+    "content": "We seek to be accurate with respect to the ingredients, nutritional information, product images and descriptions listed on our website, however, this information may change from time to time. Please always refer to the product package for the most current and accurate ingredient and nutrition information or other product information."
+   }
+  ],
+  "breadcrumbs": [
+   {
+    "categoryName": "Fresh Fruits & Vegetables",
+    "categoryId": "43a936d1-df1d-4bf1-a09c-b23c6a8edf63"
+   },
+   {
+    "categoryName": "Fresh Packaged Salads & Dressing",
+    "categoryId": "06409208-6525-4221-82d7-d29821ed07a6"
+   },
+   {
+    "categoryName": "Croutons & Toppings",
+    "categoryId": "42200959-164d-49a1-bd8e-e3cd94fb26d6"
+   }
+  ]
+ },
+ "bopPromotions": [],
+ "similarProducts": [],
+ "relatedProducts": [],
+ "detailedImages": []
+}

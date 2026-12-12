@@ -1,10 +1,16 @@
-"""Unit tests for Mouser regex postprocessor.
+"""Tests for the Mouser HTML path.
 
-Tests postprocess_mouser() in isolation to verify each pattern works correctly,
-and is_mouser() for URL detection.
+``fixtures/mouser/lm358p.html`` is the real 595-LM358P product page, captured 2026-12-10 and trimmed of scripts,
+styles and SVG (its JSON-LD kept) and of its "Select Your Location" modal, which offers the country Mouser placed
+the visitor in.
 """
 
-from fetchaller.content.mouser import is_mouser, postprocess_mouser
+from pathlib import Path
+
+from fetchaller.content.html import _html_to_markdown_sync
+from fetchaller.content.mouser import is_mouser
+
+FIXTURES = Path(__file__).parent / "fixtures" / "mouser"
 
 
 class TestIsMouser:
@@ -35,61 +41,16 @@ class TestIsMouser:
         assert not is_mouser("https://notmouser.com/page")
 
 
-class TestPostprocessMouser:
-    """Regex postprocessor patterns."""
-
-    def test_removes_sign_in(self):
-        md = "Sign In\nCreate Account\nProduct info"
-        result = postprocess_mouser(md)
-        assert "Sign In" not in result
-        assert "Create Account" not in result
-        assert "Product info" in result
-
-    def test_removes_add_to_cart(self):
-        md = "Part details\nAdd to Cart\nAdd to BOM\nMore info"
-        result = postprocess_mouser(md)
-        assert "Add to Cart" not in result
-        assert "Add to BOM" not in result
-        assert "Part details" in result
-
-    def test_removes_compare_buttons(self):
-        md = "Part info\nCompare\nAdd to Compare\nSpecs"
-        result = postprocess_mouser(md)
-        assert "\nCompare\n" not in result
-        assert "Add to Compare" not in result
-        assert "Specs" in result
-
-    def test_removes_filter_buttons(self):
-        md = "Results\nApply Filters\nClear Filters\nParts list"
-        result = postprocess_mouser(md)
-        assert "Apply Filters" not in result
-        assert "Clear Filters" not in result
-        assert "Parts list" in result
-
-    def test_removes_eda_download(self):
-        md = "Part info\nEDA / CAD Models\nDownload\nSpecs"
-        result = postprocess_mouser(md)
-        assert "EDA / CAD Models" not in result
-        assert "\nDownload\n" not in result
-        assert "Specs" in result
-
-    def test_removes_free_shipping(self):
-        md = "Free shipping on orders over $50\nProduct details"
-        result = postprocess_mouser(md)
-        assert "Free shipping" not in result
-        assert "Product details" in result
-
-    def test_preserves_part_details(self):
-        md = (
-            "# ESP32-S3-WROOM-1\n\n"
-            "Wi-Fi + Bluetooth LE SoC Module\n\n"
-            "| Parameter | Value |\n"
-            "| --- | --- |\n"
-            "| Package | Module |\n"
-            "| Price | $3.20 |"
+class TestProductPage:
+    def test_part_details_survive_the_cleanup(self):
+        out = _html_to_markdown_sync(
+            (FIXTURES / "lm358p.html").read_text(), url="https://www.mouser.com/en/ProductDetail/595-LM358P"
         )
-        result = postprocess_mouser(md)
-        assert "ESP32-S3-WROOM-1" in result
-        assert "Wi-Fi + Bluetooth" in result
-        assert "Module" in result
-        assert "$3.20" in result
+        md = out[0] if isinstance(out, tuple) else out
+        assert md.startswith("# LM358P")
+        assert "Mouser #:\n\n595-LM358P" in md
+        assert "## Description: Operational Amplifiers - Op Amps Dual Op Amp" in md
+        assert "| Number of Channels: | 2 Channel |" in md
+        assert "| Package / Case: | PDIP-8 |" in md
+        assert "## In Stock: 6,039" in md
+        assert "| **1** | $0.43 | $0.43 |" in md

@@ -1,0 +1,896 @@
+{
+ "_links": {
+  "self": {
+   "href": "https://storefrontgateway.shoprite.com/api/stores/3000/search",
+   "method": "GET",
+   "rel": "SearchProduct/SearchProductsQueryRoute"
+  }
+ },
+ "count": 10,
+ "isRestrictedExtended": null,
+ "items": [
+  {
+   "available": true,
+   "brand": "Cheerios",
+   "categories": [
+    {
+     "category": "Grocery",
+     "categoryBreadcrumb": "Grocery",
+     "categoryId": "d9e25f0e-ae33-4c3c-97f7-375995f0734e",
+     "retailerId": "Grocery"
+    },
+    {
+     "category": "Breakfast & Cereal",
+     "categoryBreadcrumb": "Grocery/Breakfast & Cereal",
+     "categoryId": "62791d07-f3bd-45cb-86d6-ea2a3ad4aca0",
+     "retailerId": "520742"
+    },
+    {
+     "category": "Cereal",
+     "categoryBreadcrumb": "Grocery/Breakfast & Cereal/Cereal",
+     "categoryId": "172b81f9-b778-4691-a587-fcb655a7dc87",
+     "retailerId": "520744"
+    },
+    {
+     "category": "Featured Shops",
+     "categoryBreadcrumb": "Grocery/Featured Shops",
+     "categoryId": "9a74febe-bd35-4432-8ab2-c21b18f0d3f3",
+     "retailerId": "226866"
+    },
+    {
+     "category": "Dietary & Lifestyle",
+     "categoryBreadcrumb": "Grocery/Featured Shops/Dietary & Lifestyle",
+     "categoryId": "1b824dd5-52ac-427d-b8bf-da58f0dce7d9",
+     "retailerId": "229605"
+    },
+    {
+     "category": "Gluten Free",
+     "categoryBreadcrumb": "Grocery/Featured Shops/Dietary & Lifestyle/Gluten Free",
+     "categoryId": "b64e06b0-c4f5-411b-a83d-5e0de67a50bf",
+     "retailerId": "229333"
+    },
+    {
+     "category": "Breakfast",
+     "categoryBreadcrumb": "Grocery/Featured Shops/Dietary & Lifestyle/Gluten Free/Breakfast",
+     "categoryId": "47d7a750-5eca-4d45-914f-dde8423dd03e",
+     "retailerId": "223237"
+    }
+   ],
+   "defaultCategory": [
+    {
+     "category": "Cereal",
+     "categoryBreadcrumb": "Grocery/Breakfast & Cereal/Cereal",
+     "categoryId": "172b81f9-b778-4691-a587-fcb655a7dc87",
+     "retailerId": "520744"
+    },
+    {
+     "category": "Breakfast",
+     "categoryBreadcrumb": "Grocery/Featured Shops/Dietary & Lifestyle/Gluten Free/Breakfast",
+     "categoryId": "47d7a750-5eca-4d45-914f-dde8423dd03e",
+     "retailerId": "223237"
+    }
+   ],
+   "description": "General Mills Cheerios Multi Grain Lightly Sweetened Cereal, 9 oz",
+   "hasLoyaltyDiscount": false,
+   "isConfigurable": false,
+   "isFavorite": false,
+   "isPastPurchased": false,
+   "isValid": true,
+   "name": "General Mills Cheerios Multi Grain Lightly Sweetened Cereal, 9 oz",
+   "pointsBasedPromotions": [],
+   "price": "$5.99",
+   "priceLabel": "",
+   "priceNumeric": 5.99,
+   "pricePerUnit": "$0.67/oz",
+   "priceSource": "regular",
+   "productId": "00016000275157",
+   "promotionInfo": [],
+   "promotions": [],
+   "sellBy": "Each",
+   "sku": "00016000275157",
+   "taxDetails": [],
+   "totalNumberOfPromotions": 0,
+   "tprPrice": [],
+   "unitOfMeasure": {
+    "abbreviation": "oz",
+    "label": "Ounce",
+    "size": 1.0,
+    "type": "ounce"
+   },
+   "unitOfPrice": {
+    "abbreviation": "",
+    "label": "Each",
+    "size": 1.0,
+    "type": "each"
+   },
+   "unitOfSize": {
+    "abbreviation": "oz",
+    "label": "Ounce",
+    "size": 9.0,
+    "type": "ounce"
+   },
+   "wholePrice": 5.99
+  },
+  {
+   "available": true,
+   "brand": "Cheerios",
+   "categories": [
+    {
+     "category": "Grocery",
+     "categoryBreadcrumb": "Grocery",
+     "categoryId": "d9e25f0e-ae33-4c3c-97f7-375995f0734e",
+     "retailerId": "Grocery"
+    },
+    {
+     "category": "Breakfast & Cereal",
+     "categoryBreadcrumb": "Grocery/Breakfast & Cereal",
+     "categoryId": "62791d07-f3bd-45cb-86d6-ea2a3ad4aca0",
+     "retailerId": "520742"
+    },
+    {
+     "category": "Cereal",
+     "categoryBreadcrumb": "Grocery/Breakfast & Cereal/Cereal",
+     "categoryId": "172b81f9-b778-4691-a587-fcb655a7dc87",
+     "retailerId": "520744"
+    }
+   ],
+   "defaultCategory": [
+    {
+     "category": "Cereal",
+     "categoryBreadcrumb": "Grocery/Breakfast & Cereal/Cereal",
+     "categoryId": "172b81f9-b778-4691-a587-fcb655a7dc87",
+     "retailerId": "520744"
+    }
+   ],
+   "description": "General Mills Cheerios Sprinkled with Fun Whole Grain Oats, 11 oz",
+   "hasLoyaltyDiscount": false,
+   "isConfigurable": false,
+   "isFavorite": false,
+   "isPastPurchased": false,
+   "isValid": true,
+   "name": "General Mills Cheerios Sprinkled with Fun Whole Grain Oats, 11 oz",
+   "pointsBasedPromotions": [],
+   "price": "$5.69",
+   "priceLabel": "",
+   "priceNumeric": 5.69,
+   "pricePerUnit": "$0.52/oz",
+   "priceSource": "regular",
+   "productId": "00016000232471",
+   "promotionInfo": [],
+   "promotions": [],
+   "sellBy": "Each",
+   "sku": "00016000232471",
+   "taxDetails": [],
+   "totalNumberOfPromotions": 0,
+   "tprPrice": [],
+   "unitOfMeasure": {
+    "abbreviation": "oz",
+    "label": "Ounce",
+    "size": 1.0,
+    "type": "ounce"
+   },
+   "unitOfPrice": {
+    "abbreviation": "",
+    "label": "Each",
+    "size": 1.0,
+    "type": "each"
+   },
+   "unitOfSize": {
+    "abbreviation": "oz",
+    "label": "Ounce",
+    "size": 11.0,
+    "type": "ounce"
+   },
+   "wholePrice": 5.69
+  },
+  {
+   "available": true,
+   "brand": "Cheerios",
+   "categories": [
+    {
+     "category": "Grocery",
+     "categoryBreadcrumb": "Grocery",
+     "categoryId": "d9e25f0e-ae33-4c3c-97f7-375995f0734e",
+     "retailerId": "Grocery"
+    },
+    {
+     "category": "Breakfast & Cereal",
+     "categoryBreadcrumb": "Grocery/Breakfast & Cereal",
+     "categoryId": "62791d07-f3bd-45cb-86d6-ea2a3ad4aca0",
+     "retailerId": "520742"
+    },
+    {
+     "category": "Cereal",
+     "categoryBreadcrumb": "Grocery/Breakfast & Cereal/Cereal",
+     "categoryId": "172b81f9-b778-4691-a587-fcb655a7dc87",
+     "retailerId": "520744"
+    }
+   ],
+   "defaultCategory": [
+    {
+     "category": "Cereal",
+     "categoryBreadcrumb": "Grocery/Breakfast & Cereal/Cereal",
+     "categoryId": "172b81f9-b778-4691-a587-fcb655a7dc87",
+     "retailerId": "520744"
+    }
+   ],
+   "description": "General Mills Cheerios Strawberry Protein Cereal Large Size, 11.2 oz",
+   "hasLoyaltyDiscount": false,
+   "isConfigurable": false,
+   "isFavorite": false,
+   "isPastPurchased": false,
+   "isValid": true,
+   "name": "General Mills Cheerios Strawberry Protein Cereal Large Size, 11.2 oz",
+   "pointsBasedPromotions": [],
+   "price": "$6.89",
+   "priceLabel": "",
+   "priceNumeric": 6.89,
+   "pricePerUnit": "$0.62/oz",
+   "priceSource": "regular",
+   "productId": "00016000226340",
+   "promotionInfo": [],
+   "promotions": [],
+   "sellBy": "Each",
+   "sku": "00016000226340",
+   "taxDetails": [],
+   "totalNumberOfPromotions": 0,
+   "tprPrice": [],
+   "unitOfMeasure": {
+    "abbreviation": "oz",
+    "label": "Ounce",
+    "size": 1.0,
+    "type": "ounce"
+   },
+   "unitOfPrice": {
+    "abbreviation": "",
+    "label": "Each",
+    "size": 1.0,
+    "type": "each"
+   },
+   "unitOfSize": {
+    "abbreviation": "oz",
+    "label": "Ounce",
+    "size": 11.2,
+    "type": "ounce"
+   },
+   "wholePrice": 6.89
+  },
+  {
+   "available": true,
+   "brand": "Cheerios",
+   "categories": [
+    {
+     "category": "Grocery",
+     "categoryBreadcrumb": "Grocery",
+     "categoryId": "d9e25f0e-ae33-4c3c-97f7-375995f0734e",
+     "retailerId": "Grocery"
+    },
+    {
+     "category": "Breakfast & Cereal",
+     "categoryBreadcrumb": "Grocery/Breakfast & Cereal",
+     "categoryId": "62791d07-f3bd-45cb-86d6-ea2a3ad4aca0",
+     "retailerId": "520742"
+    },
+    {
+     "category": "Cereal",
+     "categoryBreadcrumb": "Grocery/Breakfast & Cereal/Cereal",
+     "categoryId": "172b81f9-b778-4691-a587-fcb655a7dc87",
+     "retailerId": "520744"
+    },
+    {
+     "category": "Featured Shops",
+     "categoryBreadcrumb": "Grocery/Featured Shops",
+     "categoryId": "9a74febe-bd35-4432-8ab2-c21b18f0d3f3",
+     "retailerId": "226866"
+    },
+    {
+     "category": "New & Trending",
+     "categoryBreadcrumb": "Grocery/Featured Shops/New & Trending",
+     "categoryId": "eef3555b-44d1-419f-8d0f-254cb858b1c4",
+     "retailerId": "222158"
+    }
+   ],
+   "defaultCategory": [
+    {
+     "category": "Cereal",
+     "categoryBreadcrumb": "Grocery/Breakfast & Cereal/Cereal",
+     "categoryId": "172b81f9-b778-4691-a587-fcb655a7dc87",
+     "retailerId": "520744"
+    },
+    {
+     "category": "New & Trending",
+     "categoryBreadcrumb": "Grocery/Featured Shops/New & Trending",
+     "categoryId": "eef3555b-44d1-419f-8d0f-254cb858b1c4",
+     "retailerId": "222158"
+    }
+   ],
+   "description": "General Mills Cheerios Toasted Whole Grain Oat Cereal, 11.2 oz",
+   "hasLoyaltyDiscount": false,
+   "isConfigurable": false,
+   "isFavorite": false,
+   "isPastPurchased": false,
+   "isValid": true,
+   "name": "General Mills Cheerios Toasted Whole Grain Oat Cereal, 11.2 oz",
+   "pointsBasedPromotions": [],
+   "price": "$4.99",
+   "priceLabel": "",
+   "priceNumeric": 4.99,
+   "pricePerUnit": "$0.45/oz",
+   "priceSource": "regular",
+   "productId": "00016000237674",
+   "promotionInfo": [],
+   "promotions": [],
+   "sellBy": "Each",
+   "sku": "00016000237674",
+   "taxDetails": [],
+   "totalNumberOfPromotions": 0,
+   "tprPrice": [],
+   "unitOfMeasure": {
+    "abbreviation": "oz",
+    "label": "Ounce",
+    "size": 1.0,
+    "type": "ounce"
+   },
+   "unitOfPrice": {
+    "abbreviation": "",
+    "label": "Each",
+    "size": 1.0,
+    "type": "each"
+   },
+   "unitOfSize": {
+    "abbreviation": "oz",
+    "label": "Ounce",
+    "size": 11.2,
+    "type": "ounce"
+   },
+   "wholePrice": 4.99
+  },
+  {
+   "available": true,
+   "brand": "Cheerios",
+   "categories": [
+    {
+     "category": "Grocery",
+     "categoryBreadcrumb": "Grocery",
+     "categoryId": "d9e25f0e-ae33-4c3c-97f7-375995f0734e",
+     "retailerId": "Grocery"
+    },
+    {
+     "category": "Breakfast & Cereal",
+     "categoryBreadcrumb": "Grocery/Breakfast & Cereal",
+     "categoryId": "62791d07-f3bd-45cb-86d6-ea2a3ad4aca0",
+     "retailerId": "520742"
+    },
+    {
+     "category": "Cereal",
+     "categoryBreadcrumb": "Grocery/Breakfast & Cereal/Cereal",
+     "categoryId": "172b81f9-b778-4691-a587-fcb655a7dc87",
+     "retailerId": "520744"
+    },
+    {
+     "category": "Featured Shops",
+     "categoryBreadcrumb": "Grocery/Featured Shops",
+     "categoryId": "9a74febe-bd35-4432-8ab2-c21b18f0d3f3",
+     "retailerId": "226866"
+    },
+    {
+     "category": "Dietary & Lifestyle",
+     "categoryBreadcrumb": "Grocery/Featured Shops/Dietary & Lifestyle",
+     "categoryId": "1b824dd5-52ac-427d-b8bf-da58f0dce7d9",
+     "retailerId": "229605"
+    },
+    {
+     "category": "Gluten Free",
+     "categoryBreadcrumb": "Grocery/Featured Shops/Dietary & Lifestyle/Gluten Free",
+     "categoryId": "b64e06b0-c4f5-411b-a83d-5e0de67a50bf",
+     "retailerId": "229333"
+    },
+    {
+     "category": "Breakfast",
+     "categoryBreadcrumb": "Grocery/Featured Shops/Dietary & Lifestyle/Gluten Free/Breakfast",
+     "categoryId": "47d7a750-5eca-4d45-914f-dde8423dd03e",
+     "retailerId": "223237"
+    }
+   ],
+   "defaultCategory": [
+    {
+     "category": "Cereal",
+     "categoryBreadcrumb": "Grocery/Breakfast & Cereal/Cereal",
+     "categoryId": "172b81f9-b778-4691-a587-fcb655a7dc87",
+     "retailerId": "520744"
+    },
+    {
+     "category": "Breakfast",
+     "categoryBreadcrumb": "Grocery/Featured Shops/Dietary & Lifestyle/Gluten Free/Breakfast",
+     "categoryId": "47d7a750-5eca-4d45-914f-dde8423dd03e",
+     "retailerId": "223237"
+    }
+   ],
+   "description": "General Mills Cheerios Toasted Whole Grain Oat Cereal, 8.9 oz",
+   "hasLoyaltyDiscount": false,
+   "isConfigurable": false,
+   "isFavorite": false,
+   "isPastPurchased": false,
+   "isValid": true,
+   "name": "General Mills Cheerios Toasted Whole Grain Oat Cereal, 8.9 oz",
+   "pointsBasedPromotions": [],
+   "price": "$3.99",
+   "priceLabel": "",
+   "priceNumeric": 3.99,
+   "pricePerUnit": "$0.45/oz",
+   "priceSource": "regular",
+   "productId": "00016000275263",
+   "promotionInfo": [],
+   "promotions": [],
+   "sellBy": "Each",
+   "sku": "00016000275263",
+   "taxDetails": [],
+   "totalNumberOfPromotions": 0,
+   "tprPrice": [],
+   "unitOfMeasure": {
+    "abbreviation": "oz",
+    "label": "Ounce",
+    "size": 1.0,
+    "type": "ounce"
+   },
+   "unitOfPrice": {
+    "abbreviation": "",
+    "label": "Each",
+    "size": 1.0,
+    "type": "each"
+   },
+   "unitOfSize": {
+    "abbreviation": "oz",
+    "label": "Ounce",
+    "size": 8.9,
+    "type": "ounce"
+   },
+   "wholePrice": 3.99
+  },
+  {
+   "available": true,
+   "brand": "Cheerios",
+   "categories": [
+    {
+     "category": "Grocery",
+     "categoryBreadcrumb": "Grocery",
+     "categoryId": "d9e25f0e-ae33-4c3c-97f7-375995f0734e",
+     "retailerId": "Grocery"
+    },
+    {
+     "category": "Breakfast & Cereal",
+     "categoryBreadcrumb": "Grocery/Breakfast & Cereal",
+     "categoryId": "62791d07-f3bd-45cb-86d6-ea2a3ad4aca0",
+     "retailerId": "520742"
+    },
+    {
+     "category": "Granola & Cereal Bars",
+     "categoryBreadcrumb": "Grocery/Breakfast & Cereal/Granola & Cereal Bars",
+     "categoryId": "7bda61c9-1452-4291-b49a-5ea1f79ed2ff",
+     "retailerId": "519162"
+    },
+    {
+     "category": "Snacks",
+     "categoryBreadcrumb": "Grocery/Snacks",
+     "categoryId": "a7ebb121-7f90-4dff-8e2a-f4d8e1072a74",
+     "retailerId": "520624"
+    },
+    {
+     "category": "Granola & Cereal Bars",
+     "categoryBreadcrumb": "Grocery/Snacks/Granola & Cereal Bars",
+     "categoryId": "18de5aae-1b01-472f-a34f-395f4979a7ac",
+     "retailerId": "519162a"
+    }
+   ],
+   "defaultCategory": [
+    {
+     "category": "Granola & Cereal Bars",
+     "categoryBreadcrumb": "Grocery/Breakfast & Cereal/Granola & Cereal Bars",
+     "categoryId": "7bda61c9-1452-4291-b49a-5ea1f79ed2ff",
+     "retailerId": "519162"
+    },
+    {
+     "category": "Granola & Cereal Bars",
+     "categoryBreadcrumb": "Grocery/Snacks/Granola & Cereal Bars",
+     "categoryId": "18de5aae-1b01-472f-a34f-395f4979a7ac",
+     "retailerId": "519162a"
+    }
+   ],
+   "description": "Cheerios Chocolate Peanut Butter Protein Chewy Bars, 1.27 oz, 5 count",
+   "hasLoyaltyDiscount": false,
+   "isConfigurable": false,
+   "isFavorite": false,
+   "isPastPurchased": false,
+   "isValid": true,
+   "name": "Cheerios Chocolate Peanut Butter Protein Chewy Bars, 1.27 oz, 5 count",
+   "pointsBasedPromotions": [],
+   "price": "$2.50",
+   "priceLabel": "On Sale! Limit 4",
+   "priceNumeric": 2.5,
+   "pricePerUnit": "$0.39/oz",
+   "priceSource": "tpr",
+   "productId": "00016000228597",
+   "promotionInfo": [],
+   "promotions": [],
+   "sellBy": "Each",
+   "sku": "00016000228597",
+   "taxDetails": [],
+   "totalNumberOfPromotions": 0,
+   "tprPrice": [
+    {
+     "active": true,
+     "effectiveFrom": "2026-12-06T05:00:00Z",
+     "effectiveUntil": "2026-12-13T00:00:00Z",
+     "label": "On Sale! Limit 4",
+     "markdown": 2.5,
+     "wholePrice": 2.5
+    }
+   ],
+   "unitOfMeasure": {
+    "abbreviation": "oz",
+    "label": "Ounce",
+    "size": 1.0,
+    "type": "ounce"
+   },
+   "unitOfPrice": {
+    "abbreviation": "",
+    "label": "Each",
+    "size": 1.0,
+    "type": "each"
+   },
+   "unitOfSize": {
+    "abbreviation": "oz",
+    "label": "Ounce",
+    "size": 6.35,
+    "type": "ounce"
+   },
+   "wasPrice": "$3.29",
+   "wasPriceNumeric": 3.29,
+   "wasWholePrice": 3.29,
+   "wholePrice": 2.5
+  },
+  {
+   "available": true,
+   "brand": "Cheerios",
+   "categories": [
+    {
+     "category": "Grocery",
+     "categoryBreadcrumb": "Grocery",
+     "categoryId": "d9e25f0e-ae33-4c3c-97f7-375995f0734e",
+     "retailerId": "Grocery"
+    },
+    {
+     "category": "Breakfast & Cereal",
+     "categoryBreadcrumb": "Grocery/Breakfast & Cereal",
+     "categoryId": "62791d07-f3bd-45cb-86d6-ea2a3ad4aca0",
+     "retailerId": "520742"
+    },
+    {
+     "category": "Granola",
+     "categoryBreadcrumb": "Grocery/Breakfast & Cereal/Granola",
+     "categoryId": "f953f034-ec86-4faa-83c2-42157bb49caf",
+     "retailerId": "520746"
+    },
+    {
+     "category": "Featured Shops",
+     "categoryBreadcrumb": "Grocery/Featured Shops",
+     "categoryId": "9a74febe-bd35-4432-8ab2-c21b18f0d3f3",
+     "retailerId": "226866"
+    },
+    {
+     "category": "New & Trending",
+     "categoryBreadcrumb": "Grocery/Featured Shops/New & Trending",
+     "categoryId": "eef3555b-44d1-419f-8d0f-254cb858b1c4",
+     "retailerId": "222158"
+    }
+   ],
+   "defaultCategory": [
+    {
+     "category": "Granola",
+     "categoryBreadcrumb": "Grocery/Breakfast & Cereal/Granola",
+     "categoryId": "f953f034-ec86-4faa-83c2-42157bb49caf",
+     "retailerId": "520746"
+    },
+    {
+     "category": "New & Trending",
+     "categoryBreadcrumb": "Grocery/Featured Shops/New & Trending",
+     "categoryId": "eef3555b-44d1-419f-8d0f-254cb858b1c4",
+     "retailerId": "222158"
+    }
+   ],
+   "description": "General Mills Cheerios Apple Cinnamon Sweetened Multigrain Cereal with Granola, 10 oz",
+   "hasLoyaltyDiscount": false,
+   "isConfigurable": false,
+   "isFavorite": false,
+   "isPastPurchased": false,
+   "isValid": true,
+   "name": "General Mills Cheerios Apple Cinnamon Sweetened Multigrain Cereal with Granola, 10 oz",
+   "pointsBasedPromotions": [],
+   "price": "$5.69",
+   "priceLabel": "",
+   "priceNumeric": 5.69,
+   "pricePerUnit": "$0.57/oz",
+   "priceSource": "regular",
+   "productId": "00016000233911",
+   "promotionInfo": [],
+   "promotions": [],
+   "sellBy": "Each",
+   "sku": "00016000233911",
+   "taxDetails": [],
+   "totalNumberOfPromotions": 0,
+   "tprPrice": [],
+   "unitOfMeasure": {
+    "abbreviation": "oz",
+    "label": "Ounce",
+    "size": 1.0,
+    "type": "ounce"
+   },
+   "unitOfPrice": {
+    "abbreviation": "",
+    "label": "Each",
+    "size": 1.0,
+    "type": "each"
+   },
+   "unitOfSize": {
+    "abbreviation": "oz",
+    "label": "Ounce",
+    "size": 10.0,
+    "type": "ounce"
+   },
+   "wholePrice": 5.69
+  },
+  {
+   "available": true,
+   "brand": "Cheerios",
+   "categories": [
+    {
+     "category": "Grocery",
+     "categoryBreadcrumb": "Grocery",
+     "categoryId": "d9e25f0e-ae33-4c3c-97f7-375995f0734e",
+     "retailerId": "Grocery"
+    },
+    {
+     "category": "Breakfast & Cereal",
+     "categoryBreadcrumb": "Grocery/Breakfast & Cereal",
+     "categoryId": "62791d07-f3bd-45cb-86d6-ea2a3ad4aca0",
+     "retailerId": "520742"
+    },
+    {
+     "category": "Cereal",
+     "categoryBreadcrumb": "Grocery/Breakfast & Cereal/Cereal",
+     "categoryId": "172b81f9-b778-4691-a587-fcb655a7dc87",
+     "retailerId": "520744"
+    }
+   ],
+   "defaultCategory": [
+    {
+     "category": "Cereal",
+     "categoryBreadcrumb": "Grocery/Breakfast & Cereal/Cereal",
+     "categoryId": "172b81f9-b778-4691-a587-fcb655a7dc87",
+     "retailerId": "520744"
+    }
+   ],
+   "description": "General Mills Cheerios Protein Honey Nut Cereal Large Size, 11.2 oz",
+   "hasLoyaltyDiscount": false,
+   "isConfigurable": false,
+   "isFavorite": false,
+   "isPastPurchased": false,
+   "isValid": true,
+   "name": "General Mills Cheerios Protein Honey Nut Cereal Large Size, 11.2 oz",
+   "pointsBasedPromotions": [],
+   "price": "$6.89",
+   "priceLabel": "",
+   "priceNumeric": 6.89,
+   "pricePerUnit": "$0.62/oz",
+   "priceSource": "regular",
+   "productId": "00016000236615",
+   "promotionInfo": [],
+   "promotions": [],
+   "sellBy": "Each",
+   "sku": "00016000236615",
+   "taxDetails": [],
+   "totalNumberOfPromotions": 0,
+   "tprPrice": [],
+   "unitOfMeasure": {
+    "abbreviation": "oz",
+    "label": "Ounce",
+    "size": 1.0,
+    "type": "ounce"
+   },
+   "unitOfPrice": {
+    "abbreviation": "",
+    "label": "Each",
+    "size": 1.0,
+    "type": "each"
+   },
+   "unitOfSize": {
+    "abbreviation": "oz",
+    "label": "Ounce",
+    "size": 11.2,
+    "type": "ounce"
+   },
+   "wholePrice": 6.89
+  },
+  {
+   "available": true,
+   "brand": "Cheerios",
+   "categories": [
+    {
+     "category": "Grocery",
+     "categoryBreadcrumb": "Grocery",
+     "categoryId": "d9e25f0e-ae33-4c3c-97f7-375995f0734e",
+     "retailerId": "Grocery"
+    },
+    {
+     "category": "Breakfast & Cereal",
+     "categoryBreadcrumb": "Grocery/Breakfast & Cereal",
+     "categoryId": "62791d07-f3bd-45cb-86d6-ea2a3ad4aca0",
+     "retailerId": "520742"
+    },
+    {
+     "category": "Cereal",
+     "categoryBreadcrumb": "Grocery/Breakfast & Cereal/Cereal",
+     "categoryId": "172b81f9-b778-4691-a587-fcb655a7dc87",
+     "retailerId": "520744"
+    }
+   ],
+   "defaultCategory": [
+    {
+     "category": "Cereal",
+     "categoryBreadcrumb": "Grocery/Breakfast & Cereal/Cereal",
+     "categoryId": "172b81f9-b778-4691-a587-fcb655a7dc87",
+     "retailerId": "520744"
+    }
+   ],
+   "description": "General Mills Cheerios Apple Cinnamon Sweetened Whole Grain Oat Cereal, 11 oz",
+   "hasLoyaltyDiscount": false,
+   "isConfigurable": false,
+   "isFavorite": false,
+   "isPastPurchased": false,
+   "isValid": true,
+   "name": "General Mills Cheerios Apple Cinnamon Sweetened Whole Grain Oat Cereal, 11 oz",
+   "pointsBasedPromotions": [],
+   "price": "$5.49",
+   "priceLabel": "",
+   "priceNumeric": 5.49,
+   "pricePerUnit": "$0.50/oz",
+   "priceSource": "regular",
+   "productId": "00016000125421",
+   "promotionInfo": [],
+   "promotions": [],
+   "sellBy": "Each",
+   "sku": "00016000125421",
+   "taxDetails": [],
+   "totalNumberOfPromotions": 0,
+   "tprPrice": [],
+   "unitOfMeasure": {
+    "abbreviation": "oz",
+    "label": "Ounce",
+    "size": 1.0,
+    "type": "ounce"
+   },
+   "unitOfPrice": {
+    "abbreviation": "",
+    "label": "Each",
+    "size": 1.0,
+    "type": "each"
+   },
+   "unitOfSize": {
+    "abbreviation": "oz",
+    "label": "Ounce",
+    "size": 11.0,
+    "type": "ounce"
+   },
+   "wholePrice": 5.49
+  },
+  {
+   "available": true,
+   "brand": "Cheerios",
+   "categories": [
+    {
+     "category": "Grocery",
+     "categoryBreadcrumb": "Grocery",
+     "categoryId": "d9e25f0e-ae33-4c3c-97f7-375995f0734e",
+     "retailerId": "Grocery"
+    },
+    {
+     "category": "Breakfast & Cereal",
+     "categoryBreadcrumb": "Grocery/Breakfast & Cereal",
+     "categoryId": "62791d07-f3bd-45cb-86d6-ea2a3ad4aca0",
+     "retailerId": "520742"
+    },
+    {
+     "category": "Cereal",
+     "categoryBreadcrumb": "Grocery/Breakfast & Cereal/Cereal",
+     "categoryId": "172b81f9-b778-4691-a587-fcb655a7dc87",
+     "retailerId": "520744"
+    }
+   ],
+   "defaultCategory": [
+    {
+     "category": "Cereal",
+     "categoryBreadcrumb": "Grocery/Breakfast & Cereal/Cereal",
+     "categoryId": "172b81f9-b778-4691-a587-fcb655a7dc87",
+     "retailerId": "520744"
+    }
+   ],
+   "description": "General Mills Cheerios Honey Nut Cereal, 1 lb 11.5 oz,  2 count",
+   "hasLoyaltyDiscount": false,
+   "isConfigurable": false,
+   "isFavorite": false,
+   "isPastPurchased": false,
+   "isValid": true,
+   "name": "General Mills Cheerios Honey Nut Cereal, 1 lb 11.5 oz,  2 count",
+   "pointsBasedPromotions": [],
+   "price": "$8.99",
+   "priceLabel": "",
+   "priceNumeric": 8.99,
+   "pricePerUnit": "$0.16/oz",
+   "priceSource": "regular",
+   "productId": "00016000401068",
+   "promotionInfo": [],
+   "promotions": [],
+   "sellBy": "Each",
+   "sku": "00016000401068",
+   "taxDetails": [],
+   "totalNumberOfPromotions": 0,
+   "tprPrice": [],
+   "unitOfMeasure": {
+    "abbreviation": "oz",
+    "label": "Ounce",
+    "size": 1.0,
+    "type": "ounce"
+   },
+   "unitOfPrice": {
+    "abbreviation": "",
+    "label": "Each",
+    "size": 1.0,
+    "type": "each"
+   },
+   "unitOfSize": {
+    "abbreviation": "oz",
+    "label": "Ounce",
+    "size": 55.0,
+    "type": "ounce"
+   },
+   "wholePrice": 8.99
+  }
+ ],
+ "pagination": {
+  "_links": {
+   "current": {
+    "href": "/api/stores/3000/search?q=cheerios&take=10&skip=10&sort=relevance",
+    "method": "GET",
+    "queryPart": "q=cheerios&take=10&skip=10&sort=relevance",
+    "rel": "self"
+   },
+   "first": {
+    "href": "/api/stores/3000/search?q=cheerios&take=10&skip=0&sort=relevance",
+    "method": "GET",
+    "queryPart": "q=cheerios&take=10&skip=0&sort=relevance",
+    "rel": "self"
+   },
+   "last": {
+    "href": "/api/stores/3000/search?q=cheerios&take=10&skip=30&sort=relevance",
+    "method": "GET",
+    "queryPart": "q=cheerios&take=10&skip=30&sort=relevance",
+    "rel": "self"
+   },
+   "next": {
+    "href": "/api/stores/3000/search?q=cheerios&take=10&skip=20&sort=relevance",
+    "method": "GET",
+    "queryPart": "q=cheerios&take=10&skip=20&sort=relevance",
+    "rel": "self"
+   },
+   "prev": {
+    "href": "/api/stores/3000/search?q=cheerios&take=10&skip=0&sort=relevance",
+    "method": "GET",
+    "queryPart": "q=cheerios&take=10&skip=0&sort=relevance",
+    "rel": "self"
+   }
+  }
+ },
+ "suggestions": null,
+ "took": 256,
+ "total": 38
+}

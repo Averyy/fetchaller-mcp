@@ -123,14 +123,39 @@ def extract_search_keyword(url: str) -> str | None:
 # ---------------------------------------------------------------------------
 
 
-def _api_headers(token: str, client_id: str) -> dict[str, str]:
-    """Build standard DigiKey API headers."""
+# Each DigiKey domain is one country's store, priced in its currency, as
+# Amazon's marketplaces are: the URL's domain decides, not SHOPPING_*.
+# (domain suffix after "digikey.") -> (X-DIGIKEY-Locale-Site, currency)
+_SITE_LOCALES = {
+    "com": ("US", "USD"), "ca": ("CA", "CAD"), "co.uk": ("UK", "GBP"),
+    "de": ("DE", "EUR"), "fr": ("FR", "EUR"), "it": ("IT", "EUR"), "es": ("ES", "EUR"),
+    "nl": ("NL", "EUR"), "at": ("AT", "EUR"), "be": ("BE", "EUR"), "ie": ("IE", "EUR"),
+    "fi": ("FI", "EUR"), "se": ("SE", "SEK"), "no": ("NO", "NOK"), "dk": ("DK", "DKK"),
+    "ch": ("CH", "CHF"), "com.au": ("AU", "AUD"), "co.nz": ("NZ", "NZD"), "jp": ("JP", "JPY"),
+    "kr": ("KR", "KRW"), "tw": ("TW", "TWD"), "sg": ("SG", "SGD"), "hk": ("HK", "HKD"),
+    "in": ("IN", "INR"), "co.za": ("ZA", "ZAR"),
+}
+
+
+def site_locale(url: str) -> tuple[str, str, str]:
+    """``(site, currency, origin)`` of the DigiKey store ``url`` names; digikey.com's for any other."""
+    host = (urlparse(url).hostname or "").lower().removeprefix("www.")
+    suffix = host.removeprefix("digikey.") if host.startswith("digikey.") else "com"
+    if suffix not in _SITE_LOCALES:
+        suffix = "com"
+    site, currency = _SITE_LOCALES[suffix]
+    return site, currency, f"https://www.digikey.{suffix}"
+
+
+def _api_headers(token: str, client_id: str, url: str) -> dict[str, str]:
+    """Build standard DigiKey API headers, in the locale of the store ``url`` names."""
+    site, currency, _ = site_locale(url)
     return {
         "Authorization": f"Bearer {token}",
         "X-DIGIKEY-Client-Id": client_id,
-        "X-DIGIKEY-Locale-Site": "CA",
+        "X-DIGIKEY-Locale-Site": site,
         "X-DIGIKEY-Locale-Language": "en",
-        "X-DIGIKEY-Locale-Currency": "CAD",
+        "X-DIGIKEY-Locale-Currency": currency,
     }
 
 
@@ -139,11 +164,13 @@ async def search_keyword(
     token_manager: TokenManager,
     client_id: str,
     limit: int = 10,
+    *,
+    url: str = "https://www.digikey.com/",
 ) -> dict:
-    """Search DigiKey by keyword. Returns raw API response dict."""
+    """Search DigiKey by keyword, priced for the store ``url`` names. Returns raw API response dict."""
     await digikey_limiter.wait()
     token = await token_manager.ensure_token()
-    url = f"{_API_BASE}/products/v4/search/keyword"
+    endpoint = f"{_API_BASE}/products/v4/search/keyword"
     payload = {
         "Keywords": keyword,
         "Limit": limit,
@@ -151,8 +178,8 @@ async def search_keyword(
     }
     async with httpx.AsyncClient(timeout=15.0) as client:
         resp = await client.post(
-            url,
-            headers=_api_headers(token, client_id),
+            endpoint,
+            headers=_api_headers(token, client_id, url),
             json=payload,
         )
         resp.raise_for_status()
@@ -163,15 +190,17 @@ async def get_product_details(
     mpn: str,
     token_manager: TokenManager,
     client_id: str,
+    *,
+    url: str = "https://www.digikey.com/",
 ) -> dict:
-    """Get product details by MPN. Returns raw API response dict."""
+    """Get product details by MPN, priced for the store ``url`` names. Returns raw API response dict."""
     await digikey_limiter.wait()
     token = await token_manager.ensure_token()
-    url = f"{_API_BASE}/products/v4/search/{mpn}/productdetails"
+    endpoint = f"{_API_BASE}/products/v4/search/{mpn}/productdetails"
     async with httpx.AsyncClient(timeout=15.0) as client:
         resp = await client.get(
-            url,
-            headers=_api_headers(token, client_id),
+            endpoint,
+            headers=_api_headers(token, client_id, url),
         )
         resp.raise_for_status()
         return resp.json()
@@ -182,8 +211,8 @@ async def get_product_details(
 # ---------------------------------------------------------------------------
 
 
-def _format_product(product: dict) -> str:
-    """Format a single DigiKey product into markdown.
+def _format_product(product: dict, url: str = "https://www.digikey.com/") -> str:
+    """Format a single DigiKey product into markdown, priced for the store ``url`` names.
 
     Handles the v4 API response structure where:
     - MPN is in ManufacturerProductNumber (not ManufacturerPartNumber)
@@ -256,14 +285,15 @@ def _format_product(product: dict) -> str:
 
     # Pricing from primary variation or top level
     price_breaks = primary_variation.get("StandardPricing", []) or product.get("StandardPricing", [])
+    _site, currency, origin = site_locale(url)
     if price_breaks:
         lines.append("")
-        lines.append("| Qty | Unit Price (CAD) |")
+        lines.append(f"| Qty | Unit Price ({currency}) |")
         lines.append("|-----|-----------------|")
         for pb in price_breaks:
             qty = pb.get("BreakQuantity", "")
             price = pb.get("UnitPrice", "")
-            lines.append(f"| {qty} | ${price} |")
+            lines.append(f"| {qty} | {price} |")
 
     # Package type from variation
     pkg_type = primary_variation.get("PackageType", {})
@@ -288,13 +318,13 @@ def _format_product(product: dict) -> str:
     if product_url:
         lines.append("")
         if product_url.startswith("/"):
-            product_url = f"https://www.digikey.ca{product_url}"
+            product_url = f"{origin}{product_url}"
         lines.append(product_url)
 
     return "\n".join(lines)
 
 
-def _format_search_results(products: list[dict], total: int) -> str:
+def _format_search_results(products: list[dict], total: int, url: str = "https://www.digikey.com/") -> str:
     """Format multiple search results into markdown."""
     if not products:
         return "No results found."
@@ -303,7 +333,7 @@ def _format_search_results(products: list[dict], total: int) -> str:
     sections.append(f"**{total} results found** (showing {len(products)})\n")
 
     for product in products:
-        sections.append(_format_product(product))
+        sections.append(_format_product(product, url))
 
     return "\n\n---\n\n".join(sections)
 
@@ -343,31 +373,31 @@ async def get_product(
             _log(f"Looking up product: {mpn}")
             # Product details endpoint takes MPN (not the numeric URL ID)
             try:
-                data = await get_product_details(mpn, token_manager, client_id)
+                data = await get_product_details(mpn, token_manager, client_id, url=url)
                 product = data.get("Product", data)
                 if product.get("ManufacturerProductNumber") or product.get("ManufacturerPartNumber"):
-                    return {"content": _format_product(product)}
+                    return {"content": _format_product(product, url)}
             except httpx.HTTPStatusError as e:
                 if e.response.status_code != 404:
                     raise
                 _log(f"Product details 404 for {mpn}, trying keyword search")
 
             # Fall back to keyword search by MPN
-            data = await search_keyword(mpn, token_manager, client_id)
+            data = await search_keyword(mpn, token_manager, client_id, url=url)
             products = data.get("Products", [])
             total = data.get("ProductsCount", len(products))
             if products:
-                return {"content": _format_search_results(products, total)}
+                return {"content": _format_search_results(products, total, url)}
             return {"error": f"No results found for part: {mpn}"}
 
         # Try search URL
         keyword = extract_search_keyword(url)
         if keyword:
             _log(f"Searching: {keyword}")
-            data = await search_keyword(keyword, token_manager, client_id)
+            data = await search_keyword(keyword, token_manager, client_id, url=url)
             products = data.get("Products", [])
             total = data.get("ProductsCount", len(products))
-            return {"content": _format_search_results(products, total)}
+            return {"content": _format_search_results(products, total, url)}
 
         return {"error": f"Could not extract part number or search keyword from URL: {url}"}
 

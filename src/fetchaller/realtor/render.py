@@ -22,7 +22,8 @@ def _result_summary(idx: int, res: dict) -> str:
     prop = res.get("Property") or {}
     building = res.get("Building") or {}
     addr = (prop.get("Address") or {}).get("AddressText", "").replace("|", ", ")
-    price = prop.get("Price", "")
+    # api2 prices a rental under ``LeaseRent`` ("$3,500/Monthly") and sends no ``Price`` for it.
+    price = prop.get("Price") or prop.get("LeaseRent") or ""
 
     facts: list[str] = []
     beds = building.get("Bedrooms")

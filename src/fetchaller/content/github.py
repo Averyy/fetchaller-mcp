@@ -92,10 +92,19 @@ def _find_github_tree(soup: BeautifulSoup) -> dict | None:
     if el and el.string:
         try:
             data = json.loads(el.string)
-            tree = data.get("payload", {}).get("tree")
-            if tree and tree.get("items"):
-                return tree
-        except (json.JSONDecodeError, TypeError):
+            payload = data.get("payload") or {}
+            # Since 2026 the tree sits under the page's route: codeViewTreeRoute
+            # on a tree page, codeViewRepoRoute on the repo root.
+            for tree in (
+                payload.get("tree"),
+                *((route or {}).get("tree") for route in (
+                    payload.get("codeViewTreeRoute"),
+                    payload.get("codeViewRepoRoute"),
+                ) if isinstance(route, dict)),
+            ):
+                if isinstance(tree, dict) and tree.get("items"):
+                    return tree
+        except (json.JSONDecodeError, TypeError, AttributeError):
             pass
 
     # Try react-partial (repo root pages)
@@ -240,16 +249,27 @@ def _format_state(item: dict) -> str:
 
 
 def _extract_comments(item: dict) -> list[dict]:
-    """Extract IssueComment nodes from front/back timeline items, in order."""
+    """Extract IssueComment nodes from the timeline connections, in order.
+
+    The issue viewer route names the first page ``timelineItems`` (the old
+    query ``frontTimelineItems``) and the last ``backTimelineItems``; on a short
+    issue both return the same comments, so each is kept once, by id.
+    """
     comments = []
-    for timeline_key in ("frontTimelineItems", "backTimelineItems"):
-        timeline = item.get(timeline_key, {})
-        for edge in timeline.get("edges", []):
-            node = edge.get("node", {})
+    seen: set[str] = set()
+    for timeline_key in ("frontTimelineItems", "timelineItems", "backTimelineItems"):
+        timeline = item.get(timeline_key) or {}
+        for edge in timeline.get("edges") or []:
+            node = (edge or {}).get("node") or {}
             if node.get("__typename") == "IssueComment":
                 # Strict: a truthy non-boolean would DROP a visible comment.
                 if node.get("isHidden") is True:
                     continue
+                node_id = node.get("id")
+                if isinstance(node_id, str):
+                    if node_id in seen:
+                        continue
+                    seen.add(node_id)
                 comments.append(node)
     return comments
 
@@ -268,7 +288,16 @@ def extract_github_issue(html: str, url: str) -> str | None:
             return None
 
         data = json.loads(m.group(1), strict=False)
-        queries = data.get("payload", {}).get("preloadedQueries", [])
+        payload = data.get("payload") or {}
+
+        # Since 2026 an issue page carries its issue under the route.
+        route = payload.get("issueViewerRoute")
+        if isinstance(route, dict):
+            item = ((route.get("data") or {}).get("repository") or {}).get("issue")
+            if isinstance(item, dict) and item:
+                return _format_issue(item)
+
+        queries = payload.get("preloadedQueries", [])
         if not queries:
             return None
 
@@ -283,55 +312,58 @@ def extract_github_issue(html: str, url: str) -> str | None:
             item = repo.get(repo_key)
             if not item:
                 continue
-
-            # Found it — extract fields
-            title = item.get("title", "")
-            number = item.get("number", "")
-            state = _format_state(item)
-            # `author` is null for deleted GitHub accounts — coerce with `or {}`
-            # so the whole issue doesn't degrade to the noisy HTML fallback.
-            author = (item.get("author") or {}).get("login", "unknown")
-            created = _format_date(item.get("createdAt", ""))
-            body = (item.get("body") or "").replace("\r\n", "\n").strip()
-
-            # Labels
-            labels = []
-            for edge in (item.get("labels") or {}).get("edges", []):
-                name = edge.get("node", {}).get("name")
-                if name:
-                    labels.append(name)
-
-            # Build header line
-            parts = [f"**{author}** opened on {created}"]
-            if state:
-                parts.append(state)
-            if labels:
-                parts.append("Labels: " + ", ".join(labels))
-
-            lines = [f"# {title} #{number}\n"]
-            lines.append(" · ".join(parts))
-            lines.append("")
-            if body:
-                lines.append(body)
-
-            # Comments
-            comments = _extract_comments(item)
-            for comment in comments:
-                c_author = (comment.get("author") or {}).get("login", "unknown")
-                c_date = _format_date(comment.get("createdAt", ""))
-                c_body = (comment.get("body") or "").replace("\r\n", "\n").strip()
-
-                lines.append("\n---\n")
-                lines.append(f"**{c_author}** on {c_date}:\n")
-                if c_body:
-                    lines.append(c_body)
-
-            return "\n".join(lines)
+            return _format_issue(item)
 
         return None
 
     except (json.JSONDecodeError, KeyError, TypeError, AttributeError):
         return None
+
+
+def _format_issue(item: dict) -> str:
+    """Render one issue/PR/discussion node as markdown: header, body, comments."""
+    title = item.get("title", "")
+    number = item.get("number", "")
+    state = _format_state(item)
+    # `author` is null for deleted GitHub accounts — coerce with `or {}`
+    # so the whole issue doesn't degrade to the noisy HTML fallback.
+    author = (item.get("author") or {}).get("login", "unknown")
+    created = _format_date(item.get("createdAt", ""))
+    body = (item.get("body") or "").replace("\r\n", "\n").strip()
+
+    # Labels
+    labels = []
+    for edge in (item.get("labels") or {}).get("edges", []):
+        name = edge.get("node", {}).get("name")
+        if name:
+            labels.append(name)
+
+    # Build header line
+    parts = [f"**{author}** opened on {created}"]
+    if state:
+        parts.append(state)
+    if labels:
+        parts.append("Labels: " + ", ".join(labels))
+
+    lines = [f"# {title} #{number}\n"]
+    lines.append(" · ".join(parts))
+    lines.append("")
+    if body:
+        lines.append(body)
+
+    # Comments
+    comments = _extract_comments(item)
+    for comment in comments:
+        c_author = (comment.get("author") or {}).get("login", "unknown")
+        c_date = _format_date(comment.get("createdAt", ""))
+        c_body = (comment.get("body") or "").replace("\r\n", "\n").strip()
+
+        lines.append("\n---\n")
+        lines.append(f"**{c_author}** on {c_date}:\n")
+        if c_body:
+            lines.append(c_body)
+
+    return "\n".join(lines)
 
 
 # ---------------------------------------------------------------------------
@@ -343,6 +375,9 @@ SELECTORS_LIST = [
     ".flash",
     ".flash-full",
     ".js-flash-container",
+    # Every page ships an empty flash alert inside <template class="js-flash-template">, its text the
+    # literal "{{ message }}". Selectors do not reach inside a <template>; remove its container (2026-12-10).
+    "#js-flash-container",
     # Skip to content link
     ".skip-to-content",
     # App header / site nav
@@ -393,9 +428,13 @@ SELECTORS_LIST = [
     # Emoji reactions on releases and comments
     ".comment-reactions",
     ".js-reactions-container",
-    # --- PR pages ---
-    # Sticky duplicate header (repeats title, status, merge info)
+    # --- PR and issue pages ---
+    # Sticky duplicate header (repeats title, status, merge info; its title links to #top). The class is a
+    # hashed CSS module name: StickyPullRequestHeader-module__... until 2026, stickyHeader__... on a pull
+    # request and #issue-viewer-sticky-header on an issue (2026-12-10).
     "[class*='StickyPullRequestHeader']",
+    "[class*='stickyHeader__']",
+    "#issue-viewer-sticky-header",
     # --- Discussions ---
     # Search / filter query builder
     "query-builder",
@@ -594,17 +633,19 @@ _SEARCH_SIDEBAR_RE = re.compile(
     r"\n- - \[(?:Code|Repositories).+?\[Advanced search\]\(/search/advanced\)\n",
     re.DOTALL,
 )
-# Results count header: "Repositories\xa0(250)\n\n250 results\n\n\xa0(270 ms)"
+# Results count header: "Repositories\xa0(250)\n\n250 results\n\n\xa0(270 ms)", and since 2026 the
+# abbreviated "Filter:Repositories384k (384k)\n\n384k results  (168 ms)" (2026-12-11).
 # Note: GitHub uses \xa0 (non-breaking space) before parentheses here
+_SEARCH_COUNT_NUM = r"\d[\d,.]*[kKmM]?"
 _SEARCH_COUNT_RE = re.compile(
-    r"\n(?:Repositories|Code|Issues|Pull requests|Discussions|Users)"
-    r"[\s\xa0]\(\d[\d,]*\)\n+"
-    r"\d[\d,]* results\n+"
+    r"\n(?:Filter:)?(?:Repositories|Code|Issues|Pull requests|Discussions|Users)"
+    rf"[\s\xa0]?(?:{_SEARCH_COUNT_NUM}[\s\xa0])?\({_SEARCH_COUNT_NUM}\)\n+"
+    rf"{_SEARCH_COUNT_NUM} results(?:[ \t\xa0]*\(\d+ ms\))?\n+"
     r"(?:[\s\xa0]?\(\d+ ms\)\n)?"
 )
 # Sort/filter controls: "Sort by: Best match", "## N results" dupe heading, stray "Filter"
 _SORT_BY_RE = re.compile(r"\nSort by:[^\n]+\n")
-_SEARCH_RESULTS_HEADING_RE = re.compile(r"\n## \d[\d,]* results\n")
+_SEARCH_RESULTS_HEADING_RE = re.compile(rf"\n## {_SEARCH_COUNT_NUM} results\n")
 # Topic info cards on search: image + description blocks
 _TOPIC_CARD_RE = re.compile(
     r"!\[.+?\]\(https://github\.com/github/explore/blob/main/topics/[^\)]+\).+?"

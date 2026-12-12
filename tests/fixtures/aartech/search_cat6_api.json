@@ -1,0 +1,2254 @@
+{
+ "items": [
+  {
+   "shortDescription": "TRENDnet 25 Pack CAT6 RJ-45 Keystone Jack",
+   "onSaleEndDate": [],
+   "promotions": [],
+   "quantityBreaks": [],
+   "price": {
+    "amount": 46.99,
+    "amountText": "$46.99 CAD",
+    "listPrice": 46.99,
+    "listPriceText": "$46.99 CAD"
+   },
+   "isAddToCartVisible": true,
+   "minimumOrderQty": 1,
+   "url": "https://www.aartech.ca/tc-k25c6/trendnet-25-pack-cat6-rj-45-keystone-jack.html",
+   "partNumber": "TC-K25C6",
+   "slug": "tc-k25c6",
+   "warehouseId": "00",
+   "productSelector": [],
+   "defaultCategory": {
+    "id": "KeystoneJacks",
+    "name": "Keystone Jacks",
+    "description": "<h2>Keystone Jacks</h2>\n\n<p>Keystone jacks are used in patch panels and wall plates.&nbsp; These&nbsp;inserts typically have a 110 type punch down connection on the back and RJ45 connection on the front for Cat5e, Cat6, Cat6a or Cat7 patch cables leading to switches, servers, computers, phones, etc.</p>\n\n<p>Keystone jacks may be unshielded or shielded for enhanced interference rejection.</p>\n"
+   },
+   "manufacturer": {
+    "title": "TRENDnet",
+    "url": "https://www.aartech.ca/trendnet",
+    "id": 115
+   },
+   "default_uom": "EACH",
+   "is_quote_only": false,
+   "customFields": [],
+   "unitsOfMeasure": [
+    {
+     "isDefault": true,
+     "isQuoteOnly": false,
+     "listPrice": 46.99,
+     "listPriceText": "$46.99 CAD",
+     "price": 46.99,
+     "code": "EACH",
+     "priceText": "$46.99 CAD",
+     "packSize": 1
+    }
+   ],
+   "isPriceVisible": true,
+   "salesDept": 0,
+   "stock": {
+    "display": {
+     "icon": "fas fa-check",
+     "label": "badge badge-success",
+     "message": "In Stock",
+     "isSpecialOrder": false,
+     "extendedInfo": null,
+     "extendedInfoLabel": null,
+     "available": 2,
+     "backorderMessage": "",
+     "tooltipDescription": "This product is available and in stock at our location"
+    },
+    "uomStock": {
+     "00": {
+      "EACH": {
+       "available": 2
+      }
+     }
+    },
+    "isBackordered": false,
+    "available": 2,
+    "reorderPoint": 1,
+    "warehouseLevels": [
+     {
+      "warehouseId": "00",
+      "warehouseDesc": "Main Warehouse",
+      "display": {
+       "icon": "fas fa-check",
+       "label": "badge badge-success",
+       "message": "In Stock",
+       "isSpecialOrder": false,
+       "extendedInfo": null,
+       "extendedInfoLabel": null,
+       "available": 2,
+       "backorderMessage": "",
+       "tooltipDescription": "This product is available and in stock at our location"
+      }
+     }
+    ],
+    "onHand": 2,
+    "currentOrderQty": 0,
+    "isPickupStock": false
+   },
+   "isPackSizeValidationEnabled": false,
+   "statusImages": [],
+   "productTypeId": "N",
+   "isPurchasable": true,
+   "statusNames": []
+  },
+  {
+   "shortDescription": "TRENDnet 50 Pack CAT6 RJ-45 Keystone Jack",
+   "onSaleEndDate": [],
+   "promotions": [],
+   "quantityBreaks": [],
+   "price": {
+    "amount": 92.99,
+    "amountText": "$92.99 CAD",
+    "listPrice": 92.99,
+    "listPriceText": "$92.99 CAD"
+   },
+   "isAddToCartVisible": true,
+   "minimumOrderQty": 1,
+   "url": "https://www.aartech.ca/tc-k50c6/trendnet-50-pack-cat6-rj-45-keystone-jack.html",
+   "partNumber": "TC-K50C6",
+   "slug": "tc-k50c6",
+   "warehouseId": "00",
+   "productSelector": [],
+   "defaultCategory": {
+    "id": "KeystoneJacks",
+    "name": "Keystone Jacks",
+    "description": "<h2>Keystone Jacks</h2>\n\n<p>Keystone jacks are used in patch panels and wall plates.&nbsp; These&nbsp;inserts typically have a 110 type punch down connection on the back and RJ45 connection on the front for Cat5e, Cat6, Cat6a or Cat7 patch cables leading to switches, servers, computers, phones, etc.</p>\n\n<p>Keystone jacks may be unshielded or shielded for enhanced interference rejection.</p>\n"
+   },
+   "manufacturer": {
+    "title": "TRENDnet",
+    "url": "https://www.aartech.ca/trendnet",
+    "id": 115
+   },
+   "default_uom": "EACH",
+   "is_quote_only": false,
+   "customFields": [],
+   "unitsOfMeasure": [
+    {
+     "isDefault": true,
+     "isQuoteOnly": false,
+     "listPrice": 92.99,
+     "listPriceText": "$92.99 CAD",
+     "price": 92.99,
+     "code": "EACH",
+     "priceText": "$92.99 CAD",
+     "packSize": 1
+    }
+   ],
+   "isPriceVisible": true,
+   "salesDept": 0,
+   "stock": {
+    "display": {
+     "icon": "fas fa-check",
+     "label": "badge badge-success",
+     "message": "In Stock",
+     "isSpecialOrder": false,
+     "extendedInfo": null,
+     "extendedInfoLabel": null,
+     "available": 1,
+     "backorderMessage": "",
+     "tooltipDescription": "This product is available and in stock at our location"
+    },
+    "uomStock": {
+     "00": {
+      "EACH": {
+       "available": 1
+      }
+     }
+    },
+    "isBackordered": false,
+    "available": 1,
+    "reorderPoint": 1,
+    "warehouseLevels": [
+     {
+      "warehouseId": "00",
+      "warehouseDesc": "Main Warehouse",
+      "display": {
+       "icon": "fas fa-check",
+       "label": "badge badge-success",
+       "message": "In Stock",
+       "isSpecialOrder": false,
+       "extendedInfo": null,
+       "extendedInfoLabel": null,
+       "available": 1,
+       "backorderMessage": "",
+       "tooltipDescription": "This product is available and in stock at our location"
+      }
+     }
+    ],
+    "onHand": 1,
+    "currentOrderQty": 0,
+    "isPickupStock": false
+   },
+   "isPackSizeValidationEnabled": false,
+   "statusImages": [],
+   "productTypeId": "N",
+   "isPurchasable": true,
+   "statusNames": []
+  },
+  {
+   "shortDescription": "Leviton CAT6 Expansion Board Without Bracket",
+   "onSaleEndDate": [],
+   "promotions": [],
+   "quantityBreaks": [],
+   "price": {
+    "amount": 81.62,
+    "amountText": "$81.62 CAD",
+    "listPrice": 81.62,
+    "listPriceText": "$81.62 CAD"
+   },
+   "isAddToCartVisible": true,
+   "minimumOrderQty": 1,
+   "url": "https://www.aartech.ca/47611-c6/leviton-cat6-expansion-board-without-bracket.html",
+   "partNumber": "47611-C6",
+   "slug": "47611-c6",
+   "warehouseId": "00",
+   "productSelector": [],
+   "defaultCategory": {
+    "id": "362",
+    "name": "SMC Data Distribution",
+    "description": ""
+   },
+   "manufacturer": {
+    "title": "Leviton",
+    "url": "https://www.aartech.ca/leviton",
+    "id": 3
+   },
+   "default_uom": "EACH",
+   "is_quote_only": false,
+   "customFields": [],
+   "unitsOfMeasure": [
+    {
+     "isDefault": true,
+     "isQuoteOnly": false,
+     "listPrice": 81.62,
+     "listPriceText": "$81.62 CAD",
+     "price": 81.62,
+     "code": "EACH",
+     "priceText": "$81.62 CAD",
+     "packSize": 1
+    }
+   ],
+   "isPriceVisible": true,
+   "salesDept": 0,
+   "stock": {
+    "display": {
+     "icon": "fas fa-exclamation",
+     "label": "badge badge-warning",
+     "message": "Normally ships in 5-7 days",
+     "isSpecialOrder": false,
+     "extendedInfo": null,
+     "extendedInfoLabel": null,
+     "available": 0,
+     "backorderMessage": "Normally ships in 5-7 days",
+     "tooltipDescription": "This product is on backorder"
+    },
+    "uomStock": {
+     "00": {
+      "EACH": {
+       "available": 0
+      }
+     }
+    },
+    "isBackordered": true,
+    "available": 0,
+    "reorderPoint": 0,
+    "warehouseLevels": [
+     {
+      "warehouseId": "00",
+      "warehouseDesc": "Main Warehouse",
+      "display": {
+       "icon": "fas fa-exclamation",
+       "label": "badge badge-warning",
+       "message": "Normally ships in 5-7 days",
+       "isSpecialOrder": false,
+       "extendedInfo": null,
+       "extendedInfoLabel": null,
+       "available": 0,
+       "backorderMessage": "Normally ships in 5-7 days",
+       "tooltipDescription": "This product is on backorder"
+      }
+     }
+    ],
+    "onHand": 0,
+    "currentOrderQty": 0,
+    "isPickupStock": false
+   },
+   "isPackSizeValidationEnabled": false,
+   "statusImages": [],
+   "productTypeId": "N",
+   "isPurchasable": false,
+   "statusNames": []
+  },
+  {
+   "shortDescription": "Leviton CAT6 Data and Voice Distribution Board With Bracket",
+   "onSaleEndDate": [],
+   "promotions": [],
+   "quantityBreaks": [],
+   "price": {
+    "amount": 102.37,
+    "amountText": "$102.37 CAD",
+    "listPrice": 102.37,
+    "listPriceText": "$102.37 CAD"
+   },
+   "isAddToCartVisible": true,
+   "minimumOrderQty": 1,
+   "url": "https://www.aartech.ca/47611-c6b/leviton-cat6-data-and-voice-distribution-board-with-bracket.html",
+   "partNumber": "47611-C6B",
+   "slug": "47611-c6b",
+   "warehouseId": "00",
+   "productSelector": [],
+   "defaultCategory": {
+    "id": "362",
+    "name": "SMC Data Distribution",
+    "description": ""
+   },
+   "manufacturer": {
+    "title": "Leviton",
+    "url": "https://www.aartech.ca/leviton",
+    "id": 3
+   },
+   "default_uom": "EACH",
+   "is_quote_only": false,
+   "customFields": [],
+   "unitsOfMeasure": [
+    {
+     "isDefault": true,
+     "isQuoteOnly": false,
+     "listPrice": 102.37,
+     "listPriceText": "$102.37 CAD",
+     "price": 102.37,
+     "code": "EACH",
+     "priceText": "$102.37 CAD",
+     "packSize": 1
+    }
+   ],
+   "isPriceVisible": true,
+   "salesDept": 0,
+   "stock": {
+    "display": {
+     "icon": "fas fa-exclamation",
+     "label": "badge badge-warning",
+     "message": "Normally ships in 5-7 days",
+     "isSpecialOrder": false,
+     "extendedInfo": null,
+     "extendedInfoLabel": null,
+     "available": 0,
+     "backorderMessage": "Normally ships in 5-7 days",
+     "tooltipDescription": "This product is on backorder"
+    },
+    "uomStock": {
+     "00": {
+      "EACH": {
+       "available": 0
+      }
+     }
+    },
+    "isBackordered": true,
+    "available": 0,
+    "reorderPoint": 0,
+    "warehouseLevels": [
+     {
+      "warehouseId": "00",
+      "warehouseDesc": "Main Warehouse",
+      "display": {
+       "icon": "fas fa-exclamation",
+       "label": "badge badge-warning",
+       "message": "Normally ships in 5-7 days",
+       "isSpecialOrder": false,
+       "extendedInfo": null,
+       "extendedInfoLabel": null,
+       "available": 0,
+       "backorderMessage": "Normally ships in 5-7 days",
+       "tooltipDescription": "This product is on backorder"
+      }
+     }
+    ],
+    "onHand": 0,
+    "currentOrderQty": 0,
+    "isPickupStock": false
+   },
+   "isPackSizeValidationEnabled": false,
+   "statusImages": [],
+   "productTypeId": "N",
+   "isPurchasable": false,
+   "statusNames": []
+  },
+  {
+   "shortDescription": "Platinum Tools EZ-RJ45 Cat6 Connector. 50/Clamshell",
+   "onSaleEndDate": [],
+   "promotions": [],
+   "quantityBreaks": [],
+   "price": {
+    "amount": 57.95,
+    "amountText": "$57.95 CAD",
+    "listPrice": 57.95,
+    "listPriceText": "$57.95 CAD"
+   },
+   "isAddToCartVisible": true,
+   "minimumOrderQty": 1,
+   "url": "https://www.aartech.ca/pla-100010c/platinum-tools-ez-rj45-cat6-connector-50-pieces.html",
+   "partNumber": "PLA-100010C",
+   "slug": "pla-100010c",
+   "warehouseId": "00",
+   "productSelector": [],
+   "defaultCategory": null,
+   "manufacturer": {
+    "title": "Platinum Tools",
+    "url": "https://www.aartech.ca/platinum-tools",
+    "id": 76
+   },
+   "default_uom": "EACH",
+   "is_quote_only": false,
+   "customFields": [],
+   "unitsOfMeasure": [
+    {
+     "isDefault": true,
+     "isQuoteOnly": false,
+     "listPrice": 57.95,
+     "listPriceText": "$57.95 CAD",
+     "price": 57.95,
+     "code": "EACH",
+     "priceText": "$57.95 CAD",
+     "packSize": 1
+    }
+   ],
+   "isPriceVisible": true,
+   "salesDept": 0,
+   "stock": {
+    "display": {
+     "icon": "fas fa-check",
+     "label": "badge badge-success",
+     "message": "In Stock",
+     "isSpecialOrder": false,
+     "extendedInfo": null,
+     "extendedInfoLabel": null,
+     "available": 2,
+     "backorderMessage": "",
+     "tooltipDescription": "This product is available and in stock at our location"
+    },
+    "uomStock": {
+     "00": {
+      "EACH": {
+       "available": 2
+      }
+     }
+    },
+    "isBackordered": false,
+    "available": 2,
+    "reorderPoint": 2,
+    "warehouseLevels": [
+     {
+      "warehouseId": "00",
+      "warehouseDesc": "Main Warehouse",
+      "display": {
+       "icon": "fas fa-check",
+       "label": "badge badge-success",
+       "message": "In Stock",
+       "isSpecialOrder": false,
+       "extendedInfo": null,
+       "extendedInfoLabel": null,
+       "available": 2,
+       "backorderMessage": "",
+       "tooltipDescription": "This product is available and in stock at our location"
+      }
+     }
+    ],
+    "onHand": 2,
+    "currentOrderQty": 0,
+    "isPickupStock": false
+   },
+   "isPackSizeValidationEnabled": false,
+   "statusImages": [],
+   "productTypeId": "N",
+   "isPurchasable": true,
+   "statusNames": []
+  },
+  {
+   "shortDescription": "Platinum Tools EZ-RJ45 Cat6+ Connector. 100/Jar",
+   "onSaleEndDate": [],
+   "promotions": [],
+   "quantityBreaks": [],
+   "price": {
+    "amount": 108.95,
+    "amountText": "$108.95 CAD",
+    "listPrice": 108.95,
+    "listPriceText": "$108.95 CAD"
+   },
+   "isAddToCartVisible": true,
+   "minimumOrderQty": 1,
+   "url": "https://www.aartech.ca/pla-202010j/platinum-tools-ez-rj45-cat6-connector-jar-of-100.html",
+   "partNumber": "PLA-202010J",
+   "slug": "pla-202010j",
+   "warehouseId": "00",
+   "productSelector": [],
+   "defaultCategory": {
+    "id": "206",
+    "name": "Wire Termination Connectors",
+    "description": ""
+   },
+   "manufacturer": {
+    "title": "Platinum Tools",
+    "url": "https://www.aartech.ca/platinum-tools",
+    "id": 76
+   },
+   "default_uom": "EACH",
+   "is_quote_only": false,
+   "customFields": [],
+   "unitsOfMeasure": [
+    {
+     "isDefault": true,
+     "isQuoteOnly": false,
+     "listPrice": 108.95,
+     "listPriceText": "$108.95 CAD",
+     "price": 108.95,
+     "code": "EACH",
+     "priceText": "$108.95 CAD",
+     "packSize": 1
+    }
+   ],
+   "isPriceVisible": true,
+   "salesDept": 0,
+   "stock": {
+    "display": {
+     "icon": "fas fa-check",
+     "label": "badge badge-success",
+     "message": "In Stock",
+     "isSpecialOrder": false,
+     "extendedInfo": null,
+     "extendedInfoLabel": null,
+     "available": 7,
+     "backorderMessage": "",
+     "tooltipDescription": "This product is available and in stock at our location"
+    },
+    "uomStock": {
+     "00": {
+      "EACH": {
+       "available": 7
+      }
+     }
+    },
+    "isBackordered": false,
+    "available": 7,
+    "reorderPoint": 2,
+    "warehouseLevels": [
+     {
+      "warehouseId": "00",
+      "warehouseDesc": "Main Warehouse",
+      "display": {
+       "icon": "fas fa-check",
+       "label": "badge badge-success",
+       "message": "In Stock",
+       "isSpecialOrder": false,
+       "extendedInfo": null,
+       "extendedInfoLabel": null,
+       "available": 7,
+       "backorderMessage": "",
+       "tooltipDescription": "This product is available and in stock at our location"
+      }
+     }
+    ],
+    "onHand": 7,
+    "currentOrderQty": 0,
+    "isPickupStock": false
+   },
+   "isPackSizeValidationEnabled": false,
+   "statusImages": [],
+   "productTypeId": "N",
+   "isPurchasable": true,
+   "statusNames": []
+  },
+  {
+   "shortDescription": "Platinum Tools EZ-RJ45 CAT6 Strain Relief, (Clear). 50 pieces",
+   "onSaleEndDate": [],
+   "promotions": [],
+   "quantityBreaks": [],
+   "price": {
+    "amount": 23.95,
+    "amountText": "$23.95 CAD",
+    "listPrice": 23.95,
+    "listPriceText": "$23.95 CAD"
+   },
+   "isAddToCartVisible": true,
+   "minimumOrderQty": 1,
+   "url": "https://www.aartech.ca/pla-100036c/platinum-tools-ez-rj45-cat6-strain-relief-clear-50-piece-clamshell.html",
+   "partNumber": "PLA-100036C",
+   "slug": "pla-100036c",
+   "warehouseId": "00",
+   "productSelector": [],
+   "defaultCategory": {
+    "id": "206",
+    "name": "Wire Termination Connectors",
+    "description": ""
+   },
+   "manufacturer": {
+    "title": "Platinum Tools",
+    "url": "https://www.aartech.ca/platinum-tools",
+    "id": 76
+   },
+   "default_uom": "EACH",
+   "is_quote_only": false,
+   "customFields": [],
+   "unitsOfMeasure": [
+    {
+     "isDefault": true,
+     "isQuoteOnly": false,
+     "listPrice": 23.95,
+     "listPriceText": "$23.95 CAD",
+     "price": 23.95,
+     "code": "EACH",
+     "priceText": "$23.95 CAD",
+     "packSize": 1
+    }
+   ],
+   "isPriceVisible": true,
+   "salesDept": 0,
+   "stock": {
+    "display": {
+     "icon": "fas fa-check",
+     "label": "badge badge-success",
+     "message": "In Stock",
+     "isSpecialOrder": false,
+     "extendedInfo": null,
+     "extendedInfoLabel": null,
+     "available": 4,
+     "backorderMessage": "",
+     "tooltipDescription": "This product is available and in stock at our location"
+    },
+    "uomStock": {
+     "00": {
+      "EACH": {
+       "available": 4
+      }
+     }
+    },
+    "isBackordered": false,
+    "available": 4,
+    "reorderPoint": 0,
+    "warehouseLevels": [
+     {
+      "warehouseId": "00",
+      "warehouseDesc": "Main Warehouse",
+      "display": {
+       "icon": "fas fa-check",
+       "label": "badge badge-success",
+       "message": "In Stock",
+       "isSpecialOrder": false,
+       "extendedInfo": null,
+       "extendedInfoLabel": null,
+       "available": 4,
+       "backorderMessage": "",
+       "tooltipDescription": "This product is available and in stock at our location"
+      }
+     }
+    ],
+    "onHand": 4,
+    "currentOrderQty": 0,
+    "isPickupStock": false
+   },
+   "isPackSizeValidationEnabled": false,
+   "statusImages": [],
+   "productTypeId": "N",
+   "isPurchasable": true,
+   "statusNames": []
+  },
+  {
+   "shortDescription": "Platinum Tools EZ-RJ45 Cat6 Strain Relief, (Clear). 100/Jar",
+   "onSaleEndDate": [],
+   "promotions": [],
+   "quantityBreaks": [],
+   "price": {
+    "amount": 43.95,
+    "amountText": "$43.95 CAD",
+    "listPrice": 43.95,
+    "listPriceText": "$43.95 CAD"
+   },
+   "isAddToCartVisible": true,
+   "minimumOrderQty": 1,
+   "url": "https://www.aartech.ca/pla-202036j/platinum-tools-ez-rj45-cat6-strain-relief-clear-jar-of-100.html",
+   "partNumber": "PLA-202036J",
+   "slug": "pla-202036j",
+   "warehouseId": "00",
+   "productSelector": [],
+   "defaultCategory": {
+    "id": "206",
+    "name": "Wire Termination Connectors",
+    "description": ""
+   },
+   "manufacturer": {
+    "title": "Platinum Tools",
+    "url": "https://www.aartech.ca/platinum-tools",
+    "id": 76
+   },
+   "default_uom": "EACH",
+   "is_quote_only": false,
+   "customFields": [],
+   "unitsOfMeasure": [
+    {
+     "isDefault": true,
+     "isQuoteOnly": false,
+     "listPrice": 43.95,
+     "listPriceText": "$43.95 CAD",
+     "price": 43.95,
+     "code": "EACH",
+     "priceText": "$43.95 CAD",
+     "packSize": 1
+    }
+   ],
+   "isPriceVisible": true,
+   "salesDept": 0,
+   "stock": {
+    "display": {
+     "icon": "fas fa-check",
+     "label": "badge badge-success",
+     "message": "In Stock",
+     "isSpecialOrder": false,
+     "extendedInfo": null,
+     "extendedInfoLabel": null,
+     "available": 4,
+     "backorderMessage": "",
+     "tooltipDescription": "This product is available and in stock at our location"
+    },
+    "uomStock": {
+     "00": {
+      "EACH": {
+       "available": 4
+      }
+     }
+    },
+    "isBackordered": false,
+    "available": 4,
+    "reorderPoint": 2,
+    "warehouseLevels": [
+     {
+      "warehouseId": "00",
+      "warehouseDesc": "Main Warehouse",
+      "display": {
+       "icon": "fas fa-check",
+       "label": "badge badge-success",
+       "message": "In Stock",
+       "isSpecialOrder": false,
+       "extendedInfo": null,
+       "extendedInfoLabel": null,
+       "available": 4,
+       "backorderMessage": "",
+       "tooltipDescription": "This product is available and in stock at our location"
+      }
+     }
+    ],
+    "onHand": 4,
+    "currentOrderQty": 0,
+    "isPickupStock": false
+   },
+   "isPackSizeValidationEnabled": false,
+   "statusImages": [],
+   "productTypeId": "N",
+   "isPurchasable": true,
+   "statusNames": []
+  },
+  {
+   "shortDescription": "TRENDnet CAT6 16 Port Unshielded Patch Panel",
+   "onSaleEndDate": [],
+   "promotions": [],
+   "quantityBreaks": [],
+   "price": {
+    "amount": 49.99,
+    "amountText": "$49.99 CAD",
+    "listPrice": 49.99,
+    "listPriceText": "$49.99 CAD"
+   },
+   "isAddToCartVisible": true,
+   "minimumOrderQty": 1,
+   "url": "https://www.aartech.ca/tc-p16c6/trendnet-cat6-16-port-unshielded-patch-panel.html",
+   "partNumber": "TC-P16C6",
+   "slug": "tc-p16c6",
+   "warehouseId": "00",
+   "productSelector": [],
+   "defaultCategory": {
+    "id": "294",
+    "name": "Patch Panels",
+    "description": "<h2>Patch Panels</h2>\n\n<p>Patch Panels provide a neat and organized termination point for network cables.&nbsp; Typically used in racks, patch cables are then used to connect from the patch panel to the server or switch.</p>\n"
+   },
+   "manufacturer": {
+    "title": "TRENDnet",
+    "url": "https://www.aartech.ca/trendnet",
+    "id": 115
+   },
+   "default_uom": "EACH",
+   "is_quote_only": false,
+   "customFields": [],
+   "unitsOfMeasure": [
+    {
+     "isDefault": true,
+     "isQuoteOnly": false,
+     "listPrice": 49.99,
+     "listPriceText": "$49.99 CAD",
+     "price": 49.99,
+     "code": "EACH",
+     "priceText": "$49.99 CAD",
+     "packSize": 1
+    }
+   ],
+   "isPriceVisible": true,
+   "salesDept": 0,
+   "stock": {
+    "display": {
+     "icon": "fas fa-exclamation",
+     "label": "badge badge-warning",
+     "message": "Normally ships in 5-7 days",
+     "isSpecialOrder": false,
+     "extendedInfo": null,
+     "extendedInfoLabel": null,
+     "available": 0,
+     "backorderMessage": "Normally ships in 5-7 days",
+     "tooltipDescription": "This product is on backorder"
+    },
+    "uomStock": {
+     "00": {
+      "EACH": {
+       "available": 0
+      }
+     }
+    },
+    "isBackordered": true,
+    "available": 0,
+    "reorderPoint": 0,
+    "warehouseLevels": [
+     {
+      "warehouseId": "00",
+      "warehouseDesc": "Main Warehouse",
+      "display": {
+       "icon": "fas fa-exclamation",
+       "label": "badge badge-warning",
+       "message": "Normally ships in 5-7 days",
+       "isSpecialOrder": false,
+       "extendedInfo": null,
+       "extendedInfoLabel": null,
+       "available": 0,
+       "backorderMessage": "Normally ships in 5-7 days",
+       "tooltipDescription": "This product is on backorder"
+      }
+     }
+    ],
+    "onHand": 0,
+    "currentOrderQty": 0,
+    "isPickupStock": false
+   },
+   "isPackSizeValidationEnabled": false,
+   "statusImages": [],
+   "productTypeId": "N",
+   "isPurchasable": false,
+   "statusNames": []
+  },
+  {
+   "shortDescription": "TRENDnet CAT6 24 Port Unshielded Patch Panel",
+   "onSaleEndDate": [],
+   "promotions": [],
+   "quantityBreaks": [],
+   "price": {
+    "amount": 63.99,
+    "amountText": "$63.99 CAD",
+    "listPrice": 63.99,
+    "listPriceText": "$63.99 CAD"
+   },
+   "isAddToCartVisible": true,
+   "minimumOrderQty": 1,
+   "url": "https://www.aartech.ca/tc-p24c6/trendnet-cat6-24-port-unshielded-patch-panel.html",
+   "partNumber": "TC-P24C6",
+   "slug": "tc-p24c6",
+   "warehouseId": "00",
+   "productSelector": [],
+   "defaultCategory": {
+    "id": "294",
+    "name": "Patch Panels",
+    "description": "<h2>Patch Panels</h2>\n\n<p>Patch Panels provide a neat and organized termination point for network cables.&nbsp; Typically used in racks, patch cables are then used to connect from the patch panel to the server or switch.</p>\n"
+   },
+   "manufacturer": {
+    "title": "TRENDnet",
+    "url": "https://www.aartech.ca/trendnet",
+    "id": 115
+   },
+   "default_uom": "EACH",
+   "is_quote_only": false,
+   "customFields": [],
+   "unitsOfMeasure": [
+    {
+     "isDefault": true,
+     "isQuoteOnly": false,
+     "listPrice": 63.99,
+     "listPriceText": "$63.99 CAD",
+     "price": 63.99,
+     "code": "EACH",
+     "priceText": "$63.99 CAD",
+     "packSize": 1
+    }
+   ],
+   "isPriceVisible": true,
+   "salesDept": 0,
+   "stock": {
+    "display": {
+     "icon": "fas fa-check",
+     "label": "badge badge-success",
+     "message": "In Stock",
+     "isSpecialOrder": false,
+     "extendedInfo": null,
+     "extendedInfoLabel": null,
+     "available": 1,
+     "backorderMessage": "",
+     "tooltipDescription": "This product is available and in stock at our location"
+    },
+    "uomStock": {
+     "00": {
+      "EACH": {
+       "available": 1
+      }
+     }
+    },
+    "isBackordered": false,
+    "available": 1,
+    "reorderPoint": 0,
+    "warehouseLevels": [
+     {
+      "warehouseId": "00",
+      "warehouseDesc": "Main Warehouse",
+      "display": {
+       "icon": "fas fa-check",
+       "label": "badge badge-success",
+       "message": "In Stock",
+       "isSpecialOrder": false,
+       "extendedInfo": null,
+       "extendedInfoLabel": null,
+       "available": 1,
+       "backorderMessage": "",
+       "tooltipDescription": "This product is available and in stock at our location"
+      }
+     }
+    ],
+    "onHand": 1,
+    "currentOrderQty": 0,
+    "isPickupStock": false
+   },
+   "isPackSizeValidationEnabled": false,
+   "statusImages": [],
+   "productTypeId": "N",
+   "isPurchasable": true,
+   "statusNames": []
+  },
+  {
+   "shortDescription": "TRENDnet CAT6 48 Port Unshielded Patch Panel",
+   "onSaleEndDate": [],
+   "promotions": [],
+   "quantityBreaks": [],
+   "price": {
+    "amount": 106.99,
+    "amountText": "$106.99 CAD",
+    "listPrice": 106.99,
+    "listPriceText": "$106.99 CAD"
+   },
+   "isAddToCartVisible": true,
+   "minimumOrderQty": 1,
+   "url": "https://www.aartech.ca/tc-p48c6/trendnet-cat6-48-port-unshielded-patch-panel.html",
+   "partNumber": "TC-P48C6",
+   "slug": "tc-p48c6",
+   "warehouseId": "00",
+   "productSelector": [],
+   "defaultCategory": {
+    "id": "294",
+    "name": "Patch Panels",
+    "description": "<h2>Patch Panels</h2>\n\n<p>Patch Panels provide a neat and organized termination point for network cables.&nbsp; Typically used in racks, patch cables are then used to connect from the patch panel to the server or switch.</p>\n"
+   },
+   "manufacturer": {
+    "title": "TRENDnet",
+    "url": "https://www.aartech.ca/trendnet",
+    "id": 115
+   },
+   "default_uom": "EACH",
+   "is_quote_only": false,
+   "customFields": [],
+   "unitsOfMeasure": [
+    {
+     "isDefault": true,
+     "isQuoteOnly": false,
+     "listPrice": 106.99,
+     "listPriceText": "$106.99 CAD",
+     "price": 106.99,
+     "code": "EACH",
+     "priceText": "$106.99 CAD",
+     "packSize": 1
+    }
+   ],
+   "isPriceVisible": true,
+   "salesDept": 0,
+   "stock": {
+    "display": {
+     "icon": "fas fa-exclamation",
+     "label": "badge badge-warning",
+     "message": "Normally ships in 5-7 days",
+     "isSpecialOrder": false,
+     "extendedInfo": null,
+     "extendedInfoLabel": null,
+     "available": 0,
+     "backorderMessage": "Normally ships in 5-7 days",
+     "tooltipDescription": "This product is on backorder"
+    },
+    "uomStock": {
+     "00": {
+      "EACH": {
+       "available": 0
+      }
+     }
+    },
+    "isBackordered": true,
+    "available": 0,
+    "reorderPoint": 0,
+    "warehouseLevels": [
+     {
+      "warehouseId": "00",
+      "warehouseDesc": "Main Warehouse",
+      "display": {
+       "icon": "fas fa-exclamation",
+       "label": "badge badge-warning",
+       "message": "Normally ships in 5-7 days",
+       "isSpecialOrder": false,
+       "extendedInfo": null,
+       "extendedInfoLabel": null,
+       "available": 0,
+       "backorderMessage": "Normally ships in 5-7 days",
+       "tooltipDescription": "This product is on backorder"
+      }
+     }
+    ],
+    "onHand": 0,
+    "currentOrderQty": 0,
+    "isPickupStock": false
+   },
+   "isPackSizeValidationEnabled": false,
+   "statusImages": [],
+   "productTypeId": "N",
+   "isPurchasable": false,
+   "statusNames": []
+  },
+  {
+   "shortDescription": "Leviton Quickport CAT6 Green 25 PACK",
+   "onSaleEndDate": [],
+   "promotions": [],
+   "quantityBreaks": [],
+   "price": {
+    "amount": 342.26,
+    "amountText": "$342.26 CAD",
+    "listPrice": 342.26,
+    "listPriceText": "$342.26 CAD"
+   },
+   "isAddToCartVisible": true,
+   "minimumOrderQty": 1,
+   "url": "https://www.aartech.ca/61110-bv6/leviton-quickport-cat6-green-25-pack.html",
+   "partNumber": "61110-BV6",
+   "slug": "61110-bv6",
+   "warehouseId": "00",
+   "productSelector": [],
+   "defaultCategory": {
+    "id": "Quickport-CAT6",
+    "name": "Quickport CAT6 Inserts",
+    "description": ""
+   },
+   "manufacturer": {
+    "title": "Leviton",
+    "url": "https://www.aartech.ca/leviton",
+    "id": 3
+   },
+   "default_uom": "EACH",
+   "is_quote_only": false,
+   "customFields": [],
+   "unitsOfMeasure": [
+    {
+     "isDefault": true,
+     "isQuoteOnly": false,
+     "listPrice": 342.26,
+     "listPriceText": "$342.26 CAD",
+     "price": 342.26,
+     "code": "EACH",
+     "priceText": "$342.26 CAD",
+     "packSize": 1
+    }
+   ],
+   "isPriceVisible": true,
+   "salesDept": 0,
+   "stock": {
+    "display": {
+     "icon": "fas fa-exclamation",
+     "label": "badge badge-warning",
+     "message": "Normally ships in 5-7 days",
+     "isSpecialOrder": false,
+     "extendedInfo": null,
+     "extendedInfoLabel": null,
+     "available": 0,
+     "backorderMessage": "Normally ships in 5-7 days",
+     "tooltipDescription": "This product is on backorder"
+    },
+    "uomStock": {
+     "00": {
+      "EACH": {
+       "available": 0
+      }
+     }
+    },
+    "isBackordered": true,
+    "available": 0,
+    "reorderPoint": 0,
+    "warehouseLevels": [
+     {
+      "warehouseId": "00",
+      "warehouseDesc": "Main Warehouse",
+      "display": {
+       "icon": "fas fa-exclamation",
+       "label": "badge badge-warning",
+       "message": "Normally ships in 5-7 days",
+       "isSpecialOrder": false,
+       "extendedInfo": null,
+       "extendedInfoLabel": null,
+       "available": 0,
+       "backorderMessage": "Normally ships in 5-7 days",
+       "tooltipDescription": "This product is on backorder"
+      }
+     }
+    ],
+    "onHand": 0,
+    "currentOrderQty": 0,
+    "isPickupStock": false
+   },
+   "isPackSizeValidationEnabled": false,
+   "statusImages": [],
+   "productTypeId": "N",
+   "isPurchasable": false,
+   "statusNames": []
+  },
+  {
+   "shortDescription": "Leviton Quickport CAT6 White 25 PACK",
+   "onSaleEndDate": [],
+   "promotions": [],
+   "quantityBreaks": [],
+   "price": {
+    "amount": 342.26,
+    "amountText": "$342.26 CAD",
+    "listPrice": 342.26,
+    "listPriceText": "$342.26 CAD"
+   },
+   "isAddToCartVisible": true,
+   "minimumOrderQty": 1,
+   "url": "https://www.aartech.ca/61110-bw6/leviton-quickport-cat6-white-25-pack.html",
+   "partNumber": "61110-BW6",
+   "slug": "61110-bw6",
+   "warehouseId": "00",
+   "productSelector": [],
+   "defaultCategory": {
+    "id": "Quickport-CAT6",
+    "name": "Quickport CAT6 Inserts",
+    "description": ""
+   },
+   "manufacturer": {
+    "title": "Leviton",
+    "url": "https://www.aartech.ca/leviton",
+    "id": 3
+   },
+   "default_uom": "EACH",
+   "is_quote_only": false,
+   "customFields": [],
+   "unitsOfMeasure": [
+    {
+     "isDefault": true,
+     "isQuoteOnly": false,
+     "listPrice": 342.26,
+     "listPriceText": "$342.26 CAD",
+     "price": 342.26,
+     "code": "EACH",
+     "priceText": "$342.26 CAD",
+     "packSize": 1
+    }
+   ],
+   "isPriceVisible": true,
+   "salesDept": 0,
+   "stock": {
+    "display": {
+     "icon": "fas fa-exclamation",
+     "label": "badge badge-warning",
+     "message": "Normally ships in 5-7 days",
+     "isSpecialOrder": false,
+     "extendedInfo": null,
+     "extendedInfoLabel": null,
+     "available": 0,
+     "backorderMessage": "Normally ships in 5-7 days",
+     "tooltipDescription": "This product is on backorder"
+    },
+    "uomStock": {
+     "00": {
+      "EACH": {
+       "available": 0
+      }
+     }
+    },
+    "isBackordered": true,
+    "available": 0,
+    "reorderPoint": 0,
+    "warehouseLevels": [
+     {
+      "warehouseId": "00",
+      "warehouseDesc": "Main Warehouse",
+      "display": {
+       "icon": "fas fa-exclamation",
+       "label": "badge badge-warning",
+       "message": "Normally ships in 5-7 days",
+       "isSpecialOrder": false,
+       "extendedInfo": null,
+       "extendedInfoLabel": null,
+       "available": 0,
+       "backorderMessage": "Normally ships in 5-7 days",
+       "tooltipDescription": "This product is on backorder"
+      }
+     }
+    ],
+    "onHand": 0,
+    "currentOrderQty": 0,
+    "isPickupStock": false
+   },
+   "isPackSizeValidationEnabled": false,
+   "statusImages": [],
+   "productTypeId": "N",
+   "isPurchasable": false,
+   "statusNames": []
+  },
+  {
+   "shortDescription": "Leviton Quickport CAT6 Yellow 25 PACK",
+   "onSaleEndDate": [],
+   "promotions": [],
+   "quantityBreaks": [],
+   "price": {
+    "amount": 342.26,
+    "amountText": "$342.26 CAD",
+    "listPrice": 342.26,
+    "listPriceText": "$342.26 CAD"
+   },
+   "isAddToCartVisible": true,
+   "minimumOrderQty": 1,
+   "url": "https://www.aartech.ca/61110-by6/leviton-quickport-cat6-yellow-25-pack.html",
+   "partNumber": "61110-BY6",
+   "slug": "61110-by6",
+   "warehouseId": "00",
+   "productSelector": [],
+   "defaultCategory": {
+    "id": "Quickport-CAT6",
+    "name": "Quickport CAT6 Inserts",
+    "description": ""
+   },
+   "manufacturer": {
+    "title": "Leviton",
+    "url": "https://www.aartech.ca/leviton",
+    "id": 3
+   },
+   "default_uom": "EACH",
+   "is_quote_only": false,
+   "customFields": [],
+   "unitsOfMeasure": [
+    {
+     "isDefault": true,
+     "isQuoteOnly": false,
+     "listPrice": 342.26,
+     "listPriceText": "$342.26 CAD",
+     "price": 342.26,
+     "code": "EACH",
+     "priceText": "$342.26 CAD",
+     "packSize": 1
+    }
+   ],
+   "isPriceVisible": true,
+   "salesDept": 0,
+   "stock": {
+    "display": {
+     "icon": "fas fa-exclamation",
+     "label": "badge badge-warning",
+     "message": "Normally ships in 5-7 days",
+     "isSpecialOrder": false,
+     "extendedInfo": null,
+     "extendedInfoLabel": null,
+     "available": 0,
+     "backorderMessage": "Normally ships in 5-7 days",
+     "tooltipDescription": "This product is on backorder"
+    },
+    "uomStock": {
+     "00": {
+      "EACH": {
+       "available": 0
+      }
+     }
+    },
+    "isBackordered": true,
+    "available": 0,
+    "reorderPoint": 0,
+    "warehouseLevels": [
+     {
+      "warehouseId": "00",
+      "warehouseDesc": "Main Warehouse",
+      "display": {
+       "icon": "fas fa-exclamation",
+       "label": "badge badge-warning",
+       "message": "Normally ships in 5-7 days",
+       "isSpecialOrder": false,
+       "extendedInfo": null,
+       "extendedInfoLabel": null,
+       "available": 0,
+       "backorderMessage": "Normally ships in 5-7 days",
+       "tooltipDescription": "This product is on backorder"
+      }
+     }
+    ],
+    "onHand": 0,
+    "currentOrderQty": 0,
+    "isPickupStock": false
+   },
+   "isPackSizeValidationEnabled": false,
+   "statusImages": [],
+   "productTypeId": "N",
+   "isPurchasable": false,
+   "statusNames": []
+  },
+  {
+   "shortDescription": "Leviton Quickport eXtreme 6+ CAT6 Insert Brown",
+   "onSaleEndDate": [],
+   "promotions": [],
+   "quantityBreaks": [],
+   "price": {
+    "amount": 14.27,
+    "amountText": "$14.27 CAD",
+    "listPrice": 14.27,
+    "listPriceText": "$14.27 CAD"
+   },
+   "isAddToCartVisible": true,
+   "minimumOrderQty": 1,
+   "url": "https://www.aartech.ca/61110-rb6/leviton-quickport-extreme-6-cat6-insert-brown.html",
+   "partNumber": "61110-RB6",
+   "slug": "61110-rb6",
+   "warehouseId": "00",
+   "productSelector": [],
+   "defaultCategory": {
+    "id": "Quickport-CAT6",
+    "name": "Quickport CAT6 Inserts",
+    "description": ""
+   },
+   "manufacturer": {
+    "title": "Leviton",
+    "url": "https://www.aartech.ca/leviton",
+    "id": 3
+   },
+   "default_uom": "EACH",
+   "is_quote_only": false,
+   "customFields": [],
+   "unitsOfMeasure": [
+    {
+     "isDefault": true,
+     "isQuoteOnly": false,
+     "listPrice": 14.27,
+     "listPriceText": "$14.27 CAD",
+     "price": 14.27,
+     "code": "EACH",
+     "priceText": "$14.27 CAD",
+     "packSize": 1
+    }
+   ],
+   "isPriceVisible": true,
+   "salesDept": 0,
+   "stock": {
+    "display": {
+     "icon": "fas fa-exclamation",
+     "label": "badge badge-warning",
+     "message": "Normally ships in 5-7 days",
+     "isSpecialOrder": false,
+     "extendedInfo": null,
+     "extendedInfoLabel": null,
+     "available": 0,
+     "backorderMessage": "Normally ships in 5-7 days",
+     "tooltipDescription": "This product is on backorder"
+    },
+    "uomStock": {
+     "00": {
+      "EACH": {
+       "available": 0
+      }
+     }
+    },
+    "isBackordered": true,
+    "available": 0,
+    "reorderPoint": 0,
+    "warehouseLevels": [
+     {
+      "warehouseId": "00",
+      "warehouseDesc": "Main Warehouse",
+      "display": {
+       "icon": "fas fa-exclamation",
+       "label": "badge badge-warning",
+       "message": "Normally ships in 5-7 days",
+       "isSpecialOrder": false,
+       "extendedInfo": null,
+       "extendedInfoLabel": null,
+       "available": 0,
+       "backorderMessage": "Normally ships in 5-7 days",
+       "tooltipDescription": "This product is on backorder"
+      }
+     }
+    ],
+    "onHand": 0,
+    "currentOrderQty": 0,
+    "isPickupStock": false
+   },
+   "isPackSizeValidationEnabled": false,
+   "statusImages": [],
+   "productTypeId": "N",
+   "isPurchasable": false,
+   "statusNames": []
+  },
+  {
+   "shortDescription": "Leviton Quickport eXtreme 6+ CAT6 Insert Ivory",
+   "onSaleEndDate": [],
+   "promotions": [],
+   "quantityBreaks": [],
+   "price": {
+    "amount": 14.27,
+    "amountText": "$14.27 CAD",
+    "listPrice": 14.27,
+    "listPriceText": "$14.27 CAD"
+   },
+   "isAddToCartVisible": true,
+   "minimumOrderQty": 1,
+   "url": "https://www.aartech.ca/61110-ri6/leviton-quickport-extreme-6-cat6-insert-ivory.html",
+   "partNumber": "61110-RI6",
+   "slug": "61110-ri6",
+   "warehouseId": "00",
+   "productSelector": [],
+   "defaultCategory": {
+    "id": "Quickport-CAT6",
+    "name": "Quickport CAT6 Inserts",
+    "description": ""
+   },
+   "manufacturer": {
+    "title": "Leviton",
+    "url": "https://www.aartech.ca/leviton",
+    "id": 3
+   },
+   "default_uom": "EACH",
+   "is_quote_only": false,
+   "customFields": [],
+   "unitsOfMeasure": [
+    {
+     "isDefault": true,
+     "isQuoteOnly": false,
+     "listPrice": 14.27,
+     "listPriceText": "$14.27 CAD",
+     "price": 14.27,
+     "code": "EACH",
+     "priceText": "$14.27 CAD",
+     "packSize": 1
+    }
+   ],
+   "isPriceVisible": true,
+   "salesDept": 0,
+   "stock": {
+    "display": {
+     "icon": "fas fa-exclamation",
+     "label": "badge badge-warning",
+     "message": "Normally ships in 5-7 days",
+     "isSpecialOrder": false,
+     "extendedInfo": null,
+     "extendedInfoLabel": null,
+     "available": 0,
+     "backorderMessage": "Normally ships in 5-7 days",
+     "tooltipDescription": "This product is on backorder"
+    },
+    "uomStock": {
+     "00": {
+      "EACH": {
+       "available": 0
+      }
+     }
+    },
+    "isBackordered": true,
+    "available": 0,
+    "reorderPoint": 0,
+    "warehouseLevels": [
+     {
+      "warehouseId": "00",
+      "warehouseDesc": "Main Warehouse",
+      "display": {
+       "icon": "fas fa-exclamation",
+       "label": "badge badge-warning",
+       "message": "Normally ships in 5-7 days",
+       "isSpecialOrder": false,
+       "extendedInfo": null,
+       "extendedInfoLabel": null,
+       "available": 0,
+       "backorderMessage": "Normally ships in 5-7 days",
+       "tooltipDescription": "This product is on backorder"
+      }
+     }
+    ],
+    "onHand": 0,
+    "currentOrderQty": 0,
+    "isPickupStock": false
+   },
+   "isPackSizeValidationEnabled": false,
+   "statusImages": [],
+   "productTypeId": "N",
+   "isPurchasable": false,
+   "statusNames": []
+  },
+  {
+   "shortDescription": "Leviton Quickport eXtreme 6+ CAT6 Insert Blue",
+   "onSaleEndDate": [],
+   "promotions": [],
+   "quantityBreaks": [],
+   "price": {
+    "amount": 14.27,
+    "amountText": "$14.27 CAD",
+    "listPrice": 14.27,
+    "listPriceText": "$14.27 CAD"
+   },
+   "isAddToCartVisible": true,
+   "minimumOrderQty": 1,
+   "url": "https://www.aartech.ca/61110-rl6/leviton-quickport-extreme-6-cat6-insert-blue.html",
+   "partNumber": "61110-RL6",
+   "slug": "61110-rl6",
+   "warehouseId": "00",
+   "productSelector": [],
+   "defaultCategory": {
+    "id": "Quickport-CAT6",
+    "name": "Quickport CAT6 Inserts",
+    "description": ""
+   },
+   "manufacturer": {
+    "title": "Leviton",
+    "url": "https://www.aartech.ca/leviton",
+    "id": 3
+   },
+   "default_uom": "EACH",
+   "is_quote_only": false,
+   "customFields": [],
+   "unitsOfMeasure": [
+    {
+     "isDefault": true,
+     "isQuoteOnly": false,
+     "listPrice": 14.27,
+     "listPriceText": "$14.27 CAD",
+     "price": 14.27,
+     "code": "EACH",
+     "priceText": "$14.27 CAD",
+     "packSize": 1
+    }
+   ],
+   "isPriceVisible": true,
+   "salesDept": 0,
+   "stock": {
+    "display": {
+     "icon": "fas fa-exclamation",
+     "label": "badge badge-warning",
+     "message": "Normally ships in 5-7 days",
+     "isSpecialOrder": false,
+     "extendedInfo": null,
+     "extendedInfoLabel": null,
+     "available": 0,
+     "backorderMessage": "Normally ships in 5-7 days",
+     "tooltipDescription": "This product is on backorder"
+    },
+    "uomStock": {
+     "00": {
+      "EACH": {
+       "available": 0
+      }
+     }
+    },
+    "isBackordered": true,
+    "available": 0,
+    "reorderPoint": 0,
+    "warehouseLevels": [
+     {
+      "warehouseId": "00",
+      "warehouseDesc": "Main Warehouse",
+      "display": {
+       "icon": "fas fa-exclamation",
+       "label": "badge badge-warning",
+       "message": "Normally ships in 5-7 days",
+       "isSpecialOrder": false,
+       "extendedInfo": null,
+       "extendedInfoLabel": null,
+       "available": 0,
+       "backorderMessage": "Normally ships in 5-7 days",
+       "tooltipDescription": "This product is on backorder"
+      }
+     }
+    ],
+    "onHand": 0,
+    "currentOrderQty": 0,
+    "isPickupStock": false
+   },
+   "isPackSizeValidationEnabled": false,
+   "statusImages": [],
+   "productTypeId": "N",
+   "isPurchasable": false,
+   "statusNames": []
+  },
+  {
+   "shortDescription": "Leviton Quickport eXtreme 6+ CAT6 Insert Orange",
+   "onSaleEndDate": [],
+   "promotions": [],
+   "quantityBreaks": [],
+   "price": {
+    "amount": 14.27,
+    "amountText": "$14.27 CAD",
+    "listPrice": 14.27,
+    "listPriceText": "$14.27 CAD"
+   },
+   "isAddToCartVisible": true,
+   "minimumOrderQty": 1,
+   "url": "https://www.aartech.ca/61110-ro6/leviton-quickport-extreme-6-cat6-insert-orange.html",
+   "partNumber": "61110-RO6",
+   "slug": "61110-ro6",
+   "warehouseId": "00",
+   "productSelector": [],
+   "defaultCategory": {
+    "id": "Quickport-CAT6",
+    "name": "Quickport CAT6 Inserts",
+    "description": ""
+   },
+   "manufacturer": {
+    "title": "Leviton",
+    "url": "https://www.aartech.ca/leviton",
+    "id": 3
+   },
+   "default_uom": "EACH",
+   "is_quote_only": false,
+   "customFields": [],
+   "unitsOfMeasure": [
+    {
+     "isDefault": true,
+     "isQuoteOnly": false,
+     "listPrice": 14.27,
+     "listPriceText": "$14.27 CAD",
+     "price": 14.27,
+     "code": "EACH",
+     "priceText": "$14.27 CAD",
+     "packSize": 1
+    }
+   ],
+   "isPriceVisible": true,
+   "salesDept": 0,
+   "stock": {
+    "display": {
+     "icon": "fas fa-exclamation",
+     "label": "badge badge-warning",
+     "message": "Normally ships in 5-7 days",
+     "isSpecialOrder": false,
+     "extendedInfo": null,
+     "extendedInfoLabel": null,
+     "available": 0,
+     "backorderMessage": "Normally ships in 5-7 days",
+     "tooltipDescription": "This product is on backorder"
+    },
+    "uomStock": {
+     "00": {
+      "EACH": {
+       "available": 0
+      }
+     }
+    },
+    "isBackordered": true,
+    "available": 0,
+    "reorderPoint": 0,
+    "warehouseLevels": [
+     {
+      "warehouseId": "00",
+      "warehouseDesc": "Main Warehouse",
+      "display": {
+       "icon": "fas fa-exclamation",
+       "label": "badge badge-warning",
+       "message": "Normally ships in 5-7 days",
+       "isSpecialOrder": false,
+       "extendedInfo": null,
+       "extendedInfoLabel": null,
+       "available": 0,
+       "backorderMessage": "Normally ships in 5-7 days",
+       "tooltipDescription": "This product is on backorder"
+      }
+     }
+    ],
+    "onHand": 0,
+    "currentOrderQty": 0,
+    "isPickupStock": false
+   },
+   "isPackSizeValidationEnabled": false,
+   "statusImages": [],
+   "productTypeId": "N",
+   "isPurchasable": false,
+   "statusNames": []
+  },
+  {
+   "shortDescription": "Leviton Quickport eXtreme 6+ CAT6 Insert White",
+   "onSaleEndDate": [],
+   "promotions": [],
+   "quantityBreaks": [],
+   "price": {
+    "amount": 14.27,
+    "amountText": "$14.27 CAD",
+    "listPrice": 14.27,
+    "listPriceText": "$14.27 CAD"
+   },
+   "isAddToCartVisible": true,
+   "minimumOrderQty": 1,
+   "url": "https://www.aartech.ca/61110-rw6/leviton-quickport-extreme-6-cat6-insert-white.html",
+   "partNumber": "61110-RW6",
+   "slug": "61110-rw6",
+   "warehouseId": "00",
+   "productSelector": [],
+   "defaultCategory": {
+    "id": "Quickport-CAT6",
+    "name": "Quickport CAT6 Inserts",
+    "description": ""
+   },
+   "manufacturer": {
+    "title": "Leviton",
+    "url": "https://www.aartech.ca/leviton",
+    "id": 3
+   },
+   "default_uom": "EACH",
+   "is_quote_only": false,
+   "customFields": [],
+   "unitsOfMeasure": [
+    {
+     "isDefault": true,
+     "isQuoteOnly": false,
+     "listPrice": 14.27,
+     "listPriceText": "$14.27 CAD",
+     "price": 14.27,
+     "code": "EACH",
+     "priceText": "$14.27 CAD",
+     "packSize": 1
+    }
+   ],
+   "isPriceVisible": true,
+   "salesDept": 0,
+   "stock": {
+    "display": {
+     "icon": "fas fa-check",
+     "label": "badge badge-success",
+     "message": "In Stock",
+     "isSpecialOrder": false,
+     "extendedInfo": null,
+     "extendedInfoLabel": null,
+     "available": 7,
+     "backorderMessage": "",
+     "tooltipDescription": "This product is available and in stock at our location"
+    },
+    "uomStock": {
+     "00": {
+      "EACH": {
+       "available": 7
+      }
+     }
+    },
+    "isBackordered": false,
+    "available": 7,
+    "reorderPoint": 5,
+    "warehouseLevels": [
+     {
+      "warehouseId": "00",
+      "warehouseDesc": "Main Warehouse",
+      "display": {
+       "icon": "fas fa-check",
+       "label": "badge badge-success",
+       "message": "In Stock",
+       "isSpecialOrder": false,
+       "extendedInfo": null,
+       "extendedInfoLabel": null,
+       "available": 7,
+       "backorderMessage": "",
+       "tooltipDescription": "This product is available and in stock at our location"
+      }
+     }
+    ],
+    "onHand": 7,
+    "currentOrderQty": 0,
+    "isPickupStock": false
+   },
+   "isPackSizeValidationEnabled": false,
+   "statusImages": [],
+   "productTypeId": "N",
+   "isPurchasable": true,
+   "statusNames": []
+  },
+  {
+   "shortDescription": "Leviton Quickport eXtreme 6+ CAT6 Insert Yellow",
+   "onSaleEndDate": [],
+   "promotions": [],
+   "quantityBreaks": [],
+   "price": {
+    "amount": 14.27,
+    "amountText": "$14.27 CAD",
+    "listPrice": 14.27,
+    "listPriceText": "$14.27 CAD"
+   },
+   "isAddToCartVisible": true,
+   "minimumOrderQty": 1,
+   "url": "https://www.aartech.ca/61110-ry6/leviton-quickport-extreme-6-cat6-insert-yellow.html",
+   "partNumber": "61110-RY6",
+   "slug": "61110-ry6",
+   "warehouseId": "00",
+   "productSelector": [],
+   "defaultCategory": {
+    "id": "Quickport-CAT6",
+    "name": "Quickport CAT6 Inserts",
+    "description": ""
+   },
+   "manufacturer": {
+    "title": "Leviton",
+    "url": "https://www.aartech.ca/leviton",
+    "id": 3
+   },
+   "default_uom": "EACH",
+   "is_quote_only": false,
+   "customFields": [],
+   "unitsOfMeasure": [
+    {
+     "isDefault": true,
+     "isQuoteOnly": false,
+     "listPrice": 14.27,
+     "listPriceText": "$14.27 CAD",
+     "price": 14.27,
+     "code": "EACH",
+     "priceText": "$14.27 CAD",
+     "packSize": 1
+    }
+   ],
+   "isPriceVisible": true,
+   "salesDept": 0,
+   "stock": {
+    "display": {
+     "icon": "fas fa-exclamation",
+     "label": "badge badge-warning",
+     "message": "Normally ships in 5-7 days",
+     "isSpecialOrder": false,
+     "extendedInfo": null,
+     "extendedInfoLabel": null,
+     "available": 0,
+     "backorderMessage": "Normally ships in 5-7 days",
+     "tooltipDescription": "This product is on backorder"
+    },
+    "uomStock": {
+     "00": {
+      "EACH": {
+       "available": 0
+      }
+     }
+    },
+    "isBackordered": true,
+    "available": 0,
+    "reorderPoint": 0,
+    "warehouseLevels": [
+     {
+      "warehouseId": "00",
+      "warehouseDesc": "Main Warehouse",
+      "display": {
+       "icon": "fas fa-exclamation",
+       "label": "badge badge-warning",
+       "message": "Normally ships in 5-7 days",
+       "isSpecialOrder": false,
+       "extendedInfo": null,
+       "extendedInfoLabel": null,
+       "available": 0,
+       "backorderMessage": "Normally ships in 5-7 days",
+       "tooltipDescription": "This product is on backorder"
+      }
+     }
+    ],
+    "onHand": 0,
+    "currentOrderQty": 0,
+    "isPickupStock": false
+   },
+   "isPackSizeValidationEnabled": false,
+   "statusImages": [],
+   "productTypeId": "N",
+   "isPurchasable": false,
+   "statusNames": []
+  },
+  {
+   "shortDescription": "Leviton Quickport CAT6 Light Almond 25 PACK",
+   "onSaleEndDate": [],
+   "promotions": [],
+   "quantityBreaks": [],
+   "price": {
+    "amount": 342.26,
+    "amountText": "$342.26 CAD",
+    "listPrice": 342.26,
+    "listPriceText": "$342.26 CAD"
+   },
+   "isAddToCartVisible": true,
+   "minimumOrderQty": 1,
+   "url": "https://www.aartech.ca/61110-bt6/leviton-quickport-cat6-light-almond-25-pack.html",
+   "partNumber": "61110-BT6",
+   "slug": "61110-bt6",
+   "warehouseId": "00",
+   "productSelector": [],
+   "defaultCategory": {
+    "id": "225",
+    "name": "Leviton Standard Wall Jacks",
+    "description": ""
+   },
+   "manufacturer": {
+    "title": "Leviton",
+    "url": "https://www.aartech.ca/leviton",
+    "id": 3
+   },
+   "default_uom": "EACH",
+   "is_quote_only": false,
+   "customFields": [],
+   "unitsOfMeasure": [
+    {
+     "isDefault": true,
+     "isQuoteOnly": false,
+     "listPrice": 342.26,
+     "listPriceText": "$342.26 CAD",
+     "price": 342.26,
+     "code": "EACH",
+     "priceText": "$342.26 CAD",
+     "packSize": 1
+    }
+   ],
+   "isPriceVisible": true,
+   "salesDept": 0,
+   "stock": {
+    "display": {
+     "icon": "fas fa-exclamation",
+     "label": "badge badge-warning",
+     "message": "Normally ships in 5-7 days",
+     "isSpecialOrder": false,
+     "extendedInfo": null,
+     "extendedInfoLabel": null,
+     "available": 0,
+     "backorderMessage": "Normally ships in 5-7 days",
+     "tooltipDescription": "This product is on backorder"
+    },
+    "uomStock": {
+     "00": {
+      "EACH": {
+       "available": 0
+      }
+     }
+    },
+    "isBackordered": true,
+    "available": 0,
+    "reorderPoint": 0,
+    "warehouseLevels": [
+     {
+      "warehouseId": "00",
+      "warehouseDesc": "Main Warehouse",
+      "display": {
+       "icon": "fas fa-exclamation",
+       "label": "badge badge-warning",
+       "message": "Normally ships in 5-7 days",
+       "isSpecialOrder": false,
+       "extendedInfo": null,
+       "extendedInfoLabel": null,
+       "available": 0,
+       "backorderMessage": "Normally ships in 5-7 days",
+       "tooltipDescription": "This product is on backorder"
+      }
+     }
+    ],
+    "onHand": 0,
+    "currentOrderQty": 0,
+    "isPickupStock": false
+   },
+   "isPackSizeValidationEnabled": false,
+   "statusImages": [],
+   "productTypeId": "N",
+   "isPurchasable": false,
+   "statusNames": []
+  },
+  {
+   "shortDescription": "Leviton eXtreme 6+ CAT6 Patch Cord 15 Foot Blue",
+   "onSaleEndDate": [],
+   "promotions": [],
+   "quantityBreaks": [],
+   "price": {
+    "amount": 18.84,
+    "amountText": "$18.84 CAD",
+    "listPrice": 18.84,
+    "listPriceText": "$18.84 CAD"
+   },
+   "isAddToCartVisible": true,
+   "minimumOrderQty": 1,
+   "url": "https://www.aartech.ca/62460-15l/leviton-extreme-6-cat6-patch-cord-15-foot-blue.html",
+   "partNumber": "62460-15L",
+   "slug": "62460-15l",
+   "warehouseId": "00",
+   "productSelector": [],
+   "defaultCategory": null,
+   "manufacturer": {
+    "title": "Leviton",
+    "url": "https://www.aartech.ca/leviton",
+    "id": 3
+   },
+   "default_uom": "EACH",
+   "is_quote_only": false,
+   "customFields": [],
+   "unitsOfMeasure": [
+    {
+     "isDefault": true,
+     "isQuoteOnly": false,
+     "listPrice": 18.84,
+     "listPriceText": "$18.84 CAD",
+     "price": 18.84,
+     "code": "EACH",
+     "priceText": "$18.84 CAD",
+     "packSize": 1
+    }
+   ],
+   "isPriceVisible": true,
+   "salesDept": 0,
+   "stock": {
+    "display": {
+     "icon": "fas fa-exclamation",
+     "label": "badge badge-warning",
+     "message": "Normally ships in 5-7 days",
+     "isSpecialOrder": false,
+     "extendedInfo": null,
+     "extendedInfoLabel": null,
+     "available": 0,
+     "backorderMessage": "Normally ships in 5-7 days",
+     "tooltipDescription": "This product is on backorder"
+    },
+    "uomStock": {
+     "00": {
+      "EACH": {
+       "available": 0
+      }
+     }
+    },
+    "isBackordered": true,
+    "available": 0,
+    "reorderPoint": 0,
+    "warehouseLevels": [
+     {
+      "warehouseId": "00",
+      "warehouseDesc": "Main Warehouse",
+      "display": {
+       "icon": "fas fa-exclamation",
+       "label": "badge badge-warning",
+       "message": "Normally ships in 5-7 days",
+       "isSpecialOrder": false,
+       "extendedInfo": null,
+       "extendedInfoLabel": null,
+       "available": 0,
+       "backorderMessage": "Normally ships in 5-7 days",
+       "tooltipDescription": "This product is on backorder"
+      }
+     }
+    ],
+    "onHand": 0,
+    "currentOrderQty": 0,
+    "isPickupStock": false
+   },
+   "isPackSizeValidationEnabled": false,
+   "statusImages": [],
+   "productTypeId": "N",
+   "isPurchasable": false,
+   "statusNames": []
+  },
+  {
+   "shortDescription": "Leviton eXtreme 6+ CAT6 Patch Cord 7 Foot Blue",
+   "onSaleEndDate": [],
+   "promotions": [],
+   "quantityBreaks": [],
+   "price": {
+    "amount": 12.88,
+    "amountText": "$12.88 CAD",
+    "listPrice": 12.88,
+    "listPriceText": "$12.88 CAD"
+   },
+   "isAddToCartVisible": true,
+   "minimumOrderQty": 1,
+   "url": "https://www.aartech.ca/62460-7l/leviton-extreme-6-cat6-patch-cord-7-foot-blue.html",
+   "partNumber": "62460-7L",
+   "slug": "62460-7l",
+   "warehouseId": "00",
+   "productSelector": [],
+   "defaultCategory": null,
+   "manufacturer": {
+    "title": "Leviton",
+    "url": "https://www.aartech.ca/leviton",
+    "id": 3
+   },
+   "default_uom": "EACH",
+   "is_quote_only": false,
+   "customFields": [],
+   "unitsOfMeasure": [
+    {
+     "isDefault": true,
+     "isQuoteOnly": false,
+     "listPrice": 12.88,
+     "listPriceText": "$12.88 CAD",
+     "price": 12.88,
+     "code": "EACH",
+     "priceText": "$12.88 CAD",
+     "packSize": 1
+    }
+   ],
+   "isPriceVisible": true,
+   "salesDept": 0,
+   "stock": {
+    "display": {
+     "icon": "fas fa-exclamation",
+     "label": "badge badge-warning",
+     "message": "Normally ships in 5-7 days",
+     "isSpecialOrder": false,
+     "extendedInfo": null,
+     "extendedInfoLabel": null,
+     "available": 0,
+     "backorderMessage": "Normally ships in 5-7 days",
+     "tooltipDescription": "This product is on backorder"
+    },
+    "uomStock": {
+     "00": {
+      "EACH": {
+       "available": 0
+      }
+     }
+    },
+    "isBackordered": true,
+    "available": 0,
+    "reorderPoint": 0,
+    "warehouseLevels": [
+     {
+      "warehouseId": "00",
+      "warehouseDesc": "Main Warehouse",
+      "display": {
+       "icon": "fas fa-exclamation",
+       "label": "badge badge-warning",
+       "message": "Normally ships in 5-7 days",
+       "isSpecialOrder": false,
+       "extendedInfo": null,
+       "extendedInfoLabel": null,
+       "available": 0,
+       "backorderMessage": "Normally ships in 5-7 days",
+       "tooltipDescription": "This product is on backorder"
+      }
+     }
+    ],
+    "onHand": 0,
+    "currentOrderQty": 0,
+    "isPickupStock": false
+   },
+   "isPackSizeValidationEnabled": false,
+   "statusImages": [],
+   "productTypeId": "N",
+   "isPurchasable": false,
+   "statusNames": []
+  },
+  {
+   "shortDescription": "TRENDnet 25 Pack Cat6 RJ-45 Keystone Jack, Black",
+   "onSaleEndDate": [],
+   "promotions": [],
+   "quantityBreaks": [],
+   "price": {
+    "amount": 46.99,
+    "amountText": "$46.99 CAD",
+    "listPrice": 46.99,
+    "listPriceText": "$46.99 CAD"
+   },
+   "isAddToCartVisible": true,
+   "minimumOrderQty": 1,
+   "url": "https://www.aartech.ca/tc-k25c6bk/trendnet-25-pack-cat6-rj-45-keystone-jack-black.html",
+   "partNumber": "TC-K25C6BK",
+   "slug": "tc-k25c6bk",
+   "warehouseId": "00",
+   "productSelector": [],
+   "defaultCategory": {
+    "id": "KeystoneJacks",
+    "name": "Keystone Jacks",
+    "description": "<h2>Keystone Jacks</h2>\n\n<p>Keystone jacks are used in patch panels and wall plates.&nbsp; These&nbsp;inserts typically have a 110 type punch down connection on the back and RJ45 connection on the front for Cat5e, Cat6, Cat6a or Cat7 patch cables leading to switches, servers, computers, phones, etc.</p>\n\n<p>Keystone jacks may be unshielded or shielded for enhanced interference rejection.</p>\n"
+   },
+   "manufacturer": {
+    "title": "TRENDnet",
+    "url": "https://www.aartech.ca/trendnet",
+    "id": 115
+   },
+   "default_uom": "EACH",
+   "is_quote_only": false,
+   "customFields": [],
+   "unitsOfMeasure": [
+    {
+     "isDefault": true,
+     "isQuoteOnly": false,
+     "listPrice": 46.99,
+     "listPriceText": "$46.99 CAD",
+     "price": 46.99,
+     "code": "EACH",
+     "priceText": "$46.99 CAD",
+     "packSize": 1
+    }
+   ],
+   "isPriceVisible": true,
+   "salesDept": 0,
+   "stock": {
+    "display": {
+     "icon": "fas fa-exclamation",
+     "label": "badge badge-warning",
+     "message": "Normally ships in 5-7 days",
+     "isSpecialOrder": false,
+     "extendedInfo": null,
+     "extendedInfoLabel": null,
+     "available": 0,
+     "backorderMessage": "Normally ships in 5-7 days",
+     "tooltipDescription": "This product is on backorder"
+    },
+    "uomStock": {
+     "00": {
+      "EACH": {
+       "available": 0
+      }
+     }
+    },
+    "isBackordered": true,
+    "available": 0,
+    "reorderPoint": 0,
+    "warehouseLevels": [
+     {
+      "warehouseId": "00",
+      "warehouseDesc": "Main Warehouse",
+      "display": {
+       "icon": "fas fa-exclamation",
+       "label": "badge badge-warning",
+       "message": "Normally ships in 5-7 days",
+       "isSpecialOrder": false,
+       "extendedInfo": null,
+       "extendedInfoLabel": null,
+       "available": 0,
+       "backorderMessage": "Normally ships in 5-7 days",
+       "tooltipDescription": "This product is on backorder"
+      }
+     }
+    ],
+    "onHand": 0,
+    "currentOrderQty": 0,
+    "isPickupStock": false
+   },
+   "isPackSizeValidationEnabled": false,
+   "statusImages": [],
+   "productTypeId": "N",
+   "isPurchasable": false,
+   "statusNames": []
+  }
+ ],
+ "totalHits": 111,
+ "totalTime": 36,
+ "hasAggregations": true,
+ "resultDetails": {
+  "title": "Search Results"
+ }
+}

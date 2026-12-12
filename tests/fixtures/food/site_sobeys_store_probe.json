@@ -1,0 +1,15 @@
+{
+ "results": [
+  {
+   "hits": [],
+   "nbHits": 30674,
+   "hitsPerPage": 0,
+   "index": "dxp_product_en",
+   "page": 0,
+   "nbPages": 0,
+   "query": "",
+   "params": "hitsPerPage=0&page=0&analytics=false&clickAnalytics=false&attributesToHighlight=%5B%5D&filters=storeId%3A0320",
+   "exhaustiveNbHits": true
+  }
+ ]
+}

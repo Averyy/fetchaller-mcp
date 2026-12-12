@@ -1,0 +1,27 @@
+{
+  "responseHeader":{
+    "zkConnected":true,
+    "status":0,
+    "QTime":0,
+    "params":{
+      "q":"Toronto",
+      "fq":"NOT postalcode_cnt:0",
+      "rows":"25",
+      "wt":"json"}},
+  "response":{"numFound":1,"start":0,"maxScore":13.06086,"numFoundExact":true,"docs":[
+      {
+        "docid":"C22437",
+        "longitude":-79.383907,
+        "province_name":"Ontario",
+        "province_cd":"ON",
+        "name":"Toronto",
+        "city_id":"22437",
+        "province_id":"35",
+        "mothercity_ind":"1",
+        "lmi_geoarea_cd":"9219",
+        "doctype":"C",
+        "postalcode_cnt":19854,
+        "latitude":43.653524,
+        "_version_":1873326905991626757,
+        "score":13.06086}]
+  }}

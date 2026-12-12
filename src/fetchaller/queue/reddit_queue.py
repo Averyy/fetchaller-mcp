@@ -365,5 +365,9 @@ class RedditRequestQueue:
         try:
             return await asyncio.wait_for(item.future, timeout=_queue_timeout)
         except TimeoutError:
+            if not item.future.cancelled():
+                # The processor rejected the item (its total wait would pass
+                # max_queue_wait): keep its reason, which names the backoff.
+                raise
             # wait_for cancels item.future; the processor skips cancelled items.
             raise TimeoutError(f"Reddit request timed out after {_queue_timeout:.0f}s waiting in queue") from None

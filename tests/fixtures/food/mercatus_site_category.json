@@ -1,0 +1,809 @@
+{
+ "categoryName": "Cereal",
+ "categoryRetailerId": null,
+ "count": 8,
+ "total": 152,
+ "items": [
+  {
+   "productId": "00065633173040",
+   "sku": "00065633173040",
+   "name": "Annie's - Organic Cinnamon Crunch Cereal",
+   "description": "Everybunny, parents and kids alike, can agree Annies Organic Cinnamon Crunch Breakfast Cereal offers a delicious way to start your day. Enjoy with your favourite milk or just scoop a handful out of the box for a snackity snack. Say \"good morning\" to a bowl of the good stuff and \"goodbye\" to artificial flavours and synthetic colours. This crunchy, cinnamon flavoured cereal is made with certified organic ingredients that both parents and kids will love. Annies Organic Cinnamon Crunch Breakfast Cereal is packed with delicious cinnamon sugar flavour and a truly satisfying crunch. It's perfect for breakfast with milk or as an afternoon snack. This tasty breakfast cereal is made with 95% organic ingredients and includes three grams of fibre and 18 grams of whole grains per serving. Contains one 260 gram cereal box in total.",
+   "brand": "Annie's",
+   "priceLabel": "",
+   "priceNumeric": 4.99,
+   "wholePrice": 4.99,
+   "price": "$4.99",
+   "wasPriceNumeric": 7.69,
+   "wasPrice": "$7.69",
+   "pricePerUnit": "$1.92/100g",
+   "unitOfSize": {
+    "abbreviation": "g",
+    "type": "gram",
+    "label": "Gram",
+    "size": 260.0
+   },
+   "unitOfMeasure": {
+    "abbreviation": "g",
+    "type": "gram",
+    "label": "Gram",
+    "size": 100.0
+   },
+   "unitOfPrice": {
+    "abbreviation": "",
+    "type": "each",
+    "label": "Each",
+    "size": 1.0
+   },
+   "taxDetails": [],
+   "sellBy": "Each",
+   "hasLoyaltyDiscount": false,
+   "attributes": {
+    "Dietary": [
+     "Organic",
+     "Non GMO"
+    ],
+    "Organic": true
+   },
+   "defaultCategory": [
+    {
+     "categoryId": "7b70fd6e-24a0-491d-8d3d-5a4a97f70e9a",
+     "retailerId": "30482",
+     "category": "Cereal",
+     "categoryBreadcrumb": "Grocery/Pantry/Breakfast/Cereal"
+    }
+   ],
+   "categories": [
+    {
+     "categoryId": "6cb5b6f9-c6e8-43d5-b245-1da5a64b4879",
+     "retailerId": "30372",
+     "category": "Grocery",
+     "categoryBreadcrumb": "Grocery"
+    },
+    {
+     "categoryId": "9d201957-eda7-4540-b62e-e7794a09f89e",
+     "retailerId": "31475",
+     "category": "Pantry",
+     "categoryBreadcrumb": "Grocery/Pantry"
+    },
+    {
+     "categoryId": "ff34cb6f-d0f2-4605-aa60-b168f5d91fe9",
+     "retailerId": "30481",
+     "category": "Breakfast",
+     "categoryBreadcrumb": "Grocery/Pantry/Breakfast"
+    },
+    {
+     "categoryId": "7b70fd6e-24a0-491d-8d3d-5a4a97f70e9a",
+     "retailerId": "30482",
+     "category": "Cereal",
+     "categoryBreadcrumb": "Grocery/Pantry/Breakfast/Cereal"
+    }
+   ],
+   "isFavorite": false,
+   "isPastPurchased": false,
+   "image": {
+    "default": "https://images.cdn.saveonfoods.com/cell/00065633173040.jpg",
+    "cell": "https://images.cdn.saveonfoods.com/cell/00065633173040.jpg",
+    "details": "https://images.cdn.saveonfoods.com/detail/00065633173040.jpg",
+    "zoom": "https://images.cdn.saveonfoods.com/zoom/00065633173040.jpg",
+    "template": "https://images.cdn.saveonfoods.com/{size}/00065633173040.jpg"
+   },
+   "promotionInfo": [],
+   "promotions": [],
+   "pointsBasedPromotions": [],
+   "totalNumberOfPromotions": 0,
+   "available": true,
+   "isValid": true,
+   "selection": [],
+   "wasWholePrice": 7.69,
+   "tprPrice": [
+    {
+     "markdown": 4.99,
+     "label": "",
+     "effectiveFrom": "2026-12-03T07:00:00Z",
+     "effectiveUntil": "2026-12-17T04:59:00Z",
+     "wholePrice": 4.99,
+     "active": true
+    }
+   ],
+   "priceSource": "tpr",
+   "isConfigurable": false
+  },
+  {
+   "productId": "00065633220683",
+   "sku": "00065633220683",
+   "name": "Annies - Fruitful O's Cereal",
+   "description": "Annies Organic Fruitful Os Naturally Flavoured Cereal is packed with delicious fruit flavour and a truly satisfying crunch. Its perfect for breakfast with milk or as an afternoon snack.",
+   "brand": "Annies",
+   "priceLabel": "",
+   "priceNumeric": 4.99,
+   "wholePrice": 4.99,
+   "price": "$4.99",
+   "wasPriceNumeric": 7.69,
+   "wasPrice": "$7.69",
+   "pricePerUnit": "$1.73/100g",
+   "unitOfSize": {
+    "abbreviation": "g",
+    "type": "gram",
+    "label": "Gram",
+    "size": 289.0
+   },
+   "unitOfMeasure": {
+    "abbreviation": "g",
+    "type": "gram",
+    "label": "Gram",
+    "size": 100.0
+   },
+   "unitOfPrice": {
+    "abbreviation": "",
+    "type": "each",
+    "label": "Each",
+    "size": 1.0
+   },
+   "taxDetails": [],
+   "sellBy": "Each",
+   "hasLoyaltyDiscount": false,
+   "attributes": {
+    "Dietary": [
+     "Organic",
+     "Non GMO",
+     "Gluten free"
+    ],
+    "Organic": true,
+    "Gluten free": true
+   },
+   "defaultCategory": [
+    {
+     "categoryId": "7b70fd6e-24a0-491d-8d3d-5a4a97f70e9a",
+     "retailerId": "30482",
+     "category": "Cereal",
+     "categoryBreadcrumb": "Grocery/Pantry/Breakfast/Cereal"
+    }
+   ],
+   "categories": [
+    {
+     "categoryId": "6cb5b6f9-c6e8-43d5-b245-1da5a64b4879",
+     "retailerId": "30372",
+     "category": "Grocery",
+     "categoryBreadcrumb": "Grocery"
+    },
+    {
+     "categoryId": "9d201957-eda7-4540-b62e-e7794a09f89e",
+     "retailerId": "31475",
+     "category": "Pantry",
+     "categoryBreadcrumb": "Grocery/Pantry"
+    },
+    {
+     "categoryId": "ff34cb6f-d0f2-4605-aa60-b168f5d91fe9",
+     "retailerId": "30481",
+     "category": "Breakfast",
+     "categoryBreadcrumb": "Grocery/Pantry/Breakfast"
+    },
+    {
+     "categoryId": "7b70fd6e-24a0-491d-8d3d-5a4a97f70e9a",
+     "retailerId": "30482",
+     "category": "Cereal",
+     "categoryBreadcrumb": "Grocery/Pantry/Breakfast/Cereal"
+    }
+   ],
+   "isFavorite": false,
+   "isPastPurchased": false,
+   "image": {
+    "default": "https://images.cdn.saveonfoods.com/cell/00065633220683.jpg",
+    "cell": "https://images.cdn.saveonfoods.com/cell/00065633220683.jpg",
+    "details": "https://images.cdn.saveonfoods.com/detail/00065633220683.jpg",
+    "zoom": "https://images.cdn.saveonfoods.com/zoom/00065633220683.jpg",
+    "template": "https://images.cdn.saveonfoods.com/{size}/00065633220683.jpg"
+   },
+   "promotionInfo": [],
+   "promotions": [],
+   "pointsBasedPromotions": [],
+   "totalNumberOfPromotions": 0,
+   "available": true,
+   "isValid": true,
+   "selection": [],
+   "wasWholePrice": 7.69,
+   "tprPrice": [
+    {
+     "markdown": 4.99,
+     "label": "",
+     "effectiveFrom": "2026-12-03T07:00:00Z",
+     "effectiveUntil": "2026-12-17T04:59:00Z",
+     "wholePrice": 4.99,
+     "active": true
+    }
+   ],
+   "priceSource": "tpr",
+   "isConfigurable": false
+  },
+  {
+   "productId": "00039978004949",
+   "sku": "00039978004949",
+   "name": "Bob's Red Mill - Gluten Free Protein Oats",
+   "description": "Upgrade your breakfast! Protein Oats pack a lot of punch from just one wholesome ingredientwhole grain oats. They're a simple swap for added nutrition: experience their whole grain energy in hot cereal, overnight oats, baked goods, smoothies and more!",
+   "brand": "Bob's Red Mill",
+   "priceLabel": "",
+   "priceNumeric": 10.99,
+   "wholePrice": 10.99,
+   "price": "$10.99",
+   "wasPriceNumeric": 13.79,
+   "wasPrice": "$13.79",
+   "pricePerUnit": "$1.21/100g",
+   "unitOfSize": {
+    "abbreviation": "g",
+    "type": "gram",
+    "label": "Gram",
+    "size": 907.0
+   },
+   "unitOfMeasure": {
+    "abbreviation": "g",
+    "type": "gram",
+    "label": "Gram",
+    "size": 100.0
+   },
+   "unitOfPrice": {
+    "abbreviation": "",
+    "type": "each",
+    "label": "Each",
+    "size": 1.0
+   },
+   "taxDetails": [],
+   "sellBy": "Each",
+   "hasLoyaltyDiscount": false,
+   "attributes": {},
+   "defaultCategory": [
+    {
+     "categoryId": "7b70fd6e-24a0-491d-8d3d-5a4a97f70e9a",
+     "retailerId": "30482",
+     "category": "Cereal",
+     "categoryBreadcrumb": "Grocery/Pantry/Breakfast/Cereal"
+    }
+   ],
+   "categories": [
+    {
+     "categoryId": "6cb5b6f9-c6e8-43d5-b245-1da5a64b4879",
+     "retailerId": "30372",
+     "category": "Grocery",
+     "categoryBreadcrumb": "Grocery"
+    },
+    {
+     "categoryId": "9d201957-eda7-4540-b62e-e7794a09f89e",
+     "retailerId": "31475",
+     "category": "Pantry",
+     "categoryBreadcrumb": "Grocery/Pantry"
+    },
+    {
+     "categoryId": "ff34cb6f-d0f2-4605-aa60-b168f5d91fe9",
+     "retailerId": "30481",
+     "category": "Breakfast",
+     "categoryBreadcrumb": "Grocery/Pantry/Breakfast"
+    },
+    {
+     "categoryId": "7b70fd6e-24a0-491d-8d3d-5a4a97f70e9a",
+     "retailerId": "30482",
+     "category": "Cereal",
+     "categoryBreadcrumb": "Grocery/Pantry/Breakfast/Cereal"
+    }
+   ],
+   "isFavorite": false,
+   "isPastPurchased": false,
+   "image": {
+    "default": "https://images.cdn.saveonfoods.com/cell/00039978004949.jpg",
+    "cell": "https://images.cdn.saveonfoods.com/cell/00039978004949.jpg",
+    "details": "https://images.cdn.saveonfoods.com/detail/00039978004949.jpg",
+    "zoom": "https://images.cdn.saveonfoods.com/zoom/00039978004949.jpg",
+    "template": "https://images.cdn.saveonfoods.com/{size}/00039978004949.jpg"
+   },
+   "promotionInfo": [],
+   "promotions": [],
+   "pointsBasedPromotions": [],
+   "totalNumberOfPromotions": 0,
+   "available": true,
+   "isValid": true,
+   "selection": [],
+   "wasWholePrice": 13.79,
+   "tprPrice": [
+    {
+     "markdown": 10.99,
+     "label": "",
+     "effectiveFrom": "2026-12-03T07:00:00Z",
+     "effectiveUntil": "2027-01-28T04:59:00Z",
+     "wholePrice": 10.99,
+     "active": true
+    }
+   ],
+   "priceSource": "tpr",
+   "isConfigurable": false
+  },
+  {
+   "productId": "00628678617582",
+   "sku": "00628678617582",
+   "name": "Farm Girl - Chocolate Puffs Cereal",
+   "description": "Chocolate Puffs is sweetened with natural flavours and contains 12 grams of protein. Plus its gluten, seed-oil and dairy free. Say hello to a delicious cereal with zero compromise on taste. Picky eaters don't stand a chance.",
+   "brand": "Farm Girl",
+   "priceLabel": "",
+   "priceNumeric": 9.99,
+   "wholePrice": 9.99,
+   "price": "$9.99",
+   "wasPriceNumeric": 12.99,
+   "wasPrice": "$12.99",
+   "pricePerUnit": "$3.57/100g",
+   "unitOfSize": {
+    "abbreviation": "g",
+    "type": "gram",
+    "label": "Gram",
+    "size": 280.0
+   },
+   "unitOfMeasure": {
+    "abbreviation": "g",
+    "type": "gram",
+    "label": "Gram",
+    "size": 100.0
+   },
+   "unitOfPrice": {
+    "abbreviation": "",
+    "type": "each",
+    "label": "Each",
+    "size": 1.0
+   },
+   "taxDetails": [],
+   "sellBy": "Each",
+   "hasLoyaltyDiscount": false,
+   "attributes": {
+    "Dietary": [
+     "Gluten free",
+     "Vegan"
+    ],
+    "Gluten free": true
+   },
+   "defaultCategory": [
+    {
+     "categoryId": "7b70fd6e-24a0-491d-8d3d-5a4a97f70e9a",
+     "retailerId": "30482",
+     "category": "Cereal",
+     "categoryBreadcrumb": "Grocery/Pantry/Breakfast/Cereal"
+    }
+   ],
+   "categories": [
+    {
+     "categoryId": "6cb5b6f9-c6e8-43d5-b245-1da5a64b4879",
+     "retailerId": "30372",
+     "category": "Grocery",
+     "categoryBreadcrumb": "Grocery"
+    },
+    {
+     "categoryId": "9d201957-eda7-4540-b62e-e7794a09f89e",
+     "retailerId": "31475",
+     "category": "Pantry",
+     "categoryBreadcrumb": "Grocery/Pantry"
+    },
+    {
+     "categoryId": "ff34cb6f-d0f2-4605-aa60-b168f5d91fe9",
+     "retailerId": "30481",
+     "category": "Breakfast",
+     "categoryBreadcrumb": "Grocery/Pantry/Breakfast"
+    },
+    {
+     "categoryId": "7b70fd6e-24a0-491d-8d3d-5a4a97f70e9a",
+     "retailerId": "30482",
+     "category": "Cereal",
+     "categoryBreadcrumb": "Grocery/Pantry/Breakfast/Cereal"
+    }
+   ],
+   "isFavorite": false,
+   "isPastPurchased": false,
+   "image": {
+    "default": "https://images.cdn.saveonfoods.com/cell/00628678617582.jpg",
+    "cell": "https://images.cdn.saveonfoods.com/cell/00628678617582.jpg",
+    "details": "https://images.cdn.saveonfoods.com/detail/00628678617582.jpg",
+    "zoom": "https://images.cdn.saveonfoods.com/zoom/00628678617582.jpg",
+    "template": "https://images.cdn.saveonfoods.com/{size}/00628678617582.jpg"
+   },
+   "promotionInfo": [],
+   "promotions": [],
+   "pointsBasedPromotions": [],
+   "totalNumberOfPromotions": 0,
+   "available": true,
+   "isValid": true,
+   "selection": [],
+   "wasWholePrice": 12.99,
+   "tprPrice": [
+    {
+     "markdown": 9.99,
+     "label": "",
+     "effectiveFrom": "2026-12-03T07:00:00Z",
+     "effectiveUntil": "2026-12-17T04:59:00Z",
+     "wholePrice": 9.99,
+     "active": true
+    }
+   ],
+   "priceSource": "tpr",
+   "isConfigurable": false
+  },
+  {
+   "productId": "00628678617568",
+   "sku": "00628678617568",
+   "name": "Farm Girl - Cinnamon Crisps Cereal",
+   "description": "Cinnamon Crisps are filled with the nutritious benefits of protein, fibre and natural flavours, plus they contain no gluten, sugar, or seed oils. Make mornings sweeter with a healthy and yummy touch of cinnamon.",
+   "brand": "Farm Girl",
+   "priceLabel": "",
+   "priceNumeric": 9.99,
+   "wholePrice": 9.99,
+   "price": "$9.99",
+   "wasPriceNumeric": 12.99,
+   "wasPrice": "$12.99",
+   "pricePerUnit": "$3.57/100g",
+   "unitOfSize": {
+    "abbreviation": "g",
+    "type": "gram",
+    "label": "Gram",
+    "size": 280.0
+   },
+   "unitOfMeasure": {
+    "abbreviation": "g",
+    "type": "gram",
+    "label": "Gram",
+    "size": 100.0
+   },
+   "unitOfPrice": {
+    "abbreviation": "",
+    "type": "each",
+    "label": "Each",
+    "size": 1.0
+   },
+   "taxDetails": [],
+   "sellBy": "Each",
+   "hasLoyaltyDiscount": false,
+   "attributes": {
+    "Dietary": [
+     "Gluten free",
+     "Vegan"
+    ],
+    "Gluten free": true
+   },
+   "defaultCategory": [
+    {
+     "categoryId": "7b70fd6e-24a0-491d-8d3d-5a4a97f70e9a",
+     "retailerId": "30482",
+     "category": "Cereal",
+     "categoryBreadcrumb": "Grocery/Pantry/Breakfast/Cereal"
+    }
+   ],
+   "categories": [
+    {
+     "categoryId": "6cb5b6f9-c6e8-43d5-b245-1da5a64b4879",
+     "retailerId": "30372",
+     "category": "Grocery",
+     "categoryBreadcrumb": "Grocery"
+    },
+    {
+     "categoryId": "9d201957-eda7-4540-b62e-e7794a09f89e",
+     "retailerId": "31475",
+     "category": "Pantry",
+     "categoryBreadcrumb": "Grocery/Pantry"
+    },
+    {
+     "categoryId": "ff34cb6f-d0f2-4605-aa60-b168f5d91fe9",
+     "retailerId": "30481",
+     "category": "Breakfast",
+     "categoryBreadcrumb": "Grocery/Pantry/Breakfast"
+    },
+    {
+     "categoryId": "7b70fd6e-24a0-491d-8d3d-5a4a97f70e9a",
+     "retailerId": "30482",
+     "category": "Cereal",
+     "categoryBreadcrumb": "Grocery/Pantry/Breakfast/Cereal"
+    }
+   ],
+   "isFavorite": false,
+   "isPastPurchased": false,
+   "image": {
+    "default": "https://images.cdn.saveonfoods.com/cell/00628678617568.jpg",
+    "cell": "https://images.cdn.saveonfoods.com/cell/00628678617568.jpg",
+    "details": "https://images.cdn.saveonfoods.com/detail/00628678617568.jpg",
+    "zoom": "https://images.cdn.saveonfoods.com/zoom/00628678617568.jpg",
+    "template": "https://images.cdn.saveonfoods.com/{size}/00628678617568.jpg"
+   },
+   "promotionInfo": [],
+   "promotions": [],
+   "pointsBasedPromotions": [],
+   "totalNumberOfPromotions": 0,
+   "available": true,
+   "isValid": true,
+   "selection": [],
+   "wasWholePrice": 12.99,
+   "tprPrice": [
+    {
+     "markdown": 9.99,
+     "label": "",
+     "effectiveFrom": "2026-12-03T07:00:00Z",
+     "effectiveUntil": "2026-12-17T04:59:00Z",
+     "wholePrice": 9.99,
+     "active": true
+    }
+   ],
+   "priceSource": "tpr",
+   "isConfigurable": false
+  },
+  {
+   "productId": "00628678617544",
+   "sku": "00628678617544",
+   "name": "Farm Girl - Rainbow Hoops Cereal",
+   "description": "Colourful on the outside and nutritious on the inside. Rainbow Hoops are your childhood snack transformed into a high-quality, sugar-free alternative.",
+   "brand": "Farm Girl",
+   "priceLabel": "",
+   "priceNumeric": 9.99,
+   "wholePrice": 9.99,
+   "price": "$9.99",
+   "wasPriceNumeric": 12.99,
+   "wasPrice": "$12.99",
+   "pricePerUnit": "$3.57/100g",
+   "unitOfSize": {
+    "abbreviation": "g",
+    "type": "gram",
+    "label": "Gram",
+    "size": 280.0
+   },
+   "unitOfMeasure": {
+    "abbreviation": "g",
+    "type": "gram",
+    "label": "Gram",
+    "size": 100.0
+   },
+   "unitOfPrice": {
+    "abbreviation": "",
+    "type": "each",
+    "label": "Each",
+    "size": 1.0
+   },
+   "taxDetails": [],
+   "sellBy": "Each",
+   "hasLoyaltyDiscount": false,
+   "attributes": {
+    "Dietary": [
+     "Gluten free",
+     "Vegan",
+     "Soy free"
+    ],
+    "Gluten free": true
+   },
+   "defaultCategory": [
+    {
+     "categoryId": "7b70fd6e-24a0-491d-8d3d-5a4a97f70e9a",
+     "retailerId": "30482",
+     "category": "Cereal",
+     "categoryBreadcrumb": "Grocery/Pantry/Breakfast/Cereal"
+    }
+   ],
+   "categories": [
+    {
+     "categoryId": "6cb5b6f9-c6e8-43d5-b245-1da5a64b4879",
+     "retailerId": "30372",
+     "category": "Grocery",
+     "categoryBreadcrumb": "Grocery"
+    },
+    {
+     "categoryId": "9d201957-eda7-4540-b62e-e7794a09f89e",
+     "retailerId": "31475",
+     "category": "Pantry",
+     "categoryBreadcrumb": "Grocery/Pantry"
+    },
+    {
+     "categoryId": "ff34cb6f-d0f2-4605-aa60-b168f5d91fe9",
+     "retailerId": "30481",
+     "category": "Breakfast",
+     "categoryBreadcrumb": "Grocery/Pantry/Breakfast"
+    },
+    {
+     "categoryId": "7b70fd6e-24a0-491d-8d3d-5a4a97f70e9a",
+     "retailerId": "30482",
+     "category": "Cereal",
+     "categoryBreadcrumb": "Grocery/Pantry/Breakfast/Cereal"
+    }
+   ],
+   "isFavorite": false,
+   "isPastPurchased": false,
+   "image": {
+    "default": "https://images.cdn.saveonfoods.com/cell/00628678617544.jpg",
+    "cell": "https://images.cdn.saveonfoods.com/cell/00628678617544.jpg",
+    "details": "https://images.cdn.saveonfoods.com/detail/00628678617544.jpg",
+    "zoom": "https://images.cdn.saveonfoods.com/zoom/00628678617544.jpg",
+    "template": "https://images.cdn.saveonfoods.com/{size}/00628678617544.jpg"
+   },
+   "promotionInfo": [],
+   "promotions": [],
+   "pointsBasedPromotions": [],
+   "totalNumberOfPromotions": 0,
+   "available": true,
+   "isValid": true,
+   "selection": [],
+   "wasWholePrice": 12.99,
+   "tprPrice": [
+    {
+     "markdown": 9.99,
+     "label": "",
+     "effectiveFrom": "2026-12-03T07:00:00Z",
+     "effectiveUntil": "2026-12-17T04:59:00Z",
+     "wholePrice": 9.99,
+     "active": true
+    }
+   ],
+   "priceSource": "tpr",
+   "isConfigurable": false
+  },
+  {
+   "productId": "00065633164710",
+   "sku": "00065633164710",
+   "name": "General Mills - Cinnamon Toast Crunch Cereal, Jumbo Size",
+   "description": "Every crispy square is blasted with Cinnadust, the irresistible mix of real cinnamon and sugar that makes your mouth happy. Made with whole grain wheat, and without artificial flavours or colours. Every serving provides vitamins and minerals as part of a delicious kids breakfast. This cereal is perfect for breakfast with milk, as an afternoon snack, or added to your favourite cereal bars or party mix.",
+   "brand": "General Mills",
+   "priceLabel": "",
+   "priceNumeric": 11.99,
+   "wholePrice": 11.99,
+   "price": "$11.99",
+   "pricePerUnit": "$1.44/100g",
+   "unitOfSize": {
+    "abbreviation": "g",
+    "type": "gram",
+    "label": "Gram",
+    "size": 830.0
+   },
+   "unitOfMeasure": {
+    "abbreviation": "g",
+    "type": "gram",
+    "label": "Gram",
+    "size": 100.0
+   },
+   "unitOfPrice": {
+    "abbreviation": "",
+    "type": "each",
+    "label": "Each",
+    "size": 1.0
+   },
+   "taxDetails": [],
+   "sellBy": "Each",
+   "hasLoyaltyDiscount": false,
+   "attributes": {},
+   "defaultCategory": [
+    {
+     "categoryId": "7b70fd6e-24a0-491d-8d3d-5a4a97f70e9a",
+     "retailerId": "30482",
+     "category": "Cereal",
+     "categoryBreadcrumb": "Grocery/Pantry/Breakfast/Cereal"
+    }
+   ],
+   "categories": [
+    {
+     "categoryId": "6cb5b6f9-c6e8-43d5-b245-1da5a64b4879",
+     "retailerId": "30372",
+     "category": "Grocery",
+     "categoryBreadcrumb": "Grocery"
+    },
+    {
+     "categoryId": "9d201957-eda7-4540-b62e-e7794a09f89e",
+     "retailerId": "31475",
+     "category": "Pantry",
+     "categoryBreadcrumb": "Grocery/Pantry"
+    },
+    {
+     "categoryId": "ff34cb6f-d0f2-4605-aa60-b168f5d91fe9",
+     "retailerId": "30481",
+     "category": "Breakfast",
+     "categoryBreadcrumb": "Grocery/Pantry/Breakfast"
+    },
+    {
+     "categoryId": "7b70fd6e-24a0-491d-8d3d-5a4a97f70e9a",
+     "retailerId": "30482",
+     "category": "Cereal",
+     "categoryBreadcrumb": "Grocery/Pantry/Breakfast/Cereal"
+    }
+   ],
+   "isFavorite": false,
+   "isPastPurchased": false,
+   "image": {
+    "default": "https://images.cdn.saveonfoods.com/cell/00065633164710.jpg",
+    "cell": "https://images.cdn.saveonfoods.com/cell/00065633164710.jpg",
+    "details": "https://images.cdn.saveonfoods.com/detail/00065633164710.jpg",
+    "zoom": "https://images.cdn.saveonfoods.com/zoom/00065633164710.jpg",
+    "template": "https://images.cdn.saveonfoods.com/{size}/00065633164710.jpg"
+   },
+   "promotionInfo": [],
+   "promotions": [],
+   "pointsBasedPromotions": [],
+   "totalNumberOfPromotions": 0,
+   "available": true,
+   "isValid": true,
+   "selection": [],
+   "tprPrice": [],
+   "priceSource": "regular",
+   "isConfigurable": false
+  },
+  {
+   "productId": "00065633186040",
+   "sku": "00065633186040",
+   "name": "General Mills - Fibre 1 Crunchy Original Cereal",
+   "description": "Your search for good sources of fibre has ended. Fibre One Original is here for you. Fibre One Crunchy Original Breakfast Cereal is the tasty way to fibre and provides a wholesome start to your day. This crunchy fibre cereal is made with whole grain wheat and corn bran for an easy way to add higher fibre to your diet. Fibre One Crunchy Original Breakfast Cereal is perfect for breakfast with milk or yogurt, as an afternoon snack, or added to your favourite trail mix. Fibre One Crunchy Original Breakfast Cereal is a family favourite perfect for adults, kids, and everyone in between. This tasty cereal delivers 96% of your daily value of fibre per serving and has no added sugar.",
+   "brand": "General Mills",
+   "priceLabel": "",
+   "priceNumeric": 8.99,
+   "wholePrice": 8.99,
+   "price": "$8.99",
+   "pricePerUnit": "$1.53/100g",
+   "unitOfSize": {
+    "abbreviation": "g",
+    "type": "gram",
+    "label": "Gram",
+    "size": 587.0
+   },
+   "unitOfMeasure": {
+    "abbreviation": "g",
+    "type": "gram",
+    "label": "Gram",
+    "size": 100.0
+   },
+   "unitOfPrice": {
+    "abbreviation": "",
+    "type": "each",
+    "label": "Each",
+    "size": 1.0
+   },
+   "taxDetails": [],
+   "sellBy": "Each",
+   "hasLoyaltyDiscount": false,
+   "attributes": {},
+   "defaultCategory": [
+    {
+     "categoryId": "7b70fd6e-24a0-491d-8d3d-5a4a97f70e9a",
+     "retailerId": "30482",
+     "category": "Cereal",
+     "categoryBreadcrumb": "Grocery/Pantry/Breakfast/Cereal"
+    }
+   ],
+   "categories": [
+    {
+     "categoryId": "6cb5b6f9-c6e8-43d5-b245-1da5a64b4879",
+     "retailerId": "30372",
+     "category": "Grocery",
+     "categoryBreadcrumb": "Grocery"
+    },
+    {
+     "categoryId": "9d201957-eda7-4540-b62e-e7794a09f89e",
+     "retailerId": "31475",
+     "category": "Pantry",
+     "categoryBreadcrumb": "Grocery/Pantry"
+    },
+    {
+     "categoryId": "ff34cb6f-d0f2-4605-aa60-b168f5d91fe9",
+     "retailerId": "30481",
+     "category": "Breakfast",
+     "categoryBreadcrumb": "Grocery/Pantry/Breakfast"
+    },
+    {
+     "categoryId": "7b70fd6e-24a0-491d-8d3d-5a4a97f70e9a",
+     "retailerId": "30482",
+     "category": "Cereal",
+     "categoryBreadcrumb": "Grocery/Pantry/Breakfast/Cereal"
+    }
+   ],
+   "isFavorite": false,
+   "isPastPurchased": false,
+   "image": {
+    "default": "https://images.cdn.saveonfoods.com/cell/00065633186040.jpg",
+    "cell": "https://images.cdn.saveonfoods.com/cell/00065633186040.jpg",
+    "details": "https://images.cdn.saveonfoods.com/detail/00065633186040.jpg",
+    "zoom": "https://images.cdn.saveonfoods.com/zoom/00065633186040.jpg",
+    "template": "https://images.cdn.saveonfoods.com/{size}/00065633186040.jpg"
+   },
+   "promotionInfo": [],
+   "promotions": [],
+   "pointsBasedPromotions": [],
+   "totalNumberOfPromotions": 0,
+   "available": true,
+   "isValid": true,
+   "selection": [],
+   "tprPrice": [],
+   "priceSource": "regular",
+   "isConfigurable": false
+  }
+ ]
+}

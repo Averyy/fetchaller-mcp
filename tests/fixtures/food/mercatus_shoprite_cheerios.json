@@ -1,0 +1,514 @@
+{
+  "ui": {
+    "pdpModal": {
+      "pdpError": false
+    }
+  },
+  "product": {
+    "sku": "00016000275263",
+    "name": "General Mills Cheerios Toasted Whole Grain Oat Cereal, 8.9 oz",
+    "brand": "Cheerios",
+    "ingredients": "Whole Grain Oats, Corn Starch, Sugar, Salt, Tripotassium Phosphate, Vitamin E (Mixed Tocopherols) added to preserve freshness, Vitamins and Minerals: Calcium Carbonate, Iron and Zinc (Mineral Nutrients), Vitamin C (Sodium Ascorbate), A B Vitamin (Niacinamide), Vitamin B₆ (Pyridoxine Hydrochloride), Vitamin A (Palmitate), Vitamin B₁ (Thiamin Mononitrate), A B Vitamin (Folic Acid), Vitamin B₁₂, Vitamin D₃",
+    "servingSize": {
+      "size": 39,
+      "type": "gram",
+      "description": "Per recommended serving 1 ¹/₂ cup (39g) (age 4+ years) Cheerios"
+    },
+    "numberOfServings": 9,
+    "unitOfSize": {
+      "abbreviation": "oz",
+      "label": "Ounce",
+      "size": 8.9,
+      "type": "ounce"
+    },
+    "nutritionProfiles": {
+      "serving size 1 ¹/₂ cup (39g) (age 4+ years) Cheerios": {
+        "calories": {
+          "percentDailyValue": null,
+          "size": 140,
+          "traceAmount": false,
+          "unit": "kilocalorie",
+          "abbreviation": "kcal"
+        },
+        "sodium": {
+          "percentDailyValue": null,
+          "size": 190,
+          "traceAmount": false,
+          "unit": "milligram",
+          "abbreviation": "mg"
+        },
+        "protein": {
+          "percentDailyValue": null,
+          "size": 5,
+          "traceAmount": false,
+          "unit": "gram",
+          "abbreviation": "g"
+        },
+        "vitamin D": {
+          "percentDailyValue": null,
+          "size": 2,
+          "traceAmount": false,
+          "unit": "microgram",
+          "abbreviation": "μg"
+        },
+        "calcium": {
+          "percentDailyValue": null,
+          "size": 130,
+          "traceAmount": false,
+          "unit": "milligram",
+          "abbreviation": "mg"
+        },
+        "iron": {
+          "percentDailyValue": null,
+          "size": 12.6,
+          "traceAmount": false,
+          "unit": "milligram",
+          "abbreviation": "mg"
+        },
+        "potassium": {
+          "percentDailyValue": null,
+          "size": 250,
+          "traceAmount": false,
+          "unit": "milligram",
+          "abbreviation": "mg"
+        }
+      },
+      "serving size 1 ¹/₂ cup (39g) (age 4+ years) with ¹/₂ cup skim milk": {
+        "calories": {
+          "percentDailyValue": null,
+          "size": 90,
+          "traceAmount": false,
+          "unit": "kilocalorie",
+          "abbreviation": "kcal"
+        }
+      },
+      "serving size ¾ cup (20g) (age 1-3 years)": {
+        "calories": {
+          "percentDailyValue": null,
+          "size": 70,
+          "traceAmount": false,
+          "unit": "kilocalorie",
+          "abbreviation": "kcal"
+        }
+      },
+      "nutrition": {
+        "calories": {
+          "percentDailyValue": null,
+          "size": 140,
+          "traceAmount": false,
+          "unit": "calorie",
+          "abbreviation": "cal"
+        },
+        "total Fat": {
+          "percentDailyValue": 3,
+          "size": 2.5,
+          "traceAmount": false,
+          "unit": "gram",
+          "abbreviation": "g"
+        },
+        "saturated Fat": {
+          "percentDailyValue": 3,
+          "size": 0.5,
+          "traceAmount": false,
+          "unit": "gram",
+          "abbreviation": "g"
+        },
+        "trans fat": {
+          "percentDailyValue": null,
+          "size": 0,
+          "traceAmount": false,
+          "unit": "gram",
+          "abbreviation": "g"
+        },
+        "polyunsaturated Fat": {
+          "percentDailyValue": null,
+          "size": 1,
+          "traceAmount": false,
+          "unit": "gram",
+          "abbreviation": "g"
+        },
+        "monounsaturated Fat": {
+          "percentDailyValue": null,
+          "size": 1,
+          "traceAmount": false,
+          "unit": "gram",
+          "abbreviation": "g"
+        },
+        "cholesterol": {
+          "percentDailyValue": 0,
+          "size": 0,
+          "traceAmount": false,
+          "unit": "milligram",
+          "abbreviation": "mg"
+        },
+        "sodium": {
+          "percentDailyValue": 8,
+          "size": 190,
+          "traceAmount": false,
+          "unit": "milligram",
+          "abbreviation": "mg"
+        },
+        "total Carbohydrate": {
+          "percentDailyValue": 11,
+          "size": 29,
+          "traceAmount": false,
+          "unit": "gram",
+          "abbreviation": "g"
+        },
+        "dietary Fiber": {
+          "percentDailyValue": 14,
+          "size": 4,
+          "traceAmount": false,
+          "unit": "gram",
+          "abbreviation": "g"
+        },
+        "soluble Fiber": {
+          "percentDailyValue": null,
+          "size": 2,
+          "traceAmount": false,
+          "unit": "gram",
+          "abbreviation": "g"
+        },
+        "total Sugars": {
+          "percentDailyValue": null,
+          "size": 2,
+          "traceAmount": false,
+          "unit": "gram",
+          "abbreviation": "g"
+        },
+        "added Sugars": {
+          "percentDailyValue": 2,
+          "size": 1,
+          "traceAmount": false,
+          "unit": "gram",
+          "abbreviation": "g"
+        },
+        "protein": {
+          "percentDailyValue": null,
+          "size": 5,
+          "traceAmount": false,
+          "unit": "gram",
+          "abbreviation": "g"
+        },
+        "vitamin D": {
+          "percentDailyValue": 10,
+          "size": 2,
+          "traceAmount": false,
+          "unit": "microgram",
+          "abbreviation": "μg"
+        },
+        "calcium": {
+          "percentDailyValue": 10,
+          "size": 130,
+          "traceAmount": false,
+          "unit": "milligram",
+          "abbreviation": "mg"
+        },
+        "iron": {
+          "percentDailyValue": 70,
+          "size": 12.6,
+          "traceAmount": false,
+          "unit": "milligram",
+          "abbreviation": "mg"
+        },
+        "potassium": {
+          "percentDailyValue": 6,
+          "size": 250,
+          "traceAmount": false,
+          "unit": "milligram",
+          "abbreviation": "mg"
+        },
+        "vitamin A": {
+          "percentDailyValue": 10,
+          "size": null,
+          "traceAmount": false,
+          "unit": "microgram",
+          "abbreviation": "μg"
+        },
+        "vitamin C": {
+          "percentDailyValue": 10,
+          "size": null,
+          "traceAmount": false,
+          "unit": "milligram",
+          "abbreviation": "mg"
+        },
+        "thiamin": {
+          "percentDailyValue": 20,
+          "size": null,
+          "traceAmount": false,
+          "unit": "milligram",
+          "abbreviation": "mg"
+        },
+        "niacin": {
+          "percentDailyValue": 10,
+          "size": null,
+          "traceAmount": false,
+          "unit": "milligram",
+          "abbreviation": "mg"
+        },
+        "vitamin B6": {
+          "percentDailyValue": 20,
+          "size": null,
+          "traceAmount": false,
+          "unit": "milligram",
+          "abbreviation": "mg"
+        },
+        "folate": {
+          "percentDailyValue": 20,
+          "size": null,
+          "traceAmount": false,
+          "unit": "microgram",
+          "abbreviation": "μg"
+        },
+        "folic acid": {
+          "percentDailyValue": null,
+          "size": 45,
+          "traceAmount": false,
+          "unit": "microgram",
+          "abbreviation": "μg"
+        },
+        "vitamin B12": {
+          "percentDailyValue": 20,
+          "size": null,
+          "traceAmount": false,
+          "unit": "microgram",
+          "abbreviation": "μg"
+        },
+        "phosphorous": {
+          "percentDailyValue": 10,
+          "size": null,
+          "traceAmount": false,
+          "unit": "milligram",
+          "abbreviation": "mg"
+        },
+        "magnesium": {
+          "percentDailyValue": 15,
+          "size": null,
+          "traceAmount": false,
+          "unit": "milligram",
+          "abbreviation": "mg"
+        },
+        "zinc": {
+          "percentDailyValue": 20,
+          "size": null,
+          "traceAmount": false,
+          "unit": "milligram",
+          "abbreviation": "mg"
+        }
+      },
+      "per recommended serving used/consumed": {
+        "calories": {
+          "percentDailyValue": null,
+          "size": 90,
+          "traceAmount": false,
+          "unit": "calorie",
+          "abbreviation": "cal"
+        },
+        "total Fat": {
+          "percentDailyValue": 4,
+          "size": null,
+          "traceAmount": false,
+          "unit": "gram",
+          "abbreviation": "g"
+        },
+        "saturated Fat": {
+          "percentDailyValue": 4,
+          "size": null,
+          "traceAmount": false,
+          "unit": "gram",
+          "abbreviation": "g"
+        },
+        "trans fat": {
+          "percentDailyValue": null,
+          "size": null,
+          "traceAmount": false,
+          "unit": "gram",
+          "abbreviation": "g"
+        },
+        "polyunsaturated Fat": {
+          "percentDailyValue": null,
+          "size": null,
+          "traceAmount": false,
+          "unit": "gram",
+          "abbreviation": "g"
+        },
+        "monounsaturated Fat": {
+          "percentDailyValue": null,
+          "size": null,
+          "traceAmount": false,
+          "unit": "gram",
+          "abbreviation": "g"
+        },
+        "cholesterol": {
+          "percentDailyValue": 2,
+          "size": null,
+          "traceAmount": false,
+          "unit": "milligram",
+          "abbreviation": "mg"
+        },
+        "sodium": {
+          "percentDailyValue": 11,
+          "size": null,
+          "traceAmount": false,
+          "unit": "milligram",
+          "abbreviation": "mg"
+        },
+        "total Carbohydrate": {
+          "percentDailyValue": 13,
+          "size": null,
+          "traceAmount": false,
+          "unit": "gram",
+          "abbreviation": "g"
+        },
+        "dietary Fiber": {
+          "percentDailyValue": 14,
+          "size": null,
+          "traceAmount": false,
+          "unit": "gram",
+          "abbreviation": "g"
+        },
+        "soluble Fiber": {
+          "percentDailyValue": null,
+          "size": null,
+          "traceAmount": false,
+          "unit": "gram",
+          "abbreviation": "g"
+        },
+        "total Sugars": {
+          "percentDailyValue": null,
+          "size": null,
+          "traceAmount": false,
+          "unit": "gram",
+          "abbreviation": "g"
+        },
+        "added Sugars": {
+          "percentDailyValue": 2,
+          "size": null,
+          "traceAmount": false,
+          "unit": "gram",
+          "abbreviation": "g"
+        },
+        "protein": {
+          "percentDailyValue": null,
+          "size": null,
+          "traceAmount": false,
+          "unit": "gram",
+          "abbreviation": "g"
+        },
+        "vitamin D": {
+          "percentDailyValue": 15,
+          "size": null,
+          "traceAmount": false,
+          "unit": "microgram",
+          "abbreviation": "μg"
+        },
+        "calcium": {
+          "percentDailyValue": 20,
+          "size": null,
+          "traceAmount": false,
+          "unit": "milligram",
+          "abbreviation": "mg"
+        },
+        "iron": {
+          "percentDailyValue": 70,
+          "size": null,
+          "traceAmount": false,
+          "unit": "milligram",
+          "abbreviation": "mg"
+        },
+        "potassium": {
+          "percentDailyValue": 8,
+          "size": null,
+          "traceAmount": false,
+          "unit": "milligram",
+          "abbreviation": "mg"
+        },
+        "vitamin A": {
+          "percentDailyValue": 20,
+          "size": null,
+          "traceAmount": false,
+          "unit": "microgram",
+          "abbreviation": "μg"
+        },
+        "vitamin C": {
+          "percentDailyValue": 10,
+          "size": null,
+          "traceAmount": false,
+          "unit": "milligram",
+          "abbreviation": "mg"
+        },
+        "thiamin": {
+          "percentDailyValue": 25,
+          "size": null,
+          "traceAmount": false,
+          "unit": "milligram",
+          "abbreviation": "mg"
+        },
+        "niacin": {
+          "percentDailyValue": 10,
+          "size": null,
+          "traceAmount": false,
+          "unit": "milligram",
+          "abbreviation": "mg"
+        },
+        "vitamin B6": {
+          "percentDailyValue": 20,
+          "size": null,
+          "traceAmount": false,
+          "unit": "milligram",
+          "abbreviation": "mg"
+        },
+        "folate": {
+          "percentDailyValue": 20,
+          "size": null,
+          "traceAmount": false,
+          "unit": "microgram",
+          "abbreviation": "μg"
+        },
+        "folic acid": {
+          "percentDailyValue": null,
+          "size": null,
+          "traceAmount": false,
+          "unit": "microgram",
+          "abbreviation": "μg"
+        },
+        "vitamin B12": {
+          "percentDailyValue": 30,
+          "size": null,
+          "traceAmount": false,
+          "unit": "microgram",
+          "abbreviation": "μg"
+        },
+        "phosphorous": {
+          "percentDailyValue": 20,
+          "size": null,
+          "traceAmount": false,
+          "unit": "milligram",
+          "abbreviation": "mg"
+        },
+        "magnesium": {
+          "percentDailyValue": 15,
+          "size": null,
+          "traceAmount": false,
+          "unit": "milligram",
+          "abbreviation": "mg"
+        },
+        "zinc": {
+          "percentDailyValue": 20,
+          "size": null,
+          "traceAmount": false,
+          "unit": "milligram",
+          "abbreviation": "mg"
+        }
+      }
+    },
+    "attributes_ext": {
+      "_allergy_advice": {
+        "displayName": "Allergy Advice",
+        "value": "{\"Oats\":\"Contains\"}",
+        "identifier": "_allergy_advice",
+        "type": "object"
+      }
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+ "categoryRetailerId": null,
+ "count": 0,
+ "total": 0,
+ "items": [],
+ "suggestions": null,
+ "isRestrictedExtended": true,
+ "took": 48,
+ "_links": {
+  "self": {
+   "href": "https://storefrontgateway.saveonfoods.com/api/stores/1982/categories/99999999/search",
+   "method": "GET",
+   "rel": "SearchProduct/SearchProductsByCategoryRoute"
+  }
+ }
+}

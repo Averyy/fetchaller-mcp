@@ -252,6 +252,9 @@ async def get_product(url: str, api_key: str | None = None) -> dict:
         if mpn:
             _log(f"Looking up MPN: {mpn}")
             data = await search_by_part_number([mpn], api_key)
+            refusal = _refusal(data)
+            if refusal:
+                return refusal
             parts = _extract_parts(data)
             if parts:
                 content = _format_part(parts[0])
@@ -259,6 +262,9 @@ async def get_product(url: str, api_key: str | None = None) -> dict:
             # If exact match fails, try keyword search
             _log(f"No exact match for {mpn}, trying keyword search")
             data = await search_by_keyword(mpn, api_key)
+            refusal = _refusal(data)
+            if refusal:
+                return refusal
             parts = _extract_parts(data)
             total = _extract_total(data)
             if parts:
@@ -270,6 +276,9 @@ async def get_product(url: str, api_key: str | None = None) -> dict:
         if keyword:
             _log(f"Searching: {keyword}")
             data = await search_by_keyword(keyword, api_key)
+            refusal = _refusal(data)
+            if refusal:
+                return refusal
             parts = _extract_parts(data)
             total = _extract_total(data)
             return {"content": _format_search_results(parts, total)}
@@ -287,6 +296,24 @@ async def get_product(url: str, api_key: str | None = None) -> dict:
     except Exception as e:
         _log(f"Unexpected error: {e}")
         return {"error": f"Mouser API error: {e}"}
+
+
+def _refusal(data: dict) -> dict | None:
+    """The error to report when Mouser refused the search, or None when it answered.
+
+    Mouser refuses with HTTP 200 and an ``Errors`` list beside ``"SearchResults": null`` -- an invalid key is
+    ``{"Code": "Invalid", "Message": "Invalid unique identifier.", "PropertyName": "API Key"}`` -- so a refusal
+    carries no parts and would otherwise read as "no results found".
+    """
+    errors = [e for e in data.get("Errors") or [] if isinstance(e, dict)]
+    if not errors:
+        return None
+    if any(str(e.get("PropertyName") or "").lower() == "api key" for e in errors):
+        return {"error": "Invalid Mouser API key. Check MOUSER_API_KEY."}
+    messages = "; ".join(
+        dict.fromkeys(str(e.get("Message") or e.get("Code") or "unknown error") for e in errors)
+    )
+    return {"error": f"Mouser API error: {messages}"}
 
 
 def _extract_parts(data: dict) -> list[dict]:

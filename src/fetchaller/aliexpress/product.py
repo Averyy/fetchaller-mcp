@@ -14,9 +14,10 @@ from urllib.parse import urlparse
 import wafer
 
 from ..config import get_wafer_cache_dir
+from ..content._bounded import bounded
 from ..content._numeric import bounded_number_text
 from ..content._price import has_positive_price, normalize_currency_signs
-from ..content.aliexpress import new_shopper_label
+from ..content.aliexpress import _trade_description, new_shopper_label
 from ..ratelimit import aliexpress_limiter
 from ..security.xss import safe_log_text
 from ..shopping_locale import locale_cookies, shopping_locale
@@ -29,10 +30,12 @@ _MAX_TITLE_CHARS = 500
 _MAX_STORE_CHARS = 500
 _MAX_FIELD_CHARS = 256
 _MAX_DETAIL_LINE_CHARS = 1_000
+_MAX_REVIEW_CHARS = 200
 _MAX_VARIANTS = 20
 _MAX_VARIANT_VALUES = 20
 _MAX_SPECS = 40
 _MAX_SKU_PRICES = 20
+_MAX_REVIEWS = 5
 _MAX_OUTPUT_CHARS = 100_000
 _OUTPUT_OMISSION_MARKER = (
     "[Additional AliExpress product fields omitted to enforce the output limit.]"
@@ -109,7 +112,7 @@ def _bounded_percent(value: object) -> str:
 def _mtop_locale() -> tuple[str, str]:
     """The ``(country, currency)`` MTop is asked to price in; USD/US by default."""
 
-    return shopping_locale() or ("US", "USD")
+    return shopping_locale()
 
 
 # A "$" with no country in front of it: not "US $", "C$", "A$" or "S$".
@@ -184,6 +187,17 @@ def _has_letters(value: object) -> bool:
     return isinstance(value, str) and any(character.isalpha() for character in value)
 
 
+def _sold_count(value: object) -> str:
+    """A sold count as AliExpress gives it: "4,000+" (MTop, the product page) or
+    "4K+" (the abbreviated form UK search cards carry, kept by the search snapshot)."""
+
+    count = _bounded_count(value, allow_plus=True)
+    if count:
+        return count
+    text = _bounded_scalar(value, 32)
+    return text if text and _trade_description(f"{text} sold") else ""
+
+
 def _bounded_output(lines: list[str]) -> str:
     """Join complete lines under the MCP output contract."""
 
@@ -208,6 +222,13 @@ def _bounded_output(lines: list[str]) -> str:
         output.append(line)
         length += separator + len(line)
     return "\n".join(output).strip()
+
+
+def _more_line(hidden: object) -> list[str]:
+    """The list item that says a capped list went on, or nothing."""
+    if isinstance(hidden, int) and not isinstance(hidden, bool) and hidden > 0:
+        return [f"  +{hidden} more"]
+    return []
 
 
 def _bounded_detail_block(
@@ -263,7 +284,7 @@ def _format_rating_breakdown(stats: dict) -> str:
 def _format_reviews(review_list: list[dict]) -> str:
     """Format review list into readable text."""
     lines = []
-    for review in _as_list(review_list)[:5]:
+    for review in _as_list(review_list)[:_MAX_REVIEWS]:
         if not isinstance(review, dict):
             continue
         buyer_eval = bounded_number_text(
@@ -278,14 +299,11 @@ def _format_reviews(review_list: list[dict]) -> str:
         date = _bounded_scalar(review.get("evalDate"), 64)
         sku = _bounded_scalar(review.get("skuInfo"), 256)
 
-        # Prefer translated feedback, fall back to original
-        text = _bounded_scalar(
-            review.get("buyerTranslationFeedback")
-            or review.get("buyerFeedback"),
-            1_000,
-        )
-        if len(text) > 200:
-            text = text[:197] + "..."
+        # Prefer translated feedback, fall back to original. Not through
+        # _bounded_scalar, whose size guard dropped a long review's text whole.
+        feedback = review.get("buyerTranslationFeedback") or review.get("buyerFeedback")
+        kept, marker = bounded(" ".join(feedback.split()) if isinstance(feedback, str) else "", _MAX_REVIEW_CHARS)
+        text = kept + marker
 
         images = _as_list(review.get("images"))
         photo_note = f" [{len(images)} photo{'s' if len(images) != 1 else ''}]" if images else ""
@@ -328,6 +346,7 @@ def _extract_product_data(result: dict) -> dict:
         "stock": "",
         "orders": "",
         "shipping": "",
+        "ship_to": "",
         "delivery_days": "",
         "variants": "",
         "specs": "",
@@ -412,6 +431,7 @@ def _extract_product_data(result: dict) -> dict:
             ):
                 sku_prices.append(f"  SKU {sku_id_text}: {sp}")
         info["sku_prices"] = "\n".join(sku_prices)
+        info["sku_prices_more"] = max(len(sku_map) - _MAX_SKU_PRICES, 0)
 
     # Rating
     rating_mod = _first_dict(data.get("PC_RATING"), data.get("titleModule"))
@@ -439,12 +459,17 @@ def _extract_product_data(result: dict) -> dict:
     qty_mod = _first_dict(data.get("QUANTITY_PC"), data.get("quantityModule"))
     info["stock"] = _bounded_count(qty_mod.get("totalAvailableInventory"))
 
-    # Trade/orders
+    # Trade/orders. pdp.pc.query has no TRADE module: its sold count is the
+    # rating module's "4,000+ sold" (2026-12-10).
     trade_mod = _first_dict(data.get("TRADE"), data.get("tradeModule"))
     info["orders"] = _bounded_count(
         trade_mod.get("tradeCount") or trade_mod.get("formatTradeCount"),
         allow_plus=True,
     )
+    if not info["orders"]:
+        count, _, word = _bounded_scalar(rating_mod.get("otherText"), 64).partition(" ")
+        if word.casefold() == "sold":
+            info["orders"] = _bounded_count(count, allow_plus=True)
 
     # Shipping
     ship_mod = _first_dict(data.get("SHIPPING"), data.get("shippingModule"))
@@ -452,6 +477,8 @@ def _extract_product_data(result: dict) -> dict:
     ship_list = _first_list(
         ship_mod.get("originalLayoutResultList"),
         freight.get("originalLayoutResultList"),
+        # Asked for CA (2026-12-11) the same bizData came as deliveryLayoutInfo.
+        ship_mod.get("deliveryLayoutInfo"),
     )
     if ship_list:
         first = _as_dict(ship_list[0])
@@ -462,13 +489,24 @@ def _extract_product_data(result: dict) -> dict:
         )
         if display_amount.lower() == "free shipping":
             shipping = display_amount
+        elif not display_amount and biz.get("shippingFee") == "free":
+            shipping = "Free shipping"
         else:
+            # pdp.pc.query's bizData (2026-12-10): displayAmount is a bare 1.99,
+            # shippingFee the word "charge", and formattedAmount "$1.99" (or
+            # "￡1.99" asked for GBP) is the fee as the page shows it.
             shipping = _normalized_mtop_price(
+                biz.get("formattedAmount"),
                 display_amount,
                 raw_value=biz.get("shippingFee"),
             )
         if shipping:
             info["shipping"] = shipping
+            # The fee is for one destination, which need not be the one asked
+            # for: asked for GB, MTop quoted shipping to the United States.
+            ship_to = _bounded_scalar(biz.get("shipTo"), 128)
+            if _has_letters(ship_to):
+                info["ship_to"] = ship_to
         info["delivery_days"] = bounded_number_text(
             biz.get("deliveryDayMax"),
             minimum=0,
@@ -485,11 +523,13 @@ def _extract_product_data(result: dict) -> dict:
     )
     if props:
         variants = []
+        info["variants_more"] = max(len(props) - _MAX_VARIANTS, 0)
         for prop in props[:_MAX_VARIANTS]:
             if not isinstance(prop, dict):
                 continue
             name = _bounded_scalar(prop.get("skuPropertyName"), 128)
             values = _as_list(prop.get("skuPropertyValues"))
+            hidden_values = max(len(values) - _MAX_VARIANT_VALUES, 0)
             val_names = [
                 value_name
                 for value in values[:_MAX_VARIANT_VALUES]
@@ -503,7 +543,10 @@ def _extract_product_data(result: dict) -> dict:
                 )
             ]
             if name and val_names:
-                line = f"  {name}: {', '.join(val_names)}"
+                shown_values = ", ".join(val_names)
+                if hidden_values:
+                    shown_values += f", +{hidden_values} more"
+                line = f"  {name}: {shown_values}"
                 if len(line) <= _MAX_DETAIL_LINE_CHARS and _has_letters(line):
                     variants.append(line)
         info["variants"] = "\n".join(variants)
@@ -540,6 +583,7 @@ def _extract_product_data(result: dict) -> dict:
             ):
                 specs.append(line)
         info["specs"] = "\n".join(specs)
+        info["specs_more"] = max(len(shown) - _MAX_SPECS, 0)
 
     return info
 
@@ -672,6 +716,7 @@ def _extract_from_chrome_html(html: str) -> dict:
                 variants.append(f"  {text}")
         if variants:
             info["variants"] = "\n".join(variants)
+            info["variants_more"] = max(len(sku_titles) - 5, 0)
 
     # Specifications — structure: ul > li > div.prop > (div.title + div.desc)
     # Each li contains 2 props (two-column layout).
@@ -691,6 +736,7 @@ def _extract_from_chrome_html(html: str) -> dict:
                     specs.append(f"  {name}: {value}")
         if specs:
             info["specs"] = "\n".join(specs)
+            info["specs_more"] = max(len(props) - _MAX_SPECS, 0)
 
     # JSON-LD commonly carries a genuine product brand even when the rendered
     # specification accordion is collapsed. Preserve it as a specification so
@@ -706,6 +752,11 @@ def _extract_from_chrome_html(html: str) -> dict:
         specs,
     ):
         brand_line = f"  Brand: {brand}"
+        kept_specs = specs.splitlines()
+        if len(kept_specs) >= _MAX_SPECS:
+            # The brand line takes a slot; the spec it displaces is counted.
+            info["specs_more"] = int(info.get("specs_more") or 0) + len(kept_specs) - _MAX_SPECS + 1
+            specs = "\n".join(kept_specs[: _MAX_SPECS - 1])
         info["specs"] = f"{brand_line}\n{specs}" if specs else brand_line
 
     # Orders sold (from body text)
@@ -852,7 +903,7 @@ def _format_output(
             maximum=5,
         )
         review_count = _bounded_count(product_data.get("review_count"))
-        orders = _bounded_count(product_data.get("orders"), allow_plus=True)
+        orders = _sold_count(product_data.get("orders"))
         stock = _bounded_count(product_data.get("stock"))
         if rating:
             r = f"★{rating}"
@@ -887,11 +938,12 @@ def _format_output(
             integral=True,
             minimum_exclusive=True,
         )
+        ship_to = _bounded_scalar(product_data.get("ship_to"), 128)
         if shipping.lower() == "free shipping" or has_positive_price(
             shipping,
             require_currency=True,
         ):
-            ship = f"Shipping: {shipping}"
+            ship = f"Shipping to {ship_to}: {shipping}" if _has_letters(ship_to) else f"Shipping: {shipping}"
             if delivery_days:
                 ship += f" (est. {delivery_days} days)"
             lines.append(ship)
@@ -902,9 +954,24 @@ def _format_output(
                 "full product modules were unavailable."
             )
         elif product_data.get("_source") == "browser_render":
+            codes = [
+                code
+                for code in _as_list(product_data.get("_mtop_refused"))
+                if isinstance(code, str) and re.fullmatch(r"(?:FAIL|SITEM)_[A-Z0-9_]{1,60}", code)
+            ]
+            tip = product_data.get("_mtop_tip")
+            why = f"refused the read ({', '.join(codes)})" if codes else "was unavailable"
+            ship_to = product_data.get("_mtop_country")
+            if codes and isinstance(tip, str) and tip:
+                why = f'withheld the product ({", ".join(codes)}: "{tip}")'
+                if isinstance(ship_to, str) and re.fullmatch(r"[A-Z]{2}", ship_to):
+                    why = (
+                        f'answered for ship-to {ship_to} that it is not sold there ({", ".join(codes)}: '
+                        f'"{tip}"; SHOPPING_COUNTRY sets the ship-to country)'
+                    )
             lines.append(
                 "Source: the product page as AliExpress rendered it in a browser; "
-                "its product API (MTop) was unavailable, so SKU pricing, shipping "
+                f"its product API (MTop) {why}, so SKU pricing, shipping "
                 "and the store's positive rate may be missing."
             )
 
@@ -918,6 +985,7 @@ def _format_output(
         if variants:
             lines.append("Variants:")
             lines.extend(variants.splitlines())
+            lines.extend(_more_line(product_data.get("variants_more")))
             lines.append("")
 
         # SKU pricing
@@ -925,6 +993,7 @@ def _format_output(
         if sku_prices:
             lines.append("SKU Pricing:")
             lines.extend(sku_prices.splitlines())
+            lines.extend(_more_line(product_data.get("sku_prices_more")))
             lines.append("")
 
         # Specs
@@ -935,6 +1004,7 @@ def _format_output(
         if specs:
             lines.append("Specifications:")
             lines.extend(specs.splitlines())
+            lines.extend(_more_line(product_data.get("specs_more")))
             lines.append("")
 
     # Reviews section (appended to product data, or standalone if we only have reviews)
@@ -969,6 +1039,7 @@ def _format_output(
         if formatted_reviews:
             lines.append("Recent reviews:")
             lines.extend(formatted_reviews.splitlines())
+            lines.extend(_more_line(len(review_list) - _MAX_REVIEWS))
     elif (
         isinstance(product_data, dict)
         and isinstance(reviews_data, dict)
@@ -1028,16 +1099,27 @@ async def _fetch_mtop(
     country, currency = _mtop_locale()
     data = {
         "productId": product_id,
-        "_lang": "en_US",
+        # The page sends its language with the ship-to region, and MTop takes
+        # the location from it: en_US with country CA is answered for the US.
+        "_lang": f"en_{country}",
         "_currency": currency,
         "country": country,
         "clientType": "pc",
     }
 
-    for api_name, version in _MTOP_APIS:
+    last_codes: list[str] = []
+    for index, api_name_version in enumerate(_MTOP_APIS):
+        api_name, version = api_name_version
         try:
             if deadline is not None and deadline <= time.monotonic():
                 raise TimeoutError("AliExpress product deadline exhausted")
+            if index:
+                # A fallback API is another call to acs.aliexpress.com: paced
+                # like the first, never sent in the same instant.
+                await asyncio.wait_for(
+                    aliexpress_limiter.wait(),
+                    timeout=None if deadline is None else max(0.0, deadline - time.monotonic()),
+                )
             result = await client.request(
                 api_name, version, data, deadline=deadline
             )
@@ -1062,6 +1144,17 @@ async def _fetch_mtop(
                 if error_code == "SITEM_NOT_EXIST":
                     _log(f"product {product_id} does not exist (delisted)")
                     return {"_error": "product_not_found"}
+                if isinstance(error_code, str) and error_code.startswith("SITEM_BAN"):
+                    # Not sold to this ship-to country: a stub with no product
+                    # modules. Another API would say no more, so stop and say
+                    # what MTop said, and for which country.
+                    _log(f"MTop {api_name} withheld the product ({error_code[:64]})")
+                    tip = global_data.get("bigBossBanTip")
+                    return {
+                        "_mtop_refused": [error_code],
+                        "_mtop_tip": " ".join(tip.split())[:200] if isinstance(tip, str) else "",
+                        "_mtop_country": country,
+                    }
 
                 extracted = _extract_product_data(result)
                 if _has_useful_product_data(
@@ -1082,12 +1175,17 @@ async def _fetch_mtop(
             # way to tell why from the log.
             codes = [part.split("::", 1)[0] for part in ret_str.split() if "::" in part]
             _log(f"MTop {api_name} failed ({', '.join(codes[:3])[:120] or 'no ret code'})")
+            last_codes = codes[:3]
+            if "FAIL_SYS_TRAFFIC_LIMIT" in codes:
+                # MTop's rate limit covers every API on the host: asking the
+                # next one at once only adds to it.
+                break
         except TimeoutError:
             raise
         except Exception as e:
             _log(f"MTop {api_name} exception: {type(e).__name__}")
 
-    return None
+    return {"_mtop_refused": last_codes} if last_codes else None
 
 
 async def get_product(
@@ -1193,6 +1291,12 @@ async def get_product(
         content = _format_output(pid, product_data, reviews_data)
         return {"content": content}
 
+    refusal = {
+        key: product_data[key]
+        for key in ("_mtop_refused", "_mtop_tip", "_mtop_country")
+        if isinstance(product_data, dict) and key in product_data
+    }
+
     product_data = _get_recent_search_product(pid)
     if _has_useful_product_data(product_data, expected_product_id=pid):
         return {"content": _format_output(pid, product_data, reviews_data)}
@@ -1210,6 +1314,7 @@ async def get_product(
     except TimeoutError:
         return {"error": "AliExpress product retrieval timed out."}
     if _has_useful_product_data(product_data, expected_product_id=pid):
+        product_data.update(refusal)
         return {"content": _format_output(pid, product_data, reviews_data)}
 
     # Reviews do not identify a purchasable product or provide its price,

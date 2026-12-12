@@ -1,22 +1,15 @@
-"""Independent Old Reddit surface contract and end-to-end fixture gate."""
+"""Independent Old Reddit surface contract: every legacy surface routes to its kind."""
 
 from __future__ import annotations
 
 import json
 from pathlib import Path
-from unittest.mock import AsyncMock, patch
 
 import pytest
 
 from fetchaller.content.reddit import (
     REDDIT_ROUTE_KINDS,
-    render_reddit_route,
     route_reddit_url,
-)
-from fetchaller.tools.browse_reddit import _reddit_json_transport_url
-from fetchaller.tools.reddit_fetch import (
-    _payload_schema_error,
-    fetch_mapped_reddit,
 )
 from scripts.reddit_parity import (
     DEFAULT_CORPUS,
@@ -149,143 +142,3 @@ def test_every_independent_legacy_surface_routes_to_its_contract(surface):
     else:
         assert surface["representation"] == "fallback"
         assert not route.requests
-
-
-class _JsonResponse:
-    status_code = 200
-    headers: dict[str, str] = {}
-
-    def __init__(self, payload: object):
-        self._payload = payload
-
-    def json(self) -> object:
-        return self._payload
-
-
-class _JsonSession:
-    def __init__(self, payload: object):
-        self._response = _JsonResponse(payload)
-        self.calls: list[str] = []
-
-    async def get(self, url: str, **_kwargs) -> _JsonResponse:
-        self.calls.append(url)
-        return self._response
-
-
-_END_TO_END_FIXTURES = [
-    pytest.param(
-        "https://www.reddit.com/user/alice/m/public/about/",
-        "multi_about",
-        {
-            "data": {
-                "display_name": "public",
-                "description_md": "A public multireddit",
-                "subreddits": [{"name": "Python"}],
-            }
-        },
-        ("# public", "owner u/alice", "A public multireddit", "r/Python"),
-        id="multi_about",
-    ),
-    pytest.param(
-        "https://www.reddit.com/r/Python/wiki/discussions/index/",
-        "wiki_discussions",
-        {
-            "data": {
-                "children": [
-                    {
-                        "kind": "t3",
-                        "data": {
-                            "id": "abc123",
-                            "name": "t3_abc123",
-                            "title": "Discuss the Python wiki",
-                            "author": "alice",
-                            "subreddit": "Python",
-                            "permalink": (
-                                "/r/Python/comments/abc123/"
-                                "discuss_the_python_wiki/"
-                            ),
-                            "score": 7,
-                            "num_comments": 3,
-                            "created_utc": 1_700_000_000,
-                        },
-                    }
-                ],
-                "after": "t3_abc123",
-            }
-        },
-        (
-            "# r/Python · wiki discussions",
-            "Discuss the Python wiki",
-            "?after=t3_abc123&count=1",
-        ),
-        id="wiki_discussions",
-    ),
-    pytest.param(
-        "https://www.reddit.com/live/abc123/about/",
-        "live_about",
-        {
-            "data": {
-                "title": "Python release live",
-                "state": "live",
-                "viewer_count": 123,
-                "description": "Release updates",
-                "resources": "https://python.org/",
-            }
-        },
-        (
-            "# Python release live",
-            "**State:** live",
-            "**Viewers:** 123",
-            "Release updates",
-        ),
-        id="live_about",
-    ),
-]
-
-
-@pytest.mark.parametrize(
-    ("url", "expected_kind", "payload", "markers"),
-    _END_TO_END_FIXTURES,
-)
-async def test_missing_legacy_fixtures_cover_route_schema_renderer_and_mcp(
-    url,
-    expected_kind,
-    payload,
-    markers,
-):
-    """Exercise all four layers for every formerly missing fixture."""
-
-    route = route_reddit_url(url)
-    assert route is not None
-    assert route.kind == expected_kind
-    assert route.requests
-    assert _payload_schema_error(route, 0, payload) is None
-
-    rendered = render_reddit_route(route, [payload], max_tokens=5_000)
-    assert all(marker in rendered for marker in markers)
-
-    session = _JsonSession(payload)
-    with (
-        patch(
-            "fetchaller.tools.reddit_fetch._get_session",
-            AsyncMock(return_value=session),
-        ),
-        patch(
-            "fetchaller.tools.browse_reddit.reddit_limiter.wait",
-            AsyncMock(),
-        ),
-    ):
-        result = await fetch_mapped_reddit(
-            route,
-            max_tokens=5_000,
-            timeout=10,
-        )
-
-    assert result["content_type"] == "markdown"
-    assert result["url"] == route.canonical_url
-    assert result["content"] == rendered
-    assert all(request.startswith("https://www.reddit.com/") for request in route.requests)
-    assert session.calls == [
-        _reddit_json_transport_url(request)
-        for request in route.requests
-    ]

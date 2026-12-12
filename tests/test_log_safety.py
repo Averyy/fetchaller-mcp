@@ -32,3 +32,18 @@ def test_downstream_logger_is_single_line_bounded_and_redacted(capsys):
     assert "private" not in logged
     assert "secret-value" not in logged
     assert "home-address" not in logged
+
+
+def test_grocery_modules_log_only_through_the_redacting_logger(capsys):
+    from pathlib import Path
+
+    from fetchaller import food
+    from fetchaller.food._base import log as food_log
+
+    food_log("stopandshop product: failed\nhttps://user:pw@example.com/private?token=secret-value")
+    logged = capsys.readouterr().err
+    assert logged.count("\n") == 1 and "food: stopandshop product" in logged
+    assert "pw@" not in logged and "secret-value" not in logged and "private" not in logged
+    root = Path(food.__file__).parent
+    printing = [str(p.relative_to(root)) for p in root.rglob("*.py") if p.name != "_base.py" and "print(" in p.read_text()]
+    assert printing == []  # a module's own print skips the redaction (food/sites/ahold.py's did)

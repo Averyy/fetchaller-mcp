@@ -7,12 +7,17 @@ import re
 from bs4 import BeautifulSoup
 from markdownify import markdownify
 
-from ..jobfilter import counts_line
+from ..jobfilter import bounded, counts_line
 from ..security.xss import is_safe_markdown_link
 
 _MARKDOWN_ESCAPE = str.maketrans({ch: "\\" + ch for ch in "\\`*_[]()#<>|"})
 _BLANK_LINE_COLLAPSE_RE = re.compile(r"\n{3,}")
+# Output budgets, not data bounds: a value over one is cut on a word and says
+# so (`jobfilter.bounded`). A posting's facts are bounded by the page's own
+# labels and its facts-block rule, so their budget is only a guard against a
+# page whose rule is missing, when the last fact absorbs the posting copy.
 _MAX_FIELD_CHARS = 400
+_MAX_DETAIL_CHARS = 2000
 _MAX_BODY_CHARS = 20000
 
 # Where the posting's copy stops. Its start is decided in ``api.split_job_page``
@@ -37,12 +42,13 @@ _DETAIL_ORDER = (
 )
 
 
-def _clean(value, limit: int = _MAX_FIELD_CHARS) -> str:
+def _clean(value, limit: int | None = _MAX_FIELD_CHARS) -> str:
     if isinstance(value, (list, tuple)):
         parts = [_clean(v, limit) for v in value]
         return " · ".join(p for p in parts if p)
     text = " ".join(str(value or "").split())
-    return text[:limit].translate(_MARKDOWN_ESCAPE)
+    kept, marker = bounded(text, limit)
+    return kept.translate(_MARKDOWN_ESCAPE) + marker
 
 
 def _html_to_markdown(html: str) -> str:
@@ -71,7 +77,8 @@ def job_body_markdown(body_html: str) -> str:
     end = _BODY_END_RE.search(body_html)
     if end:
         body_html = body_html[: end.start()]
-    return _html_to_markdown(body_html)[:_MAX_BODY_CHARS]
+    kept, marker = bounded(_html_to_markdown(body_html), _MAX_BODY_CHARS)
+    return kept + marker
 
 
 def render_search_results(
@@ -160,15 +167,16 @@ def render_job(job: dict) -> str:
     # A filled or closed competition still reports "Posting status: Open", so
     # the competition block goes first and unmissably. Rendering the status
     # field alone would present a finished recruitment as a live opening.
+    # Whole: parse_job bounds it by the page's own status block.
     status = job.get("competition_status") or ""
     if status:
-        lines.extend([f"> **Competition status:** {_clean(status, 300)}", ""])
+        lines.extend([f"> **Competition status:** {_clean(status, None)}", ""])
 
     fields = job.get("fields") or {}
     for label in _DETAIL_ORDER:
         value = fields.get(label)
         if value:
-            lines.append(f"- **{label}:** {_clean(value)}")
+            lines.append(f"- **{label}:** {_clean(value, _MAX_DETAIL_CHARS)}")
     lines.append(f"- **URL:** {job.get('url', '')}")
 
     body = job_body_markdown(job.get("body_html") or "")

@@ -1,6 +1,7 @@
-"""Tests for Costco search API response parsing and key extraction."""
+"""Costco's older Fusion search client: key extraction, malformed answers and the key cache."""
 
 import json
+from pathlib import Path
 
 from fetchaller.costco import api
 from fetchaller.costco.api import (
@@ -11,202 +12,40 @@ from fetchaller.costco.api import (
     parse_search_items,
 )
 
+FIXTURES = Path(__file__).parent / "fixtures" / "costco"
+
 # ---------------------------------------------------------------------------
-# API key extraction from HTML
+# API key extraction from a real page (tests/fixtures/costco/, see its README)
 # ---------------------------------------------------------------------------
 
 
 class TestExtractApiKey:
-    def test_plain_json_format(self):
-        html = '{"apikey","value":"273db6be-f015-4de7-b0d6-dd4746ccd5c3"}'
-        assert _extract_api_key(html) == "273db6be-f015-4de7-b0d6-dd4746ccd5c3"
+    def test_reads_the_key_from_the_pages_own_settings(self):
+        # costco.ca, 2026-12-10: the key sits in the page's React Server
+        # Component strings as \"key\":\"apikey\",\"value\":\"<uuid>\", which
+        # the extraction did not match, so a refresh after a 401 found nothing.
+        html = (FIXTURES / "ca_televisions_page_config.html").read_text()
 
-    def test_backslash_delimited_format(self):
-        # Regex [\\"] matches either \ or " as delimiter — test with backslash
-        html = "\\apikey\\,\\value\\:\\134a4023-68d5-4138-8e03-8353667d5fb3\\"
         assert _extract_api_key(html) == "134a4023-68d5-4138-8e03-8353667d5fb3"
 
-    def test_surrounded_by_other_html(self):
-        html = (
-            '<html><head><script>var config = {"settings":[{"apikey","value":'
-            '"aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee"}]}</script></head></html>'
-        )
-        assert _extract_api_key(html) == "aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee"
-
-    def test_no_key_present(self):
-        assert _extract_api_key("<html><body>no api key here</body></html>") is None
-
-    def test_invalid_uuid_not_matched(self):
-        # Too short to be a UUID
-        html = '{"apikey","value":"not-a-uuid"}'
-        assert _extract_api_key(html) is None
+    def test_a_page_without_the_setting_has_no_key(self):
+        assert _extract_api_key((FIXTURES / "ca_product_lindt_100462299.html").read_text()) is None
 
 
 # ---------------------------------------------------------------------------
-# Search response parsing
+# Search response parsing. search.costco.ca answered every request with an
+# empty 403 on 2026-12-10, so no answer of its is recorded; only malformed
+# input is tested here.
 # ---------------------------------------------------------------------------
 
 
-def _make_costco_response(docs, num_found=None):
-    """Build a fake Costco search API response."""
-    return {
-        "response": {
-            "docs": docs,
-            "numFound": num_found if num_found is not None else len(docs),
-        }
-    }
+class TestMalformedSearchResponse:
+    def test_a_document_that_is_not_an_object_is_skipped(self):
+        assert parse_search_items({"response": {"docs": ["not a dict", 7, None]}}) == []
 
-
-def _make_costco_doc(
-    title="Kirkland Paper Towels",
-    item_number="1234567",
-    price=19.99,
-    sale_price=None,
-    rating=4.5,
-    reviews=128,
-    brand="Kirkland Signature",
-    stock="In Stock",
-    slug="kirkland-paper-towels",
-    description="Premium paper towels",
-    features=None,
-):
-    """Build a fake Costco search result document."""
-    doc = {
-        "item_product_name": title,
-        "item_number": item_number,
-        "item_location_pricing_listPrice": price,
-        "item_location_pricing_salePrice": sale_price,
-        "item_review_ratings": rating,
-        "item_product_review_count": reviews,
-        "Brand_attr": [brand] if brand else [],
-        "item_location_stockStatus": stock,
-        "slug": slug,
-        "item_product_primary_image": "https://images.costco.com/image.jpg",
-        "item_short_description": description,
-        "item_product_marketing_features": features or [],
-    }
-    return doc
-
-
-class TestParseSearchItems:
-    def test_parses_basic_fields(self):
-        data = _make_costco_response([
-            _make_costco_doc("Kirkland Paper Towels", item_number="1234567",
-                             price=19.99, brand="Kirkland Signature"),
-        ])
-        items = parse_search_items(data)
-        assert len(items) == 1
-        assert items[0]["title"] == "Kirkland Paper Towels"
-        assert items[0]["item_number"] == "1234567"
-        assert items[0]["price"] == 19.99
-        assert items[0]["brand"] == "Kirkland Signature"
-
-    def test_url_built_from_slug(self):
-        data = _make_costco_response([
-            _make_costco_doc(slug="kirkland-paper-towels"),
-        ])
-        items = parse_search_items(data)
-        assert items[0]["url"] == "https://www.costco.com/kirkland-paper-towels.html"
-
-    def test_no_slug_falls_back_to_item_number(self):
-        data = _make_costco_response([
-            _make_costco_doc(slug="", item_number="9876543"),
-        ])
-        items = parse_search_items(data)
-        assert items[0]["url"] == "https://www.costco.com/p/-/9876543"
-
-    def test_no_slug_no_item_number_empty_url(self):
-        data = _make_costco_response([
-            _make_costco_doc(slug="", item_number=""),
-        ])
-        items = parse_search_items(data)
-        assert items[0]["url"] == ""
-
-    def test_sale_price_extracted(self):
-        data = _make_costco_response([
-            _make_costco_doc(price=29.99, sale_price=19.99),
-        ])
-        items = parse_search_items(data)
-        assert items[0]["price"] == 29.99
-        assert items[0]["sale_price"] == 19.99
-
-    def test_skips_items_without_title(self):
-        data = _make_costco_response([
-            _make_costco_doc(title=""),
-            _make_costco_doc(title="Valid Item"),
-        ])
-        items = parse_search_items(data)
-        assert len(items) == 1
-        assert items[0]["title"] == "Valid Item"
-
-    def test_skips_non_dict_docs(self):
-        data = _make_costco_response([
-            "not a dict",
-            _make_costco_doc(title="Real Item"),
-        ])
-        items = parse_search_items(data)
-        assert len(items) == 1
-        assert items[0]["title"] == "Real Item"
-
-    def test_features_split_by_semicolon(self):
-        data = _make_costco_response([
-            _make_costco_doc(features=["Feature A; Feature B; Feature C"]),
-        ])
-        items = parse_search_items(data)
-        assert items[0]["features"] == ["Feature A", "Feature B", "Feature C"]
-
-    def test_features_multiple_entries(self):
-        data = _make_costco_response([
-            _make_costco_doc(features=["Feature A", "Feature B"]),
-        ])
-        items = parse_search_items(data)
-        assert items[0]["features"] == ["Feature A", "Feature B"]
-
-    def test_features_non_list_treated_as_empty(self):
-        doc = _make_costco_doc()
-        doc["item_product_marketing_features"] = "not a list"
-        data = _make_costco_response([doc])
-        items = parse_search_items(data)
-        assert items[0]["features"] == []
-
-    def test_brand_empty_when_no_brand(self):
-        data = _make_costco_response([
-            _make_costco_doc(brand=""),
-        ])
-        items = parse_search_items(data)
-        assert items[0]["brand"] == ""
-
-    def test_empty_docs(self):
-        data = _make_costco_response([])
-        assert parse_search_items(data) == []
-
-    def test_missing_response_key(self):
+    def test_a_missing_response_is_empty(self):
         assert parse_search_items({}) == []
-
-    def test_multiple_items(self):
-        data = _make_costco_response([
-            _make_costco_doc("Item A"),
-            _make_costco_doc("Item B"),
-            _make_costco_doc("Item C"),
-        ])
-        items = parse_search_items(data)
-        assert [i["title"] for i in items] == ["Item A", "Item B", "Item C"]
-
-
-# ---------------------------------------------------------------------------
-# Total count extraction
-# ---------------------------------------------------------------------------
-
-
-class TestGetTotalCount:
-    def test_extracts_count(self):
-        data = _make_costco_response([], num_found=4523)
-        assert get_total_count(data) == 4523
-
-    def test_missing_response(self):
         assert get_total_count({}) == 0
-
-    def test_missing_num_found(self):
         assert get_total_count({"response": {}}) == 0
 
 

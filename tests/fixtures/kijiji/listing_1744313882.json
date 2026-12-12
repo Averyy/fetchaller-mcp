@@ -1,0 +1,249 @@
+{
+ "data": {
+  "listing": {
+   "id": "1744313882",
+   "title": "2025 CHEVROLET SILVERADO 1500 LT – CREW CAB 4X45.3L V8",
+   "description": "2025 CHEVROLET SILVERADO 1500 LT – CREW CAB 4X4\r\n\r\n5.3L V8 | 10-SPEED AUTOMATIC | 48,376 KM\r\n\r\n• 5.3L V8 Engine\r\n• 10-Speed Automatic Transmission\r\n• 4x4\r\n• Crew Cab\r\n• 5.8' Short Box\r\n• LT Package\r\n• 12.3\" Touchscreen Display\r\n• Heated Front Seats\r\n• Black Interior\r\n• Summit White Exterior\r\n\r\nFACTORY WARRANTY UNTIL 2028 OR 60,000 KM\r\n\r\n• Former Daily Rental\r\n• Previous Insurance Write-Off – Repaired\r\n• Clean Title – No Brand\r\n• Sold Certified With Safety\r\n• Vehicle History Available Upon Request\r\n\r\nS&S AUTO PARTS\r\nCumberland, ON\r\n613-833-2504",
+   "activationDate": "2026-10-03T13:55:57.000Z",
+   "imageUrls": [
+    "https://media.kijiji.ca/api/v1/ca-prod-fsbo-ads/images/5b/5b054820-559a-471e-9757-5432535bd86c?rule=kijijica-640-webp",
+    "https://media.kijiji.ca/api/v1/ca-prod-fsbo-ads/images/bc/bc5ea164-84a8-422f-9485-b1fc68476640?rule=kijijica-640-webp",
+    "https://media.kijiji.ca/api/v1/ca-prod-fsbo-ads/images/5b/5b336d90-3b11-4ec7-9703-3015d99ab4f7?rule=kijijica-640-webp",
+    "https://media.kijiji.ca/api/v1/ca-prod-fsbo-ads/images/b4/b4f938c0-9fe6-4cb6-aacb-1a6db151ee7a?rule=kijijica-640-webp",
+    "https://media.kijiji.ca/api/v1/ca-prod-fsbo-ads/images/18/18d5db41-6614-495f-b28f-c6d77c862b78?rule=kijijica-640-webp",
+    "https://media.kijiji.ca/api/v1/ca-prod-fsbo-ads/images/06/06e36049-4908-4e99-af84-85d5d0f71992?rule=kijijica-640-webp",
+    "https://media.kijiji.ca/api/v1/ca-prod-fsbo-ads/images/0f/0f467345-5080-437e-946d-3e901ef2482e?rule=kijijica-640-webp",
+    "https://media.kijiji.ca/api/v1/ca-prod-fsbo-ads/images/be/bea5e607-edd4-419a-8522-68dbd244f4a1?rule=kijijica-640-webp",
+    "https://media.kijiji.ca/api/v1/ca-prod-fsbo-ads/images/a8/a867669a-bb72-4fcf-83f3-7d764fae0cf6?rule=kijijica-640-webp",
+    "https://media.kijiji.ca/api/v1/ca-prod-fsbo-ads/images/22/2211eaad-291c-4bad-815d-35b0814d334c?rule=kijijica-640-webp"
+   ],
+   "url": "https://www.kijiji.ca/v-cars-trucks/ottawa/2025-chevrolet-silverado-1500-lt-crew-cab-4x45-3l-v8/1744313882",
+   "categoryId": 174,
+   "price": {
+    "type": "FIXED",
+    "amount": 3989900,
+    "currency": "CAD",
+    "originalAmount": null,
+    "msrp": null
+   },
+   "location": {
+    "name": "Ottawa",
+    "address": "1490 Dunning Road, Cumberland, ON"
+   },
+   "posterInfo": {
+    "posterId": "1026146708",
+    "sellerType": "FSBO",
+    "verified": false
+   },
+   "attributes": {
+    "all": [
+     {
+      "canonicalName": "vehicletype",
+      "canonicalValues": [
+       "used"
+      ],
+      "name": "Condition",
+      "values": [
+       "Used"
+      ]
+     },
+     {
+      "canonicalName": "bluetooth",
+      "canonicalValues": [
+       "1"
+      ],
+      "name": "Bluetooth",
+      "values": [
+       "Yes"
+      ]
+     },
+     {
+      "canonicalName": "forsaleby",
+      "canonicalValues": [
+       "ownr"
+      ],
+      "name": "For Sale By",
+      "values": [
+       "Owner"
+      ]
+     },
+     {
+      "canonicalName": "noofdoors",
+      "canonicalValues": [
+       "4"
+      ],
+      "name": "Doors",
+      "values": [
+       "4"
+      ]
+     },
+     {
+      "canonicalName": "cruisecontrol",
+      "canonicalValues": [
+       "1"
+      ],
+      "name": "Cruise control",
+      "values": [
+       "Yes"
+      ]
+     },
+     {
+      "canonicalName": "carmake",
+      "canonicalValues": [
+       "chevrolet"
+      ],
+      "name": "Make",
+      "values": [
+       "Chevrolet"
+      ]
+     },
+     {
+      "canonicalName": "carcolor",
+      "canonicalValues": [
+       "white"
+      ],
+      "name": "Colour",
+      "values": [
+       "White"
+      ]
+     },
+     {
+      "canonicalName": "carmileageinkms",
+      "canonicalValues": [],
+      "name": "Kilometers",
+      "values": [
+       "48376"
+      ]
+     },
+     {
+      "canonicalName": "drivetrain",
+      "canonicalValues": [
+       "4x4"
+      ],
+      "name": "Drivetrain",
+      "values": [
+       "4 x 4"
+      ]
+     },
+     {
+      "canonicalName": "cartrim",
+      "canonicalValues": [],
+      "name": "Trim",
+      "values": [
+       "LT"
+      ]
+     },
+     {
+      "canonicalName": "airconditioning",
+      "canonicalValues": [
+       "1"
+      ],
+      "name": "Air conditioning",
+      "values": [
+       "Yes"
+      ]
+     },
+     {
+      "canonicalName": "alloywheels",
+      "canonicalValues": [
+       "1"
+      ],
+      "name": "Alloy wheels",
+      "values": [
+       "Yes"
+      ]
+     },
+     {
+      "canonicalName": "carmodel",
+      "canonicalValues": [
+       "slvrd1500"
+      ],
+      "name": "Model",
+      "values": [
+       "Silverado 1500"
+      ]
+     },
+     {
+      "canonicalName": "cartransmission",
+      "canonicalValues": [
+       "2"
+      ],
+      "name": "Transmission",
+      "values": [
+       "Automatic"
+      ]
+     },
+     {
+      "canonicalName": "carbodytype",
+      "canonicalValues": [
+       "pickuptruck"
+      ],
+      "name": "Body Type",
+      "values": [
+       "Pickup Truck"
+      ]
+     },
+     {
+      "canonicalName": "navsystem",
+      "canonicalValues": [
+       "1"
+      ],
+      "name": "Navigation system",
+      "values": [
+       "Yes"
+      ]
+     },
+     {
+      "canonicalName": "pushbuttonstart",
+      "canonicalValues": [
+       "1"
+      ],
+      "name": "Push button start",
+      "values": [
+       "Yes"
+      ]
+     },
+     {
+      "canonicalName": "carfueltype",
+      "canonicalValues": [
+       "gas"
+      ],
+      "name": "Fuel Type",
+      "values": [
+       "Gas"
+      ]
+     },
+     {
+      "canonicalName": "caryear",
+      "canonicalValues": [],
+      "name": "Year",
+      "values": [
+       "2025"
+      ]
+     },
+     {
+      "canonicalName": "noofseats",
+      "canonicalValues": [
+       "5"
+      ],
+      "name": "Seats",
+      "values": [
+       "5"
+      ]
+     },
+     {
+      "canonicalName": "vin",
+      "canonicalValues": [],
+      "name": "VIN",
+      "values": [
+       "2GCUKDED7S1122697"
+      ]
+     }
+    ]
+   },
+   "metrics": {
+    "views": 935
+   }
+  }
+ }
+}

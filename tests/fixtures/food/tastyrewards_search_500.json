@@ -1,0 +1,7 @@
+{
+ "request": "GET https://www.tastyrewards.com/en-ca/search?search_api_fulltext=doritos",
+ "recorded": "2026-12-09",
+ "status": 500,
+ "headers": {},
+ "body": "The website encountered an unexpected error. Try again later."
+}

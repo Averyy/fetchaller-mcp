@@ -1,0 +1,2 @@
+dd_device_id=dx_scrubbed; Max-Age=31536000; Domain=.shop.dollarama.com; Path=/; Expires=Fri, 10 Dec 2027 04:40:17 GMT; Secure; SameSite=None
+dd_session_id=sx_scrubbed; Max-Age=1800; Domain=.shop.dollarama.com; Path=/; Expires=Thu, 10 Dec 2026 05:10:17 GMT; Secure; SameSite=None

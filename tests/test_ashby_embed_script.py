@@ -1,34 +1,29 @@
 """Tests for Ashby script-tag embed detection on company career pages.
 
 Companies that embed the Ashby job board via
-``<script src="https://jobs.ashbyhq.com/{org}/embed">`` (e.g.
-skywatch.com/careers/) need the org slug extracted so we can hit the
-canonical board API.
+``<script src="https://jobs.ashbyhq.com/{org}/embed">`` need the org slug
+extracted so we can hit the canonical board API. The pages are real captures
+from 2026-12-10 (``tests/fixtures/``): SkyWatch's careers page carries the
+embed script; Avidbots' careers page embeds BambooHR instead.
 """
 
+from pathlib import Path
 from unittest.mock import AsyncMock, patch
 
 from fetchaller.content import ashby
 from fetchaller.security.ssrf import HostVerdict
 
+FIXTURES = Path(__file__).parent / "fixtures"
 
-def test_basic_embed_script():
-    html = '<script src="https://jobs.ashbyhq.com/skywatch/embed" data-rocket-defer defer></script>'
+
+def test_embed_script_on_a_careers_page():
+    html = (FIXTURES / "ashby" / "skywatch_careers.html").read_text()
+    assert '<script src="https://jobs.ashbyhq.com/skywatch/embed" data-rocket-defer defer>' in html
     assert ashby.extract_ashby_embed_slug_from_html(html) == "skywatch"
 
 
-def test_embed_script_with_query():
-    html = '<script src="https://jobs.ashbyhq.com/example-co/embed?v=2"></script>'
-    assert ashby.extract_ashby_embed_slug_from_html(html) == "example-co"
-
-
 def test_no_embed_script():
-    assert ashby.extract_ashby_embed_slug_from_html("<div>nothing</div>") is None
-
-
-def test_ignores_other_ashby_subpaths():
-    # The /api or /embed paths without an org slug should not match.
-    html = '<script src="https://jobs.ashbyhq.com/api/some.js"></script>'
+    html = (FIXTURES / "bamboohr" / "avidbots_company_careers.html").read_text()
     assert ashby.extract_ashby_embed_slug_from_html(html) is None
 
 

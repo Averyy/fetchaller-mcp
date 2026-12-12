@@ -181,8 +181,12 @@ _NOT_DEPLOYED_RE = re.compile(
     r"(?:^|\n).*?(?:isn['\u2019]t deployed|is not deployed) by any Inference Provider.*?(?:\n|$)"
 )
 
-# Base model derivative counts: "953 models" / "401 models" links
-_DERIVATIVE_MODELS_RE = re.compile(r"\n?\[?\d+\s+models?\]?\(?[^\)]*\)?\n?")
+# Base model derivative counts: "[953 models](...)" links, or a count alone on its line. Never across
+# lines: the link parts were once optional, so "the Phi-2 model is best suited..." in a card's own text
+# matched and the cut ran on to the next ")", deleting prompt formats and sample code (2026-12-10).
+_DERIVATIVE_MODELS_RE = re.compile(
+    r"\n?\[\d[\d,]*\s+models?\]\([^)\n]*\)\n?|(?:^|\n)\d[\d,]*\s+models?(?=\n|$)"
+)
 
 # "Files info" line
 _FILES_INFO_RE = re.compile(r"(?:^|\n)Files info(?:\n|$)")

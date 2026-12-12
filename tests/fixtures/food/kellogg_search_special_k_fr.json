@@ -1,0 +1,2356 @@
+{
+ "meta": {
+  "uuid": "01a25e9e-9288-3ca3-0d17-a8b14fa3f0af",
+  "errors": []
+ },
+ "response": {
+  "businessId": 4189273,
+  "queryId": "01a25e9e-9297-ea32-eb98-58469d2ae8e3",
+  "resultsCount": 46,
+  "results": [
+   {
+    "data": {
+     "c_SEOName": "boissons-matin-frapp-special-k-de-kellogg-saveur-de-fraises-product",
+     "c_gTINs": [
+      {
+       "brandName": "Kellogg's",
+       "culledDate": "2024-06-18",
+       "gTIN": "00038000000416",
+       "name": "Kellogg's Special K Protein Liquids Strawberry 10fl oz",
+       "netWeight": "10.97 oz",
+       "smartLabelComplete": "SmartLabelv2",
+       "targetMarket": [
+        "US"
+       ]
+      }
+     ],
+     "c_locale": "fr_CA",
+     "c_webProductFullName": "Protéines Matin frappé Special K* de Kellogg - Saveur de fraises",
+     "c_webProductName": "Protéines Matin frappé Special K* de Kellogg - Saveur de fraises",
+     "id": "Product_4821887",
+     "name": "Protéines Matin frappé Special K* de Kellogg - Saveur de fraises",
+     "type": "ce_cerealProduct"
+    }
+   },
+   {
+    "data": {
+     "c_SEOName": "c-r-ales-special-k-originales-product",
+     "c_consumerBrandIDs": [
+      "Special K®",
+      "Special K"
+     ],
+     "c_gTINs": [
+      {
+       "brandName": "KELLOGG",
+       "culledDate": "2020-12-02",
+       "gTIN": "00064100218864",
+       "name": "KELLOGG SPECIAL K CEREAL ORIGINAL 20G",
+       "netContent": "20 g",
+       "netWeight": "20 g",
+       "smartLabelComplete": "SmartLabelv2",
+       "targetMarket": [
+        "CA"
+       ]
+      },
+      {
+       "brandName": "KELLOGG",
+       "culledDate": "2024-06-10",
+       "gTIN": "00064100106215",
+       "name": "KELLOGG SPECIAL K CEREAL ORIGINAL 435G",
+       "netContent": "435 g",
+       "netWeight": "435 g",
+       "smartLabelComplete": "No",
+       "targetMarket": [
+        "CA"
+       ]
+      },
+      {
+       "brandName": "KELLOGG",
+       "culledDate": "2014-02-24",
+       "gTIN": "00064100143180",
+       "name": "KELLOGG SPECIAL K CEREAL ORIGINAL 545G",
+       "netContent": "545 g",
+       "netWeight": "545 g",
+       "smartLabelComplete": "No",
+       "targetMarket": [
+        "CA"
+       ]
+      },
+      {
+       "brandName": "KELLOGG'S",
+       "culledDate": "2016-02-08",
+       "gTIN": "00041192103674",
+       "name": "Kellogg's Special K Cereal Original 12oz",
+       "netContent": "12 oz",
+       "netWeight": "12 oz",
+       "smartLabelComplete": "No",
+       "targetMarket": [
+        "US"
+       ]
+      },
+      {
+       "brandName": "KELLOGG",
+       "gTIN": "00059724101388",
+       "name": "KELLOGG SPECIAL K CEREAL ORIGINAL 345G",
+       "netContent": "345 g",
+       "netWeight": "345 g",
+       "smartLabelComplete": "SmartLabelv2",
+       "targetMarket": [
+        "CA"
+       ]
+      },
+      {
+       "brandName": "KELLOGG",
+       "gTIN": "00059724101746",
+       "name": "KELLOGG SPECIAL K CEREAL ORIGINAL 485G",
+       "netContent": "485 g",
+       "netWeight": "485 g",
+       "smartLabelComplete": "SmartLabelv2",
+       "targetMarket": [
+        "CA"
+       ]
+      },
+      {
+       "brandName": "KELLOGG'S",
+       "gTIN": "00038000016219",
+       "name": "Kellogg's Special K Cereal 18oz",
+       "netContent": "18 oz",
+       "netWeight": "18 oz",
+       "smartLabelComplete": "SmartLabelv2",
+       "targetMarket": [
+        "US"
+       ]
+      },
+      {
+       "brandName": "Kellogg's",
+       "gTIN": "00038000992001",
+       "name": "Kellogg's Special K Cereal 38oz",
+       "netContent": "38 oz",
+       "netWeight": "38 oz",
+       "smartLabelComplete": "SmartLabelv2",
+       "targetMarket": [
+        "US"
+       ]
+      },
+      {
+       "brandName": "KELLOGG'S",
+       "gTIN": "00038000016615",
+       "name": "Kellogg's Special K Cereal .62oz",
+       "netContent": ".62 oz",
+       "netWeight": ".625 oz",
+       "smartLabelComplete": "SmartLabelv2",
+       "targetMarket": [
+        "US"
+       ]
+      },
+      {
+       "brandName": "Kellogg's",
+       "gTIN": "00038000016110",
+       "name": "Kellogg's Special K Cereal 12oz",
+       "netContent": "12 oz",
+       "netWeight": "12 oz",
+       "smartLabelComplete": "No",
+       "targetMarket": [
+        "US"
+       ]
+      },
+      {
+       "brandName": "KELLOGG'S",
+       "gTIN": "00038000635502",
+       "name": "Kellogg's Special K Cereal 1.25oz",
+       "netContent": "1.25 oz",
+       "netWeight": "1.251 oz",
+       "smartLabelComplete": "SmartLabelv2",
+       "targetMarket": [
+        "US"
+       ]
+      },
+      {
+       "brandName": "KELLOGG'S",
+       "gTIN": "00038000269851",
+       "name": "Kellogg's Special K Cereal 9.6oz",
+       "netContent": "9.6 oz",
+       "netWeight": "9.6 oz",
+       "smartLabelComplete": "SmartLabelv2",
+       "targetMarket": [
+        "US"
+       ]
+      },
+      {
+       "brandName": "KELLOGG'S",
+       "gTIN": "00038000219696",
+       "name": "Kellogg's Special K Cereal Original 4.86oz",
+       "netContent": ".81 oz",
+       "netWeight": ".81 oz",
+       "smartLabelComplete": "No",
+       "targetMarket": [
+        "US"
+       ]
+      },
+      {
+       "gTIN": "00064100780170",
+       "name": "KELLOGG SPECIAL K CEREAL 405G",
+       "netContent": "405 g",
+       "netWeight": "404.604 g",
+       "smartLabelComplete": "No",
+       "targetMarket": [
+        "CA"
+       ]
+      }
+     ],
+     "c_locale": "fr_CA",
+     "c_primaryImage": "https://s7d9.scene7.com/is/image/wkkellogg/00059724101388_A1L1_fr",
+     "c_webProductFullName": "Céréales Special K® Original",
+     "c_webProductName": "Céréales Special K® Original",
+     "id": "Product_4508711",
+     "name": "SPECIAL K CEREAL ORIGINAL",
+     "type": "ce_cerealProduct"
+    }
+   },
+   {
+    "data": {
+     "c_SEOName": "c-r-ales-special-k-saveur-fruits-et-yogourt-product",
+     "c_consumerBrandIDs": [
+      "Special K®",
+      "Special K™",
+      "Kellogg's® Special K®",
+      "Special K"
+     ],
+     "c_gTINs": [
+      {
+       "brandName": "Kellogg's",
+       "culledDate": "2022-12-16",
+       "gTIN": "00038000482441",
+       "name": "Kellogg's Special K Cereal Fruit & Yogurt 2.7oz",
+       "netContent": "2.7 oz",
+       "netWeight": "2.7 oz",
+       "smartLabelComplete": "SmartLabelv2",
+       "targetMarket": [
+        "US"
+       ]
+      },
+      {
+       "brandName": "KELLOGG",
+       "culledDate": "2023-04-20",
+       "gTIN": "00064100351349",
+       "name": "KELLOGG SPECIAL K CEREAL FRUIT & YOGURT 360G",
+       "netContent": "360 g",
+       "netWeight": "360 g",
+       "smartLabelComplete": "SmartLabelv2",
+       "targetMarket": [
+        "CA"
+       ]
+      },
+      {
+       "brandName": "KELLOGG'S",
+       "culledDate": "2024-06-10",
+       "gTIN": "00038000143656",
+       "name": "Kellogg's Special K Cereal Fruit & Yogurt 19.1oz",
+       "netContent": "19.1 oz",
+       "netWeight": "19.1 oz",
+       "smartLabelComplete": "No",
+       "targetMarket": [
+        "US"
+       ]
+      },
+      {
+       "brandName": "Kellogg's",
+       "culledDate": "2025-03-19",
+       "gTIN": "00038000267970",
+       "name": "Kellogg's Special K Cereal Fruit & Yogurt 22oz",
+       "netContent": "22 oz",
+       "netWeight": "22 oz",
+       "smartLabelComplete": "No",
+       "targetMarket": [
+        "US"
+       ]
+      },
+      {
+       "brandName": "KELLOGG'S",
+       "gTIN": "00038000200458",
+       "name": "Kellogg's Special K Cereal Fruit & Yogurt 13oz",
+       "netContent": "13 oz",
+       "netWeight": "13 oz",
+       "smartLabelComplete": "No",
+       "targetMarket": [
+        "US"
+       ]
+      },
+      {
+       "brandName": "Kellogg's",
+       "gTIN": "00038000278051",
+       "name": "Kellogg's Special K Cereal Fruit & Yogurt 37oz",
+       "netContent": "37 oz",
+       "netWeight": "37 oz",
+       "smartLabelComplete": "SmartLabelv2",
+       "targetMarket": [
+        "US"
+       ]
+      },
+      {
+       "brandName": "KELLOGG'S",
+       "gTIN": "00041192103346",
+       "name": "Kellogg's Special K Cereal Fruit & Yogurt 24.3oz",
+       "netContent": "24.3 oz",
+       "netWeight": "24.3 oz",
+       "smartLabelComplete": "No",
+       "targetMarket": [
+        "US"
+       ]
+      },
+      {
+       "brandName": "KELLOGG'S",
+       "gTIN": "00041192103308",
+       "name": "Kellogg's Special K Cereal Fruit & Yogurt 22oz",
+       "netContent": "22 oz",
+       "netWeight": "22 oz",
+       "smartLabelComplete": "No",
+       "targetMarket": [
+        "US"
+       ]
+      },
+      {
+       "brandName": "KELLOGG'S",
+       "gTIN": "00041192102493",
+       "name": "Kellogg's Special K Cereal Fruit & Yogurt 17.9oz",
+       "netContent": "17.9 oz",
+       "netWeight": "17.9 oz",
+       "smartLabelComplete": "SmartLabelv2",
+       "targetMarket": [
+        "US"
+       ]
+      },
+      {
+       "brandName": "KELLOGG'S",
+       "gTIN": "00041192102172",
+       "name": "Kellogg's Special K Cereal Fruit & Yogurt 12.6oz",
+       "netContent": "12.6 oz",
+       "netWeight": "12.6 oz",
+       "smartLabelComplete": "SmartLabelv2",
+       "targetMarket": [
+        "US"
+       ]
+      },
+      {
+       "brandName": "KELLOGG'S",
+       "gTIN": "00041192103636",
+       "name": "Kellogg's Special K Cereal Fruit & Yogurt 17.1oz",
+       "netContent": "17.1 oz",
+       "netWeight": "17.1 oz",
+       "smartLabelComplete": "SmartLabelv2",
+       "targetMarket": [
+        "US"
+       ]
+      },
+      {
+       "brandName": "KELLOGG'S",
+       "gTIN": "00041192105234",
+       "name": "Kellogg's Special K Cereal Fruit & Yogurt 11.3oz",
+       "netContent": "11.3 oz",
+       "netWeight": "11.3 oz",
+       "smartLabelComplete": "SmartLabelv2",
+       "targetMarket": [
+        "US"
+       ]
+      }
+     ],
+     "c_locale": "fr_CA",
+     "c_primaryImage": "https://s7d9.scene7.com/is/image/wkkellogg/prod_img-4508703_cafr",
+     "c_webProductFullName": "Céréales Special K® Saveur Fruits et Yogourt",
+     "c_webProductName": "Céréales Special K® Saveur Fruits et Yogourt",
+     "id": "Product_4508703",
+     "name": "SPECIAL K CEREAL FRUIT & YOGURT",
+     "type": "ce_cerealProduct"
+    }
+   },
+   {
+    "data": {
+     "c_SEOName": "special-k-nourish-noix-de-coco-canneberges-et-amandes-product",
+     "c_gTINs": [
+      {
+       "gTIN": "00064100113657",
+       "name": "KELLOGG SPECIAL K CEREAL COCONUT CRANBERRIES & ALMONDS 396G",
+       "netWeight": "396 g",
+       "smartLabelComplete": "No",
+       "targetMarket": [
+        "CA"
+       ]
+      }
+     ],
+     "c_locale": "fr_CA",
+     "c_webProductFullName": "Céréales Special K Fruits et Noix* Noix De Coco, canneberges et amandes",
+     "c_webProductName": "Céréales Special K Fruits et Noix* Noix De Coco, canneberges et amandes",
+     "id": "Product_4598587",
+     "name": "Céréales Special K Fruits et Noix* Noix De Coco, canneberges et amandes",
+     "type": "ce_cerealProduct"
+    }
+   },
+   {
+    "data": {
+     "c_SEOName": "c-r-ales-special-k-vanille-et-amandes-product",
+     "c_consumerBrandIDs": [
+      "Special K®",
+      "Special K™",
+      "Kellogg's® Special K®",
+      "Special K"
+     ],
+     "c_gTINs": [
+      {
+       "brandName": "KELLOGG",
+       "culledDate": "2025-03-19",
+       "gTIN": "00064100142527",
+       "name": "KELLOGG SPECIAL K CEREAL VANILLA ALMOND 570G",
+       "netContent": "570 g",
+       "netWeight": "570 g",
+       "smartLabelComplete": "No",
+       "targetMarket": [
+        "CA"
+       ]
+      },
+      {
+       "brandName": "Kellogg's",
+       "culledDate": "2023-06-09",
+       "gTIN": "00038000267994",
+       "name": "Kellogg's Special K Cereal Vanilla Almond 21.7oz",
+       "netContent": "21.7 oz",
+       "netWeight": "21.7 oz",
+       "smartLabelComplete": "No",
+       "targetMarket": [
+        "US"
+       ]
+      },
+      {
+       "brandName": "Kellogg's",
+       "culledDate": "2023-04-06",
+       "gTIN": "00038000224485",
+       "name": "Kellogg's Special K Cereal Vanilla Almond 38.7oz",
+       "netContent": "38.7 oz",
+       "netWeight": "38.7 oz",
+       "smartLabelComplete": "No",
+       "targetMarket": [
+        "US"
+       ]
+      },
+      {
+       "brandName": "KELLOGG'S",
+       "culledDate": "2022-12-16",
+       "gTIN": "00038000143694",
+       "name": "Kellogg's Special K Cereal Vanilla Almond 18.8oz",
+       "netContent": "18.8 oz",
+       "netWeight": "18.8 oz",
+       "smartLabelComplete": "No",
+       "targetMarket": [
+        "US"
+       ]
+      },
+      {
+       "brandName": "KELLOGG'S",
+       "culledDate": "2022-12-16",
+       "gTIN": "00038000200786",
+       "name": "Kellogg's Special K Cereal Vanilla Almond 12.9oz",
+       "netContent": "12.9 oz",
+       "netWeight": "12.901 oz",
+       "smartLabelComplete": "No",
+       "targetMarket": [
+        "US"
+       ]
+      },
+      {
+       "brandName": "KELLOGG",
+       "culledDate": "2017-12-28",
+       "gTIN": "00064100589919",
+       "name": "KELLOGG SPECIAL K CEREAL VANILLA ALMOND 355G",
+       "netContent": "355 g",
+       "netWeight": "355 g",
+       "smartLabelComplete": "SmartLabelv2",
+       "targetMarket": [
+        "CA"
+       ]
+      },
+      {
+       "brandName": "KELLOGG",
+       "culledDate": "2012-08-01",
+       "gTIN": "00064100136557",
+       "name": "KELLOGG SPECIAL K CEREAL VANILLA ALMOND 1200G",
+       "netContent": "1200 g",
+       "netWeight": "1200 g",
+       "smartLabelComplete": "SmartLabelv2",
+       "targetMarket": [
+        "CA"
+       ]
+      },
+      {
+       "brandName": "KELLOGG'S",
+       "gTIN": "00064100238893",
+       "name": "KELLOGG SPECIAL K CEREAL VANILLA ALMOND 765G",
+       "netContent": "765 g",
+       "netWeight": "764.983 g",
+       "smartLabelComplete": "No",
+       "targetMarket": [
+        "CA"
+       ]
+      },
+      {
+       "brandName": "KELLOGG'S",
+       "gTIN": "00064100230965",
+       "name": "KELLOGG SPECIAL K CEREAL VANILLA ALMOND 400G",
+       "netContent": "400 g",
+       "netWeight": "399.841 g",
+       "smartLabelComplete": "No",
+       "targetMarket": [
+        "CA"
+       ]
+      },
+      {
+       "brandName": "KELLOGG'S",
+       "gTIN": "00041192102554",
+       "name": "Kellogg's Special K Cereal Vanilla Almond 17oz",
+       "netContent": "17 oz",
+       "netWeight": "17 oz",
+       "smartLabelComplete": "SmartLabelv2",
+       "targetMarket": [
+        "US"
+       ]
+      },
+      {
+       "brandName": "KELLOGG",
+       "gTIN": "00041192102257",
+       "name": "Kellogg's Special K Cereal Vanilla Almond 12.5oz",
+       "netContent": "12.5 oz",
+       "netWeight": "12.501 oz",
+       "smartLabelComplete": "SmartLabelv2",
+       "targetMarket": [
+        "US"
+       ]
+      },
+      {
+       "gTIN": "00041192103698",
+       "name": "Kellogg's Special K Cereal Vanilla Almond 16.1oz",
+       "netContent": "16.1 oz",
+       "netWeight": "16.1 oz",
+       "smartLabelComplete": "SmartLabelv2",
+       "targetMarket": [
+        "US"
+       ]
+      },
+      {
+       "gTIN": "00059724101708",
+       "name": "KELLOGG SPECIAL K CEREAL VANILLA ALMOND 525G",
+       "netContent": "525 g",
+       "netWeight": "525 g",
+       "smartLabelComplete": "SmartLabelv2",
+       "targetMarket": [
+        "CA"
+       ]
+      }
+     ],
+     "c_locale": "fr_CA",
+     "c_primaryImage": "https://s7d9.scene7.com/is/image/wkkellogg/prod_img-4508716_cafr",
+     "c_webProductFullName": "Céréales Special K® Vanille et amandes",
+     "c_webProductName": "Céréales Special K® Vanille et amandes",
+     "id": "Product_4508716",
+     "name": "SPECIAL K CEREAL VANILLA ALMOND",
+     "type": "ce_cerealProduct"
+    }
+   },
+   {
+    "data": {
+     "c_SEOName": "special-k-cereal-chocolate-almond-product",
+     "c_gTINs": [
+      {
+       "brandName": "KELLOGG",
+       "culledDate": "2024-06-18",
+       "gTIN": "00064100142060",
+       "name": "KELLOGG SPECIAL K CEREAL CHOCOLATE ALMOND 377G",
+       "netWeight": "377 g",
+       "smartLabelComplete": "SmartLabelv2",
+       "targetMarket": [
+        "CA"
+       ]
+      },
+      {
+       "brandName": "Kellogg's",
+       "culledDate": "2024-01-17",
+       "gTIN": "00041192107085",
+       "name": "Kellogg's Special K Cereal Chocolate Almond 15.5oz",
+       "netWeight": "15.5 oz",
+       "smartLabelComplete": "No",
+       "targetMarket": [
+        "US"
+       ]
+      }
+     ],
+     "c_locale": "fr_CA",
+     "c_primaryImage": "https://s7d9.scene7.com/is/image/wkkellogg/prod_img-8523320_spk_choc_almond_fr",
+     "c_webProductFullName": "Céréales Special K* Chocolat et amandes",
+     "c_webProductName": "Céréales Special K* Chocolat et amandes",
+     "id": "Product_4508694",
+     "name": "Céréales Special K* Chocolat et amandes",
+     "type": "ce_cerealProduct"
+    }
+   },
+   {
+    "data": {
+     "c_SEOName": "c-r-ales-special-k-baies-rouges-product",
+     "c_consumerBrandIDs": [
+      "Special K®",
+      "Special K™",
+      "Kellogg's® Special K®",
+      "Special K"
+     ],
+     "c_gTINs": [
+      {
+       "brandName": "Kellogg's",
+       "culledDate": "2025-06-02",
+       "gTIN": "00038000245824",
+       "name": "Kellogg's Special K Cereal 1.2oz",
+       "netContent": "1.2 oz",
+       "netWeight": "1.2 oz",
+       "smartLabelComplete": "No",
+       "targetMarket": [
+        "US"
+       ]
+      },
+      {
+       "brandName": "KELLOGG",
+       "culledDate": "2024-06-10",
+       "gTIN": "00064100779068",
+       "name": "KELLOGG SPECIAL K CEREAL RED BERRIES 320G",
+       "netContent": "320 g",
+       "netWeight": "320 g",
+       "smartLabelComplete": "SmartLabelv2",
+       "targetMarket": [
+        "CA"
+       ]
+      },
+      {
+       "brandName": "Kellogg's",
+       "culledDate": "2014-02-24",
+       "gTIN": "00038000207839",
+       "name": "Kellogg's Special K Cereal Red Berries 43oz",
+       "netContent": "43 oz",
+       "netWeight": "43 oz",
+       "smartLabelComplete": "No",
+       "targetMarket": [
+        "US"
+       ]
+      },
+      {
+       "brandName": "Kellogg's",
+       "culledDate": "2022-12-16",
+       "gTIN": "00038000267932",
+       "name": "Kellogg's Special K Cereal Red Berries 19.5oz",
+       "netContent": "19.5 oz",
+       "netWeight": "19.5 oz",
+       "smartLabelComplete": "No",
+       "targetMarket": [
+        "US"
+       ]
+      },
+      {
+       "brandName": "Kellogg's",
+       "culledDate": "2022-12-16",
+       "gTIN": "00038000209406",
+       "name": "Kellogg's Special K Cereal Red Berries 37oz",
+       "netContent": "37 oz",
+       "netWeight": "37 oz",
+       "smartLabelComplete": "No",
+       "targetMarket": [
+        "US"
+       ]
+      },
+      {
+       "brandName": "Kellogg's",
+       "culledDate": "2025-03-19",
+       "gTIN": "00038000214127",
+       "name": "Kellogg's Special K Cereal Red Berries 38oz",
+       "netContent": "38 oz",
+       "netWeight": "38 oz",
+       "smartLabelComplete": "No",
+       "targetMarket": [
+        "US"
+       ]
+      },
+      {
+       "brandName": "Kellogg's",
+       "gTIN": "00038000124891",
+       "name": "Kellogg's Special K Cereal Red Berries 43oz",
+       "netContent": "43 oz",
+       "netWeight": "43 oz",
+       "smartLabelComplete": "SmartLabelv2",
+       "targetMarket": [
+        "US"
+       ]
+      },
+      {
+       "brandName": "KELLOGG",
+       "gTIN": "00064100079847",
+       "name": "KELLOGG SPECIAL K CEREAL RED BERRIES 700G",
+       "netContent": "700 g",
+       "netWeight": "700 g",
+       "smartLabelComplete": "SmartLabelv2",
+       "targetMarket": [
+        "CA"
+       ]
+      },
+      {
+       "brandName": "KELLOGG'S",
+       "gTIN": "00038000143717",
+       "name": "Kellogg's Special K Cereal Red Berries 16.9oz",
+       "netContent": "16.9 oz",
+       "netWeight": "16.9 oz",
+       "smartLabelComplete": "No",
+       "targetMarket": [
+        "US"
+       ]
+      },
+      {
+       "brandName": "KELLOGG'S",
+       "gTIN": "00038000009174",
+       "name": "Kellogg's Special K Cereal Red Berries 2.5oz",
+       "netContent": "2.5 oz",
+       "netWeight": "2.5 oz",
+       "smartLabelComplete": "SmartLabelv2",
+       "targetMarket": [
+        "US"
+       ]
+      },
+      {
+       "brandName": "KELLOGG'S",
+       "gTIN": "00038000200748",
+       "name": "Kellogg's Special K Cereal Red Berries 11.7oz",
+       "netContent": "11.7 oz",
+       "netWeight": "11.701 oz",
+       "smartLabelComplete": "No",
+       "targetMarket": [
+        "US"
+       ]
+      },
+      {
+       "brandName": "KELLOGG",
+       "gTIN": "00064100146679",
+       "name": "KELLOGG SPECIAL K CEREAL RED BERRIES 480G",
+       "netContent": "480 g",
+       "netWeight": "480 g",
+       "smartLabelComplete": "No",
+       "targetMarket": [
+        "CA"
+       ]
+      },
+      {
+       "brandName": "KELLOGG'S",
+       "gTIN": "00041192103285",
+       "name": "Kellogg's Special K Cereal Red Berries 19.2oz",
+       "netContent": "19.2 oz",
+       "netWeight": "19.2 oz",
+       "smartLabelComplete": "SmartLabelv2",
+       "targetMarket": [
+        "US"
+       ]
+      },
+      {
+       "brandName": "KELLOGG'S",
+       "gTIN": "00041192103322",
+       "name": "Kellogg's Special K Cereal Red Berries 21.3oz",
+       "netContent": "21.3 oz",
+       "netWeight": "21.3 oz",
+       "smartLabelComplete": "No",
+       "targetMarket": [
+        "US"
+       ]
+      },
+      {
+       "brandName": "KELLOGG'S",
+       "gTIN": "00041192102530",
+       "name": "Kellogg's Special K Cereal Red Berries 15.6oz",
+       "netContent": "15.6 oz",
+       "netWeight": "15.6 oz",
+       "smartLabelComplete": "SmartLabelv2",
+       "targetMarket": [
+        "US"
+       ]
+      },
+      {
+       "brandName": "KELLOGG'S",
+       "gTIN": "00041192102233",
+       "name": "Kellogg's Special K Cereal Red Berries 11.4oz",
+       "netContent": "11.4 oz",
+       "netWeight": "11.4 oz",
+       "smartLabelComplete": "SmartLabelv2",
+       "targetMarket": [
+        "US"
+       ]
+      },
+      {
+       "brandName": "KELLOGG'S",
+       "gTIN": "00041192103605",
+       "name": "Kellogg's Special K Cereal Red Berries 14.7oz",
+       "netContent": "14.7 oz",
+       "netWeight": "14.7 oz",
+       "smartLabelComplete": "No",
+       "targetMarket": [
+        "US"
+       ]
+      },
+      {
+       "brandName": "KELLOGG'S",
+       "gTIN": "00041192105258",
+       "name": "Kellogg's Special K Cereal Red Berries 10.3oz",
+       "netContent": "10.3 oz",
+       "netWeight": "10.3 oz",
+       "smartLabelComplete": "SmartLabelv2",
+       "targetMarket": [
+        "US"
+       ]
+      },
+      {
+       "brandName": "KELLOGG",
+       "gTIN": "00059724101807",
+       "name": "KELLOGG SPECIAL K CEREAL RED BERRIES 450G",
+       "netContent": "450 g",
+       "netWeight": "450 g",
+       "smartLabelComplete": "SmartLabelv2",
+       "targetMarket": [
+        "CA"
+       ]
+      },
+      {
+       "brandName": "Kellogg's",
+       "gTIN": "00041192106835",
+       "name": "Kellogg's Special K Cereal Red Berries 38oz",
+       "netContent": "38 oz",
+       "netWeight": "38 oz",
+       "smartLabelComplete": "SmartLabelv2",
+       "targetMarket": [
+        "US"
+       ]
+      },
+      {
+       "brandName": "Kellogg's",
+       "gTIN": "00041192106736",
+       "name": "Kellogg's Special K Cereal Red Berries 43oz",
+       "netContent": "43 oz",
+       "netWeight": "43 oz",
+       "smartLabelComplete": "SmartLabelv2",
+       "targetMarket": [
+        "US"
+       ]
+      },
+      {
+       "brandName": "KELLOGG",
+       "gTIN": "00059724102477",
+       "name": "KELLOGG SPECIAL K CEREAL RED BERRIES 1080G",
+       "netContent": "1080 g",
+       "netWeight": "1080 g",
+       "targetMarket": [
+        "CA"
+       ]
+      }
+     ],
+     "c_locale": "fr_CA",
+     "c_primaryImage": "https://s7d9.scene7.com/is/image/wkkellogg/prod_img-3451933_cafr",
+     "c_webProductFullName": "Céréales Special K® Baies rouges",
+     "c_webProductName": "Céréales Special K® Baies rouges",
+     "id": "Product_3451933",
+     "name": "SPECIAL K CEREAL RED BERRIES",
+     "type": "ce_cerealProduct"
+    }
+   },
+   {
+    "data": {
+     "c_SEOName": "boissons-matin-frapp-special-k-de-kellogg-saveur-de-vanille-product",
+     "c_gTINs": [
+      {
+       "brandName": "Kellogg's",
+       "culledDate": "2024-02-19",
+       "gTIN": "00038000000423",
+       "name": "Kellogg's Special K Protein Liquids French Vanilla 10fl oz",
+       "netWeight": "10.97 oz",
+       "smartLabelComplete": "SmartLabelv2",
+       "targetMarket": [
+        "US"
+       ]
+      }
+     ],
+     "c_locale": "fr_CA",
+     "c_webProductName": "Protéines Matin frappé Special K* de Kellogg - Saveur de vanille",
+     "id": "Product_4821882",
+     "name": "Protéines Matin frappé Special K* de Kellogg - Saveur de vanille",
+     "type": "ce_cerealProduct"
+    }
+   },
+   {
+    "data": {
+     "c_consumerBrandIDs": [
+      "Special K™",
+      "Special K®",
+      "Special K"
+     ],
+     "c_gTINs": [
+      {
+       "brandName": "KELLOGG'S",
+       "culledDate": "2020-04-23",
+       "gTIN": "00038000787041",
+       "name": "Kellogg's Special K Cereal Cinnamon Pecan 12.1oz",
+       "netContent": "12.1 oz",
+       "netWeight": "12.101 oz",
+       "smartLabelComplete": "SmartLabelv2",
+       "targetMarket": [
+        "US"
+       ]
+      },
+      {
+       "brandName": "Kellogg's",
+       "culledDate": "2024-04-04",
+       "gTIN": "00038000143939",
+       "name": "Kellogg's Special K Cereal Cinnamon Pecan 18.4oz",
+       "netContent": "18.4 oz",
+       "netWeight": "18.4 oz",
+       "smartLabelComplete": "No",
+       "targetMarket": [
+        "US"
+       ]
+      },
+      {
+       "brandName": "KELLOGG",
+       "gTIN": "00064100145955",
+       "name": "KELLOGG SPECIAL K CEREAL CINNAMON PECAN 343G",
+       "netContent": "343 g",
+       "netWeight": "343 g",
+       "smartLabelComplete": "SmartLabelv2",
+       "targetMarket": [
+        "CA"
+       ]
+      },
+      {
+       "brandName": "KELLOGG'S",
+       "gTIN": "00041192102158",
+       "name": "Kellogg's Special K Cereal Cinnamon Pecan 11.8oz",
+       "netContent": "11.8 oz",
+       "netWeight": "11.8 oz",
+       "smartLabelComplete": "SmartLabelv2",
+       "targetMarket": [
+        "US"
+       ]
+      }
+     ],
+     "c_locale": "fr_CA",
+     "c_primaryImage": "https://s7d9.scene7.com/is/image/wkkellogg/prod_img-4508700_cafr",
+     "c_webProductFullName": "Céréales Special K® Cannelle et Pacanes",
+     "id": "Product_4508700",
+     "name": "SPECIAL K CEREAL CINNAMON PECAN",
+     "type": "ce_cerealProduct"
+    }
+   },
+   {
+    "data": {
+     "c_consumerBrandIDs": [
+      "Special K™",
+      "Kellogg's® Special K®",
+      "Special K"
+     ],
+     "c_gTINs": [
+      {
+       "brandName": "KELLOGG'S",
+       "gTIN": "00038000914881",
+       "name": "Kellogg's Special K Cereal Low Fat Granola 11.3oz",
+       "netWeight": "11.301 oz",
+       "smartLabelComplete": "SmartLabelv2",
+       "targetMarket": [
+        "US"
+       ]
+      }
+     ],
+     "c_locale": "fr_CA",
+     "c_primaryImage": "https://s7d9.scene7.com/is/image/wkkellogg/prod_img-1155541_prod_img-1155541",
+     "c_webProductFullName": "Granola pauvre en gras Special K*",
+     "c_webProductName": "Granola pauvre en gras Special K*",
+     "id": "Product_4508709",
+     "name": "Granola pauvre en gras Special K*",
+     "type": "ce_cerealProduct"
+    }
+   },
+   {
+    "data": {
+     "c_SEOName": "nourish-pommes-framboises-et-amandes-product",
+     "c_gTINs": [
+      {
+       "gTIN": "00064100113633",
+       "name": "KELLOGG SPECIAL K CEREAL APPLE RASPBERRIES & ALMONDS 396G",
+       "netWeight": "396 g",
+       "smartLabelComplete": "No",
+       "targetMarket": [
+        "CA"
+       ]
+      }
+     ],
+     "c_locale": "fr_CA",
+     "c_webProductFullName": "Céréales Special K Fruits et Noix* Pommes, framboises et amandes",
+     "c_webProductName": "Céréales Special K Fruits et Noix* Pommes, framboises et amandes",
+     "id": "Product_4598586",
+     "name": "Céréales Special K Fruits et Noix* Pommes, framboises et amandes",
+     "type": "ce_cerealProduct"
+    }
+   },
+   {
+    "data": {
+     "c_consumerBrandIDs": [
+      "Special K®",
+      "Special K™",
+      "Kellogg's® Special K®",
+      "Special K"
+     ],
+     "c_gTINs": [
+      {
+       "brandName": "KELLOGG'S",
+       "gTIN": "00038000016219",
+       "name": "Kellogg's Special K Cereal 18oz",
+       "netWeight": "18 oz",
+       "smartLabelComplete": "SmartLabelv2",
+       "targetMarket": [
+        "US"
+       ]
+      },
+      {
+       "brandName": "Kellogg's",
+       "gTIN": "00038000992001",
+       "name": "Kellogg's Special K Cereal 38oz",
+       "netWeight": "38 oz",
+       "smartLabelComplete": "SmartLabelv2",
+       "targetMarket": [
+        "US"
+       ]
+      },
+      {
+       "brandName": "Kellogg's",
+       "gTIN": "00038000245824",
+       "name": "Kellogg's Special K Cereal 1.2oz",
+       "netWeight": "1.2 oz",
+       "smartLabelComplete": "SmartLabelv2",
+       "targetMarket": [
+        "US"
+       ]
+      },
+      {
+       "brandName": "KELLOGG'S",
+       "gTIN": "00038000016615",
+       "name": "Kellogg's Special K Cereal .62oz",
+       "netWeight": ".625 oz",
+       "smartLabelComplete": "SmartLabelv2",
+       "targetMarket": [
+        "US"
+       ]
+      },
+      {
+       "brandName": "Kellogg's",
+       "gTIN": "00038000016110",
+       "name": "Kellogg's Special K Cereal 12oz",
+       "netWeight": "12 oz",
+       "smartLabelComplete": "SmartLabelv2",
+       "targetMarket": [
+        "US"
+       ]
+      },
+      {
+       "brandName": "KELLOGG'S",
+       "gTIN": "00038000635502",
+       "name": "Kellogg's Special K Cereal 1.25oz",
+       "netWeight": "1.251 oz",
+       "smartLabelComplete": "SmartLabelv2",
+       "targetMarket": [
+        "US"
+       ]
+      },
+      {
+       "brandName": "KELLOGG'S",
+       "gTIN": "00038000269851",
+       "name": "Kellogg's Special K Cereal 9.6oz",
+       "netWeight": "9.6 oz",
+       "smartLabelComplete": "SmartLabelv2",
+       "targetMarket": [
+        "US"
+       ]
+      },
+      {
+       "brandName": "KELLOGG'S",
+       "gTIN": "00038000219696",
+       "name": "Kellogg's Special K Cereal 4.86oz",
+       "netWeight": ".81 oz",
+       "smartLabelComplete": "SmartLabelv2",
+       "targetMarket": [
+        "US"
+       ]
+      },
+      {
+       "gTIN": "00064100780170",
+       "name": "KELLOGG SPECIAL K CEREAL 405G",
+       "netWeight": "404.604 g",
+       "smartLabelComplete": "No",
+       "targetMarket": [
+        "CA"
+       ]
+      }
+     ],
+     "c_locale": "fr_CA",
+     "c_primaryImage": "https://s7d9.scene7.com/is/image/wkkellogg/prod_img-3451922_specialk_ca_fr-24",
+     "c_webProductFullName": "Céréales Special K* Originales",
+     "c_webProductName": "Céréales Special K* Originales",
+     "id": "Product_3451919",
+     "name": "WRONG PRODUCT ID",
+     "type": "ce_cerealProduct"
+    }
+   },
+   {
+    "data": {
+     "c_consumerBrandIDs": [
+      "Special K™",
+      "Kellogg's® Special K®",
+      "Special K"
+     ],
+     "c_gTINs": [
+      {
+       "brandName": "KELLOGG'S",
+       "gTIN": "00038000143670",
+       "name": "Kellogg's Special K Cereal Protein Plus 19oz",
+       "netWeight": "19 oz",
+       "smartLabelComplete": "No",
+       "targetMarket": [
+        "US"
+       ]
+      },
+      {
+       "brandName": "KELLOGG'S",
+       "gTIN": "00038000200663",
+       "name": "Kellogg's Special K Cereal Protein Plus 13.3oz",
+       "netWeight": "13.301 oz",
+       "smartLabelComplete": "No",
+       "targetMarket": [
+        "US"
+       ]
+      },
+      {
+       "brandName": "KELLOGG'S",
+       "gTIN": "00041192102516",
+       "name": "Kellogg's Special K Cereal Protein Plus 17.5oz",
+       "netWeight": "17.5 oz",
+       "smartLabelComplete": "SmartLabelv2",
+       "targetMarket": [
+        "US"
+       ]
+      },
+      {
+       "brandName": "KELLOGG'S",
+       "gTIN": "00041192102196",
+       "name": "Kellogg's Special K Cereal Protein Plus 12.9oz",
+       "netWeight": "12.901 oz",
+       "smartLabelComplete": "SmartLabelv2",
+       "targetMarket": [
+        "US"
+       ]
+      }
+     ],
+     "c_locale": "fr_CA",
+     "c_primaryImage": "https://s7d9.scene7.com/is/image/wkkellogg/prod_img-1135439_speciall_protien_cereal",
+     "c_webProductFullName": "Céréales Special K Protéines*",
+     "c_webProductName": "Céréales Special K Protéines*",
+     "id": "Product_4508712",
+     "name": "Céréales Special K Protéines*",
+     "type": "ce_cerealProduct"
+    }
+   },
+   {
+    "data": {
+     "c_consumerBrandIDs": [
+      "Special K®",
+      "Special K"
+     ],
+     "c_locale": "fr_CA",
+     "c_primaryImage": "https://s7d9.scene7.com/is/image/wkkellogg/prod_img-3987727_00064100147638_a1l1_fr-24",
+     "c_webProductFullName": "Céréales Kellogg’s® Special K® Croquantes à l’avoine Saveur de miel",
+     "c_webProductName": "Céréales Kellogg’s® Special K® Croquantes à l’avoine Saveur de miel",
+     "id": "Product_1649302",
+     "name": "Céréales Kellogg’s® Special K® Croquantes à l’avoine Saveur de miel",
+     "type": "ce_cerealProduct"
+    }
+   },
+   {
+    "data": {
+     "c_SEOName": "c-r-ales-special-k-avoine-et-miel-product",
+     "c_gTINs": [
+      {
+       "brandName": "Kellogg's",
+       "gTIN": "00038000282164",
+       "name": "Kellogg's Special K Cereal Oats & Honey 39.8oz",
+       "netContent": "39.8 oz",
+       "netWeight": "39.8 oz",
+       "smartLabelComplete": "No",
+       "targetMarket": [
+        "US"
+       ]
+      }
+     ],
+     "c_locale": "fr_CA",
+     "c_webProductName": "Céréales Special K* Avoine et miel",
+     "id": "Product_3451926",
+     "name": "SPECIAL K CEREAL OATS & HONEY",
+     "type": "ce_cerealProduct"
+    }
+   },
+   {
+    "data": {
+     "c_SEOName": "special-k-cereal-cinnamon-maple-crumble",
+     "c_consumerBrandIDs": [
+      "Special K®",
+      "Special K"
+     ],
+     "c_gTINs": [
+      {
+       "brandName": "KELLOGG",
+       "gTIN": "00059724104020",
+       "name": "KELLOGG SPECIAL K CEREAL CINNAMON MAPLE CRUMBLE 354G",
+       "netContent": "354 g",
+       "netWeight": "354 g",
+       "smartLabelComplete": "SmartLabelv2",
+       "targetMarket": [
+        "CA"
+       ]
+      },
+      {
+       "brandName": "KELLOGG",
+       "gTIN": "00059724104570",
+       "name": "KELLOGG SPECIAL K CEREAL CINNAMON MAPLE CRUMBLE 980G",
+       "netContent": "980 g",
+       "netWeight": "980 g",
+       "targetMarket": [
+        "CA"
+       ]
+      }
+     ],
+     "c_locale": "fr_CA",
+     "c_primaryImage": "https://s7d9.scene7.com/is/image/wkkellogg/prod_img-402819_cafr",
+     "c_webProductFullName": "Céréales Special K® croustade à l'érable et à la cannelle",
+     "c_webProductName": "Céréales Special K® croustade à l'érable et à la cannelle",
+     "id": "Product_402819",
+     "name": "SPECIAL K CEREAL CINNAMON MAPLE CRUMBLE",
+     "type": "ce_cerealProduct"
+    }
+   },
+   {
+    "data": {
+     "c_SEOName": "special-k-cereal-chocolate-delight-product",
+     "c_consumerBrandIDs": [
+      "Special K™",
+      "Kellogg's® Special K®",
+      "Special K",
+      "Special K®"
+     ],
+     "c_gTINs": [
+      {
+       "brandName": "KELLOGG'S",
+       "culledDate": "2024-07-30",
+       "gTIN": "00038000200366",
+       "name": "Kellogg's Special K Cereal Chocolate Delight 13.2oz",
+       "netContent": "13.2 oz",
+       "netWeight": "13.2 oz",
+       "smartLabelComplete": "No",
+       "targetMarket": [
+        "US"
+       ]
+      },
+      {
+       "brandName": "Kellogg's",
+       "culledDate": "2022-04-20",
+       "gTIN": "00038000143632",
+       "name": "Kellogg's Special K Cereal Chocolate Delight 18.5oz",
+       "netContent": "18.5 oz",
+       "netWeight": "18.5 oz",
+       "smartLabelComplete": "SmartLabelv2",
+       "targetMarket": [
+        "US"
+       ]
+      },
+      {
+       "brandName": "KELLOGG'S",
+       "gTIN": "00041192102455",
+       "name": "Kellogg's Special K Cereal Chocolately Delight 16.3oz",
+       "netContent": "16.3 oz",
+       "netWeight": "16.3 oz",
+       "smartLabelComplete": "SmartLabelv2",
+       "targetMarket": [
+        "US"
+       ]
+      },
+      {
+       "brandName": "KELLOGG'S",
+       "gTIN": "00041192102134",
+       "name": "Kellogg's Special K Cereal Chocolately Delight 12.1oz",
+       "netContent": "12.1 oz",
+       "netWeight": "12.101 oz",
+       "smartLabelComplete": "SmartLabelv2",
+       "targetMarket": [
+        "US"
+       ]
+      },
+      {
+       "brandName": "KELLOGG'S",
+       "gTIN": "00041192103650",
+       "name": "Kellogg's Special K Cereal Chocolately Delight 15.5oz",
+       "netContent": "15.5 oz",
+       "netWeight": "15.5 oz",
+       "smartLabelComplete": "SmartLabelv2",
+       "targetMarket": [
+        "US"
+       ]
+      }
+     ],
+     "c_locale": "fr_CA",
+     "c_primaryImage": "https://s7d9.scene7.com/is/image/wkkellogg/prod_img-8524512_prod_img-8524512",
+     "id": "Product_4508695",
+     "name": "SPECIAL K CEREAL CHOCOLATE DELIGHT",
+     "type": "ce_cerealProduct"
+    }
+   },
+   {
+    "data": {
+     "c_SEOName": "special-k-cereal-cinnamon-brown-sugar",
+     "c_gTINs": [
+      {
+       "brandName": "Kellogg's",
+       "culledDate": "2024-06-10",
+       "gTIN": "00038000263644",
+       "name": "Kellogg's Special K Cereal Cinnamon Brown Sugar 12.5oz",
+       "netWeight": "12.5 oz",
+       "smartLabelComplete": "No",
+       "targetMarket": [
+        "US"
+       ]
+      },
+      {
+       "brandName": "Kellogg's",
+       "culledDate": "2023-06-21",
+       "gTIN": "00038000263620",
+       "name": "Kellogg's Special K Cereal Cinnamon Brown Sugar 18.3oz",
+       "netWeight": "18.3 oz",
+       "smartLabelComplete": "No",
+       "targetMarket": [
+        "US"
+       ]
+      }
+     ],
+     "c_locale": "fr_CA",
+     "c_primaryImage": "https://publish-p137817-e1393960.adobeaemcloud.com/content/dam/wkkellogg/web/kna/us/specialk/en/products/product_12094653/prod_img-815688_opt_image.png",
+     "id": "Product_12094653",
+     "name": "SPECIAL K CEREAL CINNAMON BROWN SUGAR",
+     "type": "ce_cerealProduct"
+    }
+   },
+   {
+    "data": {
+     "c_SEOName": "special-k-cereal-2flavors-product",
+     "c_gTINs": [
+      {
+       "gTIN": "00064100110212",
+       "name": "KELLOGG SPECIAL K CEREAL 2 FLAVORS 1030G",
+       "netWeight": "1029.994 g",
+       "smartLabelComplete": "No",
+       "targetMarket": [
+        "CA"
+       ]
+      }
+     ],
+     "c_locale": "fr_CA",
+     "id": "Product_4508684",
+     "name": "SPECIAL K CEREAL 2 FLAVORS",
+     "type": "ce_cerealProduct"
+    }
+   },
+   {
+    "data": {
+     "c_SEOName": "special-k-cereal-3flavors-product",
+     "c_gTINs": [
+      {
+       "brandName": "Kellogg's",
+       "culledDate": "2022-06-16",
+       "gTIN": "00038000271557",
+       "name": "Kellogg's Special K Cereal 3 Flavors 37.4oz",
+       "netContent": "37.4 oz",
+       "netWeight": "37.4 oz",
+       "smartLabelComplete": "No",
+       "targetMarket": [
+        "US"
+       ]
+      },
+      {
+       "brandName": "Kellogg's",
+       "culledDate": "2023-04-06",
+       "gTIN": "00038000214165",
+       "name": "Kellogg's Special K Cereal 3 Flavors 39.1oz",
+       "netContent": "39.1 oz",
+       "netWeight": "39.1 oz",
+       "smartLabelComplete": "No",
+       "targetMarket": [
+        "US"
+       ]
+      },
+      {
+       "brandName": "Kellogg's",
+       "culledDate": "2025-03-19",
+       "gTIN": "00038000287084",
+       "name": "Kellogg's Special K Cereal 3 Flavors 37.5oz",
+       "netContent": "37.5 oz",
+       "netWeight": "37.5 oz",
+       "smartLabelComplete": "No",
+       "targetMarket": [
+        "US"
+       ]
+      },
+      {
+       "brandName": "Kellogg's",
+       "gTIN": "00038000298592",
+       "name": "Kellogg's Special K Cereal 3 Flavors 39.1oz",
+       "netContent": "39.1 oz",
+       "netWeight": "39.1 oz",
+       "smartLabelComplete": "No",
+       "targetMarket": [
+        "US"
+       ]
+      },
+      {
+       "brandName": "Kellogg's",
+       "gTIN": "00041192111105",
+       "name": "Kellogg's Special K Cereal 3 Flavors 36.8oz",
+       "netContent": "36.8 oz",
+       "netWeight": "36.8 oz",
+       "smartLabelComplete": "No",
+       "targetMarket": [
+        "US"
+       ]
+      },
+      {
+       "brandName": "KELLOGG'S",
+       "gTIN": "40041192106321",
+       "name": "Kellogg's Special K Cereal 3 Flavors",
+       "targetMarket": [
+        "US"
+       ]
+      }
+     ],
+     "c_locale": "fr_CA",
+     "id": "Product_4508685",
+     "name": "SPECIAL K CEREAL 3 FLAVORS",
+     "type": "ce_cerealProduct"
+    }
+   },
+   {
+    "data": {
+     "c_SEOName": "special-k-cereal-4flavors-product",
+     "c_locale": "fr_CA",
+     "id": "Product_4508686",
+     "name": "SPECIAL K CEREAL 4 FLAVORS",
+     "type": "ce_cerealProduct"
+    }
+   },
+   {
+    "data": {
+     "c_SEOName": "special-k-cereal-5flavors-product",
+     "c_locale": "fr_CA",
+     "id": "Product_4508687",
+     "name": "SPECIAL K CEREAL 5 FLAVORS",
+     "type": "ce_cerealProduct"
+    }
+   },
+   {
+    "data": {
+     "c_SEOName": "special-k-cereal-strawberry-cheesecake-dipped",
+     "c_gTINs": [
+      {
+       "brandName": "Kellogg's",
+       "gTIN": "00038000288234",
+       "name": "Kellogg's Special K Cereal Strawberry Cheesecake Dipped 38oz",
+       "netWeight": "38 oz",
+       "smartLabelComplete": "No",
+       "targetMarket": [
+        "US"
+       ]
+      },
+      {
+       "brandName": "Kellogg's",
+       "gTIN": "00038000281402",
+       "name": "Kellogg's Special K Cereal Strawberry Cheesecake Dipped 12.6oz",
+       "netWeight": "12.6 oz",
+       "smartLabelComplete": "SmartLabelv2",
+       "targetMarket": [
+        "US"
+       ]
+      },
+      {
+       "brandName": "Kellogg's",
+       "gTIN": "00038000281488",
+       "name": "Kellogg's Special K Cereal Strawberry Cheesecake Dipped 18.2oz",
+       "netWeight": "18.2 oz",
+       "smartLabelComplete": "No",
+       "targetMarket": [
+        "US"
+       ]
+      }
+     ],
+     "c_locale": "fr_CA",
+     "c_primaryImage": "https://publish-p137817-e1393960.adobeaemcloud.com/content/dam/wkkellogg/web/kna/us/specialk/en/products/product_2145745/prod_img-3417635_strawberry.png",
+     "id": "Product_2145745",
+     "name": "SPECIAL K CEREAL STRAWBERRY CHEESECAKE DIPPED",
+     "type": "ce_cerealProduct"
+    }
+   },
+   {
+    "data": {
+     "c_SEOName": "special-k-cereal-chocolatey-dipped-with-almonds",
+     "c_gTINs": [
+      {
+       "brandName": "Kellogg's",
+       "culledDate": "2024-04-04",
+       "gTIN": "00038000251030",
+       "name": "Kellogg's Special K Cereal Chocolatey Dipped With Almonds 19.2oz",
+       "netWeight": "19.2 oz",
+       "smartLabelComplete": "No",
+       "targetMarket": [
+        "US"
+       ]
+      },
+      {
+       "brandName": "Kellogg's",
+       "culledDate": "2024-04-04",
+       "gTIN": "00038000251054",
+       "name": "Kellogg's Special K Cereal Chocolatey Dipped With Almonds 13.1oz",
+       "netWeight": "13.1 oz",
+       "smartLabelComplete": "SmartLabelv2",
+       "targetMarket": [
+        "US"
+       ]
+      },
+      {
+       "brandName": "Kellogg's",
+       "culledDate": "2024-02-19",
+       "gTIN": "00038000262326",
+       "name": "Kellogg's Special K Cereal Chocolatey Dipped With Almonds 41.4oz",
+       "netWeight": "41.4 oz",
+       "smartLabelComplete": "No",
+       "targetMarket": [
+        "US"
+       ]
+      }
+     ],
+     "c_locale": "fr_CA",
+     "c_primaryImage": "https://s7d9.scene7.com/is/image/wkkellogg/prod_img-11765445_dipped",
+     "id": "Product_2316885",
+     "name": "SPECIAL K CEREAL CHOCOLATEY DIPPED WITH ALMONDS",
+     "type": "ce_cerealProduct"
+    }
+   },
+   {
+    "data": {
+     "c_SEOName": "special-k-cereal-cranberry-almond-pumpkin-seed-product",
+     "c_gTINs": [
+      {
+       "gTIN": "00064100113442",
+       "name": "KELLOGG SPECIAL K CEREAL CRANBERRY ALMOND PUMPKIN SEED 354G",
+       "netWeight": "354.312 g",
+       "smartLabelComplete": "No",
+       "targetMarket": [
+        "CA"
+       ]
+      }
+     ],
+     "c_locale": "fr_CA",
+     "id": "Product_4508702",
+     "name": "SPECIAL K CEREAL CRANBERRY ALMOND PUMPKIN SEED",
+     "type": "ce_cerealProduct"
+    }
+   },
+   {
+    "data": {
+     "c_SEOName": "special-k-cereal-mixed-berry",
+     "c_gTINs": [
+      {
+       "gTIN": "00038000231414",
+       "name": "Kellogg's Special K Cereal Mixed Berry 9.2oz",
+       "netWeight": "9.2 oz",
+       "smartLabelComplete": "No",
+       "targetMarket": [
+        "US"
+       ]
+      },
+      {
+       "gTIN": "00038000231551",
+       "name": "Kellogg's Special K Cereal Mixed Berry 13.8oz",
+       "netWeight": "13.8 oz",
+       "smartLabelComplete": "No",
+       "targetMarket": [
+        "US"
+       ]
+      }
+     ],
+     "c_locale": "fr_CA",
+     "id": "Product_7926836",
+     "name": "SPECIAL K CEREAL MIXED BERRY",
+     "type": "ce_cerealProduct"
+    }
+   },
+   {
+    "data": {
+     "c_SEOName": "special-k-cereal-maple-pecan-pepita",
+     "c_gTINs": [
+      {
+       "gTIN": "00038000211737",
+       "name": "Kellogg's Special K Cereal Maple Pecan Pepita 12.3oz",
+       "netWeight": "12.3 oz",
+       "smartLabelComplete": "No",
+       "targetMarket": [
+        "US"
+       ]
+      },
+      {
+       "gTIN": "00038000211751",
+       "name": "Kellogg's Special K Cereal Maple Pecan Pepita 18.6oz",
+       "netWeight": "18.6 oz",
+       "smartLabelComplete": "No",
+       "targetMarket": [
+        "US"
+       ]
+      }
+     ],
+     "c_locale": "fr_CA",
+     "id": "Product_6837232",
+     "name": "SPECIAL K CEREAL MAPLE PECAN PEPITA",
+     "type": "ce_cerealProduct"
+    }
+   },
+   {
+    "data": {
+     "c_SEOName": "special-k-cereal-chocolate-dipped",
+     "c_locale": "fr_CA",
+     "id": "Product_10620020",
+     "name": "SPECIAL K CEREAL CHOCOLATE DIPPED",
+     "type": "ce_cerealProduct"
+    }
+   },
+   {
+    "data": {
+     "c_SEOName": "special-k-cereal-brown-sugar-cinnamon-product",
+     "c_gTINs": [
+      {
+       "gTIN": "00038000272042",
+       "name": "Kellogg's Special K Cereal Brown Sugar Cinnamon 36.6oz",
+       "netWeight": "36.6 oz",
+       "smartLabelComplete": "No",
+       "targetMarket": [
+        "US"
+       ]
+      }
+     ],
+     "c_locale": "fr_CA",
+     "id": "Product_4508693",
+     "name": "SPECIAL K CEREAL BROWN SUGAR CINNAMON",
+     "type": "ce_cerealProduct"
+    }
+   },
+   {
+    "data": {
+     "c_SEOName": "special-k-cereal-chocolatey-red-berries-product",
+     "c_gTINs": [
+      {
+       "gTIN": "00064100102378",
+       "name": "KELLOGG SPECIAL K CEREAL CHOCOLATEY RED BERRIES 310G",
+       "netWeight": "310.002 g",
+       "smartLabelComplete": "No",
+       "targetMarket": [
+        "CA"
+       ]
+      }
+     ],
+     "c_locale": "fr_CA",
+     "id": "Product_4508696",
+     "name": "SPECIAL K CEREAL CHOCOLATEY RED BERRIES",
+     "type": "ce_cerealProduct"
+    }
+   },
+   {
+    "data": {
+     "c_SEOName": "special-k-protein-shakes-chocolate-mocha-product",
+     "c_gTINs": [
+      {
+       "brandName": "Kellogg's",
+       "culledDate": "2024-06-18",
+       "gTIN": "00038000008122",
+       "name": "Kellogg's Special K Protein Liquids Chocolate Mocha 10fl oz",
+       "netWeight": "10.97 oz",
+       "smartLabelComplete": "SmartLabelv2",
+       "targetMarket": [
+        "US"
+       ]
+      }
+     ],
+     "c_locale": "fr_CA",
+     "id": "Product_4821881",
+     "name": "SPECIAL K PROTEIN SHAKES CHOCOLATE MOCHA",
+     "type": "ce_cerealProduct"
+    }
+   },
+   {
+    "data": {
+     "c_SEOName": "special-k-protein-shakes-milk-chocolate-product",
+     "c_gTINs": [
+      {
+       "brandName": "Kellogg's",
+       "culledDate": "2024-02-19",
+       "gTIN": "00038000000393",
+       "name": "Kellogg's Special K Protein Liquids Milk Chocolate 10fl oz",
+       "netWeight": "10.97 oz",
+       "smartLabelComplete": "SmartLabelv2",
+       "targetMarket": [
+        "US"
+       ]
+      }
+     ],
+     "c_locale": "fr_CA",
+     "id": "Product_4821883",
+     "name": "SPECIAL K PROTEIN SHAKES MILK CHOCOLATE",
+     "type": "ce_cerealProduct"
+    }
+   },
+   {
+    "data": {
+     "c_SEOName": "special-k-protein-shakes-rich-chocolate-product",
+     "c_gTINs": [
+      {
+       "brandName": "Kellogg's",
+       "culledDate": "2024-01-20",
+       "gTIN": "00038000000577",
+       "name": "Kellogg's Special K Protein Liquids Rich Chocolate 10fl oz",
+       "netWeight": "10.97 oz",
+       "smartLabelComplete": "SmartLabelv2",
+       "targetMarket": [
+        "US"
+       ]
+      }
+     ],
+     "c_locale": "fr_CA",
+     "id": "Product_4821886",
+     "name": "SPECIAL K PROTEIN SHAKES RICH CHOCOLATE",
+     "type": "ce_cerealProduct"
+    }
+   },
+   {
+    "data": {
+     "c_SEOName": "special-k-protein-shakes-vanilla-cappuCino-product",
+     "c_gTINs": [
+      {
+       "gTIN": "00038000008054",
+       "name": "Kellogg's Special K Protein Liquids Vanilla Cappuccino 10fl oz",
+       "netWeight": "10.97 oz",
+       "smartLabelComplete": "SmartLabelv2",
+       "targetMarket": [
+        "US"
+       ]
+      }
+     ],
+     "c_locale": "fr_CA",
+     "id": "Product_4821890",
+     "name": "SPECIAL K PROTEIN SHAKES VANILLA  CAPPUCINO",
+     "type": "ce_cerealProduct"
+    }
+   },
+   {
+    "data": {
+     "c_SEOName": "special-k-cereal-zero-cinnamon",
+     "c_gTINs": [
+      {
+       "brandName": "KELLOGG'S",
+       "culledDate": "2024-06-18",
+       "gTIN": "00038000249457",
+       "name": "Kellogg's Special K Cereal Zero Cinnamon 6.3oz",
+       "netWeight": "6.3 oz",
+       "smartLabelComplete": "No",
+       "targetMarket": [
+        "US"
+       ]
+      },
+      {
+       "brandName": "KELLOGG'S",
+       "gTIN": "00038000254505",
+       "name": "Kellogg's Special K Cereal Zero Cinnamon 7.7oz",
+       "netWeight": "7.699 oz",
+       "smartLabelComplete": "SmartLabelv2",
+       "targetMarket": [
+        "US"
+       ]
+      },
+      {
+       "brandName": "Kellogg's",
+       "gTIN": "00038000284021",
+       "name": "Kellogg's Special K Cereal Zero Cinnamon 15.4oz",
+       "netWeight": "15.4 oz",
+       "smartLabelComplete": "No",
+       "targetMarket": [
+        "US"
+       ]
+      }
+     ],
+     "c_locale": "fr_CA",
+     "id": "Product_2441500",
+     "name": "SPECIAL K CEREAL ZERO CINNAMON",
+     "type": "ce_cerealProduct"
+    }
+   },
+   {
+    "data": {
+     "c_SEOName": "rice-krispies-holiday-product",
+     "c_consumerBrandIDs": [
+      "Rice Krispies®"
+     ],
+     "c_gTINs": [
+      {
+       "brandName": "KELLOGG",
+       "gTIN": "00064100135932",
+       "name": "KELLOGG RICE KRISPIES HOLIDAY 340G",
+       "netContent": "340 g",
+       "netWeight": "340 g",
+       "smartLabelComplete": "SmartLabelv2",
+       "targetMarket": [
+        "CA"
+       ]
+      },
+      {
+       "brandName": "Kellogg's",
+       "culledDate": "2022-09-29",
+       "gTIN": "00038000200137",
+       "name": "Kellogg's Rice Krispies Cereal Holiday 10.3oz",
+       "netContent": "10.3 oz",
+       "netWeight": "10.3 oz",
+       "smartLabelComplete": "No",
+       "targetMarket": [
+        "US"
+       ]
+      },
+      {
+       "brandName": "Kellogg's",
+       "culledDate": "2025-04-25",
+       "gTIN": "00038000246173",
+       "name": "Kellogg's Rice Krispies Cereal Holiday 18oz",
+       "netContent": "18 oz",
+       "netWeight": "18 oz",
+       "smartLabelComplete": "No",
+       "targetMarket": [
+        "US"
+       ]
+      },
+      {
+       "brandName": "KELLOGG'S",
+       "gTIN": "00038000275401",
+       "name": "Kellogg's Rice Krispies Holiday 7.5oz",
+       "netContent": "7.5 oz",
+       "netWeight": "7.499 oz",
+       "smartLabelComplete": "No",
+       "targetMarket": [
+        "US"
+       ]
+      },
+      {
+       "brandName": "KELLOGG'S",
+       "gTIN": "00038000275425",
+       "name": "Kellogg's Rice Krispies Holiday 12oz",
+       "netContent": "12 oz",
+       "netWeight": "12 oz",
+       "smartLabelComplete": "SmartLabelv2",
+       "targetMarket": [
+        "US"
+       ]
+      },
+      {
+       "brandName": "KELLOGG'S",
+       "gTIN": "00041192110917",
+       "name": "Kellogg's Rice Krispies Holiday 12.3oz",
+       "netContent": "12.3 oz",
+       "netWeight": "12.301 oz",
+       "targetMarket": [
+        "US"
+       ]
+      },
+      {
+       "brandName": "KELLOGG",
+       "gTIN": "00059724104150",
+       "name": "KELLOGG RICE KRISPIES HOLIDAY 1030G",
+       "netContent": "1030 g",
+       "netWeight": "1030 g",
+       "targetMarket": [
+        "CA"
+       ]
+      }
+     ],
+     "c_locale": "fr_CA",
+     "c_primaryImage": "https://s7d9.scene7.com/is/image/wkkellogg/prod_img-4508667_cafr",
+     "c_webProductFullName": "Céréales Rice Krispies® Édition des Fêtes",
+     "c_webProductName": "Céréales Rice Krispies® Édition des Fêtes",
+     "id": "Product_4508667",
+     "name": "Céréales Rice Krispies* Édition des Fêtes",
+     "type": "ce_cerealProduct"
+    }
+   },
+   {
+    "data": {
+     "c_SEOName": "mini-wheats-blueberry",
+     "c_consumerBrandIDs": [
+      "Mini-Wheats®",
+      "Frosted Mini-Wheats®"
+     ],
+     "c_gTINs": [
+      {
+       "brandName": "KELLOGG",
+       "culledDate": "2025-03-19",
+       "gTIN": "00064100139381",
+       "name": "KELLOGG MINI-WHEATS BLUEBERRY 439G",
+       "netContent": "439 g",
+       "netWeight": "439 g",
+       "smartLabelComplete": "No",
+       "targetMarket": [
+        "CA"
+       ]
+      },
+      {
+       "brandName": "KELLOGG",
+       "gTIN": "00059724101609",
+       "name": "KELLOGG MINI-WHEATS BLUEBERRY 390G",
+       "netContent": "390 g",
+       "netWeight": "390 g",
+       "smartLabelComplete": "SmartLabelv2",
+       "targetMarket": [
+        "CA"
+       ]
+      }
+     ],
+     "c_locale": "fr_CA",
+     "c_primaryImage": "https://s7d9.scene7.com/is/image/wkkellogg/00059724101609_A1L1_fr",
+     "c_webProductName": "Céréales Mini-Wheats® Bleuet",
+     "id": "Product_10724309",
+     "name": "Céréales Mini-Wheats® Bleuet",
+     "type": "ce_cerealProduct"
+    }
+   },
+   {
+    "data": {
+     "c_SEOName": "mini-wheats-strawberry-product",
+     "c_consumerBrandIDs": [
+      "Mini-Wheats®",
+      "Frosted Mini-Wheats®"
+     ],
+     "c_gTINs": [
+      {
+       "brandName": "KELLOGG",
+       "culledDate": "2025-03-19",
+       "gTIN": "00064100141803",
+       "name": "KELLOGG MINI-WHEATS STRAWBERRY 439G",
+       "netContent": "439 g",
+       "netWeight": "439 g",
+       "smartLabelComplete": "No",
+       "targetMarket": [
+        "CA"
+       ]
+      },
+      {
+       "brandName": "KELLOGG",
+       "gTIN": "00059724101623",
+       "name": "KELLOGG MINI-WHEATS STRAWBERRY 390G",
+       "netContent": "390 g",
+       "netWeight": "390 g",
+       "smartLabelComplete": "SmartLabelv2",
+       "targetMarket": [
+        "CA"
+       ]
+      }
+     ],
+     "c_locale": "fr_CA",
+     "c_primaryImage": "https://s7d9.scene7.com/is/image/wkkellogg/00059724101623_A1L1_fr",
+     "c_webProductFullName": "Céréales Mini-Wheats® Fraise",
+     "c_webProductName": "Céréales Mini-Wheats® Fraise",
+     "id": "Product_4508603",
+     "name": "Céréales Mini-Wheats® Fraise",
+     "type": "ce_cerealProduct"
+    }
+   },
+   {
+    "data": {
+     "c_SEOName": "mini-wheats-cereal-pumpkin-spice",
+     "c_consumerBrandIDs": [
+      "Frosted Mini-Wheats®"
+     ],
+     "c_gTINs": [
+      {
+       "brandName": "KELLOGG",
+       "gTIN": "00059724104686",
+       "name": "KELLOGG MINI-WHEATS PUMPKIN SPICE 460G",
+       "netContent": "460 g",
+       "netWeight": "460 g",
+       "smartLabelComplete": "SmartLabelv2",
+       "targetMarket": [
+        "CA"
+       ]
+      }
+     ],
+     "c_locale": "fr_CA",
+     "c_primaryImage": "https://s7d9.scene7.com/is/image/wkkellogg/prod_img-381879_cafr",
+     "c_webProductName": "Céréales Mini-Wheats® Saveur d’épices à citrouille​",
+     "id": "Product_381879",
+     "name": "MINI-WHEATS CEREAL PUMPKIN SPICE",
+     "type": "ce_cerealProduct"
+    }
+   },
+   {
+    "data": {
+     "c_SEOName": "cereales-kelloggs-krave-saveur-de-brownie",
+     "c_consumerBrandIDs": [
+      "Krave®"
+     ],
+     "c_gTINs": [
+      {
+       "brandName": "KELLOGG",
+       "gTIN": "00064100146228",
+       "name": "KELLOGG KRAVE CEREAL BROWNIE 297.99G",
+       "netContent": "298 g",
+       "netWeight": "298 g",
+       "smartLabelComplete": "SmartLabelv2",
+       "targetMarket": [
+        "CA"
+       ]
+      },
+      {
+       "gTIN": "00064100919990",
+       "name": "KELLOGG KRAVE CEREAL DOUBLE CHOCOLATE 37G",
+       "netContent": "37 g",
+       "netWeight": "36.996 g",
+       "smartLabelComplete": "No",
+       "targetMarket": [
+        "CA"
+       ]
+      }
+     ],
+     "c_locale": "fr_CA",
+     "c_primaryImage": "https://s7d9.scene7.com/is/image/wkkellogg/prod_img-1520751_cafr",
+     "c_webProductName": "Céréales Kelloggs Krave Saveur de Brownie",
+     "id": "Product_1520751",
+     "name": "KRAVE CEREAL BROWNIE",
+     "type": "ce_cerealProduct"
+    }
+   },
+   {
+    "data": {
+     "c_consumerBrandIDs": [
+      "Krave®",
+      "Kellogg's® Krave™",
+      "Krave™"
+     ],
+     "c_gTINs": [
+      {
+       "brandName": "Kellogg's",
+       "culledDate": "2022-10-19",
+       "gTIN": "00038000257018",
+       "name": "Kellogg's Krave Cereal Chocolate 34.6oz",
+       "netContent": "34.6 oz",
+       "netWeight": "34.6 oz",
+       "smartLabelComplete": "No",
+       "targetMarket": [
+        "US"
+       ]
+      },
+      {
+       "brandName": "KELLOGG'S",
+       "culledDate": "2024-03-08",
+       "gTIN": "00038000199264",
+       "name": "Kellogg's Krave Cereal Chocolate 17.3oz",
+       "netContent": "17.3 oz",
+       "netWeight": "17.3 oz",
+       "smartLabelComplete": "SmartLabelv2",
+       "targetMarket": [
+        "US"
+       ]
+      },
+      {
+       "brandName": "KELLOGG'S",
+       "gTIN": "00038000199240",
+       "name": "Kellogg's Krave Cereal Chocolate 11.4oz",
+       "netContent": "11.4 oz",
+       "netWeight": "11.4 oz",
+       "smartLabelComplete": "SmartLabelv2",
+       "targetMarket": [
+        "US"
+       ]
+      },
+      {
+       "brandName": "Kellogg's",
+       "gTIN": "00041192103773",
+       "name": "Kellogg's Krave Cereal Chocolate 14.2oz",
+       "netContent": "14.2 oz",
+       "netWeight": "14.2 oz",
+       "smartLabelComplete": "No",
+       "targetMarket": [
+        "US"
+       ]
+      },
+      {
+       "brandName": "KELLOGG'S",
+       "gTIN": "00038000248481",
+       "name": "Kellogg's Krave Cereal Chocolate 32oz",
+       "netContent": "32 oz",
+       "netWeight": "31.999 oz",
+       "smartLabelComplete": "No",
+       "targetMarket": [
+        "US"
+       ]
+      }
+     ],
+     "c_locale": "fr_CA",
+     "c_primaryImage": "https://s7d9.scene7.com/is/image/wkkellogg/prod_img-3768373_krave_323g_fr",
+     "c_webProductName": "Céréales Kellogg's Krave® Saveur de chocolat",
+     "id": "Product_4508745",
+     "name": "KRAVE CEREAL CHOCOLATE",
+     "type": "ce_cerealProduct"
+    }
+   },
+   {
+    "data": {
+     "c_SEOName": "c-r-ales-kellogg-s-krave-saveur-de-chocolat-product",
+     "c_consumerBrandIDs": [
+      "Krave®"
+     ],
+     "c_gTINs": [
+      {
+       "brandName": "KELLOGG",
+       "gTIN": "00064100713949",
+       "name": "KELLOGG KRAVE CEREAL CHOCOLATEY 323G",
+       "netContent": "323 g",
+       "netWeight": "323 g",
+       "smartLabelComplete": "No",
+       "targetMarket": [
+        "CA"
+       ]
+      },
+      {
+       "brandName": "KELLOGG",
+       "gTIN": "00064100129979",
+       "name": "KELLOGG KRAVE CEREAL CHOCOLATEY 525G",
+       "netContent": "525 g",
+       "netWeight": "525 g",
+       "smartLabelComplete": "No",
+       "targetMarket": [
+        "CA"
+       ]
+      },
+      {
+       "brandName": "KELLOGG",
+       "gTIN": "00064100142305",
+       "name": "KELLOGG KRAVE CEREAL CHOCOLATEY 981G",
+       "netContent": "981 g",
+       "netWeight": "981 g",
+       "smartLabelComplete": "SmartLabelv2",
+       "targetMarket": [
+        "CA"
+       ]
+      },
+      {
+       "brandName": "KELLOGG",
+       "gTIN": "00059724101548",
+       "name": "KELLOGG KRAVE CEREAL CHOCOLATEY 300G",
+       "netContent": "300 g",
+       "netWeight": "300 g",
+       "smartLabelComplete": "SmartLabelv2",
+       "targetMarket": [
+        "CA"
+       ]
+      },
+      {
+       "brandName": "KELLOGG",
+       "gTIN": "00059724101562",
+       "name": "KELLOGG KRAVE CEREAL CHOCOLATEY 500G",
+       "netContent": "500 g",
+       "netWeight": "500 g",
+       "smartLabelComplete": "SmartLabelv2",
+       "targetMarket": [
+        "CA"
+       ]
+      }
+     ],
+     "c_locale": "fr_CA",
+     "c_primaryImage": "https://s7d9.scene7.com/is/image/wkkellogg/prod_img-421985_cafr",
+     "c_webProductName": "Céréales Kellogg's Krave® Saveur de chocolat",
+     "id": "Product_421985",
+     "name": "KRAVE CEREAL CHOCOLATEY",
+     "type": "ce_cerealProduct"
+    }
+   },
+   {
+    "data": {
+     "c_SEOName": "frosted-flakes-cereal-cookies-creme-milkshake",
+     "c_consumerBrandIDs": [
+      "Frosted Flakes",
+      "Kellogg's Frosted Flakes®",
+      "Kellogg’s Frosted Flakes®",
+      "Kellogg's® Frosted Flakes®"
+     ],
+     "c_gTINs": [
+      {
+       "brandName": "KELLOGG",
+       "gTIN": "00059724102125",
+       "name": "KELLOGG FROSTED FLAKES COOKIES & CREME MILKSHAKE 343G",
+       "netContent": "343 g",
+       "netWeight": "343 g",
+       "smartLabelComplete": "SmartLabelv2",
+       "targetMarket": [
+        "CA"
+       ]
+      },
+      {
+       "brandName": "KELLOGG'S",
+       "gTIN": "00041192107399",
+       "name": "Kellogg's Frosted Flakes Cookies & Creme Milkshake 21.9oz",
+       "netContent": "21.9 oz",
+       "netWeight": "21.898 oz",
+       "smartLabelComplete": "No",
+       "targetMarket": [
+        "US"
+       ]
+      },
+      {
+       "brandName": "KELLOGG'S",
+       "gTIN": "00041192107412",
+       "name": "Kellogg's Frosted Flakes Cookies & Creme Milkshake 12.1oz",
+       "netContent": "12.1 oz",
+       "netWeight": "12.1 oz",
+       "smartLabelComplete": "SmartLabelv2",
+       "targetMarket": [
+        "US"
+       ]
+      }
+     ],
+     "c_locale": "fr_CA",
+     "c_primaryImage": "https://s7d9.scene7.com/is/image/wkkellogg/prod_img-453780_cafr",
+     "c_webProductFullName": "Céréales Kellogg’s Frosted Flakes® Saveur de lait frappé biscuits et crème",
+     "c_webProductName": "Céréales Kellogg’s Frosted Flakes® Saveur de lait frappé biscuits et crème",
+     "id": "Product_453780",
+     "name": "FROSTED FLAKES CEREAL COOKIES & CREME MILKSHAKE",
+     "type": "ce_cerealProduct"
+    }
+   },
+   {
+    "data": {
+     "c_SEOName": "c-r-ales-kellogg-s-krave-saveur-de-double-chocolat-product",
+     "c_gTINs": [
+      {
+       "gTIN": "00064100919990",
+       "name": "KELLOGG KRAVE CEREAL DOUBLE CHOCOLATE 37G",
+       "netWeight": "36.996 g",
+       "smartLabelComplete": "No",
+       "targetMarket": [
+        "CA"
+       ]
+      }
+     ],
+     "c_locale": "fr_CA",
+     "c_webProductName": "Céréales Kellogg's Krave* Saveur de double chocolat",
+     "id": "Product_4508744",
+     "name": "Céréales Kellogg's Krave* Saveur de double chocolat",
+     "type": "ce_cerealProduct"
+    }
+   },
+   {
+    "data": {
+     "c_SEOName": "rice-krispies-spring",
+     "c_consumerBrandIDs": [
+      "Rice Krispies®"
+     ],
+     "c_gTINs": [
+      {
+       "brandName": "Kellogg's",
+       "culledDate": "2022-06-16",
+       "gTIN": "00038000200151",
+       "name": "Kellogg's Rice Krispies Cereal Spring 10.3oz",
+       "netContent": "10.3 oz",
+       "netWeight": "10.3 oz",
+       "smartLabelComplete": "No",
+       "targetMarket": [
+        "US"
+       ]
+      },
+      {
+       "brandName": "KELLOGG",
+       "gTIN": "00064100137493",
+       "name": "KELLOGG RICE KRISPIES SPRING 340G",
+       "netContent": "340 g",
+       "netWeight": "340 g",
+       "smartLabelComplete": "SmartLabelv2",
+       "targetMarket": [
+        "CA"
+       ]
+      },
+      {
+       "brandName": "KELLOGG'S",
+       "gTIN": "00041192108990",
+       "name": "Kellogg's Rice Krispies Spring 12.3oz",
+       "netContent": "12.3 oz",
+       "netWeight": "12.301 oz",
+       "smartLabelComplete": "SmartLabelv2",
+       "targetMarket": [
+        "US"
+       ]
+      }
+     ],
+     "c_locale": "fr_CA",
+     "c_primaryImage": "https://s7d9.scene7.com/is/image/wkkellogg/prod_img-6697727_00064100137493_a1l1-1",
+     "c_webProductFullName": "Céréales Rice Krispies® Édition printanière",
+     "c_webProductName": "Céréales Rice Krispies® Édition printanière",
+     "id": "Product_6540173",
+     "name": "Céréales Rice Krispies® Édition printanière",
+     "type": "ce_cerealProduct"
+    }
+   },
+   {
+    "data": {
+     "c_consumerBrandIDs": [
+      "GOLEAN",
+      "Kashi®",
+      "Kashi",
+      "Kashi GO"
+     ],
+     "c_gTINs": [
+      {
+       "brandName": "Retail",
+       "culledDate": "2025-04-01",
+       "gTIN": "00018627597667",
+       "name": "KASHI GO CEREAL 370G",
+       "netContent": "370 g",
+       "netWeight": "370 g",
+       "smartLabelComplete": "No",
+       "targetMarket": [
+        "CA"
+       ]
+      },
+      {
+       "brandName": "Kashi",
+       "gTIN": "00018627703211",
+       "name": "Kashi Go Cereal 13.1oz",
+       "netContent": "13.1 oz",
+       "netWeight": "13.1 oz",
+       "smartLabelComplete": "SmartLabelv2",
+       "targetMarket": [
+        "US"
+       ]
+      }
+     ],
+     "c_locale": "fr_CA",
+     "c_primaryImage": "https://s7d9.scene7.com/is/image/wkkellogg/prod_img-4508518_cafr",
+     "c_webProductName": "Céréales Kashi® GOLEAN® Originales",
+     "id": "Product_4508518",
+     "name": "Céréales Kashi® GOLEAN® Originales",
+     "type": "ce_cerealProduct"
+    }
+   }
+  ]
+ }
+}

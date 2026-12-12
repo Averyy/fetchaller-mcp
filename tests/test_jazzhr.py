@@ -1,6 +1,32 @@
-"""URL detection + rendering unit tests for the JazzHR module."""
+"""URL detection + rendering unit tests for the JazzHR module.
+
+The site answers are real captures from 2026-12-10 in ``tests/fixtures/jazzhr/``:
+EarthDaily's two JazzHR boards (``earthdaily`` groups by department headings,
+``earthdailyagro`` has none), one posting page, and ``earthdaily.com/job-openings``,
+which links both.
+"""
+
+from pathlib import Path
+from types import SimpleNamespace
 
 from fetchaller.content import jazzhr
+
+FIXTURES = Path(__file__).parent / "fixtures" / "jazzhr"
+
+
+class _Replay:
+    def __init__(self, recordings: dict[str, str]):
+        self.recordings = recordings
+
+    async def get(self, url, **kwargs):
+        return SimpleNamespace(status_code=200, text=(FIXTURES / self.recordings[url]).read_text(), url=url)
+
+
+_BOARDS = _Replay({
+    "https://earthdaily.applytojob.com/apply": "earthdaily_apply.html",
+    "https://earthdailyagro.applytojob.com/apply": "earthdailyagro_apply.html",
+    "https://earthdaily.applytojob.com/apply/EOBQ4K7cne": "earthdaily_job_EOBQ4K7cne.html",
+})
 
 # ---------------------------------------------------------------------------
 # URL detection
@@ -44,90 +70,85 @@ class TestUrlDetection:
 # ---------------------------------------------------------------------------
 
 class TestEmbedDetection:
-    def test_extracts_multiple_tenants(self):
-        html = (
-            '<a href="https://earthdaily.applytojob.com/apply/foo">Jobs</a> '
-            '<a href="https://earthdailyagro.applytojob.com/apply/">Agro</a> '
-            '<a href="https://earthdaily.applytojob.com/apply/">dup</a>'
-        )
-        tenants = jazzhr.extract_jazzhr_embed_tenants(html)
-        assert tenants == ["earthdaily", "earthdailyagro"]
+    def test_extracts_every_tenant(self):
+        html = (FIXTURES / "earthdaily_job_openings.html").read_text()
+        assert jazzhr.extract_jazzhr_embed_tenants(html) == ["earthdaily", "earthdailyagro"]
 
     def test_empty(self):
-        assert jazzhr.extract_jazzhr_embed_tenants("<div>nothing</div>") == []
+        other = (Path(__file__).parent / "fixtures" / "bamboohr" / "avidbots_company_careers.html").read_text()
+        assert jazzhr.extract_jazzhr_embed_tenants(other) == []
+
+
+# ---------------------------------------------------------------------------
+# Board parsing
+# ---------------------------------------------------------------------------
+
+class TestBoardParsing:
+    async def test_department_headings(self):
+        jobs = await jazzhr.fetch_jazzhr_board("earthdaily", _BOARDS)
+        assert len(jobs) == 9
+        assert jobs[1] == {
+            "title": "Sr. Software Engineer (ML Researcher)",
+            "posting_id": "EOBQ4K7cne",
+            "slug": "Sr-Software-Engineer-ML-Researcher",
+            "department": "Data / Platform Engineering",
+            "location": "Vancouver, BC, Canada",
+            "url": "https://earthdaily.applytojob.com/apply/EOBQ4K7cne/Sr-Software-Engineer-ML-Researcher",
+        }
+        # A posting under the previous heading keeps that department.
+        assert (jobs[3]["title"], jobs[3]["department"]) == ("Treasury & P2P Manager", "Finance / IT / HR")
+
+    async def test_board_without_department_headings(self):
+        # earthdailyagro marks each posting's department only by its sitemap
+        # icon; reading the whole line put "Sales" into the location and left
+        # the department empty.
+        jobs = await jazzhr.fetch_jazzhr_board("earthdailyagro", _BOARDS)
+        assert [(j["title"], j["location"], j["department"]) for j in jobs] == [
+            ("Account Manager ESA & EC", "Remote", "Sales"),
+            ("IT Systems Administrator EUROPE", "Balma, France, France", "Infrastructure"),
+        ]
 
 
 # ---------------------------------------------------------------------------
 # Rendering
 # ---------------------------------------------------------------------------
 
+POSTING_URL = "https://earthdaily.applytojob.com/apply/EOBQ4K7cne/Sr-Software-Engineer-ML-Researcher"
+
+
 class TestRender:
-    def test_render_posting(self):
-        payload = {
-            "jobPosting": {
-                "@context": "http://schema.org/",
-                "@type": "JobPosting",
-                "url": "https://earthdaily.applytojob.com/apply/abc/foo",
-                "title": "Senior Engineer",
-                "datePosted": "2026-02-21",
-                "employmentType": "FULL_TIME",
-                "description": "<p>About the role.</p>",
-                "hiringOrganization": {"@type": "Organization", "name": "EarthDaily"},
-            },
-            "pageTitle": "Senior Engineer - EarthDaily Career Page",
-            "tenant": "earthdaily",
-            "postingId": "abc",
-        }
-        out = jazzhr.render_jazzhr_job(
-            payload, source_url="https://earthdaily.applytojob.com/apply/abc"
-        )
-        assert out.startswith("# Senior Engineer\n")
-        assert "- **datePosted**: 2026-02-21" in out
+    async def test_render_posting(self):
+        payload = await jazzhr.fetch_jazzhr_job("earthdaily", "EOBQ4K7cne", _BOARDS)
+        assert payload["pageTitle"] == "Sr. Software Engineer (ML Researcher) - EarthDaily Analytics - Career Page"
+        out = jazzhr.render_jazzhr_job(payload, source_url=POSTING_URL)
+        assert out.startswith("# Sr. Software Engineer (ML Researcher)\n")
+        assert "- **datePosted**: 2026-11-30" in out
+        assert "- **validThrough**: 2027-02-28" in out
         assert "- **employmentType**: FULL_TIME" in out
         assert "## description" in out
-        assert "About the role." in out
-        # Top-level @context / @type keys should be skipped (not rendered as their own bullets).
+        assert "Analytics (EDA), we strive to build a more sustainable planet" in out
+        assert "<span" not in out
+        # Top-level @context / @type keys are not rendered as their own bullets.
         assert "- **@context**" not in out
         assert "- **@type**" not in out
-        assert "**sourceUrl**: https://earthdaily.applytojob.com/apply/abc" in out
+        assert f"**sourceUrl**: {POSTING_URL}" in out
 
-    def test_render_board_groups_by_department(self):
-        jobs = [
-            {
-                "title": "Director, Product Management",
-                "posting_id": "ABC",
-                "slug": "Director-PM",
-                "department": "Agriculture",
-                "location": "Minneapolis, MN",
-                "url": "https://earthdaily.applytojob.com/apply/ABC/Director-PM",
-            },
-            {
-                "title": "Sr. Software Engineer",
-                "posting_id": "DEF",
-                "slug": "Sr-SE",
-                "department": "Engineering",
-                "location": "Vancouver, BC",
-                "url": "https://earthdaily.applytojob.com/apply/DEF/Sr-SE",
-            },
-        ]
-        out = jazzhr.render_jazzhr_board(
-            jobs, "earthdaily", source_url="https://earthdaily.applytojob.com/apply"
-        )
-        assert "# earthdaily — Job Board (2 open positions)" in out
-        assert "## Agriculture" in out
-        assert "## Engineering" in out
-        assert "Director, Product Management" in out
-        assert "Minneapolis, MN" in out
-        assert "https://earthdaily.applytojob.com/apply/ABC/Director-PM" in out
+    async def test_render_board_groups_by_department(self):
+        jobs = await jazzhr.fetch_jazzhr_board("earthdaily", _BOARDS)
+        out = jazzhr.render_jazzhr_board(jobs, "earthdaily", source_url="https://earthdaily.applytojob.com/apply")
+        assert "# earthdaily — Job Board (9 open positions)" in out
+        assert "## Analytics" in out
+        assert "## Finance / IT / HR" in out
+        assert "- **Corporate Controller** — Vancouver, BC, Canada" in out
+        assert "https://earthdaily.applytojob.com/apply/zQoPMaDI1k/Corporate-Controller" in out
 
-    def test_render_multi_board(self):
+    async def test_render_multi_board(self):
         boards = [
-            ("a", [{"title": "J1", "department": "Eng", "location": "X",
-                    "url": "https://a.applytojob.com/apply/1/j1"}]),
-            ("b", []),
+            ("earthdaily", await jazzhr.fetch_jazzhr_board("earthdaily", _BOARDS)),
+            ("earthdailyagro", await jazzhr.fetch_jazzhr_board("earthdailyagro", _BOARDS)),
         ]
-        out = jazzhr.render_jazzhr_boards(boards, source_url="https://co.example/jobs")
-        assert "# Job Board (1 open positions across 2 JazzHR sites)" in out
-        assert "## a (1 positions)" in out
-        assert "## b (0 positions)" in out
-        assert "J1" in out
+        out = jazzhr.render_jazzhr_boards(boards, source_url="https://earthdaily.com/job-openings")
+        assert "# Job Board (11 open positions across 2 JazzHR sites)" in out
+        assert "## earthdaily (9 positions)" in out
+        assert "## earthdailyagro (2 positions)" in out
+        assert "IT Systems Administrator EUROPE" in out

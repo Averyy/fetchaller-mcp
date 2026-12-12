@@ -1,0 +1,15 @@
+{
+ "captured": "2026-12-11",
+ "request": {
+  "method": "GET",
+  "url": "https://www.tenforums.com/forums/-/index.rss",
+  "json": null
+ },
+ "status": 200,
+ "headers": {
+  "content-type": "application/rss+xml; charset=utf-8"
+ },
+ "url": "https://www.tenforums.com/forums/-/index.rss",
+ "emulation": null,
+ "body_file": "../forums/tenforums_index.rss"
+}

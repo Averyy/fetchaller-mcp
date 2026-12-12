@@ -33,8 +33,9 @@ async def get_wellfound(url: str, browser_solver=None, timeout: float | None = N
     try:
         html = await api.fetch_html(url, browser_solver=browser_solver, timeout=timeout)
 
-        # wellfound serves a 200 "Page not found - 404" shell for unresolvable URLs
-        # (a bare /jobs/{id} with no slug, a wrong /company/{slug}, an expired job).
+        # wellfound serves a "Page not found - 404" shell for unresolvable URLs
+        # (a bare /jobs/{id} with no slug, a wrong /company/{slug}, an expired job),
+        # with HTTP 200 at first and 404 by 2026-12-10; fetch_html returns it either way.
         # Catch it once for every URL type so the error is actionable, not a
         # misleading "possible challenge".
         if api.is_not_found_page(html):

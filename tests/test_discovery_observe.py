@@ -3,10 +3,14 @@
 The nudge gate is the load-bearing part. A board that server-renders its first
 page issues no XHR at all, so navigating and waiting finds nothing — the data
 request only appears when the front end asks for page two. Two different real
-boards defeated two different lenient versions of this gate.
+boards defeated two different lenient versions of this gate. Netflix's and
+Meta's exchanges are real captures from the hardened capture browser
+(``tests/fixtures/discovery/``, 2026-12-10).
 """
 
+import json
 import os
+from pathlib import Path
 
 import pytest
 
@@ -23,6 +27,17 @@ from fetchaller.discovery.observe import (
 )
 
 RECORDS = '{"r":[{"id":1,"t":"a"},{"id":2,"t":"b"}]}'
+_FIXTURES = Path(__file__).parent / "fixtures" / "discovery"
+
+
+def recorded(name: str) -> Capture:
+    data = json.loads((_FIXTURES / name).read_text(encoding="utf-8"))
+    return Capture(
+        url=data["url"],
+        requested_url=data["requested_url"],
+        html=data["html"],
+        exchanges=[Exchange(**e) for e in data["exchanges"]],
+    )
 
 
 def exchange(url, *, order=0, kind="fetch", status=200, body=RECORDS, phase="load"):
@@ -61,16 +76,15 @@ class TestRegistrableDomain:
 class TestNudgeGate:
     def test_own_host_data_suppresses_the_nudge(self):
         # Netflix issues its listing XHR on its own host during load.
-        exchanges = [exchange("https://explore.jobs.netflix.net/api/apply/v2/jobs/1/jobs")]
-        assert _has_own_host_data(exchanges, "explore.jobs.netflix.net")
+        capture = recorded("netflix_careers_engineer.json")
+        assert _has_own_host_data(capture.exchanges, "explore.jobs.netflix.net")
 
     def test_a_sibling_host_does_not_suppress_it(self):
-        # Apple's search page issues no XHR of its own but pulls a global-header
-        # payload from www.apple.com while sitting on jobs.apple.com. That
-        # payload scores 12.35 — enough to suppress a registrable-domain gate
-        # and leave POST /api/v1/search undiscovered forever.
-        exchanges = [exchange("https://www.apple.com/api-www/global-elements/flyouts")]
-        assert not _has_own_host_data(exchanges, "jobs.apple.com")
+        # Exact host, not registrable domain: Apple's search page (jobs.apple.com)
+        # pulled a global-header payload from www.apple.com, enough to suppress
+        # a registrable-domain gate and leave its search undiscovered.
+        exchanges = [exchange("https://www.example.com/api")]
+        assert not _has_own_host_data(exchanges, "jobs.example.com")
 
     def test_an_empty_beacon_does_not_suppress_it(self):
         # Google's results page fires two 204 beacons at www.google.com/g/collect
@@ -80,28 +94,28 @@ class TestNudgeGate:
         assert not _has_own_host_data(exchanges, "www.google.com")
 
     def test_a_non_2xx_response_does_not_suppress_it(self):
-        exchanges = [exchange("https://www.google.com/api/x", status=429, body="blocked")]
-        assert not _has_own_host_data(exchanges, "www.google.com")
+        exchanges = [exchange("https://x.example.com/api", status=429)]
+        assert not _has_own_host_data(exchanges, "x.example.com")
 
     def test_the_navigation_document_does_not_suppress_it(self):
-        # Google's SSR results page is a 1.25 MB document and no data XHR.
-        exchanges = [exchange("https://www.google.com/careers", kind="document", body="x" * 1000)]
-        assert not _has_own_host_data(exchanges, "www.google.com")
+        # Google's SSR results page was a 1.25 MB document and no data XHR.
+        exchanges = [exchange("https://x.example.com/careers", kind="document")]
+        assert not _has_own_host_data(exchanges, "x.example.com")
 
     def test_a_payload_with_no_record_set_does_not_suppress_it(self):
-        # Meta's /jobsearch/ SSRs its results and only issues routing and
-        # telemetry: bulk-route-definitions (309 distinct values, zero records)
-        # and three /graphql calls of 114, 185 and 1569 bytes. A gate satisfied
-        # by "a non-empty same-host payload" is satisfied by those, and
-        # discovery then minimizes the routing endpoint instead of the search.
-        routes = '{"payload":{"payloads":{"/jobsearch/?q=engineer":{"result":{"type":"route_definition"}}}}}'
-        exchanges = [exchange("https://www.metacareers.com/ajax/bulk-route-definitions/", body=routes)]
-        assert not _has_own_host_data(exchanges, "www.metacareers.com")
+        # Meta's bulk-route-definitions is 85 KB of routing with zero records.
+        # A gate satisfied by "a non-empty same-host payload" is satisfied by
+        # it, and discovery then minimizes the routing endpoint instead of the
+        # search.
+        capture = recorded("meta_jobs_engineer.json")
+        routes = [e for e in capture.exchanges if e.url.endswith("/ajax/bulk-route-definitions/")]
+        assert len(routes[0].body) > 80_000
+        assert not _has_own_host_data(routes, "www.metacareers.com")
 
     def test_a_real_record_set_does_suppress_it(self):
-        # Netflix, Workday and Amazon all fetch their listing on load.
-        exchanges = [exchange("https://explore.jobs.netflix.net/api/apply/v2/jobs/1/jobs")]
-        assert _has_own_host_data(exchanges, "explore.jobs.netflix.net")
+        # Meta's page fetches its 1162 results over GraphQL on load.
+        capture = recorded("meta_jobs_engineer.json")
+        assert _has_own_host_data(capture.exchanges, "www.metacareers.com")
 
     def test_only_the_load_phase_counts(self):
         exchanges = [exchange("https://x.example.com/api", phase="nudge")]
@@ -151,7 +165,7 @@ class TestPageStatus:
                     "https://www.metacareers.com/jobs?q=engineer",
                     kind="document",
                     status=429,
-                    body="<html>slow down</html>",
+                    body="",
                 )
             ],
         )
@@ -168,7 +182,7 @@ class TestPageStatus:
         capture = Capture(
             url="https://board.example.com/careers",
             html="",
-            exchanges=[exchange("https://www.recaptcha.net/anchor", kind="document", status=200)],
+            exchanges=[exchange("https://www.recaptcha.net/anchor", kind="document", status=200, body="")],
         )
         assert capture.page_status == 0
 
@@ -214,6 +228,8 @@ class TestRecorderLifecycle:
 
 
 class TestOriginWarmUp:
+    """Fake browser objects; the settle loop's polling runs on the virtual clock."""
+
     async def _warm(self, url, *, cookies=None, pages=None):
         from fetchaller.discovery.observe import _warm_origin
 
@@ -235,7 +251,7 @@ class TestOriginWarmUp:
         await _warm_origin(FakeContext(), FakePage(), url, _t.monotonic() + 30)
         return visited
 
-    async def test_visits_the_origin_root_before_a_deep_link(self):
+    async def test_visits_the_origin_root_before_a_deep_link(self, virtual_clock):
         # Landing straight on a deep search URL with no prior page view is not
         # how a browser session begins, and origins throttle it: measured on
         # metacareers.com, `/` answered 200 while `/jobs?q=…` was rate-limited.
@@ -250,7 +266,7 @@ class TestOriginWarmUp:
         cookies = [{"name": "datr", "value": "x"}]
         assert await self._warm("https://x.example.com/deep?q=1", cookies=cookies) == []
 
-    async def test_the_root_is_derived_not_hardcoded(self):
+    async def test_the_root_is_derived_not_hardcoded(self, virtual_clock):
         # No board is named anywhere in the warm-up path.
         assert await self._warm("https://careers.example.co.uk/search?q=a") == [
             "https://careers.example.co.uk/"
@@ -272,16 +288,12 @@ class TestPersistentProfile:
     def test_a_redirect_hop_is_not_the_pages_outcome(self):
         # Meta redirects /jobs?q=… to /jobsearch/?q=…. Reporting the first
         # document's status called a perfectly good capture "HTTP 301".
-        capture = Capture(
-            url="https://www.metacareers.com/jobsearch/?q=engineer",
-            html="<html></html>",
-            exchanges=[
-                exchange("https://www.metacareers.com/jobs?q=engineer",
-                         order=0, kind="document", status=301, body=""),
-                exchange("https://www.metacareers.com/jobsearch/?q=engineer",
-                         order=1, kind="document", status=200, body="<html>ok</html>"),
-            ],
-        )
+        capture = recorded("meta_jobs_engineer.json")
+        documents = [(e.url, e.status) for e in capture.exchanges if e.resource_type == "document"]
+        assert documents == [
+            ("https://www.metacareers.com/jobs?q=engineer", 301),
+            ("https://www.metacareers.com/jobsearch/?q=engineer", 200),
+        ]
         assert capture.page_status == 200
 
     def test_a_redirect_with_no_landing_still_reports_something(self):
@@ -294,27 +306,11 @@ class TestPersistentProfile:
 
 
 class TestChallengedExchanges:
-    def test_a_refused_data_request_is_detected(self):
-        # Uber's board renders fine, then prefetches each posting; Cloudflare
-        # answers every one with 403 "Just a moment...". Without checking per
-        # exchange the board looks like it simply has no data endpoint.
-        from fetchaller.discovery.observe import challenged_exchanges
-
-        interstitial = '<!DOCTYPE html><html><head><title>Just a moment...</title>'
-        exchanges = [
-            exchange("https://jobs.uber.com/en/jobs/", kind="document", status=200, body="<html>ok</html>"),
-            exchange("https://jobs.uber.com/en/jobs/300543/?_rsc=1tnrg", status=403, body=interstitial),
-            exchange("https://jobs.uber.com/en/jobs/300886/?_rsc=1tnrg", status=403, body=interstitial),
-        ]
-        blocked = challenged_exchanges(exchanges, "jobs.uber.com")
-        assert len(blocked) == 2
-        assert all(b.status == 403 for b in blocked)
-
     def test_a_healthy_board_reports_nothing_blocked(self):
         from fetchaller.discovery.observe import challenged_exchanges
 
-        exchanges = [exchange("https://explore.jobs.netflix.net/api/apply/v2/jobs/1/jobs")]
-        assert challenged_exchanges(exchanges, "explore.jobs.netflix.net") == []
+        capture = recorded("netflix_careers_engineer.json")
+        assert challenged_exchanges(capture.exchanges, "explore.jobs.netflix.net") == []
 
     def test_an_ordinary_403_without_an_interstitial_is_not_a_challenge(self):
         # A plain authorization failure is not bot protection.

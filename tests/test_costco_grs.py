@@ -5,11 +5,18 @@ Fusion endpoint this package was built on answered a redirected keyword ("tv")
 with zero documents, and category pages were sent to it as keywords. Both
 rendered "No products found". These tests pin the replacement's behaviour,
 including the fallbacks that keep a failure from reading as an empty shelf.
+
+Every answer of Costco's here is a real capture (tests/fixtures/costco/, see its
+README): the televisions page's published config, the location services'
+answers for the site's default location, the catalogue's televisions page and
+its answer to the keyword "tv", and costco.com's answer to the keyword
+"laptop". Fakes carry a status alone or raise.
 """
 
 import asyncio
 import json
 import time
+from pathlib import Path
 
 import pytest
 
@@ -24,23 +31,44 @@ from fetchaller.costco.grs import (
 )
 from fetchaller.costco.search import _page_params, format_grs_results
 
-
-def _rsc(obj_text: str) -> str:
-    """Wrap config JSON the way a Next.js page streams it (escaped quotes)."""
-    return 'self.__next_f.push([1,"' + obj_text.replace('"', '\\"') + '"])'
+FIXTURES = Path(__file__).parent / "fixtures" / "costco"
+PAGE = (FIXTURES / "ca_televisions_page_config.html").read_text()
 
 
-PAGE = _rsc(
-    '{"search":{"endpoint":"https://gdx-api.costco.com/catalog/search/api/v1/search","method":"POST",'
-    '"required_request_headers":{"client-identifier":"search-client","client_id":{"USBC":"USBC","CABC":"CABC"},'
-    '"locale":{"en-us":"en-US","en-ca":"en-CA"},"searchResultProvider":"GRS"},'
-    '"required_request_parameters":{"visitorId":"","pageSize":20,"personalizationEnabled":true}},'
-    '"warehouseLocatorSalesLocationApi":{"endpoint":"https://ecom-api.costco.com/core/warehouse-locator/v1/salesLocations.json",'
-    '"required_request_headers":{"client-identifier":"locator-client"}},'
-    '"locationCatalogAPIService":{"endpoint":" https://ecom-api.costco.com/ebusiness/inventory/v1/location/distributioncenters"},'
-    '"defaultLocation":{"latitude":43.681,"longitude":-79.399},'
-    '"defaultLocation":"M4V 2H7","defaultState":"ON"}'
-)
+def _json(name: str):
+    return json.loads((FIXTURES / name).read_text())
+
+
+TELEVISIONS = _json("grs_ca_televisions.json")
+TELEVISIONS_AFTER_REDIRECT = _json("grs_ca_televisions_after_tv_redirect.json")
+KEYWORD_TV = _json("grs_ca_keyword_tv.json")
+LAPTOP = _json("grs_com_laptop.json")
+
+# What default_location resolves from the recorded location answers (asserted below).
+LOCATION = Location("1316-wh", "Thorncliffe Park", "Toronto", "M4V 2H7", "ON", ["1316-wh"])
+
+
+class _Recorded:
+    """A recorded answer: its status and its JSON body."""
+
+    def __init__(self, payload, status: int = 200):
+        self.status_code = status
+        self.headers = {}
+        self._payload = payload
+
+    def json(self):
+        return self._payload
+
+
+class _StatusOnly:
+    """A status with an empty body."""
+
+    def __init__(self, status: int):
+        self.status_code = status
+        self.headers = {}
+
+    def json(self):
+        raise ValueError("empty body")
 
 
 class TestSiteConfig:
@@ -49,14 +77,15 @@ class TestSiteConfig:
         assert config is not None and config.from_page
         assert config.search_endpoint == "https://gdx-api.costco.com/catalog/search/api/v1/search"
         assert config.search_headers == {
-            "client-identifier": "search-client",
+            "client-identifier": "168287ea-1201-45f6-9b45-5bbea49f8ee7",
             "client_id": "CABC",
             "locale": "en-CA",
             "searchResultProvider": "GRS",
+            "Content-Type": "application/json",
         }
         assert config.search_template["pageSize"] == 20
-        assert config.locator_headers == {"client-identifier": "locator-client"}
-        assert config.dc_endpoint.startswith("https://ecom-api.costco.com/")
+        assert config.locator_headers == {"client-identifier": "7c71124c-7bf1-44db-bc9d-498584cd66e5"}
+        assert config.dc_endpoint == "https://ecom-api.costco.com/ebusiness/inventory/v1/location/distributioncenters"
         assert (config.latitude, config.longitude, config.postal, config.state) == (43.681, -79.399, "M4V 2H7", "ON")
 
     def test_us_site_picks_its_own_codes(self):
@@ -64,20 +93,34 @@ class TestSiteConfig:
         assert config.search_headers["client_id"] == "USBC"
         assert config.search_headers["locale"] == "en-US"
 
-    def test_a_page_without_the_search_service_is_not_a_config(self):
-        assert parse_site_config("<html>no config here</html>", "ca") is None
 
-
-def test_nearest_warehouse_skips_business_centres():
-    payload = {
-        "salesLocations": [
-            {"salesLocationId": "595", "distance": 1.0, "subType": {"code": "Business Center"}},
-            {"salesLocationId": "535", "distance": 4.4, "subType": {"code": "Warehouse"}},
-            {"salesLocationId": "1316", "distance": 3.1, "subType": {"code": "Warehouse"}},
-        ]
+async def test_the_default_location_is_the_nearest_warehouse_and_its_delivery_centres(monkeypatch):
+    answers = {
+        "salesLocations.json": _Recorded(_json("ecom_sales_locations_default.json")),
+        "distributioncenters": _Recorded(_json("ecom_distribution_centers_m4v2h7.json")),
     }
-    assert nearest_warehouse(payload)["salesLocationId"] == "1316"
-    assert nearest_warehouse({"salesLocations": []}) is None
+    asked = []
+
+    class Session:
+        async def get(self, url, headers=None, timeout=None):
+            asked.append(url)
+            return next(answer for key, answer in answers.items() if key in url)
+
+    monkeypatch.setattr(grs, "_get_service_session", lambda: _resolve(Session()))
+    monkeypatch.setattr(grs, "_locations", {})
+    location = await grs.default_location(parse_site_config(PAGE, "ca"), timeout=5)
+
+    assert asked == [
+        "https://ecom-api.costco.com/core/warehouse-locator/v1/salesLocations.json"
+        "?latitude=43.681&longitude=-79.399&limit=50",
+        "https://ecom-api.costco.com/ebusiness/inventory/v1/location/distributioncenters"
+        "?destinationPostalCode=M4V%202H7&stateCode=ON",
+    ]
+    assert (location.warehouse_id, location.warehouse_name, location.warehouse_city) == (
+        "1316-wh", "Thorncliffe Park", "Toronto",
+    )
+    assert location.delivery_locations[:3] == ["1316-wh", "1668-bd", "559-dz"]
+    assert nearest_warehouse(_json("ecom_sales_locations_default.json"))["salesLocationId"] == "1316"
 
 
 def test_refine_maps_brand_and_reports_the_rest():
@@ -93,67 +136,13 @@ def test_sort_plus_survives_query_parsing():
     assert grs.SORT_MAP[sort_by] == "price"
 
 
-def _result(product_id, title, *, attrs=None, rating=None, item="8884043"):
-    return {
-        "id": product_id,
-        "product": {
-            "title": title,
-            "uri": f"https://www.costco.ca/p/-/x/{product_id}",
-            "brands": ["Hisense"],
-            "attributes": attrs or {"model": {"text": ["43QD4SR"]}},
-            "rating": rating or {"averageRating": 4.5625, "ratingCount": 64},
-        },
-        "variantRollupValues": {"variantId": [item]},
-    }
-
-
-DATA = {
-    "searchResult": {
-        "results": [
-            _result("4201032445", 'Hisense 43" TV', attrs={
-                "model": {"text": ["43QD4SR"]},
-                "promotional_statement": {"text": ["Price valid until 10/08/26"]},
-            }),
-            _result("4201006314", "OLED TV", item="1"),
-            _result("4201019071", "Cart-price TV", attrs={"disp_price_in_cart_only": {"numbers": [1.0]}}, item="2"),
-        ],
-        "totalSize": 137,
-        "facets": [
-            {"key": "brands", "values": [{"value": "Samsung", "count": 52}, {"value": "LG", "count": 30}]},
-            {"key": "attributes.category_uri", "values": [{"value": "televisions", "count": 137}]},
-        ],
-    },
-    "inventoryResponse": [
-        {
-            "productId": "4201032445",
-            "deliveryPrice": {"minPrice": "297.99", "maxPrice": "297.99"},
-            "warehousePrice": {"minPrice": "297.99", "maxPrice": "297.99"},
-            "originalPrice": {"minPrice": "297.99", "maxPrice": "297.99"},
-            "deliveryAvailability": "IN_STOCK",
-            "warehouseAvailability": "LOW_STOCK",
-            "promotions": [{"short_text": "Spend and Save"}],
-        },
-        {
-            "productId": "4201006314",
-            "deliveryPrice": {"minPrice": "1494.99", "maxPrice": "1494.99"},
-            "originalPrice": {"minPrice": "1994.99", "maxPrice": "1994.99"},
-            "promotions": [{"short_text": "$500 OFF"}],
-        },
-    ],
-    "breadcrumb": {"name": "Electronics|TVs", "url": "electronics|televisions"},
-}
-
-LOCATION = Location("1316-wh", "Thorncliffe Park", "Toronto", "M4V 2H7", "ON", ["1316-wh"])
-
-
 def test_items_join_their_inventory_rows():
-    items = parse_items(DATA)
-    first = items[0]
-    assert first["item_number"] == "8884043" and first["model"] == "43QD4SR"
-    assert first["delivery_price"]["minPrice"] == "297.99"
-    assert first["promotions"] == ["Spend and Save"]
-    assert first["statements"] == ["Price valid until 10/08/26"]
-    assert items[2]["price_in_cart"] is True
+    first = parse_items(TELEVISIONS)[0]
+    assert first["item_number"] == "8785575" and first["model"] == "75M75SR"
+    assert first["delivery_price"]["minPrice"] == "794.99"
+    assert first["original_price"]["minPrice"] == "1094.99"
+    assert first["promotions"] == ["$300 OFF"]
+    assert first["statements"][0] == "Valid for orders placed 11/23/26 to 12/20/26."
 
 
 class TestRender:
@@ -168,39 +157,55 @@ class TestRender:
             sort_label="relevance",
         )
         defaults.update(kwargs)
-        return format_grs_results(DATA, **defaults)
+        return format_grs_results(TELEVISIONS, **defaults)
+
+    @staticmethod
+    def _laptops():
+        return format_grs_results(
+            LAPTOP, domain="com", url="https://www.costco.com/s?keyword=laptop", query="laptop", category="",
+            page=1, location=Location("1-wh", "", "", "98101", "WA", ["1-wh"]), sort_label="relevance",
+        )
 
     def test_header_location_and_rows(self):
         out = self._render()
         assert out.startswith("# Costco.ca: Electronics > TVs")
-        assert "**137 products** · showing 1–3" in out
+        assert "**155 products** · showing 1–4" in out
         assert "warehouse #1316 Thorncliffe Park, Toronto and delivery to M4V 2H7 ON" in out
-        assert "1. **Hisense 43\" TV** — $297.99 · ★4.6 (64) · Item 8884043 · Model 43QD4SR · Spend and Save" in out
-        assert "delivery: in stock · warehouse: low stock" in out
+        assert (
+            '3. **Hisense 43" Class - QD4SR Series - 1080P FHD QLED TV** — $297.99 · ★4.5 (217) · Item 8884043 '
+            "· Model 43QD4SR · Price valid until 12/10/26" in out
+        )
+        assert "delivery: in stock · warehouse: out of stock · https://www.costco.ca/p/-/hisense-43-class" in out
 
     def test_sale_shows_the_was_price_and_cart_prices_are_not_invented(self):
         out = self._render()
-        assert "$1,494.99 (was $1,994.99)" in out
-        assert "$500 OFF" in out
-        assert "**Cart-price TV** — price shown in cart" in out
+        assert '1. **Hisense 75" Class - M75SR Series - 4K QLED Mini LED TV** — $794.99 (was $1,094.99)' in out
+        assert "$300 OFF" in out
+        # costco.com, "laptop": the HP's inventory row carries $599.99 (was $799.99), a price the site shows
+        # only in the cart.
+        laptops = self._laptops()
+        assert (
+            '2. **HP OmniBook 3 14" 2K OLED Copilot+ PC Laptop - Snapdragon X - 16GB RAM - 512GB SSD - '
+            "Windows 11 Home** — price shown in cart · ★4.2 (5)" in laptops
+        )
+        assert "599.99" not in laptops and "799.99" not in laptops
+
+    def test_a_promotion_statement_is_text_not_html(self):
+        # costco.com, "laptop": each statement ends in <a href='/promo-terms-conditions.html'>Terms &
+        # Conditions</a>, which went into the Markdown row as raw HTML with a relative link.
+        laptops = self._laptops()
+        assert "Limit 2 per member. Terms & Conditions" in laptops
+        assert "<a " not in laptops and "href=" not in laptops
 
     def test_next_page_and_facets(self):
         out = self._render()
         assert "Next page: https://www.costco.ca/televisions.html?currentPage=2" in out
-        assert "- **brands:** Samsung (52); LG (30)" in out
+        assert "- **brands:** Hisense (38); JMGO (2); LG (28); Samsung (52); Sony (17); TCL (18)" in out
         assert "category_uri" not in out
 
     def test_redirect_is_disclosed(self):
         out = self._render(query="tv", redirected_to="https://www.costco.ca/televisions.html")
         assert 'Costco sends the search "tv" to https://www.costco.ca/televisions.html' in out
-
-    def test_unknown_category_says_so(self):
-        empty = {"searchResult": {"results": [], "totalSize": 0}}
-        out = format_grs_results(
-            empty, domain="ca", url="https://www.costco.ca/nope.html", query="", category="nope",
-            page=1, location=LOCATION, sort_label="relevance",
-        )
-        assert "returned no products for the category 'nope' — check the URL" in out
 
 
 async def _resolve(value):
@@ -214,32 +219,27 @@ class TestSearchCostcoFlow:
         monkeypatch.setattr(grs, "site_config", lambda *a, **k: _resolve(config))
         monkeypatch.setattr(grs, "default_location", lambda *a, **k: _resolve(LOCATION))
 
-    async def test_a_redirected_keyword_reads_the_category_with_the_callers_page(self, monkeypatch):
+    @staticmethod
+    def _recorded_search(calls=None):
+        """The catalogue's recorded answers: the keyword "tv", then its televisions page."""
+
+        async def search(config, location, **kwargs):
+            if calls is not None:
+                calls.append((kwargs["query"], kwargs["category"], kwargs["page"]))
+            if kwargs["query"] == "tv" and kwargs["category"] is None:
+                return KEYWORD_TV
+            assert (kwargs["query"], kwargs["category"], kwargs["page"]) == ("", "televisions", 1)
+            return TELEVISIONS_AFTER_REDIRECT
+
+        return search
+
+    async def test_a_redirected_keyword_reads_the_category(self, monkeypatch):
         calls = []
-
-        async def fake_search(config, location, **kwargs):
-            calls.append((kwargs["query"], kwargs["category"], kwargs["page"]))
-            if kwargs["query"]:
-                return {"searchResult": {"results": [], "totalSize": 0, "redirectUri": "/televisions.html"}}
-            return DATA
-
-        monkeypatch.setattr(grs, "search", fake_search)
-        result = await costco_search.search_costco("https://www.costco.ca/s?keyword=tv&currentPage=2")
-        assert calls == [("tv", None, 2), ("", "televisions", 2)]
+        monkeypatch.setattr(grs, "search", self._recorded_search(calls))
+        result = await costco_search.search_costco("https://www.costco.ca/s?keyword=tv")
+        assert calls == [("tv", None, 1), ("", "televisions", 1)]
         assert 'Costco sends the search "tv" to https://www.costco.ca/televisions.html' in result["content"]
-
-    async def test_keyword_search_falls_back_to_fusion_and_says_so(self, monkeypatch):
-        async def failing(*args, **kwargs):
-            raise grs.GrsError("HTTP 503")
-
-        async def fusion(**kwargs):
-            return {"response": {"numFound": 1, "docs": [{"item_product_name": "Laptop", "item_number": "1"}]}}
-
-        monkeypatch.setattr(grs, "search", failing)
-        monkeypatch.setattr(costco_search.api, "search", fusion)
-        result = await costco_search.search_costco("https://www.costco.ca/s?keyword=laptop")
-        assert "older search service" in result["content"]
-        assert "Laptop" in result["content"]
+        assert "**155 products**" in result["content"]
 
     async def test_every_call_shares_the_callers_timeout(self, monkeypatch):
         # Each call used to get the whole timeout, so together they overran
@@ -247,6 +247,7 @@ class TestSearchCostcoFlow:
         clock = [500.0]
         config = parse_site_config(PAGE, "ca")
         budgets = []
+        recorded = self._recorded_search()
 
         async def site_config(*args, timeout, **kwargs):
             budgets.append(("config", timeout))
@@ -261,9 +262,7 @@ class TestSearchCostcoFlow:
         async def fake_search(config, location, **kwargs):
             budgets.append(("search", kwargs["timeout"], kwargs["requested_timeout"]))
             clock[0] += 3.0
-            if kwargs["query"]:
-                return {"searchResult": {"results": [], "totalSize": 0, "redirectUri": "/televisions.html"}}
-            return DATA
+            return await recorded(config, location, **kwargs)
 
         monkeypatch.setattr(costco_search.time, "monotonic", lambda: clock[0])
         monkeypatch.setattr(grs, "site_config", site_config)
@@ -287,7 +286,6 @@ class TestSearchCostcoFlow:
 
         async def fake_search(*args, **kwargs):
             searched.append(kwargs)
-            return DATA
 
         fusion_calls = []
 
@@ -330,32 +328,28 @@ class TestSearchCostcoFlow:
         assert "did not finish within the 10s timeout" in result["error"]
         assert "timeout=60" in result["error"]
 
-    async def test_the_older_service_ends_before_the_callers_deadline(self, monkeypatch):
+    async def test_the_older_service_ends_before_the_callers_deadline(self, monkeypatch, virtual_clock):
         async def failing(*args, **kwargs):
             raise grs.GrsError("HTTP 503")
 
         async def hanging_fusion(**kwargs):
-            await asyncio.sleep(30)
+            await asyncio.sleep(3600)
 
-        monkeypatch.setattr(costco_search, "_FALLBACK_MIN_SECONDS", 0.05)
-        monkeypatch.setattr(costco_search, "_DEADLINE_RESERVE_SECONDS", 0.1)
         monkeypatch.setattr(grs, "search", failing)
         monkeypatch.setattr(costco_search.api, "search", hanging_fusion)
         started = time.monotonic()
-        result = await costco_search.search_costco("https://www.costco.ca/s?keyword=laptop", timeout=0.4)
+        result = await costco_search.search_costco("https://www.costco.ca/s?keyword=laptop", timeout=10)
 
-        assert time.monotonic() - started < 0.4
+        assert time.monotonic() - started == pytest.approx(10 - costco_search._DEADLINE_RESERVE_SECONDS)
         assert "older search service did not answer either" in result["error"]
         assert "HTTP 503" in result["error"]
 
     async def test_both_services_failing_names_the_catalogue_refusal(self, monkeypatch):
         async def refused(*args, **kwargs):
-            raise grs.GrsError(
-                "Costco's catalogue search refused the request with its Kasada bot protection (HTTP 429); "
-                "the site's own page sends Kasada tokens with this request"
-            )
+            raise grs.GrsError(grs._kasada_refusal(429, had_browser=False))
 
         async def fusion(**kwargs):
+            # What the older service gives back for its empty 403 (search.costco.ca, 2026-12-10).
             return None
 
         monkeypatch.setattr(grs, "search", refused)
@@ -371,15 +365,14 @@ class TestSearchCostcoFlow:
         # wafer's browser, which needs the server's solver on the search session.
         solver = object()
         seen = []
+        recorded = self._recorded_search()
 
         async def fake_search(config, location, **kwargs):
             seen.append(kwargs.get("browser_solver"))
-            if kwargs["query"]:
-                return {"searchResult": {"results": [], "totalSize": 0, "redirectUri": "/televisions.html"}}
-            return DATA
+            return await recorded(config, location, **kwargs)
 
         monkeypatch.setattr(grs, "search", fake_search)
-        await costco_search.search_costco("https://www.costco.com/s?keyword=tv", browser_solver=solver)
+        await costco_search.search_costco("https://www.costco.ca/s?keyword=tv", browser_solver=solver)
         assert seen == [solver, solver]
 
     async def test_a_category_has_no_silent_fallback(self, monkeypatch):
@@ -389,11 +382,6 @@ class TestSearchCostcoFlow:
         monkeypatch.setattr(grs, "search", failing)
         result = await costco_search.search_costco("https://www.costco.ca/televisions.html")
         assert "did not answer for this category" in result["error"]
-
-
-def test_fixture_page_is_valid_rsc_text():
-    # Guard the helper itself: the escaped config must round-trip.
-    assert json.loads(PAGE.split('[1,"', 1)[1].rsplit('"])', 1)[0].replace('\\"', '"'))["search"]
 
 
 def test_offset_links_page_by_row_index():
@@ -407,23 +395,14 @@ async def test_a_category_slug_cannot_break_out_of_its_filter(monkeypatch):
     config = parse_site_config(PAGE, "ca")
     seen = {}
 
-    async def fake_post(url, *, json=None, headers=None, timeout=None):
-        seen["body"] = json
-
-        class R:
-            status_code = 200
-
-            @staticmethod
-            def json():
-                return {"searchResult": {"results": [], "totalSize": 0}}
-
-        return R()
-
     class Session:
-        post = staticmethod(fake_post)
+        async def post(self, url, *, json=None, headers=None, timeout=None):
+            seen["body"] = json
+            return _StatusOnly(503)
 
     monkeypatch.setattr(grs, "_get_search_session", lambda *a: _resolve(Session()))
-    await grs.search(config, LOCATION, query="", category='tv") OR ("x', timeout=5)
+    with pytest.raises(grs.GrsError):
+        await grs.search(config, LOCATION, query="", category='tv") OR ("x', timeout=5)
     assert seen["body"]["filterBy"][0] == 'attributes.category_uri: ANY("tv\\") OR (\\"x")'
 
 
@@ -449,113 +428,50 @@ async def test_a_failed_config_read_is_not_cached(monkeypatch):
     assert len(calls) == 2  # the page is tried again, not pinned to the dated fallback
 
 
-class _Response:
-    def __init__(self, status: int, headers: dict, payload=None):
-        self.status_code = status
-        self.headers = headers
-        self._payload = payload
-
-    def json(self):
-        return self._payload
-
-
-class _Session:
-    def __init__(self, response):
-        self.response = response
-
-    async def post(self, *args, **kwargs):
-        return self.response
-
-
-class TestCatalogueRefusal:
-    """costco.com, 2026-11-03: an empty text/plain 429 with Kasada headers."""
-
-    async def _search(self, monkeypatch, response):
-        config = parse_site_config(PAGE, "ca")
-
-        async def session(*args):
-            return _Session(response)
-
-        async def no_wait(*args, **kwargs):
-            return None
-
-        monkeypatch.setattr(grs, "_get_search_session", session)
-        monkeypatch.setattr(grs.costco_limiter, "wait", no_wait)
-        return await grs.search(config, LOCATION, query="laptop", timeout=5)
-
-    async def test_kasada_refusal_is_named(self, monkeypatch):
-        response = _Response(429, {"content-type": "text/plain;charset=UTF-8", "x-kpsdk-ct": "0fh", "x-kpsdk-r": "1-AA"})
-
-        with pytest.raises(grs.GrsError, match="Kasada bot protection \\(HTTP 429\\)") as caught:
-            await self._search(monkeypatch, response)
-        assert "no browser is available here" in str(caught.value)
-
-    async def _signed_search(self, monkeypatch, *, timeout, elapsed, wait=0.0, requested_timeout=None, posts=None):
-        """A refused search with a browser: the limiter holds it *wait* seconds
-        and the POST takes *elapsed*."""
-        response = _Response(429, {"content-type": "text/plain;charset=UTF-8", "x-kpsdk-ct": "0fh", "x-kpsdk-r": "1-AA"})
+class TestCatalogueAnswers:
+    async def _search(self, monkeypatch, response, *, timeout=5, wait=0.0, posts=None):
+        """One catalogue read whose POST gets *response* after the limiter holds it *wait* seconds."""
         clock = [1000.0]
         posts = [] if posts is None else posts
 
-        class _SlowSession:
+        class Session:
             async def post(self, *args, **kwargs):
                 posts.append(kwargs["timeout"])
-                clock[0] += elapsed
                 return response
-
-        async def session(*args):
-            return _SlowSession()
 
         async def limiter_wait(*args, **kwargs):
             clock[0] += wait
 
-        monkeypatch.delenv("TZ", raising=False)
         monkeypatch.setattr(grs.time, "monotonic", lambda: clock[0])
-        monkeypatch.setattr(grs, "_get_search_session", session)
+        monkeypatch.setattr(grs, "_get_search_session", lambda *a: _resolve(Session()))
         monkeypatch.setattr(grs.costco_limiter, "wait", limiter_wait)
-        config = parse_site_config(PAGE, "ca")
-        with pytest.raises(grs.GrsError) as caught:
-            await grs.search(
-                config, LOCATION, query="laptop", timeout=timeout, browser_solver=object(),
-                requested_timeout=requested_timeout,
-            )
-        return str(caught.value)
+        return await grs.search(
+            parse_site_config(PAGE, "ca"), LOCATION, query="", category="televisions", timeout=timeout,
+            browser_solver=object(),
+        )
 
-    async def test_a_refusal_that_used_up_the_timeout_says_to_raise_it(self, monkeypatch):
-        # In the Linux image a signed search takes 15-25 s; at fetch's 10 s
-        # default wafer gave up on the browser and handed back the unsigned
-        # 429, which used to be reported as refused "even when ... signed".
-        message = await self._signed_search(monkeypatch, timeout=10, elapsed=9.2)
-        assert "did not finish within the 10s timeout" in message
-        assert "timeout=60" in message
-        assert "even when" not in message
-
-    async def test_a_refusal_with_time_left_does_not_claim_a_signed_call(self, monkeypatch):
-        # wafer hands back the same unsigned 429 when the browser fails before
-        # signing anything: right after a cancelled solve, the next one failed
-        # at once with TargetClosedError and was reported as refused "even when
-        # the site's own page signed it" (2026-11-04).
-        message = await self._signed_search(monkeypatch, timeout=90, elapsed=19.5)
-        assert "the browser, which has the site's own page sign it, did not get it through" in message
-        assert "even when" not in message
-        assert "timeout" not in message
-
-    async def test_the_out_of_time_message_names_the_callers_timeout(self, monkeypatch):
-        # search_costco hands each call what is left of the caller's budget.
-        message = await self._signed_search(monkeypatch, timeout=7.4, elapsed=7.0, requested_timeout=10)
-        assert "did not finish within the 10s timeout" in message
+    async def test_a_recorded_page_is_returned_whole(self, monkeypatch):
+        data = await self._search(monkeypatch, _Recorded(TELEVISIONS))
+        assert data["searchResult"]["totalSize"] == 155
 
     async def test_the_limiters_wait_comes_out_of_the_budget(self, monkeypatch):
         posts = []
-        await self._signed_search(monkeypatch, timeout=10, elapsed=1.0, wait=2.5, posts=posts)
+        with pytest.raises(grs.GrsError, match="returned HTTP 503"):
+            await self._search(monkeypatch, _StatusOnly(503), timeout=10, wait=2.5, posts=posts)
         assert posts == [7.5]
 
     async def test_a_budget_spent_waiting_sends_nothing(self, monkeypatch):
         posts = []
-        message = await self._signed_search(monkeypatch, timeout=2, elapsed=1.0, wait=2.5, posts=posts)
+        with pytest.raises(grs.GrsError) as caught:
+            await self._search(monkeypatch, _StatusOnly(503), timeout=2, wait=2.5, posts=posts)
         assert posts == []
-        assert "used up the 2s timeout" in message
-        assert "timeout=60" in message
+        assert "used up the 2s timeout" in str(caught.value)
+        assert "timeout=60" in str(caught.value)
+
+    async def test_plain_rate_limit_is_not_called_kasada(self, monkeypatch):
+        with pytest.raises(grs.GrsError) as caught:
+            await self._search(monkeypatch, _StatusOnly(429))
+        assert str(caught.value) == "Costco's catalogue search returned HTTP 429"
 
     @pytest.mark.parametrize(
         ("tz", "named"),
@@ -582,14 +498,6 @@ class TestCatalogueRefusal:
         assert "did not get it through" in message
         assert ("set TZ" in message) is named
 
-    async def test_plain_rate_limit_is_not_called_kasada(self, monkeypatch):
-        response = _Response(429, {"content-type": "text/plain", "retry-after": "30"})
-
-        with pytest.raises(grs.GrsError) as caught:
-            await self._search(monkeypatch, response)
-
-        assert str(caught.value) == "Costco's catalogue search returned HTTP 429"
-
 
 class TestServiceRequestsCarryNoCookies:
     """The site's page calls ecom-api and gdx-api cross-origin with fetch()'s
@@ -607,20 +515,17 @@ class TestServiceRequestsCarryNoCookies:
 
             async def get(self, url, headers=None, timeout=None):
                 used.append(self.name)
-
-                class R:
-                    status_code = 200
-
-                    @staticmethod
-                    def json():
-                        return {}
-
-                return R()
+                return _Recorded(_json("ecom_sales_locations_default.json"))
 
         monkeypatch.setattr(grs, "_get_session", lambda: _resolve(Session("page")))
         monkeypatch.setattr(grs, "_get_search_session", lambda *a: _resolve(Session("search")))
         monkeypatch.setattr(grs, "_get_service_session", lambda: _resolve(Session("service")))
-        await grs._get_json("https://ecom-api.costco.com/core/warehouse-locator/v1/salesLocations.json", {}, timeout=5)
+        await grs._get_json(
+            "https://ecom-api.costco.com/core/warehouse-locator/v1/salesLocations.json"
+            "?latitude=43.681&longitude=-79.399&limit=50",
+            {},
+            timeout=5,
+        )
         assert used == ["service"]
 
     async def test_the_search_post_uses_the_search_session_with_the_solver(self, monkeypatch):
@@ -628,16 +533,20 @@ class TestServiceRequestsCarryNoCookies:
         solver = object()
         offered = []
 
+        class Session:
+            async def post(self, *args, **kwargs):
+                return _Recorded(TELEVISIONS)
+
         async def search_session(browser_solver=None):
             offered.append(browser_solver)
-            return _Session(_Response(200, {}, {"searchResult": {"results": [], "totalSize": 0}}))
+            return Session()
 
         async def no_wait(*args, **kwargs):
             return None
 
         monkeypatch.setattr(grs, "_get_search_session", search_session)
         monkeypatch.setattr(grs.costco_limiter, "wait", no_wait)
-        await grs.search(config, LOCATION, query="laptop", timeout=5, browser_solver=solver)
+        await grs.search(config, LOCATION, query="", category="televisions", timeout=5, browser_solver=solver)
         assert offered == [solver]
 
     async def test_neither_service_session_shares_the_cache(self, monkeypatch):

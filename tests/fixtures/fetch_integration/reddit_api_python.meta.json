@@ -1,0 +1,15 @@
+{
+ "captured": "2026-12-11",
+ "request": {
+  "method": "GET",
+  "url": "https://api.reddit.com/r/Python",
+  "json": null
+ },
+ "status": 200,
+ "headers": {
+  "content-type": "application/json; charset=UTF-8"
+ },
+ "url": "https://api.reddit.com/r/Python",
+ "emulation": "reddit_app",
+ "body_file": "reddit_api_python.json"
+}

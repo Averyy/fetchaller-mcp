@@ -1,0 +1,31 @@
+{
+ "captured": "2026-12-10",
+ "request": {
+  "method": "POST",
+  "url": "https://gql-fed.reddit.com/",
+  "json": {
+   "operationName": "PostComments",
+   "variables": {
+    "count": 40,
+    "id": "t3_1wxmzo5",
+    "includeConsistencyToken": false,
+    "includePremiumAvatarTreatment": false,
+    "maxDepth": 4,
+    "sortType": "CONFIDENCE"
+   },
+   "extensions": {
+    "persistedQuery": {
+     "version": 1,
+     "sha256Hash": "314f29c2494fd78c7844ef2c6b09acb4bef5b37ab50b4ddc01691d6d5c8433f8"
+    }
+   }
+  }
+ },
+ "status": 200,
+ "headers": {
+  "content-type": "application/graphql-response+json"
+ },
+ "url": "https://gql-fed.reddit.com/",
+ "emulation": "reddit_app",
+ "body_file": "thread_1wxmzo5_comments.json"
+}

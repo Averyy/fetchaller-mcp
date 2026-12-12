@@ -1,0 +1,14 @@
+{
+ "response": {
+  "result_sources": {
+   "embeddings_match": {
+    "count": 0
+   },
+   "token_match": {
+    "count": 0
+   }
+  },
+  "results": [],
+  "total_num_results": 0
+ }
+}

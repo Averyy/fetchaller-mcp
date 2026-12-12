@@ -1,0 +1,9 @@
+{
+ "request": "GET https://www.activia.com/en-ca/all-products/fibre/",
+ "recorded": "2026-12-09",
+ "status": 302,
+ "headers": {
+  "location": "/content/edp/global/activia/global/en_ca/all-products.html"
+ },
+ "body": ""
+}

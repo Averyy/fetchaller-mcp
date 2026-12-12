@@ -1,0 +1,15 @@
+{
+ "captured": "2026-12-10",
+ "request": {
+  "method": "GET",
+  "url": "https://www.vwvortex.com/forums/golf-vii-r.5357/index.rss",
+  "json": null
+ },
+ "status": 200,
+ "headers": {
+  "content-type": "application/rss+xml; charset=utf-8"
+ },
+ "url": "https://www.vwvortex.com/forums/golf-vii-r.5357/index.rss",
+ "emulation": null,
+ "body_file": "../forums/vwvortex_5357.rss"
+}

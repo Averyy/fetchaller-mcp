@@ -1,0 +1,46 @@
+{
+ "results": [
+  {
+   "hits": [
+    {
+     "articleNumber": "7630",
+     "brand": "",
+     "isVisible": true,
+     "storeId": "0320",
+     "itemAmountUnit": "KG",
+     "itemAmountValue": "1",
+     "objectID": "7630_KG_0320",
+     "uom": "KG",
+     "price": 2.84,
+     "inStock": true,
+     "pageSlug": "bananas-1-bunch-(5---6-bananas)",
+     "upc": "717524111128,204011000008,074904040110,042003903605",
+     "name": "Bananas 1 Bunch (5 - 6 bananas)"
+    },
+    {
+     "inStock": false,
+     "pageSlug": "baking-bananas",
+     "upc": "204238000003",
+     "isVisible": true,
+     "name": "Baking Bananas",
+     "itemAmountUnit": "KG",
+     "uom": "KG",
+     "articleNumber": "422582",
+     "price": 1.74,
+     "brand": "",
+     "storeId": "0320",
+     "itemAmountValue": "1",
+     "objectID": "422582_KG_0320"
+    }
+   ],
+   "nbHits": 234,
+   "hitsPerPage": 100,
+   "index": "dxp_product_en",
+   "page": 0,
+   "nbPages": 3,
+   "query": "banana",
+   "params": "hitsPerPage=100&page=0&analytics=false&clickAnalytics=false&attributesToRetrieve=%5B%22name%22%2C%22brand%22%2C%22price%22%2C%22promotions%22%2C%22pageSlug%22%2C%22uom%22%2C%22itemAmountValue%22%2C%22itemAmountUnit%22%2C%22upc%22%2C%22articleNumber%22%2C%22inStock%22%2C%22storeId%22%2C%22objectID%22%2C%22isVisible%22%5D&attributesToHighlight=%5B%5D&query=banana&filters=storeId%3A0320+AND+isVisible%3Atrue+AND+isMassOffers%3Afalse",
+   "exhaustiveNbHits": true
+  }
+ ]
+}

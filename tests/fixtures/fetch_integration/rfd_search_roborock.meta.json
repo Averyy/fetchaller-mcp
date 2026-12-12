@@ -1,0 +1,15 @@
+{
+ "captured": "2026-12-11",
+ "request": {
+  "method": "GET",
+  "url": "https://forums.redflagdeals.com/search.php?keywords=roborock",
+  "json": null
+ },
+ "status": 200,
+ "headers": {
+  "content-type": "text/html; charset=UTF-8"
+ },
+ "url": "https://forums.redflagdeals.com/search.php?keywords=roborock",
+ "emulation": "Profile.Chrome154",
+ "body_file": "rfd_search_roborock.html"
+}

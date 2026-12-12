@@ -1,0 +1,109 @@
+{
+ "count": 103,
+ "total": 202,
+ "items": [
+  {
+   "productId": "00021788506959",
+   "sku": "00021788506959",
+   "name": "Lotus Biscoff Creamy Cookie Butter, 14.1 oz",
+   "description": "Lotus Biscoff Creamy Cookie Butter, 14.1 oz",
+   "brand": "Biscoff",
+   "priceLabel": "locked-in price",
+   "priceNumeric": 5.99,
+   "wholePrice": 5.99,
+   "price": "$5.99",
+   "wasPriceNumeric": 6.49,
+   "wasPrice": "$6.49",
+   "adId": "03a213201e1c7bad0aa7c956127ebb32e23fb95dd63b61947465351365a187d05ffc2c26beb74ecdb333c722bff009d35d121c49bbd0f739321f24a1dbac232a44d1f294b040425f5648be631e43abab48c940117a220cd2c5f34872acfc2f4014e679b365594f87a333e9c94909d3147a5541fd62529977f7a27b1015eda5390613a3cfa947dbef3c07b7babe6a474253c62d353572515600514ebf1803328b03a8547a1e4f84918a178c75edd27b47f9c31a3a5042dd63a76282c5ee7f722d64e78894d887377c3a7d7e64ea202da19a37092f31bad05203d493a80f61e3bb@~v1",
+   "pricePerUnit": "$0.43/oz",
+   "unitOfSize": {
+    "abbreviation": "oz",
+    "type": "ounce",
+    "label": "Ounce",
+    "size": 14.0
+   },
+   "unitOfMeasure": {
+    "abbreviation": "oz",
+    "type": "ounce",
+    "label": "Ounce",
+    "size": 1.0
+   },
+   "unitOfPrice": {
+    "abbreviation": "",
+    "type": "each",
+    "label": "Each",
+    "size": 1.0
+   },
+   "taxDetails": [],
+   "sellBy": "Each",
+   "hasLoyaltyDiscount": false,
+   "isFavorite": false,
+   "isPastPurchased": false,
+   "promotionInfo": [],
+   "promotions": [],
+   "pointsBasedPromotions": [],
+   "totalNumberOfPromotions": 0,
+   "available": true,
+   "isValid": true,
+   "selection": [],
+   "wasWholePrice": 6.49,
+   "tprPrice": [
+    {
+     "markdown": 5.99,
+     "label": "locked-in price",
+     "effectiveFrom": "2026-12-06T05:00:00Z",
+     "effectiveUntil": "2026-12-13T00:00:00Z",
+     "wholePrice": 5.99,
+     "active": true
+    }
+   ],
+   "priceSource": "tpr",
+   "isConfigurable": false
+  },
+  {
+   "productId": "00681170300208",
+   "sku": "00681170300208",
+   "name": "Brad's Organic Crunchy Peanut Butter, 17.64 oz",
+   "description": "Brad's Organic Crunchy Peanut Butter, 17.64 oz",
+   "brand": "Brad's Organic",
+   "priceLabel": "",
+   "priceNumeric": 6.99,
+   "wholePrice": 6.99,
+   "price": "$6.99",
+   "pricePerUnit": "$0.39/oz",
+   "unitOfSize": {
+    "abbreviation": "oz",
+    "type": "ounce",
+    "label": "Ounce",
+    "size": 18.0
+   },
+   "unitOfMeasure": {
+    "abbreviation": "oz",
+    "type": "ounce",
+    "label": "Ounce",
+    "size": 1.0
+   },
+   "unitOfPrice": {
+    "abbreviation": "",
+    "type": "each",
+    "label": "Each",
+    "size": 1.0
+   },
+   "taxDetails": [],
+   "sellBy": "Each",
+   "hasLoyaltyDiscount": false,
+   "isFavorite": false,
+   "isPastPurchased": false,
+   "promotionInfo": [],
+   "promotions": [],
+   "pointsBasedPromotions": [],
+   "totalNumberOfPromotions": 0,
+   "available": true,
+   "isValid": true,
+   "selection": [],
+   "tprPrice": [],
+   "priceSource": "regular",
+   "isConfigurable": false
+  }
+ ]
+}

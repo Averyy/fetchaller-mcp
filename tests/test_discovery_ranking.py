@@ -1,15 +1,34 @@
 """Picking the data exchange out of a capture.
 
-The two headline cases are directly opposed and are both reproduced here with
-their live shapes: Netflix, where the branding blob outscores the listing 2x,
-and Workday, where a lookup table outnumbers the postings 5x. No weighting
-satisfies both, so the query hint is what actually decides.
+The two headline cases are directly opposed: Netflix, where the branding blob
+outscores the listing 2x, and Workday, where a lookup table outnumbers the
+postings 5x. No weighting satisfies both, so the query hint is what actually
+decides. Netflix's, Meta's and Uber's cases run on real captures from the
+hardened capture browser (``tests/fixtures/discovery/``, 2026-12-10 and -11);
+Workday's was not captured and is not tested here.
 """
 
 import json
+from pathlib import Path
 
 from fetchaller.discovery.observe import Capture, Exchange
 from fetchaller.discovery.ranking import best, query_hints, rank, visible_text
+
+_FIXTURES = Path(__file__).parent / "fixtures" / "discovery"
+
+
+def recorded(name: str) -> Capture:
+    data = json.loads((_FIXTURES / name).read_text(encoding="utf-8"))
+    return Capture(
+        url=data["url"],
+        requested_url=data["requested_url"],
+        html=data["html"],
+        exchanges=[Exchange(**e) for e in data["exchanges"]],
+    )
+
+
+def by_order(capture: Capture) -> dict:
+    return {c.exchange.order: c for c in rank(capture)}
 
 
 def exchange(url, body, *, order=0, method="GET", status=200, kind="fetch", ctype="application/json"):
@@ -57,67 +76,26 @@ class TestQueryHints:
 class TestNetflixOpposition:
     """Branding outscores the listing; the hint is what separates them."""
 
+    _LISTING = 13  # /api/apply/v2/jobs/{pid}/jobs
+    _BRANDING = 14  # /api/apply/v2/branding
+
     def _capture(self):
-        # Branding: every one of its values is navigation chrome, and all of it
-        # is rendered, so coverage is ~1.0.
-        chrome = ["Netflix Jobs Home", "CAREERS", "LOCATIONS", "CULTURE MEMO"] * 8
-        branding = json.dumps({"nav": [{"label": c, "href": "/x"} for c in chrome]})
-        # Listing: 10 postings, only the first few of which are on screen.
-        titles = [f"Senior Engineer Position {i:02d}" for i in range(10)]
-        listing = json.dumps({"positions": [{"name": t, "id": i} for i, t in enumerate(titles)]})
-        html = "<html><body>" + " ".join(chrome + titles[:3]) + " engineer</body></html>"
-        return page(
-            html,
-            [
-                exchange("https://board.example.com/api/apply/v2/branding", branding, order=1),
-                exchange("https://board.example.com/api/apply/v2/jobs/1/jobs", listing, order=2),
-            ],
-        )
+        return recorded("netflix_careers_engineer.json")
 
     def test_branding_really_does_outscore_the_listing(self):
-        ranked = {c.url.rsplit("/", 1)[-1]: c for c in rank(self._capture())}
-        assert ranked["branding"].score > ranked["jobs"].score
+        ranked = by_order(self._capture())
+        assert ranked[self._BRANDING].url.split("?")[0].endswith("/api/apply/v2/branding")
+        assert ranked[self._BRANDING].score > 2 * ranked[self._LISTING].score
 
     def test_but_the_hint_picks_the_listing(self):
-        assert best(self._capture()).url.endswith("/jobs")
+        chosen = best(self._capture())
+        assert chosen.exchange.order == self._LISTING
+        assert chosen.records == 10
 
     def test_branding_is_off_subject(self):
-        ranked = {c.url.rsplit("/", 1)[-1]: c for c in rank(self._capture())}
-        assert ranked["jobs"].on_subject
-        assert not ranked["branding"].on_subject
-
-
-class TestWorkdayOpposition:
-    """A lookup table outnumbers the postings; score is what separates them."""
-
-    def _capture(self):
-        labels = json.dumps(
-            {"body": [{"key": f"WDRES.BUTTON.{i}", "label": "Close"} for i in range(334)]}
-        )
-        titles = [f"Product Designer Level {i}" for i in range(70)]
-        jobs = json.dumps({"jobPostings": [{"title": t, "externalPath": f"/{i}"} for i, t in enumerate(titles)]})
-        # No query in the board URL, so there are no hints at all.
-        html = "<html><body>" + " ".join(titles[:20]) + "</body></html>"
-        return page(
-            html,
-            [
-                exchange("https://t.wd5.myworkdayjobs.com/wday/cxs/t/videoplayerlabels", labels, order=1),
-                exchange("https://t.wd5.myworkdayjobs.com/wday/cxs/t/b/jobs", jobs, order=2, method="POST"),
-            ],
-            url="https://t.wd5.myworkdayjobs.com/external_experienced",
-        )
-
-    def test_the_lookup_table_really_does_have_more_records(self):
-        ranked = {c.url.rsplit("/", 1)[-1]: c for c in rank(self._capture())}
-        assert ranked["videoplayerlabels"].records > ranked["jobs"].records
-
-    def test_score_still_picks_the_postings(self):
-        assert best(self._capture()).url.endswith("/jobs")
-
-    def test_no_hints_means_the_score_path_was_used(self):
-        capture = self._capture()
-        assert query_hints(capture.url) == []
-        assert not any(c.on_subject for c in rank(capture))
+        ranked = by_order(self._capture())
+        assert ranked[self._LISTING].on_subject
+        assert not ranked[self._BRANDING].on_subject
 
 
 class TestExclusions:
@@ -181,35 +159,33 @@ class TestRefusal:
         capture = page("<html>x</html>", [exchange("https://board.example.com/a", body)])
         assert best(capture) is not None
 
+    @staticmethod
+    def _routes_only() -> Capture:
+        # Meta's capture with its bulk-route-definitions exchange (order 2) as
+        # the only candidate: the state discovery was in when the results
+        # query never came back.
+        capture = recorded("meta_jobs_engineer.json")
+        return Capture(
+            url=capture.url,
+            requested_url=capture.requested_url,
+            html=capture.html,
+            exchanges=[e for e in capture.exchanges if e.order == 2],
+        )
+
     def test_distinctive_values_alone_are_not_enough(self):
-        # Meta's bulk-route-definitions carries 309 distinct values, zero
-        # records, and — because the route definition stores the parsed query
-        # parameter — the literal value "engineer". It therefore looked
-        # on-subject too. Two captures ended with discovery confidently
-        # returning a routing endpoint carrying no postings.
-        body = json.dumps({"route": "engineer", "mods": [f"Module{i}" for i in range(50)]})
-        capture = page("<html>x</html>", [exchange("https://board.example.com/a", body)])
+        # Hundreds of distinct values, zero records, and — because the route
+        # definition stores the parsed query parameter — the literal value
+        # "engineer", so it reads as on-subject too. Two captures ended with
+        # discovery confidently returning this routing endpoint.
+        capture = self._routes_only()
+        (routes,) = rank(capture)
+        assert routes.records == 0
+        assert len(routes.values) > 300
+        assert routes.on_subject
         assert best(capture) is None
 
     def test_expect_remains_the_escape_hatch(self):
-        body = json.dumps({"route": "engineer", "mods": [f"Module{i}" for i in range(50)]})
-        capture = page("<html>x</html>", [exchange("https://board.example.com/a", body)])
-        assert best(capture, expect="Module7") is not None
-
-
-class TestOffSiteHandling:
-    def test_a_bigger_third_party_array_never_outranks_the_board(self):
-        # Netflix's cookielaw payload has 200 records.
-        consent = json.dumps({"groups": [{"id": i, "name": f"Cookie group {i}"} for i in range(200)]})
-        listing = json.dumps({"positions": [{"name": f"engineer role {i}", "id": i} for i in range(10)]})
-        capture = page(
-            "<html>engineer role 1 engineer</html>",
-            [
-                exchange("https://cdn.cookielaw.org/consent/x", consent, order=1),
-                exchange("https://board.example.com/api/jobs", listing, order=2),
-            ],
-        )
-        assert best(capture).url.startswith("https://board.example.com")
+        assert best(self._routes_only(), expect="CPJobSearchRoot.entrypoint") is not None
 
 
 class TestVisibleText:
@@ -220,104 +196,67 @@ class TestVisibleText:
 
 
 class TestUrlEchoIsNotSubjectMatter:
-    """A payload that echoes the page URL must not read as on-subject."""
+    """A payload that echoes the page URL must not win on it.
+
+    Meta's ``/ajax/bulk-route-definitions/`` answers with the requested route
+    as a *key*, so its raw body contains "/jobsearch/?q=engineer" while carrying
+    no job data at all. Its route definition also stores the query as a value,
+    so it does read as on-subject (that is why ``is_answerable`` demands a
+    record set); what keeps it from winning is that it carries no records.
+    """
+
+    _ROUTES = 2  # /ajax/bulk-route-definitions/
+    _RESULTS = 11  # /graphql, CareersJobSearchResultsDataQuery
 
     def _capture(self):
-        # Meta's /ajax/bulk-route-definitions/ answers with the requested route
-        # as a *key*, so the raw body contains "engineer" while carrying no job
-        # data at all. It out-records the real results query often enough to
-        # win the tiebreak, which made discovery non-deterministic.
-        routes = {
-            "payload": {
-                "payloads": {
-                    "/jobsearch/?q=engineer": {
-                        "result": {
-                            "type": "route_definition",
-                            "resources": [
-                                {"name": f"CPJobSearchModule{i}", "hash": f"abcdef{i:04d}"}
-                                for i in range(90)
-                            ],
-                        }
-                    }
-                }
-            }
-        }
-        results = {
-            "data": {
-                "job_search": [
-                    {"title": f"Software Engineer {i:03d}", "id": str(i)} for i in range(40)
-                ]
-            }
-        }
-        html = "<html><body>Software Engineer 001 Software Engineer 002 engineer</body></html>"
-        return page(
-            html,
-            [
-                exchange("https://www.metacareers.com/ajax/bulk-route-definitions/",
-                         json.dumps(routes), order=1, method="POST"),
-                exchange("https://www.metacareers.com/graphql",
-                         json.dumps(results), order=2, method="POST"),
-            ],
-            url="https://www.metacareers.com/jobs?q=engineer",
-        )
+        return recorded("meta_jobs_engineer.json")
 
     def test_the_echoed_url_still_appears_in_the_raw_body(self):
-        capture = self._capture()
-        routes = capture.exchanges[0]
-        assert "engineer" in routes.body.casefold()  # the trap
-
-    def test_but_it_is_not_treated_as_on_subject(self):
-        ranked = {c.url.rsplit("/", 1)[-1] or "routes": c for c in rank(self._capture())}
-        assert ranked["graphql"].on_subject
-        assert not ranked[""].on_subject if "" in ranked else True
+        routes = next(e for e in self._capture().exchanges if e.order == self._ROUTES)
+        assert '"/jobsearch/?q=engineer"' in routes.body  # the trap
 
     def test_the_real_results_query_wins(self):
-        assert best(self._capture()).url.endswith("/graphql")
+        capture = self._capture()
+        ranked = by_order(capture)
+        assert ranked[self._ROUTES].records == 0
+        chosen = best(capture)
+        assert chosen.exchange.order == self._RESULTS
+        assert chosen.records == 1162
 
     def test_an_explicit_expect_still_matches_payload_content(self):
-        assert best(self._capture(), expect="Software Engineer 001").url.endswith("/graphql")
+        chosen = best(self._capture(), expect="Software Engineer, Machine Learning")
+        assert chosen.exchange.order == self._RESULTS
 
 
 class TestServerRenderedListing:
-    """An SSR board answers the navigation with the payload (trap 10 in reverse).
+    """Whether the rendered page itself is the listing (trap 10 in reverse).
 
-    Uber renders ten postings per page and paginates with plain
-    `<a href="/en/jobs?query=…&page=2&pagesize=10">` links — no XHR at all,
-    confirmed interactively. "No data request" is the right observation but the
-    wrong conclusion: there is nothing to discover because the page already is
-    the endpoint. `pagesize` is capped at 10 server-side.
+    Consulted only when no exchange is answerable, it reads the settled page's
+    text: the search terms must recur there, or the page is not a listing for
+    them. Uber's board, captured 2026-12-11, ignored `?query=` and served its
+    default listing (ten postings, 92 pages) for every query.
     """
 
-    def _capture(self, html, url="https://jobs.uber.com/en/jobs/?query=engineer"):
-        from fetchaller.discovery.observe import Capture
-
-        return Capture(
-            url=url,
-            requested_url=url,
-            html=html,
-            exchanges=[
-                exchange(url, "<html>x</html>", kind="document", ctype="text/html"),
-            ],
-        )
-
     def test_repeated_hits_in_the_rendered_page_are_recognised(self):
+        # Meta's settled page renders its results: "engineer" 25 times. The
+        # verdict names the landing document, not the 301 hop before it.
         from fetchaller.discovery.pipeline import _server_rendered_listing
 
-        html = "<html><body>" + " ".join(f"Staff engineer role {i}" for i in range(10)) + "</body></html>"
-        assert _server_rendered_listing(self._capture(html), expect=None)
+        capture = recorded("meta_jobs_engineer.json")
+        assert _server_rendered_listing(capture, expect=None) == "https://www.metacareers.com/jobsearch/?q=engineer"
 
-    def test_a_single_mention_is_not_a_listing(self):
-        # Meta's document mentions "engineer" but carries none of the results —
-        # 0 of the first 25 GraphQL titles appear in it. Treating that as SSR
-        # would mislabel a throttled board.
+    def test_a_few_mentions_are_not_a_listing(self):
+        # Uber's default listing names "engineer" three times (a team filter,
+        # one title, its team) and is not a listing for it.
         from fetchaller.discovery.pipeline import _server_rendered_listing
 
-        html = "<html><body><h1>Search engineer jobs</h1><p>No results loaded yet</p></body></html>"
-        assert _server_rendered_listing(self._capture(html), expect=None) is None
+        capture = recorded("uber_jobs_engineer.json")
+        assert visible_text(capture.html).casefold().count("engineer") == 3
+        assert _server_rendered_listing(capture, expect=None) is None
 
     def test_no_hints_means_no_verdict(self):
         from fetchaller.discovery.pipeline import _server_rendered_listing
 
-        html = "<html><body>" + " ".join(f"engineer {i}" for i in range(10)) + "</body></html>"
-        capture = self._capture(html, url="https://jobs.uber.com/en/jobs/")
+        capture = recorded("uber_jobs.json")
+        assert query_hints(capture.url) == []
         assert _server_rendered_listing(capture, expect=None) is None

@@ -1,0 +1,149 @@
+{
+ "product": {
+  "productId": "4f3dd361-85e5-4d16-8e29-d71555360f39",
+  "retailerProductId": "7647EA",
+  "type": "REGULAR",
+  "name": "Driscoll's Raspberries 170 g",
+  "brand": "Driscoll's",
+  "packSizeDescription": "170g",
+  "price": {
+   "amount": "4.99",
+   "currency": "CAD"
+  },
+  "unitPrice": {
+   "price": {
+    "amount": "2.94",
+    "currency": "CAD"
+   },
+   "unit": "fop.price.per.100gram",
+   "unitName": "PER_100G"
+  },
+  "available": true,
+  "isVerifiedPurchase": false,
+  "quantityInBasket": 0,
+  "maxQuantityReached": false,
+  "promotions": [
+   {
+    "promoId": "6e15ea04-e11a-43ed-9a97-0218bf31510f",
+    "retailerPromotionId": "208039_39b78120-9786-4377-aa05-fb5660561a4f",
+    "description": "SALE",
+    "type": "OFFER",
+    "presentationMode": "DEFAULT",
+    "limitReached": false
+   }
+  ],
+  "taxCodesDisplayNames": [],
+  "promoPrice": {
+   "amount": "3.77",
+   "currency": "CAD"
+  },
+  "promoUnitPrice": {
+   "price": {
+    "amount": "2.22",
+    "currency": "CAD"
+   },
+   "unit": "fop.price.per.100gram",
+   "unitName": "PER_100G"
+  },
+  "imageConfig": {
+   "availableFormats": [
+    "jpg",
+    "webp"
+   ],
+   "availableResolutions": [
+    "100x100",
+    "150x150",
+    "200x200",
+    "300x300",
+    "350x350",
+    "410x410",
+    "500x500",
+    "640x640",
+    "800x800",
+    "960x960",
+    "1120x1120",
+    "1280x1280"
+   ]
+  },
+  "imageIds": [
+   "d31704d1-2437-471f-a822-56ec4660ee93",
+   "dd1b8b84-628a-4b2d-be0d-066d32f5bca5"
+  ],
+  "iconAttributes": [
+   {
+    "label": "Vegetarian",
+    "file": "vegetarian"
+   },
+   {
+    "label": "Vegan",
+    "file": "vegan"
+   }
+  ],
+  "icons": [],
+  "basketLines": [],
+  "quickAddEligible": true,
+  "timeRestricted": false,
+  "alternatives": [],
+  "isInShoppingList": false,
+  "isInCurrentCatalog": true,
+  "medicalQuestionnaireRequired": false,
+  "retailerFinancingPlanIds": [],
+  "alcohol": false,
+  "categoryPath": [
+   "Fresh Fruits & Vegetables",
+   "Fresh Fruits",
+   "Berries"
+  ],
+  "isNew": false
+ },
+ "bopData": {
+  "detailedDescription": "",
+  "fields": [
+   {
+    "title": "countryOfOrigin",
+    "content": "Due to the nature of this product, the country of origin can vary in order to maintain availability. Your product will be sourced from one of the following countries: USA / Mexico"
+   },
+   {
+    "title": "brand",
+    "content": "Driscoll's"
+   },
+   {
+    "title": "nutritionalData",
+    "content": "﻿per 80 g\n<br />\n<table><tbody></tbody><tbody><tr><td><b>Calories 40</b></td><td>                     \n\t\t% Daily Value</td></tr><tr><td><b>Fat</b> 0.5 g</td><td>                     1 %</td></tr><tr><td> Saturated </td><td>                     </td></tr><tr><td> + Trans </td><td></td></tr><tr><td> Polyunsaturated 0.3 g</td><td></td></tr><tr><td>  Omega6 </td><td></td></tr><tr><td>  Omega3 </td><td></td></tr><tr><td> Monounsaturated  </td><td></td></tr><tr><td><b>Carbohydrate</b> 10 g</td><td>                     </td></tr><tr><td> Fibre 5 g</td><td>                     18 %</td></tr><tr><td> Sugars 4 g</td><td>                     4 %</td></tr><tr><td> SugarAlcohols 0 g</td><td></td></tr><tr><td><b>Protein</b> 1 g</td><td></td></tr><tr><td><b>Cholesterol</b> </td><td></td></tr><tr><td><b>Sodium</b> 1 mg</td><td>                     1 %</td></tr><tr><td>Potassium 125 mg</td><td>                     4 %</td></tr><tr><td>Calcium 20 mg</td><td>                     2 %</td></tr><tr><td>Iron 0.5 mg</td><td>                     3 %</td></tr></tbody></table>"
+   },
+   {
+    "title": "recyclingInformation",
+    "content": "We seek to be accurate with respect to the ingredients, nutritional information, product images and descriptions listed on our website, however, this information may change from time to time. Please always refer to the product package for the most current and accurate ingredient and nutrition information or other product information."
+   }
+  ],
+  "breadcrumbs": [
+   {
+    "categoryName": "Fresh Fruits & Vegetables",
+    "categoryId": "43a936d1-df1d-4bf1-a09c-b23c6a8edf63"
+   },
+   {
+    "categoryName": "Fresh Fruits",
+    "categoryId": "9b6d91b9-3da5-4290-a02b-1c01103772f3"
+   },
+   {
+    "categoryName": "Berries",
+    "categoryId": "b3db2d8d-7aaa-4693-b067-06f9e13116dd"
+   }
+  ]
+ },
+ "bopPromotions": [
+  {
+   "promoId": "6e15ea04-e11a-43ed-9a97-0218bf31510f",
+   "retailerPromotionId": "208039_39b78120-9786-4377-aa05-fb5660561a4f",
+   "description": "SALE",
+   "longDescription": "Price valid from 2026-12-03 to 2026-12-09",
+   "type": "OFFER",
+   "presentationMode": "DEFAULT",
+   "limitReached": false,
+   "isMultiBuy": false
+  }
+ ],
+ "similarProducts": [],
+ "relatedProducts": [],
+ "detailedImages": []
+}

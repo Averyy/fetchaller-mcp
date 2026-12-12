@@ -130,6 +130,19 @@ class TestStripCountryTokens:
         assert jobfilter.strip_country_tokens(["toronto"], "") == ["toronto"]
 
 
+class TestBounded:
+    def test_a_cut_ends_on_a_word_and_says_how_much_is_missing(self):
+        # Literal words, not a board answer. Every board once cut fields and
+        # bodies mid-word with a bare slice and nothing to show they went on.
+        assert jobfilter.bounded("Senior Software Engineer", 24) == ("Senior Software Engineer", "")
+        assert jobfilter.bounded("Senior Software Engineer", 20) == (
+            "Senior Software",
+            " … (cut: 9 more characters)",
+        )
+        # A single unbroken run is cut where it stands.
+        assert jobfilter.bounded("Supercalifragilistic", 5) == ("Super", " … (cut: 15 more characters)")
+
+
 class TestCountsLine:
     """The summary line, which reports two numbers that count different pools.
 

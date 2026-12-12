@@ -36,6 +36,7 @@ from dataclasses import dataclass, field
 from urllib.parse import quote
 
 import wafer
+from bs4 import BeautifulSoup
 
 from ..content._json_extract import extract_json_object
 from ..ratelimit import costco_limiter
@@ -486,6 +487,15 @@ def _text(attrs: dict, key: str) -> list[str]:
     return []
 
 
+def _plain(text: str) -> str:
+    """A statement as text. costco.com writes some with markup: "... Limit 2 per member. <a
+    href='/promo-terms-conditions.html'>Terms & Conditions</a>" (2026-12-10), which the Markdown row
+    would carry as raw HTML with a link relative to the site."""
+    if "<" not in text:
+        return text
+    return " ".join(BeautifulSoup(text, "html.parser").get_text().split())
+
+
 def _flag(attrs: dict, key: str) -> bool:
     value = attrs.get(key)
     numbers = value.get("numbers") if isinstance(value, dict) else None
@@ -532,7 +542,9 @@ def parse_items(data: dict) -> list[dict]:
                     for p in stock.get("promotions") or []
                     if isinstance(p, dict) and p.get("short_text")
                 ],
-                "statements": _text(attrs, "promotional_statement") + _text(attrs, "marketing_statement"),
+                "statements": [
+                    _plain(s) for s in _text(attrs, "promotional_statement") + _text(attrs, "marketing_statement")
+                ],
                 "member_only": _flag(attrs, "member_only"),
                 "price_in_cart": _flag(attrs, "disp_price_in_cart_only"),
             }

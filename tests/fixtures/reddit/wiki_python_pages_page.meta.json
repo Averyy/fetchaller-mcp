@@ -1,0 +1,15 @@
+{
+ "captured": "2026-12-10",
+ "request": {
+  "method": "GET",
+  "url": "https://www.reddit.com/r/Python/wiki/pages/",
+  "json": null
+ },
+ "status": 200,
+ "headers": {
+  "content-type": "text/html; charset=utf-8"
+ },
+ "url": "https://www.reddit.com/r/Python/wiki/pages/",
+ "emulation": "Profile.Chrome154",
+ "body_file": "wiki_python_pages_page.html"
+}

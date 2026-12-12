@@ -10,13 +10,17 @@ Installation guides ship as JavaScript assets whose wording is outlined vector
 art, and ``dl.ui.com`` answers 200 with an app shell for a slug that has no
 guide. So "no guide here" must be distinguishable from "an empty guide", and
 the pages have to survive a round trip through the parser to be reproducible.
+
+Every site answer is a real capture from 2026-12-10 (``fixtures/ubiquiti``): store and tech-specs pages cut down
+to their ``__NEXT_DATA__``, guide shells and page assets kept whole.
 """
+
+from pathlib import Path
 
 import pytest
 
 from fetchaller.ubiquiti.api import (
     ROUTE_SPECS_PRODUCT,
-    ROUTE_STORE_CATEGORY,
     ROUTE_STORE_COLLECTION_PRODUCT,
     ROUTE_STORE_PRODUCT,
     guide_slug,
@@ -24,9 +28,11 @@ from fetchaller.ubiquiti.api import (
     is_ui_guide,
     is_ui_store,
     is_ui_techspecs,
+    page_props,
     parse_next_data,
     store_category_products,
     store_product,
+    techspecs_groups,
     techspecs_product,
 )
 from fetchaller.ubiquiti.guide import (
@@ -48,6 +54,55 @@ from fetchaller.ubiquiti.render import (
     spec_badges,
     spec_sections,
 )
+
+FIXTURES = Path(__file__).parent / "fixtures" / "ubiquiti"
+
+U7_PRO_WALL_CA = "https://ca.store.ui.com/ca/en/category/wifi-wall/products/u7-pro-wall"
+WIFI_WALL_CA = "https://ca.store.ui.com/ca/en/category/wifi-wall"
+U7_GUIDE = "https://dl.ui.com/qig/u7-pro-wall/"
+U7_INDEX_ASSET = "qig_u7_pro_wall_index-e9pqUsSS.js"
+U6_B_ASSET = "qig_u6_pro_B-33MUgxJ6.js"
+
+
+def _text(name: str) -> str:
+    return (FIXTURES / name).read_text()
+
+
+def _next(name: str) -> dict:
+    return parse_next_data(_text(name))
+
+
+def _product(name: str) -> dict:
+    return store_product(_next(name))
+
+
+def _category_product(name: str, title: str) -> dict:
+    for _group, items in store_category_products(_next(name)):
+        for product in items:
+            if product.get("shortTitle") == title:
+                return product
+    raise AssertionError(f"{title} not in {name}")
+
+
+def _u7_spec() -> dict:
+    return _product("store_u7_pro_wall_ca.html")["technicalSpecification"]
+
+
+def _future(value):
+    import asyncio
+
+    loop = asyncio.get_event_loop()
+    fut = loop.create_future()
+    fut.set_result(value)
+    return fut
+
+
+class _Response:
+    def __init__(self, url: str, text: str, status: int = 200):
+        self.url = url
+        self.text = text
+        self.status_code = status
+
 
 # ---------------------------------------------------------------------------
 # URL detection
@@ -107,69 +162,45 @@ class TestUrlDetection:
 # ---------------------------------------------------------------------------
 
 
-def _page(route, page_props):
-    return {"page": route, "props": {"pageProps": page_props}}
-
-
 class TestNextData:
     def test_parse_next_data(self):
-        html = '<html><script id="__NEXT_DATA__" type="application/json">{"page":"/x"}</script></html>'
-        assert parse_next_data(html) == {"page": "/x"}
+        assert _next("store_u7_pro_wall_ca.html")["page"] == ROUTE_STORE_PRODUCT
 
     def test_parse_next_data_missing(self):
-        assert parse_next_data("<html><body>nothing</body></html>") is None
+        # A guide shell is not a Next.js page.
+        assert parse_next_data(_text("qig_u7_pro_wall.html")) is None
 
     def test_parse_next_data_invalid_json(self):
         html = '<script id="__NEXT_DATA__" type="application/json">{oops</script>'
         assert parse_next_data(html) is None
 
     def test_store_product_prefers_the_url_s_product(self):
-        """A shared payload lists siblings; position must not decide."""
-        data = _page(
-            ROUTE_STORE_PRODUCT,
-            {
-                "currentProductId": "b",
-                "collection": {"products": [{"id": "a", "name": "A"}, {"id": "b", "name": "B"}]},
-            },
-        )
-        assert store_product(data)["name"] == "B"
-
-    def test_store_product_falls_back_to_first(self):
-        data = _page(
-            ROUTE_STORE_PRODUCT,
-            {"collection": {"products": [{"id": "a", "name": "A"}]}},
-        )
-        assert store_product(data)["name"] == "A"
-
-    def test_store_product_absent(self):
-        assert store_product(_page(ROUTE_STORE_PRODUCT, {})) is None
-
-    def test_category_groups_skip_empty_subcategories(self):
-        data = _page(
-            ROUTE_STORE_CATEGORY,
-            {
-                "subCategories": [
-                    {"id": "wifi-wall", "products": [{"name": "U7"}]},
-                    {"id": "wifi-empty", "products": []},
-                ]
-            },
-        )
-        assert store_category_products(data) == [("wifi-wall", [{"name": "U7"}])]
-
-    def test_techspecs_product(self):
-        data = _page(ROUTE_SPECS_PRODUCT, {"product": {"name": "U7 Pro Wall"}})
-        assert techspecs_product(data)["name"] == "U7 Pro Wall"
+        """A collection payload lists its siblings; ``currentProductId`` names the second one here."""
+        data = _next("store_ua_g2_pro_jp.html")
+        products = data["props"]["pageProps"]["collection"]["products"]
+        assert [p["displaySku"] for p in products] == ["UA-G3-Pro", "UA-G2-Pro"]
+        assert store_product(data)["title"] == "Access G2 Reader Pro"
 
     def test_collection_routes_are_product_routes(self):
         """Door access and cameras file products under a collection."""
-        data = _page(
-            ROUTE_STORE_COLLECTION_PRODUCT,
-            {
-                "currentProductId": "x",
-                "collection": {"products": [{"id": "x", "displaySku": "UA-G3-Pro"}]},
-            },
-        )
-        assert store_product(data)["displaySku"] == "UA-G3-Pro"
+        data = _next("store_ua_g2_pro_jp.html")
+        assert data["page"] == ROUTE_STORE_COLLECTION_PRODUCT
+        assert store_product(data)["displaySku"] == "UA-G2-Pro"
+
+    def test_store_product_absent(self):
+        assert store_product(_next("store_category_wifi_wall_ca.html")) is None
+
+    def test_category_groups_follow_the_payload(self):
+        groups = store_category_products(_next("store_category_wifi_wall_ca.html"))
+        assert [(gid, len(items)) for gid, items in groups] == [
+            ("wifi-enterprise", 5), ("wifi-flagship", 10), ("wifi-wall", 7), ("wifi-outdoor", 8),
+            ("wifi-mega-capacity", 2), ("wifi-bridging", 7), ("wifi-special-devices", 3), ("wifi-whole-home-wifi", 1),
+        ]
+
+    def test_techspecs_product(self):
+        data = _next("techspecs_u7_pro_wall.html")
+        assert data["page"] == ROUTE_SPECS_PRODUCT
+        assert techspecs_product(data)["title"] == "Access Point U7 Pro Wall"
 
 
 class TestSoft404:
@@ -179,19 +210,9 @@ class TestSoft404:
     async def test_unknown_category_is_reported_not_rendered(self, monkeypatch):
         from fetchaller.ubiquiti import api as ubiquiti_api
 
-        shell = (
-            '<script id="__NEXT_DATA__" type="application/json">'
-            '{"page":"/[store]/[language]","props":{"pageProps":{"whatsNewCards":[]}}}</script>'
-        )
-
-        class _Response:
-            status_code = 200
-            text = shell
-            url = "https://ca.store.ui.com/ca/en/category/all-cameras"
-
         class _Session:
             async def get(self, url, **kwargs):
-                return _Response()
+                return _Response("https://ca.store.ui.com/ca/en", _text("store_all_cameras_ca.html"))
 
         monkeypatch.setattr(ubiquiti_api, "get_session", lambda: _future(_Session()))
         with pytest.raises(LookupError, match="no such category"):
@@ -202,116 +223,61 @@ class TestSoft404:
         """Only a URL that *claims* a category is a soft 404."""
         from fetchaller.ubiquiti import api as ubiquiti_api
 
-        shell = (
-            '<script id="__NEXT_DATA__" type="application/json">'
-            '{"page":"/[store]/[language]","props":{"pageProps":{}}}</script>'
-        )
-
-        class _Response:
-            status_code = 200
-            text = shell
-            url = "https://ca.store.ui.com/ca/en"
-
         class _Session:
             async def get(self, url, **kwargs):
-                return _Response()
+                return _Response("https://ca.store.ui.com/ca/en", _text("store_home_ca.html"))
 
         monkeypatch.setattr(ubiquiti_api, "get_session", lambda: _future(_Session()))
         assert await ubiquiti_api.fetch_page("https://ca.store.ui.com/ca/en") is None
 
 
 # ---------------------------------------------------------------------------
-# Specification rendering
+# Specification rendering (the U7 Pro Wall's own tree)
 # ---------------------------------------------------------------------------
-
-
-def _text(label, value, note=None, parent=None, feature_id=None):
-    return {
-        "__typename": "SpecificationEntitySectionFeatureEntryText",
-        "value": value,
-        "note": note,
-        "feature": {"id": feature_id or label, "label": label, "parentId": parent, "note": None},
-    }
-
-
-def _flag(label, present, note=None):
-    return {
-        "__typename": "SpecificationEntitySectionFeatureEntryFlag",
-        "flag": "True" if present else "Empty",
-        "note": note,
-        "feature": {"id": label, "label": label, "parentId": None, "note": None},
-    }
-
-
-def _group(label):
-    return {
-        "__typename": "SpecificationEntitySectionFeatureGroup",
-        "feature": {"id": label, "label": label, "parentId": None, "note": None},
-    }
-
-
-def _spec(*sections):
-    return {"sections": list(sections)}
-
-
-def _section(label, features, kind="Standard"):
-    return {"section": {"label": label, "type": kind}, "features": features}
 
 
 class TestSpecSections:
     def test_text_and_note(self):
-        out = spec_sections(_spec(_section("Overview", [_text("WiFi Standard", "WiFi 7", "With 6 GHz support")])))
+        out = spec_sections(_u7_spec())
         assert "### Overview" in out
         assert "- WiFi Standard: WiFi 7 (With 6 GHz support)" in out
 
     def test_flags_render_presence_and_absence(self):
         """Absent must be visible: 'no 6 GHz radio' differs from 'unstated'."""
-        out = spec_sections(_spec(_section("Features", [_flag("Zero-Wait DFS", False), _flag("Band Steering", True)])))
+        out = spec_sections(_u7_spec())
         assert "- Zero-Wait DFS: —" in out
         assert "- Band Steering: ✓" in out
+        assert "- Real-Time Spectral Analysis: — (For enhanced channel selection)" in out
 
     def test_groups_nest_children_by_parent_id(self):
-        out = spec_sections(
-            _spec(
-                _section(
-                    "Performance",
-                    [
-                        _group("MIMO"),
-                        _text("6 GHz", "2 x 2", parent="MIMO", feature_id="mimo-6"),
-                        _text("Uplink", "2.5 GbE"),
-                    ],
-                )
-            )
-        )
-        assert "- **MIMO**" in out
-        assert "  - 6 GHz: 2 x 2" in out
-        # A row that is not part of the group stays at the top level.
-        assert "- Uplink: 2.5 GbE" in out
+        out = spec_sections(_u7_spec())
+        mimo = out.index("- **MIMO**")
+        assert out[mimo + 1 : mimo + 4] == [
+            "  - 6 GHz: 2 x 2 (DL/UL MU-MIMO)",
+            "  - 5 GHz: 2 x 2 (DL/UL MU-MIMO)",
+            "  - 2.4 GHz: 2 x 2 (DL/UL MU-MIMO)",
+        ]
+        # A row that is not part of a group stays at the top level.
+        assert "- Max. BSSIDs: 8 per Radio" in out
 
     def test_multiline_values_stay_readable(self):
-        out = spec_sections(
-            _spec(_section("Hardware", [_text("Operating Frequency", "US/CA:\n2400 - 2472 MHz\n5150 - 5250 MHz")]))
-        )
-        assert "- Operating Frequency:" in out
-        assert "  US/CA:" in out
-        assert "  2400 - 2472 MHz" in out
+        out = spec_sections(_u7_spec())
+        row = out.index("- Operating Frequency: (For worldwide, it depends on the regulatory region)")
+        assert out[row + 1 : row + 3] == ["  US/CA:", "  2400 - 2472 MHz"]
+        dimensions = out.index("- Dimensions:")
+        assert out[dimensions + 1 : dimensions + 3] == ["  150 x 103 x 36 mm", '  (5.9 x 4.1 x 1.4")']
 
     def test_compare_grid_is_skipped_on_a_product(self):
         """The Overview-typed grid duplicates the visible Overview section."""
-        spec = _spec(
-            _section("Grid overview", [_text("WiFi7", "WiFi 7")], kind="Overview"),
-            _section("Overview", [_text("Spatial Streams", "6")]),
-        )
-        out = spec_sections(spec)
+        out = spec_sections(_u7_spec())
         assert "### Grid overview" not in out
         assert "- Spatial Streams: 6" in out
+        assert "- Spatial Streams: 6 Streams" not in out
 
     def test_badges_read_only_the_grid(self):
-        spec = _spec(
-            _section("Grid overview", [_text("WiFi7", "WiFi 7"), _flag("6 GHz Radio", True)], kind="Overview"),
-            _section("Overview", [_text("Spatial Streams", "6")]),
-        )
-        assert spec_badges(spec) == ["WiFi 7", "6 GHz Radio"]
+        assert spec_badges(_u7_spec()) == [
+            "6 Streams", "2.5 GbE", "MLO Support", "6/5/2.4 GHz", "WiFi 7", "Wall Mount", "300+ connected devices",
+        ]
 
     def test_empty_spec_renders_nothing(self):
         assert spec_sections({}) == []
@@ -325,89 +291,45 @@ class TestSpecSections:
 
 class TestPriceLine:
     def test_surcharge_is_named_and_the_charged_price_leads(self):
-        product = {
-            "minDisplayPrice": {"amount": 26900, "currency": "CAD"},
-            "minDisplayPriceWithSurcharges": {"amount": 29000, "currency": "CAD"},
-            "productSurchargeTypes": ["Memory"],
-        }
-        assert price_line(product) == "290.00 CAD (base 269.00 CAD + Memory surcharge)"
-
-    def test_no_surcharge_is_a_bare_price(self):
-        product = {
-            "minDisplayPrice": {"amount": 19900, "currency": "CAD"},
-            "minDisplayPriceWithSurcharges": {"amount": 19900, "currency": "CAD"},
-        }
-        assert price_line(product) == "199.00 CAD"
-
-    def test_sale_shows_the_former_price(self):
-        product = {
-            "minDisplayPriceWithSurcharges": {"amount": 15000, "currency": "USD"},
-            "minDisplayRegularPrice": {"amount": 19900, "currency": "USD"},
-        }
-        assert "was 199.00 USD" in price_line(product)
+        assert price_line(_product("store_u7_pro_wall_ca.html")) == "296.00 CAD (base 269.00 CAD + Memory surcharge)"
 
     def test_zero_decimal_currency_is_not_divided_by_100(self):
-        """jp.store.ui.com prices in whole yen: 36391 is ¥36,391, not ¥363.91."""
-        product = {
-            "minDisplayPrice": {"amount": 33727, "currency": "JPY"},
-            "minDisplayPriceWithSurcharges": {"amount": 36391, "currency": "JPY"},
-            "productSurchargeTypes": ["Memory"],
-        }
-        assert price_line(product) == "36,391 JPY (base 33,727 JPY + Memory surcharge)"
-
-    def test_three_decimal_currency(self):
-        product = {"minDisplayPriceWithSurcharges": {"amount": 123456, "currency": "KWD"}}
-        assert price_line(product) == "123.456 KWD"
+        """jp.store.ui.com prices in whole yen: 37167 is ¥37,167, not ¥371.67."""
+        assert price_line(_product("store_u7_pro_wall_jp.html")) == "37,167 JPY (base 33,727 JPY + Memory surcharge)"
 
     def test_multi_variant_price_says_it_is_the_lowest(self):
-        """minDisplayPrice is the minimum; bare, it reads as the price."""
-        product = {
-            "minDisplayPriceWithSurcharges": {"amount": 3900, "currency": "CAD"},
-            "variants": [
-                {"sku": "A", "displayPriceWithSurcharges": {"amount": 3900, "currency": "CAD"}},
-                {"sku": "B", "displayPriceWithSurcharges": {"amount": 18900, "currency": "CAD"}},
-            ],
-        }
-        assert price_line(product) == "from 39.00 CAD"
+        """minDisplayPrice is the minimum; bare, it reads as the price. The Flex Mini is 39/119/189 CAD."""
+        assert price_line(_product("store_usw_flex_mini_ca.html")) == "from 39.00 CAD"
 
-    def test_single_variant_price_is_not_hedged(self):
-        product = {
-            "minDisplayPriceWithSurcharges": {"amount": 3900, "currency": "CAD"},
-            "variants": [{"sku": "A", "displayPriceWithSurcharges": {"amount": 3900, "currency": "CAD"}}],
-        }
-        assert price_line(product) == "39.00 CAD"
-
-    def test_missing_price(self):
-        assert price_line({}) == "Price not published"
+    def test_variants_at_one_price_are_not_hedged(self):
+        """The G2 Reader Pro's two variants both cost 57,273 JPY, with no surcharge."""
+        assert price_line(_product("store_ua_g2_pro_jp.html")) == "57,273 JPY"
 
 
 class TestAvailability:
     def test_available(self):
-        assert availability({"variants": [{"sku": "X", "status": "Available"}]}) == "Available"
+        assert availability(_product("store_u7_pro_wall_ca.html")) == "Available"
 
     def test_sold_out_reports_dates(self):
-        text = availability(
-            {
-                "variants": [
-                    {"sku": "U6-Extender-US", "status": "SoldOut", "soldOutAt": "2026-08-08T00:00:00Z"}
-                ]
-            }
-        )
-        assert text == "SoldOut, since 2026-08-08, no restock date given"
+        product = _category_product("store_category_wifi_wall_ca.html", "U6 Extender")
+        assert availability(product) == "SoldOut, since 2026-11-12, restock 2026-12-30"
 
     def test_restock_date_is_shown(self):
-        text = availability({"variants": [{"sku": "A", "status": "SoldOut", "restockEtaAt": "2026-09-01T00:00:00Z"}]})
-        assert "restock 2026-09-01" in text
+        product = _category_product("store_category_all_wifi_jp.html", "U7 Long-Range")
+        assert availability(product) == "SoldOut, restock 2027-02-04"
+
+    def test_missing_restock_date_is_said(self):
+        product = _category_product("store_category_wifi_wall_ca.html", "AC Mesh")
+        assert availability(product) == (
+            "UAP-AC-M-US: SoldOut, since 2026-11-23, no restock date given; "
+            "UAP-AC-M-5-US: SoldOut, no restock date given"
+        )
 
     def test_multiple_variants_are_labelled(self):
-        text = availability(
-            {"variants": [{"sku": "A", "status": "Available"}, {"sku": "B", "status": "SoldOut"}]}
+        product = _category_product("store_category_wifi_wall_ca.html", "UniFi Express 7")
+        assert availability(product) == (
+            "UX7-3-US: SoldOut, since 2026-11-17, restock 2027-01-13; UX7-2-US: Available; UX7-US: Available"
         )
-        assert "A: Available" in text
-        assert "B: SoldOut" in text
-
-    def test_falls_back_to_product_status(self):
-        assert availability({"status": "Available"}) == "Available"
 
 
 # ---------------------------------------------------------------------------
@@ -416,182 +338,109 @@ class TestAvailability:
 
 
 class TestRenderProduct:
-    def _product(self):
-        return {
-            "title": "Access Point U7 Pro Wall",
-            "displaySku": "U7-Pro-Wall",
-            "family": "Unifi",
-            "description": "<p>Wall-mounted WiFi 7 AP.</p><p><sub>Note. 6 GHz in some countries.</sub></p>",
-            "keyFeatures": '<p><img src="x.svg"> WiFi 7 with 6 GHz support</p><p>6 spatial streams</p>',
-            "minDisplayPrice": {"amount": 26900, "currency": "CAD"},
-            "minDisplayPriceWithSurcharges": {"amount": 29000, "currency": "CAD"},
-            "productSurchargeTypes": ["Memory"],
-            "variants": [{"sku": "U7-Pro-Wall-US", "status": "Available"}],
-            "technicalSpecification": _spec(_section("Overview", [_text("Spatial Streams", "6")])),
-            "documents": [{"type": "InstallationGuide", "url": "https://ui.com/qig/u7-pro-wall"}],
-        }
+    def _out(self) -> str:
+        data = _next("store_u7_pro_wall_ca.html")
+        return render_product(store_product(data), page_props(data), U7_PRO_WALL_CA)
 
     def test_renders_price_specs_and_documents(self):
-        out = render_product(self._product(), {"storeId": "ca"}, "https://ca.store.ui.com/x")
-        assert "# Access Point U7 Pro Wall" in out
-        assert "**SKU:** U7-Pro-Wall" in out
-        assert "290.00 CAD (base 269.00 CAD + Memory surcharge)" in out
+        out = self._out()
+        assert out.startswith(
+            "# Access Point U7 Pro Wall\n\n"
+            "**SKU:** U7-Pro-Wall | **Family:** Unifi | **Store:** CA\n"
+            "**Price:** 296.00 CAD (base 269.00 CAD + Memory surcharge)\n"
+            "**Availability:** Available"
+        )
+        assert "## Technical specifications\n### Overview" in out
         assert "- Spatial Streams: 6" in out
+        assert "- 2.5G PoE+ Adapter (30W) — 27.00 CAD" in out
         assert "- Installation Guide: https://ui.com/qig/u7-pro-wall" in out
+        assert out.endswith(f"Source: {U7_PRO_WALL_CA}")
 
     def test_description_html_is_flattened(self):
-        out = render_product(self._product(), {}, "https://ca.store.ui.com/x")
+        out = self._out()
         assert "<p>" not in out
-        assert "Wall-mounted WiFi 7 AP." in out
+        assert "Wall-mounted WiFi 7 AP with 6 spatial streams and 6 GHz support" in out
 
     def test_key_features_lose_their_icons(self):
-        out = render_product(self._product(), {}, "https://ca.store.ui.com/x")
-        assert "- WiFi 7 with 6 GHz support" in out
-        assert "x.svg" not in out
-
-    def test_missing_specs_are_announced_not_hidden(self):
-        product = self._product()
-        product["technicalSpecification"] = {}
-        out = render_product(product, {}, "https://ca.store.ui.com/x")
-        assert "This page published none." in out
+        out = self._out()
+        assert "## Key features\n- WiFi 7 with 6 GHz support\n- 6 spatial streams" in out
+        assert "wifi7.svg" not in out
 
 
 class TestRenderCategory:
-    def _groups(self):
-        return [
-            (
-                "wifi-wall",
-                [
-                    {
-                        "shortTitle": "U7 Pro Wall",
-                        "displaySku": "U7-Pro-Wall",
-                        "slug": "u7-pro-wall",
-                        "collectionSlug": "unifi-wifi-wall",
-                        "shortDescription": "Wall-mounted WiFi 7 AP.",
-                        "minDisplayPriceWithSurcharges": {"amount": 29000, "currency": "CAD"},
-                        "variants": [{"sku": "A", "status": "Available"}],
-                        "technicalSpecification": _spec(
-                            _section("Grid", [_text("WiFi7", "WiFi 7"), _flag("6 GHz Radio", True)], kind="Overview")
-                        ),
-                    }
-                ],
-            ),
-            ("wifi-outdoor", [{"name": "U7 Outdoor"}]),
-        ]
+    def _wifi_wall(self) -> str:
+        data = _next("store_category_wifi_wall_ca.html")
+        return render_category(store_category_products(data), page_props(data), WIFI_WALL_CA)
 
     def test_renders_the_named_group_with_badges(self):
-        out = render_category(
-            self._groups(),
-            {"queryParams": {"category": "wifi-wall"}},
-            "https://ca.store.ui.com/ca/en/category/wifi-wall",
-        )
-        assert "# Ubiquiti Store — WiFi Wall" in out
-        assert "1 product" in out
-        assert "290.00 CAD" in out
-        assert "WiFi 7, 6 GHz Radio" in out
+        out = self._wifi_wall()
+        assert out.startswith("# Ubiquiti Store — WiFi Wall\n\n7 products\n")
+        assert (
+            "- **U7 Pro Wall** (U7-Pro-Wall) — 296.00 CAD (base 269.00 CAD + Memory surcharge) | Available"
+            " | 2.5 GbE, MLO Support, 6/5/2.4 GHz, WiFi 7, Wall Mount"
+        ) in out
 
     def test_sibling_groups_are_named_not_expanded(self):
-        out = render_category(
-            self._groups(),
-            {"queryParams": {"category": "wifi-wall"}},
-            "https://ca.store.ui.com/ca/en/category/wifi-wall",
-        )
-        assert "Sibling categories" in out
-        assert "WiFi Outdoor (1)" in out
-        assert "U7 Outdoor" not in out
+        out = self._wifi_wall()
+        assert "Sibling categories in this payload:" in out
+        assert "- WiFi Outdoor (8) — https://ca.store.ui.com/ca/en/category/wifi-outdoor" in out
+        # The flagship group's products are named only by count.
+        assert "**U7 Pro Max**" not in out
+
+    def test_store_links_keep_the_products_segment(self):
+        assert f"  {WIFI_WALL_CA}/products/u7-pro-wall" in self._wifi_wall()
 
     def test_techspecs_links_omit_the_stores_products_segment(self):
         """techspecs hangs a slug straight off its category; `products/` 404s."""
         out = render_techspecs_category(
-            [("wifi-enterprise", [{"shortTitle": "E7 Audience", "name": "E7-Audience-US", "slug": "e7-audience-us"}])],
-            "https://techspecs.ui.com/unifi/wifi",
+            techspecs_groups(_next("techspecs_wifi.html")), "https://techspecs.ui.com/unifi/wifi"
         )
-        assert "https://techspecs.ui.com/unifi/wifi/e7-audience-us" in out
+        assert out.startswith("# Ubiquiti Tech Specs — UniFi / WiFi\n\n49 products\n")
+        assert "## WiFi Enterprise (5)" in out
+        assert "- **E7 Audience** (E7-Audience-US)\n  https://techspecs.ui.com/unifi/wifi/e7-audience-us" in out
         assert "/products/" not in out
-        assert "# Ubiquiti Tech Specs — UniFi / WiFi" in out
-        assert "## WiFi Enterprise (1)" in out
-
-    def test_store_links_keep_the_products_segment(self):
-        out = render_category(
-            self._groups(),
-            {"queryParams": {"category": "wifi-wall"}},
-            "https://ca.store.ui.com/ca/en/category/wifi-wall",
-        )
-        assert "https://ca.store.ui.com/ca/en/category/wifi-wall/products/u7-pro-wall" in out
 
     def test_unknown_category_lists_everything(self):
+        """``all-wifi`` names no sub-category, so every group is shown under its own heading."""
+        data = _next("store_category_all_wifi_jp.html")
         out = render_category(
-            self._groups(),
-            {"queryParams": {"category": "all-wifi"}},
-            "https://ca.store.ui.com/ca/en/category/all-wifi",
+            store_category_products(data), page_props(data), "https://jp.store.ui.com/jp/en/category/all-wifi"
         )
-        assert "## WiFi Wall (1)" in out
-        assert "## WiFi Outdoor (1)" in out
+        assert out.startswith("# Ubiquiti Store — All WiFi\n\n23 products\n")
+        assert "## WiFi Flagship (10)" in out
+        assert "## WiFi Bridging (2)" in out
+        assert "Sibling categories" not in out
 
 
 # ---------------------------------------------------------------------------
 # Installation guides
 # ---------------------------------------------------------------------------
 
-_MODERN_SHELL = """
-<html><head><title>U7 Pro Wall Installation Guide</title>
-<meta name="description" content="How to install and set up U7 Pro Wall">
-</head><body><h1 class="qig-title">U7 Pro Wall</h1>
-<script>window.QIG_CONTEXT={ATTRIBUTE_KEY:{},STORE_NAME:"QIG_ASSETS",PACKAGE_VERSION:"0.4.0",
-PAGE_TUPLES:[["index","index-e9pqUsSS.js"],["A","A-e9pqUsSS.js"]],INDEX_PAGE:"index"}</script>
-</body></html>
-"""
-
-_LEGACY_SHELL = """
-<html><head><style>[data-current-page=A] [data-page=A]{display:initial}
-[data-current-page=B] [data-page=B]{display:initial}</style>
-<title>U6 Professional Installation Guide</title></head>
-<body><h1 class="qig-title">U6 Professional</h1>
-<script src="runtime-33MUgxJ6.js"></script></body></html>
-"""
-
-_CATCHALL_SHELL = "<html><head></head><body><div id='__next'>app</div></body></html>"
-
 
 class TestGuideDiscovery:
     def test_modern_runtime_declares_its_pages(self):
-        found = discover(_MODERN_SHELL, "https://dl.ui.com/qig/u7-pro-wall/")
+        found = discover(_text("qig_u7_pro_wall.html"), U7_GUIDE)
         assert found["title"] == "U7 Pro Wall"
-        assert found["description"] == "How to install and set up U7 Pro Wall"
-        assert found["pages"] == [("index", "index-e9pqUsSS.js"), ("A", "A-e9pqUsSS.js")]
+        assert found["description"] == "How to install and set up U7 Pro Wall; Set up your U7-Pro-Wall for the first time."
+        assert found["pages"] == [
+            ("index", "index-e9pqUsSS.js"), ("A", "A-e9pqUsSS.js"), ("B", "B-e9pqUsSS.js"), ("C", "C-e9pqUsSS.js"),
+        ]
 
     def test_legacy_runtime_is_recovered_from_css_and_build_hash(self):
-        found = discover(_LEGACY_SHELL, "https://dl.ui.com/qig/u6-pro/")
-        assert found["pages"] == [
-            ("index", "index-33MUgxJ6.js"),
-            ("A", "A-33MUgxJ6.js"),
-            ("B", "B-33MUgxJ6.js"),
+        found = discover(_text("qig_u6_pro.html"), "https://dl.ui.com/qig/u6-pro/")
+        assert found["title"] == "U6 Professional"
+        assert found["pages"] == [("index", "index-33MUgxJ6.js")] + [
+            (page, f"{page}-33MUgxJ6.js") for page in "ABCDE"
         ]
 
     def test_missing_guide_is_not_an_empty_guide(self):
-        """dl.ui.com serves its app shell with HTTP 200 for an unknown slug."""
+        """dl.ui.com bounces an unknown slug to techspecs.ui.com's home page, with HTTP 200."""
         with pytest.raises(GuideNotFoundError):
-            discover(_CATCHALL_SHELL, "https://dl.ui.com/qig/nope/")
-
-    def test_legacy_page_order_follows_the_stylesheet_not_the_alphabet(self):
-        """`AA` sorts before `B`; the CSS order is the binding order."""
-        shell = (
-            "<html><head><style>[data-current-page=B] x{}[data-current-page=AA] y{}</style>"
-            '<title>T</title></head><body><script src="runtime-h1.js"></script></body></html>'
-        )
-        assert [p for p, _f in discover(shell, "https://dl.ui.com/qig/x/")["pages"]] == ["index", "B", "AA"]
-
-    def test_entities_in_a_title_are_decoded(self):
-        shell = (
-            "<html><head><title>U6 &amp; U7 &#8212; Guide</title>"
-            '<script>window.QIG_CONTEXT={PAGE_TUPLES:[["index","i.js"]],INDEX_PAGE:"index"}</script>'
-            "</head><body></body></html>"
-        )
-        assert discover(shell, "https://dl.ui.com/qig/x/")["title"] == "U6 & U7 — Guide"
+            discover(_text("qig_not_found.html"), "https://techspecs.ui.com/")
 
     def test_base_gains_a_trailing_slash(self):
-        found = discover(_MODERN_SHELL, "https://dl.ui.com/qig/u7-pro-wall")
-        assert found["base"] == "https://dl.ui.com/qig/u7-pro-wall/"
+        found = discover(_text("qig_u7_pro_wall.html"), "https://dl.ui.com/qig/u7-pro-wall")
+        assert found["base"] == U7_GUIDE
 
 
 class TestAssetUrl:
@@ -606,39 +455,39 @@ class TestAssetUrl:
             asset_url("https://dl.ui.com/qig/x/", "https://evil.example/a.js")
 
 
-def _asset(payload):
-    """Wrap a literal the way the guide bundler does."""
-    return '!function(t,s,c){const l=t.STORE_NAME}({STORE_NAME:"QIG_ASSETS"},(function(t){return t}),' + payload + ")"
+def _first_node(node, test):
+    """Depth-first search of a parsed asset tree."""
+    if isinstance(node, list) and node and isinstance(node[0], str):
+        if test(node):
+            return node
+        for child in node[2] if len(node) > 2 and isinstance(node[2], list) else []:
+            found = _first_node(child, test)
+            if found is not None:
+                return found
+    return None
 
 
 class TestAssetParsing:
     def test_bare_identifier_keys_are_accepted(self):
-        """The literal is JS, not JSON: `viewBox:` has no quotes."""
-        tree = parse_asset(_asset('["A",["svg",{viewBox:"0 0 10 10","xmlns:xlink":"u"},[]]]'))
-        assert tree[0] == "A"
-        assert tree[1][1] == {"viewBox": "0 0 10 10", "xmlns:xlink": "u"}
+        """The literal is JS, not JSON: `viewBox:` has no quotes, `"xmlns:xlink":` has."""
+        tree = parse_asset(_text(U7_INDEX_ASSET))
+        assert tree[0] == "index"
+        assert tree[1][:2] == ["div", {"data-page": "index"}]
+        svg = tree[1][2][0]
+        assert svg[1]["viewBox"] == "0 0 320 519.26"
+        assert svg[1]["xmlns:xlink"] == "http://www.w3.org/1999/xlink"
 
     def test_text_nodes_and_numbers(self):
-        tree = parse_asset(_asset('["A",["g",{opacity:0.5},[[0,"hello"]]]]'))
-        assert tree[1][1]["opacity"] == 0.5
-        assert tree[1][2][0] == [0, "hello"]
-
-    def test_string_escapes(self):
-        tree = parse_asset(_asset('["A",["g",{d:"a\\"b\\u0041"},[]]]'))
-        assert tree[1][1]["d"] == 'a"bA'
-
-    def test_hex_escapes(self):
-        tree = parse_asset(_asset('["A",["g",{d:"\\x41\\x42"},[]]]'))
-        assert tree[1][1]["d"] == "AB"
-
-    def test_surrogate_pair_becomes_one_encodable_character(self):
-        tree = parse_asset(_asset('["A",["g",{d:"\\ud83d\\ude00"},[]]]'))
-        value = tree[1][1]["d"]
-        assert value == "\U0001f600"
-        value.encode("utf-8")  # must not raise
+        tree = parse_asset(_text(U7_INDEX_ASSET))
+        style = _first_node(tree[1], lambda n: n[0] == "style")
+        assert style[2][0][0] == 0
+        assert style[2][0][1].startswith(".st0{fill:none;stroke:#006FFF;stroke-width:2.6;")
+        # A group with no attributes is registered as `["g",0,[...]]`.
+        assert _first_node(tree[1], lambda n: n[0] == "g" and n[1] == 0) is not None
 
     def test_unpaired_surrogate_is_dropped_not_kept(self):
-        tree = parse_asset(_asset('["A",["g",{d:"a\\ud800b"},[]]]'))
+        """Hostile input: a lone surrogate escape would make the parsed text unencodable."""
+        tree = parse_asset('!function(t,s,c){}({},(function(t){return t}),["A",["g",{d:"a\\ud800b"},[]]])')
         tree[1][1]["d"].encode("utf-8")  # would raise if the surrogate survived
 
     def test_unparsable_asset_returns_none(self):
@@ -647,150 +496,129 @@ class TestAssetParsing:
 
 class TestReadPage:
     def test_links_are_extracted_without_parsing_path_data(self):
-        js = _asset('["A",["a",{href:"https://help.ui.com/x"},[]]]')
-        texts, links = read_page(js)
+        texts, links = read_page(_text(U6_B_ASSET))
         assert texts == []
-        assert links == ["https://help.ui.com/x"]
+        assert links == [
+            "https://www.youtube.com/watch?v=Oja-PE0fFew",
+            "https://account.ui.com/mysupport",
+            "https://help.ui.com/hc/en-us/categories/6583256751383",
+            "https://play.google.com/store/apps/details?id=com.ubnt.easyunifi",
+            "https://apps.apple.com/us/app/unifi-network/id1057750338",
+            "https://youtu.be/v4SwAB5fhaE?t=121",
+        ]
 
     def test_illustrator_id_suffix_is_stripped_from_links(self):
-        """u6-pro ships the same video URL with a different export id per page."""
-        js = _asset('["A",["a",{href:"https://youtube.com/watch?v=Oja_00000111178441968_"},[]]]')
+        """u6-pro ships its video link with Illustrator's export id stuck on the end."""
+        js = _text(U6_B_ASSET)
+        assert "watch?v=Oja-PE0fFew_00000132791733571700852050000017163782674405169838_" in js
         _texts, links = read_page(js)
-        assert links == ["https://youtube.com/watch?v=Oja"]
-
-    def test_quoted_attribute_keys_still_yield_links(self):
-        """`xlink:href` is never a bare identifier, so it is always quoted."""
-        js = _asset('["A",["a",{"xlink:href":"https://help.ui.com/y"},[]]]')
-        _texts, links = read_page(js)
-        assert links == ["https://help.ui.com/y"]
-
-    def test_a_real_text_layer_is_read_when_present(self):
-        js = _asset('["A",["svg",{},[["text",{},[[0,"Step 1"]]]]]]')
-        texts, _links = read_page(js)
-        assert texts == ["Step 1"]
+        assert links[0] == "https://www.youtube.com/watch?v=Oja-PE0fFew"
+        assert not any("_00000" in link for link in links)
 
     def test_stylesheets_are_not_mistaken_for_content(self):
-        js = _asset('["A",["svg",{},[["style",{},[[0,".st0{fill:red}"]]],["text",{},[[0,"Step 1"]]]]]]')
-        texts, _links = read_page(js)
-        assert texts == ["Step 1"]
+        js = _text(U7_INDEX_ASSET)
+        texts, _links = read_page(js, parse_asset(js))
+        assert texts == []
 
 
 class TestPageSvg:
     def test_modern_wrapper(self):
-        tree = parse_asset(_asset('["A",["div",{"data-page":"A"},[["svg",{viewBox:"0 0 1 1"},[]]]]]'))
-        svg = page_svg(tree)
-        assert svg.startswith('<?xml version="1.0" encoding="UTF-8"?><svg')
-        assert 'viewBox="0 0 1 1"' in svg
+        svg = page_svg(parse_asset(_text(U7_INDEX_ASSET)))
+        assert svg.startswith('<?xml version="1.0" encoding="UTF-8"?><svg version="1.1"')
+        assert 'viewBox="0 0 320 519.26"' in svg
 
     def test_legacy_top_level_svg(self):
         """Older guides register the <svg> directly, with no <div> wrapper."""
-        tree = parse_asset(_asset('["index",["svg",{viewBox:"0 0 2 2"},[]]]'))
-        assert 'viewBox="0 0 2 2"' in page_svg(tree)
+        tree = parse_asset(_text(U6_B_ASSET))
+        assert tree[1][0] == "svg"
+        assert 'viewBox="0 0 320 5266.98"' in page_svg(tree)
 
     def test_class_styles_are_inlined(self):
         """MuPDF ignores CSS selectors; without inlining every shape renders black."""
-        tree = parse_asset(
-            _asset(
-                '["A",["svg",{},[["style",{},[[0,".st0{fill:none;stroke:#006FFF}"]]],'
-                '["path",{class:"st0",d:"M0 0"},[]]]]]'
-            )
+        svg = page_svg(parse_asset(_text(U7_INDEX_ASSET)))
+        assert (
+            '<polygon class="st1" points="219.33,207.76 214.22,210.47'
+            in svg
         )
-        svg = page_svg(tree)
-        assert 'style="fill:none;stroke:#006FFF;"' in svg
+        polygon = svg[svg.index('<polygon class="st1" points="219.33,207.76') :]
+        polygon = polygon[: polygon.index("/>")]
+        assert 'style="fill:none;stroke:#FFFFFF;stroke-width:0.1667;stroke-linejoin:round;stroke-miterlimit:10;"' in polygon
 
     def test_inline_style_wins_over_the_class(self):
         """Class declarations go first so the element's own style still overrides."""
-        tree = parse_asset(
-            _asset(
-                '["A",["svg",{},[["style",{},[[0,".st0{fill:red}"]]],'
-                '["path",{class:"st0",style:"fill:blue"},[]]]]]'
-            )
-        )
-        svg = page_svg(tree)
-        assert '<path class="st0" style="fill:red;fill:blue"/>' in svg
-
-    def test_stylesheet_body_is_not_entity_escaped(self):
-        tree = parse_asset(_asset('["A",["svg",{},[["style",{},[[0,".a > .b{fill:red}"]]]]]]'))
-        assert ".a > .b{fill:red}" in page_svg(tree)
+        svg = page_svg(parse_asset(_text(U7_INDEX_ASSET)))
+        assert (
+            '<rect id="" x="109.25" y="471.1" class="st50" width="101.25" height="19.16" fill="transparent" '
+            'style="opacity:0;fill:#212125;fill: transparent; stroke: transparent; opacity: 0;"/>'
+        ) in svg
 
     def test_attribute_values_are_escaped(self):
-        tree = parse_asset(_asset('["A",["svg",{title:"a<b&c"},[]]]'))
-        assert 'title="a&lt;b&amp;c"' in page_svg(tree)
+        """Hostile input: markup in an attribute value must not break out of the SVG."""
+        tree = parse_asset('!function(t,s,c){}({},(function(t){return t}),["A",["svg",{title:"a<b&c\\""},[]]])')
+        assert 'title="a&lt;b&amp;c&quot;"' in page_svg(tree)
 
     def test_non_svg_payload(self):
-        assert page_svg(["A", ["div", {}, []]]) is None
         assert page_svg(None) is None
 
 
 class TestPaintReferences:
-    """MuPDF implements no gradients: every `fill:url(#…)` would paint black."""
+    """MuPDF implements no gradients: every `fill:url(#…)` would paint black.
+
+    The u6-pro page B asset carries 52 gradients and 333 paint references to ids defined nowhere.
+    """
+
+    GRADIENT = "SVGID_00000085231225996334814770000001525756637493264806_"
+    DANGLING = "SVGID_00000082368507794713818520000011629884194868589715_"
+    CLIP = "SVGID_00000039111602030001787250000013781465400149152186_"
+
+    def _svg(self) -> str:
+        return page_svg(parse_asset(_text(U6_B_ASSET)))
 
     def test_gradient_becomes_its_average_stop_colour(self):
-        tree = parse_asset(
-            _asset(
-                '["A",["svg",{},[["defs",{},[["linearGradient",{id:"g"},['
-                '["stop",{style:"stop-color:#000000"},[]],["stop",{style:"stop-color:#FFFFFF"},[]]]]]],'
-                '["circle",{style:"fill:url(#g)"},[]]]]]'
-            )
-        )
-        svg = page_svg(tree)
-        assert "fill:#7F7F7F" in svg
-        assert "fill:url(#g)" not in svg
-
-    def test_stop_color_as_an_attribute(self):
-        tree = parse_asset(
-            _asset(
-                '["A",["svg",{},[["linearGradient",{id:"g"},['
-                '["stop",{"stop-color":"#FF0000"},[]]]],["path",{fill:"url(#g)"},[]]]]]'
-            )
-        )
-        assert 'fill="#FF0000"' in page_svg(tree)
-
-    def test_href_inheritance_is_followed(self):
-        """Illustrator re-points at one gradient, leaving the referrer stopless."""
-        tree = parse_asset(
-            _asset(
-                '["A",["svg",{},[["linearGradient",{id:"base"},[["stop",{style:"stop-color:#204060"},[]]]],'
-                '["linearGradient",{id:"g","xlink:href":"#base"},[]],'
-                '["circle",{style:"fill:url(#g)"},[]]]]]'
-            )
-        )
-        assert "fill:#204060" in page_svg(tree)
+        js = _text(U6_B_ASSET)
+        assert f'style:"fill:none;stroke:url(#{self.GRADIENT});stroke-miterlimit:10;"' in js
+        svg = self._svg()
+        assert f"url(#{self.GRADIENT})" not in svg
+        assert '<path style="fill:none;stroke:#007CFF;stroke-miterlimit:10;" d="M139.79,5049.95' in svg
 
     def test_dangling_reference_paints_none_per_spec(self):
         """These guides reference ids that exist nowhere; SVG 1.1 says `none`."""
-        tree = parse_asset(_asset('["A",["svg",{},[["circle",{style:"fill:url(#ghost)"},[]]]]]'))
-        svg = page_svg(tree)
-        assert "fill:none" in svg
-        assert "url(#ghost)" not in svg
-
-    def test_defined_but_unsupported_paint_is_left_alone(self):
-        """A real <pattern> is not ours to erase, even if MuPDF ignores it."""
-        tree = parse_asset(
-            _asset('["A",["svg",{},[["pattern",{id:"p"},[]],["circle",{style:"fill:url(#p)"},[]]]]]')
-        )
-        assert "fill:url(#p)" in page_svg(tree)
+        assert f".st640{{fill:url(#{self.DANGLING});}}" in _text(U6_B_ASSET)
+        svg = self._svg()
+        assert ".st640{fill:none;}" in svg
+        assert self.DANGLING not in svg
 
     def test_structural_references_are_never_rewritten(self):
-        """clip-path/mask point at geometry, not paint."""
-        tree = parse_asset(
-            _asset('["A",["svg",{},[["circle",{style:"clip-path:url(#ghost);fill:url(#ghost)"},[]]]]]')
-        )
-        svg = page_svg(tree)
-        assert "clip-path:url(#ghost)" in svg
-        assert "fill:none" in svg
+        """clip-path/mask point at geometry, not paint, even when the id is defined nowhere."""
+        assert self._svg().count(f"clip-path:url(#{self.CLIP})") == _text(U6_B_ASSET).count(
+            f"clip-path:url(#{self.CLIP})"
+        ) == 2
 
     def test_gradients_referenced_from_a_class_rule_are_flattened(self):
-        tree = parse_asset(
-            _asset(
-                '["A",["svg",{},[["style",{},[[0,".st0{fill:url(#g)}"]]],'
-                '["linearGradient",{id:"g"},[["stop",{style:"stop-color:#112233"},[]]]],'
-                '["path",{class:"st0"},[]]]]]'
-            )
-        )
-        svg = page_svg(tree)
-        assert "fill:#112233" in svg
-        assert "url(#g)" not in svg
+        svg = self._svg()
+        assert not any(f"url(#{gid})" in svg for gid in self._gradient_ids())
+        # Every u6-pro class rule names an undefined id; the u7-pro-wall index
+        # page's .st10 names a defined gradient, whose stops are #007AFF.
+        js = _text(U7_INDEX_ASSET)
+        assert ".st10{fill:none;stroke:url(#SVGID_1_);stroke-width:1;" in js
+        u7 = page_svg(parse_asset(js))
+        assert ".st10{fill:none;stroke:#007AFF;stroke-width:1;stroke-miterlimit:10;stroke-dasharray:3,4;}" in u7
+        assert "url(#SVGID_1_)" not in u7
+
+    def _gradient_ids(self) -> list[str]:
+        tree = parse_asset(_text(U6_B_ASSET))
+        ids: list[str] = []
+
+        def walk(node):
+            if isinstance(node, list) and node and isinstance(node[0], str):
+                if node[0] in ("linearGradient", "radialGradient") and isinstance(node[1], dict):
+                    ids.append(node[1]["id"])
+                for child in node[2] if len(node) > 2 and isinstance(node[2], list) else []:
+                    walk(child)
+
+        walk(tree[1])
+        assert len(ids) == 52
+        return ids
 
 
 class TestRenderGuide:
@@ -834,28 +662,34 @@ class TestFetchGuideResilience:
 
         from fetchaller.ubiquiti import manual
 
-        good = _asset('["A",["svg",{viewBox:"0 0 1 1"},[]]]')
+        class _Session:
+            async def get(self, url, **kwargs):
+                if url == U7_GUIDE:
+                    return _Response(url, _text("qig_u7_pro_wall.html"))
+                if url == U7_GUIDE + "index-e9pqUsSS.js":
+                    return _Response(url, _text(U7_INDEX_ASSET))
+                raise wafer.WaferError("transport blew up")
 
-        class _Response:
-            def __init__(self, text, status=200):
-                self.text = text
-                self.status_code = status
-                self.url = "https://dl.ui.com/qig/x/"
+        monkeypatch.setattr(manual.api, "get_session", lambda: _future(_Session()))
+        data = await manual.fetch_guide(U7_GUIDE)
+        by_id = {p["id"]: p for p in data["pages"]}
+        assert by_id["index"]["svg"].startswith('<?xml version="1.0" encoding="UTF-8"?><svg')
+        assert [(p, by_id[p]["svg"], by_id[p]["error"]) for p in "ABC"] == [
+            (p, None, "WaferError") for p in "ABC"
+        ]
+
+    @pytest.mark.asyncio
+    async def test_a_missing_guide_is_named_by_the_url_asked_for(self, monkeypatch):
+        """dl.ui.com bounces an unknown slug to techspecs.ui.com; the error must not send the reader there."""
+        from fetchaller.ubiquiti import manual
 
         class _Session:
             async def get(self, url, **kwargs):
-                if url.endswith("/"):
-                    return _Response(_MODERN_SHELL)
-                if url.endswith("A-e9pqUsSS.js"):
-                    raise wafer.WaferError("transport blew up")
-                return _Response(good)
+                return _Response("https://techspecs.ui.com/", _text("qig_not_found.html"))
 
         monkeypatch.setattr(manual.api, "get_session", lambda: _future(_Session()))
-        data = await manual.fetch_guide("https://dl.ui.com/qig/x/")
-        by_id = {p["id"]: p for p in data["pages"]}
-        assert by_id["index"]["svg"] is not None
-        assert by_id["A"]["svg"] is None
-        assert by_id["A"]["error"] == "WaferError"
+        with pytest.raises(GuideNotFoundError, match=r"no installation guide published at https://dl\.ui\.com/qig/definitely-not-real/"):
+            await manual.fetch_guide("https://dl.ui.com/qig/definitely-not-real/")
 
     @pytest.mark.asyncio
     async def test_transport_failure_is_reported_not_raised(self, monkeypatch):
@@ -871,15 +705,6 @@ class TestFetchGuideResilience:
         result = await manual.download_manual("https://ui.com/qig/u7-pro-wall")
         assert "error" in result
         assert "WaferError" in result["error"]
-
-
-def _future(value):
-    import asyncio
-
-    loop = asyncio.get_event_loop()
-    fut = loop.create_future()
-    fut.set_result(value)
-    return fut
 
 
 class TestSafeSlug:

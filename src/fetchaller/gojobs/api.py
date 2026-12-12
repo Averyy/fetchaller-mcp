@@ -222,7 +222,9 @@ def parse_options(body: str, facet: str) -> dict[str, str]:
         if not isinstance(entry, dict):
             continue
         value = (entry.get("Value") or "").strip()
-        text = " ".join((entry.get("Text") or "").split())
+        # Labels arrive HTML-escaped inside the JSON ("L&#39;Orignal"), and
+        # left that way no caller's spelling of the place could match it.
+        text = " ".join(html.unescape(str(entry.get("Text") or "")).split())
         if value and text:
             out[value] = text
     return out
@@ -322,8 +324,13 @@ _ROW_ANCHOR_RE = re.compile(
 # The paging control is listed first and is the one that actually bites: it
 # sits between the last row and the footer, so anchoring only on the footer
 # still left "…11:59 pm EDT 1 2 3 4 5 6 7 8 9 10 11 Next" as a closing date.
+# A search that fits one page has no paging links, only the empty pager div
+# and then the page's <footer>, which none of the other markers matched: the
+# last row ran on to the script after it (2026-12-10, nine Ottawa postings).
 _ROWS_END_RE = re.compile(
     r"(?:lnkButton_Page"
+    r'|<div[^>]*\bid="pager"'
+    r"|<footer\b"
     r'|<div[^>]*class="[^"]*footer'
     r"|Home\s+Accessibility\s+Privacy"
     r"|var\s+startTime)",
@@ -580,11 +587,14 @@ _DETAIL_BOUNDARIES = _DETAIL_LABELS + (
 
 # The facts block ends, and the posting's own copy begins, at the first rule
 # after the Job ID. Splitting there does two jobs at once: it stops the last
-# fact (Salary, which no label follows) from running on into 600 characters of
-# job description, and it locates the body without having to guess which tag
+# fact (Salary, which no label follows) from running on into the job
+# description, and it locates the body without having to guess which tag
 # the copy happens to start with — measured, one posting opens on <b> and
 # another on a bare text node.
 _RULE_RE = re.compile(r"<hr\s*/?>", re.I)
+
+# The competition block, as the posting page marks it on both sides.
+_JOB_STATUS_BLOCK_RE = re.compile(r"<!--JOB_STATUS-->(.*?)<!--JOB_STATUS-->", re.S)
 
 
 # Button and link text that sits inside the facts block with no label of its
@@ -639,7 +649,10 @@ def parse_job(body: str) -> dict | None:
         if key not in fields:
             # The page repeats the job title as an unlabelled heading inside
             # the facts block, so it lands on whichever field precedes it.
-            fields[key] = _strip_chrome(match.group(2), title=title)[:600]
+            # Whole: the next label and the facts-block rule bound it. A
+            # 600-character cap here once cut long fields with no marker;
+            # the renderer owns the output budget and marks any cut.
+            fields[key] = _strip_chrome(match.group(2), title=title)
 
     if not fields.get("Job ID"):
         return None
@@ -648,19 +661,23 @@ def parse_job(body: str) -> dict | None:
     # that would present a closed job as live, so the competition block is
     # picked out separately and rendered first.
     status = ""
-    # `_text` deliberately collapses all whitespace, so whitespace cannot bound
-    # this value. Stop at the next labelled fact just like `_row_fields` does;
-    # otherwise the promoted status absorbs the entire facts block.
+    # The page draws the competition block in its own element, between two
+    # `<!--JOB_STATUS-->` markers, so that element bounds the status and it is
+    # kept whole: a 200-character cap once cut it mid-word with no marker.
+    # Without the markers, stop at the next labelled fact as `_row_fields`
+    # does (`_text` collapses all whitespace, so whitespace cannot bound it),
+    # and drop the job title heading that sits before that fact.
     status_stops = "|".join(
         re.escape(label) for label in sorted(_DETAIL_BOUNDARIES, key=len, reverse=True)
         if label != "Competition Status"
     )
+    block = _JOB_STATUS_BLOCK_RE.search(facts_html)
     match = re.search(
         rf"Competition Status\s*:\s*(.*?)(?=(?:{status_stops})\s*:|$)",
-        text,
+        _text(block.group(1)) if block else text,
     )
     if match:
-        status = match.group(1).strip()[:200]
+        status = match.group(1).strip() if block else _strip_chrome(match.group(1), title=title)
 
     return {
         "job_id": fields.get("Job ID", ""),

@@ -1,0 +1,2 @@
+0:["$@1",["W4Io9A_swmLHWapghyco7",null]]
+1:{"isSuccess":true,"data":{"searchResult":{"startIndex":0,"totalCount":0,"pageCount":0,"pageSize":16,"searchRedirect":"category/kettle-chips/c/1417","items":[],"facets":[]},"appliedFilters":[]}}

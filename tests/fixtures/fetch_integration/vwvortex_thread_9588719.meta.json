@@ -1,0 +1,15 @@
+{
+ "captured": "2026-12-10",
+ "request": {
+  "method": "GET",
+  "url": "https://www.vwvortex.com/threads/smoke-on-start-up.9588719/",
+  "json": null
+ },
+ "status": 200,
+ "headers": {
+  "content-type": "text/html; charset=utf-8"
+ },
+ "url": "https://www.vwvortex.com/threads/smoke-on-start-up.9588719/",
+ "emulation": null,
+ "body_file": "../forums/vwvortex_thread_9588719.html"
+}

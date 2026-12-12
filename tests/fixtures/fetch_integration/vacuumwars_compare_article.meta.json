@@ -1,0 +1,15 @@
+{
+ "captured": "2026-12-10",
+ "request": {
+  "method": "GET",
+  "url": "https://vacuumwars.com/compare-robot-vacuums-by-features-and-test-data/",
+  "json": null
+ },
+ "status": 200,
+ "headers": {
+  "content-type": "text/html; charset=UTF-8"
+ },
+ "url": "https://vacuumwars.com/compare-robot-vacuums-by-features-and-test-data/",
+ "emulation": null,
+ "body_file": "../vacuumwars/compare_article.html"
+}

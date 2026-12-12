@@ -1,0 +1,364 @@
+{
+ "data": {
+  "searchResultsPageByUrl": {
+   "pagination": {
+    "totalCount": 7399
+   },
+   "results": {
+    "mainListings": [
+     {
+      "id": "1744313882",
+      "title": "2025 CHEVROLET SILVERADO 1500 LT – CREW CAB 4X45.3L V8",
+      "imageCount": 10,
+      "url": "https://www.kijiji.ca/v-cars-trucks/ottawa/2025-chevrolet-silverado-1500-lt-crew-cab-4x45-3l-v8/1744313882",
+      "activationDate": "2026-10-03T13:55:57.000Z",
+      "sortingDate": "2026-12-10T21:30:44.000Z",
+      "location": {
+       "name": "Cumberland",
+       "distance": null
+      },
+      "price": {
+       "type": "FIXED",
+       "amount": 3989900,
+       "originalAmount": null
+      },
+      "posterInfo": {
+       "posterId": "1026146708",
+       "verified": false
+      },
+      "attributes": {
+       "all": [
+        {
+         "canonicalName": "vehicletype",
+         "canonicalValues": [
+          "used"
+         ]
+        },
+        {
+         "canonicalName": "noofseats",
+         "canonicalValues": [
+          "5"
+         ]
+        },
+        {
+         "canonicalName": "carmileageinkms",
+         "canonicalValues": [
+          "48376"
+         ]
+        },
+        {
+         "canonicalName": "navsystem",
+         "canonicalValues": [
+          "true"
+         ]
+        },
+        {
+         "canonicalName": "pushbuttonstart",
+         "canonicalValues": [
+          "true"
+         ]
+        },
+        {
+         "canonicalName": "carmake",
+         "canonicalValues": [
+          "chevrolet"
+         ]
+        },
+        {
+         "canonicalName": "drivetrain",
+         "canonicalValues": [
+          "4x4"
+         ]
+        },
+        {
+         "canonicalName": "noofdoors",
+         "canonicalValues": [
+          "4"
+         ]
+        },
+        {
+         "canonicalName": "cartransmission",
+         "canonicalValues": [
+          "2"
+         ]
+        },
+        {
+         "canonicalName": "carcolor",
+         "canonicalValues": [
+          "white"
+         ]
+        },
+        {
+         "canonicalName": "cruisecontrol",
+         "canonicalValues": [
+          "true"
+         ]
+        },
+        {
+         "canonicalName": "alloywheels",
+         "canonicalValues": [
+          "true"
+         ]
+        },
+        {
+         "canonicalName": "bluetooth",
+         "canonicalValues": [
+          "true"
+         ]
+        },
+        {
+         "canonicalName": "forsaleby",
+         "canonicalValues": [
+          "ownr"
+         ]
+        },
+        {
+         "canonicalName": "airconditioning",
+         "canonicalValues": [
+          "true"
+         ]
+        },
+        {
+         "canonicalName": "carfueltype",
+         "canonicalValues": [
+          "gas"
+         ]
+        },
+        {
+         "canonicalName": "pricerating",
+         "canonicalValues": [
+          "GREAT"
+         ]
+        },
+        {
+         "canonicalName": "carmodel",
+         "canonicalValues": [
+          "slvrd1500"
+         ]
+        },
+        {
+         "canonicalName": "carbodytype",
+         "canonicalValues": [
+          "pickuptruck"
+         ]
+        },
+        {
+         "canonicalName": "vin",
+         "canonicalValues": [
+          "2GCUKDED7S1122697"
+         ]
+        },
+        {
+         "canonicalName": "caryear",
+         "canonicalValues": [
+          "2025"
+         ]
+        },
+        {
+         "canonicalName": "cartrim",
+         "canonicalValues": [
+          "LT"
+         ]
+        }
+       ]
+      }
+     },
+     {
+      "id": "1747332937",
+      "title": "2009 Cheverlot Express",
+      "imageCount": 8,
+      "url": "https://www.kijiji.ca/v-cars-trucks/ottawa/2009-cheverlot-express/1747332937",
+      "activationDate": "2026-12-10T21:29:53.000Z",
+      "sortingDate": "2026-12-10T21:29:53.000Z",
+      "location": {
+       "name": "Moose Creek",
+       "distance": null
+      },
+      "price": {
+       "type": "FIXED",
+       "amount": 300000,
+       "originalAmount": null
+      },
+      "posterInfo": {
+       "posterId": "1014729922",
+       "verified": false
+      },
+      "attributes": {
+       "all": [
+        {
+         "canonicalName": "vehicletype",
+         "canonicalValues": [
+          "used"
+         ]
+        },
+        {
+         "canonicalName": "forsaleby",
+         "canonicalValues": [
+          "ownr"
+         ]
+        },
+        {
+         "canonicalName": "carmileageinkms",
+         "canonicalValues": [
+          "292071"
+         ]
+        },
+        {
+         "canonicalName": "carmodel",
+         "canonicalValues": [
+          "express"
+         ]
+        },
+        {
+         "canonicalName": "carbodytype",
+         "canonicalValues": [
+          "vanminicomma"
+         ]
+        },
+        {
+         "canonicalName": "carmake",
+         "canonicalValues": [
+          "chevrolet"
+         ]
+        },
+        {
+         "canonicalName": "caryear",
+         "canonicalValues": [
+          "2009"
+         ]
+        }
+       ]
+      }
+     },
+     {
+      "id": "1701408288",
+      "title": "2014 Jeep Jk for parts",
+      "imageCount": 2,
+      "url": "https://www.kijiji.ca/v-cars-trucks/ottawa/2014-jeep-jk-for-parts/1701408288",
+      "activationDate": "2024-09-01T01:35:07.000Z",
+      "sortingDate": "2026-12-10T21:07:45.000Z",
+      "location": {
+       "name": "Ottawa",
+       "distance": null
+      },
+      "price": {
+       "type": "FIXED",
+       "amount": 340000,
+       "originalAmount": null
+      },
+      "posterInfo": {
+       "posterId": "1017373010",
+       "verified": false
+      },
+      "attributes": {
+       "all": [
+        {
+         "canonicalName": "vehicletype",
+         "canonicalValues": [
+          "damaged"
+         ]
+        },
+        {
+         "canonicalName": "trailerhitch",
+         "canonicalValues": [
+          "false"
+         ]
+        },
+        {
+         "canonicalName": "carmileageinkms",
+         "canonicalValues": [
+          "175000"
+         ]
+        },
+        {
+         "canonicalName": "navsystem",
+         "canonicalValues": [
+          "false"
+         ]
+        },
+        {
+         "canonicalName": "pushbuttonstart",
+         "canonicalValues": [
+          "false"
+         ]
+        },
+        {
+         "canonicalName": "carmake",
+         "canonicalValues": [
+          "jeep"
+         ]
+        },
+        {
+         "canonicalName": "cruisecontrol",
+         "canonicalValues": [
+          "false"
+         ]
+        },
+        {
+         "canonicalName": "parkingassist",
+         "canonicalValues": [
+          "false"
+         ]
+        },
+        {
+         "canonicalName": "alloywheels",
+         "canonicalValues": [
+          "false"
+         ]
+        },
+        {
+         "canonicalName": "bluetooth",
+         "canonicalValues": [
+          "false"
+         ]
+        },
+        {
+         "canonicalName": "forsaleby",
+         "canonicalValues": [
+          "ownr"
+         ]
+        },
+        {
+         "canonicalName": "airconditioning",
+         "canonicalValues": [
+          "false"
+         ]
+        },
+        {
+         "canonicalName": "sunroof",
+         "canonicalValues": [
+          "false"
+         ]
+        },
+        {
+         "canonicalName": "carmodel",
+         "canonicalValues": [
+          "wrangler"
+         ]
+        },
+        {
+         "canonicalName": "carbodytype",
+         "canonicalValues": [
+          "othrbdytyp"
+         ]
+        },
+        {
+         "canonicalName": "caryear",
+         "canonicalValues": [
+          "2014"
+         ]
+        },
+        {
+         "canonicalName": "cartrim",
+         "canonicalValues": [
+          "Sport"
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   }
+  }
+ }
+}

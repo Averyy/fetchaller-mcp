@@ -1,0 +1,7 @@
+{
+ "captured": "2026-12-09T20:05:03-05:00, plain wafer 0.7.22, the second request of a fresh session (a product page 12 s before it read normally)",
+ "url": "https://www.walmart.ca/en/browse/grocery/pantry-food/cereal-breakfast/10019_6000194326346_6000194328506?page=2",
+ "status": 307,
+ "location": "/blocked?url=L2VuL2Jyb3dzZS9ncm9jZXJ5L3BhbnRyeS1mb29kL2NlcmVhbC1icmVha2Zhc3QvMTAwMTlfNjAwMDE5NDMyNjM0Nl82MDAwMTk0MzI4NTA2P3BhZ2U9Mg==&uuid=bb434cd6-f435-11f1-9e6d-7112788ae986&vid=&g=b",
+ "body": "blocked - redirecting"
+}

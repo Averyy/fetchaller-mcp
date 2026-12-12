@@ -1,6 +1,5 @@
 """Tests for response caching."""
 
-import time
 from unittest.mock import patch
 
 import pytest
@@ -22,12 +21,15 @@ class TestResponseCache:
         assert entry.content_type == "text/html"
 
     def test_expiration(self):
-        """Expired entries return None."""
-        cache = ResponseCache(default_ttl=0)  # Immediate expiration
-        cache.set("http://example.com", "content", "text/html")
-
-        time.sleep(0.01)  # Let it expire
-        assert cache.get("http://example.com") is None
+        """An entry expires when the default TTL runs out (on a controlled clock)."""
+        cache = ResponseCache(default_ttl=300)
+        clock = "fetchaller.cache.response_cache.time.time"
+        with patch(clock, return_value=1_000.0):
+            cache.set("http://example.com", "content", "text/html")
+        with patch(clock, return_value=1_299.999):
+            assert cache.get("http://example.com").content == "content"
+        with patch(clock, return_value=1_300.0):
+            assert cache.get("http://example.com") is None
 
     def test_lru_eviction_removes_oldest(self):
         """Least recently used entry is evicted, not just any entry."""

@@ -1,0 +1,50 @@
+{
+ "results": [
+  {
+   "nbHits": 112,
+   "hitsPerPage": 32,
+   "page": 0,
+   "nbPages": 4,
+   "query": "peanut butter",
+   "params": "query=peanut+butter&hitsPerPage=32&page=0",
+   "hits": [
+    {
+     "handle": "kraft-smooth-peanut-butter-1kg-1",
+     "title": "Kraft Smooth Peanut Butter, 1 kg",
+     "vendor": "Kraft",
+     "price": 5.97,
+     "compare_at_price": 0,
+     "sku": "456623",
+     "barcode": "",
+     "inventory_available": true,
+     "variants_count": 1,
+     "objectID": "40336489283645"
+    },
+    {
+     "handle": "giant-value-creamy-peanut-butter-500-g",
+     "title": "Giant Value Creamy Peanut Butter, 500 g",
+     "vendor": "Giant Value",
+     "price": 2.97,
+     "compare_at_price": 0,
+     "sku": "1443186",
+     "barcode": null,
+     "inventory_available": true,
+     "variants_count": 1,
+     "objectID": "41959929217085"
+    },
+    {
+     "handle": "giant-value-crunchy-peanut-butter-500-g",
+     "title": "Giant Value Crunchy Peanut Butter, 500 g",
+     "vendor": "Giant Value",
+     "price": 2.97,
+     "compare_at_price": 0,
+     "sku": "1443190",
+     "barcode": null,
+     "inventory_available": true,
+     "variants_count": 1,
+     "objectID": "41959928496189"
+    }
+   ]
+  }
+ ]
+}

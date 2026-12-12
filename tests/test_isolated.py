@@ -6,14 +6,21 @@ import asyncio
 import multiprocessing
 import threading
 import time
+from concurrent.futures import ThreadPoolExecutor
 
 import pytest
 
+from fetchaller.config import Config
+from fetchaller.content import _isolated, html, pdf
 from fetchaller.content._isolated import (
     IsolatedProcessingError,
     run_isolated,
 )
 from fetchaller.content.html_preflight import inspect_html_preflight
+
+# The time limit for a parse whose limit the test does not check. Each one spawns a real parser process,
+# which on a loaded Mac spends seconds importing the parser stack before it parses anything.
+_PARSER_BUDGET = 120
 
 
 def _sleep_then_return(delay: float, value: str) -> str:
@@ -34,7 +41,9 @@ async def _event_loop_ticks(stop: asyncio.Event) -> int:
 
 
 @pytest.mark.asyncio
-async def test_timeout_does_not_block_loop_and_next_worker_recovers() -> None:
+async def test_timeout_does_not_block_loop_and_next_worker_recovers(monkeypatch) -> None:
+    # One slot: the next worker can start only once the timed-out child is reaped.
+    monkeypatch.setattr(_isolated, "_MAX_CONCURRENT_PROCESSES", 1)
     baseline = {child.pid for child in multiprocessing.active_children()}
     stop = asyncio.Event()
     ticker = asyncio.create_task(_event_loop_ticks(stop))
@@ -46,19 +55,12 @@ async def test_timeout_does_not_block_loop_and_next_worker_recovers() -> None:
                 "late",
                 timeout=0.1,
             )
-        assert await run_isolated(_identity, "recovered", timeout=5) == "recovered"
+        assert await run_isolated(_identity, "recovered", timeout=_PARSER_BUDGET) == "recovered"
     finally:
         stop.set()
     assert await ticker >= 5
 
-    leaked: set[int | None] = set()
-    deadline = time.monotonic() + 3
-    while time.monotonic() < deadline:
-        leaked = {child.pid for child in multiprocessing.active_children() if child.pid not in baseline}
-        if not leaked:
-            break
-        await asyncio.sleep(0.02)
-    assert not leaked
+    assert not {child.pid for child in multiprocessing.active_children() if child.pid not in baseline}
 
 
 @pytest.mark.asyncio
@@ -75,7 +77,7 @@ async def test_hostile_marker_html_is_inspected_off_event_loop() -> None:
             False,
             False,
             False,
-            timeout=10,
+            timeout=_PARSER_BUDGET,
         )
     finally:
         stop.set()
@@ -83,46 +85,110 @@ async def test_hostile_marker_html_is_inspected_off_event_loop() -> None:
     assert await ticker >= 2
 
 
-@pytest.mark.asyncio
-async def test_cancellation_during_process_start_holds_capacity_until_cleanup(
-    monkeypatch,
-) -> None:
-    """Cancelling the await must not cancel its still-running startup thread."""
-    from fetchaller.content import _isolated as isolated
+class _OneThread(ThreadPoolExecutor):
+    """The loop's executor, one thread wide: a parser start queues behind other work, and anything submitted
+    after the start runs only once the start is over."""
 
-    entered_start = threading.Event()
-    continue_start = threading.Event()
-    original_start = isolated._start_process
+    def __init__(self) -> None:
+        super().__init__(max_workers=1)
+        self.submitted = 0
 
-    def _blocked_start(*args, **kwargs):
-        entered_start.set()
-        if not continue_start.wait(timeout=5):
-            raise RuntimeError("test did not release process startup")
-        return original_start(*args, **kwargs)
+    def submit(self, fn, /, *args, **kwargs):
+        self.submitted += 1
+        return super().submit(fn, *args, **kwargs)
 
-    monkeypatch.setattr(isolated, "_MAX_CONCURRENT_PROCESSES", 1)
-    monkeypatch.setattr(isolated, "_start_process", _blocked_start)
 
-    first = asyncio.create_task(run_isolated(_identity, "cancelled", timeout=5))
-    second = None
+def _start_blocks_until(gate: threading.Event, entered: asyncio.Future, context):
+    """``context``, its processes blocking inside ``start()`` until ``gate`` is set."""
+    loop = entered.get_loop()
+
+    class _Context:
+        def __getattr__(self, name):
+            return getattr(context, name)
+
+        def Process(self, *args, **kwargs):  # noqa: N802 - multiprocessing's name
+            process = context.Process(*args, **kwargs)
+
+            def start() -> None:
+                del process.start  # the process object is pickled to the child
+                loop.call_soon_threadsafe(entered.set_result, None)
+                if not gate.wait(60):
+                    raise RuntimeError("the test never let the start finish")
+                process.start()
+
+            process.start = start
+            return process
+
+    return _Context()
+
+
+_BOUNDARIES = {
+    # module, its concurrency cap, its slots, one call that starts a parser, the child's name
+    "isolated": (
+        _isolated,
+        "_MAX_CONCURRENT_PROCESSES",
+        _isolated._slots,
+        lambda: run_isolated(_identity, "x", timeout=60),
+        "fetchaller-isolated-parser",
+    ),
+    "html": (
+        html,
+        "_MAX_CONCURRENT_HTML_PROCESSES",
+        html._html_slots,
+        lambda: html.html_to_markdown("<p>x</p>", timeout=60),
+        "fetchaller-html-parser",
+    ),
+    "pdf": (
+        pdf,
+        "_MAX_CONCURRENT_PDF_PROCESSES",
+        pdf._pdf_slots,
+        lambda: pdf.extract_pdf(b"%PDF-1.7", Config(pdf_processing_timeout=60)),
+        "fetchaller-pdf-parser",
+    ),
+}
+
+
+@pytest.mark.parametrize("phase", ["starting", "queued"])
+@pytest.mark.parametrize("boundary", sorted(_BOUNDARIES))
+async def test_a_cancelled_start_gives_its_slot_back_once_no_child_can_run(boundary, phase, monkeypatch) -> None:
+    """A fetch timeout can cancel a parser while ``process.start()`` is still running on its thread, which
+    asyncio cannot stop. The HTML and PDF boundaries handed the slot back at once and the thread then
+    started a child anyway: one parser over the cap per timeout. A start cancelled while it still waited
+    for a thread never ran at all, and the isolated boundary, which had left the slot to it, lost the slot
+    for good."""
+    module, cap, slots, start_one, child = _BOUNDARIES[boundary]
+    monkeypatch.setattr(module, cap, 1)
+    loop = asyncio.get_running_loop()
+    executor = _OneThread()
+    loop.set_default_executor(executor)
+    gate = threading.Event()
     try:
-        assert await asyncio.to_thread(entered_start.wait, 2)
-        first.cancel()
+        if phase == "starting":
+            entered = loop.create_future()
+            blocking = _start_blocks_until(gate, entered, module._process_context())
+            monkeypatch.setattr(module, "_process_context", lambda: blocking)
+            task = asyncio.create_task(start_one())
+            await asyncio.wait_for(entered, 60)
+        else:
+            loop.run_in_executor(None, gate.wait, 60)
+            task = asyncio.create_task(start_one())
+            for _ in range(100):
+                if executor.submitted == 2:
+                    break
+                await asyncio.sleep(0)
+            assert executor.submitted == 2, "the parser start never reached the executor"
+        task.cancel()
         with pytest.raises(asyncio.CancelledError):
-            await first
+            await task
+        if phase == "starting":
+            assert slots().locked(), "the slot came back while the start could still launch a child"
 
-        second = asyncio.create_task(run_isolated(_identity, "recovered", timeout=5))
-        await asyncio.sleep(0.05)
-        assert not second.done(), "parser capacity was released before startup cleanup"
-
-        continue_start.set()
-        assert await asyncio.wait_for(second, timeout=5) == "recovered"
+        gate.set()
+        await loop.run_in_executor(None, int)  # one thread: this runs once the start is over
+        assert not slots().locked(), "the cancelled start never gave its slot back"
+        assert not [process for process in multiprocessing.active_children() if process.name == child]
     finally:
-        continue_start.set()
-        if not first.done():
-            first.cancel()
-        if second is not None and not second.done():
-            second.cancel()
+        gate.set()
 
 
 class TestSlotHandleOwnership:
@@ -219,8 +285,11 @@ class TestForkserverPreload:
         "parse_and_format_feed",
         "inspect_html_preflight",
         "js_render.collect_shell_evidence",
+        "_amazon_shell_evidence",
         "_truncate_json_worker",
         "parse_teamtailor_rss",
+        "gunzip_worker",
+        "render_sitemap_worker",
     }
     _WORKER_TARGETS = (
         ("fetchaller.content.html", "_html_worker_from_pipe"),
@@ -228,12 +297,15 @@ class TestForkserverPreload:
         ("fetchaller.content.pdf", "_pdf_worker_from_pipe"),
         ("fetchaller.content.html_preflight", "inspect_html_preflight"),
         ("fetchaller.content.js_render", "collect_shell_evidence"),
+        ("fetchaller.content.amazon", "collect_shell_evidence"),
         ("fetchaller.content.forums", "parse_and_format_feed"),
         ("fetchaller.content.teamtailor", "parse_teamtailor_rss"),
         ("fetchaller.search.google", "parse_response"),
         ("fetchaller.search.ddg", "_parse_response"),
         ("fetchaller.search.brave", "_parse_response"),
         ("fetchaller.tools.fetch", "_truncate_json_worker"),
+        ("fetchaller.content.sitemap", "gunzip_worker"),
+        ("fetchaller.content.sitemap", "render_sitemap_worker"),
     )
 
     def test_every_run_isolated_target_is_known(self):
@@ -305,4 +377,4 @@ class TestForkserverPreload:
         # eval is a builtin, so unpickling it imports nothing in the worker:
         # the module can only be there because the forkserver preloaded it.
         expression = f"{_FORKSERVER_PRELOAD[0]!r} in __import__('sys').modules"
-        assert await run_isolated(eval, expression, timeout=30) is True
+        assert await run_isolated(eval, expression, timeout=_PARSER_BUDGET) is True

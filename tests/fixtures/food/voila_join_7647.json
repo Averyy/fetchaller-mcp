@@ -1,0 +1,1105 @@
+{
+ "results": [
+  {
+   "hits": [
+    {
+     "categories": [
+      "Fresh Fruits & Vegetables",
+      "Fruits",
+      "Berries"
+     ],
+     "brand": "Driscoll's",
+     "gtin": null,
+     "storeId": "9732",
+     "allergens": {
+      "alcohol": false,
+      "nutFree": false,
+      "peanutFree": false,
+      "mustardFree": false,
+      "glutenFree": false,
+      "vegan": true,
+      "kosher": false,
+      "shellfishFree": false,
+      "oatFree": false,
+      "sulphitesFree": false,
+      "eggFree": false,
+      "sesameFree": false,
+      "lactoseFree": false,
+      "vegetarian": true,
+      "milkFree": false,
+      "halal": false,
+      "tobacco": false,
+      "wheatFree": false,
+      "soyaFree": false,
+      "organic": false
+     },
+     "catchWeightMax": "",
+     "description": "",
+     "priceQuantity": "1",
+     "articleNumber": "7647",
+     "moistureContentRoundedOffPercentage": null,
+     "scenePlusPoints": 0,
+     "milkFatContentPercentageConcat": "",
+     "moistureContentPercentageConcat": null,
+     "name": "Driscoll's Raspberries 170 g",
+     "seasonedRequired": "false",
+     "scaleLabelFixedWeightUOM": null,
+     "catchWeightMin": "",
+     "persoOffer": [
+      {
+       "posOfferID": "53153306148",
+       "promotionNumber": 231868,
+       "startDate": 1796342400,
+       "endDate": 1799366399
+      },
+      {
+       "posOfferID": "51813604436",
+       "promotionNumber": 9424040,
+       "startDate": 1796256000,
+       "endDate": 1796860799
+      },
+      {
+       "posOfferID": "51813576305",
+       "promotionNumber": 9415429,
+       "startDate": 1796256000,
+       "endDate": 1796860799
+      },
+      {
+       "posOfferID": "51813576307",
+       "promotionNumber": 9415431,
+       "startDate": 1796256000,
+       "endDate": 1796860799
+      },
+      {
+       "posOfferID": "51813604435",
+       "promotionNumber": 9424039,
+       "startDate": 1796256000,
+       "endDate": 1796860799
+      },
+      {
+       "posOfferID": "51813604434",
+       "promotionNumber": 9424038,
+       "startDate": 1796256000,
+       "endDate": 1796860799
+      },
+      {
+       "posOfferID": "51813604433",
+       "promotionNumber": 9424037,
+       "startDate": 1796256000,
+       "endDate": 1796860799
+      },
+      {
+       "posOfferID": "51813576308",
+       "promotionNumber": 9415432,
+       "startDate": 1796256000,
+       "endDate": 1796860799
+      },
+      {
+       "posOfferID": "51813576306",
+       "promotionNumber": 9415430,
+       "startDate": 1796256000,
+       "endDate": 1796860799
+      },
+      {
+       "posOfferID": "51823576305",
+       "promotionNumber": 9476032,
+       "startDate": 1796860800,
+       "endDate": 1797465599
+      },
+      {
+       "posOfferID": "51823604435",
+       "promotionNumber": 9484638,
+       "startDate": 1796860800,
+       "endDate": 1797465599
+      },
+      {
+       "posOfferID": "51823604434",
+       "promotionNumber": 9484637,
+       "startDate": 1796860800,
+       "endDate": 1797465599
+      },
+      {
+       "posOfferID": "51823604433",
+       "promotionNumber": 9484636,
+       "startDate": 1796860800,
+       "endDate": 1797465599
+      },
+      {
+       "posOfferID": "51823576308",
+       "promotionNumber": 9476035,
+       "startDate": 1796860800,
+       "endDate": 1797465599
+      },
+      {
+       "posOfferID": "51823576306",
+       "promotionNumber": 9476033,
+       "startDate": 1796860800,
+       "endDate": 1797465599
+      },
+      {
+       "posOfferID": "51823576307",
+       "promotionNumber": 9476034,
+       "startDate": 1796860800,
+       "endDate": 1797465599
+      },
+      {
+       "posOfferID": "51823604436",
+       "promotionNumber": 9484639,
+       "startDate": 1796860800,
+       "endDate": 1797465599
+      }
+     ],
+     "objectID": "7647_EA_9732",
+     "promotions": [
+      {
+       "id": "260863852___8000_66__s4",
+       "promotionNumber": 260863852,
+       "promotionDescription": null,
+       "storeNumber": "9732",
+       "startDate": 1796256000,
+       "endDate": 1796860799,
+       "promotionComplianceFlag": true,
+       "priority": 1,
+       "source": "VKA0",
+       "promotionReward": [
+        {
+         "rewardShortDesc": "Customer Price",
+         "applyTo": null,
+         "rewardNumber": 1,
+         "membershipLevelText": "NNNNNNNNNNNNNNNN",
+         "rewardTrigger": null,
+         "rewardTypeCode": 4,
+         "rewardType": 4,
+         "isGroupOfferReward": false,
+         "rewardLevel": null,
+         "value1Value20": [
+          {
+           "value_1": "1.88",
+           "value_2": null,
+           "value_3": null,
+           "value_4": null,
+           "value_5": null,
+           "value_6": null,
+           "value_7": null,
+           "value_8": null,
+           "value_9": null,
+           "value_10": null,
+           "value_11": null,
+           "value_12": null,
+           "value_13": null,
+           "value_14": null,
+           "value_15": null,
+           "value_16": null,
+           "value_17": null,
+           "value_18": null,
+           "value_19": null,
+           "value_20": null
+          }
+         ],
+         "items": [
+          {
+           "articleNumber": "7647",
+           "baseUOM": "EA",
+           "universalProductCode": null
+          }
+         ]
+        }
+       ],
+       "couponLimit": null,
+       "posType": null,
+       "salesOrganization": "8000",
+       "regionCode": "s4",
+       "promotionPlanner": null,
+       "loadToCardFlag": "N",
+       "distributionChannel": "66",
+       "posOfferID": null,
+       "trans_Cd": null,
+       "promotionCondition": [
+        {
+         "isGroupOfferCondition": false,
+         "breakpointFlag": "N",
+         "conditionType": 1,
+         "conditionShortDesc": "QTY",
+         "fieldsUsed": 1,
+         "conditionNumber": 2,
+         "conditionLevel": 0,
+         "items": [
+          {
+           "articleNumber": "7647",
+           "baseUOM": "EA",
+           "universalProductCode": null
+          }
+         ],
+         "value1Value20": [
+          {
+           "value_1": "1.00",
+           "value_2": null,
+           "value_3": null,
+           "value_4": null,
+           "value_5": null,
+           "value_6": null,
+           "value_7": null,
+           "value_8": null,
+           "value_9": null,
+           "value_10": null,
+           "value_11": null,
+           "value_12": null,
+           "value_13": null,
+           "value_14": null,
+           "value_15": null,
+           "value_16": null,
+           "value_17": null,
+           "value_18": null,
+           "value_19": null,
+           "value_20": null
+          }
+         ]
+        }
+       ],
+       "activeStatusCode": null,
+       "nationalBannerCode": null,
+       "currencyCode": "CAD",
+       "lastModifiedDateTime": 1796876414,
+       "file_timestamp": 1796115326
+      }
+     ],
+     "channel": "Voila",
+     "scaleLabelFixedWeightConcat": null,
+     "createdAt": 1796876414,
+     "uom": "EA",
+     "inStock": true,
+     "countryOfOrigin": "",
+     "slugTranslation": "driscoll-s-framboises-170-g",
+     "isMassOffers": false,
+     "storageInstructions": "2 GC - 5 GC",
+     "keywords": [],
+     "productOfCanada": false,
+     "monounsaturatedPublishNutritional": null,
+     "durableLifeCustomerShelfLife": null,
+     "nutritionalInformation": {
+      "sugarRoundedOffValue": 4,
+      "calciumValuePercentage": 2,
+      "proteinRoundedOffValue": 1,
+      "saturatedAndTransFatValuePercentage": 0,
+      "fatRoundedOffValue": 0.5,
+      "vitaminAValuePercentage": 0,
+      "sobeysMayContain": "May contain: Peanuts, Sesame seeds, Wheat, Egg, Milk, Soya, Mustard, Sulphites, Fish, Crustaceans, Molluscs, Tree nuts",
+      "sugarAlcoholRoundedOffValue": 0,
+      "omega6PublishNutritional": 0,
+      "ingredients": [
+       ""
+      ],
+      "omega3PublishNutritional": 0,
+      "caloriesRoundedOffValue": 40,
+      "saturatedAndTransFatRoundedOffValue": 0,
+      "servingSize": "80 g",
+      "proteinValuePercentage": null,
+      "fibreValuePercentage": 18,
+      "sodiumValuePercentage": 1,
+      "polyunsaturatedPublishNutritional": 0.3,
+      "potassiumValuePercentage": 4,
+      "potassiumRoundedOffValue": 125,
+      "carbohydratesRoundedOffValue": 10,
+      "servingUOM": "g",
+      "calciumRoundedOffValue": 20,
+      "vitaminCValuePercentage": 0,
+      "fibreRoundedOffValue": 5,
+      "sugarValuePercentage": 4,
+      "transFatRoundedOffValue": 0,
+      "fatValuePercentage": 1,
+      "ironRoundedOffValue": 0.5,
+      "metricServingSizeRoundedOffValue": null,
+      "cholesterolRoundedOffValue": 0,
+      "householdMeasureQuantity": null,
+      "saturatedFatRoundedOffValue": 0,
+      "saturatedFatValuePercentage": null,
+      "householdUOM": "",
+      "carbohydratesValuePercentage": null,
+      "ironValuePercentage": 3,
+      "sodiumRoundedOffValue": 1,
+      "cholesterolValuePercentage": null
+     },
+     "milkFatContentRoundedOffPercentage": null,
+     "itemPackCount": null,
+     "itemAmountUnit": "G",
+     "upc": "033383210261,696713020048,050925002078,621131203551,066022003665,629148011060,628687100051,761635201605,853085003196,850003425054,858571004084,632045306009,852990008555,071430011096,065290002035,856612001085,012049004406,812409004417,813635013075,033383210001,691529071697,204054000003,854877007156,820824040002,850067862079,715756504015,680796100025,627843460480,812049004402,033383212289,817339002014,629148010063,082412900031,812049004204,715756100019,066022005706,811334020318,033383210032,810856000013,761635204200,671704000407,761635201100,691529071673,813187012137,857620003191,033383210285,628942045165,761635201209,815887010178,780353783965,028835010001,081363501304,812049004105,770546590029,853447003550,628835010003,850022543159,857620003023,812049004419,853015001308,057836700437,740075001020,081134703005,665290002037,715756100620",
+     "activePromotion": false,
+     "inventoryLevel": 0,
+     "price": 4.99,
+     "itemAmountValue": "170",
+     "scaleLabelFixedWeight": null,
+     "taxes": [
+      {
+       "salesOrganization": "8000",
+       "provinceCode": "ON",
+       "unitOfMeasure": "EA",
+       "taxCode1": "N",
+       "taxCode2": "N",
+       "taxCode3": "N",
+       "taxCode4": "N",
+       "taxConditional": "N",
+       "taxQualifying": "N",
+       "sweetBakedGoods": "N",
+       "ospTaxType": "Z",
+       "ospAdditionalFlag": null,
+       "validFrom": "2020-01-01",
+       "validTo": "9999-12-31"
+      }
+     ],
+     "numberOfItemsInPack": 1,
+     "discount": 0,
+     "hierarchicalCategories": {
+      "lvl0": [
+       "Fresh Fruits & Vegetables"
+      ],
+      "lvl1": [
+       "Fresh Fruits & Vegetables > Fruits"
+      ],
+      "lvl2": [
+       "Fresh Fruits & Vegetables > Fruits > Berries"
+      ]
+     },
+     "discountType": "",
+     "updatedAt": 1796876414,
+     "pageSlug": "driscoll-s-raspberries-170-g",
+     "weight": "0.25 KG",
+     "isVisible": true,
+     "linkeditem": false
+    },
+    {
+     "catchWeightMax": "",
+     "promotions": [
+      {
+       "id": "260863852___8000_66__s4",
+       "promotionNumber": 260863852,
+       "promotionDescription": null,
+       "storeNumber": "9731",
+       "startDate": 1796256000,
+       "endDate": 1796860799,
+       "promotionComplianceFlag": true,
+       "priority": 1,
+       "source": "VKA0",
+       "promotionReward": [
+        {
+         "rewardShortDesc": "Customer Price",
+         "applyTo": null,
+         "rewardNumber": 1,
+         "membershipLevelText": "NNNNNNNNNNNNNNNN",
+         "rewardTrigger": null,
+         "rewardTypeCode": 4,
+         "rewardType": 4,
+         "isGroupOfferReward": false,
+         "rewardLevel": null,
+         "value1Value20": [
+          {
+           "value_1": "1.88",
+           "value_2": null,
+           "value_3": null,
+           "value_4": null,
+           "value_5": null,
+           "value_6": null,
+           "value_7": null,
+           "value_8": null,
+           "value_9": null,
+           "value_10": null,
+           "value_11": null,
+           "value_12": null,
+           "value_13": null,
+           "value_14": null,
+           "value_15": null,
+           "value_16": null,
+           "value_17": null,
+           "value_18": null,
+           "value_19": null,
+           "value_20": null
+          }
+         ],
+         "items": [
+          {
+           "articleNumber": "7647",
+           "baseUOM": "EA",
+           "universalProductCode": null
+          }
+         ]
+        }
+       ],
+       "couponLimit": null,
+       "posType": null,
+       "salesOrganization": "8000",
+       "regionCode": "s4",
+       "promotionPlanner": null,
+       "loadToCardFlag": "N",
+       "distributionChannel": "66",
+       "posOfferID": null,
+       "trans_Cd": null,
+       "promotionCondition": [
+        {
+         "isGroupOfferCondition": false,
+         "breakpointFlag": "N",
+         "conditionType": 1,
+         "conditionShortDesc": "QTY",
+         "fieldsUsed": 1,
+         "conditionNumber": 2,
+         "conditionLevel": 0,
+         "items": [
+          {
+           "articleNumber": "7647",
+           "baseUOM": "EA",
+           "universalProductCode": null
+          }
+         ],
+         "value1Value20": [
+          {
+           "value_1": "1.00",
+           "value_2": null,
+           "value_3": null,
+           "value_4": null,
+           "value_5": null,
+           "value_6": null,
+           "value_7": null,
+           "value_8": null,
+           "value_9": null,
+           "value_10": null,
+           "value_11": null,
+           "value_12": null,
+           "value_13": null,
+           "value_14": null,
+           "value_15": null,
+           "value_16": null,
+           "value_17": null,
+           "value_18": null,
+           "value_19": null,
+           "value_20": null
+          }
+         ]
+        }
+       ],
+       "activeStatusCode": null,
+       "nationalBannerCode": null,
+       "currencyCode": "CAD",
+       "lastModifiedDateTime": 1796876414,
+       "file_timestamp": 1796115326
+      }
+     ],
+     "createdAt": 1796876414,
+     "price": 4.99,
+     "pageSlug": "driscoll-s-raspberries-170-g",
+     "allergens": {
+      "alcohol": false,
+      "nutFree": false,
+      "peanutFree": false,
+      "mustardFree": false,
+      "glutenFree": false,
+      "vegan": true,
+      "kosher": false,
+      "shellfishFree": false,
+      "oatFree": false,
+      "sulphitesFree": false,
+      "eggFree": false,
+      "sesameFree": false,
+      "lactoseFree": false,
+      "vegetarian": true,
+      "milkFree": false,
+      "halal": false,
+      "tobacco": false,
+      "wheatFree": false,
+      "soyaFree": false,
+      "organic": false
+     },
+     "taxes": [
+      {
+       "salesOrganization": "8000",
+       "provinceCode": "ON",
+       "unitOfMeasure": "EA",
+       "taxCode1": "N",
+       "taxCode2": "N",
+       "taxCode3": "N",
+       "taxCode4": "N",
+       "taxConditional": "N",
+       "taxQualifying": "N",
+       "sweetBakedGoods": "N",
+       "ospTaxType": "Z",
+       "ospAdditionalFlag": null,
+       "validFrom": "2020-01-01",
+       "validTo": "9999-12-31"
+      }
+     ],
+     "numberOfItemsInPack": 1,
+     "isMassOffers": false,
+     "channel": "Voila",
+     "inStock": true,
+     "milkFatContentPercentageConcat": "",
+     "productOfCanada": false,
+     "seasonedRequired": "false",
+     "scaleLabelFixedWeightUOM": null,
+     "itemAmountValue": "170",
+     "storageInstructions": "2 GC - 5 GC",
+     "updatedAt": 1796876414,
+     "monounsaturatedPublishNutritional": null,
+     "name": "Driscoll's Raspberries 170 g",
+     "durableLifeCustomerShelfLife": null,
+     "inventoryLevel": 0,
+     "slugTranslation": "driscoll-s-framboises-170-g",
+     "priceQuantity": "1",
+     "nutritionalInformation": {
+      "sugarRoundedOffValue": 4,
+      "calciumValuePercentage": 2,
+      "proteinRoundedOffValue": 1,
+      "saturatedAndTransFatValuePercentage": 0,
+      "fatRoundedOffValue": 0.5,
+      "vitaminAValuePercentage": 0,
+      "sobeysMayContain": "May contain: Peanuts, Sesame seeds, Wheat, Egg, Milk, Soya, Mustard, Sulphites, Fish, Crustaceans, Molluscs, Tree nuts",
+      "sugarAlcoholRoundedOffValue": 0,
+      "omega6PublishNutritional": 0,
+      "ingredients": [
+       ""
+      ],
+      "omega3PublishNutritional": 0,
+      "caloriesRoundedOffValue": 40,
+      "saturatedAndTransFatRoundedOffValue": 0,
+      "servingSize": "80 g",
+      "proteinValuePercentage": null,
+      "fibreValuePercentage": 18,
+      "sodiumValuePercentage": 1,
+      "polyunsaturatedPublishNutritional": 0.3,
+      "potassiumValuePercentage": 4,
+      "potassiumRoundedOffValue": 125,
+      "carbohydratesRoundedOffValue": 10,
+      "servingUOM": "g",
+      "calciumRoundedOffValue": 20,
+      "vitaminCValuePercentage": 0,
+      "fibreRoundedOffValue": 5,
+      "sugarValuePercentage": 4,
+      "transFatRoundedOffValue": 0,
+      "fatValuePercentage": 1,
+      "ironRoundedOffValue": 0.5,
+      "metricServingSizeRoundedOffValue": null,
+      "cholesterolRoundedOffValue": 0,
+      "householdMeasureQuantity": null,
+      "saturatedFatRoundedOffValue": 0,
+      "saturatedFatValuePercentage": null,
+      "householdUOM": "",
+      "carbohydratesValuePercentage": null,
+      "ironValuePercentage": 3,
+      "sodiumRoundedOffValue": 1,
+      "cholesterolValuePercentage": null
+     },
+     "milkFatContentRoundedOffPercentage": null,
+     "brand": "Driscoll's",
+     "activePromotion": false,
+     "storeId": "9731",
+     "linkeditem": false,
+     "scaleLabelFixedWeightConcat": null,
+     "uom": "EA",
+     "itemAmountUnit": "G",
+     "isVisible": true,
+     "moistureContentPercentageConcat": null,
+     "countryOfOrigin": "",
+     "scaleLabelFixedWeight": null,
+     "objectID": "7647_EA_9731",
+     "keywords": [],
+     "categories": [
+      "Fresh Fruits & Vegetables",
+      "Fruits",
+      "Berries"
+     ],
+     "gtin": null,
+     "upc": "033383210261,696713020048,050925002078,621131203551,066022003665,629148011060,628687100051,761635201605,853085003196,850003425054,858571004084,632045306009,852990008555,071430011096,065290002035,856612001085,012049004406,812409004417,813635013075,033383210001,691529071697,204054000003,854877007156,820824040002,850067862079,715756504015,680796100025,627843460480,812049004402,033383212289,817339002014,629148010063,082412900031,812049004204,715756100019,066022005706,811334020318,033383210032,810856000013,761635204200,671704000407,761635201100,691529071673,813187012137,857620003191,033383210285,628942045165,761635201209,815887010178,780353783965,028835010001,081363501304,812049004105,770546590029,853447003550,628835010003,850022543159,857620003023,812049004419,853015001308,057836700437,740075001020,081134703005,665290002037,715756100620",
+     "description": "",
+     "hierarchicalCategories": {
+      "lvl0": [
+       "Fresh Fruits & Vegetables"
+      ],
+      "lvl1": [
+       "Fresh Fruits & Vegetables > Fruits"
+      ],
+      "lvl2": [
+       "Fresh Fruits & Vegetables > Fruits > Berries"
+      ]
+     },
+     "articleNumber": "7647",
+     "catchWeightMin": "",
+     "persoOffer": [
+      {
+       "posOfferID": "53153306148",
+       "promotionNumber": 231868,
+       "startDate": 1796342400,
+       "endDate": 1799366399
+      },
+      {
+       "posOfferID": "51813604436",
+       "promotionNumber": 9424040,
+       "startDate": 1796256000,
+       "endDate": 1796860799
+      },
+      {
+       "posOfferID": "51813576305",
+       "promotionNumber": 9415429,
+       "startDate": 1796256000,
+       "endDate": 1796860799
+      },
+      {
+       "posOfferID": "51813576307",
+       "promotionNumber": 9415431,
+       "startDate": 1796256000,
+       "endDate": 1796860799
+      },
+      {
+       "posOfferID": "51813604435",
+       "promotionNumber": 9424039,
+       "startDate": 1796256000,
+       "endDate": 1796860799
+      },
+      {
+       "posOfferID": "51813604434",
+       "promotionNumber": 9424038,
+       "startDate": 1796256000,
+       "endDate": 1796860799
+      },
+      {
+       "posOfferID": "51813604433",
+       "promotionNumber": 9424037,
+       "startDate": 1796256000,
+       "endDate": 1796860799
+      },
+      {
+       "posOfferID": "51813576308",
+       "promotionNumber": 9415432,
+       "startDate": 1796256000,
+       "endDate": 1796860799
+      },
+      {
+       "posOfferID": "51813576306",
+       "promotionNumber": 9415430,
+       "startDate": 1796256000,
+       "endDate": 1796860799
+      },
+      {
+       "posOfferID": "51823576305",
+       "promotionNumber": 9476032,
+       "startDate": 1796860800,
+       "endDate": 1797465599
+      },
+      {
+       "posOfferID": "51823604435",
+       "promotionNumber": 9484638,
+       "startDate": 1796860800,
+       "endDate": 1797465599
+      },
+      {
+       "posOfferID": "51823604434",
+       "promotionNumber": 9484637,
+       "startDate": 1796860800,
+       "endDate": 1797465599
+      },
+      {
+       "posOfferID": "51823604433",
+       "promotionNumber": 9484636,
+       "startDate": 1796860800,
+       "endDate": 1797465599
+      },
+      {
+       "posOfferID": "51823576308",
+       "promotionNumber": 9476035,
+       "startDate": 1796860800,
+       "endDate": 1797465599
+      },
+      {
+       "posOfferID": "51823576306",
+       "promotionNumber": 9476033,
+       "startDate": 1796860800,
+       "endDate": 1797465599
+      },
+      {
+       "posOfferID": "51823576307",
+       "promotionNumber": 9476034,
+       "startDate": 1796860800,
+       "endDate": 1797465599
+      },
+      {
+       "posOfferID": "51823604436",
+       "promotionNumber": 9484639,
+       "startDate": 1796860800,
+       "endDate": 1797465599
+      }
+     ],
+     "discount": 0,
+     "itemPackCount": null,
+     "moistureContentRoundedOffPercentage": null,
+     "scenePlusPoints": 0,
+     "discountType": "",
+     "weight": "0.25 KG"
+    },
+    {
+     "gtin": null,
+     "isMassOffers": false,
+     "price": 4.99,
+     "brand": "Driscoll's",
+     "itemAmountUnit": "G",
+     "upc": "033383210261,696713020048,050925002078,621131203551,066022003665,629148011060,628687100051,761635201605,853085003196,850003425054,858571004084,632045306009,852990008555,071430011096,065290002035,856612001085,012049004406,812409004417,813635013075,033383210001,691529071697,204054000003,854877007156,820824040002,850067862079,715756504015,680796100025,627843460480,812049004402,033383212289,817339002014,629148010063,082412900031,812049004204,715756100019,066022005706,811334020318,033383210032,810856000013,761635204200,671704000407,761635201100,691529071673,813187012137,857620003191,033383210285,628942045165,761635201209,815887010178,780353783965,028835010001,081363501304,812049004105,770546590029,853447003550,628835010003,850022543159,857620003023,812049004419,853015001308,057836700437,740075001020,081134703005,665290002037,715756100620",
+     "weight": "0.25 KG",
+     "moistureContentRoundedOffPercentage": null,
+     "scenePlusPoints": 0,
+     "updatedAt": 1796876414,
+     "seasonedRequired": "false",
+     "scaleLabelFixedWeightUOM": null,
+     "durableLifeCustomerShelfLife": null,
+     "countryOfOrigin": "",
+     "keywords": [],
+     "pageSlug": "driscoll-s-raspberries-170-g",
+     "catchWeightMax": "",
+     "taxes": [
+      {
+       "salesOrganization": "8000",
+       "provinceCode": "ON",
+       "unitOfMeasure": "EA",
+       "taxCode1": "N",
+       "taxCode2": "N",
+       "taxCode3": "N",
+       "taxCode4": "N",
+       "taxConditional": "N",
+       "taxQualifying": "N",
+       "sweetBakedGoods": "N",
+       "ospTaxType": "Z",
+       "ospAdditionalFlag": null,
+       "validFrom": "2020-01-01",
+       "validTo": "9999-12-31"
+      }
+     ],
+     "persoOffer": [
+      {
+       "posOfferID": "53153306148",
+       "promotionNumber": 231868,
+       "startDate": 1796342400,
+       "endDate": 1799366399
+      },
+      {
+       "posOfferID": "51813604436",
+       "promotionNumber": 9424040,
+       "startDate": 1796256000,
+       "endDate": 1796860799
+      },
+      {
+       "posOfferID": "51813576305",
+       "promotionNumber": 9415429,
+       "startDate": 1796256000,
+       "endDate": 1796860799
+      },
+      {
+       "posOfferID": "51813576307",
+       "promotionNumber": 9415431,
+       "startDate": 1796256000,
+       "endDate": 1796860799
+      },
+      {
+       "posOfferID": "51813604435",
+       "promotionNumber": 9424039,
+       "startDate": 1796256000,
+       "endDate": 1796860799
+      },
+      {
+       "posOfferID": "51813604434",
+       "promotionNumber": 9424038,
+       "startDate": 1796256000,
+       "endDate": 1796860799
+      },
+      {
+       "posOfferID": "51813604433",
+       "promotionNumber": 9424037,
+       "startDate": 1796256000,
+       "endDate": 1796860799
+      },
+      {
+       "posOfferID": "51813576308",
+       "promotionNumber": 9415432,
+       "startDate": 1796256000,
+       "endDate": 1796860799
+      },
+      {
+       "posOfferID": "51813576306",
+       "promotionNumber": 9415430,
+       "startDate": 1796256000,
+       "endDate": 1796860799
+      },
+      {
+       "posOfferID": "51823576305",
+       "promotionNumber": 9476032,
+       "startDate": 1796860800,
+       "endDate": 1797465599
+      },
+      {
+       "posOfferID": "51823604435",
+       "promotionNumber": 9484638,
+       "startDate": 1796860800,
+       "endDate": 1797465599
+      },
+      {
+       "posOfferID": "51823604434",
+       "promotionNumber": 9484637,
+       "startDate": 1796860800,
+       "endDate": 1797465599
+      },
+      {
+       "posOfferID": "51823604433",
+       "promotionNumber": 9484636,
+       "startDate": 1796860800,
+       "endDate": 1797465599
+      },
+      {
+       "posOfferID": "51823576308",
+       "promotionNumber": 9476035,
+       "startDate": 1796860800,
+       "endDate": 1797465599
+      },
+      {
+       "posOfferID": "51823576306",
+       "promotionNumber": 9476033,
+       "startDate": 1796860800,
+       "endDate": 1797465599
+      },
+      {
+       "posOfferID": "51823576307",
+       "promotionNumber": 9476034,
+       "startDate": 1796860800,
+       "endDate": 1797465599
+      },
+      {
+       "posOfferID": "51823604436",
+       "promotionNumber": 9484639,
+       "startDate": 1796860800,
+       "endDate": 1797465599
+      }
+     ],
+     "channel": "Voila",
+     "description": "",
+     "uom": "EA",
+     "articleNumber": "7647",
+     "milkFatContentPercentageConcat": "",
+     "name": "Driscoll's Raspberries 170 g",
+     "linkeditem": false,
+     "catchWeightMin": "",
+     "discount": 0,
+     "hierarchicalCategories": {
+      "lvl0": [
+       "Fresh Fruits & Vegetables"
+      ],
+      "lvl1": [
+       "Fresh Fruits & Vegetables > Fruits"
+      ],
+      "lvl2": [
+       "Fresh Fruits & Vegetables > Fruits > Berries"
+      ]
+     },
+     "inStock": true,
+     "productOfCanada": false,
+     "itemAmountValue": "170",
+     "monounsaturatedPublishNutritional": null,
+     "numberOfItemsInPack": 1,
+     "storageInstructions": "2 GC - 5 GC",
+     "nutritionalInformation": {
+      "sugarRoundedOffValue": 4,
+      "calciumValuePercentage": 2,
+      "proteinRoundedOffValue": 1,
+      "saturatedAndTransFatValuePercentage": 0,
+      "fatRoundedOffValue": 0.5,
+      "vitaminAValuePercentage": 0,
+      "sobeysMayContain": "May contain: Peanuts, Sesame seeds, Wheat, Egg, Milk, Soya, Mustard, Sulphites, Fish, Crustaceans, Molluscs, Tree nuts",
+      "sugarAlcoholRoundedOffValue": 0,
+      "omega6PublishNutritional": 0,
+      "ingredients": [
+       ""
+      ],
+      "omega3PublishNutritional": 0,
+      "caloriesRoundedOffValue": 40,
+      "saturatedAndTransFatRoundedOffValue": 0,
+      "servingSize": "80 g",
+      "proteinValuePercentage": null,
+      "fibreValuePercentage": 18,
+      "sodiumValuePercentage": 1,
+      "polyunsaturatedPublishNutritional": 0.3,
+      "potassiumValuePercentage": 4,
+      "potassiumRoundedOffValue": 125,
+      "carbohydratesRoundedOffValue": 10,
+      "servingUOM": "g",
+      "calciumRoundedOffValue": 20,
+      "vitaminCValuePercentage": 0,
+      "fibreRoundedOffValue": 5,
+      "sugarValuePercentage": 4,
+      "transFatRoundedOffValue": 0,
+      "fatValuePercentage": 1,
+      "ironRoundedOffValue": 0.5,
+      "metricServingSizeRoundedOffValue": null,
+      "cholesterolRoundedOffValue": 0,
+      "householdMeasureQuantity": null,
+      "saturatedFatRoundedOffValue": 0,
+      "saturatedFatValuePercentage": null,
+      "householdUOM": "",
+      "carbohydratesValuePercentage": null,
+      "ironValuePercentage": 3,
+      "sodiumRoundedOffValue": 1,
+      "cholesterolValuePercentage": null
+     },
+     "itemPackCount": null,
+     "categories": [
+      "Fresh Fruits & Vegetables",
+      "Fruits",
+      "Berries"
+     ],
+     "isVisible": true,
+     "scaleLabelFixedWeight": null,
+     "objectID": "7647_EA_9718",
+     "promotions": [
+      {
+       "id": "260863852___8000_66__s4",
+       "promotionNumber": 260863852,
+       "promotionDescription": null,
+       "storeNumber": "9718",
+       "startDate": 1796256000,
+       "endDate": 1796860799,
+       "promotionComplianceFlag": true,
+       "priority": 1,
+       "source": "VKA0",
+       "promotionReward": [
+        {
+         "rewardShortDesc": "Customer Price",
+         "applyTo": null,
+         "rewardNumber": 1,
+         "membershipLevelText": "NNNNNNNNNNNNNNNN",
+         "rewardTrigger": null,
+         "rewardTypeCode": 4,
+         "rewardType": 4,
+         "isGroupOfferReward": false,
+         "rewardLevel": null,
+         "value1Value20": [
+          {
+           "value_1": "1.88",
+           "value_2": null,
+           "value_3": null,
+           "value_4": null,
+           "value_5": null,
+           "value_6": null,
+           "value_7": null,
+           "value_8": null,
+           "value_9": null,
+           "value_10": null,
+           "value_11": null,
+           "value_12": null,
+           "value_13": null,
+           "value_14": null,
+           "value_15": null,
+           "value_16": null,
+           "value_17": null,
+           "value_18": null,
+           "value_19": null,
+           "value_20": null
+          }
+         ],
+         "items": [
+          {
+           "articleNumber": "7647",
+           "baseUOM": "EA",
+           "universalProductCode": null
+          }
+         ]
+        }
+       ],
+       "couponLimit": null,
+       "posType": null,
+       "salesOrganization": "8000",
+       "regionCode": "s4",
+       "promotionPlanner": null,
+       "loadToCardFlag": "N",
+       "distributionChannel": "66",
+       "posOfferID": null,
+       "trans_Cd": null,
+       "promotionCondition": [
+        {
+         "isGroupOfferCondition": false,
+         "breakpointFlag": "N",
+         "conditionType": 1,
+         "conditionShortDesc": "QTY",
+         "fieldsUsed": 1,
+         "conditionNumber": 2,
+         "conditionLevel": 0,
+         "items": [
+          {
+           "articleNumber": "7647",
+           "baseUOM": "EA",
+           "universalProductCode": null
+          }
+         ],
+         "value1Value20": [
+          {
+           "value_1": "1.00",
+           "value_2": null,
+           "value_3": null,
+           "value_4": null,
+           "value_5": null,
+           "value_6": null,
+           "value_7": null,
+           "value_8": null,
+           "value_9": null,
+           "value_10": null,
+           "value_11": null,
+           "value_12": null,
+           "value_13": null,
+           "value_14": null,
+           "value_15": null,
+           "value_16": null,
+           "value_17": null,
+           "value_18": null,
+           "value_19": null,
+           "value_20": null
+          }
+         ]
+        }
+       ],
+       "activeStatusCode": null,
+       "nationalBannerCode": null,
+       "currencyCode": "CAD",
+       "lastModifiedDateTime": 1796876414,
+       "file_timestamp": 1796115326
+      }
+     ],
+     "discountType": "",
+     "activePromotion": false,
+     "allergens": {
+      "alcohol": false,
+      "nutFree": false,
+      "peanutFree": false,
+      "mustardFree": false,
+      "glutenFree": false,
+      "vegan": true,
+      "kosher": false,
+      "shellfishFree": false,
+      "oatFree": false,
+      "sulphitesFree": false,
+      "eggFree": false,
+      "sesameFree": false,
+      "lactoseFree": false,
+      "vegetarian": true,
+      "milkFree": false,
+      "halal": false,
+      "tobacco": false,
+      "wheatFree": false,
+      "soyaFree": false,
+      "organic": false
+     },
+     "scaleLabelFixedWeightConcat": null,
+     "priceQuantity": "1",
+     "createdAt": 1796876414,
+     "milkFatContentRoundedOffPercentage": null,
+     "storeId": "9718",
+     "moistureContentPercentageConcat": null,
+     "inventoryLevel": 0,
+     "slugTranslation": "driscoll-s-framboises-170-g"
+    }
+   ],
+   "nbHits": 894,
+   "hitsPerPage": 3,
+   "page": 0,
+   "nbPages": 298,
+   "params": "hitsPerPage=3&page=0&analytics=false&clickAnalytics=false&filters=articleNumber%3A7647&attributesToHighlight=%5B%5D"
+  }
+ ]
+}

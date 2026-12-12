@@ -1,0 +1,15 @@
+{
+ "captured": "2026-12-10",
+ "request": {
+  "method": "GET",
+  "url": "https://u11.bimmerpost.com/forums/showforum/944/general-bmw-x1-and-x2-discussion-u11-u10-2023",
+  "json": null
+ },
+ "status": 200,
+ "headers": {
+  "content-type": "text/html; charset=UTF-8"
+ },
+ "url": "https://u11.bimmerpost.com/forums/showforum/944/general-bmw-x1-and-x2-discussion-u11-u10-2023",
+ "emulation": null,
+ "body_file": "bimmerpost_showforum_944.html"
+}

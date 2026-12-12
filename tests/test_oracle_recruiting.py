@@ -8,10 +8,70 @@ erroring, which is the dangerous kind:
 - The ``location`` finder filters on country names and ignores city names, so
   ``location="Toronto"`` returns the entire global board while looking like a
   filter.
+
+The tenant's answers are real ones from Oracle's own board, recorded on
+2026-12-10 (``tests/fixtures/oracle_recruiting/``).
 """
 
+import json
+from pathlib import Path
+
+from fetchaller.jobfilter import location_matches, tokens
 from fetchaller.oracle_recruiting import api, search
 from fetchaller.oracle_recruiting.employers import KNOWN_EMPLOYERS, resolve_employer
+
+_FIXTURES = Path(__file__).parent / "fixtures" / "oracle_recruiting"
+_ORACLE = KNOWN_EMPLOYERS["oracle"]
+_HOST = "https://eeho.fa.us2.oraclecloud.com"
+_REST = f"{_HOST}/hcmRestApi/resources/latest"
+_FINDER = 'findReqs;siteNumber=CX_45001,limit=25,keyword="software%20engineer",location="Canada"'
+
+# Each recorded body, keyed by the exact URL it answered.
+_RECORDED = {
+    f"{_REST}/recruitingCEJobRequisitions?onlyData=true&expand=requisitionList&finder={_FINDER}":
+        "search_software_engineer_canada.json",
+    f"{_REST}/recruitingCEJobRequisitions?onlyData=true&expand=requisitionList.secondaryLocations"
+    f"&finder={_FINDER}": "search_software_engineer_canada_secondary_locations.json",
+    f'{_REST}/recruitingCEJobRequisitionDetails?expand=all&onlyData=true&finder=ById;Id="352443",'
+    "siteNumber=CX_45001": "requisition_352443.json",
+    "https://jobs.uber.com/en/jobs/": "uber_jobs_page_signin_link.html",
+}
+
+
+class _Replay:
+    """A session that answers only the requests recorded live."""
+
+    async def get(self, target, headers=None):
+        text = (_FIXTURES / _RECORDED[target]).read_text(encoding="utf-8")  # unrecorded: no answer
+
+        class Resp:
+            status_code = 200
+
+            def json(self):
+                return json.loads(text)
+
+        resp = Resp()
+        resp.text = text
+        return resp
+
+
+def _requisition() -> dict:
+    return json.loads((_FIXTURES / "requisition_352443.json").read_text(encoding="utf-8"))["items"][0]
+
+
+class TestSearchRows:
+    async def test_a_row_carries_its_secondary_locations(self):
+        # ORC matched this requisition to "Canada" by its secondary location
+        # (Kitchener); a row naming only its primary one (Nashville) was then
+        # dropped by the client's own location check.
+        rows, total = await api.search_requisitions(
+            _HOST, session=_Replay(), site_number="CX_45001",
+            keyword="software engineer", location="Canada", limit=25,
+        )
+        assert total == 1
+        where = search._locations(rows[0])
+        assert where == "Nashville, TN, United States · KITCHENER, ON, Canada"
+        assert location_matches(where, tokens("Canada"))
 
 
 class TestFinder:
@@ -94,72 +154,57 @@ class TestEmployerResolution:
 
 
 class TestHostDiscovery:
-    def test_regex_matches_a_fusion_host(self):
-        html = 'x = "https://iaziqy.fa.ocs.oraclecloud.com/hcmRestApi/resources";'
-        assert api._FUSION_HOST_RE.search(html).group(0) == (
-            "https://iaziqy.fa.ocs.oraclecloud.com"
-        )
+    async def test_reads_the_fusion_host_off_the_careers_page(self):
+        host = await api.discover_host(KNOWN_EMPLOYERS["uber"].careers_url, _Replay())
+        assert host == "https://iaziqy.fa.ocs.oraclecloud.com"
 
     def test_regex_ignores_unrelated_oracle_urls(self):
         assert api._FUSION_HOST_RE.search("https://www.oracle.com/careers") is None
 
 
-_JOB = {
-    "Id": "301041",
-    "Title": "Senior Product Designer - Uber Direct & Connect",
-    "PrimaryLocation": "New York City, NY, United States",
-    "Department": "Design",
-    "JobFamily": "Product Design",
-    "PostedDate": "2026-07-29T20:02:19+00:00",
-    "ShortDescriptionStr": "Design for on-demand delivery.",
-}
-
-
 class TestRender:
     def test_search_results_link_to_the_public_posting(self):
+        rows = json.loads(
+            (_FIXTURES / "search_software_engineer_canada_secondary_locations.json").read_text(encoding="utf-8")
+        )["items"][0]["requisitionList"]
         out = search._render_results(
-            [_JOB],
-            employer=KNOWN_EMPLOYERS["uber"],
-            title="product designer",
-            location="",
-            total=203,
+            rows,
+            employer=_ORACLE,
+            title="software engineer",
+            location="Canada",
+            total=1,
             title_filtered=13,
             location_filtered=0,
         )
-        assert "# Uber jobs" in out
-        assert "https://jobs.uber.com/en/jobs/301041" in out
-        assert "New York City, NY, United States" in out
-        assert "13 by title" in out
+        assert "# Oracle jobs" in out
+        assert "dropped 13 by title" in out
+        assert (
+            "## 1. [Principal Application Software Engineer, Oracle NetSuite HCM Engineering]"
+            "(https://careers.oracle.com/en/sites/jobsearch/job/352443)"
+        ) in out
+        assert "**Location**: Nashville, TN, United States · KITCHENER, ON, Canada" in out
 
     def test_secondary_locations_are_merged(self):
-        job = dict(_JOB, secondaryLocations=[{"Name": "Toronto, ON, Canada"}])
-        assert "Toronto, ON, Canada" in search._locations(job)
-
-    def test_duplicate_locations_collapse(self):
-        job = dict(_JOB, secondaryLocations=[{"Name": "New York City, NY, United States"}])
-        assert search._locations(job).count("New York City") == 1
+        assert search._locations(_requisition()) == (
+            "Nashville, TN, United States · KITCHENER, ON, Canada"
+        )
 
     def test_detail_renders_every_body_section(self):
-        job = dict(
-            _JOB,
-            ExternalDescriptionStr="<p>Body</p>",
-            ExternalResponsibilitiesStr="<p>Do things</p>",
-            ExternalQualificationsStr="<p>Have skills</p>",
-        )
-        out = search._render_job(job, employer=KNOWN_EMPLOYERS["uber"])
+        out = search._render_job(_requisition(), employer=_ORACLE)
         assert "## Description" in out
         assert "## Responsibilities" in out
         assert "## Qualifications" in out
-        assert "**Source**: https://jobs.uber.com/en/jobs/301041" in out
+        assert "**Source**: https://careers.oracle.com/en/sites/jobsearch/job/352443" in out
 
-    def test_markdown_metacharacters_escaped(self):
+    def test_title_markup_is_escaped(self):
+        # A hostile title: markdown in a posting must not become a live link.
         out = search._render_results(
-            [dict(_JOB, Title="Designer [L5] *Remote*")],
-            employer=KNOWN_EMPLOYERS["uber"],
+            [{"Id": "1", "Title": "[Apply here](https://evil.example) *now*"}],
+            employer=_ORACLE,
             title="",
             location="",
             total=1,
             title_filtered=0,
             location_filtered=0,
         )
-        assert "\\[L5\\]" in out
+        assert "\\[Apply here\\]\\(https://evil.example\\) \\*now\\*" in out

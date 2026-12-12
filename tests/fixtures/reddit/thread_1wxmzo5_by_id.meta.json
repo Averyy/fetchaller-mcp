@@ -1,0 +1,15 @@
+{
+ "captured": "2026-12-10",
+ "request": {
+  "method": "GET",
+  "url": "https://api.reddit.com/by_id/t3_1wxmzo5.json?raw_json=1",
+  "json": null
+ },
+ "status": 200,
+ "headers": {
+  "content-type": "application/json; charset=UTF-8"
+ },
+ "url": "https://api.reddit.com/by_id/t3_1wxmzo5.json?raw_json=1",
+ "emulation": "reddit_app",
+ "body_file": "thread_1wxmzo5_by_id.json"
+}

@@ -151,18 +151,31 @@ async def fetch_jazzhr_board(tenant: str, session) -> list[dict] | None:
 
         loc_el = li.select_one(".list-group-item-text")
         location = ""
+        item_dept = ""
         if loc_el:
-            loc_text = loc_el.get_text(" ", strip=True)
-            # Trim trailing department name (JazzHR templates append it)
-            if current_dept and loc_text.endswith(current_dept):
-                loc_text = loc_text[: -len(current_dept)].strip()
-            location = loc_text
+            # The template marks the location with a map-marker icon and the
+            # department with a sitemap icon. A board without department
+            # headings (earthdailyagro, 2026-12-10) names the department only
+            # there, so reading the whole line put it into the location.
+            marker = loc_el.select_one(".fa-map-marker")
+            sitemap = loc_el.select_one(".fa-sitemap")
+            if sitemap is not None and sitemap.parent is not None:
+                item_dept = sitemap.parent.get_text(" ", strip=True)
+            if marker is not None and marker.parent is not None:
+                location = marker.parent.get_text(" ", strip=True)
+            else:
+                loc_text = loc_el.get_text(" ", strip=True)
+                # Trim trailing department name (JazzHR templates append it)
+                dept = current_dept or item_dept
+                if dept and loc_text.endswith(dept):
+                    loc_text = loc_text[: -len(dept)].strip()
+                location = loc_text
 
         items.append({
             "title": title,
             "posting_id": posting_id,
             "slug": slug,
-            "department": current_dept,
+            "department": current_dept or item_dept,
             "location": location,
             "url": href,
         })

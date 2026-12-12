@@ -1,0 +1,9 @@
+{
+ "url": "https://acs.aliexpress.com/h5/mtop.aliexpress.pdp.pc.query/1.0/?jsv=2.5.1&appKey=12574478&t=1796940408968&sign=eb1354c27f64615cef186e50fb0af02f&api=mtop.aliexpress.pdp.pc.query&v=1.0&timeout=5000&type=originaljson&dataType=json&data=%7B%22productId%22%3A%221005006121923099%22%2C%22_lang%22%3A%22en_US%22%2C%22_currency%22%3A%22USD%22%2C%22country%22%3A%22US%22%2C%22clientType%22%3A%22pc%22%7D",
+ "status": 200,
+ "headers": {
+  "content-type": "application/json;charset=UTF-8",
+  "set-cookie": "x5secdata=xhb99afd7c6ce6ee43kk45ce563aa67c2cb08ddfee5f5cc5262d1796940409a-1168960602a-1317347523abaxc3eajrecaptcha033b9cb6ee0dd3dd6e4013dfbb3a0a3ba43a__bx__acs.aliexpress.com:443/h5/mtop.aliexpress.pdp.pc.query/1.0; Max-Age=20; Expires=Thu, 10-Dec-2026 22:07:09 GMT; Domain=aliexpress.com; Path=/"
+ },
+ "body": "{\"ret\":[\"FAIL_SYS_USER_VALIDATE\",\"RGV587_ERROR::SM::哎哟喂,被挤爆啦,请稍后重试\"],\"data\":{\"url\":\"https://acs.aliexpress.com:443//h5/mtop.aliexpress.pdp.pc.query/1.0/_____tmd_____/punish?x5secdata=xhb99afd7c6ce6ee43kk45ce563aa67c2cb08ddfee5f5cc5262d1796940409a-1168960602a-1317347523abaxc3eajrecaptcha033b9cb6ee0dd3dd6e4013dfbb3a0a3ba43a__bx__acs.aliexpress.com:443/h5/mtop.aliexpress.pdp.pc.query/1.0&x5step=2&action=captcharecaptcha&pureCaptcha=\",\"dialogSize\":{\"width\":\"420px\",\"height\":\"480px\"}},\"dialogSize\":{\"width\":\"420px\",\"height\":\"480px\"}}"
+}

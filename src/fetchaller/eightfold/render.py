@@ -7,7 +7,7 @@ from datetime import UTC, datetime
 
 from markdownify import markdownify
 
-from ..jobfilter import counts_line
+from ..jobfilter import bounded, counts_line
 
 _MARKDOWN_ESCAPE = str.maketrans({ch: "\\" + ch for ch in "\\`*_[]()#<>|"})
 _BLANK_LINE_COLLAPSE_RE = re.compile(r"\n{3,}")
@@ -28,7 +28,8 @@ def _clean(value, limit: int = _MAX_FIELD_CHARS) -> str:
     text = " ".join(str(value).split())
     if not text:
         return ""
-    return text[:limit].translate(_MARKDOWN_ESCAPE)
+    kept, marker = bounded(text, limit)
+    return kept.translate(_MARKDOWN_ESCAPE) + marker
 
 
 def _posted(position: dict) -> str:
@@ -136,8 +137,7 @@ def render_search_results(
         )
     )
     if not total and positions:
-        # Eightfold's classic generation reports no grand total — its `count`
-        # is only `start + len(page)`. Saying "3 jobs shown" and stopping
+        # A tenant that reports no total: saying "3 jobs shown" and stopping
         # implies three is all there is, so the absence is stated instead.
         lines.append("")
         lines.append("_This board does not report a total, so there may be more._")

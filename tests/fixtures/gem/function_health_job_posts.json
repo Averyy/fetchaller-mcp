@@ -1,0 +1,475 @@
+[
+ {
+  "absolute_url": "https://jobs.gem.com/function-health/am9icG9zdDp51wm2xDbpq2IlLL0WGfgH",
+  "created_at": "2026-03-31T14:00:14.381Z",
+  "departments": [
+   {
+    "child_ids": [],
+    "id": "ZGVwdDqewGHSIYYchY_HiCp8g1T3",
+    "name": "Medical Intelligence Lab",
+    "parent_id": "ZGVwdDpfw1U6AyZdIAQ2o8wDpnR4"
+   }
+  ],
+  "employment_type": "full_time",
+  "first_published_at": "2026-09-21T15:24:33.168Z",
+  "id": "am9icG9zdDp51wm2xDbpq2IlLL0WGfgH",
+  "internal_job_id": "am9iOh844F3fmR4m33vMZsJMKp4",
+  "location": {
+   "name": "United States - Remote"
+  },
+  "location_type": "remote",
+  "offices": [
+   {
+    "child_ids": [],
+    "child_office_external_ids": [],
+    "id": "bG9jOtUWJnyTlbAWsOswSThxds4",
+    "location": {
+     "name": "United States - Remote"
+    },
+    "name": "US - Remote",
+    "parent_id": null,
+    "parent_office_external_id": null
+   },
+   {
+    "child_ids": [],
+    "child_office_external_ids": [],
+    "id": "bG9jOrZ7fHsvQgrrSnSgvvAV8CA",
+    "location": {
+     "name": "Canada - Remote"
+    },
+    "name": "Canada - Remote",
+    "parent_id": null,
+    "parent_office_external_id": null
+   }
+  ],
+  "requisition_id": "SCANS-MIL-26-07/08",
+  "title": "Research Scientist, Medical World Models",
+  "updated_at": "2026-10-28T15:38:54.262Z"
+ },
+ {
+  "absolute_url": "https://jobs.gem.com/function-health/am9icG9zdDoEzsxA1hjacuM6jm5-Qrs4",
+  "created_at": "2026-08-20T18:46:24.317Z",
+  "departments": [
+   {
+    "child_ids": [],
+    "id": "ZGVwdDoi_ItGlfDY6dziq19MZjO5",
+    "name": "SuppCo - Product",
+    "parent_id": "ZGVwdDqKkl1H-OD0UpRznjRghpwk"
+   }
+  ],
+  "employment_type": "full_time",
+  "first_published_at": "2026-09-08T22:53:25.498Z",
+  "id": "am9icG9zdDoEzsxA1hjacuM6jm5-Qrs4",
+  "internal_job_id": "am9iOpAxHUeWxSrp6Fdh02aCXCA",
+  "location": {
+   "name": "United States - Remote"
+  },
+  "location_type": "remote",
+  "offices": [
+   {
+    "child_ids": [],
+    "child_office_external_ids": [],
+    "id": "bG9jOtUWJnyTlbAWsOswSThxds4",
+    "location": {
+     "name": "United States - Remote"
+    },
+    "name": "US - Remote",
+    "parent_id": null,
+    "parent_office_external_id": null
+   }
+  ],
+  "requisition_id": "SUP-DSN-26-01",
+  "title": "Senior Product Designer — SuppCo",
+  "updated_at": "2026-12-09T21:22:28.434Z"
+ },
+ {
+  "absolute_url": "https://jobs.gem.com/function-health/am9icG9zdDrdPUkD5Oaxg6iCYh8B1gPw",
+  "created_at": "2026-09-16T16:11:24.058Z",
+  "departments": [
+   {
+    "child_ids": [],
+    "id": "ZGVwdDoJyKfTNZqcuZuM4wBgxOok",
+    "name": "Ezra - Medical",
+    "parent_id": "ZGVwdDo9WHlOKmrbHAC1K5KBQKep"
+   }
+  ],
+  "employment_type": "full_time",
+  "first_published_at": "2026-09-16T16:14:25.133Z",
+  "id": "am9icG9zdDrdPUkD5Oaxg6iCYh8B1gPw",
+  "internal_job_id": "am9iOtsz0pL7magFblN9jJTWyQk",
+  "location": {
+   "name": "United States - Remote"
+  },
+  "location_type": "remote",
+  "offices": [
+   {
+    "child_ids": [],
+    "child_office_external_ids": [],
+    "id": "bG9jOtUWJnyTlbAWsOswSThxds4",
+    "location": {
+     "name": "United States - Remote"
+    },
+    "name": "US - Remote",
+    "parent_id": null,
+    "parent_office_external_id": null
+   },
+   {
+    "child_ids": [],
+    "child_office_external_ids": [],
+    "id": "bG9jOq9LmKY8K2LlHPkSkYtSwUQ",
+    "location": {
+     "name": "United States - Remote"
+    },
+    "name": "California",
+    "parent_id": null,
+    "parent_office_external_id": null
+   },
+   {
+    "child_ids": [],
+    "child_office_external_ids": [],
+    "id": "bG9jOjI4dalzCB4K0W2yHuCAsvM",
+    "location": {
+     "name": "United States - Remote"
+    },
+    "name": "New York",
+    "parent_id": null,
+    "parent_office_external_id": null
+   },
+   {
+    "child_ids": [],
+    "child_office_external_ids": [],
+    "id": "bG9jOjcUZaPh5-XKgHWY5ZhIUZk",
+    "location": {
+     "name": "United States - Remote"
+    },
+    "name": "Texas",
+    "parent_id": null,
+    "parent_office_external_id": null
+   }
+  ],
+  "requisition_id": "SCANS-MED-26-05",
+  "title": "Nurse Practitioner",
+  "updated_at": "2026-12-09T21:49:55.629Z"
+ },
+ {
+  "absolute_url": "https://jobs.gem.com/function-health/am9icG9zdDqq59Sj8Lv-UUK4DZfipXek",
+  "created_at": "2026-09-24T19:15:24.569Z",
+  "departments": [
+   {
+    "child_ids": [],
+    "id": "ZGVwdDpbpYu89u-LxNEYj6BbWgha",
+    "name": "Ezra - Operations",
+    "parent_id": "ZGVwdDo9WHlOKmrbHAC1K5KBQKep"
+   }
+  ],
+  "employment_type": "full_time",
+  "first_published_at": "2026-09-24T19:17:12.737Z",
+  "id": "am9icG9zdDqq59Sj8Lv-UUK4DZfipXek",
+  "internal_job_id": "am9iOp9Qfi9EFnksHLMGiDLAFe8",
+  "location": {
+   "name": "United States - Remote"
+  },
+  "location_type": "remote",
+  "offices": [
+   {
+    "child_ids": [],
+    "child_office_external_ids": [],
+    "id": "bG9jOtUWJnyTlbAWsOswSThxds4",
+    "location": {
+     "name": "United States - Remote"
+    },
+    "name": "US - Remote",
+    "parent_id": null,
+    "parent_office_external_id": null
+   }
+  ],
+  "requisition_id": "SCANS-PEX-26-01",
+  "title": "MRI Specialist",
+  "updated_at": "2026-12-07T19:47:58.014Z"
+ },
+ {
+  "absolute_url": "https://jobs.gem.com/function-health/am9icG9zdDosjIwIkFgKsWnMvtJMSKW1",
+  "created_at": "2026-10-08T12:49:07.358Z",
+  "departments": [
+   {
+    "child_ids": [],
+    "id": "ZGVwdDof0-gut4PZUVxCku0x3PRG",
+    "name": "Brand",
+    "parent_id": "ZGVwdDqNR860gZp5pxkHYlJJvI87"
+   }
+  ],
+  "employment_type": "full_time",
+  "first_published_at": "2026-10-28T12:58:07.065Z",
+  "id": "am9icG9zdDosjIwIkFgKsWnMvtJMSKW1",
+  "internal_job_id": "am9iOiP0oUIxfntvATJhKOw67dA",
+  "location": {
+   "name": "United States - Remote"
+  },
+  "location_type": "remote",
+  "offices": [
+   {
+    "child_ids": [],
+    "child_office_external_ids": [],
+    "id": "bG9jOtUWJnyTlbAWsOswSThxds4",
+    "location": {
+     "name": "United States - Remote"
+    },
+    "name": "US - Remote",
+    "parent_id": null,
+    "parent_office_external_id": null
+   },
+   {
+    "child_ids": [],
+    "child_office_external_ids": [],
+    "id": "bG9jOrZ7fHsvQgrrSnSgvvAV8CA",
+    "location": {
+     "name": "Canada - Remote"
+    },
+    "name": "Canada - Remote",
+    "parent_id": null,
+    "parent_office_external_id": null
+   }
+  ],
+  "requisition_id": "BRD-26-15",
+  "title": "Chief of Staff, Marketing",
+  "updated_at": "2026-11-12T16:29:54.072Z"
+ },
+ {
+  "absolute_url": "https://jobs.gem.com/function-health/am9icG9zdDr9fbFWZKUxSdbzhnBYubnq",
+  "created_at": "2026-10-09T19:10:47.545Z",
+  "departments": [
+   {
+    "child_ids": [],
+    "id": "ZGVwdDof0-gut4PZUVxCku0x3PRG",
+    "name": "Brand",
+    "parent_id": "ZGVwdDqNR860gZp5pxkHYlJJvI87"
+   }
+  ],
+  "employment_type": "full_time",
+  "first_published_at": "2026-10-09T19:11:25.677Z",
+  "id": "am9icG9zdDr9fbFWZKUxSdbzhnBYubnq",
+  "internal_job_id": "am9iOlFhiWZVs-UARUTeaYPVzCA",
+  "location": {
+   "name": "United States - Remote"
+  },
+  "location_type": "remote",
+  "offices": [
+   {
+    "child_ids": [],
+    "child_office_external_ids": [],
+    "id": "bG9jOtUWJnyTlbAWsOswSThxds4",
+    "location": {
+     "name": "United States - Remote"
+    },
+    "name": "US - Remote",
+    "parent_id": null,
+    "parent_office_external_id": null
+   }
+  ],
+  "requisition_id": "BRD-26-09",
+  "title": "Director of Social",
+  "updated_at": "2026-12-03T17:51:43.685Z"
+ },
+ {
+  "absolute_url": "https://jobs.gem.com/function-health/am9icG9zdDq-z07p7bffcIM0cZVUfX-3",
+  "created_at": "2026-10-20T04:27:26.362Z",
+  "departments": [
+   {
+    "child_ids": [],
+    "id": "ZGVwdDqHxzWAVWVO1X9L95TvJK6s",
+    "name": "Engineering",
+    "parent_id": "ZGVwdDrQ1tDm7g3kzQCfdi97JJ7k"
+   }
+  ],
+  "employment_type": "full_time",
+  "first_published_at": "2026-10-21T18:12:09.667Z",
+  "id": "am9icG9zdDq-z07p7bffcIM0cZVUfX-3",
+  "internal_job_id": "am9iOtkdEJ1dnazhfDeiEGOXSN8",
+  "location": {
+   "name": "United States - Remote"
+  },
+  "location_type": "remote",
+  "offices": [
+   {
+    "child_ids": [],
+    "child_office_external_ids": [],
+    "id": "bG9jOtUWJnyTlbAWsOswSThxds4",
+    "location": {
+     "name": "United States - Remote"
+    },
+    "name": "US - Remote",
+    "parent_id": null,
+    "parent_office_external_id": null
+   },
+   {
+    "child_ids": [],
+    "child_office_external_ids": [],
+    "id": "bG9jOrZ7fHsvQgrrSnSgvvAV8CA",
+    "location": {
+     "name": "Canada - Remote"
+    },
+    "name": "Canada - Remote",
+    "parent_id": null,
+    "parent_office_external_id": null
+   }
+  ],
+  "requisition_id": "ENG-26-72",
+  "title": "Head of Infrastructure ",
+  "updated_at": "2026-11-05T19:33:59.171Z"
+ },
+ {
+  "absolute_url": "https://jobs.gem.com/function-health/am9icG9zdDrZB2YWATxGqWkd2rQOUg2y",
+  "created_at": "2026-11-10T20:58:22.010Z",
+  "departments": [
+   {
+    "child_ids": [],
+    "id": "ZGVwdDparlN4DR_j3VWYObAGDYsN",
+    "name": "Partnerships & Expansion",
+    "parent_id": "ZGVwdDoyBxo3FJXx29P4bonkOhS3"
+   }
+  ],
+  "employment_type": "full_time",
+  "first_published_at": "2026-11-10T20:59:49.815Z",
+  "id": "am9icG9zdDrZB2YWATxGqWkd2rQOUg2y",
+  "internal_job_id": "am9iOnxs_jkumM7JwR1jnewtnSs",
+  "location": {
+   "name": "United States - Remote"
+  },
+  "location_type": "hybrid",
+  "offices": [
+   {
+    "child_ids": [],
+    "child_office_external_ids": [],
+    "id": "bG9jOtUWJnyTlbAWsOswSThxds4",
+    "location": {
+     "name": "United States - Remote"
+    },
+    "name": "US - Remote",
+    "parent_id": null,
+    "parent_office_external_id": null
+   }
+  ],
+  "requisition_id": "SCANS-PEX-26-04",
+  "title": "Head of Strategic Accounts & Partnerships",
+  "updated_at": "2026-12-08T19:46:49.352Z"
+ },
+ {
+  "absolute_url": "https://jobs.gem.com/function-health/am9icG9zdDr36RiyIxZzNzcGk3B6emvX",
+  "created_at": "2026-11-16T22:30:54.847Z",
+  "departments": [
+   {
+    "child_ids": [],
+    "id": "ZGVwdDpzEdU0nQKzpbXuphcCY3k0",
+    "name": "Security",
+    "parent_id": "ZGVwdDrQ1tDm7g3kzQCfdi97JJ7k"
+   }
+  ],
+  "employment_type": "full_time",
+  "first_published_at": "2026-11-20T20:35:58.771Z",
+  "id": "am9icG9zdDr36RiyIxZzNzcGk3B6emvX",
+  "internal_job_id": "am9iOq8ChbOm6XzVfn6cDmmcAO4",
+  "location": {
+   "name": "United States - Remote"
+  },
+  "location_type": "remote",
+  "offices": [
+   {
+    "child_ids": [],
+    "child_office_external_ids": [],
+    "id": "bG9jOtUWJnyTlbAWsOswSThxds4",
+    "location": {
+     "name": "United States - Remote"
+    },
+    "name": "US - Remote",
+    "parent_id": null,
+    "parent_office_external_id": null
+   },
+   {
+    "child_ids": [],
+    "child_office_external_ids": [],
+    "id": "bG9jOrZ7fHsvQgrrSnSgvvAV8CA",
+    "location": {
+     "name": "Canada - Remote"
+    },
+    "name": "Canada - Remote",
+    "parent_id": null,
+    "parent_office_external_id": null
+   }
+  ],
+  "requisition_id": "SEC-26-11",
+  "title": "Senior Offensive Security Engineer",
+  "updated_at": "2026-11-20T20:35:58.771Z"
+ },
+ {
+  "absolute_url": "https://jobs.gem.com/function-health/am9icG9zdDrCJg1vz1qNNNZnU719USwe",
+  "created_at": "2026-11-17T03:38:06.074Z",
+  "departments": [
+   {
+    "child_ids": [],
+    "id": "ZGVwdDpzEdU0nQKzpbXuphcCY3k0",
+    "name": "Security",
+    "parent_id": "ZGVwdDrQ1tDm7g3kzQCfdi97JJ7k"
+   }
+  ],
+  "employment_type": "full_time",
+  "first_published_at": "2026-11-19T18:03:05.764Z",
+  "id": "am9icG9zdDrCJg1vz1qNNNZnU719USwe",
+  "internal_job_id": "am9iOtLh3WbJL2_RzVikH4Na19A",
+  "location": {
+   "name": "United States - Remote"
+  },
+  "location_type": "remote",
+  "offices": [
+   {
+    "child_ids": [],
+    "child_office_external_ids": [],
+    "id": "bG9jOtUWJnyTlbAWsOswSThxds4",
+    "location": {
+     "name": "United States - Remote"
+    },
+    "name": "US - Remote",
+    "parent_id": null,
+    "parent_office_external_id": null
+   }
+  ],
+  "requisition_id": "SEC-26-12",
+  "title": "Senior IT Engineer ",
+  "updated_at": "2026-12-11T05:14:11.003Z"
+ },
+ {
+  "absolute_url": "https://jobs.gem.com/function-health/am9icG9zdDrOCG_iBYDe3FO0bL7gSxHF",
+  "created_at": "2026-11-19T19:12:18.262Z",
+  "departments": [
+   {
+    "child_ids": [],
+    "id": "ZGVwdDpzEdU0nQKzpbXuphcCY3k0",
+    "name": "Security",
+    "parent_id": "ZGVwdDrQ1tDm7g3kzQCfdi97JJ7k"
+   }
+  ],
+  "employment_type": "full_time",
+  "first_published_at": "2026-11-20T20:37:22.877Z",
+  "id": "am9icG9zdDrOCG_iBYDe3FO0bL7gSxHF",
+  "internal_job_id": "am9iOqixvLy9DYQZijiM7n1cyJI",
+  "location": {
+   "name": "United States - Remote"
+  },
+  "location_type": "remote",
+  "offices": [
+   {
+    "child_ids": [],
+    "child_office_external_ids": [],
+    "id": "bG9jOtUWJnyTlbAWsOswSThxds4",
+    "location": {
+     "name": "United States - Remote"
+    },
+    "name": "US - Remote",
+    "parent_id": null,
+    "parent_office_external_id": null
+   }
+  ],
+  "requisition_id": "SEC-26-13",
+  "title": "Cloud Security Engineer",
+  "updated_at": "2026-12-02T19:18:13.991Z"
+ }
+]

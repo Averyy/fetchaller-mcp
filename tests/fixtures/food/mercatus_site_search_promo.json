@@ -1,0 +1,1333 @@
+{
+ "count": 4,
+ "total": 254,
+ "items": [
+  {
+   "metadata": {
+    "iterationCorrelationId": "c92559c4881945988bf697ff808de6b5",
+    "lastModification": "2026-12-05T06:38:45",
+    "correlationId": "c92559c4881945988bf697ff808de6b5"
+   },
+   "productId": "00066721028419",
+   "sku": "00066721028419",
+   "name": "Christie - Ritz Crackers, Original",
+   "description": "This rich & buttery tasting, flaky, melt in your mouth cracker is ideal for pairing with a variety of toppings like cheese, meat, dips or spreads. A taste of welcome.",
+   "brand": "Christie",
+   "priceNumeric": 3.5,
+   "wholePrice": 4.49,
+   "price": "$3.50",
+   "wasPriceNumeric": 4.49,
+   "wasPrice": "$4.49",
+   "wasUnitPrice": "$2.49/100g",
+   "pricePerUnit": "$1.94/100g",
+   "unitOfSize": {
+    "abbreviation": "g",
+    "type": "gram",
+    "label": "Gram",
+    "size": 180.0
+   },
+   "unitOfMeasure": {
+    "abbreviation": "g",
+    "type": "gram",
+    "label": "Gram",
+    "size": 100.0
+   },
+   "unitOfPrice": {
+    "abbreviation": "",
+    "type": "each",
+    "label": "Each",
+    "size": 1.0
+   },
+   "taxDetails": [],
+   "sellBy": "Each",
+   "hasLoyaltyDiscount": false,
+   "attributes": {
+    "Made in Canada": true,
+    "Product of Canada": false,
+    "Additional filters": [
+     "Made in Canada"
+    ]
+   },
+   "defaultCategory": [
+    {
+     "categoryId": "b6eb9735-ab42-4e37-b55e-f0ef19b7a37b",
+     "retailerId": "30520",
+     "category": "Crackers",
+     "categoryBreadcrumb": "Grocery/Pantry/Snacks/Crackers"
+    }
+   ],
+   "categories": [
+    {
+     "categoryId": "6cb5b6f9-c6e8-43d5-b245-1da5a64b4879",
+     "retailerId": "30372",
+     "category": "Grocery",
+     "categoryBreadcrumb": "Grocery"
+    },
+    {
+     "categoryId": "9d201957-eda7-4540-b62e-e7794a09f89e",
+     "retailerId": "31475",
+     "category": "Pantry",
+     "categoryBreadcrumb": "Grocery/Pantry"
+    },
+    {
+     "categoryId": "d823638a-6700-41bf-96e7-86566203e162",
+     "retailerId": "30511",
+     "category": "Snacks",
+     "categoryBreadcrumb": "Grocery/Pantry/Snacks"
+    },
+    {
+     "categoryId": "b6eb9735-ab42-4e37-b55e-f0ef19b7a37b",
+     "retailerId": "30520",
+     "category": "Crackers",
+     "categoryBreadcrumb": "Grocery/Pantry/Snacks/Crackers"
+    }
+   ],
+   "isFavorite": false,
+   "isPastPurchased": false,
+   "image": {
+    "default": "https://images.cdn.saveonfoods.com/cell/00066721028419.jpg",
+    "cell": "https://images.cdn.saveonfoods.com/cell/00066721028419.jpg",
+    "details": "https://images.cdn.saveonfoods.com/detail/00066721028419.jpg",
+    "zoom": "https://images.cdn.saveonfoods.com/zoom/00066721028419.jpg",
+    "template": "https://images.cdn.saveonfoods.com/{size}/00066721028419.jpg"
+   },
+   "promotionInfo": [],
+   "promotions": [
+    {
+     "id": "1576612285",
+     "name": "2 for $7",
+     "description": "2 for $7",
+     "additionalInformation": null,
+     "startDate": "2026-12-03",
+     "startDateUtc": "2026-12-03T07:00:00Z",
+     "endDate": "2026-12-09",
+     "endDateUtc": "2026-12-10T06:59:59Z",
+     "limit": 0,
+     "threshold": null,
+     "minimumQuantity": null,
+     "pointsBased": false,
+     "imageUrl": null,
+     "limitPerSku": null,
+     "externalOffers": false,
+     "promotionType": "ProductPromotion",
+     "loyaltyBased": true,
+     "isMoneyOff": true
+    }
+   ],
+   "pointsBasedPromotions": [],
+   "totalNumberOfPromotions": 1,
+   "available": true,
+   "isValid": true,
+   "selection": [],
+   "wasWholePrice": 4.49,
+   "tprPrice": [],
+   "priceSource": "promotion",
+   "isConfigurable": false
+  },
+  {
+   "metadata": {
+    "iterationCorrelationId": "6349b0ebc3714a82b14c30cf1ba8d370",
+    "lastModification": "2026-12-05T06:34:21",
+    "correlationId": "6349b0ebc3714a82b14c30cf1ba8d370"
+   },
+   "productId": "00066721028426",
+   "sku": "00066721028426",
+   "name": "Christie - Wheat Thins Original Crackers",
+   "description": "They're thin, crispy, 100% wheat crackers with great taste & a big crunch. Pairs well with many dips & Cheeses. No artificial flavors or colors. No high fructose corn syrup.",
+   "brand": "Christie",
+   "priceNumeric": 3.5,
+   "wholePrice": 3.99,
+   "price": "$3.50",
+   "wasPriceNumeric": 3.99,
+   "wasPrice": "$3.99",
+   "wasUnitPrice": "$2.22/100g",
+   "pricePerUnit": "$1.94/100g",
+   "unitOfSize": {
+    "abbreviation": "g",
+    "type": "gram",
+    "label": "Gram",
+    "size": 180.0
+   },
+   "unitOfMeasure": {
+    "abbreviation": "g",
+    "type": "gram",
+    "label": "Gram",
+    "size": 100.0
+   },
+   "unitOfPrice": {
+    "abbreviation": "",
+    "type": "each",
+    "label": "Each",
+    "size": 1.0
+   },
+   "taxDetails": [],
+   "sellBy": "Each",
+   "hasLoyaltyDiscount": false,
+   "attributes": {
+    "Made in Canada": true,
+    "Product of Canada": false,
+    "Additional filters": [
+     "Made in Canada"
+    ]
+   },
+   "defaultCategory": [
+    {
+     "categoryId": "17c2dd27-8913-4cc3-a63e-adf118514452",
+     "retailerId": "1202042915",
+     "category": "Canadian Products",
+     "categoryBreadcrumb": "Grocery/Canadian Products"
+    },
+    {
+     "categoryId": "b6eb9735-ab42-4e37-b55e-f0ef19b7a37b",
+     "retailerId": "30520",
+     "category": "Crackers",
+     "categoryBreadcrumb": "Grocery/Pantry/Snacks/Crackers"
+    }
+   ],
+   "categories": [
+    {
+     "categoryId": "6cb5b6f9-c6e8-43d5-b245-1da5a64b4879",
+     "retailerId": "30372",
+     "category": "Grocery",
+     "categoryBreadcrumb": "Grocery"
+    },
+    {
+     "categoryId": "17c2dd27-8913-4cc3-a63e-adf118514452",
+     "retailerId": "1202042915",
+     "category": "Canadian Products",
+     "categoryBreadcrumb": "Grocery/Canadian Products"
+    },
+    {
+     "categoryId": "9d201957-eda7-4540-b62e-e7794a09f89e",
+     "retailerId": "31475",
+     "category": "Pantry",
+     "categoryBreadcrumb": "Grocery/Pantry"
+    },
+    {
+     "categoryId": "d823638a-6700-41bf-96e7-86566203e162",
+     "retailerId": "30511",
+     "category": "Snacks",
+     "categoryBreadcrumb": "Grocery/Pantry/Snacks"
+    },
+    {
+     "categoryId": "b6eb9735-ab42-4e37-b55e-f0ef19b7a37b",
+     "retailerId": "30520",
+     "category": "Crackers",
+     "categoryBreadcrumb": "Grocery/Pantry/Snacks/Crackers"
+    }
+   ],
+   "isFavorite": false,
+   "isPastPurchased": false,
+   "image": {
+    "default": "https://images.cdn.saveonfoods.com/cell/00066721028426.jpg",
+    "cell": "https://images.cdn.saveonfoods.com/cell/00066721028426.jpg",
+    "details": "https://images.cdn.saveonfoods.com/detail/00066721028426.jpg",
+    "zoom": "https://images.cdn.saveonfoods.com/zoom/00066721028426.jpg",
+    "template": "https://images.cdn.saveonfoods.com/{size}/00066721028426.jpg"
+   },
+   "promotionInfo": [],
+   "promotions": [
+    {
+     "id": "1576612285",
+     "name": "2 for $7",
+     "description": "2 for $7",
+     "additionalInformation": null,
+     "startDate": "2026-12-03",
+     "startDateUtc": "2026-12-03T07:00:00Z",
+     "endDate": "2026-12-09",
+     "endDateUtc": "2026-12-10T06:59:59Z",
+     "limit": 0,
+     "threshold": null,
+     "minimumQuantity": null,
+     "pointsBased": false,
+     "imageUrl": null,
+     "limitPerSku": null,
+     "externalOffers": false,
+     "promotionType": "ProductPromotion",
+     "loyaltyBased": true,
+     "isMoneyOff": true
+    }
+   ],
+   "pointsBasedPromotions": [],
+   "totalNumberOfPromotions": 1,
+   "available": true,
+   "isValid": true,
+   "selection": [],
+   "wasWholePrice": 3.99,
+   "tprPrice": [],
+   "priceSource": "promotion",
+   "isConfigurable": false
+  },
+  {
+   "metadata": {
+    "iterationCorrelationId": "73214b958cc6411ea62fa67a6668126d",
+    "lastModification": "2026-12-01T09:26:39",
+    "correlationId": "5f17651f-432e-41c2-b0ff-55c5c87e9cd0",
+    "messageType": "Mwg.Ecm.Search.Messages.Commands.Ecommerce.EcommerceUpdateCommand",
+    "messageId": "01000000-056f-86ce-3a20-08df4f8d3411"
+   },
+   "productId": "00066721007834",
+   "sku": "00066721007834",
+   "name": "Christie - Premium Plus Salted Tops Crackers",
+   "description": "Whether Premium Plus is the cracker that you love to dunk in your soup or top with a nice garnish, it is the brand that makes every occasion delicious!",
+   "brand": "Christie",
+   "priceLabel": "",
+   "priceNumeric": 5.49,
+   "wholePrice": 5.49,
+   "price": "$5.49",
+   "wasPriceNumeric": 5.99,
+   "wasPrice": "$5.99",
+   "pricePerUnit": "$1.22/100g",
+   "unitOfSize": {
+    "abbreviation": "g",
+    "type": "gram",
+    "label": "Gram",
+    "size": 450.0
+   },
+   "unitOfMeasure": {
+    "abbreviation": "g",
+    "type": "gram",
+    "label": "Gram",
+    "size": 100.0
+   },
+   "unitOfPrice": {
+    "abbreviation": "",
+    "type": "each",
+    "label": "Each",
+    "size": 1.0
+   },
+   "taxDetails": [
+    {
+     "groupName": "GST",
+     "amount": "$0.27"
+    }
+   ],
+   "sellBy": "Each",
+   "hasLoyaltyDiscount": false,
+   "attributes": {
+    "Made in Canada": true,
+    "Product of Canada": false,
+    "Additional filters": [
+     "Made in Canada"
+    ]
+   },
+   "defaultCategory": [
+    {
+     "categoryId": "17c2dd27-8913-4cc3-a63e-adf118514452",
+     "retailerId": "1202042915",
+     "category": "Canadian Products",
+     "categoryBreadcrumb": "Grocery/Canadian Products"
+    },
+    {
+     "categoryId": "b6eb9735-ab42-4e37-b55e-f0ef19b7a37b",
+     "retailerId": "30520",
+     "category": "Crackers",
+     "categoryBreadcrumb": "Grocery/Pantry/Snacks/Crackers"
+    }
+   ],
+   "categories": [
+    {
+     "categoryId": "6cb5b6f9-c6e8-43d5-b245-1da5a64b4879",
+     "retailerId": "30372",
+     "category": "Grocery",
+     "categoryBreadcrumb": "Grocery"
+    },
+    {
+     "categoryId": "17c2dd27-8913-4cc3-a63e-adf118514452",
+     "retailerId": "1202042915",
+     "category": "Canadian Products",
+     "categoryBreadcrumb": "Grocery/Canadian Products"
+    },
+    {
+     "categoryId": "9d201957-eda7-4540-b62e-e7794a09f89e",
+     "retailerId": "31475",
+     "category": "Pantry",
+     "categoryBreadcrumb": "Grocery/Pantry"
+    },
+    {
+     "categoryId": "d823638a-6700-41bf-96e7-86566203e162",
+     "retailerId": "30511",
+     "category": "Snacks",
+     "categoryBreadcrumb": "Grocery/Pantry/Snacks"
+    },
+    {
+     "categoryId": "b6eb9735-ab42-4e37-b55e-f0ef19b7a37b",
+     "retailerId": "30520",
+     "category": "Crackers",
+     "categoryBreadcrumb": "Grocery/Pantry/Snacks/Crackers"
+    }
+   ],
+   "isFavorite": false,
+   "isPastPurchased": false,
+   "image": {
+    "default": "https://images.cdn.saveonfoods.com/cell/00066721007834.jpg",
+    "cell": "https://images.cdn.saveonfoods.com/cell/00066721007834.jpg",
+    "details": "https://images.cdn.saveonfoods.com/detail/00066721007834.jpg",
+    "zoom": "https://images.cdn.saveonfoods.com/zoom/00066721007834.jpg",
+    "template": "https://images.cdn.saveonfoods.com/{size}/00066721007834.jpg"
+   },
+   "promotionInfo": [],
+   "promotions": [],
+   "pointsBasedPromotions": [],
+   "totalNumberOfPromotions": 0,
+   "available": true,
+   "isValid": true,
+   "selection": [],
+   "wasWholePrice": 5.99,
+   "tprPrice": [
+    {
+     "markdown": 5.49,
+     "label": "",
+     "effectiveFrom": "2026-11-19T07:00:00Z",
+     "effectiveUntil": "2026-12-17T04:59:00Z",
+     "wholePrice": 5.49,
+     "active": true
+    }
+   ],
+   "priceSource": "tpr",
+   "isConfigurable": false
+  },
+  {
+   "metadata": {
+    "iterationCorrelationId": "881fdcccfafd45ed91ddfa3da42b6559",
+    "lastModification": "2026-12-01T09:26:20",
+    "correlationId": "82b3f348-035f-4fad-8833-8a0d3d1af654",
+    "messageType": "Mwg.Ecm.Search.Messages.Commands.Ecommerce.EcommerceUpdateCommand",
+    "messageId": "01000000-9766-6a3c-4698-08df4f8d291f"
+   },
+   "productId": "00066721007841",
+   "sku": "00066721007841",
+   "name": "Christie - Premium Plus Unsalted Tops Crackers",
+   "description": "Is the perfect cracker to dunk in your soup or top with a nice garnish, it is the brand that makes every occasion delicious! Original cracker taste without the salt.",
+   "brand": "Christie",
+   "priceLabel": "",
+   "priceNumeric": 5.49,
+   "wholePrice": 5.49,
+   "price": "$5.49",
+   "wasPriceNumeric": 5.99,
+   "wasPrice": "$5.99",
+   "pricePerUnit": "$1.22/100g",
+   "unitOfSize": {
+    "abbreviation": "g",
+    "type": "gram",
+    "label": "Gram",
+    "size": 450.0
+   },
+   "unitOfMeasure": {
+    "abbreviation": "g",
+    "type": "gram",
+    "label": "Gram",
+    "size": 100.0
+   },
+   "unitOfPrice": {
+    "abbreviation": "",
+    "type": "each",
+    "label": "Each",
+    "size": 1.0
+   },
+   "taxDetails": [
+    {
+     "groupName": "GST",
+     "amount": "$0.27"
+    }
+   ],
+   "sellBy": "Each",
+   "hasLoyaltyDiscount": false,
+   "attributes": {
+    "Made in Canada": true,
+    "Product of Canada": false,
+    "Additional filters": [
+     "Made in Canada"
+    ]
+   },
+   "defaultCategory": [
+    {
+     "categoryId": "17c2dd27-8913-4cc3-a63e-adf118514452",
+     "retailerId": "1202042915",
+     "category": "Canadian Products",
+     "categoryBreadcrumb": "Grocery/Canadian Products"
+    },
+    {
+     "categoryId": "b6eb9735-ab42-4e37-b55e-f0ef19b7a37b",
+     "retailerId": "30520",
+     "category": "Crackers",
+     "categoryBreadcrumb": "Grocery/Pantry/Snacks/Crackers"
+    }
+   ],
+   "categories": [
+    {
+     "categoryId": "6cb5b6f9-c6e8-43d5-b245-1da5a64b4879",
+     "retailerId": "30372",
+     "category": "Grocery",
+     "categoryBreadcrumb": "Grocery"
+    },
+    {
+     "categoryId": "17c2dd27-8913-4cc3-a63e-adf118514452",
+     "retailerId": "1202042915",
+     "category": "Canadian Products",
+     "categoryBreadcrumb": "Grocery/Canadian Products"
+    },
+    {
+     "categoryId": "9d201957-eda7-4540-b62e-e7794a09f89e",
+     "retailerId": "31475",
+     "category": "Pantry",
+     "categoryBreadcrumb": "Grocery/Pantry"
+    },
+    {
+     "categoryId": "d823638a-6700-41bf-96e7-86566203e162",
+     "retailerId": "30511",
+     "category": "Snacks",
+     "categoryBreadcrumb": "Grocery/Pantry/Snacks"
+    },
+    {
+     "categoryId": "b6eb9735-ab42-4e37-b55e-f0ef19b7a37b",
+     "retailerId": "30520",
+     "category": "Crackers",
+     "categoryBreadcrumb": "Grocery/Pantry/Snacks/Crackers"
+    }
+   ],
+   "isFavorite": false,
+   "isPastPurchased": false,
+   "image": {
+    "default": "https://images.cdn.saveonfoods.com/cell/00066721007841.jpg",
+    "cell": "https://images.cdn.saveonfoods.com/cell/00066721007841.jpg",
+    "details": "https://images.cdn.saveonfoods.com/detail/00066721007841.jpg",
+    "zoom": "https://images.cdn.saveonfoods.com/zoom/00066721007841.jpg",
+    "template": "https://images.cdn.saveonfoods.com/{size}/00066721007841.jpg"
+   },
+   "promotionInfo": [],
+   "promotions": [],
+   "pointsBasedPromotions": [],
+   "totalNumberOfPromotions": 0,
+   "available": true,
+   "isValid": true,
+   "selection": [],
+   "wasWholePrice": 5.99,
+   "tprPrice": [
+    {
+     "markdown": 5.49,
+     "label": "",
+     "effectiveFrom": "2026-11-19T07:00:00Z",
+     "effectiveUntil": "2026-12-17T04:59:00Z",
+     "wholePrice": 5.49,
+     "active": true
+    }
+   ],
+   "priceSource": "tpr",
+   "isConfigurable": false
+  }
+ ],
+ "facets": {
+  "Departments": [
+   {
+    "name": "{{root-facet}}",
+    "value": "grocery",
+    "count": 254,
+    "_links": {
+     "facet": {
+      "selected": true,
+      "queryPart": "q=crackers&take=30&sort=relevance&f=Breadcrumb%3agrocery",
+      "href": "/api/stores/2274/search?q=crackers&take=30&sort=relevance&f=Breadcrumb%3agrocery",
+      "method": "GET",
+      "rel": "toggle"
+     }
+    }
+   },
+   {
+    "name": "bakery",
+    "value": "grocery/bakery",
+    "count": 2,
+    "_links": {
+     "facet": {
+      "selected": false,
+      "queryPart": "q=crackers&take=30&sort=relevance&f=Breadcrumb%3agrocery%2fbakery",
+      "href": "/api/stores/2274/search?q=crackers&take=30&sort=relevance&f=Breadcrumb%3agrocery%2fbakery",
+      "method": "GET",
+      "rel": "toggle"
+     }
+    }
+   },
+   {
+    "name": "canadian products",
+    "value": "grocery/canadian products",
+    "count": 48,
+    "_links": {
+     "facet": {
+      "selected": false,
+      "queryPart": "q=crackers&take=30&sort=relevance&f=Breadcrumb%3agrocery%2fcanadian+products",
+      "href": "/api/stores/2274/search?q=crackers&take=30&sort=relevance&f=Breadcrumb%3agrocery%2fcanadian+products",
+      "method": "GET",
+      "rel": "toggle"
+     }
+    }
+   },
+   {
+    "name": "cleaning, paper & home",
+    "value": "grocery/cleaning, paper & home",
+    "count": 1,
+    "_links": {
+     "facet": {
+      "selected": false,
+      "queryPart": "q=crackers&take=30&sort=relevance&f=Breadcrumb%3agrocery%2fcleaning%2c+paper+%26+home",
+      "href": "/api/stores/2274/search?q=crackers&take=30&sort=relevance&f=Breadcrumb%3agrocery%2fcleaning%2c+paper+%26+home",
+      "method": "GET",
+      "rel": "toggle"
+     }
+    }
+   },
+   {
+    "name": "dairy & eggs",
+    "value": "grocery/dairy & eggs",
+    "count": 3,
+    "_links": {
+     "facet": {
+      "selected": false,
+      "queryPart": "q=crackers&take=30&sort=relevance&f=Breadcrumb%3agrocery%2fdairy+%26+eggs",
+      "href": "/api/stores/2274/search?q=crackers&take=30&sort=relevance&f=Breadcrumb%3agrocery%2fdairy+%26+eggs",
+      "method": "GET",
+      "rel": "toggle"
+     }
+    }
+   },
+   {
+    "name": "deli & ready made meals",
+    "value": "grocery/deli & ready made meals",
+    "count": 2,
+    "_links": {
+     "facet": {
+      "selected": false,
+      "queryPart": "q=crackers&take=30&sort=relevance&f=Breadcrumb%3agrocery%2fdeli+%26+ready+made+meals",
+      "href": "/api/stores/2274/search?q=crackers&take=30&sort=relevance&f=Breadcrumb%3agrocery%2fdeli+%26+ready+made+meals",
+      "method": "GET",
+      "rel": "toggle"
+     }
+    }
+   },
+   {
+    "name": "international foods",
+    "value": "grocery/international foods",
+    "count": 52,
+    "_links": {
+     "facet": {
+      "selected": false,
+      "queryPart": "q=crackers&take=30&sort=relevance&f=Breadcrumb%3agrocery%2finternational+foods",
+      "href": "/api/stores/2274/search?q=crackers&take=30&sort=relevance&f=Breadcrumb%3agrocery%2finternational+foods",
+      "method": "GET",
+      "rel": "toggle"
+     }
+    }
+   },
+   {
+    "name": "pantry",
+    "value": "grocery/pantry",
+    "count": 199,
+    "_links": {
+     "facet": {
+      "selected": false,
+      "queryPart": "q=crackers&take=30&sort=relevance&f=Breadcrumb%3agrocery%2fpantry",
+      "href": "/api/stores/2274/search?q=crackers&take=30&sort=relevance&f=Breadcrumb%3agrocery%2fpantry",
+      "method": "GET",
+      "rel": "toggle"
+     }
+    }
+   },
+   {
+    "name": "plant based & non dairy",
+    "value": "grocery/plant based & non dairy",
+    "count": 1,
+    "_links": {
+     "facet": {
+      "selected": false,
+      "queryPart": "q=crackers&take=30&sort=relevance&f=Breadcrumb%3agrocery%2fplant+based+%26+non+dairy",
+      "href": "/api/stores/2274/search?q=crackers&take=30&sort=relevance&f=Breadcrumb%3agrocery%2fplant+based+%26+non+dairy",
+      "method": "GET",
+      "rel": "toggle"
+     }
+    }
+   }
+  ],
+  "On Sale": [],
+  "Dietary": [
+   {
+    "value": "Dairy free",
+    "count": 2,
+    "_links": {
+     "facet": {
+      "selected": false,
+      "queryPart": "q=crackers&take=30&sort=relevance&f=Dietary%3aDairy+free",
+      "href": "/api/stores/2274/search?q=crackers&take=30&sort=relevance&f=Dietary%3aDairy+free",
+      "method": "GET",
+      "rel": "toggle"
+     }
+    }
+   },
+   {
+    "value": "Gluten free",
+    "count": 24,
+    "_links": {
+     "facet": {
+      "selected": false,
+      "queryPart": "q=crackers&take=30&sort=relevance&f=Dietary%3aGluten+free",
+      "href": "/api/stores/2274/search?q=crackers&take=30&sort=relevance&f=Dietary%3aGluten+free",
+      "method": "GET",
+      "rel": "toggle"
+     }
+    }
+   },
+   {
+    "value": "Kosher",
+    "count": 7,
+    "_links": {
+     "facet": {
+      "selected": false,
+      "queryPart": "q=crackers&take=30&sort=relevance&f=Dietary%3aKosher",
+      "href": "/api/stores/2274/search?q=crackers&take=30&sort=relevance&f=Dietary%3aKosher",
+      "method": "GET",
+      "rel": "toggle"
+     }
+    }
+   },
+   {
+    "value": "Low Sodium",
+    "count": 2,
+    "_links": {
+     "facet": {
+      "selected": false,
+      "queryPart": "q=crackers&take=30&sort=relevance&f=Dietary%3aLow+Sodium",
+      "href": "/api/stores/2274/search?q=crackers&take=30&sort=relevance&f=Dietary%3aLow+Sodium",
+      "method": "GET",
+      "rel": "toggle"
+     }
+    }
+   },
+   {
+    "value": "Non GMO",
+    "count": 15,
+    "_links": {
+     "facet": {
+      "selected": false,
+      "queryPart": "q=crackers&take=30&sort=relevance&f=Dietary%3aNon+GMO",
+      "href": "/api/stores/2274/search?q=crackers&take=30&sort=relevance&f=Dietary%3aNon+GMO",
+      "method": "GET",
+      "rel": "toggle"
+     }
+    }
+   },
+   {
+    "value": "Nut free",
+    "count": 1,
+    "_links": {
+     "facet": {
+      "selected": false,
+      "queryPart": "q=crackers&take=30&sort=relevance&f=Dietary%3aNut+free",
+      "href": "/api/stores/2274/search?q=crackers&take=30&sort=relevance&f=Dietary%3aNut+free",
+      "method": "GET",
+      "rel": "toggle"
+     }
+    }
+   },
+   {
+    "value": "Organic",
+    "count": 6,
+    "_links": {
+     "facet": {
+      "selected": false,
+      "queryPart": "q=crackers&take=30&sort=relevance&f=Dietary%3aOrganic",
+      "href": "/api/stores/2274/search?q=crackers&take=30&sort=relevance&f=Dietary%3aOrganic",
+      "method": "GET",
+      "rel": "toggle"
+     }
+    }
+   },
+   {
+    "value": "Peanut Free",
+    "count": 2,
+    "_links": {
+     "facet": {
+      "selected": false,
+      "queryPart": "q=crackers&take=30&sort=relevance&f=Dietary%3aPeanut+Free",
+      "href": "/api/stores/2274/search?q=crackers&take=30&sort=relevance&f=Dietary%3aPeanut+Free",
+      "method": "GET",
+      "rel": "toggle"
+     }
+    }
+   },
+   {
+    "value": "Soy free",
+    "count": 2,
+    "_links": {
+     "facet": {
+      "selected": false,
+      "queryPart": "q=crackers&take=30&sort=relevance&f=Dietary%3aSoy+free",
+      "href": "/api/stores/2274/search?q=crackers&take=30&sort=relevance&f=Dietary%3aSoy+free",
+      "method": "GET",
+      "rel": "toggle"
+     }
+    }
+   },
+   {
+    "value": "Tree Nut Free",
+    "count": 2,
+    "_links": {
+     "facet": {
+      "selected": false,
+      "queryPart": "q=crackers&take=30&sort=relevance&f=Dietary%3aTree+Nut+Free",
+      "href": "/api/stores/2274/search?q=crackers&take=30&sort=relevance&f=Dietary%3aTree+Nut+Free",
+      "method": "GET",
+      "rel": "toggle"
+     }
+    }
+   },
+   {
+    "value": "Vegan",
+    "count": 5,
+    "_links": {
+     "facet": {
+      "selected": false,
+      "queryPart": "q=crackers&take=30&sort=relevance&f=Dietary%3aVegan",
+      "href": "/api/stores/2274/search?q=crackers&take=30&sort=relevance&f=Dietary%3aVegan",
+      "method": "GET",
+      "rel": "toggle"
+     }
+    }
+   },
+   {
+    "value": "Vegetarian",
+    "count": 1,
+    "_links": {
+     "facet": {
+      "selected": false,
+      "queryPart": "q=crackers&take=30&sort=relevance&f=Dietary%3aVegetarian",
+      "href": "/api/stores/2274/search?q=crackers&take=30&sort=relevance&f=Dietary%3aVegetarian",
+      "method": "GET",
+      "rel": "toggle"
+     }
+    }
+   },
+   {
+    "value": "Wheat Free",
+    "count": 10,
+    "_links": {
+     "facet": {
+      "selected": false,
+      "queryPart": "q=crackers&take=30&sort=relevance&f=Dietary%3aWheat+Free",
+      "href": "/api/stores/2274/search?q=crackers&take=30&sort=relevance&f=Dietary%3aWheat+Free",
+      "method": "GET",
+      "rel": "toggle"
+     }
+    }
+   }
+  ],
+  "Additional Filters": [
+   {
+    "value": "Made in Canada",
+    "count": 59,
+    "_links": {
+     "facet": {
+      "selected": false,
+      "queryPart": "q=crackers&take=30&sort=relevance&f=Additional+filters%3aMade+in+Canada",
+      "href": "/api/stores/2274/search?q=crackers&take=30&sort=relevance&f=Additional+filters%3aMade+in+Canada",
+      "method": "GET",
+      "rel": "toggle"
+     }
+    }
+   },
+   {
+    "value": "Product of Canada",
+    "count": 3,
+    "_links": {
+     "facet": {
+      "selected": false,
+      "queryPart": "q=crackers&take=30&sort=relevance&f=Additional+filters%3aProduct+of+Canada",
+      "href": "/api/stores/2274/search?q=crackers&take=30&sort=relevance&f=Additional+filters%3aProduct+of+Canada",
+      "method": "GET",
+      "rel": "toggle"
+     }
+    }
+   }
+  ],
+  "Brand": [
+   {
+    "value": "Christie",
+    "count": 66,
+    "_links": {
+     "facet": {
+      "selected": false,
+      "queryPart": "q=crackers&take=30&sort=relevance&f=Brand%3aChristie",
+      "href": "/api/stores/2274/search?q=crackers&take=30&sort=relevance&f=Brand%3aChristie",
+      "method": "GET",
+      "rel": "toggle"
+     }
+    }
+   },
+   {
+    "value": "Pepperidge Farm",
+    "count": 24,
+    "_links": {
+     "facet": {
+      "selected": false,
+      "queryPart": "q=crackers&take=30&sort=relevance&f=Brand%3aPepperidge+Farm",
+      "href": "/api/stores/2274/search?q=crackers&take=30&sort=relevance&f=Brand%3aPepperidge+Farm",
+      "method": "GET",
+      "rel": "toggle"
+     }
+    }
+   },
+   {
+    "value": "Dare",
+    "count": 20,
+    "_links": {
+     "facet": {
+      "selected": false,
+      "queryPart": "q=crackers&take=30&sort=relevance&f=Brand%3aDare",
+      "href": "/api/stores/2274/search?q=crackers&take=30&sort=relevance&f=Brand%3aDare",
+      "method": "GET",
+      "rel": "toggle"
+     }
+    }
+   },
+   {
+    "value": "Western Family",
+    "count": 8,
+    "_links": {
+     "facet": {
+      "selected": false,
+      "queryPart": "q=crackers&take=30&sort=relevance&f=Brand%3aWestern+Family",
+      "href": "/api/stores/2274/search?q=crackers&take=30&sort=relevance&f=Brand%3aWestern+Family",
+      "method": "GET",
+      "rel": "toggle"
+     }
+    }
+   },
+   {
+    "value": "HIPPIE SNACKS",
+    "count": 6,
+    "_links": {
+     "facet": {
+      "selected": false,
+      "queryPart": "q=crackers&take=30&sort=relevance&f=Brand%3aHIPPIE+SNACKS",
+      "href": "/api/stores/2274/search?q=crackers&take=30&sort=relevance&f=Brand%3aHIPPIE+SNACKS",
+      "method": "GET",
+      "rel": "toggle"
+     }
+    }
+   },
+   {
+    "value": "Lesley Stowe",
+    "count": 6,
+    "_links": {
+     "facet": {
+      "selected": false,
+      "queryPart": "q=crackers&take=30&sort=relevance&f=Brand%3aLesley+Stowe",
+      "href": "/api/stores/2274/search?q=crackers&take=30&sort=relevance&f=Brand%3aLesley+Stowe",
+      "method": "GET",
+      "rel": "toggle"
+     }
+    }
+   },
+   {
+    "value": "Kellogg's",
+    "count": 5,
+    "_links": {
+     "facet": {
+      "selected": false,
+      "queryPart": "q=crackers&take=30&sort=relevance&f=Brand%3aKellogg%27s",
+      "href": "/api/stores/2274/search?q=crackers&take=30&sort=relevance&f=Brand%3aKellogg%27s",
+      "method": "GET",
+      "rel": "toggle"
+     }
+    }
+   },
+   {
+    "value": "Mary's Organic",
+    "count": 5,
+    "_links": {
+     "facet": {
+      "selected": false,
+      "queryPart": "q=crackers&take=30&sort=relevance&f=Brand%3aMary%27s+Organic",
+      "href": "/api/stores/2274/search?q=crackers&take=30&sort=relevance&f=Brand%3aMary%27s+Organic",
+      "method": "GET",
+      "rel": "toggle"
+     }
+    }
+   },
+   {
+    "value": "Snack Factory",
+    "count": 5,
+    "_links": {
+     "facet": {
+      "selected": false,
+      "queryPart": "q=crackers&take=30&sort=relevance&f=Brand%3aSnack+Factory",
+      "href": "/api/stores/2274/search?q=crackers&take=30&sort=relevance&f=Brand%3aSnack+Factory",
+      "method": "GET",
+      "rel": "toggle"
+     }
+    }
+   },
+   {
+    "value": "Edo",
+    "count": 4,
+    "_links": {
+     "facet": {
+      "selected": false,
+      "queryPart": "q=crackers&take=30&sort=relevance&f=Brand%3aEdo",
+      "href": "/api/stores/2274/search?q=crackers&take=30&sort=relevance&f=Brand%3aEdo",
+      "method": "GET",
+      "rel": "toggle"
+     }
+    }
+   },
+   {
+    "value": "KitKat",
+    "count": 4,
+    "_links": {
+     "facet": {
+      "selected": false,
+      "queryPart": "q=crackers&take=30&sort=relevance&f=Brand%3aKitKat",
+      "href": "/api/stores/2274/search?q=crackers&take=30&sort=relevance&f=Brand%3aKitKat",
+      "method": "GET",
+      "rel": "toggle"
+     }
+    }
+   },
+   {
+    "value": "natural",
+    "count": 4,
+    "_links": {
+     "facet": {
+      "selected": false,
+      "queryPart": "q=crackers&take=30&sort=relevance&f=Brand%3anatural",
+      "href": "/api/stores/2274/search?q=crackers&take=30&sort=relevance&f=Brand%3anatural",
+      "method": "GET",
+      "rel": "toggle"
+     }
+    }
+   },
+   {
+    "value": "Sunflower",
+    "count": 4,
+    "_links": {
+     "facet": {
+      "selected": false,
+      "queryPart": "q=crackers&take=30&sort=relevance&f=Brand%3aSunflower",
+      "href": "/api/stores/2274/search?q=crackers&take=30&sort=relevance&f=Brand%3aSunflower",
+      "method": "GET",
+      "rel": "toggle"
+     }
+    }
+   },
+   {
+    "value": "Chung Hsiang",
+    "count": 3,
+    "_links": {
+     "facet": {
+      "selected": false,
+      "queryPart": "q=crackers&take=30&sort=relevance&f=Brand%3aChung+Hsiang",
+      "href": "/api/stores/2274/search?q=crackers&take=30&sort=relevance&f=Brand%3aChung+Hsiang",
+      "method": "GET",
+      "rel": "toggle"
+     }
+    }
+   },
+   {
+    "value": "Eve's Crackers",
+    "count": 3,
+    "_links": {
+     "facet": {
+      "selected": false,
+      "queryPart": "q=crackers&take=30&sort=relevance&f=Brand%3aEve%27s+Crackers",
+      "href": "/api/stores/2274/search?q=crackers&take=30&sort=relevance&f=Brand%3aEve%27s+Crackers",
+      "method": "GET",
+      "rel": "toggle"
+     }
+    }
+   },
+   {
+    "value": "HAITAI",
+    "count": 3,
+    "_links": {
+     "facet": {
+      "selected": false,
+      "queryPart": "q=crackers&take=30&sort=relevance&f=Brand%3aHAITAI",
+      "href": "/api/stores/2274/search?q=crackers&take=30&sort=relevance&f=Brand%3aHAITAI",
+      "method": "GET",
+      "rel": "toggle"
+     }
+    }
+   },
+   {
+    "value": "HOT-KID",
+    "count": 3,
+    "_links": {
+     "facet": {
+      "selected": false,
+      "queryPart": "q=crackers&take=30&sort=relevance&f=Brand%3aHOT-KID",
+      "href": "/api/stores/2274/search?q=crackers&take=30&sort=relevance&f=Brand%3aHOT-KID",
+      "method": "GET",
+      "rel": "toggle"
+     }
+    }
+   },
+   {
+    "value": "Hsin Tung Yang",
+    "count": 3,
+    "_links": {
+     "facet": {
+      "selected": false,
+      "queryPart": "q=crackers&take=30&sort=relevance&f=Brand%3aHsin+Tung+Yang",
+      "href": "/api/stores/2274/search?q=crackers&take=30&sort=relevance&f=Brand%3aHsin+Tung+Yang",
+      "method": "GET",
+      "rel": "toggle"
+     }
+    }
+   },
+   {
+    "value": "Kameda Seika",
+    "count": 3,
+    "_links": {
+     "facet": {
+      "selected": false,
+      "queryPart": "q=crackers&take=30&sort=relevance&f=Brand%3aKameda+Seika",
+      "href": "/api/stores/2274/search?q=crackers&take=30&sort=relevance&f=Brand%3aKameda+Seika",
+      "method": "GET",
+      "rel": "toggle"
+     }
+    }
+   },
+   {
+    "value": "La Panzanella",
+    "count": 3,
+    "_links": {
+     "facet": {
+      "selected": false,
+      "queryPart": "q=crackers&take=30&sort=relevance&f=Brand%3aLa+Panzanella",
+      "href": "/api/stores/2274/search?q=crackers&take=30&sort=relevance&f=Brand%3aLa+Panzanella",
+      "method": "GET",
+      "rel": "toggle"
+     }
+    }
+   },
+   {
+    "value": "Oishi",
+    "count": 3,
+    "_links": {
+     "facet": {
+      "selected": false,
+      "queryPart": "q=crackers&take=30&sort=relevance&f=Brand%3aOishi",
+      "href": "/api/stores/2274/search?q=crackers&take=30&sort=relevance&f=Brand%3aOishi",
+      "method": "GET",
+      "rel": "toggle"
+     }
+    }
+   },
+   {
+    "value": "AnBao",
+    "count": 2,
+    "_links": {
+     "facet": {
+      "selected": false,
+      "queryPart": "q=crackers&take=30&sort=relevance&f=Brand%3aAnBao",
+      "href": "/api/stores/2274/search?q=crackers&take=30&sort=relevance&f=Brand%3aAnBao",
+      "method": "GET",
+      "rel": "toggle"
+     }
+    }
+   },
+   {
+    "value": "Broghies",
+    "count": 2,
+    "_links": {
+     "facet": {
+      "selected": false,
+      "queryPart": "q=crackers&take=30&sort=relevance&f=Brand%3aBroghies",
+      "href": "/api/stores/2274/search?q=crackers&take=30&sort=relevance&f=Brand%3aBroghies",
+      "method": "GET",
+      "rel": "toggle"
+     }
+    }
+   },
+   {
+    "value": "Carr's",
+    "count": 2,
+    "_links": {
+     "facet": {
+      "selected": false,
+      "queryPart": "q=crackers&take=30&sort=relevance&f=Brand%3aCarr%27s",
+      "href": "/api/stores/2274/search?q=crackers&take=30&sort=relevance&f=Brand%3aCarr%27s",
+      "method": "GET",
+      "rel": "toggle"
+     }
+    }
+   },
+   {
+    "value": "Cheez It",
+    "count": 2,
+    "_links": {
+     "facet": {
+      "selected": false,
+      "queryPart": "q=crackers&take=30&sort=relevance&f=Brand%3aCheez+It",
+      "href": "/api/stores/2274/search?q=crackers&take=30&sort=relevance&f=Brand%3aCheez+It",
+      "method": "GET",
+      "rel": "toggle"
+     }
+    }
+   },
+   {
+    "value": "Cheez-It",
+    "count": 2,
+    "_links": {
+     "facet": {
+      "selected": false,
+      "queryPart": "q=crackers&take=30&sort=relevance&f=Brand%3aCheez-It",
+      "href": "/api/stores/2274/search?q=crackers&take=30&sort=relevance&f=Brand%3aCheez-It",
+      "method": "GET",
+      "rel": "toggle"
+     }
+    }
+   },
+   {
+    "value": "Garden",
+    "count": 2,
+    "_links": {
+     "facet": {
+      "selected": false,
+      "queryPart": "q=crackers&take=30&sort=relevance&f=Brand%3aGarden",
+      "href": "/api/stores/2274/search?q=crackers&take=30&sort=relevance&f=Brand%3aGarden",
+      "method": "GET",
+      "rel": "toggle"
+     }
+    }
+   },
+   {
+    "value": "Keebler",
+    "count": 2,
+    "_links": {
+     "facet": {
+      "selected": false,
+      "queryPart": "q=crackers&take=30&sort=relevance&f=Brand%3aKeebler",
+      "href": "/api/stores/2274/search?q=crackers&take=30&sort=relevance&f=Brand%3aKeebler",
+      "method": "GET",
+      "rel": "toggle"
+     }
+    }
+   },
+   {
+    "value": "Lundberg",
+    "count": 2,
+    "_links": {
+     "facet": {
+      "selected": false,
+      "queryPart": "q=crackers&take=30&sort=relevance&f=Brand%3aLundberg",
+      "href": "/api/stores/2274/search?q=crackers&take=30&sort=relevance&f=Brand%3aLundberg",
+      "method": "GET",
+      "rel": "toggle"
+     }
+    }
+   },
+   {
+    "value": "M.Y. San",
+    "count": 2,
+    "_links": {
+     "facet": {
+      "selected": false,
+      "queryPart": "q=crackers&take=30&sort=relevance&f=Brand%3aM.Y.+San",
+      "href": "/api/stores/2274/search?q=crackers&take=30&sort=relevance&f=Brand%3aM.Y.+San",
+      "method": "GET",
+      "rel": "toggle"
+     }
+    }
+   }
+  ],
+  "Just for you": [
+   {
+    "value": "On Promotion",
+    "count": 0,
+    "_links": {
+     "facet": {
+      "selected": false,
+      "queryPart": "q=crackers&take=30&skip=0&sort=relevance&fpromotions=True",
+      "href": "/api/stores/2274/search?q=crackers&take=30&skip=0&sort=relevance&fpromotions=True",
+      "method": "GET",
+      "rel": "extra-promotions"
+     }
+    }
+   }
+  ]
+ },
+ "suggestions": null,
+ "isRestrictedExtended": null,
+ "sorting": {
+  "_links": {
+   "default": {
+    "sortExpression": null,
+    "label": "Relevance",
+    "queryPart": "q=crackers&take=30&sort=relevance",
+    "href": "/api/stores/2274/search?q=crackers&take=30&sort=relevance",
+    "method": "GET",
+    "rel": "self"
+   },
+   "brand": {
+    "sortExpression": "brand",
+    "label": "Brand A-Z",
+    "queryPart": "q=crackers&take=30&sort=brand",
+    "href": "/api/stores/2274/search?q=crackers&take=30&sort=brand",
+    "method": "GET",
+    "rel": "self"
+   },
+   "brand+desc": {
+    "sortExpression": "brand desc",
+    "label": "Brand Z-A",
+    "queryPart": "q=crackers&take=30&sort=brand+desc",
+    "href": "/api/stores/2274/search?q=crackers&take=30&sort=brand+desc",
+    "method": "GET",
+    "rel": "self"
+   },
+   "price": {
+    "sortExpression": "price",
+    "label": "Price - Lowest First",
+    "queryPart": "q=crackers&take=30&sort=price",
+    "href": "/api/stores/2274/search?q=crackers&take=30&sort=price",
+    "method": "GET",
+    "rel": "self"
+   },
+   "price+desc": {
+    "sortExpression": "price desc",
+    "label": "Price - Highest First",
+    "queryPart": "q=crackers&take=30&sort=price+desc",
+    "href": "/api/stores/2274/search?q=crackers&take=30&sort=price+desc",
+    "method": "GET",
+    "rel": "self"
+   }
+  }
+ },
+ "pagination": {
+  "_links": {
+   "current": {
+    "queryPart": "q=crackers&take=30&skip=0&sort=relevance",
+    "href": "/api/stores/2274/search?q=crackers&take=30&skip=0&sort=relevance",
+    "method": "GET",
+    "rel": "self"
+   },
+   "last": {
+    "queryPart": "q=crackers&take=30&skip=240&sort=relevance",
+    "href": "/api/stores/2274/search?q=crackers&take=30&skip=240&sort=relevance",
+    "method": "GET",
+    "rel": "self"
+   },
+   "next": {
+    "queryPart": "q=crackers&take=30&skip=30&sort=relevance",
+    "href": "/api/stores/2274/search?q=crackers&take=30&skip=30&sort=relevance",
+    "method": "GET",
+    "rel": "self"
+   }
+  }
+ },
+ "took": 304,
+ "_links": {
+  "self": {
+   "href": "https://storefrontgateway.pricesmartfoods.com/api/stores/2274/search",
+   "method": "GET",
+   "rel": "SearchProduct/SearchProductsQueryRoute"
+  }
+ }
+}

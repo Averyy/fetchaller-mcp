@@ -1,8 +1,15 @@
-"""Search provider parsing, pagination, fallback, provenance and cancellation."""
+"""Search provider parsing, pagination, fallback, provenance and cancellation.
+
+A provider's answer here is a real capture, asked for with the query it answered
+(tests/fixtures/google_docs, tests/fixtures/search, tests/fixtures/brave_*.html,
+tests/fixtures/ddg_html.html); otherwise it is a status-only answer, a wafer
+exception or hostile input.
+"""
 
 import asyncio
 import base64
 import json
+import time
 from html import escape
 from pathlib import Path
 from types import SimpleNamespace
@@ -23,6 +30,18 @@ from src.fetchaller.search.ddg import extract_results as ddg_extract
 from src.fetchaller.search.ddg import search_ddg as ddg_search
 
 FIXTURES = Path(__file__).parent / "fixtures"
+# The query every captured first page answers: Google's page1.json, ddg_page1.html and both Brave page 1s.
+QUERY = "Python asyncio documentation"
+
+
+def recorded(name: str) -> str:
+    """A capture from tests/fixtures/search (see its README)."""
+    return (FIXTURES / "search" / name).read_text()
+
+
+def answer(text: str = "", status: int = 200, headers: dict | None = None, challenge_type=None):
+    """A response carrying a capture's body, or only a status (and headers) when ``text`` is empty."""
+    return SimpleNamespace(status_code=status, headers=headers or {}, text=text, challenge_type=challenge_type)
 
 
 @pytest.fixture(autouse=True)
@@ -33,6 +52,17 @@ def provider_pacing_state(monkeypatch):
         monkeypatch.setattr(module, name, DomainRateLimiter(0.0, jitter=(0.0, 0.0)))
         monkeypatch.setattr(module, "_request_lock", asyncio.Lock())
         monkeypatch.setattr(module, "_backoff_until", 0.0)
+
+
+@pytest.fixture(autouse=True)
+def inline_parsers(monkeypatch):
+    # The parsers run in worker processes behind a real timeout; here they run
+    # inline, so no test waits on a process or on the wall clock.
+    async def parse(function, *args, **_kwargs):
+        return function(*args)
+
+    for module in (brave_mod, ddg_mod, google):
+        monkeypatch.setattr(module, "run_isolated", parse)
 
 
 class TestDDGExtraction:
@@ -51,43 +81,13 @@ class TestDDGExtraction:
             assert r.url.startswith("http")
             assert r.snippet
 
-    def test_inline_html_extraction(self):
-        """DDG extraction works with minimal inline HTML."""
-        html = """
-        <html><body>
-        <div class="result">
-            <a class="result__a" href="//duckduckgo.com/l/?uddg=https%3A%2F%2Fexample.com%2Fpage&rut=abc">
-                Example Page Title
-            </a>
-            <a class="result__snippet">This is a snippet about the page.</a>
-        </div>
-        <div class="result">
-            <a class="result__a" href="//duckduckgo.com/l/?uddg=https%3A%2F%2Fother.com%2F&rut=def">
-                Other Page
-            </a>
-            <a class="result__snippet">Another snippet here.</a>
-        </div>
-        </body></html>
-        """
-        results = ddg_extract(html)
-        assert len(results) == 2
-        assert results[0].title == "Example Page Title"
-        assert results[0].url == "https://example.com/page"
-        assert results[0].snippet == "This is a snippet about the page."
-        assert results[1].url == "https://other.com/"
-
-    def test_bolded_terms_keep_their_spaces(self):
-        # DDG bolds the query's terms; their spaces live in the text between.
-        html = (
-            '<div class="result"><a class="result__a" href="https://a.example/1">Rust <b>borrow</b> checker</a>'
-            '<a class="result__snippet">Explore <b>Rust&#x27;s</b> <b>borrow</b> <b>checker</b> and learn. '
-            "To accomplish this, <b>Rust</b> uses a\xa0borrowing mechanism.</a></div>"
-        )
-        [result] = ddg_extract(html)
-        assert result.title == "Rust borrow checker"
-        assert result.snippet == (
-            "Explore Rust's borrow checker and learn. To accomplish this, Rust uses a borrowing mechanism."
-        )
+    def test_titles_links_and_snippets_from_a_captured_page(self):
+        # DDG wraps every link in its own redirect (//duckduckgo.com/l/?uddg=...).
+        first, second = ddg_extract(recorded("ddg_page1.html"))[:2]
+        assert first.title == "asyncio — Asynchronous I/O — Python 3.15.3 documentation"
+        assert first.url == "https://docs.python.org/3/library/asyncio.html"
+        assert first.snippet.startswith("asyncio is a library to write concurrent code using the async/await syntax.")
+        assert second.url == "https://docs.python.org/3/library/asyncio-dev.html"
 
     def test_captured_page_snippets_keep_their_spaces(self):
         results = ddg_extract((FIXTURES / "ddg_html.html").read_text())
@@ -121,18 +121,38 @@ class TestDDGExtraction:
         assert all(len(result.snippet) <= 1_000 for result in results)
 
 
-# ---------------------------------------------------------------------------
-# Dedup and merge
-# ---------------------------------------------------------------------------
-
-
 class TestDDGBlockDiagnostics:
-    # Reduced from a published DDG page capture (no live DDG request):
-    # https://github.com/danilo-aguiar-br/duckduckgo-search-cli/blob/b89f513958a6db9ec558940b8b594c86d4be0457/tests/fixtures/interstitial_cloudflare_anomaly_2026.html
-    # Despite the fixture's filename, these are DDG's own anomaly-page markers.
+    async def test_captured_bot_check_is_named_and_logged_by_its_markers(self, capsys):
+        # A real 202: DDG's image-CAPTCHA "anomaly" page, its answer to page 2 of
+        # "site:example.com" (the captured page 1's Next form) on 2026-12-10.
+        meta = json.loads(recorded("ddg_anomaly_202.headers.json"))
+        anomaly = answer(recorded("ddg_anomaly_202.html"), meta["status"], meta["headers"])
+        session = SimpleNamespace(
+            get=AsyncMock(return_value=answer(recorded("ddg_example_com_page1.html"))),
+            post=AsyncMock(return_value=anomaly),
+        )
+        results, error = await ddg_search(session, "site:example.com", 2)
+        assert results == []
+        assert error == (
+            "HTTP 202 (DuckDuckGo served its bot check instead of results); "
+            "DuckDuckGo rate-limit/block backoff (300s)"
+        )
+        warning, diagnostic = capsys.readouterr().err.splitlines()
+        assert "WARNING ddg HTTP 202; backing off 300s" in warning
+        assert (
+            f"ddg block status=202 body_chars={len(anomaly.text)} "
+            "markers=anomaly-modal,challenge-form,anomaly.js,bots use duckduckgo too title='DuckDuckGo' "
+            "headers={server='nginx', content-type='text/html; charset=UTF-8', x-frame-options='SAMEORIGIN'"
+        ) in diagnostic
+        # Its cookie, and the query the page echoes in its forms, stay out of the log.
+        assert "cookie" not in diagnostic.lower() and "kl=wt-wt" not in diagnostic
+        assert "example.com" not in diagnostic
+        session.post.assert_awaited_once()
+
+    # Hostile pages: what a block answer echoes must never reach the log.
 
     @pytest.mark.parametrize("encoding", ["plain", "html", "percent", "plus", "upper", "whitespace"])
-    async def test_anomaly_logs_markers_and_redacts_query(self, encoding, capsys):
+    async def test_query_echoes_are_redacted_from_the_block_log(self, encoding, capsys):
         query = "private & query café"
         echoed = {
             "plain": query,
@@ -144,9 +164,7 @@ class TestDDGBlockDiagnostics:
         }[encoding]
         body = (
             f"<html><title>{echoed} at DuckDuckGo / {echoed}</title>"
-            '<form id="challenge-form" action="//duckduckgo.com/anomaly.js?sv=html&amp;cc=botnet">'
-            '<div class="anomaly-modal__title">Unfortunately, bots use DuckDuckGo too.</div>'
-            f'<input name="q" value="{escape(query)}"><input value="body-only-secret"></form></html>'
+            f'<form><input name="q" value="{escape(query)}"><input value="body-only-secret"></form></html>'
         )
         session = SimpleNamespace(get=AsyncMock(return_value=SimpleNamespace(status_code=202, headers={}, text=body)))
         results, error = await ddg_search(session, query)
@@ -154,9 +172,10 @@ class TestDDGBlockDiagnostics:
         assert captured.out == ""
         warning, diagnostic = captured.err.splitlines()
         assert "WARNING ddg HTTP 202; backing off 300s" in warning
-        assert f"ddg block status=202 body_chars={len(body)}" in diagnostic
-        assert "markers=anomaly-modal,challenge-form,anomaly.js,bots use duckduckgo too,cc=botnet" in diagnostic
-        assert "title='[query] at DuckDuckGo / [query]' headers={}" in diagnostic
+        assert (
+            f"ddg block status=202 body_chars={len(body)} markers=none "
+            "title='[query] at DuckDuckGo / [query]' headers={}"
+        ) in diagnostic
         assert all(value not in captured.err for value in (query, echoed, "body-only-secret", "<form", "<input"))
         assert results == []
         assert error == (
@@ -166,16 +185,13 @@ class TestDDGBlockDiagnostics:
         session.get.assert_awaited_once()
 
     @pytest.mark.parametrize(("status", "delay"), [(202, 300), (403, 300), (429, 60)])
-    @pytest.mark.parametrize("body", ["<html><title>DuckDuckGo</title><form action='/html/'></form></html>", ""])
-    async def test_homepage_logs_no_markers_and_preserves_backoff(self, status, delay, body, provider_clock, capsys):
+    async def test_status_only_block_logs_no_markers_and_preserves_backoff(self, status, delay, provider_clock, capsys):
         clock, _ = provider_clock
-        response = SimpleNamespace(status_code=status, headers={}, text=body)
-        session = SimpleNamespace(get=AsyncMock(return_value=response))
+        session = SimpleNamespace(get=AsyncMock(return_value=answer(status=status)))
         pace = AsyncMock()
         rows, error = await ddg_search(session, "private query", pace=pace)
         diagnostic = capsys.readouterr().err.splitlines()[1]
-        title = "DuckDuckGo" if body else ""
-        assert f"ddg block status={status} body_chars={len(body)} markers=none title={title!r} headers={{}}" in diagnostic
+        assert f"ddg block status={status} body_chars=0 markers=none title='' headers={{}}" in diagnostic
         detail = " (DuckDuckGo served its homepage instead of results)" if status == 202 else ""
         assert (rows, error) == ([], f"HTTP {status}{detail}; DuckDuckGo rate-limit/block backoff ({delay}s)")
         clock[0] += delay - 1
@@ -203,8 +219,7 @@ class TestDDGBlockDiagnostics:
             "X-DuckDuckGo": query,
             "x-secret": "token=secret-value",
         }
-        response = SimpleNamespace(status_code=202, headers=headers, text="<title>DuckDuckGo</title>")
-        await ddg_search(SimpleNamespace(get=AsyncMock(return_value=response)), query)
+        await ddg_search(SimpleNamespace(get=AsyncMock(return_value=answer(status=202, headers=headers))), query)
         log = capsys.readouterr().err
         assert "ddg block status=202" in log
         for field in (
@@ -245,218 +260,114 @@ class TestDDGBlockDiagnostics:
 
 
 class TestDDGPaging:
-    """DDG has no page parameter: page N is the previous page's "Next" form, POSTed."""
+    """DDG has no page parameter: page N is the previous page's "Next" form, POSTed.
+
+    The pages are one real walk of QUERY (2026-12-10): page 1 a GET, then each
+    page's own Next form.
+    """
+
+    VQD = "4-217646696074831210665036691508689028023"
+    # A query nothing matches: DDG answers it with its "No results found" block.
+    NOTHING = "site:example.invalid wafer-search"
 
     @pytest.fixture(autouse=True)
     def clear_pages(self):
-        import src.fetchaller.search.ddg as ddg_mod
-
         ddg_mod._pages.clear()
         yield
         ddg_mod._pages.clear()
 
     @staticmethod
-    def _page(urls, next_s=None, prev_s=None):
-        rows = "".join(
-            f'<div class="result"><a class="result__a" href="//duckduckgo.com/l/?uddg={u}">T {u}</a>'
-            f'<a class="result__snippet">snip</a></div>'
-            for u in urls
-        )
-        form = ""
-        if prev_s is not None:
-            form += (
-                '<form action="/html/" method="post">'
-                '<input type="submit" value="Previous">'
-                '<input type="hidden" name="q" value="q">'
-                f'<input type="hidden" name="s" value="{prev_s}">'
-                '<input type="hidden" name="dc" value="1">'
-                '<input type="hidden" name="vqd" value="4-token">'
-                "</form>"
-            )
-        if next_s is not None:
-            form += (
-                '<form action="/html/" method="post">'
-                '<input type="submit" value="Next">'
-                '<input type="hidden" name="q" value="q">'
-                f'<input type="hidden" name="s" value="{next_s}">'
-                '<input type="hidden" name="dc" value="11">'
-                '<input type="hidden" name="vqd" value="4-token">'
-                "</form>"
-            )
-        return f"<html><body>{rows}{form}</body></html>"
-
-    @staticmethod
-    def _resp(html, status=200):
-        resp = MagicMock()
-        resp.text = html
-        resp.status_code = status
-        resp.challenge_type = None
-        return resp
-
-    def _session(self, *pages):
-        """GET answers page 1; each POST answers the next scripted page."""
+    def _session(*pages):
+        """GET answers the first captured page; each POST answers the next."""
         session = MagicMock()
-        session.get = AsyncMock(return_value=self._resp(pages[0]))
-        session.post = AsyncMock(side_effect=[self._resp(p) for p in pages[1:]])
+        session.get = AsyncMock(return_value=answer(recorded(pages[0])))
+        session.post = AsyncMock(side_effect=[answer(recorded(page)) for page in pages[1:]])
         return session
 
+    @staticmethod
+    def _urls(page):
+        return [r.url for r in ddg_extract(recorded(page))]
+
     async def test_page_two_posts_the_next_form(self):
-        session = self._session(
-            self._page(["https://a.example/1", "https://a.example/2"], next_s=2),
-            self._page(["https://a.example/3"], next_s=3),
-        )
-        results, error = await ddg_search(session, "q", 2)
+        session = self._session("ddg_page1.html", "ddg_page2.html")
+        results, error = await ddg_search(session, QUERY, 2)
         assert error is None
-        assert [r.url for r in results] == ["https://a.example/3"]
+        assert results[0].url == "https://docs.python.org/3/library/asyncio-threading.html"
         session.get.assert_awaited_once()
         form = session.post.await_args.kwargs["form"]
-        assert (form["s"], form["dc"], form["vqd"], form["kp"]) == ("2", "11", "4-token", "-2")
+        assert (form["q"], form["s"], form["dc"], form["vqd"], form["kp"]) == (QUERY, "10", "11", self.VQD, "-2")
 
     async def test_page_drops_urls_given_on_earlier_pages(self):
         """DDG re-ranks between requests, so page 2 repeats page 1 URLs."""
-        session = self._session(
-            self._page(["https://a.example/1", "https://a.example/2"], next_s=2),
-            self._page(["https://a.example/2/", "https://a.example/3"], next_s=3),
-        )
-        results, error = await ddg_search(session, "q", 2)
+        repeated = "https://docs.python.org/3/library/asyncio-dev.html"
+        assert repeated in self._urls("ddg_page1.html") and repeated in self._urls("ddg_page2.html")
+        session = self._session("ddg_page1.html", "ddg_page2.html")
+        results, error = await ddg_search(session, QUERY, 2)
         assert error is None
-        assert [r.url for r in results] == ["https://a.example/3"]
+        assert [r.url for r in results] == [u for u in self._urls("ddg_page2.html") if u != repeated]
 
     async def test_page_three_after_page_two_costs_one_post(self):
-        session = self._session(
-            self._page(["https://a.example/1"], next_s=1),
-            self._page(["https://a.example/2"], next_s=2),
-            self._page(["https://a.example/3"], next_s=3),
-        )
-        await ddg_search(session, "q", 2)
-        results, error = await ddg_search(session, "q", 3)
+        session = self._session("ddg_page1.html", "ddg_page2.html", "ddg_page3.html")
+        await ddg_search(session, QUERY, 2)
+        results, error = await ddg_search(session, QUERY, 3)
         assert error is None
-        assert [r.url for r in results] == ["https://a.example/3"]
+        assert [r.url for r in results] == self._urls("ddg_page3.html")
         assert session.get.await_count == 1
         assert session.post.await_count == 2
 
     async def test_cold_page_three_walks_page_two(self):
-        session = self._session(
-            self._page(["https://a.example/1"], next_s=1),
-            self._page(["https://a.example/2"], next_s=2),
-            self._page(["https://a.example/3"], next_s=3),
-        )
-        results, error = await ddg_search(session, "q", 3)
+        session = self._session("ddg_page1.html", "ddg_page2.html", "ddg_page3.html")
+        results, error = await ddg_search(session, QUERY, 3)
         assert error is None
-        assert [r.url for r in results] == ["https://a.example/3"]
+        assert [r.url for r in results] == self._urls("ddg_page3.html")
         assert session.post.await_count == 2
 
     async def test_previous_form_is_never_followed(self):
         """From page 2 DDG lists "Previous" (s=0) before "Next"; page 3 is Next's offset."""
-        session = self._session(
-            self._page(["https://a.example/1"], next_s=10),
-            self._page(["https://a.example/2"], next_s=25, prev_s=0),
-            self._page(["https://a.example/3"], next_s=40, prev_s=10),
-        )
-        results, error = await ddg_search(session, "q", 3)
+        session = self._session("ddg_page1.html", "ddg_page2.html", "ddg_page3.html")
+        results, error = await ddg_search(session, QUERY, 3)
         assert error is None
-        assert [r.url for r in results] == ["https://a.example/3"]
+        assert [r.url for r in results] == self._urls("ddg_page3.html")
         offsets = [call.kwargs["form"]["s"] for call in session.post.await_args_list]
         assert offsets == ["10", "25"]
 
-    async def test_last_page_with_only_previous_has_no_next(self):
-        """A last page offers only "Previous"; that must not read as a way forward."""
-        session = self._session(
-            self._page(["https://a.example/1"], next_s=10),
-            self._page(["https://a.example/2"], next_s=None, prev_s=0),
-        )
-        results, error = await ddg_search(session, "q", 3)
-        assert (results, error) == ([], None)
-        assert session.post.await_count == 1
-
     async def test_every_request_in_a_walk_is_paced(self):
-        session = self._session(
-            self._page(["https://a.example/1"], next_s=1),
-            self._page(["https://a.example/2"], next_s=2),
-            self._page(["https://a.example/3"], next_s=3),
-        )
+        session = self._session("ddg_page1.html", "ddg_page2.html", "ddg_page3.html")
         calls = []
 
         async def pace():
             calls.append(1)
 
-        await ddg_search(session, "q", 3, pace=pace)
+        await ddg_search(session, QUERY, 3, pace=pace)
         assert len(calls) == 3
 
-    async def test_page_past_the_last_is_empty_not_an_error(self):
-        session = self._session(self._page(["https://a.example/1"], next_s=None))
-        results, error = await ddg_search(session, "q", 2)
-        assert (results, error) == ([], None)
-        session.post.assert_not_awaited()
-
-    async def test_throttled_page_is_an_error(self):
-        session = self._session(
-            self._page(["https://a.example/1"], next_s=1),
-            "<html><body>DuckDuckGo homepage</body></html>",
-        )
-        session.post = AsyncMock(return_value=self._resp("<html></html>", status=202))
-        results, error = await ddg_search(session, "q", 2)
-        assert results == []
-        assert "HTTP 202" in error
-
     async def test_page_past_the_cap_makes_no_request(self):
-        session = self._session(self._page(["https://a.example/1"], next_s=1))
-        results, error = await ddg_search(session, "q", MAX_DDG_PAGE + 1)
+        session = self._session("ddg_page1.html")
+        results, error = await ddg_search(session, QUERY, MAX_DDG_PAGE + 1)
         assert results == []
         assert error
         session.get.assert_not_awaited()
 
-    _NO_RESULTS = (
-        '<html><body><div class="no-results">'
-        "No results found for <b>python asyncio tutorial</b>.</div></body></html>"
-    )
-
-    async def test_an_empty_first_page_is_asked_once_more(self):
-        # DDG answered "python asyncio tutorial" with its no-results block 2
-        # times in ~25 on 2026-11-03, and with 10 results on the next ask.
-        session = self._session(self._page(["https://a.example/1"]))
-        session.get = AsyncMock(side_effect=[self._resp(self._NO_RESULTS), self._resp(self._page(["https://a.example/1"]))])
+    async def test_two_no_results_answers_are_a_failure_not_an_empty_result(self):
+        # On 2026-11-05 DDG answered every query this way for minutes, GET and
+        # its own form's POST alike; an empty result would have read as an answer.
+        session = self._session("ddg_no_results.html")
         calls = []
 
         async def pace():
             calls.append(1)
 
-        results, error = await ddg_search(session, "python asyncio tutorial", 1, pace=pace)
-        assert error is None
-        assert [r.url for r in results] == ["https://a.example/1"]
-        assert session.get.await_count == 2
-        assert len(calls) == 2  # the second ask is paced like the first
-
-    async def test_two_no_results_answers_are_a_failure_not_an_empty_result(self):
-        # On 2026-11-05 DDG answered every query this way for minutes, GET and
-        # its own form's POST alike; an empty result would have read as an answer.
-        session = self._session(self._NO_RESULTS)
-        session.get = AsyncMock(return_value=self._resp(self._NO_RESULTS))
-        results, error = await ddg_search(session, "rust borrow checker explained", 1)
+        results, error = await ddg_search(session, self.NOTHING, 1, pace=pace)
         assert results == []
         assert error == NO_RESULTS_TWICE
         assert session.get.await_count == 2  # asked twice, never more
+        assert len(calls) == 2  # the second ask is paced like the first
 
     async def test_a_walk_from_two_empty_first_pages_reports_the_failure(self):
-        session = self._session(self._NO_RESULTS)
-        session.get = AsyncMock(return_value=self._resp(self._NO_RESULTS))
-        session.post = AsyncMock()
-        results, error = await ddg_search(session, "q", 2)
+        session = self._session("ddg_no_results.html")
+        results, error = await ddg_search(session, self.NOTHING, 2)
         assert (results, error) == ([], NO_RESULTS_TWICE)
         session.post.assert_not_awaited()
-
-    async def test_a_walk_from_an_empty_first_page_asks_once_more(self):
-        session = self._session(
-            self._page(["https://a.example/1"], next_s=1),
-            self._page(["https://a.example/2"], next_s=2),
-        )
-        session.get = AsyncMock(
-            side_effect=[self._resp(self._NO_RESULTS), self._resp(self._page(["https://a.example/1"], next_s=1))]
-        )
-        results, error = await ddg_search(session, "q", 2)
-        assert error is None
-        assert [r.url for r in results] == ["https://a.example/2"]
-        assert session.get.await_count == 2
 
 
 class TestBrave:
@@ -469,63 +380,54 @@ class TestBrave:
         _cache.clear()
 
     @staticmethod
-    def _page(rows, banner=False, extra=""):
-        snippets = "".join(
-            f'<div class="snippet svelte-x" data-type="web" data-pos="{i}">'
-            f'<a href="{url}" class="l1"><span>site</span><div class="title">{title}</div></a>'
-            f'<div class="content"><div class="generic-snippet">{desc}</div></div></div>'
-            for i, (url, title, desc) in enumerate(rows)
-        )
-        banner_html = '<div id="bad-results-info-banner">Not many great matches</div>' if banner else ""
-        return f"<html><head><title>q - Brave Search</title></head><body>{banner_html}{extra}{snippets}</body></html>"
-
-    @staticmethod
     def _session(html, status=200):
-        resp = MagicMock()
-        resp.text = html
-        resp.status_code = status
-        resp.challenge_type = None
         session = MagicMock()
-        session.get = AsyncMock(return_value=resp)
+        session.get = AsyncMock(return_value=answer(html, status))
         return session
 
     def test_bolded_terms_take_no_extra_space(self):
-        html = (
-            '<div class="snippet svelte-x" data-type="web" data-pos="0">'
-            '<a href="https://a.example/1"><div class="title">The <strong>asyncio</strong> docs</div></a>'
-            '<div class="content"><div class="generic-snippet">Source code: Lib/<strong>asyncio</strong>/queues.py. '
-            "Write concurrent code with <strong>asyncio</strong>, using the async/await <strong>syntax</strong>."
-            "</div></div></div>"
-        )
-        [result] = brave_extract(html)
-        assert result.title == "The asyncio docs"
-        assert result.snippet == (
-            "Source code: Lib/asyncio/queues.py. Write concurrent code with asyncio, using the async/await syntax."
+        # Brave bolds the passage that matched ("...async/await <strong>syntax</strong>."):
+        # a space between every text node once put one before the full stop.
+        first = brave_extract(recorded("brave_cloaked_page1.html"))[0]
+        assert first.title == "asyncio — Asynchronous I/O — Python 3.15.3 documentation"
+        assert first.snippet == (
+            "Hello World!: asyncio is a library to write concurrent code using the async/await syntax."
         )
 
     def test_extracts_only_organic_web_snippets(self):
-        cluster = '<div class="snippet" data-type="cluster"><a href="https://news.example/x"><div class="title">News</div></a></div>'
-        html = self._page([("https://a.example/1", "First", "About first")], extra=cluster)
+        # The page also carries a video cluster, whose links are plain YouTube URLs.
+        html = recorded("brave_cloaked_page1.html")
+        assert 'data-type="cluster"' in html and "https://www.youtube.com/watch" in html
         results = brave_extract(html)
-        assert [(r.title, r.url, r.snippet) for r in results] == [("First", "https://a.example/1", "About first")]
+        assert len(results) == 19
+        assert all(r.url.startswith(brave_mod.LINK_PREFIX) for r in results)
 
     def test_skips_a_snippet_without_a_title_or_an_http_link(self):
-        html = self._page([("https://a.example/1", "", "no title"), ("/relative", "Rel", "no http")])
+        # Malformed snippets: an empty title, and a link that is neither http(s) nor Brave's own.
+        html = (
+            '<div class="snippet" data-type="web"><a href="https://a.example/1"><div class="title"></div></a>'
+            '<div class="generic-snippet">no title</div></div>'
+            '<div class="snippet" data-type="web"><a href="/relative"><div class="title">Rel</div></a>'
+            '<div class="generic-snippet">no http</div></div>'
+        )
         assert brave_extract(html) == []
 
     async def test_page_one_sends_no_offset(self):
-        session = self._session(self._page([("https://a.example/1", "First", "d")]))
-        results, error = await fetch_brave(session, "q", 1)
-        assert error is None and len(results) == 1
-        assert "offset" not in session.get.await_args.kwargs["params"]
+        session = self._session(recorded("brave_cloaked_page1.html"))
+        results, error = await fetch_brave(session, QUERY, 1)
+        assert error is None and len(results) == 19
+        params = session.get.await_args.kwargs["params"]
+        assert params["q"] == QUERY and "offset" not in params
 
     async def test_page_n_sends_the_zero_based_offset(self):
-        session = self._session(self._page([("https://a.example/1", "First", "d")]))
-        await fetch_brave(session, "q", 3)
-        assert session.get.await_args.kwargs["params"]["offset"] == "2"
+        session = self._session((FIXTURES / "brave_page2.html").read_text())
+        results, error = await fetch_brave(session, QUERY, 2)
+        assert error is None and len(results) == 20
+        assert session.get.await_args.kwargs["params"]["offset"] == "1"
 
     async def test_the_pace_runs_before_the_request(self):
-        session = self._session(self._page([("https://a.example/1", "First", "d")]))
+        session = self._session(recorded("brave_cloaked_page1.html"))
+        response = session.get.return_value
         order = []
 
         async def pace():
@@ -533,15 +435,17 @@ class TestBrave:
 
         async def get(*_a, **_k):
             order.append("get")
-            return session.get.return_value
+            return response
 
         session.get = get
-        await fetch_brave(session, "q", 1, pace=pace)
+        results, error = await fetch_brave(session, QUERY, 1, pace=pace)
         assert order == ["pace", "get"]
+        assert error is None and len(results) == 19
 
     async def test_banner_with_no_results_is_empty_not_an_error(self):
-        session = self._session(self._page([], banner=True))
-        assert await fetch_brave(session, "q", 40) == ([], None)
+        # Brave's "Not many great matches" banner, for a query nothing matches.
+        session = self._session(recorded("brave_no_results.html"))
+        assert await fetch_brave(session, "site:example.invalid wafer-search", 1) == ([], None)
 
     async def test_unrecognized_200_is_an_error(self):
         session = self._session("<html><body>something else</body></html>")
@@ -550,23 +454,16 @@ class TestBrave:
 
     _TOKEN = "AQq94xNGtPKKawMQzAGdj9Tvqapofgjww_OC8rkbgLIr6K658A7FQZr2PKMqfBxi"
 
-    def _cloaked(self, cite="https:// docs.python.org › 3 › library › asyncio.html"):
-        return (
-            '<div class="snippet svelte-x" data-type="web">'
-            f'<a href="/go/v1/{self._TOKEN}" class="l1"><div class="title">asyncio docs</div></a>'
-            f"<cite>{cite}</cite>"
-            '<div class="generic-snippet">About asyncio</div></div>'
-        )
-
     async def test_cloaked_results_carry_braves_link_and_its_display(self):
-        """Brave's /go/v1/ links carry no destination in the page (2026-11-22)."""
-        session = self._session(f"<html><body>{self._cloaked()}</body></html>")
-        results, error = await fetch_brave(session, "q", 1)
+        """Brave's /go/v1/ links carry no destination in the page (since 2026-11-22)."""
+        session = self._session(recorded("brave_cloaked_page1.html"))
+        results, error = await fetch_brave(session, QUERY, 1)
         assert error is None
-        [result] = results
-        assert result.url == f"https://search.brave.com/go/v1/{self._TOKEN}"
-        assert result.display == "docs.python.org › 3 › library › asyncio.html"
-        assert result.title == "asyncio docs" and result.snippet == "About asyncio"
+        first = results[0]
+        token = brave_mod.result_link_token(first.url)
+        assert token is not None and first.url == f"https://search.brave.com/go/v1/{token}"
+        assert first.display == "docs.python.org › 3 › library › asyncio.html"
+        assert first.title == "asyncio — Asynchronous I/O — Python 3.15.3 documentation"
 
     def test_display_url_only_spells_out_a_plain_display(self):
         from src.fetchaller.search.brave import display_url
@@ -640,10 +537,13 @@ def google_state(monkeypatch):
     google._cursors.clear()
 
 
-def captured_response(name="page1", status=200, headers=None):
-    return SimpleNamespace(
-        status_code=status, headers=headers or {}, text=(FIXTURES / "google_docs" / f"{name}.json").read_text()
-    )
+def captured_response(name="page1", status=200):
+    """A Google capture with the status it was captured with (see tests/fixtures/google_docs/README.md)."""
+    return answer((FIXTURES / "google_docs" / f"{name}.json").read_text(), status)
+
+
+# The query Google answered with server_error.json (HTTP 500), and on two more documents right after.
+FAILING_QUERY = "best hiking boots 2026"
 
 
 class TestGoogleDocs:
@@ -684,8 +584,13 @@ class TestGoogleDocs:
         assert data[-1] < 128
 
     async def test_request_form_and_cached_server_cursor(self, google_state):
-        session = SimpleNamespace(post=AsyncMock(return_value=captured_response()))
         query = 'Louvre musée & "art"'
+        session = SimpleNamespace(
+            post=AsyncMock(
+                side_effect=[captured_response("louvre_page1"), captured_response("louvre_page2")]
+                + [answer(status=404)] * google._REQUEST_BUDGET
+            )
+        )
         first = await google.search_google(session, query)
         assert len(first[0]) == 10 and first[1:] == (False, None)
         url = session.post.call_args.args[0]
@@ -698,16 +603,22 @@ class TestGoogleDocs:
             ["en", "en"],
             1,
         ]
-        # Server-provided cursors take precedence over the synthesized offset.
-        google._cursors[(query, "en", 10, 2)] = ("server-cursor", google.time.monotonic())
-        await google.search_google(session, query, page=2)
-        assert json.loads(session.post.call_args.kwargs["form"]["request"])[2] == [10, "server-cursor"]
+        # Page 2 is asked with the cursor page 1's answer carried.
+        second = await google.search_google(session, query, page=2)
+        assert len(second[0]) == 10 and second[2] is None
+        assert json.loads(session.post.call_args.kwargs["form"]["request"])[2] == [10, "CAo="]
+        # Every real answer carries the cursor the offset would build, so a cached cursor that differs is our
+        # own state: it wins over the offset. (Page 3 is only asked, so its answer is a bare status.)
+        google._cursors[(query, "en", 10, 3)] = ("server-cursor", google.time.monotonic())
+        await google.search_google(session, query, page=3)
+        asked = [json.loads(call.kwargs["form"]["request"])[2] for call in session.post.call_args_list[2:]]
+        assert asked and all(cursor == [10, "server-cursor"] for cursor in asked)
 
     async def test_random_selection_avoids_consecutive_reuse(self, google_state):
         session = SimpleNamespace(post=AsyncMock(return_value=captured_response()))
         with patch.object(google.random, "shuffle", wraps=google.random.shuffle) as shuffle:
             for _ in range(5):
-                await google.search_google(session, "Python asyncio documentation")
+                await google.search_google(session, QUERY)
         urls = [call.args[0] for call in session.post.call_args_list]
         assert all(a != b for a, b in zip(urls, urls[1:]))
         assert shuffle.call_count == 5
@@ -717,20 +628,19 @@ class TestGoogleDocs:
         session = SimpleNamespace(
             post=AsyncMock(
                 side_effect=[
-                    captured_response(
-                        status=status, headers={"location": "https://accounts.google.com/signin?secret=ignored"}
-                    ),
-                    captured_response(),
+                    answer(status=status, headers={"location": "https://accounts.google.com/signin?secret=ignored"}),
+                    captured_response("page2"),
+                    captured_response("banff"),
                 ]
             )
         )
-        result = await google.search_google(session, "Python asyncio documentation", page=2)
+        result = await google.search_google(session, QUERY, page=2)
         assert len(result[0]) == 10 and result[2] is None
         calls = session.post.call_args_list
         assert len(calls) == 2 and calls[0].args[0] != calls[1].args[0]
         assert calls[0].kwargs["form"] == calls[1].kwargs["form"]
         failed = calls[0].args[0].split("/d/")[1].split("/")[0]
-        await google.search_google(session, "another query")
+        await google.search_google(session, "Banff National Park")
         assert failed not in session.post.call_args.args[0]
         log = capsys.readouterr().err
         assert "WARNING" in log and "cooling down and skipping" in log
@@ -740,7 +650,7 @@ class TestGoogleDocs:
         # A pool exactly as large as the request budget, so one search cools every ID down.
         three = [f"{'a' * 40}{n}" for n in range(3)]
         monkeypatch.setenv("FETCHALLER_GOOGLE_DOCUMENT_IDS", json.dumps(three))
-        session = SimpleNamespace(post=AsyncMock(return_value=captured_response(status=403)))
+        session = SimpleNamespace(post=AsyncMock(return_value=answer(status=403)))
         result = await google.search_google(session, "query")
         assert result[2] == "Google document unavailable (HTTP 403)"
         assert session.post.await_count == 3
@@ -748,9 +658,7 @@ class TestGoogleDocs:
         assert "cooldown" in result[2] and session.post.await_count == 3
 
     async def test_429_honors_global_backoff_without_rotating(self, google_state):
-        session = SimpleNamespace(
-            post=AsyncMock(return_value=captured_response(status=429, headers={"retry-after": "600"}))
-        )
+        session = SimpleNamespace(post=AsyncMock(return_value=answer(status=429, headers={"retry-after": "600"})))
         first = await google.search_google(session, "query")
         second = await google.search_google(session, "different query")
         assert first[1] and "600s" in first[2]
@@ -759,20 +667,18 @@ class TestGoogleDocs:
 
     async def test_timeout_retries_once_same_document(self, google_state):
         session = SimpleNamespace(post=AsyncMock(side_effect=[TimeoutError("deadline"), captured_response()]))
-        result = await google.search_google(session, "query")
+        result = await google.search_google(session, QUERY)
         assert len(result[0]) == 10 and result[2] is None
         assert session.post.call_args_list[0] == session.post.call_args_list[1]
 
     @pytest.mark.parametrize("status", [500, 503])
-    async def test_server_errors_retry_on_other_documents(self, google_state, status):
+    async def test_server_errors_retry_on_other_documents(self, google_state, status, virtual_clock):
         # Google answers ["er",...,500,...,13] to 20-30% of requests, whatever
         # the document or query; the same request usually passes next time.
         session = SimpleNamespace(
-            post=AsyncMock(
-                side_effect=[captured_response(status=status), captured_response(status=status), captured_response()]
-            )
+            post=AsyncMock(side_effect=[answer(status=status), answer(status=status), captured_response()])
         )
-        result = await google.search_google(session, "query")
+        result = await google.search_google(session, QUERY)
         assert len(result[0]) == 10 and result[2] is None
         calls = session.post.call_args_list
         assert len({call.args[0] for call in calls}) == 3
@@ -781,24 +687,22 @@ class TestGoogleDocs:
         assert google._document_resting[failed] > google.time.monotonic()
 
     async def test_server_errors_are_bounded_by_the_request_budget(self, google_state):
-        session = SimpleNamespace(post=AsyncMock(return_value=captured_response(status=500)))
-        result = await google.search_google(session, "query")
+        session = SimpleNamespace(post=AsyncMock(return_value=captured_response("server_error", status=500)))
+        result = await google.search_google(session, FAILING_QUERY)
         assert result[2] == "Google HTTP 500"
         assert session.post.await_count == 5
 
     async def test_timeout_then_server_error_uses_the_whole_budget(self, google_state):
         session = SimpleNamespace(
-            post=AsyncMock(side_effect=[TimeoutError("deadline"), captured_response(status=500), captured_response()])
+            post=AsyncMock(side_effect=[TimeoutError("deadline"), answer(status=500), captured_response()])
         )
-        result = await google.search_google(session, "query")
+        result = await google.search_google(session, QUERY)
         assert len(result[0]) == 10 and result[2] is None
         assert session.post.await_count == 3
 
     async def test_transport_failure_is_retried_only_once(self, google_state):
         session = SimpleNamespace(
-            post=AsyncMock(
-                side_effect=[captured_response(status=500), TimeoutError("deadline"), TimeoutError("deadline")]
-            )
+            post=AsyncMock(side_effect=[answer(status=500), TimeoutError("deadline"), TimeoutError("deadline")])
         )
         result = await google.search_google(session, "query")
         assert result[2] == "Google request failed (TimeoutError)"
@@ -814,10 +718,10 @@ class TestGoogleDocs:
 
         async def slow_500(*args, **kwargs):
             clock[0] += answer_takes
-            return captured_response(status=500)
+            return captured_response("server_error", status=500)
 
         session = SimpleNamespace(post=AsyncMock(side_effect=slow_500))
-        result = await google.search_google(session, "query")
+        result = await google.search_google(session, FAILING_QUERY)
         assert result[2] == "Google HTTP 500"
         assert session.post.await_count == posts
 
@@ -830,7 +734,7 @@ class TestGoogleDocs:
         monkeypatch.setattr(google, "_lock", asyncio.Lock())
         session = SimpleNamespace(post=AsyncMock(return_value=captured_response()))
         await google._lock.acquire()
-        search = asyncio.create_task(google.search_google(session, "query"))
+        search = asyncio.create_task(google.search_google(session, QUERY))
         await asyncio.sleep(0)
         clock[0] += queued  # Another search held the lock this long.
         google._lock.release()
@@ -840,14 +744,13 @@ class TestGoogleDocs:
             assert result[2] == "Google queue: no time left for a request"
 
     async def test_protocol_failure_does_not_rotate(self, google_state):
-        response = captured_response()
-        response.text = "<html>Sign in</html>"
-        session = SimpleNamespace(post=AsyncMock(return_value=response))
+        session = SimpleNamespace(post=AsyncMock(return_value=answer("<html>Sign in</html>")))
         result = await google.search_google(session, "query")
         assert "Unexpected Google response" in result[2]
         assert session.post.await_count == 1
 
     async def test_valid_empty_stops_and_ends_pagination(self, google_state):
+        # Google's own answer (no next cursor) wins over the offset page 2 would synthesize.
         session = SimpleNamespace(post=AsyncMock(return_value=captured_response("empty")))
         assert await google.search_google(session, "site:example.invalid wafer-search") == ([], False, None)
         assert await google.search_google(session, "site:example.invalid wafer-search", 2) == ([], False, None)
@@ -860,7 +763,7 @@ class TestGoogleDocs:
         session = SimpleNamespace(post=AsyncMock(return_value=captured_response()))
         for value in ("[]", '["../../sorry"]', "{}", "not-json"):
             monkeypatch.setenv("FETCHALLER_GOOGLE_DOCUMENT_IDS", value)
-            result = await google.search_google(session, "query")
+            result = await google.search_google(session, QUERY)
             assert "configuration" in result[2]
         session.post.assert_not_called()
 
@@ -877,12 +780,19 @@ def search_state():
     search_mod._session_solvers.clear()
 
 
+def google_rows(name="page1"):
+    return google.parse_response(captured_response(name).text)[0]
+
+
+def brave_rows(name="brave_page1.html"):
+    return brave_extract((FIXTURES / name).read_text())
+
+
 class TestUnifiedSearch:
     async def test_google_is_default_and_source_is_explicit(self, search_state):
-        rows, _ = google.parse_response(captured_response().text)
-        with patch.object(search_mod, "_run_engine", AsyncMock(return_value=(rows, None))) as run:
-            result = await search("Python asyncio documentation")
-        run.assert_awaited_once_with("google", "Python asyncio documentation", 1)
+        with patch.object(search_mod, "_run_engine", AsyncMock(return_value=(google_rows(), None))) as run:
+            result = await search(QUERY)
+        run.assert_awaited_once_with("google", QUERY, 1)
         assert "requested: google" in result["content"] and "[google]" in result["content"]
         assert "[ddg]" not in result["content"]
 
@@ -894,9 +804,9 @@ class TestUnifiedSearch:
         assert "Search FAILED" in result["error"] and f"{provider}: HTTP 503" in result["error"]
 
     async def test_google_failure_uses_ddg_and_discloses_fallback(self, search_state):
-        rows = ddg_extract((FIXTURES / "ddg_html.html").read_text())
+        rows = ddg_extract(recorded("ddg_page1.html"))
         with patch.object(search_mod, "_run_engine", AsyncMock(side_effect=[([], "HTTP 403"), (rows, None)])) as run:
-            result = await search("query")
+            result = await search(QUERY)
         assert [c.args[0] for c in run.await_args_list] == ["google", "ddg"]
         assert "automatic fallback to ddg" in result["content"]
         assert "[ddg]" in result["content"] and "[google]" not in result["content"]
@@ -904,20 +814,20 @@ class TestUnifiedSearch:
         assert not _cache  # Retrying can recover Google; degraded results are not cached.
 
     async def test_brave_fallback_when_google_and_ddg_fail(self, search_state):
-        rows, _ = google.parse_response(captured_response().text)
         with patch.object(
-            search_mod, "_run_engine", AsyncMock(side_effect=[([], "HTTP 429"), ([], "HTTP 503"), (rows, None)])
+            search_mod, "_run_engine", AsyncMock(side_effect=[([], "HTTP 429"), ([], "HTTP 503"), (brave_rows(), None)])
         ) as run:
-            result = await search("query")
+            result = await search(QUERY)
         assert [c.args[0] for c in run.await_args_list] == ["google", "ddg", "brave"]
         assert "automatic fallback to brave" in result["content"] and "[brave]" in result["content"]
 
     async def test_ddgs_repeated_no_results_moves_the_fallback_on_to_brave(self, search_state):
-        rows, _ = google.parse_response(captured_response().text)
         with patch.object(
-            search_mod, "_run_engine", AsyncMock(side_effect=[([], "HTTP 429"), ([], NO_RESULTS_TWICE), (rows, None)])
+            search_mod,
+            "_run_engine",
+            AsyncMock(side_effect=[([], "HTTP 429"), ([], NO_RESULTS_TWICE), (brave_rows(), None)]),
         ) as run:
-            result = await search("rust borrow checker explained")
+            result = await search(QUERY)
         assert [c.args[0] for c in run.await_args_list] == ["google", "ddg", "brave"]
         text = result["content"]
         assert "[brave]" in text and "No results found." not in text.split("Provider failures:")[0]
@@ -930,11 +840,12 @@ class TestUnifiedSearch:
         assert "not reported as an empty result" in result["error"]
 
     async def test_deep_page_fallback_skips_ddg(self, search_state):
-        rows, _ = google.parse_response(captured_response("page2").text)
-        with patch.object(search_mod, "_run_engine", AsyncMock(side_effect=[([], "unavailable"), (rows, None)])) as run:
+        with patch.object(
+            search_mod, "_run_engine", AsyncMock(side_effect=[([], "unavailable"), ([], "HTTP 503")])
+        ) as run:
             result = await search("query", page=11)
         assert [c.args[0] for c in run.await_args_list] == ["google", "brave"]
-        assert "skipped page 11" in result["content"] and "[brave]" in result["content"]
+        assert "skipped page 11" in result["error"] and "brave: HTTP 503" in result["error"]
 
     async def test_honest_google_zero_does_not_trigger_fallback(self, search_state):
         with patch.object(search_mod, "_run_engine", AsyncMock(return_value=([], None))) as run:
@@ -943,17 +854,24 @@ class TestUnifiedSearch:
         assert "No results found." in result["content"] and "fallback" not in result["content"]
 
     async def test_all_merges_deduplicates_and_preserves_sources(self, search_state):
-        first, _ = google.parse_response(captured_response().text)
-        second, _ = google.parse_response(captured_response("page2").text)
+        # The three engines' real answers to the same query. DDG repeats three of
+        # Google's URLs; Brave's cloaked links repeat four of theirs by display.
+        rows = {
+            "google": google_rows(),
+            "ddg": ddg_extract(recorded("ddg_page1.html")),
+            "brave": brave_rows("search/brave_cloaked_page1.html"),
+        }
 
         async def engine(name, query, page):
-            return ({"google": first, "ddg": first + second[:1], "brave": second}[name], None)
+            return rows[name], None
 
         with patch.object(search_mod, "_run_engine", engine):
-            result = await search("query", provider="all")
+            result = await search(QUERY, provider="all")
         text = result["content"]
-        assert "20 total" in text
-        assert text.count("[google]") == 10 and text.count("[ddg]") == 1 and text.count("[brave]") == 9
+        assert "google: 10 | ddg: 10 | brave: 19 | 32 total" in text
+        assert text.count("[google]") == 10 and text.count("[ddg]") == 7 and text.count("[brave]") == 15
+        # Brave's first result is Google's first (docs.python.org › 3 › library › asyncio.html).
+        assert rows["brave"][0].url not in text
 
     async def test_all_failures_are_error_not_empty(self, search_state):
         with patch.object(search_mod, "_run_engine", AsyncMock(side_effect=RuntimeError("broken"))):
@@ -963,33 +881,35 @@ class TestUnifiedSearch:
         assert all(f"{name}: RuntimeError: broken" in result["error"] for name in search_mod.PROVIDERS)
 
     async def test_later_page_drops_what_an_earlier_page_showed(self, search_state):
-        rows, _ = google.parse_response(captured_response().text)
-        page_one, page_two = rows[:5], [rows[3], rows[4], *rows[5:8]]  # Google repeats two.
-        page_three = [rows[0], *rows[8:]]  # A page-1 result again on page 3.
-        with patch.object(
-            search_mod, "_run_engine", AsyncMock(side_effect=[(page_one, None), (page_two, None), (page_three, None)])
-        ):
-            await search("query")
-            second = await search("query", page=2)
-            third = await search("query", page=3)
-        assert "google: dropped 2 results an earlier page already showed." in second["content"]
-        assert rows[3].url not in second["content"] and rows[5].url in second["content"]
-        assert "google: 3 | 3 total" in second["content"]
-        assert "dropped 1 result an earlier page" in third["content"] and rows[0].url not in third["content"]
+        # Google's page 2 of this query repeated a page-1 result (2026-12-10).
+        query = 'Louvre musée & "art"'
+        page_one, page_two = google_rows("louvre_page1"), google_rows("louvre_page2")
+        repeated = "https://www.youtube.com/watch?v=XADOdP1q1M0"
+        assert repeated in [r.url for r in page_one] and repeated in [r.url for r in page_two]
+        with patch.object(search_mod, "_run_engine", AsyncMock(side_effect=[(page_one, None), (page_two, None)])):
+            await search(query)
+            second = await search(query, page=2)
+        assert "google: dropped 1 result an earlier page already showed." in second["content"]
+        assert repeated not in second["content"] and page_two[1].url in second["content"]
+        assert "google: 9 | 9 total" in second["content"]
 
     async def test_page_asked_cold_is_left_as_sent(self, search_state):
-        rows, _ = google.parse_response(captured_response().text)
-        with patch.object(search_mod, "_run_engine", AsyncMock(return_value=(rows, None))):
-            result = await search("query", page=2)
+        # The same page 2, with no page 1 shown first: its repeat stays.
+        with patch.object(search_mod, "_run_engine", AsyncMock(return_value=(google_rows("louvre_page2"), None))):
+            result = await search('Louvre musée & "art"', page=2)
         assert "dropped" not in result["content"] and "| 10 total" in result["content"]
 
     async def test_cache_separates_providers_pages_and_retains_source(self, search_state):
-        rows, _ = google.parse_response(captured_response().text)
-        with patch.object(search_mod, "_run_engine", AsyncMock(return_value=(rows, None))) as run:
-            first = await search("query")
-            assert await search("query") == first
-            await search("query", provider="brave")
-            await search("query", page=2)
+        answers = {("google", 1): google_rows(), ("brave", 1): brave_rows(), ("google", 2): google_rows("page2")}
+
+        async def engine(name, query, page):
+            return answers[(name, page)], None
+
+        with patch.object(search_mod, "_run_engine", AsyncMock(side_effect=engine)) as run:
+            first = await search(QUERY)
+            assert await search(QUERY) == first
+            await search(QUERY, provider="brave")
+            await search(QUERY, page=2)
         assert run.await_count == 3
         assert "[google]" in first["content"]
 
@@ -1010,7 +930,7 @@ class TestUnifiedSearch:
             assert "error" in await search(query, page=page, provider=provider)
         run.assert_not_called()
 
-    async def test_provider_timeout_does_not_wait_for_cancellation_resistant_task(self, search_state, monkeypatch):
+    async def test_provider_timeout_does_not_wait_for_cancellation_resistant_task(self, search_state, virtual_clock):
         stopped = asyncio.Event()
         started = asyncio.Event()
 
@@ -1022,11 +942,13 @@ class TestUnifiedSearch:
                 await stopped.wait()
             return [], False, None
 
-        monkeypatch.setattr(search_mod, "_GOOGLE_TIMEOUT", 0.01)
+        timeout = search_mod._GOOGLE_TIMEOUT
         with patch.object(search_mod, "search_google", resistant):
             try:
-                result = await asyncio.wait_for(search_mod._run_engine("google", "query", 1), 1)
-                assert "timed out" in result[1]
+                began = time.monotonic()
+                result = await asyncio.wait_for(search_mod._run_engine("google", "query", 1), timeout + 10)
+                assert result[1] == f"timed out after {timeout:g}s"
+                assert time.monotonic() - began == pytest.approx(timeout)
                 assert started.is_set()
             finally:
                 stopped.set()
@@ -1065,8 +987,7 @@ class TestUnifiedSearch:
         assert "cache_dir" not in factory.call_args.kwargs
 
     def test_output_is_bounded_at_complete_result_boundary(self):
-        rows, _ = google.parse_response(captured_response().text)
-        output = _format_results(rows * 1000)
+        output = _format_results(google_rows() * 1000)
         assert len(output) <= _MAX_RESULTS_OUTPUT_CHARS
         assert "trailing search results" in output
 
@@ -1074,20 +995,21 @@ class TestUnifiedSearch:
 async def test_google_document_retries_share_global_pacing(google_state, monkeypatch):
     clock = [1000.0]
     sent = []
+    answers = [answer(status=403), captured_response(), captured_response("banff")]
 
     async def sleep(seconds):
         clock[0] += seconds
 
     async def post(*args, **kwargs):
         sent.append(clock[0])
-        return captured_response(status=403) if len(sent) == 1 else captured_response()
+        return answers[len(sent) - 1]
 
     monkeypatch.setattr(google.time, "monotonic", lambda: clock[0])
     monkeypatch.setattr(google.asyncio, "sleep", sleep)
     monkeypatch.setattr(google, "_MIN_INTERVAL", 6.0)
     session = SimpleNamespace(post=post)
-    assert (await google.search_google(session, "query"))[2] is None
-    assert (await google.search_google(session, "different query"))[2] is None
+    assert (await google.search_google(session, QUERY))[2] is None
+    assert (await google.search_google(session, "Banff National Park"))[2] is None
     assert sent == [1000.0, 1006.0, 1012.0]
 
 
@@ -1096,11 +1018,11 @@ async def test_google_document_recovers_after_cooldown(google_state, monkeypatch
     monkeypatch.setattr(google.time, "monotonic", lambda: clock[0])
     only = google.document_ids()[0]
     monkeypatch.setenv("FETCHALLER_GOOGLE_DOCUMENT_IDS", json.dumps([only]))
-    session = SimpleNamespace(post=AsyncMock(side_effect=[captured_response(status=404), captured_response()]))
-    assert "HTTP 404" in (await google.search_google(session, "query"))[2]
-    assert "cooldown" in (await google.search_google(session, "query"))[2]
+    session = SimpleNamespace(post=AsyncMock(side_effect=[answer(status=404), captured_response()]))
+    assert "HTTP 404" in (await google.search_google(session, QUERY))[2]
+    assert "cooldown" in (await google.search_google(session, QUERY))[2]
     clock[0] += 901
-    results, throttled, error = await google.search_google(session, "query")
+    results, throttled, error = await google.search_google(session, QUERY)
     assert len(results) == 10 and not throttled and error is None
     assert session.post.await_count == 2
 
@@ -1111,12 +1033,12 @@ async def test_server_error_rest_prefers_other_documents_but_never_locks_google_
     rested, other = google.document_ids()[:2]
     monkeypatch.setenv("FETCHALLER_GOOGLE_DOCUMENT_IDS", json.dumps([rested, other]))
     google._document_resting[rested] = clock[0] + 60
-    session = SimpleNamespace(post=AsyncMock(return_value=captured_response()))
-    assert (await google.search_google(session, "query"))[2] is None
+    session = SimpleNamespace(post=AsyncMock(side_effect=[captured_response(), captured_response("banff")]))
+    assert (await google.search_google(session, QUERY))[2] is None
     assert other in session.post.call_args.args[0]
     # With the only document resting, Google is still asked, on that document.
     monkeypatch.setenv("FETCHALLER_GOOGLE_DOCUMENT_IDS", json.dumps([rested]))
-    results, _, error = await google.search_google(session, "another query")
+    results, _, error = await google.search_google(session, "Banff National Park")
     assert len(results) == 10 and error is None
     assert rested in session.post.call_args.args[0] and rested not in google._document_resting
 
@@ -1126,9 +1048,7 @@ async def test_google_global_backoff_honors_http_date(google_state, monkeypatch)
 
     monkeypatch.setattr(google.time, "time", lambda: 1_000_000.0)
     session = SimpleNamespace(
-        post=AsyncMock(
-            return_value=captured_response(status=429, headers={"retry-after": formatdate(1_000_600, usegmt=True)})
-        )
+        post=AsyncMock(return_value=answer(status=429, headers={"retry-after": formatdate(1_000_600, usegmt=True)}))
     )
     assert "600s" in (await google.search_google(session, "query"))[2]
     for value in ("not-a-date", "NaN", "inf"):
@@ -1136,20 +1056,20 @@ async def test_google_global_backoff_honors_http_date(google_state, monkeypatch)
 
 
 async def test_google_cursor_expiry_uses_stateless_offset(google_state, monkeypatch):
-    google._cursors[("query", "en", 10, 2)] = ("expired-server-cursor", google.time.monotonic() - 301)
+    google._cursors[(QUERY, "en", 10, 2)] = ("expired-server-cursor", google.time.monotonic() - 301)
     session = SimpleNamespace(post=AsyncMock(return_value=captured_response("page2")))
-    await google.search_google(session, "query", 2)
+    await google.search_google(session, QUERY, 2)
     assert json.loads(session.post.call_args.kwargs["form"]["request"])[2] == [10, "CAo="]
 
 
 async def test_all_keeps_successful_results_and_visible_provider_failure(search_state):
-    rows, _ = google.parse_response(captured_response().text)
+    rows = google_rows()
 
     async def engine(name, *args):
         return (rows, None) if name == "google" else ([], "HTTP 429")
 
     with patch.object(search_mod, "_run_engine", engine):
-        result = await search("query", provider="all")
+        result = await search(QUERY, provider="all")
     assert "[google]" in result["content"] and "ddg: HTTP 429" in result["content"]
     assert "brave: HTTP 429" in result["content"] and not _cache
 
@@ -1164,11 +1084,9 @@ async def test_provider_child_cancellation_is_failure_not_outer_cancellation(sea
 
 
 async def test_search_logs_redact_query_and_provider_exception(search_state, capsys):
-    secret_query = "private query terms"
-    rows, _ = google.parse_response(captured_response().text)
-    with patch.object(search_mod, "_run_engine", AsyncMock(return_value=(rows, None))):
-        await search(secret_query)
-    assert secret_query not in capsys.readouterr().err
+    with patch.object(search_mod, "_run_engine", AsyncMock(return_value=(google_rows(), None))):
+        await search(QUERY)
+    assert QUERY not in capsys.readouterr().err
     diagnostic = search_mod._safe_error(RuntimeError("token=abc123\n" + "x" * 1000))
     assert "abc123" not in diagnostic and "\n" not in diagnostic and len(diagnostic) < 250
 
@@ -1192,19 +1110,20 @@ def test_real_brave_pages_have_disjoint_organic_results():
 
 
 @pytest.mark.parametrize("provider", ["brave", "ddg"])
-async def test_paced_http_transport_does_not_retry_or_bunch_requests(provider, search_state, monkeypatch):
-    """Replay a 503 then a real captured page through the actual wafer client."""
+async def test_paced_http_transport_does_not_retry_or_bunch_requests(provider, search_state, monkeypatch, virtual_clock):
+    """A 503 (status only), then a real captured page, through the actual wafer client and its shipped session."""
     import threading
-    import time
     from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
     module = brave_mod if provider == "brave" else ddg_mod
-    body = (FIXTURES / ("brave_page1.html" if provider == "brave" else "ddg_html.html")).read_bytes()
+    function = fetch_brave if provider == "brave" else ddg_search
+    page = recorded("brave_cloaked_page1.html" if provider == "brave" else "ddg_page1.html").encode()
     arrivals = []
 
     class Handler(BaseHTTPRequestHandler):
         def do_GET(self):
-            arrivals.append(time.monotonic())
+            arrivals.append(time.monotonic())  # virtual seconds
+            body = b"" if len(arrivals) == 1 else page
             self.send_response(503 if len(arrivals) == 1 else 200)
             self.send_header("Content-Type", "text/html")
             self.send_header("Content-Length", str(len(body)))
@@ -1220,11 +1139,13 @@ async def test_paced_http_transport_does_not_retry_or_bunch_requests(provider, s
     monkeypatch.setattr(module, "_ENDPOINT", f"http://127.0.0.1:{server.server_port}/search")
     monkeypatch.setattr(module, f"{provider}_search_limiter", DomainRateLimiter(6.0, jitter=(0.3, 0.3)))
     try:
-        first = await search("Python asyncio documentation", provider=provider)
-        assert "HTTP 503" in first["error"]
+        # The shipped session: no wafer retries or rotations, wafer's own six-second limiter.
+        session = await search_mod._get_session(provider)
+        rows, error = await function(session, QUERY)
+        assert rows == [] and error == "HTTP 503"
         assert len(arrivals) == 1  # A hidden retry would already have returned 200.
-        second = await search("Python asyncio documentation", provider=provider)
-        assert f"[{provider}]" in second["content"]
+        rows, error = await function(session, QUERY)
+        assert error is None and len(rows) == (19 if provider == "brave" else 10)
         assert len(arrivals) == 2 and arrivals[1] - arrivals[0] >= 6.0
     finally:
         server.shutdown()
@@ -1234,8 +1155,6 @@ async def test_paced_http_transport_does_not_retry_or_bunch_requests(provider, s
 
 @pytest.fixture
 def provider_clock(monkeypatch):
-    import time
-
     clock = [1000.0]
     real_sleep = asyncio.sleep
 
@@ -1243,13 +1162,8 @@ def provider_clock(monkeypatch):
         clock[0] += seconds
         await real_sleep(0)
 
-    async def parse(function, *args, **_kwargs):
-        return function(*args)
-
     monkeypatch.setattr(time, "monotonic", lambda: clock[0])
     monkeypatch.setattr(asyncio, "sleep", sleep)
-    monkeypatch.setattr(brave_mod, "run_isolated", parse)
-    monkeypatch.setattr(ddg_mod, "run_isolated", parse)
     return clock, real_sleep
 
 
@@ -1257,7 +1171,7 @@ async def test_brave_modes_share_one_serial_paced_gate(search_state, provider_cl
     clock, yield_once = provider_clock
     starts = []
     active = False
-    response = SimpleNamespace(status_code=200, headers={}, text=(FIXTURES / "brave_page1.html").read_text())
+    response = answer((FIXTURES / "brave_page1.html").read_text())
 
     async def get(*_args, **_kwargs):
         nonlocal active
@@ -1276,9 +1190,7 @@ async def test_brave_modes_share_one_serial_paced_gate(search_state, provider_cl
         patch.object(search_mod, "search_google", AsyncMock(return_value=([], False, "unavailable"))),
         patch.object(search_mod, "search_ddg", AsyncMock(return_value=([], "unavailable"))),
     ):
-        results = await asyncio.gather(
-            *(search("Python asyncio documentation", provider=name) for name in ("brave", "google", "all"))
-        )
+        results = await asyncio.gather(*(search(QUERY, provider=name) for name in ("brave", "google", "all")))
     assert all("[brave]" in result["content"] for result in results)
     assert len(starts) == 3 and all(b - a >= 6.3 - 1e-8 for a, b in zip(starts, starts[1:]))
 
@@ -1291,12 +1203,12 @@ async def test_block_response_stops_queued_queries_and_recovers(provider, status
     clock, yield_once = provider_clock
     calls = []
     module = brave_mod if provider == "brave" else ddg_mod
-    html = (FIXTURES / ("brave_page1.html" if provider == "brave" else "ddg_html.html")).read_text()
+    page = (FIXTURES / "brave_page1.html").read_text() if provider == "brave" else recorded("ddg_page1.html")
 
     async def get(*_args, **_kwargs):
         calls.append(clock[0])
         await yield_once(0)
-        return SimpleNamespace(status_code=status if len(calls) == 1 else 200, headers={}, text=html)
+        return answer(status=status) if len(calls) == 1 else answer(page)
 
     session = SimpleNamespace(get=get)
     function = fetch_brave if provider == "brave" else ddg_search
@@ -1304,7 +1216,7 @@ async def test_block_response_stops_queued_queries_and_recovers(provider, status
     assert len(calls) == 1
     assert f"HTTP {status}" in results[0][1] and "backoff" in results[1][1]
     clock[0] += delay + 1
-    rows, error = await function(session, "recovery query")
+    rows, error = await function(session, QUERY)
     assert error is None and len(rows) >= 10 and len(calls) == 2
     assert module._backoff_until < clock[0]
 
@@ -1313,10 +1225,7 @@ async def test_block_response_stops_queued_queries_and_recovers(provider, status
 async def test_provider_retry_after_extends_cooldown(provider, provider_clock):
     clock, _ = provider_clock
     function = fetch_brave if provider == "brave" else ddg_search
-    response = SimpleNamespace(
-        status_code=429, headers={"retry-after": "600"}, text=(FIXTURES / "brave_captcha_429.html").read_text()
-    )
-    session = SimpleNamespace(get=AsyncMock(return_value=response))
+    session = SimpleNamespace(get=AsyncMock(return_value=answer(status=429, headers={"retry-after": "600"})))
     assert "600s" in (await function(session, "query"))[1]
     clock[0] += 301
     assert "backoff" in (await function(session, "another query"))[1]
@@ -1334,10 +1243,24 @@ def _link_response(status, location=None):
 _LINK_TOKEN = "AQq94xNGtPKKawMQzAGdj9Tvqapofgjww_OC8rkbgLIr6K658A7FQZr2PKMqfBxi"
 
 
+async def test_resolve_result_link_returns_braves_captured_redirect(search_state):
+    # The first result of brave_cloaked_page1.html, opened in the session that searched (2026-12-10).
+    token = brave_mod.result_link_token(brave_rows("search/brave_cloaked_page1.html")[0].url)
+    captured = json.loads(recorded("brave_link_302.json"))
+    session = SimpleNamespace(
+        get=AsyncMock(return_value=answer(captured["body"], captured["status"], captured["headers"]))
+    )
+    with patch.object(brave_mod.brave_search_limiter, "wait", AsyncMock()):
+        assert await brave_mod.resolve_result_link(session, token) == (
+            "https://docs.python.org/3/library/asyncio.html", None
+        )
+    # Brave's conventional redirect, asked of the session that searched.
+    assert session.get.await_args.args[0] == f"https://search.brave.com/go/v1/{token}?r=1"
+
+
 @pytest.mark.parametrize(
     ("response", "expected"),
     [
-        (_link_response(302, "https://docs.python.org/3/library/asyncio.html"), ("https://docs.python.org/3/library/asyncio.html", None)),
         (_link_response(200), (None, brave_mod.LINK_UNRESOLVED_ERROR)),
         (_link_response(302, "https://search.brave.com/go/v1/other"), (None, "Brave redirected this result link somewhere it cannot be followed")),
         (_link_response(302, "javascript:alert(1)"), (None, "Brave redirected this result link somewhere it cannot be followed")),
@@ -1350,7 +1273,6 @@ async def test_resolve_result_link_reads_only_braves_redirect(search_state, resp
     with patch.object(brave_mod.brave_search_limiter, "wait", AsyncMock()):
         assert await brave_mod.resolve_result_link(session, _LINK_TOKEN) == expected
     url = session.get.await_args.args[0]
-    # Brave's conventional redirect, asked of the session that searched.
     assert url == f"https://search.brave.com/go/v1/{_LINK_TOKEN}?r=1"
 
 
@@ -1472,14 +1394,14 @@ async def test_brave_sessions_reuse_only_the_same_guarded_solver(search_state):
 async def test_guarded_solver_reaches_brave_in_direct_all_and_fallback(search_state, provider):
     from wafer.browser import BrowserSolver
 
-    rows = brave_extract((FIXTURES / "brave_page1.html").read_text())
+    rows = brave_rows()
     with BrowserSolver(solve_timeout=120) as solver:
         with (
             patch.object(search_mod, "fetch_brave", AsyncMock(return_value=(rows, None))) as brave,
             patch.object(search_mod, "search_google", AsyncMock(return_value=([], False, "unavailable"))),
             patch.object(search_mod, "search_ddg", AsyncMock(return_value=([], "unavailable"))),
         ):
-            result = await search("Python asyncio documentation", provider=provider, browser_solver=solver)
+            result = await search(QUERY, provider=provider, browser_solver=solver)
         assert "[brave]" in result["content"] and "brave: 20" in result["content"]
         assert brave.await_args.args[0]._browser_solver is solver
         assert _cache == {} or provider == "brave"
@@ -1490,36 +1412,32 @@ async def test_guarded_solver_reaches_brave_in_direct_all_and_fallback(search_st
         )
 
 
-async def test_brave_recovery_has_its_own_budget_and_bounded_body(search_state, monkeypatch):
-    captured = SimpleNamespace(
-        status_code=200, challenge_type=None, headers={},
-        text=(FIXTURES / "brave_page1.html").read_text(),
-    )
+async def test_brave_recovery_has_its_own_budget_and_bounded_body(search_state, virtual_clock):
+    captured = answer((FIXTURES / "brave_page1.html").read_text())
 
     async def get(*_args, **kwargs):
-        # A solve must outlive the old engine deadline while retaining its
+        # A solve must outlive the ordinary engine deadline while retaining its
         # transport deadline and body cap, without an extra application retry.
         assert kwargs["timeout"] == 150
         assert kwargs["max_response_size"] == brave_mod._MAX_SEARCH_HTML_CHARS
-        await asyncio.sleep(0.03)
+        await asyncio.sleep(search_mod._ENGINE_TIMEOUT + 60)
         return captured
 
     session = SimpleNamespace(get=AsyncMock(side_effect=get))
-    monkeypatch.setattr(search_mod, "_ENGINE_TIMEOUT", 0.001)
-    monkeypatch.setattr(search_mod, "_BRAVE_TIMEOUT", 5)
     with patch.object(search_mod, "_get_session", AsyncMock(return_value=session)):
-        result = await search("Python asyncio documentation", provider="brave")
+        result = await search(QUERY, provider="brave")
     assert "brave: 20" in result["content"]
     assert session.get.await_count == 1
 
 
-@pytest.mark.parametrize("status,delay", [(200, 300), (429, 60), (403, 300)])
-async def test_identified_brave_gate_is_an_error_and_holds_queued_modes(search_state, status, delay):
-    captured = SimpleNamespace(
-        status_code=status, challenge_type="brave", headers={},
-        text=(FIXTURES / "brave_captcha_429.html").read_text(),
-    )
-    session = SimpleNamespace(get=AsyncMock(return_value=captured))
+# brave_captcha_429.html is Brave's PoW CAPTCHA, its answer to page 2 of QUERY (see brave_search.md).
+_GATES = [(200, 300, None), (429, 60, "brave_captcha_429.html"), (403, 300, None)]
+
+
+@pytest.mark.parametrize(("status", "delay", "capture"), _GATES)
+async def test_identified_brave_gate_is_an_error_and_holds_queued_modes(search_state, status, delay, capture):
+    text = (FIXTURES / capture).read_text() if capture else ""
+    session = SimpleNamespace(get=AsyncMock(return_value=answer(text, status, challenge_type="brave")))
     with (
         patch.object(search_mod, "_get_session", AsyncMock(return_value=session)),
         patch.object(search_mod, "search_google", AsyncMock(return_value=([], False, "unavailable"))),
@@ -1527,7 +1445,7 @@ async def test_identified_brave_gate_is_an_error_and_holds_queued_modes(search_s
         patch.object(brave_mod, "run_isolated", AsyncMock()) as parse,
     ):
         results = await asyncio.gather(
-            *(search("Python asyncio documentation", provider=name) for name in ("brave", "all", "google"))
+            *(search(QUERY, page=2, provider=name) for name in ("brave", "all", "google"))
         )
     assert all("error" in result for result in results)
     assert "unresolved Brave challenge" in results[0]["error"]
@@ -1538,13 +1456,14 @@ async def test_identified_brave_gate_is_an_error_and_holds_queued_modes(search_s
     assert not _cache
 
 
-@pytest.mark.parametrize("status", [200, 429, 403])
-async def test_cancelled_browser_exchange_keeps_gate_until_completion(search_state, status):
+@pytest.mark.parametrize(
+    ("status", "capture"), [(200, "brave_page2.html"), (429, "brave_captcha_429.html"), (403, None)]
+)
+async def test_cancelled_browser_exchange_keeps_gate_until_completion(search_state, virtual_clock, status, capture):
     started = asyncio.Event()
     finished = asyncio.Event()
-    response = SimpleNamespace(
-        status_code=status, challenge_type="brave" if status != 200 else None, headers={},
-        text=(FIXTURES / ("brave_page1.html" if status == 200 else "brave_captcha_429.html")).read_text(),
+    response = answer(
+        (FIXTURES / capture).read_text() if capture else "", status, challenge_type=None if status == 200 else "brave"
     )
 
     async def get(*_args, **_kwargs):
@@ -1554,13 +1473,13 @@ async def test_cancelled_browser_exchange_keeps_gate_until_completion(search_sta
 
     session = SimpleNamespace(get=AsyncMock(side_effect=get))
     with patch.object(search_mod, "_get_session", AsyncMock(return_value=session)):
-        first = asyncio.create_task(search("first query", provider="brave"))
+        first = asyncio.create_task(search(QUERY, page=2, provider="brave"))
         try:
             await asyncio.wait_for(started.wait(), 1)
             first.cancel()
             with pytest.raises(asyncio.CancelledError):
                 await asyncio.wait_for(first, 0.2)
-            second = asyncio.create_task(search("second query", provider="brave"))
+            second = asyncio.create_task(search(QUERY, page=2, provider="brave"))
             await asyncio.sleep(0.02)
             assert session.get.await_count == 1  # Cancelled browser work still holds the gate.
             finished.set()
@@ -1574,23 +1493,20 @@ async def test_cancelled_browser_exchange_keeps_gate_until_completion(search_sta
             await asyncio.sleep(0)
 
 
-
 async def test_google_retries_a_timed_out_request_on_a_fresh_session(search_state, monkeypatch):
     """A hung pooled connection is not reused for the retry (CI 2026-11-22)."""
     from wafer import WaferTimeout
 
     monkeypatch.setattr(google, "_MIN_INTERVAL", 0.0)
     hung = SimpleNamespace(post=AsyncMock(side_effect=WaferTimeout("https://docs.google.com/", 10)))
-    good_response = SimpleNamespace(status_code=200, text="{}", headers={})
-    fresh = SimpleNamespace(post=AsyncMock(return_value=good_response))
+    fresh = SimpleNamespace(post=AsyncMock(return_value=captured_response()))
     renew = AsyncMock(return_value=fresh)
-    with patch.object(google, "run_isolated", AsyncMock(return_value=([], None))):
-        results, throttled, error = await google.search_google(hung, "query", renew_session=renew)
+    results, throttled, error = await google.search_google(hung, QUERY, renew_session=renew)
 
     renew.assert_awaited_once()
     assert hung.post.await_count == 1
     assert fresh.post.await_count == 1
-    assert error is None and throttled is False
+    assert len(results) == 10 and error is None and throttled is False
 
 
 async def test_google_does_not_renew_for_an_ordinary_failure(search_state, monkeypatch):

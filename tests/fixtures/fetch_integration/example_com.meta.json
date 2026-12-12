@@ -1,0 +1,15 @@
+{
+ "captured": "2026-12-11",
+ "request": {
+  "method": "GET",
+  "url": "https://example.com/",
+  "json": null
+ },
+ "status": 200,
+ "headers": {
+  "content-type": "text/html; charset=utf-8"
+ },
+ "url": "https://example.com/",
+ "emulation": "Profile.Chrome154",
+ "body_file": "example_com.html"
+}

@@ -1,0 +1,15 @@
+{
+ "captured": "2026-12-11",
+ "request": {
+  "method": "GET",
+  "url": "https://www.reddit.com/r/python/hot.json?query=caller-a-private-query",
+  "json": null
+ },
+ "status": 200,
+ "headers": {
+  "content-type": "application/json; charset=UTF-8"
+ },
+ "url": "https://www.reddit.com/r/python/hot.json?query=caller-a-private-query",
+ "emulation": "reddit_app",
+ "body_file": "reddit_python_hot_query.json"
+}

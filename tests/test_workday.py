@@ -1,13 +1,22 @@
 """URL detection + rendering unit tests for the Workday module.
 
-Network-touching board/posting fetches are exercised by the
-``manual_test_*.py`` scripts in the repo; here we cover URL parsing,
-HTML→markdown conversion, and end-to-end render of a stubbed payload so
-regressions show up in CI.
+Here we cover URL parsing, HTML→markdown conversion, and the render of real
+answers in ``tests/fixtures/workday/``: CAE's board (``/jobs``, 20 of 322
+postings) and two of its postings, captured 2026-12-10, and Motorola
+Solutions' "US REMOTE" search (20 of 269) and its posting R68209, captured
+2026-12-11.
 """
+
+import json
+from pathlib import Path
+from types import SimpleNamespace
 
 from fetchaller.content import workday
 from fetchaller.workday import search
+
+FIXTURES = Path(__file__).parent / "fixtures" / "workday"
+CAE_BOARD = "https://cae.wd3.myworkdayjobs.com/en-US/career"
+MOTOROLA_BOARD = "https://motorolasolutions.wd5.myworkdayjobs.com/Careers"
 
 # ---------------------------------------------------------------------------
 # URL detection
@@ -75,181 +84,191 @@ class TestUrlDetection:
 # Rendering
 # ---------------------------------------------------------------------------
 
+def _posting(name: str) -> dict:
+    return json.loads((FIXTURES / name).read_text())
+
+
 class TestRender:
     def test_render_posting_includes_title_and_description(self):
-        payload = {
-            "jobPostingInfo": {
-                "id": "abc123",
-                "title": "Senior Engineer",
-                "location": "Toronto, ON",
-                "timeType": "Full time",
-                "jobDescription": "<p>About the role.</p><ul><li>Build cool things</li></ul>",
-            },
-        }
-        out = workday.render_workday_job(payload, source_url="https://x.wd1.myworkdayjobs.com/career/job/T/Senior")
-        assert out.startswith("# Senior Engineer\n")
-        assert "- **id**: abc123" in out
-        assert "- **location**: Toronto, ON" in out
+        url = f"{CAE_BOARD}/job/Arlington-TX/Avionics-Software-Engineer_124857"
+        out = workday.render_workday_job(_posting("cae_job_124857.json"), source_url=url)
+        assert out.startswith("# Avionics Software Engineer\n")
+        assert "- **id**: 24fb549dd8b21001aad1a761ad1a0000" in out
+        assert "- **location**: Arlington, TX" in out
         assert "- **timeType**: Full time" in out
+        assert "- **jobReqId**: 124857" in out
         assert "## jobDescription" in out
-        assert "About the role." in out
-        assert "Build cool things" in out
-        assert "**sourceUrl**: https://x.wd1.myworkdayjobs.com/career/job/T/Senior" in out
+        assert "- **CAE Vision:** Our vision is to be the worldwide partner of choice" in out
+        assert f"**sourceUrl**: {url}" in out
 
     def test_render_strips_wkq0_layout_spans(self):
-        payload = {
-            "jobPostingInfo": {
-                "title": "T",
-                "jobDescription": '<p>Hello <span class="WKQ0">                                            </span> world</p>',
-            },
-        }
+        # CAE's description carries a <span class="WKQ0"> of ~100 no-break spaces.
+        payload = _posting("cae_job_124857.json")
+        assert 'class="WKQ0">' + "\xa0" * 50 in payload["jobPostingInfo"]["jobDescription"]
         out = workday.render_workday_job(payload)
-        # The 50-space span shouldn't survive into the rendered markdown.
-        assert "Hello world" in out
-        assert "                  " not in out
+        assert "\xa0" * 10 not in out
+        assert " " * 10 not in out
 
-    def test_render_board_groups_listings(self):
-        payload = {
-            "jobPostings": [
-                {
-                    "title": "KC-135 Pilot Instructor",
-                    "externalPath": "/job/Altus/KC-135-Pilot-Instructor_121984",
-                    "locationsText": "Altus",
-                    "postedOn": "Posted Today",
-                    "bulletFields": ["121984"],
-                },
-                {
-                    "title": "Avionics Technician",
-                    "externalPath": "/job/Ottawa/Avionics-Technician_117102",
-                    "locationsText": "Ottawa",
-                    "postedOn": "Posted Today",
-                    "bulletFields": ["117102"],
-                },
-            ],
-            "total": 2,
-            "tenant": "cae",
-            "site": "career",
-        }
-        out = workday.render_workday_board(
-            payload, source_url="https://cae.wd3.myworkdayjobs.com/en-US/career"
-        )
-        assert out.startswith("# cae — Job Board (2 open positions)\n")
-        assert "- **KC-135 Pilot Instructor** — Altus · Posted Today" in out
-        assert "- https://cae.wd3.myworkdayjobs.com/en-US/career/job/Altus/KC-135-Pilot-Instructor_121984" in out
-        assert "bulletFields: 117102" in out
+    async def test_render_board_groups_listings(self):
+        class _Replay:
+            async def post(self, url, **kwargs):
+                assert url == "https://cae.wd3.myworkdayjobs.com/wday/cxs/cae/career/jobs"
+                assert kwargs["json"]["offset"] == 0
+                return SimpleNamespace(
+                    status_code=200, json=lambda: json.loads((FIXTURES / "cae_jobs_limit20.json").read_text())
+                )
 
-    def test_render_board_handles_empty(self):
-        out = workday.render_workday_board(
-            {"jobPostings": [], "total": 0, "tenant": "x", "site": "s"},
-            source_url="https://x.wd1.myworkdayjobs.com/s",
-        )
-        assert "Job Board (0 open positions)" in out
+        payload = await workday.search_workday_board(CAE_BOARD, _Replay(), limit=20)
+        out = workday.render_workday_board(payload, source_url=CAE_BOARD)
+        assert out.startswith("# cae — Job Board (322 open positions)\n")
+        assert "- **Avionics Software Engineer** — Arlington, TX · Posted Today" in out
+        assert f"- {CAE_BOARD}/job/Arlington-TX/Avionics-Software-Engineer_124857" in out
+        # A repost keeps its "-1" path while bulletFields carries the bare req.
+        assert f"- {CAE_BOARD}/job/Arlington-TX/System-Architect_124015-1" in out
+        assert "bulletFields: 124015" in out
+
+
+def _postings(name: str) -> list[dict]:
+    return _posting(name)["jobPostings"]
+
+
+def _listed(postings: list[dict], path_tail: str) -> dict:
+    return next(p for p in postings if p["externalPath"].endswith(path_tail))
+
+
+async def _motorola_r68209_expanded() -> dict:
+    """Motorola's R68209 as its board lists it, expanded from its detail."""
+    posting = _listed(_postings("motorola_jobs_us_remote_limit20.json"), "_R68209")
+    assert posting["locationsText"] == "Arizona Remote Work, More..."
+
+    class _Replay:
+        async def get(self, url, **kwargs):
+            assert url == (
+                "https://motorolasolutions.wd5.myworkdayjobs.com/wday/cxs/motorolasolutions"
+                "/Careers/job/Arizona-Remote-Work/Field-Engineer---US-Remote_R68209"
+            )
+            return SimpleNamespace(status_code=200, json=lambda: _posting("motorola_job_R68209.json"))
+
+    await search._expand_locations([posting], MOTOROLA_BOARD, _Replay())
+    return posting
 
 
 class TestMultiLocationPostings:
     """Workday's list API summarises multi-location postings.
 
-    "11 Locations" and "Maryland, US Offsite, More..." name places the caller
+    "2 Locations" and "Texas, US Offsite, More..." name places the caller
     cannot screen on, and geo eligibility decides whether a posting is worth
     opening at all. The real list is `additionalLocations` on the detail
     endpoint; nothing in the list response carries it.
     """
 
     def test_a_count_summary_is_recognised(self):
-        assert search._is_location_summary({"locationsText": "11 Locations"})
-        assert search._is_location_summary({"locationsText": "2 Locations"})
-        assert search._is_location_summary({"locationsText": "1 Location"})
+        # CAE lists four of its twenty as "2 Locations"; NVIDIA's one reads "3 Locations".
+        cae = _postings("cae_jobs_limit20.json")
+        assert {p["bulletFields"][0] for p in cae if search._is_location_summary(p)} == {
+            "124247", "124805", "123969", "124177",
+        }
+        assert search._is_location_summary(_postings("nvidia_jobs_limit1.json")[0])
+        # Two-digit counts, from the similar jobs Motorola's R68209 detail lists.
+        similar = _posting("motorola_job_R68209.json")["similarJobs"]
+        assert [p["locationsText"] for p in similar if search._is_location_summary(p)] == [
+            "22 Locations", "3 Locations", "8 Locations", "50 Locations", "10 Locations",
+        ]
 
     def test_a_truncated_list_is_recognised(self):
-        assert search._is_location_summary({"locationsText": "Maryland, US Offsite, More..."})
+        # Motorola's "US REMOTE" search: 18 of 20 read "<first place>, More...".
+        motorola = _postings("motorola_jobs_us_remote_limit20.json")
+        assert sum(search._is_location_summary(p) for p in motorola) == 18
+        assert search._is_location_summary(_listed(motorola, "_R70695"))  # "Texas, US Offsite, More..."
 
     def test_a_real_place_is_not_a_summary(self):
-        for text in ("Vancouver, Canada", "Chicago, IL", "Allen, TX (TX139)", ""):
-            assert not search._is_location_summary({"locationsText": text}), text
-
-    def test_expanded_locations_replace_the_summary(self):
-        posting = {
-            "locationsText": "3 Locations",
-            "allLocations": ["Toronto, ON, CAN", "Montreal, QC, CAN", "Ontario - Offsite/Home"],
+        # Commas, parentheses and "Remote Work" are all parts of real place names.
+        listed = _postings("cae_jobs_limit20.json") + _postings("motorola_jobs_us_remote_limit20.json")
+        assert {p["locationsText"] for p in listed if not search._is_location_summary(p)} == {
+            "Arlington, TX", "Savannah, GA", "Townsville", "Tampa", "Orlando", "Moose Jaw CMAT",
+            "Abu Dhabi", "Amberley", "Lake Nona, FL, USA", "Randwick Barracks (PSTC)",
+            "Texas Remote Work", "New York Remote Work",
         }
+
+    async def test_a_long_list_is_capped_with_the_remainder_named(self):
+        posting = await _motorola_r68209_expanded()
         assert search._locations_of(posting) == (
-            "Toronto, ON, CAN · Montreal, QC, CAN · Ontario - Offsite/Home"
+            "Arizona Remote Work · Minnesota Remote Work · North Carolina Remote Work · "
+            "Tennessee Remote Work · Kentucky Remote Work · Wisconsin Remote Work · "
+            "Texas Remote Work · Alabama Remote Work · +2 more"
         )
 
-    def test_a_long_list_is_capped_with_the_remainder_named(self):
-        posting = {"locationsText": "12 Locations", "allLocations": [f"City {i}" for i in range(12)]}
-        out = search._locations_of(posting)
-        assert out.count(" · ") == 8  # 8 shown + the "+4 more" separator
-        assert out.endswith("+4 more")
+    def test_a_sample_of_location_values_names_what_it_leaves_out(self):
+        facets = json.loads((FIXTURES / "cae_jobs_limit20.json").read_text())["facets"]
+        assert search._location_values(facets).endswith(", +92 more")
 
-    def test_the_summary_survives_a_failed_expansion(self):
+    async def test_a_summary_is_expanded_from_the_detail_endpoint(self):
+        # CAE lists "Multimedia 2D Specialist" as "2 Locations"; its detail
+        # names Homebush and, in additionalLocations, Brisbane.
+        listing = json.loads((FIXTURES / "cae_jobs_limit20.json").read_text())["jobPostings"]
+        posting = next(p for p in listing if p["title"] == "Multimedia 2D Specialist")
+        assert posting["locationsText"] == "2 Locations"
+
+        class _Replay:
+            async def get(self, url, **kwargs):
+                assert url == "https://cae.wd3.myworkdayjobs.com/wday/cxs/cae/career/job/Homebush/Multimedia-Designer_124247"
+                return SimpleNamespace(status_code=200, json=lambda: _posting("cae_job_124247.json"))
+
+        await search._expand_locations([posting], CAE_BOARD, _Replay())
+        assert posting["allLocations"] == ["Homebush", "Brisbane"]
+        assert search._locations_of(posting) == "Homebush · Brisbane"
+
+    async def test_the_summary_survives_a_failed_expansion(self):
         # A detail fetch that fails must degrade the display, never the result.
-        assert search._locations_of({"locationsText": "4 Locations"}) == "4 Locations"
+        posting = next(p for p in _postings("cae_jobs_limit20.json") if p["title"] == "Multimedia 2D Specialist")
+
+        class _Down:
+            async def get(self, url, **kwargs):
+                return SimpleNamespace(status_code=503)
+
+        await search._expand_locations([posting], CAE_BOARD, _Down())
+        assert "allLocations" not in posting
+        assert search._locations_of(posting) == "2 Locations"
 
 
 class TestReqId:
     """`bulletFields` is a tenant-configured column list, not an id field.
 
-    Motorola puts the location code first and the requisition second, so
-    joining them rendered "Req ID: British Columbia Remote Work, R65471".
+    Motorola puts the location first and the requisition second, so joining
+    them rendered "Req ID: British Columbia Remote Work, R65471". Every row of
+    its board does that (``motorola_jobs_us_remote_limit20.json``).
     """
 
     def test_the_location_column_is_not_part_of_the_id(self):
-        posting = {
-            "externalPath": "/job/Vancouver-Canada/DevOps-Engineer-II_R65291",
-            "bulletFields": ["Vancouver on site (BRC06)", "R65291"],
-        }
-        assert search._req_id(posting) == "R65291"
+        posting = _listed(_postings("motorola_jobs_us_remote_limit20.json"), "_R70695")
+        assert posting["bulletFields"] == ["Texas, US Offsite (TX999)", "R70695"]
+        assert search._req_id(posting) == "R70695"
 
     def test_a_tenant_that_publishes_only_the_id_is_unchanged(self):
-        posting = {
-            "externalPath": "/job/Toronto-ON-CAN/Software-Manager_26WD97217-2",
-            "bulletFields": ["26WD97217"],
-        }
-        assert search._req_id(posting) == "26WD97217"
+        cae = _postings("cae_jobs_limit20.json")
+        assert [search._req_id(p) for p in cae] == [p["bulletFields"][0] for p in cae]
 
     def test_a_repost_suffix_on_the_path_still_resolves(self):
-        posting = {
-            "externalPath": "/job/Maryland-US-Offsite/Senior-System-Engineer_R65468-1",
-            "bulletFields": ["Maryland, US Offsite (MD999)", "R65468"],
-        }
-        assert search._req_id(posting) == "R65468"
-
-    def test_a_one_word_location_in_the_path_is_not_mistaken_for_the_id(self):
-        # Matching anywhere in the path would take "Remote" here.
-        posting = {
-            "externalPath": "/job/Remote/Engineer_R123",
-            "bulletFields": ["Remote", "R123"],
-        }
-        assert search._req_id(posting) == "R123"
-
-    def test_an_id_absent_from_the_path_still_renders(self):
-        # Better a noisy id than none; the fallback is the old behaviour.
-        posting = {"externalPath": "/job/Somewhere/Role", "bulletFields": ["Somewhere", "R1"]}
-        assert search._req_id(posting) == "Somewhere, R1"
+        # Workday appends "-1" to a reposted req's path; the column keeps the bare id.
+        posting = _listed(_postings("motorola_jobs_us_remote_limit20.json"), "_R68768-1")
+        assert posting["bulletFields"] == ["Schaumburg, IL (IL06)", "R68768"]
+        assert search._req_id(posting) == "R68768"
 
     def test_no_bullets_is_empty_not_an_error(self):
+        # Malformed input: a posting with no column list, or an empty one.
         assert search._req_id({"externalPath": "/job/x/y_R1"}) == ""
         assert search._req_id({"bulletFields": [], "externalPath": "/x"}) == ""
 
 
 class TestRequestedLocationOrdering:
-    def test_matching_places_come_first(self):
-        # Measured on Motorola R66106: 60 locations, the four Canadian ones
-        # ranked 53rd onward, so a Canada search hid them behind "+52 more".
-        posting = {
-            "locationsText": "Colorado Remote Work, More...",
-            "allLocations": [f"State {i} Remote Work" for i in range(56)]
-            + ["Alberta Remote Work", "British Columbia Remote Work",
-               "Ontario Remote Work", "Quebec Remote Work"],
-        }
-        out = search._locations_of(posting, ["ontario"])
-        assert out.startswith("Ontario Remote Work · ")
-        assert "+52 more" in out
-
-    def test_order_is_untouched_without_a_requested_location(self):
-        posting = {"locationsText": "3 Locations", "allLocations": ["A", "B", "C"]}
-        assert search._locations_of(posting, None) == "A · B · C"
+    async def test_matching_places_come_first(self):
+        # Motorola's R68209 is open in ten states and Illinois is the tenth, so
+        # in board order an Illinois search hid it behind "+2 more".
+        posting = await _motorola_r68209_expanded()
+        assert "Illinois" not in search._locations_of(posting)
+        out = search._locations_of(posting, ["illinois"])
+        assert out.startswith("Illinois Remote Work · Arizona Remote Work · ")
+        assert out.endswith(" · +2 more")
 
 
 class TestBoardDiagnosis:

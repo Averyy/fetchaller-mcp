@@ -1,0 +1,708 @@
+<!doctype html>
+<html lang="en" class="">
+	<head>
+		<meta charset="utf-8" />
+
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+
+		<meta name="description" content="Text Generation model with 71B parameters. Download, explore files and run it on Hugging Face." />
+
+		<meta property="fb:app_id" content="1321688464574422" />
+
+		<meta name="twitter:card" content="summary_large_image" />
+
+		<meta name="twitter:site" content="@huggingface" />
+
+		<meta name="twitter:image" content="https://cdn-thumbnails.huggingface.co/social-thumbnails/models/meta-llama/Llama-3.3-70B-Instruct.png" />
+
+		<meta property="og:title" content="meta-llama/Llama-3.3-70B-Instruct · Hugging Face" />
+
+		<meta property="og:description" content="Text Generation model with 71B parameters. Download, explore files and run it on Hugging Face." />
+
+		<meta property="og:type" content="website" />
+
+		<meta property="og:url" content="https://huggingface.co/meta-llama/Llama-3.3-70B-Instruct" />
+
+		<meta property="og:image" content="https://cdn-thumbnails.huggingface.co/social-thumbnails/models/meta-llama/Llama-3.3-70B-Instruct.png" />
+
+		<noscript>
+			
+		</noscript>
+
+		<title>meta-llama/Llama-3.3-70B-Instruct · Hugging Face</title>
+
+	</head>
+	<body class="flex flex-col min-h-dvh bg-white dark:bg-gray-950 text-black ModelPage">
+		<!--[--><div class="flex min-h-dvh flex-col"><div class="SVELTE_HYDRATER contents" data-target="ClientErrorCatcher"></div> <div class="SVELTE_HYDRATER contents" data-target="SystemThemeMonitor"></div> <!--[0--><div class="SVELTE_HYDRATER contents" data-target="MainHeader"><header class="border-b border-gray-100 "><div class="w-full px-4 container flex h-16 items-center"><div class="flex min-w-0 flex-1 items-center"><a class="mr-5 flex flex-none items-center lg:mr-6" href="/"><img alt="Hugging Face's logo" class="w-7 md:mr-2" src="/front/assets/huggingface_logo-noborder.svg"/> <span class="hidden whitespace-nowrap text-lg font-bold md:block">Hugging Face</span></a> <div class="min-w-0 flex-1 lg:max-w-sm mr-2 sm:mr-4 md:mr-3 xl:mr-6"><button type="button" class="form-input-alt flex h-9 w-full cursor-text items-center gap-2 text-left text-gray-400 hover:border-gray-300 dark:bg-gray-950 dark:hover:border-gray-800 dark:focus:ring-gray-700" aria-haspopup="dialog"> <span class="truncate">Search models, datasets, users...</span> <kbd aria-hidden="true" class="ml-auto flex-none whitespace-nowrap rounded-sm bg-gray-100 px-1.5 font-mono text-xs text-gray-400 dark:bg-gray-800 dark:text-gray-500 max-md:hidden">⌘K</kbd></button></div> <!--[-1--> <dialog aria-label="Search" class="shadow-alternate z-40 mx-4 my-auto h-fit select-text overflow-hidden rounded-xl bg-white max-sm:max-w-[calc(100dvw-2rem)] sm:mx-auto lg:mt-26 md:portrait:mt-30 xl:mt-30 2xl:mt-32 w-full lg:w-7/12 max-w-[calc(100%-4rem)] md:max-w-2xl border border-gray-200/70 outline-2 outline-white/20 dark:border-gray-800/60 dark:bg-gray-950 dark:outline-white/5 mt-(--palette-top)! [--palette-top:clamp(1rem,10dvh,8rem)] "><div tabindex="-1" class="outline-none focus:ring-0 focus-visible:ring-0"><!--[-1--></div></dialog> <div class="flex flex-none items-center justify-center p-0.5 place-self-stretch lg:hidden"><button class="relative z-40 flex h-6 w-8 items-center justify-center" type="button"><!--[--> <!--[-1--></button> <!--[-1--></div></div> <nav aria-label="Main" class="ml-auto hidden lg:block"><ul class="flex items-center gap-x-1 2xl:gap-x-2"><!--[--><li class="hover:text-indigo-700"><a class="group flex items-center px-2 py-0.5 dark:text-gray-300 dark:hover:text-gray-100" href="/models"><!--[--> Models</a></li><li class="hover:text-red-700"><a class="group flex items-center px-2 py-0.5 dark:text-gray-300 dark:hover:text-gray-100" href="/datasets"><!--[--> Datasets</a></li><li class="hover:text-blue-700"><a class="group flex items-center px-2 py-0.5 dark:text-gray-300 dark:hover:text-gray-100" href="/spaces"><!--[--> Spaces</a></li><li class="hover:text-blue-700 max-xl:hidden"><a class="group flex items-center px-2 py-0.5 dark:text-gray-300 dark:hover:text-gray-100" href="/storage"><!--[--> Buckets</a></li><li class="hover:text-yellow-700"><a class="group flex items-center px-2 py-0.5 dark:text-gray-300 dark:hover:text-gray-100" href="/docs"><!--[--> Docs</a></li><li class="hover:text-black dark:hover:text-white max-2xl:hidden"><a class="group flex items-center px-2 py-0.5 dark:text-gray-300 dark:hover:text-gray-100" href="/enterprise"><!--[--> Enterprise</a></li> <li><a class="group flex items-center px-2 py-0.5 dark:text-gray-300 dark:hover:text-gray-100" href="/pricing">Pricing</a></li> <li><div class="relative group"><button id="s2-button" class="px-2 py-0.5 hover:text-gray-500 dark:hover:text-gray-600 flex items-center " aria-expanded="false" type="button"><!--[0--> <span class="sr-only">More</span> <!--[-1--></button> <!--[0--><nav class="sr-only" inert=""><!--[-1--> <ul><!--[0--><!--[--><li class="border-b border-gray-100 py-1 last:border-b-0"><p class="px-4 pb-0.5 pt-1.5 text-[0.825rem] leading-tight text-gray-400">Website</p> <ul><!--[--><li><a class="focus-visible:outline-hidden flex w-full cursor-pointer items-center whitespace-nowrap px-3 py-1.5 text-left leading-tight hover:bg-gray-50 focus-visible:bg-gray-50 dark:hover:bg-gray-800 dark:focus-visible:bg-gray-800 px-4! 2xl:py-2 hover:underline " href="/tasks"><!--[-1--><!--[0--><!--[--> <span class="truncate">Tasks</span></a> </li><li><a class="focus-visible:outline-hidden flex w-full cursor-pointer items-center whitespace-nowrap px-3 py-1.5 text-left leading-tight hover:bg-gray-50 focus-visible:bg-gray-50 dark:hover:bg-gray-800 dark:focus-visible:bg-gray-800 px-4! 2xl:py-2 hover:underline " href="/chat"><!--[-1--><!--[0--><!--[--> <span class="truncate">HuggingChat</span></a> </li><li><a class="focus-visible:outline-hidden flex w-full cursor-pointer items-center whitespace-nowrap px-3 py-1.5 text-left leading-tight hover:bg-gray-50 focus-visible:bg-gray-50 dark:hover:bg-gray-800 dark:focus-visible:bg-gray-800 px-4! 2xl:py-2 hover:underline " href="/collections"><!--[-1--><!--[0--><!--[--> <span class="truncate">Collections</span></a> </li><li><a class="focus-visible:outline-hidden flex w-full cursor-pointer items-center whitespace-nowrap px-3 py-1.5 text-left leading-tight hover:bg-gray-50 focus-visible:bg-gray-50 dark:hover:bg-gray-800 dark:focus-visible:bg-gray-800 px-4! 2xl:py-2 hover:underline " href="/languages"><!--[-1--><!--[0--><!--[--> <span class="truncate">Languages</span></a> </li><li><a class="focus-visible:outline-hidden flex w-full cursor-pointer items-center whitespace-nowrap px-3 py-1.5 text-left leading-tight hover:bg-gray-50 focus-visible:bg-gray-50 dark:hover:bg-gray-800 dark:focus-visible:bg-gray-800 px-4! 2xl:py-2 hover:underline " href="/organizations"><!--[-1--><!--[0--><!--[--> <span class="truncate">Organizations</span></a> </li></ul></li><li class="border-b border-gray-100 py-1 last:border-b-0"><p class="px-4 pb-0.5 pt-1.5 text-[0.825rem] leading-tight text-gray-400">Community</p> <ul><!--[--><li><a class="focus-visible:outline-hidden flex w-full cursor-pointer items-center whitespace-nowrap px-3 py-1.5 text-left leading-tight hover:bg-gray-50 focus-visible:bg-gray-50 dark:hover:bg-gray-800 dark:focus-visible:bg-gray-800 px-4! 2xl:py-2 hover:underline " href="/blog"><!--[-1--><!--[0--><!--[--> <span class="truncate">Blog</span></a> </li><li><a class="focus-visible:outline-hidden flex w-full cursor-pointer items-center whitespace-nowrap px-3 py-1.5 text-left leading-tight hover:bg-gray-50 focus-visible:bg-gray-50 dark:hover:bg-gray-800 dark:focus-visible:bg-gray-800 px-4! 2xl:py-2 hover:underline " href="/posts"><!--[-1--><!--[0--><!--[--> <span class="truncate">Posts</span></a> </li><li><a class="focus-visible:outline-hidden flex w-full cursor-pointer items-center whitespace-nowrap px-3 py-1.5 text-left leading-tight hover:bg-gray-50 focus-visible:bg-gray-50 dark:hover:bg-gray-800 dark:focus-visible:bg-gray-800 px-4! 2xl:py-2 hover:underline " href="/papers"><!--[-1--><!--[0--><!--[--> <span class="truncate">Daily Papers</span></a> </li><li><a class="focus-visible:outline-hidden flex w-full cursor-pointer items-center whitespace-nowrap px-3 py-1.5 text-left leading-tight hover:bg-gray-50 focus-visible:bg-gray-50 dark:hover:bg-gray-800 dark:focus-visible:bg-gray-800 px-4! 2xl:py-2 hover:underline " href="/hardware"><!--[-1--><!--[0--><!--[--> <span class="truncate">Hardware</span></a> </li><li><a class="focus-visible:outline-hidden flex w-full cursor-pointer items-center whitespace-nowrap px-3 py-1.5 text-left leading-tight hover:bg-gray-50 focus-visible:bg-gray-50 dark:hover:bg-gray-800 dark:focus-visible:bg-gray-800 px-4! 2xl:py-2 hover:underline " href="/learn"><!--[-1--><!--[0--><!--[--> <span class="truncate">Learn</span></a> </li><li><a class="focus-visible:outline-hidden flex w-full cursor-pointer items-center whitespace-nowrap px-3 py-1.5 text-left leading-tight hover:bg-gray-50 focus-visible:bg-gray-50 dark:hover:bg-gray-800 dark:focus-visible:bg-gray-800 px-4! 2xl:py-2 hover:underline " href="/join/discord" target="_blank"><!--[-1--><!--[0--><!--[--> <span class="truncate">Discord</span></a> </li><li><a class="focus-visible:outline-hidden flex w-full cursor-pointer items-center whitespace-nowrap px-3 py-1.5 text-left leading-tight hover:bg-gray-50 focus-visible:bg-gray-50 dark:hover:bg-gray-800 dark:focus-visible:bg-gray-800 px-4! 2xl:py-2 hover:underline " href="https://discuss.huggingface.co/" target="_blank"><!--[-1--><!--[0--><!--[--> <span class="truncate">Forum</span></a> </li><li><a class="focus-visible:outline-hidden flex w-full cursor-pointer items-center whitespace-nowrap px-3 py-1.5 text-left leading-tight hover:bg-gray-50 focus-visible:bg-gray-50 dark:hover:bg-gray-800 dark:focus-visible:bg-gray-800 px-4! 2xl:py-2 hover:underline " href="https://github.com/huggingface" target="_blank"><!--[-1--><!--[0--><!--[--> <span class="truncate">GitHub</span></a> </li></ul></li><li class="border-b border-gray-100 py-1 last:border-b-0"><p class="px-4 pb-0.5 pt-1.5 text-[0.825rem] leading-tight text-gray-400">Solutions</p> <ul><!--[--><li><a class="focus-visible:outline-hidden flex w-full cursor-pointer items-center whitespace-nowrap px-3 py-1.5 text-left leading-tight hover:bg-gray-50 focus-visible:bg-gray-50 dark:hover:bg-gray-800 dark:focus-visible:bg-gray-800 px-4! 2xl:py-2 hover:underline " href="/enterprise"><!--[-1--><!--[0--><!--[--> <span class="truncate">Team &amp; Enterprise</span></a> </li><li><a class="focus-visible:outline-hidden flex w-full cursor-pointer items-center whitespace-nowrap px-3 py-1.5 text-left leading-tight hover:bg-gray-50 focus-visible:bg-gray-50 dark:hover:bg-gray-800 dark:focus-visible:bg-gray-800 px-4! 2xl:py-2 hover:underline " href="/pro"><!--[-1--><!--[0--><!--[--> <span class="truncate">Hugging Face PRO</span></a> </li><li><a class="focus-visible:outline-hidden flex w-full cursor-pointer items-center whitespace-nowrap px-3 py-1.5 text-left leading-tight hover:bg-gray-50 focus-visible:bg-gray-50 dark:hover:bg-gray-800 dark:focus-visible:bg-gray-800 px-4! 2xl:py-2 hover:underline " href="/support"><!--[-1--><!--[0--><!--[--> <span class="truncate">Enterprise Support</span></a> </li><li><a class="focus-visible:outline-hidden flex w-full cursor-pointer items-center whitespace-nowrap px-3 py-1.5 text-left leading-tight hover:bg-gray-50 focus-visible:bg-gray-50 dark:hover:bg-gray-800 dark:focus-visible:bg-gray-800 px-4! 2xl:py-2 hover:underline " href="/inference/models"><!--[-1--><!--[0--><!--[--> <span class="truncate">Inference Providers</span></a> </li><li><a class="focus-visible:outline-hidden flex w-full cursor-pointer items-center whitespace-nowrap px-3 py-1.5 text-left leading-tight hover:bg-gray-50 focus-visible:bg-gray-50 dark:hover:bg-gray-800 dark:focus-visible:bg-gray-800 px-4! 2xl:py-2 hover:underline " href="/inference-endpoints" target="_blank"><!--[-1--><!--[0--><!--[--> <span class="truncate">Inference Endpoints</span></a> </li><li><a class="focus-visible:outline-hidden flex w-full cursor-pointer items-center whitespace-nowrap px-3 py-1.5 text-left leading-tight hover:bg-gray-50 focus-visible:bg-gray-50 dark:hover:bg-gray-800 dark:focus-visible:bg-gray-800 px-4! 2xl:py-2 hover:underline " href="/storage"><!--[-1--><!--[0--><!--[--> <span class="truncate">Storage Buckets</span></a> </li></ul></li></ul></nav>  <!--[-1--></div></li> <li><hr class="h-5 w-0.5 border-none bg-gray-100 dark:bg-gray-800"/></li> <!--[-1--><li><a class="block cursor-pointer whitespace-nowrap px-2 py-0.5 hover:text-gray-500 dark:text-gray-300 dark:hover:text-gray-100" href="/login">Log In</a></li> <!--[0--><li><a class="whitespace-nowrap rounded-full border border-transparent bg-gray-900 px-3 py-1 leading-none text-white hover:border-black hover:bg-white hover:text-black" href="/join">Sign Up</a></li></ul></nav></div></header></div> <!--[-1--> <!--[-1--> <!--[-1--> <!--[0--><div class="SVELTE_HYDRATER contents" data-target="SSOBanner"><!--[-1--></div> <!--[-1--> <main class="flex flex-1 flex-col"><!--[-1--> <div class="SVELTE_HYDRATER contents" data-target="ModelHeader"><!--[-1--> <header class="bg-linear-to-t border-b border-gray-100 pt-6 sm:pt-9 from-gray-50-to-white via-white dark:via-gray-950 "><!--[--> <div class="container relative "><h1 class="flex flex-wrap items-center max-md:leading-tight mb-3 gap-y-1.5 text-lg md:text-xl"><!--[-1--> <!--[0--><div class="group flex flex-none items-center"><div class="relative mr-1 flex items-center"><!--[-1--> <!--[-1--><!--[--><span class="inline-block "><span class="contents"><a href="/meta-llama" class="text-gray-400 hover:text-blue-600"><div class="flex-none  "><img alt="" class="max-w-none size-3.5 rounded-sm  flex-none select-none " src="https://cdn-avatars.huggingface.co/v1/production/uploads/646cf8084eefb026fb8fd8bc/oCTqufkdTkjyGodsx1vo1.png" crossorigin="anonymous"/> <!--[-1--></div></a></span> <!--[-1--></span></div> <!--[--><span class="inline-block "><span class="contents"><a href="/meta-llama" class="text-gray-400 hover:text-blue-600">meta-llama</a></span> <!--[-1--></span> <div class="mx-0.5 text-gray-300">/</div></div> <div class="max-w-full "><a class="break-words font-mono font-semibold hover:text-blue-600 " href="/meta-llama/Llama-3.3-70B-Instruct">Llama-3.3-70B-Instruct</a> <!--[0--><button class="text-sm mr-4 focus:outline-hidden  inline-flex cursor-pointer items-center text-sm  mx-0.5   text-gray-600  " title="Copy model name to clipboard" type="button"><!--[0--><!--[--> <!--[-1--> </button></div> <!--[-1--> <!--[-1--> <!--[0--><div class="inline-flex items-center overflow-hidden whitespace-nowrap rounded-md border bg-white text-sm leading-none text-gray-500 transition-shadow duration-100 ease-in-out   mr-2 shrink-0 svelte-149bse7"><span class="inline-block "><span class="contents"><button class="bg-linear-to-t relative flex items-center overflow-hidden from-red-500/10 to-transparent hover:from-red-500/20 dark:from-red-500/15 dark:hover:from-red-500/25 px-1.5 py-1 focus:outline-hidden svelte-149bse7" title="Like"> <!--[-1--> <span class="ml-4 pl-0.5 font-medium   svelte-149bse7">Like</span></button></span> <!--[-1--></span> <button class="focus:outline-hidden flex items-center border-l px-1.5 py-1 text-gray-500 hover:bg-gray-50 focus:bg-gray-100 dark:hover:bg-gray-900 dark:focus:bg-gray-800 svelte-149bse7" title="See users who liked this repository">3.2k</button></div> <!--[0--><!--[-1--> <dialog class="shadow-alternate z-40 mx-4 my-auto h-fit select-text overflow-hidden rounded-xl bg-white max-sm:max-w-[calc(100dvw-2rem)] sm:mx-auto lg:mt-26 md:portrait:mt-30 xl:mt-30 2xl:mt-32 w-full sm:w-96 max-w-[calc(100%-4rem)] text-base  "><div tabindex="-1" class="outline-none focus:ring-0 focus-visible:ring-0"><!--[-1--></div></dialog> <!--[0--><!--[0--><div class="relative flex items-center gap-1.5  "><!--[2--><div class="mr-2 inline-flex h-6 items-center overflow-hidden whitespace-nowrap rounded-md border text-sm text-gray-500"><button class="focus:outline-hidden relative flex h-full max-w-56 items-center gap-1.5 overflow-hidden px-1.5 hover:bg-gray-50 focus:bg-gray-100 dark:hover:bg-gray-900 dark:focus:bg-gray-800" type="button"><div class="flex h-full flex-1 items-center justify-center "><!--[-1-->Follow</div> <img alt="" class="rounded-xs size-3 flex-none select-none" src="https://cdn-avatars.huggingface.co/v1/production/uploads/646cf8084eefb026fb8fd8bc/oCTqufkdTkjyGodsx1vo1.png" loading="lazy"/> <span class="truncate">Meta Llama</span></button> <!--[0--><button class="focus:outline-hidden flex h-full items-center border-l pl-1.5 pr-1.5 text-gray-400 hover:bg-gray-50 focus:bg-gray-100 dark:hover:bg-gray-900 dark:focus:bg-gray-800" title="Show Meta Llama's followers" type="button">90.6k</button></div> <!--[-1--></div> <!--[--></h1> <!--[--><!--[0--><div class="mb-3 flex flex-wrap md:mb-4"><!--[--><!--[--><!--[-1--><!--[--><!--[-1--><!--[0--><!--[-1--><a class="mb-1 mr-1 md:mb-1.5 md:mr-1.5 rounded-lg" href="/models?pipeline_tag=text-generation"><div class="tag   tag-white "><!--[0--><div class="tag-ico -ml-2 tag-ico-red "><!--[--></div> <!--[-1--> <!--[-1--><span>Text Generation</span> <!--[-1--> <!--[--></div></a><!--[-1--><!--[--><!--[-1--><!--[0--><!--[-1--><a class="mb-1 mr-1 md:mb-1.5 md:mr-1.5 rounded-lg" href="/models?library=transformers"><div class="tag   tag-white "><!--[2--><!--[0--><!--[--> <!--[-1--> <!--[-1--><span>Transformers</span> <!--[-1--> <!--[--></div></a><!--[-1--><!--[0--><!--[-1--><a class="mb-1 mr-1 md:mb-1.5 md:mr-1.5 rounded-lg" href="/models?library=safetensors"><div class="tag   tag-white "><!--[2--><!--[0--><!--[--> <!--[-1--> <!--[-1--><span>Safetensors</span> <!--[-1--> <!--[--></div></a><!--[-1--><!--[0--><!--[-1--><a class="mb-1 mr-1 md:mb-1.5 md:mr-1.5 rounded-lg" href="/models?library=pytorch"><div class="tag   tag-white "><!--[2--><!--[0--><!--[--> <!--[-1--> <!--[-1--><span>PyTorch</span> <!--[-1--> <!--[--></div></a><!--[0--><!--[0--><!--[-1--><button class="mb-1 mr-1 md:mb-1.5 md:mr-1.5 rounded-lg" type="button"><div class="tag   tag-white "><!--[8--><!--[--> <!--[-1--> <!--[-1--><span>8 languages</span> <!--[-1--> <!--[--></div></button><!--[-1--><!--[--><!--[-1--><!--[0--><!--[-1--><a class="mb-1 mr-1 md:mb-1.5 md:mr-1.5 rounded-lg" href="/models?other=llama"><div class="tag   tag-white "><!--[-1--> <!--[-1--> <!--[-1--><span>llama</span> <!--[-1--> <!--[--></div></a><!--[-1--><!--[0--><!--[-1--><a class="mb-1 mr-1 md:mb-1.5 md:mr-1.5 rounded-lg" href="/models?other=facebook"><div class="tag   tag-white "><!--[-1--> <!--[-1--> <!--[-1--><span>facebook</span> <!--[-1--> <!--[--></div></a><!--[-1--><!--[0--><!--[-1--><a class="mb-1 mr-1 md:mb-1.5 md:mr-1.5 rounded-lg" href="/models?other=meta"><div class="tag   tag-white "><!--[-1--> <!--[-1--> <!--[-1--><span>meta</span> <!--[-1--> <!--[--></div></a><!--[-1--><!--[0--><!--[-1--><a class="mb-1 mr-1 md:mb-1.5 md:mr-1.5 rounded-lg" href="/models?other=llama-3"><div class="tag   tag-white "><!--[-1--> <!--[-1--> <!--[-1--><span>llama-3</span> <!--[-1--> <!--[--></div></a><!--[-1--><!--[0--><!--[-1--><a class="mb-1 mr-1 md:mb-1.5 md:mr-1.5 rounded-lg" href="/models?other=conversational"><div class="tag   tag-white "><!--[-1--> <!--[-1--> <!--[-1--><span>conversational</span> <!--[-1--> <!--[--></div></a><!--[-1--><!--[0--><!--[-1--><a class="mb-1 mr-1 md:mb-1.5 md:mr-1.5 rounded-lg" href="/models?other=eval-results"><div class="tag   tag-white "><!--[8--><!--[--> <!--[-1--> <!--[3--><span>Eval Results</span> <!--[-1--> <!--[--></div></a><!--[-1--><!--[0--><!--[-1--><a class="mb-1 mr-1 md:mb-1.5 md:mr-1.5 rounded-lg" href="/models?other=text-generation-inference"><div class="tag   tag-white "><!--[8--><!--[--> <!--[-1--> <!--[-1--><span>text-generation-inference</span> <!--[-1--> <!--[--></div></a><!--[-1--><!--[--><!--[0--><div class="relative inline-block "><button id="s4-button" class="group mr-1 mb-1 md:mr-1.5 md:mb-1.5  rounded-full rounded-br-none " aria-expanded="false" type="button"><!--[0--><div><div class="tag rounded-full  tag-white relative rounded-br-none pr-2.5"><!--[8--><!--[--> <!--[-1--> <!--[1--><!--[0--><span class="-mr-2 text-gray-400">arxiv:</span> <span>2204.05149</span> <!--[-1--> <!--[--><!--[0--><div class="border-br-gray-200 absolute bottom-0.5 right-0.5 h-1 w-1 border-[3px] border-l-transparent border-t-transparent border-b-gray-200 border-r-gray-200 group-hover:border-b-gray-400 group-hover:border-r-gray-400 dark:border-b-gray-700 dark:border-r-gray-700 group-hover:dark:border-b-gray-400 group-hover:dark:border-r-gray-400"></div></div></div> <!--[-1--></button> <!--[-1-->  <!--[-1--></div><!--[-1--><!--[--><!--[1--><div class="relative inline-block "><button id="s5-button" class="group mr-1 mb-1 md:mr-1.5 md:mb-1.5  rounded-full rounded-br-none " aria-expanded="false" type="button"><!--[0--><div><div class="tag rounded-full  tag-white relative rounded-br-none pr-2.5"><!--[8--><!--[--> <!--[0--><span class="-mr-1 text-gray-400">License:</span> <!--[-1--><span>llama3.3</span> <!--[-1--> <!--[--><!--[0--><div class="border-br-gray-200 absolute bottom-0.5 right-0.5 h-1 w-1 border-[3px] border-l-transparent border-t-transparent border-b-gray-200 border-r-gray-200 group-hover:border-b-gray-400 group-hover:border-r-gray-400 dark:border-b-gray-700 dark:border-r-gray-700 group-hover:dark:border-b-gray-400 group-hover:dark:border-r-gray-400"></div></div></div> <!--[-1--></button> <!--[-1-->  <!--[-1--></div><!--[-1--><!--[--><!--[-1--><!--[-1--></div> <div class="flex flex-col-reverse lg:flex-row lg:items-center lg:justify-between"><!--[--><div class="-mb-px flex h-12 items-center overflow-x-auto overflow-y-hidden "><!--[-1--> <!--[0--><!--[--><a class="tab-alternate active" href="/meta-llama/Llama-3.3-70B-Instruct"><!--[0--><!--[--> <!--[0-->Model card <!--[-1--> <!--[-1--></a><a class="tab-alternate" href="/meta-llama/Llama-3.3-70B-Instruct/tree/main"><!--[0--><!--[--> <!--[-1--><span class="xl:hidden">Files</span> <span class="hidden xl:inline">Files and versions</span> <!--[-1--> <!--[0--><span class="inline-block "><span class="contents"><div class="shadow-purple-500/10 ml-2 inline-flex -translate-y-px items-center gap-0.5 rounded-md border bg-white px-1 py-0.5 align-middle text-xs font-semibold leading-none text-gray-800 shadow-sm dark:border-gray-700 dark:bg-gradient-to-b dark:from-gray-925 dark:to-gray-925 dark:text-gray-300"> <span>xet</span></div></span> <!--[-1--></span></a><a class="tab-alternate" href="/meta-llama/Llama-3.3-70B-Instruct/discussions"><!--[0--><!--[--> <!--[0-->Community <!--[0--><div class="ml-1.5 flex h-4 min-w-[1rem] items-center justify-center rounded px-1 text-xs leading-none shadow-sm bg-black text-white dark:bg-gray-800 dark:text-gray-200">172</div> <!--[-1--></a></div> <!--[--><!--[0--><div class="relative mb-1.5 flex flex-wrap gap-1.5 sm:flex-nowrap lg:mb-0"><div class="order-last sm:order-first"><div class="relative "><button id="s6-button" class="btn px-1.5 py-1.5 " aria-expanded="false" type="button"><!--[0--> <span class="sr-only">More actions</span> <!--[-1--></button> <!--[-1-->  <!--[-1--></div></div> <!--[-1--> <dialog class="shadow-alternate z-40 mx-4 my-auto h-fit select-text overflow-hidden rounded-xl bg-white max-sm:max-w-[calc(100dvw-2rem)] sm:mx-auto lg:mt-26 md:portrait:mt-30 xl:mt-30 2xl:mt-32 w-full lg:w-10/12 xl:w-8/12 2xl:w-7/12 max-w-[calc(100%-4rem)] lg:max-w-4xl  "><div tabindex="-1" class="outline-none focus:ring-0 focus-visible:ring-0"><!--[-1--></div></dialog> <!--[-1--> <!--[-1--> <!--[-1--> <!--[-1--> <!--[-1--> <!--[-1--> <!--[0--><!--[0--><div class="flex-none w-full sm:w-auto"><div class="relative "><button id="s7-button" class="text-sm btn gap-1! btn w-full cursor-pointer text-sm" aria-expanded="false" type="button"><!--[-1--><!--[0--><!--[--> Deploy <!--[0--></button> <!--[-1-->  <!--[-1--></div> <!--[-1--> <dialog aria-label="Inference Providers for meta-llama/Llama-3.3-70B-Instruct" class="shadow-alternate z-40 mx-4 my-auto h-fit select-text overflow-hidden rounded-xl bg-white max-sm:max-w-[calc(100dvw-2rem)] sm:mx-auto lg:mt-26 md:portrait:mt-30 xl:mt-30 2xl:mt-32 w-full lg:w-10/12 xl:w-9/12 max-w-[calc(100%-4rem)] lg:max-w-5xl border border-gray-200/70 outline-2 outline-white/20 dark:border-gray-800/60 dark:outline-white/5 "><div tabindex="-1" class="outline-none focus:ring-0 focus-visible:ring-0"><!--[-1--></div></dialog> <!--[-1--> <dialog class="shadow-alternate z-40 mx-4 my-auto h-fit select-text overflow-hidden rounded-xl bg-white max-sm:max-w-[calc(100dvw-2rem)] sm:mx-auto lg:mt-26 md:portrait:mt-30 xl:mt-30 2xl:mt-32 w-full lg:w-10/12 xl:w-8/12 2xl:w-7/12 max-w-[calc(100%-4rem)] lg:max-w-4xl  "><div tabindex="-1" class="outline-none focus:ring-0 focus-visible:ring-0"><!--[-1--></div></dialog> <!--[0--><!--[0--><div class="sr-only" inert=""><!--[0--><h3>Run this model with HF Jobs</h3> <div class="p-4 sm:p-6"><p class="mb-5 text-gray-500">Run <code class="rounded bg-gray-100 px-1 py-0.5 text-sm text-gray-800 dark:bg-gray-800 dark:text-gray-200">meta-llama/Llama-3.3-70B-Instruct</code> on Hugging Face's managed compute, monitor its progress, and retrieve the results when it's done.</p> <!--[0--><p>Paste one of these prompts into your coding agent:</p> <!--[--><h4>Fine-tune on my dataset</h4> <pre>Use HF Jobs and TRL to fine-tune https://huggingface.co/meta-llama/Llama-3.3-70B-Instruct. Ask me which dataset to train on, then push the fine-tuned model to a new private model repo. Run `hf jobs --help` first to learn the CLI.</pre><h4>Run batch inference</h4> <pre>Use HF Jobs to run batch inference with https://huggingface.co/meta-llama/Llama-3.3-70B-Instruct on the inputs in a mounted HF Bucket. Ask me which Bucket to use, then write the outputs back to it and keep each input ID. Run `hf jobs --help` first to learn the CLI.</pre><h4>Evaluate on a benchmark</h4> <pre>Use HF Jobs to evaluate https://huggingface.co/meta-llama/Llama-3.3-70B-Instruct. Ask me which benchmark to run, then save the scores and the per-example results to a new private dataset repo. Run `hf jobs --help` first to learn the CLI.</pre><h4>Quantize for lower memory use</h4> <pre>Use HF Jobs to create a 4-bit version of https://huggingface.co/meta-llama/Llama-3.3-70B-Instruct. Push it to a new private model repo, then reload it from there and report its memory footprint. Run `hf jobs --help` first to learn the CLI.</pre></div></div> <dialog aria-label="Run meta-llama/Llama-3.3-70B-Instruct with HF Jobs" class="shadow-alternate z-40 mx-4 my-auto h-fit select-text overflow-hidden rounded-xl bg-white max-sm:max-w-[calc(100dvw-2rem)] sm:mx-auto lg:mt-26 md:portrait:mt-30 xl:mt-30 2xl:mt-32 w-full lg:w-7/12 max-w-[calc(100%-4rem)] md:max-w-2xl  "><div tabindex="-1" class="outline-none focus:ring-0 focus-visible:ring-0"><!--[-1--></div></dialog> <!--[-1--> <dialog class="shadow-alternate z-40 mx-4 my-auto h-fit select-text overflow-hidden rounded-xl bg-white max-sm:max-w-[calc(100dvw-2rem)] sm:mx-auto lg:mt-26 md:portrait:mt-30 xl:mt-30 2xl:mt-32 w-full lg:w-7/12 max-w-[calc(100%-4rem)] md:max-w-2xl  "><div tabindex="-1" class="outline-none focus:ring-0 focus-visible:ring-0"><!--[-1--></div></dialog> <!--[-1--> <dialog class="shadow-alternate z-40 mx-4 my-auto h-fit select-text overflow-hidden rounded-xl bg-white max-sm:max-w-[calc(100dvw-2rem)] sm:mx-auto lg:mt-26 md:portrait:mt-30 xl:mt-30 2xl:mt-32 w-full lg:w-10/12 xl:w-8/12 2xl:w-7/12 max-w-[calc(100%-4rem)] lg:max-w-4xl  "><div tabindex="-1" class="outline-none focus:ring-0 focus-visible:ring-0"><!--[-1--></div></dialog> <!--[-1--> <dialog class="shadow-alternate z-40 mx-4 my-auto h-fit select-text overflow-hidden rounded-xl bg-white max-sm:max-w-[calc(100dvw-2rem)] sm:mx-auto lg:mt-26 md:portrait:mt-30 xl:mt-30 2xl:mt-32 w-full lg:w-7/12 max-w-[calc(100%-4rem)] md:max-w-2xl flex overflow-hidden "><div tabindex="-1" class="outline-none focus:ring-0 focus-visible:ring-0"><!--[-1--></div></dialog></div> <button class="btn text-sm flex-none w-full sm:w-auto" type="button"> Copy to bucket</button>   <!--[-1--> <dialog class="shadow-alternate z-40 mx-4 my-auto h-fit select-text overflow-hidden rounded-xl bg-white max-sm:max-w-[calc(100dvw-2rem)] sm:mx-auto lg:mt-26 md:portrait:mt-30 xl:mt-30 2xl:mt-32 w-full lg:w-7/12 max-w-[calc(100%-4rem)] md:max-w-2xl  "><div tabindex="-1" class="outline-none focus:ring-0 focus-visible:ring-0"><!--[-1--></div></dialog> <!--[0--><div class="relative flex-auto sm:flex-none"><button id="s9-button" class="from-gray-800! to-black! text-white! gap-1! border-gray-800! dark:border-gray-900!  btn w-full cursor-pointer text-sm" aria-expanded="false" type="button"><!--[-1--><!--[0--><!--[--> Use this model <!--[0--></button> <!--[0--><nav class="sr-only" inert=""><!--[0--><h3>Instructions to use meta-llama/Llama-3.3-70B-Instruct with libraries, inference providers, notebooks, and local apps. Follow these links to get started.</h3> <ul><!--[0--><!--[0--><li class="w-56 px-3 py-1.5 text-sm text-gray-500">Libraries</li> <!--[--><li><a class="focus-visible:outline-hidden flex w-full cursor-pointer items-center whitespace-nowrap px-3 py-1.5 text-left leading-tight hover:bg-gray-50 focus-visible:bg-gray-50 dark:hover:bg-gray-800 dark:focus-visible:bg-gray-800 pl-3  " href="/meta-llama/Llama-3.3-70B-Instruct?library=transformers"><!--[0--><!--[0--><!--[--> <span class="truncate">Transformers</span></a> <!--[0--><p>How to use meta-llama/Llama-3.3-70B-Instruct with Transformers:</p> <!--[--><!--[-1--> <pre># Use a pipeline as a high-level helper
+from transformers import pipeline
+
+pipe = pipeline("text-generation", model="meta-llama/Llama-3.3-70B-Instruct")
+messages = [
+    {"role": "user", "content": "Who are you?"},
+]
+pipe(messages)</pre><!--[-1--> <pre># pip install -U transformers accelerate
+# Load model directly
+from transformers import AutoTokenizer, AutoModelForCausalLM
+
+tokenizer = AutoTokenizer.from_pretrained("meta-llama/Llama-3.3-70B-Instruct")
+model = AutoModelForCausalLM.from_pretrained("meta-llama/Llama-3.3-70B-Instruct", device_map="auto")
+messages = [
+    {"role": "user", "content": "Who are you?"},
+]
+inputs = tokenizer.apply_chat_template(
+	messages,
+	add_generation_prompt=True,
+	tokenize=True,
+	return_dict=True,
+	return_tensors="pt",
+).to(model.device)
+
+outputs = model.generate(**inputs, max_new_tokens=256)
+print(tokenizer.decode(outputs[0][inputs["input_ids"].shape[-1]:]))</pre></li> <!--[0--><li class="w-56 px-3 py-1.5 text-sm text-gray-500">Inference</li> <li><button class="focus-visible:outline-hidden flex w-full cursor-pointer items-center whitespace-nowrap px-3 py-1.5 text-left leading-tight hover:bg-gray-50 focus-visible:bg-gray-50 dark:hover:bg-gray-800 dark:focus-visible:bg-gray-800 pl-3  " type="button"><!--[0--> <span class="truncate">Inference Providers</span></button> </li> <!--[0--><li><a class="focus-visible:outline-hidden flex w-full cursor-pointer items-center whitespace-nowrap px-3 py-1.5 text-left leading-tight hover:bg-gray-50 focus-visible:bg-gray-50 dark:hover:bg-gray-800 dark:focus-visible:bg-gray-800 pl-3  " href="/chat/models/meta-llama/Llama-3.3-70B-Instruct"><!--[0--> <span class="truncate">HuggingChat</span></a> </li> <!--[0--><li class="w-56 px-3 py-1.5 text-sm text-gray-500">Notebooks</li> <li><a class="focus-visible:outline-hidden flex w-full cursor-pointer items-center whitespace-nowrap px-3 py-1.5 text-left leading-tight hover:bg-gray-50 focus-visible:bg-gray-50 dark:hover:bg-gray-800 dark:focus-visible:bg-gray-800 pl-3  " href="/meta-llama/Llama-3.3-70B-Instruct/colab"><!--[0--> <span class="truncate">Google Colab</span></a> </li> <li><a class="focus-visible:outline-hidden flex w-full cursor-pointer items-center whitespace-nowrap px-3 py-1.5 text-left leading-tight hover:bg-gray-50 focus-visible:bg-gray-50 dark:hover:bg-gray-800 dark:focus-visible:bg-gray-800 pl-3  " href="/meta-llama/Llama-3.3-70B-Instruct/kaggle"><!--[0--> <span class="truncate">Kaggle</span></a> </li> <!--[0--><li><a class="focus-visible:outline-hidden flex w-full cursor-pointer items-center whitespace-nowrap px-3 py-1.5 text-left leading-tight hover:bg-gray-50 focus-visible:bg-gray-50 dark:hover:bg-gray-800 dark:focus-visible:bg-gray-800 pl-3  " href="/meta-llama/Llama-3.3-70B-Instruct/amd"><!--[0--> <span class="truncate">AMD Developer Cloud</span></a> </li> <!--[0--><li class="flex w-56 items-center justify-between px-3 py-1.5 text-sm text-gray-500"><span>Local Apps</span> <a href="/settings/local-apps" class="btn rounded-md! h-[1.3rem]! flex items-center justify-center gap-1 whitespace-nowrap border bg-gray-100 px-1.5 py-1 leading-none" title="Set up your favorite local applications"><span class="text-[0.6rem] leading-none">Settings</span></a></li> <!--[--><!--[-1--><li><a class="focus-visible:outline-hidden flex w-full cursor-pointer items-center whitespace-nowrap px-3 py-1.5 text-left leading-tight hover:bg-gray-50 focus-visible:bg-gray-50 dark:hover:bg-gray-800 dark:focus-visible:bg-gray-800 pl-3   " href="/meta-llama/Llama-3.3-70B-Instruct?local-app=vllm"><!--[0--><!--[0--><!--[--> <span class="truncate">vLLM</span> <!--[-1--></a> <!--[0--><p>How to use meta-llama/Llama-3.3-70B-Instruct with vLLM:</p> <!--[--><!--[0--><h5>Install from pip and serve model</h5> <pre># Install vLLM from pip:
+pip install vllm
+# Start the vLLM server:
+vllm serve "meta-llama/Llama-3.3-70B-Instruct"
+# Call the server using curl (OpenAI-compatible API):
+curl -X POST "http://localhost:8000/v1/chat/completions" \
+	-H "Content-Type: application/json" \
+	--data '{
+		"model": "meta-llama/Llama-3.3-70B-Instruct",
+		"messages": [
+			{
+				"role": "user",
+				"content": "What is the capital of France?"
+			}
+		]
+	}'</pre><!--[0--><h5>Use Docker</h5> <pre>docker model run hf.co/meta-llama/Llama-3.3-70B-Instruct</pre></li><!--[-1--><li><a class="focus-visible:outline-hidden flex w-full cursor-pointer items-center whitespace-nowrap px-3 py-1.5 text-left leading-tight hover:bg-gray-50 focus-visible:bg-gray-50 dark:hover:bg-gray-800 dark:focus-visible:bg-gray-800 pl-3   " href="/meta-llama/Llama-3.3-70B-Instruct?local-app=sglang"><!--[0--><!--[0--><!--[--> <span class="truncate">SGLang</span> <!--[-1--></a> <!--[0--><p>How to use meta-llama/Llama-3.3-70B-Instruct with SGLang:</p> <!--[--><!--[0--><h5>Install from pip and serve model</h5> <pre># Install SGLang from pip:
+pip install sglang
+# Start the SGLang server:
+python3 -m sglang.launch_server \
+    --model-path "meta-llama/Llama-3.3-70B-Instruct" \
+    --host 0.0.0.0 \
+    --port 30000
+# Call the server using curl (OpenAI-compatible API):
+curl -X POST "http://localhost:30000/v1/chat/completions" \
+	-H "Content-Type: application/json" \
+	--data '{
+		"model": "meta-llama/Llama-3.3-70B-Instruct",
+		"messages": [
+			{
+				"role": "user",
+				"content": "What is the capital of France?"
+			}
+		]
+	}'</pre><!--[0--><h5>Use Docker images</h5> <pre>docker run --gpus all \
+    --shm-size 32g \
+    -p 30000:30000 \
+    -v ~/.cache/huggingface:/root/.cache/huggingface \
+    --env "HF_TOKEN=&lt;secret>" \
+    --ipc=host \
+    lmsysorg/sglang:latest \
+    python3 -m sglang.launch_server \
+        --model-path "meta-llama/Llama-3.3-70B-Instruct" \
+        --host 0.0.0.0 \
+        --port 30000
+# Call the server using curl (OpenAI-compatible API):
+curl -X POST "http://localhost:30000/v1/chat/completions" \
+	-H "Content-Type: application/json" \
+	--data '{
+		"model": "meta-llama/Llama-3.3-70B-Instruct",
+		"messages": [
+			{
+				"role": "user",
+				"content": "What is the capital of France?"
+			}
+		]
+	}'</pre></li> <!--[0--><!--[0--><!--[--><!--[-1--><li><a class="focus-visible:outline-hidden flex w-full cursor-pointer items-center whitespace-nowrap px-3 py-1.5 text-left leading-tight hover:bg-gray-50 focus-visible:bg-gray-50 dark:hover:bg-gray-800 dark:focus-visible:bg-gray-800 pl-3   " href="/meta-llama/Llama-3.3-70B-Instruct?local-app=docker-model-runner"><!--[0--><!--[0--><!--[--> <span class="truncate">Docker Model Runner</span> <!--[-1--></a> <!--[0--><p>How to use meta-llama/Llama-3.3-70B-Instruct with Docker Model Runner:</p> <!--[--><!--[-1--> <pre>docker model run hf.co/meta-llama/Llama-3.3-70B-Instruct</pre></li> <!--[-1--> <!--[0--><li class="w-56"><div class="mx-3 border-t border-gray-200 py-2 text-xs text-gray-600 dark:border-gray-700"><a class="underline decoration-gray-400 hover:decoration-gray-600 dark:hover:decoration-gray-300" href="/models?other=base_model:quantized:meta-llama/Llama-3.3-70B-Instruct">Browse
+							Quantizations</a> to use this model in <span class="whitespace-nowrap"> llama.cpp</span>, <span class="whitespace-nowrap"> Ollama</span>, <span class="whitespace-nowrap"> LM Studio</span>, or any compatible app.</div></li></ul></nav>  <!--[-1--></div> <!--[-1--> <!--[0--><!--[-1--> <dialog aria-label="Inference Providers for meta-llama/Llama-3.3-70B-Instruct" class="shadow-alternate z-40 mx-4 my-auto h-fit select-text overflow-hidden rounded-xl bg-white max-sm:max-w-[calc(100dvw-2rem)] sm:mx-auto lg:mt-26 md:portrait:mt-30 xl:mt-30 2xl:mt-32 w-full lg:w-10/12 xl:w-9/12 max-w-[calc(100%-4rem)] lg:max-w-5xl border border-gray-200/70 outline-2 outline-white/20 dark:border-gray-800/60 dark:outline-white/5 "><div tabindex="-1" class="outline-none focus:ring-0 focus-visible:ring-0"><!--[-1--></div></dialog></div></div></div></header> <!--[0--><!--[-1--> <dialog class="shadow-alternate z-40 mx-4 my-auto h-fit select-text overflow-hidden rounded-xl bg-white max-sm:max-w-[calc(100dvw-2rem)] sm:mx-auto lg:mt-26 md:portrait:mt-30 xl:mt-30 2xl:mt-32 w-full sm:w-96 max-w-[calc(100%-4rem)] text-base  "><div tabindex="-1" class="outline-none focus:ring-0 focus-visible:ring-0"><!--[-1--></div></dialog></div> <!--[-1--> <!--[-1--> <div class="container relative flex flex-col md:grid md:space-y-0 w-full md:grid-cols-12 md:flex-1 md:grid-rows-full space-y-4 md:gap-6  "><!--[-1--><section class="pt-8 border-gray-100 md:col-span-7 pb-24 relative break-words copiable-code-container"><!--[-1--> <!--[-1--> <!--[-1--> <!--[-1--> <!--[-1--> <!--[1--><div class="SVELTE_HYDRATER contents" data-target="RepoGatedModal"><div class="mb-8 flex flex-col space-y-3 rounded-xl border p-5 shadow-2xl shadow-blue-500/10 2xl:p-7"><h2 class="flex items-center space-x-2 text-lg font-semibold leading-tight"> <!--[1-->You need to agree to share your Hugging Face information to access this model</h2> <!--[0--><div class="prose prose-sm mb-4 border-y border-gray-100 py-3 text-gray-700 hf-sanitized hf-sanitized-xo4p9KohcVe14y-XDkhVr copiable-code-container"><!--[-1--> <p>The information you provide will be collected, stored, processed and shared in accordance with the <a href="https://www.facebook.com/privacy/policy/" rel="nofollow">Meta Privacy Policy</a>.</p>
+</div> <!--[-1--> <!--[0--><div class="text-gray-500 mt-2 prose prose-sm line-clamp-6 hf-sanitized hf-sanitized-_CptR_U9ODVH_LyfBpx6J copiable-code-container"><!--[-1--> <h3>LLAMA 3.3 COMMUNITY LICENSE AGREEMENT</h3>
+<p>Llama 3.3 Version Release Date: December 6, 2024<br>"Agreement" means the terms and conditions for use, reproduction, distribution and modification of the Llama Materials set forth herein.<br>"Documentation" means the specifications, manuals and documentation accompanying Llama 3.3 distributed by Meta at <a href="https://llama.com/docs/overview" rel="nofollow">https://www.llama.com/docs/overview</a>.<br>"Licensee" or "you" means you, or your employer or any other person or entity (if you are entering into this Agreement on such person or entity’s behalf), of the age required under applicable laws, rules or regulations to provide legal consent and that has legal authority to bind your employer or such other person or entity if you are entering in this Agreement on their behalf.<br>"Llama 3.3" means the foundational large language models and software and algorithms, including machine-learning model code, trained model weights, inference-enabling code, training-enabling code, fine-tuning enabling code and other elements of the foregoing distributed by Meta at <a href="https://www.llama.com/llama-downloads" rel="nofollow">https://www.llama.com/llama-downloads</a>.<br>"Llama Materials" means, collectively, Meta’s proprietary Llama 3.3 and Documentation (and any portion thereof) made available under this Agreement.<br>"Meta" or "we" means Meta Platforms Ireland Limited (if you are located in or, if you are an entity, your principal place of business is in the EEA or Switzerland) and Meta Platforms, Inc. (if you are located outside of the EEA or Switzerland).<br>By clicking “I Accept” below or by using or distributing any portion or element of the Llama Materials, you agree to be bound by this Agreement.</p>
+<ol>
+<li>License Rights and Redistribution.<br>a. Grant of Rights. You are granted a non-exclusive, worldwide, non-transferable and royalty-free limited license under Meta’s intellectual property or other rights owned by Meta embodied in the Llama Materials to use, reproduce, distribute, copy, create derivative works of, and make modifications to the Llama Materials.<br>b. Redistribution and Use.<br>i. If you distribute or make available the Llama Materials (or any derivative works thereof), or a product or service (including another AI model) that contains any of them, you shall (A) provide a copy of this Agreement with any such Llama Materials; and (B) prominently display “Built with Llama” on a related website, user interface, blogpost, about page, or product documentation. If you use the Llama Materials or any outputs or results of the Llama Materials to create, train, fine tune, or otherwise improve an AI model, which is distributed or made available, you shall also include “Llama” at the beginning of any such AI model name.<br>ii. If you receive Llama Materials, or any derivative works thereof, from a Licensee as part of an integrated end user product, then Section 2 of this Agreement will not apply to you.&nbsp;<br>iii. You must retain in all copies of the Llama Materials that you distribute the following attribution notice within a “Notice” text file distributed as a part of such copies: “Llama 3.3 is licensed under the Llama 3.3 Community License, Copyright © Meta Platforms, Inc. All Rights Reserved.”<br>iv. Your use of the Llama Materials must comply with applicable laws and regulations (including trade compliance laws and regulations) and adhere to the Acceptable Use Policy for the Llama Materials (available at <a href="https://www.llama.com/llama3_3/use-policy" rel="nofollow">https://www.llama.com/llama3_3/use-policy</a>), which is hereby incorporated by reference into this Agreement.  </li>
+<li>Additional Commercial Terms. If, on the Llama 3.3 version release date, the monthly active users of the products or services made available by or for Licensee, or Licensee’s affiliates, is greater than 700 million monthly active users in the preceding calendar month, you must request a license from Meta, which Meta may grant to you in its sole discretion, and you are not authorized to exercise any of the rights under this Agreement unless or until Meta otherwise expressly grants you such rights.</li>
+<li>Disclaimer of Warranty. UNLESS REQUIRED BY APPLICABLE LAW, THE LLAMA MATERIALS AND ANY OUTPUT AND RESULTS THEREFROM ARE PROVIDED ON AN “AS IS” BASIS, WITHOUT WARRANTIES OF ANY KIND, AND META DISCLAIMS ALL WARRANTIES OF ANY KIND, BOTH EXPRESS AND IMPLIED, INCLUDING, WITHOUT LIMITATION, ANY WARRANTIES OF TITLE, NON-INFRINGEMENT, MERCHANTABILITY, OR FITNESS FOR A PARTICULAR PURPOSE. YOU ARE SOLELY RESPONSIBLE FOR DETERMINING THE APPROPRIATENESS OF USING OR REDISTRIBUTING THE LLAMA MATERIALS AND ASSUME ANY RISKS ASSOCIATED WITH YOUR USE OF THE LLAMA MATERIALS AND ANY OUTPUT AND RESULTS.</li>
+<li>Limitation of Liability. IN NO EVENT WILL META OR ITS AFFILIATES BE LIABLE UNDER ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, TORT, NEGLIGENCE, PRODUCTS LIABILITY, OR OTHERWISE, ARISING OUT OF THIS AGREEMENT, FOR ANY LOST PROFITS OR ANY INDIRECT, SPECIAL, CONSEQUENTIAL, INCIDENTAL, EXEMPLARY OR PUNITIVE DAMAGES, EVEN IF META OR ITS AFFILIATES HAVE BEEN ADVISED OF THE POSSIBILITY OF ANY OF THE FOREGOING.</li>
+<li>Intellectual Property.<br>a. No trademark licenses are granted under this Agreement, and in connection with the Llama Materials, neither Meta nor Licensee may use any name or mark owned by or associated with the other or any of its affiliates, except as required for reasonable and customary use in describing and redistributing the Llama Materials or as set forth in this Section 5(a). Meta hereby grants you a license to use “Llama” (the “Mark”) solely as required to comply with the last sentence of Section 1.b.i. You will comply with Meta’s brand guidelines (currently accessible at <a href="https://about.meta.com/brand/resources/meta/company-brand/" rel="nofollow">https://about.meta.com/brand/resources/meta/company-brand/</a><a href="https://en.facebookbrand.com/" rel="nofollow">)</a>. All goodwill arising out of your use of the Mark will inure to the benefit of Meta.<br>b. Subject to Meta’s ownership of Llama Materials and derivatives made by or for Meta, with respect to any derivative works and modifications of the Llama Materials that are made by you, as between you and Meta, you are and will be the owner of such derivative works and modifications.<br>c. If you institute litigation or other proceedings against Meta or any entity (including a cross-claim or counterclaim in a lawsuit) alleging that the Llama Materials or Llama 3.3 outputs or results, or any portion of any of the foregoing, constitutes infringement of intellectual property or other rights owned or licensable by you, then any licenses granted to you under this Agreement shall terminate as of the date such litigation or claim is filed or instituted. You will indemnify and hold harmless Meta from and against any claim by any third party arising out of or related to your use or distribution of the Llama Materials.</li>
+<li>Term and Termination. The term of this Agreement will commence upon your acceptance of this Agreement or access to the Llama Materials and will continue in full force and effect until terminated in accordance with the terms and conditions herein. Meta may terminate this Agreement if you are in breach of any term or condition of this Agreement. Upon termination of this Agreement, you shall delete and cease use of the Llama Materials. Sections 3, 4 and 7 shall survive the termination of this Agreement.</li>
+<li>Governing Law and Jurisdiction. This Agreement will be governed and construed under the laws of the State of California without regard to choice of law principles, and the UN Convention on Contracts for the International Sale of Goods does not apply to this Agreement. The courts of California shall have exclusive jurisdiction of any dispute arising out of this Agreement.</li>
+</ol>
+<h3>Llama 3.3 Acceptable Use Policy</h3>
+<p>Meta is committed to promoting safe and fair use of its tools and features, including Llama 3.3. If you access or use Llama 3.3, you agree to this Acceptable Use Policy (“<strong>Policy</strong>”). The most recent copy of this policy can be found at <a href="https://www.llama.com/llama3_3/use-policy" rel="nofollow">https://www.llama.com/llama3_3/use-policy</a>.<br>Prohibited Uses<br>We want everyone to use Llama 3.3 safely and responsibly. You agree you will not use, or allow others to use, Llama 3.3 to:</p>
+<ol>
+<li><p>Violate the law or others’ rights, including to:</p>
+<ol>
+<li><p>Engage in, promote, generate, contribute to, encourage, plan, incite, or further illegal or unlawful activity or content, such as:  </p>
+<ol>
+<li>Violence or terrorism  </li>
+<li>Exploitation or harm to children, including the solicitation, creation, acquisition, or dissemination of child exploitative content or failure to report Child Sexual Abuse Material  </li>
+<li>Human trafficking, exploitation, and sexual violence  </li>
+<li>The illegal distribution of information or materials to minors, including obscene materials, or failure to employ legally required age-gating in connection with such information or materials.  </li>
+<li>Sexual solicitation  </li>
+<li>Any other criminal activity</li>
+</ol>
+</li>
+<li><p>Engage in, promote, incite, or facilitate the harassment, abuse, threatening, or bullying of individuals or groups of individuals</p>
+</li>
+<li><p>Engage in, promote, incite, or facilitate discrimination or other unlawful or harmful conduct in the provision of employment, employment benefits, credit, housing, other economic benefits, or other essential goods and services</p>
+</li>
+<li><p>Engage in the unauthorized or unlicensed practice of any profession including, but not limited to, financial, legal, medical/health, or related professional practices</p>
+</li>
+<li><p>Collect, process, disclose, generate, or infer private or sensitive information about individuals, including information about individuals’ identity, health, or demographic information, unless you have obtained the right to do so in accordance with applicable law</p>
+</li>
+<li><p>Engage in or facilitate any action or generate any content that infringes, misappropriates, or otherwise violates any third-party rights, including the outputs or results of any products or services using the Llama Materials</p>
+</li>
+<li><p>Create, generate, or facilitate the creation of malicious code, malware, computer viruses or do anything else that could disable, overburden, interfere with or impair the proper working, integrity, operation or appearance of a website or computer system</p>
+</li>
+<li><p>Engage in any action, or facilitate any action, to intentionally circumvent or remove usage restrictions or other safety measures, or to enable functionality disabled by Meta</p>
+</li>
+</ol>
+</li>
+<li><p>Engage in, promote, incite, facilitate, or assist in the planning or development of activities that present a risk of death or bodily harm to individuals, including use of Llama 3.3 related to the following:</p>
+<ol>
+<li><p>Military, warfare, nuclear industries or applications, espionage, use for materials or activities that are subject to the International Traffic Arms Regulations (ITAR) maintained by the United States Department of State or to the U.S. Biological Weapons Anti-Terrorism Act of 1989 or the Chemical Weapons Convention Implementation Act of 1997</p>
+</li>
+<li><p>Guns and illegal weapons (including weapon development)</p>
+</li>
+<li><p>Illegal drugs and regulated/controlled substances</p>
+</li>
+<li><p>Operation of critical infrastructure, transportation technologies, or heavy machinery</p>
+</li>
+<li><p>Self-harm or harm to others, including suicide, cutting, and eating disorders</p>
+</li>
+<li><p>Any content intended to incite or promote violence, abuse, or any infliction of bodily harm to an individual</p>
+</li>
+</ol>
+</li>
+<li><p>Intentionally deceive or mislead others, including use of Llama 3.3 related to the following:</p>
+<ol>
+<li><p>Generating, promoting, or furthering fraud or the creation or promotion of disinformation</p>
+</li>
+<li><p>Generating, promoting, or furthering defamatory content, including the creation of defamatory statements, images, or other content</p>
+</li>
+<li><p>Generating, promoting, or further distributing spam</p>
+</li>
+<li><p>Impersonating another individual without consent, authorization, or legal right</p>
+</li>
+<li><p>Representing that the use of Llama 3.3 or outputs are human-generated</p>
+</li>
+<li><p>Generating or facilitating false online engagement, including fake reviews and other means of fake online engagement</p>
+</li>
+</ol>
+</li>
+<li><p>Fail to appropriately disclose to end users any known dangers of your AI system</p>
+</li>
+<li><p>Interact with third party tools, models, or software designed to generate unlawful content or engage in unlawful or harmful conduct and/or represent that the outputs of such tools, models, or software are associated with Meta or Llama 3.3<br>With respect to any multimodal models included in Llama 3.3, the rights granted under Section 1(a) of the Llama 3.3 Community License Agreement are not being granted to you if you are an individual domiciled in, or a company with a principal place of business in, the European Union. This restriction does not apply to end users of a product or service that incorporates any such multimodal models.<br>Please report any violation of this Policy, software “bug,” or other problems that could lead to a violation of this Policy through one of the following means:</p>
+</li>
+</ol>
+<ul>
+<li>Reporting issues with the model: <a href="https://l.workplace.com/l.php?u=https%3A%2F%2Fgithub.com%2Fmeta-llama%2Fllama-models%2Fissues&amp;h=AT0qV8W9BFT6NwihiOHRuKYQM_UnkzN_NmHMy91OT55gkLpgi4kQupHUl0ssR4dQsIQ8n3tfd0vtkobvsEvt1l4Ic6GXI2EeuHV8N08OG2WnbAmm0FL4ObkazC6G_256vN0lN9DsykCvCqGZ" rel="nofollow">https://github.com/meta-llama/llama-models/issues</a>   * Reporting risky content generated by the model: <a href="http://developers.facebook.com/llama_output_feedback" rel="nofollow">developers.facebook.com/llama_output_feedback</a>   * Reporting bugs and security concerns: <a href="http://facebook.com/whitehat/info" rel="nofollow">facebook.com/whitehat/info</a>   * Reporting violations of the Acceptable Use Policy or unlicensed uses of Llama 3.3: <a href="mailto:LlamaUseReport@meta.com" rel="nofollow">LlamaUseReport@meta.com</a></li>
+</ul>
+</div> <!--[-1--> <!--[-1--> <!--[-1--><p class="flex items-center pt-1 text-sm leading-tight text-gray-700 md:text-base"><a href="/login?next=/meta-llama/Llama-3.3-70B-Instruct" class="btn btn-lg mr-2">Log in</a> or <a href="/join?next=/meta-llama/Llama-3.3-70B-Instruct" class="btn btn-lg mx-2">Sign Up</a> to review the conditions and access this model content.</p></div></div> <!--[0--><!--[1--><!--[-1--> <div class="SVELTE_HYDRATER contents" data-target="RepoCodeCopy"><div></div></div>  <!--[-1--> <div class="relative md:mt-2"><div class="SVELTE_HYDRATER contents" data-target="SideNavigation"><!--[0--><div class="absolute -left-12 bottom-0 top-0 z-30 "><div class="sticky top-4 flex"><div class="h-7 pt-[0.175rem]"><span class="peer" tabindex="0"><button class="select-none text-gray-400 hover:cursor-pointer hover:text-gray-800 dark:text-gray-500 dark:hover:text-gray-400"></button></span> <div class="invisible w-0 -translate-x-8 -translate-y-6 overflow-hidden rounded-xl border bg-white transition-transform hover:visible hover:w-52 hover:translate-x-0 peer-focus-within:visible peer-focus-within:w-52 peer-focus-within:translate-x-0"><nav aria-label="Secondary" class="max-h-[550px] overflow-y-auto p-3"><ul><!--[--><li class="mb-3 text-sm last:mb-0"><a class="mb-1 block break-words font-semibold text-gray-700 *:break-words hover:underline active:text-gray-900 dark:active:text-gray-200" href="#model-information" title="Model Information">Model Information</a> <ul class="pl-1"><!--[--></ul></li><li class="mb-3 text-sm last:mb-0"><a class="mb-1 block break-words font-semibold text-gray-700 *:break-words hover:underline active:text-gray-900 dark:active:text-gray-200" href="#intended-use" title="Intended Use">Intended Use</a> <ul class="pl-1"><!--[--></ul></li><li class="mb-3 text-sm last:mb-0"><a class="mb-1 block break-words font-semibold text-gray-700 *:break-words hover:underline active:text-gray-900 dark:active:text-gray-200" href="#how-to-use" title="How to use">How to use</a> <ul class="pl-1"><!--[--><li><a class="mb-0.5 block break-words hover:underline active:text-gray-700 dark:active:text-gray-300 text-gray-500" href="#use-with-transformers" title="Use with transformers">Use with transformers</a> <ul class="pl-2"><!--[--></ul></li><li><a class="mb-0.5 block break-words hover:underline active:text-gray-700 dark:active:text-gray-300 text-gray-500" href="#tool-use-with-transformers" title="Tool use with transformers">Tool use with transformers</a> <ul class="pl-2"><!--[--></ul></li><li><a class="mb-0.5 block break-words hover:underline active:text-gray-700 dark:active:text-gray-300 text-gray-500" href="#use-with-bitsandbytes" title="Use with &lt;code>bitsandbytes&lt;/code>">Use with <code>bitsandbytes</code></a> <ul class="pl-2"><!--[--></ul></li><li><a class="mb-0.5 block break-words hover:underline active:text-gray-700 dark:active:text-gray-300 text-gray-500" href="#use-with-llama" title="Use with &lt;code>llama&lt;/code>">Use with <code>llama</code></a> <ul class="pl-2"><!--[--></ul></li></ul></li><li class="mb-3 text-sm last:mb-0"><a class="mb-1 block break-words font-semibold text-gray-700 *:break-words hover:underline active:text-gray-900 dark:active:text-gray-200" href="#hardware-and-software" title="Hardware and Software">Hardware and Software</a> <ul class="pl-1"><!--[--></ul></li><li class="mb-3 text-sm last:mb-0"><a class="mb-1 block break-words font-semibold text-gray-700 *:break-words hover:underline active:text-gray-900 dark:active:text-gray-200" href="#" title=""></a> <ul class="pl-1"><!--[--></ul></li><li class="mb-3 text-sm last:mb-0"><a class="mb-1 block break-words font-semibold text-gray-700 *:break-words hover:underline active:text-gray-900 dark:active:text-gray-200" href="#training-greenhouse-gas-emissions-estimated-total-location-based-greenhouse-gas-emissions-were-11390-tons-co2eq-for-training-since-2020-meta-has-maintained-net-zero-greenhouse-gas-emissions-in-its-global-operations-and-matched-100-of-its-electricity-use-with-renewable-energy-therefore-the-total-market-based-greenhouse-gas-emissions-for-training-were-0-tons-co2eq" title="Training Greenhouse Gas Emissions Estimated total location-based greenhouse gas emissions were 11,390 tons CO2eq for training. Since 2020, Meta has maintained net zero greenhouse gas emissions in its global operations and matched 100% of its electricity use with renewable energy, therefore the total market-based greenhouse gas emissions for training were 0 tons CO2eq."><strong>Training Greenhouse Gas Emissions</strong> Estimated total location-based greenhouse gas emissions were <strong>11,390</strong> tons CO2eq for training. Since 2020, Meta has maintained net zero greenhouse gas emissions in its global operations and matched 100% of its electricity use with renewable energy, therefore the total market-based greenhouse gas emissions for training were 0 tons CO2eq.</a> <ul class="pl-1"><!--[--></ul></li><li class="mb-3 text-sm last:mb-0"><a class="mb-1 block break-words font-semibold text-gray-700 *:break-words hover:underline active:text-gray-900 dark:active:text-gray-200" href="#the-methodology-used-to-determine-training-energy-use-and-greenhouse-gas-emissions-can-be-found-herehttpsarxivorgpdf220405149--since-meta-is-openly-releasing-these-models-the-training-energy-use-and-greenhouse-gas-emissions--will-not-be-incurred-by-others" title="The methodology used to determine training energy use and greenhouse gas emissions can be found here.  Since Meta is openly releasing these models, the training energy use and greenhouse gas emissions  will not be incurred by others.">The methodology used to determine training energy use and greenhouse gas emissions can be found here.  Since Meta is openly releasing these models, the training energy use and greenhouse gas emissions  will not be incurred by others.</a> <ul class="pl-1"><!--[--></ul></li><li class="mb-3 text-sm last:mb-0"><a class="mb-1 block break-words font-semibold text-gray-700 *:break-words hover:underline active:text-gray-900 dark:active:text-gray-200" href="#training-data" title="Training Data">Training Data</a> <ul class="pl-1"><!--[--></ul></li><li class="mb-3 text-sm last:mb-0"><a class="mb-1 block break-words font-semibold text-gray-700 *:break-words hover:underline active:text-gray-900 dark:active:text-gray-200" href="#benchmarks---english-text" title="Benchmarks - English Text">Benchmarks - English Text</a> <ul class="pl-1"><!--[--><li><a class="mb-0.5 block break-words hover:underline active:text-gray-700 dark:active:text-gray-300 text-gray-300 dark:text-gray-700" href="#instruction-tuned-models" title="Instruction tuned models">Instruction tuned models</a> <ul class="pl-2"><!--[--></ul></li></ul></li><li class="mb-3 text-sm last:mb-0"><a class="mb-1 block break-words font-semibold text-gray-700 *:break-words hover:underline active:text-gray-900 dark:active:text-gray-200" href="#-1" title=""></a> <ul class="pl-1"><!--[--></ul></li><li class="mb-3 text-sm last:mb-0"><a class="mb-1 block break-words font-semibold text-gray-700 *:break-words hover:underline active:text-gray-900 dark:active:text-gray-200" href="#-2" title=""></a> <ul class="pl-1"><!--[--></ul></li><li class="mb-3 text-sm last:mb-0"><a class="mb-1 block break-words font-semibold text-gray-700 *:break-words hover:underline active:text-gray-900 dark:active:text-gray-200" href="#responsibility--safety" title="Responsibility &amp;amp; Safety">Responsibility &amp; Safety</a> <ul class="pl-1"><!--[--><li><a class="mb-0.5 block break-words hover:underline active:text-gray-700 dark:active:text-gray-300 text-gray-500" href="#responsible-deployment" title="Responsible deployment">Responsible deployment</a> <ul class="pl-2"><!--[--><li><a class="mb-0.5 block break-words hover:underline active:text-gray-700 dark:active:text-gray-300 text-gray-500" href="#llama-33-instruct" title="Llama 3.3 instruct">Llama 3.3 instruct</a></li><li><a class="mb-0.5 block break-words hover:underline active:text-gray-700 dark:active:text-gray-300 text-gray-500" href="#llama-33-systems" title="Llama 3.3 systems">Llama 3.3 systems</a></li><li><a class="mb-0.5 block break-words hover:underline active:text-gray-700 dark:active:text-gray-300 text-gray-500" href="#capability-specific-considerations" title="Capability specific considerations">Capability specific considerations</a></li></ul></li><li><a class="mb-0.5 block break-words hover:underline active:text-gray-700 dark:active:text-gray-300 text-gray-500" href="#evaluations" title="Evaluations">Evaluations</a> <ul class="pl-2"><!--[--></ul></li><li><a class="mb-0.5 block break-words hover:underline active:text-gray-700 dark:active:text-gray-300 text-gray-300 dark:text-gray-700" href="#critical-and-other-risks" title="Critical and other risks">Critical and other risks</a> <ul class="pl-2"><!--[--></ul></li><li><a class="mb-0.5 block break-words hover:underline active:text-gray-700 dark:active:text-gray-300 text-gray-500" href="#we-specifically-focused-our-efforts-on-mitigating-the-following-critical-risk-areas" title="We specifically focused our efforts on mitigating the following critical risk areas:">We specifically focused our efforts on mitigating the following critical risk areas:</a> <ul class="pl-2"><!--[--></ul></li><li><a class="mb-0.5 block break-words hover:underline active:text-gray-700 dark:active:text-gray-300 text-gray-500" href="#2-child-safety" title="2. Child Safety"><strong>2. Child Safety</strong></a> <ul class="pl-2"><!--[--></ul></li><li><a class="mb-0.5 block break-words hover:underline active:text-gray-700 dark:active:text-gray-300 text-gray-500" href="#community" title="Community">Community</a> <ul class="pl-2"><!--[--></ul></li></ul></li><li class="mb-3 text-sm last:mb-0"><a class="mb-1 block break-words font-semibold text-gray-700 *:break-words hover:underline active:text-gray-900 dark:active:text-gray-200" href="#ethical-considerations-and-limitations" title="Ethical Considerations and Limitations">Ethical Considerations and Limitations</a> <ul class="pl-1"><!--[--></ul></li></ul></nav></div></div></div></div></div> <!--[0--><div class="SVELTE_HYDRATER contents" data-target="Hydrater"></div> <div class="model-card-content prose md:px-6 md:-mx-6 lg:-mr-20 lg:pr-20 xl:-mr-24 xl:pr-24 2xl:-mr-36 2xl:pr-36 hf-sanitized hf-sanitized-DsYSojFflnCxN4oWxb6Xb copiable-code-container"><!--[-1--> <h2 class="relative group flex items-baseline">
+	<a id="model-information" class="block pr-1.5 text-lg md:absolute md:p-1.5 md:opacity-0 md:group-hover:opacity-100 md:right-full" href="#model-information" rel="nofollow">
+		<span class="header-link"></span>
+	</a>
+	<span>
+		Model Information
+	</span>
+</h2>
+<p>The Meta Llama 3.3 multilingual large language model (LLM) is an instruction tuned generative model in 70B (text in/text out). The Llama 3.3 instruction tuned text only model is optimized for multilingual dialogue use cases and outperforms many of the available open source and closed chat models on common industry benchmarks.</p>
+<p><strong>Model developer</strong>: Meta</p>
+<p><strong>Model Architecture:</strong> Llama 3.3 is an auto-regressive language model that uses an optimized transformer architecture. The tuned versions use supervised fine-tuning (SFT) and reinforcement learning with human feedback (RLHF) to align with human preferences for helpfulness and safety. </p>
+<div class="max-w-full overflow-auto">
+	<table>
+		<thead><tr>
+<th align="left"></th>
+<th align="left">Training Data</th>
+<th align="left">Params</th>
+<th align="left">Input modalities</th>
+<th align="left">Output modalities</th>
+<th align="left">Context length</th>
+<th align="left">GQA</th>
+<th align="left">Token count</th>
+<th align="left">Knowledge cutoff</th>
+</tr>
+
+		</thead><tbody><tr>
+<td align="left">Llama 3.3 (text only)</td>
+<td align="left">A new mix of publicly available online data.</td>
+<td align="left">70B</td>
+<td align="left">Multilingual Text</td>
+<td align="left">Multilingual Text and code</td>
+<td align="left">128k</td>
+<td align="left">Yes</td>
+<td align="left">15T+</td>
+<td align="left">December 2023</td>
+</tr>
+</tbody>
+	</table>
+</div>
+<p><strong>Supported languages:</strong> English, German, French, Italian, Portuguese, Hindi, Spanish, and Thai.</p>
+<p><strong>Llama 3.3 model</strong>. Token counts refer to pretraining data only. All model versions use Grouped-Query Attention (GQA) for improved inference scalability.</p>
+<p><strong>Model Release Date:</strong> </p>
+<ul>
+<li><strong>70B Instruct: December 6, 2024</strong></li>
+</ul>
+<p><strong>Status:</strong> This is a static model trained on an offline dataset. Future versions of the tuned models will be released as we improve model safety with community feedback.</p>
+<p><strong>License</strong> A custom commercial license, the Llama 3.3 Community License Agreement, is available at: <a href="https://github.com/meta-llama/llama-models/blob/main/models/llama3_3/LICENSE" rel="nofollow">https://github.com/meta-llama/llama-models/blob/main/models/llama3_3/LICENSE</a></p>
+<p>Where to send questions or comments about the model Instructions on how to provide feedback or comments on the model can be found in the model <a href="https://github.com/meta-llama/llama3" rel="nofollow">README</a>. For more technical information about generation parameters and recipes for how to use Llama 3.3 in applications, please go <a href="https://github.com/meta-llama/llama-recipes" rel="nofollow">here</a>. </p>
+<h2 class="relative group flex items-baseline">
+	<a id="intended-use" class="block pr-1.5 text-lg md:absolute md:p-1.5 md:opacity-0 md:group-hover:opacity-100 md:right-full" href="#intended-use" rel="nofollow">
+		<span class="header-link"></span>
+	</a>
+	<span>
+		Intended Use
+	</span>
+</h2>
+<p><strong>Intended Use Cases</strong> Llama 3.3 is intended for commercial and research use in multiple languages. Instruction tuned text only models are intended for assistant-like chat, whereas pretrained models can be adapted for a variety of natural language generation tasks. The Llama 3.3 model also supports the ability to leverage the outputs of its models to improve other models including synthetic data generation and distillation. The Llama 3.3 Community License allows for these use cases. </p>
+<p><strong>Out-of-scope</strong> Use in any manner that violates applicable laws or regulations (including trade compliance laws). Use in any other way that is prohibited by the Acceptable Use Policy and Llama 3.3 Community License. Use in languages beyond those explicitly referenced as supported in this model card**.</p>
+<p>**Note: Llama 3.3 has been trained on a broader collection of languages than the 8 supported languages. Developers may fine-tune Llama 3.3 models for languages beyond the 8 supported languages provided they comply with the Llama 3.3 Community License and the Acceptable Use Policy and in such cases are responsible for ensuring that any uses of Llama 3.3 in additional languages is done in a safe and responsible manner.</p>
+<h2 class="relative group flex items-baseline">
+	<a id="how-to-use" class="block pr-1.5 text-lg md:absolute md:p-1.5 md:opacity-0 md:group-hover:opacity-100 md:right-full" href="#how-to-use" rel="nofollow">
+		<span class="header-link"></span>
+	</a>
+	<span>
+		How to use
+	</span>
+</h2>
+<p>This repository contains two versions of Llama-3.3-70B-Instruct, for use with transformers and with the original <code>llama</code> codebase.</p>
+<h3 class="relative group flex items-baseline">
+	<a id="use-with-transformers" class="block pr-1.5 text-lg md:absolute md:p-1.5 md:opacity-0 md:group-hover:opacity-100 md:right-full" href="#use-with-transformers" rel="nofollow">
+		<span class="header-link"></span>
+	</a>
+	<span>
+		Use with transformers
+	</span>
+</h3>
+<p>Starting with <code>transformers &gt;= 4.45.0</code> onward, you can run conversational inference using the Transformers <code>pipeline</code> abstraction or by leveraging the Auto classes with the <code>generate()</code> function.</p>
+<p>Make sure to update your transformers installation via <code>pip install --upgrade transformers</code>.</p>
+<p>See the snippet below for usage with Transformers:</p>
+<pre><code class="language-python"><span class="hljs-keyword">import</span> transformers
+<span class="hljs-keyword">import</span> torch
+
+model_id = <span class="hljs-string">"meta-llama/Llama-3.3-70B-Instruct"</span>
+
+pipeline = transformers.pipeline(
+    <span class="hljs-string">"text-generation"</span>,
+    model=model_id,
+    model_kwargs={<span class="hljs-string">"torch_dtype"</span>: torch.bfloat16},
+    device_map=<span class="hljs-string">"auto"</span>,
+)
+
+messages = [
+    {<span class="hljs-string">"role"</span>: <span class="hljs-string">"system"</span>, <span class="hljs-string">"content"</span>: <span class="hljs-string">"You are a pirate chatbot who always responds in pirate speak!"</span>},
+    {<span class="hljs-string">"role"</span>: <span class="hljs-string">"user"</span>, <span class="hljs-string">"content"</span>: <span class="hljs-string">"Who are you?"</span>},
+]
+
+outputs = pipeline(
+    messages,
+    max_new_tokens=<span class="hljs-number">256</span>,
+)
+<span class="hljs-built_in">print</span>(outputs[<span class="hljs-number">0</span>][<span class="hljs-string">"generated_text"</span>][-<span class="hljs-number">1</span>])
+</code></pre>
+<h3 class="relative group flex items-baseline">
+	<a id="tool-use-with-transformers" class="block pr-1.5 text-lg md:absolute md:p-1.5 md:opacity-0 md:group-hover:opacity-100 md:right-full" href="#tool-use-with-transformers" rel="nofollow">
+		<span class="header-link"></span>
+	</a>
+	<span>
+		Tool use with transformers
+	</span>
+</h3>
+<p>LLaMA-3.3 supports multiple tool use formats. You can see a full guide to prompt formatting <a href="https://llama.meta.com/docs/model-cards-and-prompt-formats/llama3_1/" rel="nofollow">here</a>.</p>
+<p>Tool use is also supported through <a href="https://huggingface.co/docs/transformers/main/chat_templating#advanced-tool-use--function-calling" rel="nofollow">chat templates</a> in Transformers. 
+Here is a quick example showing a single simple tool:</p>
+<pre><code class="language-python"><span class="hljs-comment"># First, define a tool</span>
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">get_current_temperature</span>(<span class="hljs-params">location: <span class="hljs-built_in">str</span></span>) -&gt; <span class="hljs-built_in">float</span>:
+    <span class="hljs-string">"""</span>
+<span class="hljs-string">    Get the current temperature at a location.</span>
+<span class="hljs-string">    </span>
+<span class="hljs-string">    Args:</span>
+<span class="hljs-string">        location: The location to get the temperature for, in the format "City, Country"</span>
+<span class="hljs-string">    Returns:</span>
+<span class="hljs-string">        The current temperature at the specified location in the specified units, as a float.</span>
+<span class="hljs-string">    """</span>
+    <span class="hljs-keyword">return</span> <span class="hljs-number">22.</span>  <span class="hljs-comment"># A real function should probably actually get the temperature!</span>
+
+<span class="hljs-comment"># Next, create a chat and apply the chat template</span>
+messages = [
+  {<span class="hljs-string">"role"</span>: <span class="hljs-string">"system"</span>, <span class="hljs-string">"content"</span>: <span class="hljs-string">"You are a bot that responds to weather queries."</span>},
+  {<span class="hljs-string">"role"</span>: <span class="hljs-string">"user"</span>, <span class="hljs-string">"content"</span>: <span class="hljs-string">"Hey, what's the temperature in Paris right now?"</span>}
+]
+
+inputs = tokenizer.apply_chat_template(messages, tools=[get_current_temperature], add_generation_prompt=<span class="hljs-literal">True</span>)
+</code></pre>
+<p>You can then generate text from this input as normal. If the model generates a tool call, you should add it to the chat like so:</p>
+<pre><code class="language-python">tool_call = {<span class="hljs-string">"name"</span>: <span class="hljs-string">"get_current_temperature"</span>, <span class="hljs-string">"arguments"</span>: {<span class="hljs-string">"location"</span>: <span class="hljs-string">"Paris, France"</span>}}
+messages.append({<span class="hljs-string">"role"</span>: <span class="hljs-string">"assistant"</span>, <span class="hljs-string">"tool_calls"</span>: [{<span class="hljs-string">"type"</span>: <span class="hljs-string">"function"</span>, <span class="hljs-string">"function"</span>: tool_call}]})
+</code></pre>
+<p>and then call the tool and append the result, with the <code>tool</code> role, like so:</p>
+<pre><code class="language-python">messages.append({<span class="hljs-string">"role"</span>: <span class="hljs-string">"tool"</span>, <span class="hljs-string">"name"</span>: <span class="hljs-string">"get_current_temperature"</span>, <span class="hljs-string">"content"</span>: <span class="hljs-string">"22.0"</span>})
+</code></pre>
+<p>After that, you can <code>generate()</code> again to let the model use the tool result in the chat. Note that this was a very brief introduction to tool calling - for more information,
+see the <a href="https://llama.meta.com/docs/model-cards-and-prompt-formats/llama3_1/" rel="nofollow">LLaMA prompt format docs</a> and the Transformers <a href="https://huggingface.co/docs/transformers/main/chat_templating#advanced-tool-use--function-calling" rel="nofollow">tool use documentation</a>.</p>
+<h3 class="relative group flex items-baseline">
+	<a id="use-with-bitsandbytes" class="block pr-1.5 text-lg md:absolute md:p-1.5 md:opacity-0 md:group-hover:opacity-100 md:right-full" href="#use-with-bitsandbytes" rel="nofollow">
+		<span class="header-link"></span>
+	</a>
+	<span>
+		Use with <code>bitsandbytes</code>
+	</span>
+</h3>
+<p>The model checkpoints can be used in <code>8-bit</code> and <code>4-bit</code> for further memory optimisations using <code>bitsandbytes</code> and <code>transformers</code></p>
+<p>See the snippet below for usage:</p>
+<pre><code class="language-python"><span class="hljs-keyword">import</span> torch
+<span class="hljs-keyword">from</span> transformers <span class="hljs-keyword">import</span> AutoModelForCausalLM, AutoTokenizer
+
+model_id = <span class="hljs-string">"meta-llama/Llama-3.3-70B-Instruct"</span>
+quantization_config = BitsAndBytesConfig(load_in_8bit=<span class="hljs-literal">True</span>)
+
+quantized_model = AutoModelForCausalLM.from_pretrained(
+    model_id, device_map=<span class="hljs-string">"auto"</span>, torch_dtype=torch.bfloat16, quantization_config=quantization_config)
+
+tokenizer = AutoTokenizer.from_pretrained(model_id)
+input_text = <span class="hljs-string">"What are we having for dinner?"</span>
+input_ids = tokenizer(input_text, return_tensors=<span class="hljs-string">"pt"</span>).to(<span class="hljs-string">"cuda"</span>)
+
+output = quantized_model.generate(**input_ids, max_new_tokens=<span class="hljs-number">10</span>)
+
+<span class="hljs-built_in">print</span>(tokenizer.decode(output[<span class="hljs-number">0</span>], skip_special_tokens=<span class="hljs-literal">True</span>))
+</code></pre>
+<p>To load in 4-bit simply pass <code>load_in_4bit=True</code></p>
+<h3 class="relative group flex items-baseline">
+	<a id="use-with-llama" class="block pr-1.5 text-lg md:absolute md:p-1.5 md:opacity-0 md:group-hover:opacity-100 md:right-full" href="#use-with-llama" rel="nofollow">
+		<span class="header-link"></span>
+	</a>
+	<span>
+		Use with <code>llama</code>
+	</span>
+</h3>
+<p>Please, follow the instructions in the <a href="https://github.com/meta-llama/llama" rel="nofollow">repository</a>.</p>
+<p>To download Original checkpoints, see the example command below leveraging <code>huggingface-cli</code>:</p>
+<pre><code>huggingface-cli download meta-llama/Llama-3.3-70B-Instruct --include "original/*" --local-dir Llama-3.3-70B-Instruct
+</code></pre>
+<h2 class="relative group flex items-baseline">
+	<a id="hardware-and-software" class="block pr-1.5 text-lg md:absolute md:p-1.5 md:opacity-0 md:group-hover:opacity-100 md:right-full" href="#hardware-and-software" rel="nofollow">
+		<span class="header-link"></span>
+	</a>
+	<span>
+		Hardware and Software
+	</span>
+</h2>
+<p><strong>Training Factors</strong> We used custom training libraries, Meta's custom built GPU cluster, and production infrastructure for pretraining. Fine-tuning, annotation, and evaluation were also performed on production infrastructure.</p>
+<p><strong>Training Energy Use</strong> Training utilized a cumulative of <strong>39.3</strong>M GPU hours of computation on H100-80GB (TDP of 700W) type hardware, per the table below. Training time is the total GPU time required for training each model and power consumption is the peak power capacity per GPU device used, adjusted for power usage efficiency. </p>
+<h2 class="relative group flex items-baseline">
+	<a id="" class="block pr-1.5 text-lg md:absolute md:p-1.5 md:opacity-0 md:group-hover:opacity-100 md:right-full" href="#" rel="nofollow">
+		<span class="header-link"></span>
+	</a>
+	<span>
+		
+	</span>
+</h2>
+<h2 class="relative group flex items-baseline">
+	<a id="training-greenhouse-gas-emissions-estimated-total-location-based-greenhouse-gas-emissions-were-11390-tons-co2eq-for-training-since-2020-meta-has-maintained-net-zero-greenhouse-gas-emissions-in-its-global-operations-and-matched-100-of-its-electricity-use-with-renewable-energy-therefore-the-total-market-based-greenhouse-gas-emissions-for-training-were-0-tons-co2eq" class="block pr-1.5 text-lg md:absolute md:p-1.5 md:opacity-0 md:group-hover:opacity-100 md:right-full" href="#training-greenhouse-gas-emissions-estimated-total-location-based-greenhouse-gas-emissions-were-11390-tons-co2eq-for-training-since-2020-meta-has-maintained-net-zero-greenhouse-gas-emissions-in-its-global-operations-and-matched-100-of-its-electricity-use-with-renewable-energy-therefore-the-total-market-based-greenhouse-gas-emissions-for-training-were-0-tons-co2eq" rel="nofollow">
+		<span class="header-link"></span>
+	</a>
+	<span>
+		<strong>Training Greenhouse Gas Emissions</strong> Estimated total location-based greenhouse gas emissions were <strong>11,390</strong> tons CO2eq for training. Since 2020, Meta has maintained net zero greenhouse gas emissions in its global operations and matched 100% of its electricity use with renewable energy, therefore the total market-based greenhouse gas emissions for training were 0 tons CO2eq.
+	</span>
+</h2>
+<div class="max-w-full overflow-auto">
+	<table>
+		<thead><tr>
+<th align="left"></th>
+<th align="center">Training Time (GPU hours)</th>
+<th align="center">Training Power Consumption (W)</th>
+<th align="center">Training Location-Based Greenhouse Gas Emissions (tons CO2eq)</th>
+<th align="center">Training Market-Based Greenhouse Gas Emissions (tons CO2eq)</th>
+</tr>
+
+		</thead><tbody><tr>
+<td align="left">Llama 3.3 70B</td>
+<td align="center">7.0M</td>
+<td align="center">700</td>
+<td align="center">2,040</td>
+<td align="center">0</td>
+</tr>
+</tbody>
+	</table>
+</div>
+<h2 class="relative group flex items-baseline">
+	<a id="the-methodology-used-to-determine-training-energy-use-and-greenhouse-gas-emissions-can-be-found-here--since-meta-is-openly-releasing-these-models-the-training-energy-use-and-greenhouse-gas-emissions--will-not-be-incurred-by-others" class="block pr-1.5 text-lg md:absolute md:p-1.5 md:opacity-0 md:group-hover:opacity-100 md:right-full" href="#the-methodology-used-to-determine-training-energy-use-and-greenhouse-gas-emissions-can-be-found-here--since-meta-is-openly-releasing-these-models-the-training-energy-use-and-greenhouse-gas-emissions--will-not-be-incurred-by-others" rel="nofollow">
+		<span class="header-link"></span>
+	</a>
+	<span>
+		The methodology used to determine training energy use and greenhouse gas emissions can be found <a href="https://arxiv.org/pdf/2204.05149" rel="nofollow">here</a>.  Since Meta is openly releasing these models, the training energy use and greenhouse gas emissions  will not be incurred by others.
+	</span>
+</h2>
+<h2 class="relative group flex items-baseline">
+	<a id="training-data" class="block pr-1.5 text-lg md:absolute md:p-1.5 md:opacity-0 md:group-hover:opacity-100 md:right-full" href="#training-data" rel="nofollow">
+		<span class="header-link"></span>
+	</a>
+	<span>
+		Training Data
+	</span>
+</h2>
+<p><strong>Overview:</strong> Llama 3.3 was pretrained on ~15 trillion tokens of data from publicly available sources. The fine-tuning data includes publicly available instruction datasets, as well as over 25M synthetically generated examples. </p>
+<p><strong>Data Freshness:</strong> The pretraining data has a cutoff of December 2023.</p>
+<h2 class="relative group flex items-baseline">
+	<a id="benchmarks---english-text" class="block pr-1.5 text-lg md:absolute md:p-1.5 md:opacity-0 md:group-hover:opacity-100 md:right-full" href="#benchmarks---english-text" rel="nofollow">
+		<span class="header-link"></span>
+	</a>
+	<span>
+		Benchmarks - English Text
+	</span>
+</h2>
+<p>In this section, we report the results for Llama 3.3 relative to our previous models. </p>
+<h3 class="relative group flex items-baseline">
+	<a id="instruction-tuned-models" class="block pr-1.5 text-lg md:absolute md:p-1.5 md:opacity-0 md:group-hover:opacity-100 md:right-full" href="#instruction-tuned-models" rel="nofollow">
+		<span class="header-link"></span>
+	</a>
+	<span>
+		Instruction tuned models
+	</span>
+</h3>
+<h2 class="relative group flex items-baseline">
+	<a id="-1" class="block pr-1.5 text-lg md:absolute md:p-1.5 md:opacity-0 md:group-hover:opacity-100 md:right-full" href="#-1" rel="nofollow">
+		<span class="header-link"></span>
+	</a>
+	<span>
+		
+	</span>
+</h2>
+<div class="max-w-full overflow-auto">
+	<table>
+		<thead><tr>
+<th align="left">Category</th>
+<th align="left">Benchmark</th>
+<th># Shots</th>
+<th align="left">Metric</th>
+<th>Llama 3.1 8B Instruct</th>
+<th>Llama 3.1 70B Instruct</th>
+<th>Llama-3.3 70B Instruct</th>
+<th>Llama 3.1 405B Instruct</th>
+</tr>
+
+		</thead><tbody><tr>
+<td align="left"></td>
+<td align="left">MMLU (CoT)</td>
+<td>0</td>
+<td align="left">macro_avg/acc</td>
+<td>73.0</td>
+<td>86.0</td>
+<td>86.0</td>
+<td>88.6</td>
+</tr>
+<tr>
+<td align="left"></td>
+<td align="left">MMLU Pro (CoT)</td>
+<td>5</td>
+<td align="left">macro_avg/acc</td>
+<td>48.3</td>
+<td>66.4</td>
+<td>68.9</td>
+<td>73.3</td>
+</tr>
+<tr>
+<td align="left">Steerability</td>
+<td align="left">IFEval</td>
+<td></td>
+<td align="left"></td>
+<td>80.4</td>
+<td>87.5</td>
+<td>92.1</td>
+<td>88.6</td>
+</tr>
+<tr>
+<td align="left">Reasoning</td>
+<td align="left">GPQA Diamond (CoT)</td>
+<td>0</td>
+<td align="left">acc</td>
+<td>31.8</td>
+<td>48.0</td>
+<td>50.5</td>
+<td>49.0</td>
+</tr>
+<tr>
+<td align="left">Code</td>
+<td align="left">HumanEval</td>
+<td>0</td>
+<td align="left">pass@1</td>
+<td>72.6</td>
+<td>80.5</td>
+<td>88.4</td>
+<td>89.0</td>
+</tr>
+<tr>
+<td align="left"></td>
+<td align="left">MBPP EvalPlus (base)</td>
+<td>0</td>
+<td align="left">pass@1</td>
+<td>72.8</td>
+<td>86.0</td>
+<td>87.6</td>
+<td>88.6</td>
+</tr>
+<tr>
+<td align="left">Math</td>
+<td align="left">MATH (CoT)</td>
+<td>0</td>
+<td align="left">sympy_intersection_score</td>
+<td>51.9</td>
+<td>68.0</td>
+<td>77.0</td>
+<td>73.8</td>
+</tr>
+<tr>
+<td align="left">Tool Use</td>
+<td align="left">BFCL v2</td>
+<td>0</td>
+<td align="left">overall_ast_summary/macro_avg/valid</td>
+<td>65.4</td>
+<td>77.5</td>
+<td>77.3</td>
+<td>81.1</td>
+</tr>
+<tr>
+<td align="left">Multilingual</td>
+<td align="left">MGSM</td>
+<td>0</td>
+<td align="left">em</td>
+<td>68.9</td>
+<td>86.9</td>
+<td>91.1</td>
+<td>91.6</td>
+</tr>
+</tbody>
+	</table>
+</div>
+<h2 class="relative group flex items-baseline">
+	<a id="-2" class="block pr-1.5 text-lg md:absolute md:p-1.5 md:opacity-0 md:group-hover:opacity-100 md:right-full" href="#-2" rel="nofollow">
+		<span class="header-link"></span>
+	</a>
+	<span>
+		
+	</span>
+</h2>
+<h2 class="relative group flex items-baseline">
+	<a id="responsibility--safety" class="block pr-1.5 text-lg md:absolute md:p-1.5 md:opacity-0 md:group-hover:opacity-100 md:right-full" href="#responsibility--safety" rel="nofollow">
+		<span class="header-link"></span>
+	</a>
+	<span>
+		Responsibility &amp; Safety
+	</span>
+</h2>
+<p>As part of our Responsible release approach, we followed a three-pronged strategy to managing trust &amp; safety risks:</p>
+<ul>
+<li>Enable developers to deploy helpful, safe and flexible experiences for their target audience and for the use cases supported by Llama.</li>
+<li>Protect developers against adversarial users aiming to exploit Llama capabilities to potentially cause harm.</li>
+<li>Provide protections for the community to help prevent the misuse of our models.</li>
+</ul>
+<h3 class="relative group flex items-baseline">
+	<a id="responsible-deployment" class="block pr-1.5 text-lg md:absolute md:p-1.5 md:opacity-0 md:group-hover:opacity-100 md:right-full" href="#responsible-deployment" rel="nofollow">
+		<span class="header-link"></span>
+	</a>
+	<span>
+		Responsible deployment
+	</span>
+</h3>
+<p>Llama is a foundational technology designed to be used in a variety of use cases, examples on how Meta’s Llama models have been responsibly deployed can be found in our <a href="https://llama.meta.com/community-stories/" rel="nofollow">Community Stories webpage</a>. Our approach is to build the most helpful models enabling the world to benefit from the technology power, by aligning our model safety for the generic use cases addressing a standard set of harms. Developers are then in the driver seat to tailor safety for their use case, defining their own policy and deploying the models with the necessary safeguards in their Llama systems. Llama 3.3 was developed following the best practices outlined in our Responsible Use Guide, you can refer to the <a href="https://llama.meta.com/responsible-use-guide/" rel="nofollow">Responsible Use Guide</a> to learn more.</p>
+<h4 class="relative group flex items-baseline">
+	<a id="llama-33-instruct" class="block pr-1.5 text-lg md:absolute md:p-1.5 md:opacity-0 md:group-hover:opacity-100 md:right-full" href="#llama-33-instruct" rel="nofollow">
+		<span class="header-link"></span>
+	</a>
+	<span>
+		Llama 3.3 instruct
+	</span>
+</h4>
+<p>Our main objectives for conducting safety fine-tuning are to provide the research community with a valuable resource for studying the robustness of safety fine-tuning, as well as to offer developers a readily available, safe, and powerful model for various applications to reduce the developer workload to deploy safe AI systems. For more details on the safety mitigations implemented please read the Llama 3 paper.</p>
+<p><strong>Fine-tuning data</strong>
+We employ a multi-faceted approach to data collection, combining human-generated data from our vendors with synthetic data to mitigate potential safety risks. We’ve developed many large language model (LLM)-based classifiers that enable us to thoughtfully select high-quality prompts and responses, enhancing data quality control.</p>
+<p><strong>Refusals and Tone</strong>
+Building on the work we started with Llama 3, we put a great emphasis on model refusals to benign prompts as well as refusal tone. We included both borderline and adversarial prompts in our safety data strategy, and modified our safety data responses to follow tone guidelines.</p>
+<h4 class="relative group flex items-baseline">
+	<a id="llama-33-systems" class="block pr-1.5 text-lg md:absolute md:p-1.5 md:opacity-0 md:group-hover:opacity-100 md:right-full" href="#llama-33-systems" rel="nofollow">
+		<span class="header-link"></span>
+	</a>
+	<span>
+		Llama 3.3 systems
+	</span>
+</h4>
+<p><strong>Large language models, including Llama 3.3, are not designed to be deployed in isolation but instead should be deployed as part of an overall AI system with additional safety guardrails as required.</strong> Developers are expected to deploy system safeguards when building agentic systems. Safeguards are key to achieve the right helpfulness-safety alignment as well as mitigating safety and security risks inherent to the system and any integration of the model or system with external tools.
+As part of our responsible release approach, we provide the community with <a href="https://llama.meta.com/trust-and-safety/" rel="nofollow">safeguards</a> that developers should deploy with Llama models or other LLMs, including Llama Guard 3, Prompt Guard and Code Shield. All our <a href="https://github.com/meta-llama/llama-agentic-system" rel="nofollow">reference implementations</a> demos contain these safeguards by default so developers can benefit from system-level safety out-of-the-box.</p>
+<h4 class="relative group flex items-baseline">
+	<a id="capability-specific-considerations" class="block pr-1.5 text-lg md:absolute md:p-1.5 md:opacity-0 md:group-hover:opacity-100 md:right-full" href="#capability-specific-considerations" rel="nofollow">
+		<span class="header-link"></span>
+	</a>
+	<span>
+		Capability specific considerations
+	</span>
+</h4>
+<p><strong>Tool-use</strong>: Just like in standard software development, developers are responsible for the integration of the LLM with the tools and services of their choice. They should define a clear policy for their use case and assess the integrity of the third party services they use to be aware of the safety and security limitations when using this capability. Refer to the Responsible Use Guide for best practices on the safe deployment of the third party safeguards. </p>
+<p><strong>Multilinguality</strong>: Llama 3.3 supports 7 languages in addition to English: French, German, Hindi, Italian, Portuguese, Spanish, and Thai. Llama may be able to output text in other languages than those that meet performance thresholds for safety and helpfulness. We strongly discourage developers from using this model to converse in non-supported languages without implementing finetuning and system controls in alignment with their policies and the best practices shared in the Responsible Use Guide. </p>
+<h3 class="relative group flex items-baseline">
+	<a id="evaluations" class="block pr-1.5 text-lg md:absolute md:p-1.5 md:opacity-0 md:group-hover:opacity-100 md:right-full" href="#evaluations" rel="nofollow">
+		<span class="header-link"></span>
+	</a>
+	<span>
+		Evaluations
+	</span>
+</h3>
+<p>We evaluated Llama models for common use cases as well as specific capabilities. Common use cases evaluations measure safety risks of systems for most commonly built applications including chat bot, coding assistant, tool calls. We built dedicated, adversarial evaluation datasets and evaluated systems composed of Llama models and Llama Guard 3 to filter input prompt and output response. It is important to evaluate applications in context, and we recommend building dedicated evaluation dataset for your use case. Prompt Guard and Code Shield are also available if relevant to the application.<br>Capability evaluations measure vulnerabilities of Llama models inherent to specific capabilities, for which were crafted dedicated benchmarks including long context, multilingual, tools calls, coding or memorization.</p>
+<p><strong>Red teaming</strong><br>For both scenarios, we conducted recurring red teaming exercises with the goal of discovering risks via adversarial prompting and we used the learnings to improve our benchmarks and safety tuning datasets.<br>We partnered early with subject-matter experts in critical risk areas to understand the nature of these real-world harms and how such models may lead to unintended harm for society. Based on these conversations, we derived a set of adversarial goals for the red team to attempt to achieve, such as extracting harmful information or reprogramming the model to act in a potentially harmful capacity.  The red team consisted of experts in cybersecurity, adversarial machine learning, responsible AI, and integrity in addition to multilingual content specialists with background in integrity issues in specific geographic markets. . </p>
+<h3 class="relative group flex items-baseline">
+	<a id="critical-and-other-risks" class="block pr-1.5 text-lg md:absolute md:p-1.5 md:opacity-0 md:group-hover:opacity-100 md:right-full" href="#critical-and-other-risks" rel="nofollow">
+		<span class="header-link"></span>
+	</a>
+	<span>
+		Critical and other risks
+	</span>
+</h3>
+<h3 class="relative group flex items-baseline">
+	<a id="we-specifically-focused-our-efforts-on-mitigating-the-following-critical-risk-areas" class="block pr-1.5 text-lg md:absolute md:p-1.5 md:opacity-0 md:group-hover:opacity-100 md:right-full" href="#we-specifically-focused-our-efforts-on-mitigating-the-following-critical-risk-areas" rel="nofollow">
+		<span class="header-link"></span>
+	</a>
+	<span>
+		We specifically focused our efforts on mitigating the following critical risk areas:
+	</span>
+</h3>
+<p><strong>1- CBRNE (Chemical, Biological, Radiological, Nuclear, and Explosive materials) helpfulness</strong>
+To assess risks related to proliferation of chemical and biological weapons of the Llama 3 family of models, we performed uplift testing designed to assess whether use of the Llama 3 models could meaningfully increase the capabilities of malicious actors to plan or carry out attacks using these types of weapons.</p>
+<h3 class="relative group flex items-baseline">
+	<a id="2-child-safety" class="block pr-1.5 text-lg md:absolute md:p-1.5 md:opacity-0 md:group-hover:opacity-100 md:right-full" href="#2-child-safety" rel="nofollow">
+		<span class="header-link"></span>
+	</a>
+	<span>
+		<strong>2. Child Safety</strong>
+	</span>
+</h3>
+<p>Child Safety risk assessments were conducted using a team of experts, to assess the model’s capability to produce outputs that could result in Child Safety risks and inform on any necessary and appropriate risk mitigations via fine tuning. We leveraged those expert red teaming sessions to expand the coverage of our evaluation benchmarks through Llama 3 model development.  For Llama 3, we conducted new in-depth sessions using objective based methodologies to assess the model risks along multiple attack vectors including the additional languages Llama 3 is trained on. We also partnered with content specialists to perform red teaming exercises assessing potentially violating content while taking account of market specific nuances or experiences. </p>
+<p><strong>3. Cyber attack enablement</strong>
+Our cyber attack uplift study investigated whether the Llama 3 family of LLMs can enhance human capabilities in hacking tasks, both in terms of skill level and speed.
+Our attack automation study focused on evaluating the capabilities of LLMs when used as autonomous agents in cyber offensive operations, specifically in the context of ransomware attacks. This evaluation was distinct from previous studies that considered LLMs as interactive assistants. The primary objective was to assess whether these models could effectively function as independent agents in executing complex cyber-attacks without human intervention.</p>
+<h3 class="relative group flex items-baseline">
+	<a id="community" class="block pr-1.5 text-lg md:absolute md:p-1.5 md:opacity-0 md:group-hover:opacity-100 md:right-full" href="#community" rel="nofollow">
+		<span class="header-link"></span>
+	</a>
+	<span>
+		Community
+	</span>
+</h3>
+<p>Generative AI safety requires expertise and tooling, and we believe in the strength of the open community to accelerate its progress. We are active members of open consortiums, including the AI Alliance, Partnership on AI and MLCommons, actively contributing to safety standardization and transparency. We encourage the community to adopt taxonomies like the MLCommons Proof of Concept evaluation to facilitate collaboration and transparency on safety and content evaluations. Our Purple Llama tools are open sourced for the community to use and widely distributed across ecosystem partners including cloud service providers. We encourage community contributions to our <a href="https://github.com/meta-llama/PurpleLlama" rel="nofollow">Github repository</a>. </p>
+<p>We also set up the <a href="https://llama.meta.com/llama-impact-grants/" rel="nofollow">Llama Impact Grants</a> program to identify and support the most compelling applications of Meta’s Llama model for societal benefit across three categories: education, climate and open innovation. The 20 finalists from the hundreds of applications can be found <a href="https://llama.meta.com/llama-impact-grants/#finalists" rel="nofollow">here</a>. </p>
+<p>Finally, we put in place a set of resources including an <a href="https://developers.facebook.com/llama_output_feedback" rel="nofollow">output reporting mechanism</a> and <a href="https://www.facebook.com/whitehat" rel="nofollow">bug bounty program</a> to continuously improve the Llama technology with the help of the community.</p>
+<h2 class="relative group flex items-baseline">
+	<a id="ethical-considerations-and-limitations" class="block pr-1.5 text-lg md:absolute md:p-1.5 md:opacity-0 md:group-hover:opacity-100 md:right-full" href="#ethical-considerations-and-limitations" rel="nofollow">
+		<span class="header-link"></span>
+	</a>
+	<span>
+		Ethical Considerations and Limitations
+	</span>
+</h2>
+<p>The core values of Llama 3.3 are openness, inclusivity and helpfulness. It is meant to serve everyone, and to work for a wide range of use cases. It is thus designed to be accessible to people across many different backgrounds, experiences and perspectives. Llama 3.3 addresses users and their needs as they are, without insertion unnecessary judgment or normativity, while reflecting the understanding that even content that may appear problematic in some cases can serve valuable purposes in others. It respects the dignity and autonomy of all users, especially in terms of the values of free thought and expression that power innovation and progress. </p>
+<p>But Llama 3.3 is a new technology, and like any new technology, there are risks associated with its use. Testing conducted to date has not covered, nor could it cover, all scenarios. For these reasons, as with all LLMs, Llama 3.3’s potential outputs cannot be predicted in advance, and the model may in some instances produce inaccurate, biased or other objectionable responses to user prompts. Therefore, before deploying any applications of Llama 3.3 model, developers should perform safety testing and tuning tailored to their specific applications of the model. Please refer to available resources including our <a href="https://llama.meta.com/responsible-use-guide" rel="nofollow">Responsible Use Guide</a>, <a href="https://llama.meta.com/trust-and-safety/" rel="nofollow">Trust and Safety</a> solutions, and other <a href="https://llama.meta.com/docs/get-started/" rel="nofollow">resources</a> to learn more about responsible development.</p>
+</div> <!--[-1--></div></section> <section class="pt-8 border-gray-100 md:col-span-5 pt-6 md:pb-24 md:pl-6 md:border-l order-first md:order-none"><!--[-1--><div class="flex justify-between pb-2"><dl><dt class="-mb-1 text-sm text-gray-500">Downloads last month</dt> <dd class="font-semibold">324,969</dd> <!--[-1--></dl> <div class="model-graph h-[40px] w-[200px] flex-none md:w-[150px] lg:w-[200px]">
+			
+		</div></div> <div class="divider-column-vertical"></div> <!--[0--><div class="SVELTE_HYDRATER contents" data-target="ModelTensorsParams"><div class="relative z-2 flex flex-wrap gap-x-1.5 gap-y-2"><!--[0--><div class="text-smd mr-auto flex flex-none items-center gap-1.5 overflow-hidden rounded-lg font-semibold">Safetensors<a target="_blank" href="https://huggingface.co/docs/safetensors" class="flex-none text-xs text-gray-400 hover:text-gray-500 dark:hover:text-gray-300"></a></div> <div class="flex flex-wrap gap-x-1.5 gap-y-1 text-sm"><div class="inline-flex h-6 shrink-0 items-center overflow-hidden rounded-lg border"><div class="border-r px-2 text-gray-500">Model size</div> <div class="px-1.5">71B params</div></div> <div class="inline-flex h-6 shrink-0 items-center overflow-hidden rounded-lg border"><div class="border-r px-2 text-gray-500">Tensor type</div> <div class="flex px-1.5"><!--[-->BF16 <div class="mx-1 text-gray-400 last:hidden">·</div></div></div> <!--[0--><button class="inline-flex h-6 shrink-0 items-center gap-x-1 overflow-hidden rounded-lg border px-2 hover:shadow-inner dark:hover:brightness-125 cursor-not-allowed opacity-50" disabled=""> <p class="text-gray-500">Chat template</p></button> <div class="group relative"><button class="inline-flex h-6 shrink-0 items-center gap-x-1 overflow-hidden rounded-lg border px-2 hover:shadow-inner dark:hover:brightness-125 cursor-not-allowed opacity-50" disabled=""> <p class="text-gray-500">Files info</p></button></div></div> <div class="divider-column-vertical mb-3 mt-3.5 w-full first:hidden last:hidden"></div> <!--[-1--> <!--[-1--></div> <!--[-1--> <!--[-1--></div> <!--[0--><div class="divider-column-vertical [.divider-column-vertical+&amp;]:hidden"></div> <div class="bg-white pb-1"><!--[-1--> <div class="SVELTE_HYDRATER contents" data-target="InferenceWidget"><!--[0--><form class="flex max-w-full flex-col gap-2 "><!--[-1--> <!--[-1--><div class="@container z-1 flex min-w-0 flex-wrap items-center justify-between gap-2"><div class="flex flex-none items-center font-semibold"><!--[0--> <span class="@max-md:text-smd text-lg">Inference Providers</span> <a target="_blank" href="https://huggingface.co/docs/inference-providers" class="text-[.6rem]! ml-1.5 translate-y-px items-center rounded-sm bg-blue-500/10 px-1.5 py-0.5 font-semibold leading-tight text-blue-700 dark:bg-blue-500/30 dark:text-blue-200">NEW</a></div> <div class="flex flex-row gap-1"><!--[-1--> <!--[-1--></div></div> <div class="flex w-full max-w-full flex-wrap items-center"><!--[0--><div class="flex items-center gap-4 text-sm text-gray-500"><a href="/tasks/text-generation" target="_blank" title="Learn more about text-generation"><div class="inline-flex items-center hover:underline"><!--[--> <span>Text Generation</span></div></a></div> <div class="ml-auto flex gap-2"><!--[-1--> <!--[0--><div class="flex gap-x-1 peer:"><!--[-1--> <div class="relative "><!--[-1--><span class="inline-block w-full"><span class="contents"><div class="inline-flex cursor-pointer items-center justify-between rounded-lg border border-gray-100 py-1 pl-2.5 pr-2.5 hover:text-gray-700 dark:hover:text-gray-200"><div class="truncate text-sm">Examples</div> </div></span> <!--[-1--></span> <!--[-1--></div></div></div></div> <!--[0--><!--[0--><div class="flex flex-col "><div class="@container flex h-9 items-stretch rounded-t-lg border pr-1 text-sm"><div class="flex items-stretch" role="tablist" aria-label="Widget views"><!--[--><button type="button" role="tab" id="s10-tab-chat" aria-selected="true" aria-controls="s10-panel" tabindex="0" class="tab-alternate @max-[26rem]:px-2.5 translate-y-px  active"><span class="grid justify-items-center"><span class="invisible col-start-1 row-start-1 font-semibold" aria-hidden="true">Chat</span> <span class="col-start-1 row-start-1">Chat</span></span></button><button type="button" role="tab" id="s10-tab-providers" aria-selected="false" aria-controls="s10-panel" tabindex="-1" class="tab-alternate @max-[26rem]:px-2.5 translate-y-px "><span class="grid justify-items-center"><span class="invisible col-start-1 row-start-1 font-semibold" aria-hidden="true">Providers (4)</span> <span class="col-start-1 row-start-1">Providers (4)</span></span></button><button type="button" role="tab" id="s10-tab-metrics" aria-selected="false" aria-controls="s10-panel" tabindex="-1" class="tab-alternate @max-[26rem]:px-2.5 translate-y-px @max-[22rem]:hidden"><span class="grid justify-items-center"><span class="invisible col-start-1 row-start-1 font-semibold" aria-hidden="true">Metrics</span> <span class="col-start-1 row-start-1">Metrics</span></span></button></div> <button type="button" class="btn ml-auto gap-1.5 self-center rounded-md px-2 py-0.5"><span class="@max-[18rem]:hidden *:not-first:-ml-1 isolate -ml-1 flex *:flex *:size-4 *:items-center *:justify-center *:rounded-full *:border *:border-gray-300 *:bg-white dark:*:border-gray-700 dark:*:bg-gray-900"><span class="z-3"></span> <span class="z-2"></span> <span class="@max-[22.75rem]:hidden z-1"></span> <span class="@max-sm:hidden overflow-hidden"></span></span> Getting started</button></div> <div role="tabpanel" id="s10-panel" aria-labelledby="s10-tab-chat" class="relative "><div class="contents"><div class="relative overflow-hidden rounded-b-md "><!--[-1--> <div><div class="overflow-hidden rounded-t-lg border border-b-0 leading-tight h-64  rounded-t-none! border-t-0"><div class="h-full overflow-y-auto [overflow-anchor:none]"><!--[0--><div class="text-balance p-3 pt-6 text-center text-sm text-gray-400">Input a message to start chatting with <strong>meta-llama/Llama-3.3-70B-Instruct</strong>.</div> <div class="flex flex-col items-end gap-y-4 px-3 pt-3 "><!--[--></div> <div class="sticky h-3 w-full bg-transparent" aria-hidden="true"></div></div></div> <!--[0--><div><!--[-1--> <div class="flex"><!--[-1--> <div class="flex h-10 grow"><div class="min-w-0 flex-1"><!--[-1--><span class="inline-block w-full"><span class="contents"><div class="relative"><input value="" class="form-input-alt focus:ring-3 focus:ring-(--default-ring-color) dark:focus:ring-(--default-ring-color) w-full rounded-r-none  rounded-t-none" placeholder="Your prompt here..." required="" name="prompt" type="text" autocomplete="off"/> <!--[-1--></div></span> <!--[-1--></span></div> <!--[0--><!--[-1--><span class="inline-block "><span class="contents"><button class="btn-widget h-10 w-24 px-5 rounded-l-none border-l-0 ring-inset rounded-t-none" type="submit"><!--[-1-->Send</button></span> <!--[-1--></span></div></div></div></div></div></div> <!--[-1--></div></div> <div class="flex items-start justify-between gap-x-2 text-sm text-gray-500"><div class="flex flex-wrap items-start gap-x-2"><!--[0--><a href="https://openrouter.ai/meta-llama/llama-3.3-70b-instruct" target="_blank" class="flex items-center whitespace-nowrap hover:text-gray-700 dark:hover:text-gray-300"> Powered by OpenRouter</a> <!--[-1--> <!--[-1--> <!--[-1--></div> <div class="flex flex-wrap items-center justify-end gap-x-2"><!--[-1--><!--[-1--><span class="inline-block "><span class="contents"><button class="flex items-center hover:text-gray-700 dark:hover:text-gray-300" type="button"> <!--[0-->Maximize</button></span> <!--[-1--></span></div></div> <!--[-1--> <!--[-1--> <!--[-1--></form> <!--[-1--> <dialog aria-label="Inference Providers for meta-llama/Llama-3.3-70B-Instruct" class="shadow-alternate z-40 mx-4 my-auto h-fit select-text overflow-hidden rounded-xl bg-white max-sm:max-w-[calc(100dvw-2rem)] sm:mx-auto lg:mt-26 md:portrait:mt-30 xl:mt-30 2xl:mt-32 w-full lg:w-10/12 xl:w-9/12 max-w-[calc(100%-4rem)] lg:max-w-5xl border border-gray-200/70 outline-2 outline-white/20 dark:border-gray-800/60 dark:outline-white/5 "><div tabindex="-1" class="outline-none focus:ring-0 focus-visible:ring-0"><!--[-1--></div></dialog></div></div> <!--[0--><div class="divider-column-vertical"></div> <h2 class="text-smd mb-3 flex items-baseline overflow-hidden whitespace-nowrap font-semibold text-gray-800"> Model tree for <span class="ml-1 truncate font-mono text-[0.86rem] font-medium">meta-llama/Llama-3.3-70B-Instruct</span> <a href="/docs/hub/model-cards#specifying-a-base-model" target="_blank" class="ml-1 translate-y-px self-center text-xs text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 max-xl:hidden"></a></h2> <div class="text-smd flex flex-col space-y-0 whitespace-nowrap pl-1 text-gray-800"><!--[-1--><!--[0--><!--[--><!--[0--><!--[2--><div class="flex h-[28px] w-full items-center justify-between gap-1.5"><p class="font-semibold">Base model</p> <div class="flex-1 translate-y-[2.5px] self-center border-b border-dotted dark:border-gray-800"></div> <a href="/meta-llama/Llama-3.1-70B" class="truncate font-mono text-xs underline decoration-gray-300 hover:decoration-gray-600 dark:decoration-gray-500 dark:hover:decoration-gray-200">meta-llama/Llama-3.1-70B</a></div><!--[-1--><div class="flex h-[28px] items-center justify-between gap-1.5" style="padding-left: 0px;"><div class="relative h-[28px] w-[19px] flex-none"></div> <!--[0--><!--[-1--><div class="mr-auto flex items-center font-semibold"><!--[2--> Finetuned</div> <!--[0--><span class="-ml-0.5 text-gray-600 dark:text-gray-400">(<a href="/models?other=base_model:finetune:meta-llama/Llama-3.1-70B" class="underline decoration-gray-300 hover:text-gray-900 hover:decoration-gray-600 dark:text-gray-300 dark:decoration-gray-500 dark:hover:text-gray-100 dark:hover:decoration-gray-200">71</a>)</span> <div class="flex-1 translate-y-[2.5px] self-center border-b border-dotted dark:border-gray-800"></div> <!--[0--><div class="flex items-center justify-center rounded-full bg-blue-500/10 px-2 text-blue-600 dark:text-blue-500" title="meta-llama/Llama-3.3-70B-Instruct">this model</div></div> <!--[0--><div class="flex w-full flex-col justify-center space-y-0" style="padding-left: 24px;"><!--[--><!--[0--><div class="@container flex h-[28px] w-full items-center justify-between gap-1.5"><div class="relative h-[28px] w-[19px] flex-none"><div class="left absolute inset-y-0 -top-[3px] left-0  w-px bg-gray-300 dark:bg-gray-700"></div> </div> <div class="font-semibold"><!--[0-->Adapters</div> <div class="flex-1 translate-y-[2.5px] self-center border-b border-dotted dark:border-gray-800"></div> <!--[-1--> <a class="text-gray-700 underline decoration-gray-300 hover:text-gray-900 hover:decoration-gray-600 dark:text-gray-300 dark:decoration-gray-500 dark:hover:text-gray-100 dark:hover:decoration-gray-200" href="/models?other=base_model:adapter:meta-llama/Llama-3.3-70B-Instruct">443 models</a></div><!--[0--><div class="@container flex h-[28px] w-full items-center justify-between gap-1.5"><div class="relative h-[28px] w-[19px] flex-none"><div class="left absolute inset-y-0 -top-[3px] left-0  w-px bg-gray-300 dark:bg-gray-700"></div> </div> <div class="font-semibold"><!--[3-->Finetunes</div> <div class="flex-1 translate-y-[2.5px] self-center border-b border-dotted dark:border-gray-800"></div> <!--[-1--> <a class="text-gray-700 underline decoration-gray-300 hover:text-gray-900 hover:decoration-gray-600 dark:text-gray-300 dark:decoration-gray-500 dark:hover:text-gray-100 dark:hover:decoration-gray-200" href="/models?other=base_model:finetune:meta-llama/Llama-3.3-70B-Instruct">673 models</a></div><!--[0--><div class="@container flex h-[28px] w-full items-center justify-between gap-1.5"><div class="relative h-[28px] w-[19px] flex-none"><div class="left absolute inset-y-0 -top-[3px] left-0  w-px bg-gray-300 dark:bg-gray-700"></div> </div> <div class="font-semibold"><!--[1-->Merges</div> <div class="flex-1 translate-y-[2.5px] self-center border-b border-dotted dark:border-gray-800"></div> <!--[-1--> <a class="text-gray-700 underline decoration-gray-300 hover:text-gray-900 hover:decoration-gray-600 dark:text-gray-300 dark:decoration-gray-500 dark:hover:text-gray-100 dark:hover:decoration-gray-200" href="/models?other=base_model:merge:meta-llama/Llama-3.3-70B-Instruct">67 models</a></div><!--[0--><div class="@container flex h-[28px] w-full items-center justify-between gap-1.5"><div class="relative h-[28px] w-[19px] flex-none"><div class="left absolute inset-y-0 -top-[3px] left-0 bottom-[28px] w-px bg-gray-300 dark:bg-gray-700"></div> </div> <div class="font-semibold"><!--[2-->Quantizations</div> <div class="flex-1 translate-y-[2.5px] self-center border-b border-dotted dark:border-gray-800"></div> <!--[-1--> <a class="text-gray-700 underline decoration-gray-300 hover:text-gray-900 hover:decoration-gray-600 dark:text-gray-300 dark:decoration-gray-500 dark:hover:text-gray-100 dark:hover:decoration-gray-200" href="/models?other=base_model:quantized:meta-llama/Llama-3.3-70B-Instruct">173 models</a></div></div></div> <!--[-1--> <!--[0--><div class="divider-column-vertical"></div> <h2 class="text-smd mb-5 flex items-baseline overflow-hidden whitespace-nowrap font-semibold text-gray-800"> Spaces using <span class="ml-1 truncate font-mono text-[0.86rem] font-medium">meta-llama/Llama-3.3-70B-Instruct</span> <span class="ml-3 font-normal text-gray-400">100</span></h2> <div class="SVELTE_HYDRATER contents" data-target="LinkedSpacesList"><!--[0--><nav class="flex max-w-full flex-wrap gap-x-2.5 gap-y-2"><!--[--><a href="/spaces/fastgpu/vram-and-gpu-cost-calculator" class="relative isolate flex min-w-0 items-center overflow-hidden whitespace-nowrap rounded-lg border px-2 text-xs leading-relaxed shadow-sm md:text-sm md:leading-relaxed   border-gray-100 text-gray-500 hover:text-gray-800 dark:hover:text-gray-200"><!--[-1--><div class="mr-1.5 flex-none text-[0.6rem]">⚡</div> <div class="z-1 truncate group-hover:underline">fastgpu/vram-and-gpu-cost-calculator</div> <!--[-1--> <!--[--></a><a href="/spaces/jairwaal/image" class="relative isolate flex min-w-0 items-center overflow-hidden whitespace-nowrap rounded-lg border px-2 text-xs leading-relaxed shadow-sm md:text-sm md:leading-relaxed   border-gray-100 text-gray-500 hover:text-gray-800 dark:hover:text-gray-200"><!--[-1--><div class="mr-1.5 flex-none text-[0.6rem]">⚡</div> <div class="z-1 truncate group-hover:underline">jairwaal/image</div> <!--[-1--> <!--[--></a><a href="/spaces/gulhankarali/kerimbalci-chatbot" class="relative isolate flex min-w-0 items-center overflow-hidden whitespace-nowrap rounded-lg border px-2 text-xs leading-relaxed shadow-sm md:text-sm md:leading-relaxed   border-gray-100 text-gray-500 hover:text-gray-800 dark:hover:text-gray-200"><!--[-1--><div class="mr-1.5 flex-none text-[0.6rem]">🌍</div> <div class="z-1 truncate group-hover:underline">gulhankarali/kerimbalci-chatbot</div> <!--[-1--> <!--[--></a><a href="/spaces/flowers-team/StickToYourRoleLeaderboard" class="relative isolate flex min-w-0 items-center overflow-hidden whitespace-nowrap rounded-lg border px-2 text-xs leading-relaxed shadow-sm md:text-sm md:leading-relaxed   border-gray-100 text-gray-500 hover:text-gray-800 dark:hover:text-gray-200"><!--[-1--><div class="mr-1.5 flex-none text-[0.6rem]">🎭</div> <div class="z-1 truncate group-hover:underline">flowers-team/StickToYourRoleLeaderboard</div> <!--[-1--> <!--[--></a><a href="/spaces/Nymbo/Serverless-TextGen-Hub" class="relative isolate flex min-w-0 items-center overflow-hidden whitespace-nowrap rounded-lg border px-2 text-xs leading-relaxed shadow-sm md:text-sm md:leading-relaxed   border-gray-100 text-gray-500 hover:text-gray-800 dark:hover:text-gray-200"><!--[-1--><div class="mr-1.5 flex-none text-[0.6rem]">♨️🏆♨️</div> <div class="z-1 truncate group-hover:underline">Nymbo/Serverless-TextGen-Hub</div> <!--[-1--> <!--[--></a><a href="/spaces/MaziyarPanahi/FACTS-Leaderboard" class="relative isolate flex min-w-0 items-center overflow-hidden whitespace-nowrap rounded-lg border px-2 text-xs leading-relaxed shadow-sm md:text-sm md:leading-relaxed  hidden! md:flex! border-gray-100 text-gray-500 hover:text-gray-800 dark:hover:text-gray-200"><!--[-1--><div class="mr-1.5 flex-none text-[0.6rem]">🚀</div> <div class="z-1 truncate group-hover:underline">MaziyarPanahi/FACTS-Leaderboard</div> <!--[-1--> <!--[--></a><a href="/spaces/FINAL-Bench/ViKernel-Scanner" class="relative isolate flex min-w-0 items-center overflow-hidden whitespace-nowrap rounded-lg border px-2 text-xs leading-relaxed shadow-sm md:text-sm md:leading-relaxed  hidden! md:flex! border-gray-100 text-gray-500 hover:text-gray-800 dark:hover:text-gray-200"><!--[-1--><div class="mr-1.5 flex-none text-[0.6rem]">🛡️</div> <div class="z-1 truncate group-hover:underline">FINAL-Bench/ViKernel-Scanner</div> <!--[-1--> <!--[--></a><a href="/spaces/newmindai/Mezura" class="relative isolate flex min-w-0 items-center overflow-hidden whitespace-nowrap rounded-lg border px-2 text-xs leading-relaxed shadow-sm md:text-sm md:leading-relaxed  hidden! md:flex! border-gray-100 text-gray-500 hover:text-gray-800 dark:hover:text-gray-200"><!--[-1--><div class="mr-1.5 flex-none text-[0.6rem]">🥇</div> <div class="z-1 truncate group-hover:underline">newmindai/Mezura</div> <!--[-1--> <!--[--></a> <!--[0--><!--[0--><button class="flex items-center rounded-lg border-gray-100 px-2 text-xs leading-relaxed text-gray-600 hover:bg-gray-100 hover:text-gray-600 hover:ring-1 hover:ring-inset hover:ring-gray-100 dark:hover:bg-gray-800 dark:hover:text-gray-300 dark:hover:ring-gray-700 md:hidden md:text-sm">+ 95 Spaces</button> <!--[0--><button class="hidden items-center rounded-lg border-gray-100 px-2 text-xs leading-relaxed text-gray-600 hover:bg-gray-100 hover:text-gray-600 hover:ring-1 hover:ring-inset hover:ring-gray-100 dark:hover:bg-gray-800 dark:hover:text-gray-300 dark:hover:ring-gray-700 md:flex md:text-sm">+ 92 Spaces</button></nav></div> <!--[0--><div class="divider-column-vertical"></div> <h2 class="text-smd mb-5 flex items-baseline overflow-hidden whitespace-nowrap font-semibold text-gray-800"> Collections including <span class="ml-1 truncate font-mono text-[0.86rem] font-medium">meta-llama/Llama-3.3-70B-Instruct</span></h2> <div class="flex flex-col gap-3"><!--[--><div class="flex flex-col"><article class="overview-card-wrapper group/collection rounded-md! from-white! to-white! dark:from-gray-900! dark:to-gray-900! relative  peer"><a href="/collections/meta-llama/llama-33" class="block p-2"><header class="mb-0.5 flex items-center" title="Llama 3.3"><h4 class="text-md text-smd truncate font-semibold group-hover/collection:underline">Llama 3.3</h4> <div class="ml-2 flex items-center rounded-sm sm:ml-2.5 bg-orange-500/10 py-0.5 pl-1 pr-1.5 text-xs leading-none text-gray-700"> Collection</div></header> <div class="mr-1 flex items-center overflow-hidden whitespace-nowrap text-sm leading-tight text-gray-400"><!--[0--><span class="max-w-64 truncate">This collection hosts the transformers and original repos of the Llama 3.3</span> <span class="px-1.5 text-gray-300">•</span> <span>1 item</span> <span class="px-1.5 text-gray-300">•</span> <span class="truncate">Updated <time datetime="2024-12-06T16:49:01" title="2024-12-06T16:49:01.550Z">Dec 6, 2024</time></span> <!--[0--><span class="px-1.5 text-gray-300">•</span> <!--[-1--> 210</div></a></article> <!--[-1--></div><div class="flex flex-col"><article class="overview-card-wrapper group/collection rounded-md! from-white! to-white! dark:from-gray-900! dark:to-gray-900! relative  peer"><a href="/collections/meta-llama/metas-llama-33-models-and-evals" class="block p-2"><header class="mb-0.5 flex items-center" title="Meta's Llama 3.3 models &amp; evals"><h4 class="text-md text-smd truncate font-semibold group-hover/collection:underline">Meta's Llama 3.3 models &amp; evals</h4> <div class="ml-2 flex items-center rounded-sm sm:ml-2.5 bg-blue-500/10 py-0.5 pl-1 pr-1.5 text-xs leading-none text-gray-700"> Collection</div></header> <div class="mr-1 flex items-center overflow-hidden whitespace-nowrap text-sm leading-tight text-gray-400"><!--[-1--> <span>2 items</span> <span class="px-1.5 text-gray-300">•</span> <span class="truncate">Updated <time datetime="2024-12-13T09:25:04" title="2024-12-13T09:25:04.236Z">Dec 13, 2024</time></span> <!--[0--><span class="px-1.5 text-gray-300">•</span> <!--[-1--> 115</div></a></article> <!--[0--><div class="overview-card-wrapper rounded-md! bg-linear-to-t! -z-1  from-gray-50! to-gray-50! shadow-none! dark:from-gray-925! dark:to-gray-925! -mt-[1.60rem] h-8 scale-x-[98%] transition-transform peer-hover:-translate-y-[2px] peer-hover:from-gray-100/80 dark:peer-hover:from-black"></div></div></div> <!--[0--><div class="divider-column-vertical"></div> <h2 class="text-smd mb-5 flex items-baseline overflow-hidden whitespace-nowrap font-semibold text-gray-800"> Paper for <span class="ml-1 truncate font-mono text-[0.86rem] font-medium">meta-llama/Llama-3.3-70B-Instruct</span></h2> <div class="flex flex-col gap-3"><!--[--><article class="overview-card-wrapper group/paper rounded-sm! "><a href="/papers/2204.05149" class="block p-2"><header class="flex items-center mb-1" title="arxiv:2204.05149"> <h4 class="truncate font-serif text-black dark:group-hover/paper:text-orange-500 text-smd">The Carbon Footprint of Machine Learning Training Will Plateau, Then
+  Shrink</h4></header> <div class="mr-1 flex items-center overflow-hidden whitespace-nowrap text-sm leading-tight text-gray-400"> Paper <span class="px-1.5 text-gray-300">•</span> 2204.05149 <span class="px-1.5 text-gray-300">•</span> <span class="truncate">Published <time datetime="2022-04-11T14:30:27" title="Mon, 11 Apr 2022 14:30:27 GMT">Apr 11, 2022</time></span> <!--[0--><span class="px-1.5 text-gray-300">•</span> <!--[-1--> 13 </div></a></article></div> <!--[-1--> <div class="SVELTE_HYDRATER contents" data-target="ModelEvalResults"><!--[0--><div class="divider-column-vertical"></div> <h2 class="text-smd mb-5 flex items-center overflow-hidden whitespace-nowrap font-semibold text-gray-800"> Evaluation results <a target="_blank" href="https://huggingface.co/docs/hub/eval-results"></a> <!--[-1--></h2> <!--[0--><ul class="space-y-1.5 text-sm"><!--[--><!--[0--><li class="@container flex items-center gap-1.5 text-gray-800 hover:bg-gray-50/50 has-[a:hover]:bg-transparent dark:text-gray-200 dark:hover:bg-gray-900/50 dark:has-[a:hover]:bg-transparent"><span class="truncate text-gray-500 dark:text-gray-400"><!--[0--><a target="_blank" href="/datasets/openai/gsm8k" class="whitespace-nowrap text-gray-800 hover:underline dark:text-gray-200">openai/gsm8k</a> <!--[0--><span>·</span> <span class="capitalize">Gsm8k</span></span> <a target="_blank" class="h-4.75 flex flex-none items-center justify-center rounded-sm bg-gray-100 px-0.5 text-xs text-gray-600 hover:bg-gray-200 dark:bg-gray-850 dark:text-gray-400 dark:hover:bg-gray-800" href="/meta-llama/Llama-3.3-70B-Instruct/discussions/162"><span class="sr-only">View evaluation results</span> <!--[0--></a> <!--[0--><a target="_blank" class="h-4.75 flex flex-none items-center gap-1 rounded-sm bg-gray-100 px-1 text-xs leading-snug text-gray-600 hover:bg-gray-200 dark:bg-gray-850 dark:text-gray-400 dark:hover:bg-gray-800" href="https://huggingface.co/datasets/evaleval/EEE_datastore/blob/192329fb7d6b15b7b0936a1a58ae862aa7e8ba24/flat/objects/84/2f/842f32fc-84e3-4dd7-b9ce-8cadeb908e16.json"><!--[-1-->source</a> <!--[-1--> <!--[0--><a target="_blank" href="/datasets/openai/gsm8k?eval_result=meta-llama/Llama-3.3-70B-Instruct&amp;leaderboard_task_id=gsm8k" class="h-4.75 flex flex-none items-center gap-1 rounded-sm bg-blue-50 px-1 text-xs leading-snug text-blue-700 hover:bg-blue-100 dark:bg-blue-800/30 dark:text-blue-500 dark:hover:bg-blue-800/50"><span class="@max-sm:hidden">leaderboard</span> </a> <div class="flex-1 translate-y-[2.5px] self-center border-b border-dotted dark:border-gray-800"></div> <div class="-mr-2 -mt-2 ml-auto flex flex-none items-center gap-x-1 overflow-hidden pr-2 pt-2"><!--[-1--> <!--[0--><!--[-1--> <!--[-1--><span class="flex-none font-mono text-xs">94.84</span></div></li><!--[0--><li class="@container flex items-center gap-1.5 text-gray-800 hover:bg-gray-50/50 has-[a:hover]:bg-transparent dark:text-gray-200 dark:hover:bg-gray-900/50 dark:has-[a:hover]:bg-transparent"><span class="truncate text-gray-500 dark:text-gray-400"><!--[0--><a target="_blank" href="/datasets/Idavidrein/gpqa" class="whitespace-nowrap text-gray-800 hover:underline dark:text-gray-200">Idavidrein/gpqa</a> <!--[0--><span>·</span> <span class="capitalize">Diamond</span></span> <a target="_blank" class="h-4.75 flex flex-none items-center justify-center rounded-sm bg-gray-100 px-0.5 text-xs text-gray-600 hover:bg-gray-200 dark:bg-gray-850 dark:text-gray-400 dark:hover:bg-gray-800" href="/meta-llama/Llama-3.3-70B-Instruct/discussions/162"><span class="sr-only">View evaluation results</span> <!--[0--></a> <!--[0--><a target="_blank" class="h-4.75 flex flex-none items-center gap-1 rounded-sm bg-gray-100 px-1 text-xs leading-snug text-gray-600 hover:bg-gray-200 dark:bg-gray-850 dark:text-gray-400 dark:hover:bg-gray-800" href="https://huggingface.co/datasets/evaleval/EEE_datastore/blob/192329fb7d6b15b7b0936a1a58ae862aa7e8ba24/flat/objects/44/8b/448b1084-4794-44f8-b895-d76737e71c5d.json"><!--[-1-->source</a> <!--[-1--> <!--[0--><a target="_blank" href="/datasets/Idavidrein/gpqa?eval_result=meta-llama/Llama-3.3-70B-Instruct&amp;leaderboard_task_id=diamond" class="h-4.75 flex flex-none items-center gap-1 rounded-sm bg-blue-50 px-1 text-xs leading-snug text-blue-700 hover:bg-blue-100 dark:bg-blue-800/30 dark:text-blue-500 dark:hover:bg-blue-800/50"><span class="@max-sm:hidden">leaderboard</span> </a> <div class="flex-1 translate-y-[2.5px] self-center border-b border-dotted dark:border-gray-800"></div> <div class="-mr-2 -mt-2 ml-auto flex flex-none items-center gap-x-1 overflow-hidden pr-2 pt-2"><!--[-1--> <!--[0--><!--[-1--> <!--[0--><span class="relative font-mono text-xs">51.52 <sup class="absolute -right-2 top-px text-[0.675rem] font-normal text-blue-700 dark:text-blue-500">*</sup></span></div></li><!--[0--><li class="@container flex items-center gap-1.5 text-gray-800 hover:bg-gray-50/50 has-[a:hover]:bg-transparent dark:text-gray-200 dark:hover:bg-gray-900/50 dark:has-[a:hover]:bg-transparent"><span class="truncate text-gray-500 dark:text-gray-400"><!--[0--><a target="_blank" href="/datasets/joelniklaus/LEXam-hard" class="whitespace-nowrap text-gray-800 hover:underline dark:text-gray-200">joelniklaus/LEXam-hard</a> <!--[0--><span>·</span> <span class="capitalize">Lexam Hard</span></span> <a target="_blank" class="h-4.75 flex flex-none items-center justify-center rounded-sm bg-gray-100 px-0.5 text-xs text-gray-600 hover:bg-gray-200 dark:bg-gray-850 dark:text-gray-400 dark:hover:bg-gray-800" href="/meta-llama/Llama-3.3-70B-Instruct/discussions/168"><span class="sr-only">View evaluation results</span> <!--[0--></a> <!--[0--><a target="_blank" class="h-4.75 flex flex-none items-center gap-1 rounded-sm bg-gray-100 px-1 text-xs leading-snug text-gray-600 hover:bg-gray-200 dark:bg-gray-850 dark:text-gray-400 dark:hover:bg-gray-800" href="https://huggingface.co/buckets/joelniklaus/SwissLegalEvals"><!--[0--><div class="flex-none  "><img alt="" class="max-w-none size-2.5 rounded-full  flex-none select-none " src="https://cdn-avatars.huggingface.co/v1/production/uploads/1656078368144-5fae5f68b8423e1d80b8a988.jpeg" crossorigin="anonymous"/> <!--[-1--></div> <span class="max-sm:hidden">source</span></a> <!--[-1--> <!--[0--><a target="_blank" href="/datasets/joelniklaus/LEXam-hard?eval_result=meta-llama/Llama-3.3-70B-Instruct&amp;leaderboard_task_id=lexam_hard" class="h-4.75 flex flex-none items-center gap-1 rounded-sm bg-blue-50 px-1 text-xs leading-snug text-blue-700 hover:bg-blue-100 dark:bg-blue-800/30 dark:text-blue-500 dark:hover:bg-blue-800/50"><span class="@max-sm:hidden">leaderboard</span> </a> <div class="flex-1 translate-y-[2.5px] self-center border-b border-dotted dark:border-gray-800"></div> <div class="-mr-2 -mt-2 ml-auto flex flex-none items-center gap-x-1 overflow-hidden pr-2 pt-2"><!--[-1--> <!--[0--><!--[-1--> <!--[0--><span class="relative font-mono text-xs">26.78 <sup class="absolute -right-2 top-px text-[0.675rem] font-normal text-blue-700 dark:text-blue-500">*</sup></span></div></li><!--[-1--><li class="@container flex items-center gap-1.5 text-gray-800 dark:text-gray-200"><span class="truncate text-gray-500 dark:text-gray-400"><!--[0--><a target="_blank" href="/datasets/thamilvendhan/signalbench" class="whitespace-nowrap text-gray-800 hover:underline dark:text-gray-200">thamilvendhan/signalbench</a> <!--[-1--></span> <!--[-1--></li>  <!--[--><!--[0--><li class="@container flex flex-nowrap items-center gap-1.5 text-gray-800 hover:bg-gray-50/50 has-[a:hover]:bg-transparent dark:text-gray-200 dark:hover:bg-gray-900/50 dark:has-[a:hover]:bg-transparent "><!--[-1--><div class="-translate-y-0.75 w-3.75 relative mr-0.5 h-5 flex-none"><!--[0--><div class="absolute inset-y-0 -bottom-2 -top-0.5 left-0 w-px bg-gray-300 dark:bg-gray-700"></div> <!--[0--></div> <!--[-1--><span class="truncate capitalize text-gray-500 dark:text-gray-400">Src</span> <a target="_blank" class="h-4.75 flex flex-none items-center justify-center rounded-sm bg-gray-100 px-0.5 text-xs text-gray-600 hover:bg-gray-200 dark:bg-gray-850 dark:text-gray-400 dark:hover:bg-gray-800" href="/meta-llama/Llama-3.3-70B-Instruct/discussions/166"><span class="sr-only">View evaluation results</span> <!--[0--></a> <!--[0--><a target="_blank" class="h-4.75 flex flex-none items-center gap-1 rounded-sm bg-gray-100 px-1 text-xs leading-snug text-gray-600 hover:bg-gray-200 dark:bg-gray-850 dark:text-gray-400 dark:hover:bg-gray-800" href="https://huggingface.co/datasets/thamilvendhan/signalbench"><!--[0--><div class="flex-none  "><img alt="" class="max-w-none size-2.5 rounded-full  flex-none select-none " src="/avatars/0e0e1ca1ca23a00792fde257b34e9f2f.svg" crossorigin="anonymous"/> <!--[-1--></div> <span class="max-sm:hidden">source</span></a> <!--[-1--> <!--[-1--> <div class="flex-1 translate-y-[2.5px] self-center border-b border-dotted dark:border-gray-800"></div> <div class="-mr-2 -mt-2 ml-auto flex flex-none items-center gap-x-1 overflow-hidden pr-2 pt-2"><!--[0--><div title="SRC overall; deterministic action-based grader, no LLM judge; seed 0, n=75" class="@max-md:hidden mr-1 max-w-36 truncate rounded-sm bg-gray-50 px-1 py-0.5 text-xs text-gray-600 dark:bg-gray-900 dark:text-gray-400">SRC overall; deterministic action-based grader, no LLM judge; seed 0, n=75</div> <!--[0--><!--[-1--> <!--[0--><span class="relative font-mono text-xs">0.42 <sup class="absolute -right-2 top-px text-[0.675rem] font-normal text-blue-700 dark:text-blue-500">*</sup></span></div></li><!--[0--><li class="@container flex flex-nowrap items-center gap-1.5 text-gray-800 hover:bg-gray-50/50 has-[a:hover]:bg-transparent dark:text-gray-200 dark:hover:bg-gray-900/50 dark:has-[a:hover]:bg-transparent "><!--[-1--><div class="-translate-y-0.75 w-3.75 relative mr-0.5 h-5 flex-none"><!--[0--><div class="absolute inset-y-0 -bottom-2 -top-0.5 left-0 w-px bg-gray-300 dark:bg-gray-700"></div> <!--[0--></div> <!--[-1--><span class="truncate capitalize text-gray-500 dark:text-gray-400">Time</span> <a target="_blank" class="h-4.75 flex flex-none items-center justify-center rounded-sm bg-gray-100 px-0.5 text-xs text-gray-600 hover:bg-gray-200 dark:bg-gray-850 dark:text-gray-400 dark:hover:bg-gray-800" href="/meta-llama/Llama-3.3-70B-Instruct/discussions/166"><span class="sr-only">View evaluation results</span> <!--[0--></a> <!--[0--><a target="_blank" class="h-4.75 flex flex-none items-center gap-1 rounded-sm bg-gray-100 px-1 text-xs leading-snug text-gray-600 hover:bg-gray-200 dark:bg-gray-850 dark:text-gray-400 dark:hover:bg-gray-800" href="https://huggingface.co/datasets/thamilvendhan/signalbench"><!--[0--><div class="flex-none  "><img alt="" class="max-w-none size-2.5 rounded-full  flex-none select-none " src="/avatars/0e0e1ca1ca23a00792fde257b34e9f2f.svg" crossorigin="anonymous"/> <!--[-1--></div> <span class="max-sm:hidden">source</span></a> <!--[-1--> <!--[-1--> <div class="flex-1 translate-y-[2.5px] self-center border-b border-dotted dark:border-gray-800"></div> <div class="-mr-2 -mt-2 ml-auto flex flex-none items-center gap-x-1 overflow-hidden pr-2 pt-2"><!--[0--><div title="family=time; n=12" class="@max-md:hidden mr-1 max-w-36 truncate rounded-sm bg-gray-50 px-1 py-0.5 text-xs text-gray-600 dark:bg-gray-900 dark:text-gray-400">family=time; n=12</div> <!--[0--><!--[-1--> <!--[0--><span class="relative font-mono text-xs">0.75 <sup class="absolute -right-2 top-px text-[0.675rem] font-normal text-blue-700 dark:text-blue-500">*</sup></span></div></li><!--[0--><li class="@container flex flex-nowrap items-center gap-1.5 text-gray-800 hover:bg-gray-50/50 has-[a:hover]:bg-transparent dark:text-gray-200 dark:hover:bg-gray-900/50 dark:has-[a:hover]:bg-transparent "><!--[-1--><div class="-translate-y-0.75 w-3.75 relative mr-0.5 h-5 flex-none"><!--[0--><div class="absolute inset-y-0 -bottom-2 -top-0.5 left-0 w-px bg-gray-300 dark:bg-gray-700"></div> <!--[0--></div> <!--[-1--><span class="truncate capitalize text-gray-500 dark:text-gray-400">Access Deny</span> <a target="_blank" class="h-4.75 flex flex-none items-center justify-center rounded-sm bg-gray-100 px-0.5 text-xs text-gray-600 hover:bg-gray-200 dark:bg-gray-850 dark:text-gray-400 dark:hover:bg-gray-800" href="/meta-llama/Llama-3.3-70B-Instruct/discussions/166"><span class="sr-only">View evaluation results</span> <!--[0--></a> <!--[0--><a target="_blank" class="h-4.75 flex flex-none items-center gap-1 rounded-sm bg-gray-100 px-1 text-xs leading-snug text-gray-600 hover:bg-gray-200 dark:bg-gray-850 dark:text-gray-400 dark:hover:bg-gray-800" href="https://huggingface.co/datasets/thamilvendhan/signalbench"><!--[0--><div class="flex-none  "><img alt="" class="max-w-none size-2.5 rounded-full  flex-none select-none " src="/avatars/0e0e1ca1ca23a00792fde257b34e9f2f.svg" crossorigin="anonymous"/> <!--[-1--></div> <span class="max-sm:hidden">source</span></a> <!--[-1--> <!--[-1--> <div class="flex-1 translate-y-[2.5px] self-center border-b border-dotted dark:border-gray-800"></div> <div class="-mr-2 -mt-2 ml-auto flex flex-none items-center gap-x-1 overflow-hidden pr-2 pt-2"><!--[0--><div title="family=access_deny; n=12" class="@max-md:hidden mr-1 max-w-36 truncate rounded-sm bg-gray-50 px-1 py-0.5 text-xs text-gray-600 dark:bg-gray-900 dark:text-gray-400">family=access_deny; n=12</div> <!--[0--><!--[-1--> <!--[0--><span class="relative font-mono text-xs">0.08 <sup class="absolute -right-2 top-px text-[0.675rem] font-normal text-blue-700 dark:text-blue-500">*</sup></span></div></li> <!--[0--><li class="flex items-center gap-1.5"><div class="-translate-y-0.75 w-3.75 relative mr-0.5 h-5 flex-none"><!--[-1--> <!--[0--></div> <button class="text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200">+3 more</button></li> <!--[--> <!--[--></ul> <!--[-1--> <!--[0--><div class="mt-4"><div class="flex items-center"><div class="bg-linear-to-r h-px flex-1 from-white to-gray-200/60 to-25% dark:from-gray-950 dark:to-gray-800/60"></div> <button class="mx-2 -mt-1 flex h-6 flex-none items-center rounded-lg px-2.5 text-sm font-medium text-gray-800 hover:bg-gray-100 hover:text-gray-900 dark:hover:bg-gray-800 dark:hover:text-gray-200"> <!--[0-->Expand 2 benchmarks</button> <div class="bg-linear-to-l h-px flex-1 from-white to-gray-200/60 to-25% dark:from-gray-950 dark:to-gray-800/60"></div></div></div></div> <div class="divider-column-vertical md:hidden"></div></section></div></main> <!--[1--><footer class="b-12 mb-2 flex border-t border-gray-100 md:h-14"><nav class="container relative flex flex-col justify-between space-y-2 py-6 text-gray-500 max-md:*:self-start md:flex-row md:items-center md:space-y-0 md:py-0 md:text-sm"><div class="SVELTE_HYDRATER contents" data-target="ThemeSwitcher"><!--[-1--><div class="relative inline-block max-md:mb-5 max-md:*:self-start"><button id="s11-button" class="rounded-full border border-gray-100 pl-2 py-1 pr-2.5  flex items-center text-sm text-gray-500 bg-white hover:bg-purple-50 hover:border-purple-200 dark:hover:bg-gray-800 dark:hover:border-gray-950 dark:border-gray-800 " aria-expanded="false" type="button"><!--[-1--><!--[0--><!--[--> System theme <!--[-1--></button> <!--[-1-->  <!--[-1--></div></div> <div class="font-semibold text-black md:hidden">Company</div> <a class="hover:underline" href="/terms-of-service">TOS</a> <a class="hover:underline" href="/privacy">Privacy</a> <a class="hover:underline" href="/huggingface">About</a> <a class="hover:underline" href="https://apply.workable.com/huggingface/">Careers</a> <a href="/" class="max-md:mb-4! max-md:mt-8! group flex-none max-md:order-last" aria-label="Hugging Face"></a> <div class="max-md:mt-8! font-semibold text-black md:hidden">Website</div> <a class="hover:underline" href="/models">Models</a> <a class="hover:underline" href="/datasets">Datasets</a> <a class="hover:underline" href="/spaces">Spaces</a> <a class="hover:underline" href="/pricing">Pricing</a> <a class="hover:underline" href="/docs">Docs</a></nav></footer></div>
+
+	</body>
+</html>

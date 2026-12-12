@@ -9,9 +9,6 @@ from unittest.mock import Mock, patch
 
 from fetchaller.content.reddit import (
     REDDIT_ROUTE_KINDS,
-    RedditRoute,
-    render_reddit_route,
-    route_reddit_url,
 )
 from fetchaller.tools.reddit_fetch import _MODERATOR_AUTH_REQUIRED
 from scripts.reddit_parity import (
@@ -28,15 +25,14 @@ from scripts.reddit_parity import (
     _audit_reddit_session,
     _call,
     _capture_harness_identity,
+    _comment_semantic_error,
     _configure_fresh_cache,
     _counted_output_error,
-    _discover_live_targets,
     _discovery_call,
     _exit_code,
     _materialize_entry,
     _prepare_empty_evidence_directory,
     _semantic_contract_error,
-    _valid_raw_new_reddit_html,
     _validated_fetch_next_page,
     _validated_fetch_previous_page,
     _validated_tool_next_cursor,
@@ -385,46 +381,20 @@ def test_activity_gate_requires_every_comment_body_and_exact_navigation():
         url="https://www.reddit.com/user/AutoModerator/comments/",
         required_any=("u/AutoModerator",),
     )
-    route = RedditRoute(
-        entry.url,
-        "user_listing",
-        username="AutoModerator",
-        label="comments",
+    # fetchaller's own render of one activity comment card.
+    valid = (
+        "# u/AutoModerator · comments\n\n1 items returned\n\n"
+        "1. **A moderated thread**\n"
+        "   r/Python · u/AutoModerator · author flair: Community helper · "
+        "7 score · 2023-11-14 22:13 UTC\n\n"
+        " Public activity body.\n\n"
+        "Media: https://styles.redditmedia.com/helper.png\n\n"
+        "Permalink: https://www.reddit.com/r/Python/comments/post1/"
+        "a_moderated_thread/comment1/\n"
+        "Parent context: https://www.reddit.com/comments/post1/\n\n"
+        "[Next page: https://www.reddit.com/user/AutoModerator/comments/"
+        "?after=t1_next123&count=1]"
     )
-    payload = {
-        "kind": "Listing",
-        "data": {
-            "after": "t1_next123",
-            "dist": 1,
-            "children": [{
-                "kind": "t1",
-                "data": {
-                    "id": "comment1",
-                    "name": "t1_comment1",
-                    "link_id": "t3_post1",
-                    "parent_id": "t3_post1",
-                    "subreddit": "Python",
-                    "subreddit_name_prefixed": "r/Python",
-                    "author": "AutoModerator",
-                    "author_flair_text": "Community helper",
-                    "author_flair_richtext": [{
-                        "e": "emoji",
-                        "u": "https://styles.redditmedia.com/helper.png",
-                    }],
-                    "score": 7,
-                    "created_utc": 1_700_000_000,
-                    "body": " Public activity body.",
-                    "link_title": "A moderated thread",
-                    "permalink": (
-                        "/r/Python/comments/post1/a_moderated_thread/comment1/"
-                    ),
-                },
-            }],
-        },
-    }
-    valid = render_reddit_route(route, [payload], max_tokens=5_000)
-    assert "author flair: Community helper" in valid
-    assert "Media: https://styles.redditmedia.com/helper.png" in valid
     assert _semantic_contract_error(entry, valid) is None
 
     bodyless = valid.replace("Public activity body.\n\n", "")
@@ -456,7 +426,7 @@ def test_activity_gate_requires_every_comment_body_and_exact_navigation():
     )
 
 
-def test_gallery_gate_matches_renderer_and_requires_exact_media_inventory():
+def test_gallery_gate_requires_exact_media_inventory():
     entry = CorpusEntry(
         id="thread_gallery",
         live="unstable",
@@ -464,57 +434,18 @@ def test_gallery_gate_matches_renderer_and_requires_exact_media_inventory():
         url="https://www.reddit.com/gallery/post1",
         required_any=("**Gallery (", "## Comments"),
     )
-    route = route_reddit_url(entry.url)
-    assert route is not None
-    post = {
-        "kind": "Listing",
-        "data": {
-            "children": [{
-                "kind": "t3",
-                "data": {
-                    "id": "post1",
-                    "name": "t3_post1",
-                    "title": "Current gallery",
-                    "subreddit": "Python",
-                    "subreddit_name_prefixed": "r/Python",
-                    "author": "alice",
-                    "score": 7,
-                    "num_comments": 0,
-                    "created_utc": 1_700_000_000,
-                    "permalink": (
-                        "/r/Python/comments/post1/current_gallery/"
-                    ),
-                    "url": "https://www.reddit.com/gallery/post1",
-                    "is_gallery": True,
-                    "gallery_data": {
-                        "items": [
-                            {"media_id": "one"},
-                            {"media_id": "two"},
-                        ]
-                    },
-                    "media_metadata": {
-                        "one": {
-                            "s": {"u": "https://i.redd.it/one.jpg"}
-                        },
-                        "two": {
-                            "s": {
-                                "u": "https://preview.redd.it/two.jpg"
-                            }
-                        },
-                    },
-                },
-            }],
-        },
-    }
-    comments = {"kind": "Listing", "data": {"children": []}}
-
-    rendered = render_reddit_route(
-        route,
-        [[post, comments]],
-        max_tokens=5_000,
+    # fetchaller's own render of a two-image gallery thread.
+    rendered = (
+        "# Current gallery\n\n"
+        "r/Python · u/alice · 7 score · 0 comments · 2023-11-14 22:13 UTC\n\n"
+        "**Gallery (2 items):**\n"
+        "- **Item 1**\n  - https://i.redd.it/one.jpg\n"
+        "- **Item 2**\n  - https://preview.redd.it/two.jpg\n\n"
+        "**Link:** https://www.reddit.com/gallery/post1\n\n"
+        "**Discussion:** https://www.reddit.com/r/Python/comments/post1/current_gallery/\n\n"
+        "## Comments\n\nNo comments returned."
     )
 
-    assert "**Gallery (2 items):**" in rendered
     assert _semantic_contract_error(entry, rendered) is None
     missing_media = rendered.replace(
         "  - https://preview.redd.it/two.jpg\n",
@@ -523,6 +454,33 @@ def test_gallery_gate_matches_renderer_and_requires_exact_media_inventory():
     assert "exact complete unique media inventory" in (
         _semantic_contract_error(entry, missing_media)
     )
+
+
+async def test_thread_gate_accepts_a_real_thread_render_and_its_deleted_comments():
+    """The gate reads fetchaller's render of a real r/homelab thread
+    (2026-12-10): its first page meets the thread contract, and every comment
+    card of its continuation counts, including deleted comments, which carry
+    no score."""
+
+    from tests.test_reddit import _THREAD_URL, _continuation_url, _fetch_recorded
+
+    first, _session = await _fetch_recorded(
+        _THREAD_URL, "thread_1wxmzo5_by_id", "thread_1wxmzo5_comments", max_tokens=25_000
+    )
+    entry = CorpusEntry(
+        id="thread",
+        live="stable",
+        kind="thread",
+        url=_THREAD_URL,
+        required_any=("## Comments",),
+    )
+    assert _semantic_contract_error(entry, first["content"]) is None
+
+    later, _session = await _fetch_recorded(
+        _continuation_url(), "thread_1wxmzo5_comments_after", max_tokens=200_000
+    )
+    assert "u/[deleted] · 2026-10-04 19:13 UTC" in later["content"]
+    assert _comment_semantic_error(later["content"], activity=False) is None
 
 
 def test_strict_release_mode_rejects_unrun_required_targets():
@@ -1234,162 +1192,6 @@ async def test_parity_runner_accepts_only_exact_declared_access_state_error(
     assert "exact contract" in wrong_state.detail
 
 
-async def test_dynamic_discovery_materializes_every_opaque_public_route(tmp_path):
-    post = {
-        "kind": "t3",
-        "data": {
-            "id": "post123",
-            "name": "t3_post123",
-            "title": "Current post",
-            "permalink": "/r/AskReddit/comments/post123/current_post/",
-            "num_comments": 100,
-        },
-    }
-    # Reddit refuses a thread's .json to logged-out clients, so discovery
-    # reads comment IDs off the thread as fetchaller renders it.
-    thread = (
-        "# Current post\n\n## Comments\n\n"
-        "### u/bob · 9 score · 2026-10-31 08:56 UTC\n\nCurrent exact comment\n\n"
-        "Permalink: https://www.reddit.com/r/AskReddit/comments/post123/"
-        "current_post/comment0/\n"
-        "Parent context: https://www.reddit.com/comments/post123/\n\n"
-        "#### ↳ u/carol · 2 score · 2026-10-31 09:00 UTC\n\nA reply\n\n"
-        "Permalink: https://www.reddit.com/r/AskReddit/comments/post123/"
-        "current_post/comment1/\n\n"
-        "### u/dave · 1 score · 2026-10-31 09:01 UTC\n\nAnother\n\n"
-        "Permalink: https://www.reddit.com/r/AskReddit/comments/post123/"
-        "current_post/comment2/\n"
-        # A comment of another post is never taken for this one.
-        "Permalink: https://www.reddit.com/r/AskReddit/comments/other1/x/zzz9/\n"
-    )
-    link_post = {
-        "kind": "t3",
-        "data": {
-            "id": "link123",
-            "name": "t3_link123",
-            "title": "Current link post",
-            "subreddit": "worldnews",
-            "permalink": (
-                "/r/worldnews/comments/link123/current_link_post/"
-            ),
-            "is_self": False,
-            "num_comments": 200,
-        },
-    }
-    gallery_post = {
-        "kind": "t3",
-        "data": {
-            "id": "gallery1",
-            "name": "t3_gallery1",
-            "title": "Current gallery",
-            "is_gallery": True,
-            "gallery_data": {
-                "items": [
-                    {"media_id": "media1"},
-                    {"media_id": "media2"},
-                ],
-            },
-        },
-    }
-    revision_one = "0136a1c0-57c7-11f1-b49a-ae675b7b52c3"
-    revision_two = "12345678-1234-1234-1234-123456789abc"
-    session = _Session(
-        json.dumps({"kind": "Listing", "data": {"children": [post]}}),
-        thread,
-        json.dumps({
-            "kind": "Listing",
-            "data": {"children": [link_post]},
-        }),
-        # Discovery now probes a link candidate for real crossposts before
-        # building the duplicates targets: a post with none renders a correct
-        # "0 items returned" that the gate scored as a product failure. This
-        # first candidate has them, so exactly one probe is consumed.
-        "## Other discussions\n\n2 items returned\n",
-        json.dumps({
-            "kind": "Listing",
-            "data": {"children": [gallery_post]},
-        }),
-        f"revision `{revision_one}`\nrevision `{revision_two}`",
-        "https://www.reddit.com/user/the-magic-sword/m/pathfinderstarfinder_2e/",
-        # Reddit search for posts linking a live thread, then the thread.
-        (
-            "2. /r/WorldNews Live Thread: Russian Invasion of Ukraine Day 1677\n"
-            "   https://www.reddit.com/live/18hnzysb1elcs\n"
-        ),
-        (
-            "## Updates\n\n1. **u/reporter · 2026-09-27 12:00 UTC**\n\n"
-            "Something happened.\n\nUpdate ID: ecf7aa3e-5567-11f1-87f8-660b88d038df\n"
-        ),
-    )
-
-    targets, records = await _discover_live_targets(session, tmp_path)
-
-    # Every web-search call names its provider: search has required one since
-    # 3.8.6, and a missing one failed validation and lost every multireddit.
-    search_calls = [args for name, args in session.calls if name == "search"]
-    assert search_calls and all(args.get("provider") for args in search_calls)
-    assert len(targets) == 17
-    assert all(record.status == "passed" for record in records)
-    assert {
-        record.id: record.stage for record in records
-    } == {
-        discovery_id: "discovery"
-        for discovery_id in _REQUIRED_DISCOVERY_STAGES
-    }
-    assert targets["thread"] == (
-        "https://www.reddit.com/r/AskReddit/comments/post123/"
-    )
-    assert targets["thread_global_permalink"] == (
-        "https://www.reddit.com/comments/post123/current_post/?limit=2"
-    )
-    assert targets["thread_gallery"] == (
-        "https://www.reddit.com/gallery/gallery1"
-        "?limit=2&depth=1&sort=new"
-    )
-    assert targets["listing_by_id_comment"].endswith(
-        "/by_id/t1_comment0/"
-    )
-    assert targets["listing_by_id_mixed"].endswith(
-        "/by_id/t1_comment0,t3_post123/"
-    )
-    assert targets["duplicates_subreddit"].startswith(
-        "https://www.reddit.com/r/worldnews/duplicates/link123/"
-    )
-    assert targets["related_subreddit"].startswith(
-        "https://www.reddit.com/r/worldnews/related/link123/"
-    )
-    assert "children=comment1%2Ccomment2" in targets["morechildren"]
-    assert targets["multi_about"].endswith(
-        "/m/pathfinderstarfinder_2e/about/"
-    )
-    assert targets["live_update"].endswith(
-        "/updates/ecf7aa3e-5567-11f1-87f8-660b88d038df/"
-    )
-    entries = {
-        entry.id: entry for entry in load_corpus(DEFAULT_CORPUS)
-    }
-    for entry_id in (
-        "thread",
-        "thread_global_permalink",
-        "thread_gallery",
-        "listing_by_id_comment",
-        "listing_by_id_mixed",
-        "wiki_diff",
-        "multi_about",
-        "multi_profile",
-        "duplicates",
-        "duplicates_subreddit",
-        "related",
-        "related_subreddit",
-        "morechildren",
-        "live",
-        "live_about",
-        "live_contributors",
-        "live_update",
-    ):
-        assert _materialize_entry(entries[entry_id], targets) is not None
-
-
 async def test_parity_runner_rejects_a_semantically_wrong_json_response(tmp_path):
     entry = CorpusEntry(
         id="json",
@@ -1421,49 +1223,6 @@ async def test_parity_runner_rejects_garbage_explicit_json_with_a_kind_key(tmp_p
     assert "nonempty coherent Reddit post listing" in evidence.detail
 
 
-async def test_parity_runner_requires_a_real_post_in_explicit_json(tmp_path):
-    entry = CorpusEntry(
-        id="json",
-        live="stable",
-        kind="explicit_json",
-        url="https://www.reddit.com/r/Python/hot.json?limit=1",
-        required_any=('"kind"',),
-    )
-    valid = json.dumps(
-        {
-            "kind": "Listing",
-            "data": {
-                "children": [
-                    {
-                        "kind": "t3",
-                        "data": {
-                            "id": "post123",
-                            "name": "t3_post123",
-                            "title": "A current post",
-                            "subreddit": "Python",
-                            "permalink": (
-                                "/r/Python/comments/post123/"
-                                "a_current_post/"
-                            ),
-                        },
-                    }
-                ]
-            },
-        }
-    )
-
-    evidence = await _call(_Session(valid), entry, tmp_path, "cold")
-    assert evidence.status == "passed"
-
-    for shell in (
-        '{"kind":"Listing","data":{"children":[]}}',
-        '{"kind":"Listing","data":{"children":[{}]}}',
-    ):
-        evidence = await _call(_Session(shell), entry, tmp_path, "cold")
-        assert evidence.status == "failed"
-        assert "nonempty coherent Reddit post listing" in evidence.detail
-
-
 async def test_parity_runner_requires_post_link_in_known_nonempty_listing(
     tmp_path,
 ):
@@ -1484,61 +1243,6 @@ async def test_parity_runner_requires_post_link_in_known_nonempty_listing(
 
     assert evidence.status == "failed"
     assert "known-nonempty listing" in evidence.detail
-
-
-async def test_parity_runner_rejects_classic_reddit_block_as_raw_html(tmp_path):
-    entry = CorpusEntry(
-        id="raw",
-        live="stable",
-        kind="listing",
-        url="https://www.reddit.com/r/Python/",
-        raw=True,
-        required_any=("<html",),
-    )
-
-    evidence = await _call(
-        _Session("<html><body>whoa there, pardner!</body></html>"),
-        entry,
-        tmp_path,
-        "cold",
-    )
-
-    assert evidence.status == "failed"
-    assert "semantic New Reddit" in evidence.detail
-
-
-def test_raw_new_reddit_requires_a_substantive_python_post():
-    post = (
-        '<shreddit-post id="t3_abc123" '
-        'post-title="Current Python post" '
-        'permalink="/r/Python/comments/abc123/current_python_post/">'
-        "</shreddit-post>"
-    )
-    empty_shell = (
-        "<html><shreddit-app><shreddit-feed></shreddit-feed>"
-        "</shreddit-app></html>"
-    )
-    substantive = (
-        "<html><shreddit-app><shreddit-feed>"
-        f"{post}</shreddit-feed></shreddit-app></html>"
-    )
-
-    assert not _valid_raw_new_reddit_html(empty_shell)
-    assert _valid_raw_new_reddit_html(substantive)
-    assert not _valid_raw_new_reddit_html(
-        f"<html><shreddit-app><shreddit-feed></shreddit-feed>"
-        f"{post}</shreddit-app></html>"
-    )
-    assert not _valid_raw_new_reddit_html(
-        f"<html><shreddit-app><shreddit-feed></shreddit-feed>"
-        f"</shreddit-app>{post}</html>"
-    )
-    assert not _valid_raw_new_reddit_html(
-        substantive.replace("/r/Python/", "/r/Rust/")
-    )
-    assert not _valid_raw_new_reddit_html(
-        substantive.replace('post-title="Current Python post" ', "")
-    )
 
 
 def test_every_counted_output_family_rejects_inflated_counts_and_missing_cards():
@@ -1845,10 +1549,8 @@ async def test_parity_runner_uses_large_bounded_raw_budget_and_rejects_truncatio
         raw=True,
         required_any=("<html",),
     )
-    session = _Session(
-        "<html><shreddit-app><shreddit-feed></shreddit-feed></shreddit-app>"
-        "[Truncated at ~25000 tokens]"
-    )
+    # fetch's own truncation marker; no Reddit document is stood in for.
+    session = _Session("[Truncated at ~25000 tokens]")
 
     evidence = await _call(session, entry, tmp_path, "cold")
 

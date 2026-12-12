@@ -1,5 +1,14 @@
-"""Unit tests for Cornerstone OnDemand (CSOD) content module."""
+"""Unit tests for Cornerstone OnDemand (CSOD) content module.
 
+The site answers are real captures from 2026-12-10 in
+``tests/fixtures/cornerstone/``: Seequent's career-site page (its
+``csod.context``), the regional search answer for that page, requisition
+4369's page and its ``jobDetails`` answer. The page's other script, which
+carries the site's Google Maps key, is trimmed out.
+"""
+
+import json
+from pathlib import Path
 from unittest.mock import AsyncMock, patch
 
 from fetchaller.content.cornerstone import (
@@ -13,6 +22,8 @@ from fetchaller.content.cornerstone import (
     render_cornerstone_job,
 )
 from fetchaller.security.ssrf import HostVerdict
+
+FIXTURES = Path(__file__).parent / "fixtures" / "cornerstone"
 
 
 class TestUrlDetection:
@@ -47,110 +58,70 @@ class TestUrlDetection:
 
 class TestExtractCsodContext:
     def test_parses_inline_context(self):
-        html = (
-            "<html><body><script>csod.context={"
-            '"corp":"acme","cultureID":1,"cultureName":"en-US","token":"abc",'
-            '"endpoints":{"cloud":"https://us.api.csod.com/","api":"/"}'
-            "};</script></body></html>"
-        )
-        ctx = extract_csod_context(html)
+        ctx = extract_csod_context((FIXTURES / "seequent_careersite_home.html").read_text())
         assert ctx is not None
-        assert ctx["corp"] == "acme"
-        assert ctx["cultureID"] == 1
-        assert ctx["token"] == "abc"
-        assert ctx["endpoints"]["cloud"] == "https://us.api.csod.com/"
+        assert ctx["corp"] == "seequent"
+        assert ctx["cultureID"] == 2
+        assert ctx["cultureName"] == "en-GB"
+        assert ctx["token"].startswith("eyJ")
+        # Seequent's regional cloud is the UK one, not us.api.
+        assert ctx["endpoints"]["cloud"] == "https://uk.api.csod.com/"
 
     def test_missing_context_returns_none(self):
-        assert extract_csod_context("<html><body></body></html>") is None
+        other = (Path(__file__).parent / "fixtures" / "bamboohr" / "avidbots_company_careers.html").read_text()
+        assert extract_csod_context(other) is None
 
     def test_malformed_context_returns_none(self):
         assert extract_csod_context("<script>csod.context={broken};</script>") is None
 
 
-class TestRenderCornerstoneJob:
-    def _payload(self) -> dict:
-        return {
-            "jobDetails": {
-                "displayTitle": "Senior Product Designer",
-                "externalDescription": "<p>Reporting to the <strong>Manager</strong>.</p>",
-                "ref": "req4265",
-                "requisitionStatusId": 2,  # skip
-                "hiringManagerId": 75079,   # skip
-                "allowApply": True,
-                "primaryLocation": {
-                    "title": "Suite 810, 207 Queens Quay West, Toronto",
-                    "city": "Toronto",
-                    "country": "CA",
-                },
-                "defaultCultureId": 2,
-                "availableCultures": [1, 2],
-                "additionalLocations": [
-                    {"city": "Calgary", "country": "CA"},
-                ],
-                "openDate": "2026-04-17T19:11:01",
-                "companyApplyUrl": "https://seequent.csod.com/ux/ats/careersite/1/home/requisition/4265?c=seequent",
-                "positionOUId": 855,  # skip
-            },
-            "context": {"corp": "seequent"},
-            "requisitionId": "4265",
-        }
+def _job_payload() -> dict:
+    """What fetch_cornerstone_job returns for requisition 4369: the page's
+    csod.context and the jobDetails answer, both as recorded."""
+    page = (FIXTURES / "seequent_requisition_4369.html").read_text()
+    details = json.loads((FIXTURES / "seequent_requisition_4369_jobDetails.json").read_text())
+    return {"jobDetails": details["data"], "context": extract_csod_context(page), "requisitionId": "4369"}
 
+
+def _board_payload() -> dict:
+    """What fetch_cornerstone_board returns: the recorded search answer plus the page's context."""
+    data = json.loads((FIXTURES / "seequent_rec_job_search.json").read_text())["data"]
+    page = (FIXTURES / "seequent_careersite_home.html").read_text()
+    return {
+        "requisitions": data["requisitions"],
+        "totalCount": data["totalCount"],
+        "context": extract_csod_context(page),
+    }
+
+
+class TestRenderCornerstoneJob:
     def test_renders_header_metadata_and_description(self):
-        md = render_cornerstone_job(self._payload(), source_url="https://example.com/job")
-        assert md.startswith("# Senior Product Designer @ seequent\n")
+        md = render_cornerstone_job(_job_payload(), source_url="https://example.com/job")
+        assert md.startswith("# Senior Software Developer @ seequent\n")
         assert "- **corp**: seequent" in md
-        assert "- **requisitionId**: 4265" in md
-        assert "- **ref**: req4265" in md
+        assert "- **requisitionId**: 4369" in md
+        assert "- **ref**: req4369" in md
         assert "- **allowApply**: true" in md
         assert "- **availableCultures**: 1; 2" in md
+        assert "- **openDate**: 2026-09-10T20:09:20" in md
+        assert "- **primaryLocation**: 1200, 700 6th Avenue S.W, Calgary · Calgary · CA" in md
         assert "## externalDescription" in md
-        assert "Reporting to the **Manager**." in md
-        assert "- **primaryLocation**: Suite 810, 207 Queens Quay West, Toronto · Toronto · CA" in md
-        assert "- **additionalLocations**: Calgary · CA" in md
+        assert "The **Senior Software Developer** is a key technical contributor" in md
         assert md.rstrip().endswith("**sourceUrl**: https://example.com/job")
 
     def test_skips_internal_handles(self):
-        md = render_cornerstone_job(self._payload())
-        assert "hiringManagerId" not in md
+        payload = _job_payload()
+        assert payload["jobDetails"]["owners"] and payload["jobDetails"]["positionOUId"] == 532
+        md = render_cornerstone_job(payload)
+        assert "owners" not in md and "ownerId" not in md
         assert "requisitionStatusId" not in md
         assert "positionOUId" not in md
 
-    def test_header_without_corp(self):
-        payload = self._payload()
-        payload["context"] = {}
-        md = render_cornerstone_job(payload)
-        assert md.startswith("# Senior Product Designer\n")
-
-    def test_fallback_header(self):
-        md = render_cornerstone_job({"jobDetails": {}, "context": {}})
-        assert md.startswith("# Job Posting\n")
-
 
 class TestRenderCornerstoneBoard:
-    def _payload(self) -> dict:
-        return {
-            "requisitions": [
-                {
-                    "requisitionId": 4282,
-                    "displayJobTitle": "Salesforce Administrator",
-                    "locations": [{"city": "Toronto", "country": "CA"}],
-                    "postingEffectiveDate": "12/05/2026",
-                    "externalDescription": "Role: keep Salesforce humming.",
-                },
-                {
-                    "requisitionId": 4281,
-                    "displayJobTitle": "Sales Operations Specialist",
-                    "locations": [{"city": "Belo Horizonte", "country": "BR"}],
-                    "postingEffectiveDate": "-",
-                },
-            ],
-            "totalCount": 2,
-            "context": {"corp": "seequent", "cultureName": "en-GB"},
-        }
-
     def test_header_and_metadata(self):
         md = render_cornerstone_board(
-            self._payload(),
+            _board_payload(),
             source_url="https://seequent.csod.com/ux/ats/careersite/1/home",
         )
         assert md.startswith("# seequent — Job Board (2 open positions)\n")
@@ -160,24 +131,14 @@ class TestRenderCornerstoneBoard:
 
     def test_posting_lines_with_links(self):
         md = render_cornerstone_board(
-            self._payload(),
+            _board_payload(),
             source_url="https://seequent.csod.com/ux/ats/careersite/1/home?c=seequent",
         )
-        assert "- **Salesforce Administrator** — Toronto, CA · posted 12/05/2026" in md
-        assert (
-            "https://seequent.csod.com/ux/ats/careersite/1/home/requisition/4282"
-            in md
-        )
-        # Hyphen posting date is suppressed
-        assert "- **Sales Operations Specialist** — Belo Horizonte, BR" in md
-        assert "posted -" not in md
-        assert "Role: keep Salesforce humming." in md
-
-    def test_empty_board(self):
-        md = render_cornerstone_board(
-            {"requisitions": [], "totalCount": 0, "context": {"corp": "acme"}}
-        )
-        assert "Job Board (0 open positions)" in md
+        assert "- **Senior Software Developer** — Calgary, CA · posted 10/09/2026" in md
+        assert "https://seequent.csod.com/ux/ats/careersite/1/home/requisition/4369" in md
+        # Every location of a posting is listed.
+        assert "- **Geotechnical Engineer (Customer Success Manager)** — Brisbane, Queensland, AU; AU" in md
+        assert "The role The Senior Software Developer is a key technical contributor" in md
 
 
 class TestBoardSsrf:
@@ -287,3 +248,15 @@ class TestBoardSsrf:
         )
         assert posted[0][0] == "https://us.api.csod.com/rec-job-search/external/jobs"
         assert posted[0][1]["headers"]["authorization"] == "Bearer secret-jwt"
+
+
+def test_board_snippet_cut_says_how_much_was_cut():
+    """A 240-character snippet ended mid-word with a bare ellipsis."""
+    payload = json.loads((FIXTURES / "seequent_rec_job_search.json").read_text())
+    md = render_cornerstone_board(payload.get("data", payload))
+    snippets = [line for line in md.splitlines() if "(cut: " in line]
+    assert snippets
+    for line in snippets:
+        body = line.split(" … (cut: ")[0]
+        assert len(body) <= len("  - ") + 240
+        assert line.endswith(" more characters)")

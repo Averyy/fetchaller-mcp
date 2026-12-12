@@ -1,0 +1,639 @@
+{
+ "products": [
+  {
+   "productId": "d730ecf1-5a3e-4106-bd95-68fc95d3de3a",
+   "retailerProductId": "776891EA",
+   "type": "REGULAR",
+   "name": "Greenhouse Organic Ginger Turmeric Wellness Shots Fiery Ginger 4 x 60 ml (bottles)",
+   "brand": "Greenhouse",
+   "packSizeDescription": "4 x 60ml",
+   "price": {
+    "amount": "14.99",
+    "currency": "CAD"
+   },
+   "unitPrice": {
+    "price": {
+     "amount": "6.25",
+     "currency": "CAD"
+    },
+    "unit": "fop.price.per.100ml",
+    "unitName": "PER_100ML"
+   },
+   "available": true,
+   "isVerifiedPurchase": false,
+   "quantityInBasket": 0,
+   "maxQuantityReached": false,
+   "promotions": [
+    {
+     "promoId": "a8554725-bd4a-47a1-8067-acb36f26e588",
+     "retailerPromotionId": "1001235568_6966edd8-7158-4f49-8dcb-6b3b07e67b5d",
+     "description": "SALE",
+     "type": "OFFER",
+     "presentationMode": "DEFAULT",
+     "limitReached": false
+    },
+    {
+     "promoId": "1185557e-e2dc-42f6-9c7d-2fb575d3ac34",
+     "retailerPromotionId": "9362140_acd2cceb-5ce4-4d13-a678-412213a3e9f2",
+     "description": "SCENE+ Buy 1 Earn 100 Points",
+     "type": "LOYALTY",
+     "presentationMode": "DEFAULT",
+     "limitReached": false
+    }
+   ],
+   "taxCodesDisplayNames": [],
+   "promoPrice": {
+    "amount": "13.99",
+    "currency": "CAD"
+   },
+   "promoUnitPrice": {
+    "price": {
+     "amount": "5.83",
+     "currency": "CAD"
+    },
+    "unit": "fop.price.per.100ml",
+    "unitName": "PER_100ML"
+   },
+   "imageConfig": {
+    "availableFormats": [
+     "jpg",
+     "webp"
+    ],
+    "availableResolutions": [
+     "100x100",
+     "150x150",
+     "200x200",
+     "300x300",
+     "350x350",
+     "410x410",
+     "500x500",
+     "640x640",
+     "800x800",
+     "960x960",
+     "1120x1120",
+     "1280x1280"
+    ]
+   },
+   "imageIds": [
+    "06ca8fdc-868a-4ff0-8958-261243e4f043",
+    "c79c59b6-e754-4f92-a822-9b42e9ec0e00",
+    "6b61e74c-93e4-497f-a15b-a7c24124f841",
+    "ba711bfb-89d5-40c6-9c9c-d309be825f7d",
+    "a591b3b9-7ab5-4738-811a-66e8c23fe8f7"
+   ],
+   "iconAttributes": [
+    {
+     "label": "Organic",
+     "file": "organic"
+    }
+   ],
+   "icons": [],
+   "basketLines": [],
+   "quickAddEligible": true,
+   "timeRestricted": false,
+   "alternatives": [],
+   "isInShoppingList": false,
+   "isInCurrentCatalog": true,
+   "retailerFinancingPlanIds": [],
+   "alcohol": false,
+   "categoryPath": [
+    "Fresh Fruits & Vegetables",
+    "Refrigerated Juices, Smoothies & Kombucha"
+   ],
+   "isNew": false
+  },
+  {
+   "productId": "92dea028-353d-4b94-8b8f-544de5f54bff",
+   "retailerProductId": "27546EA",
+   "type": "REGULAR",
+   "name": "Carrots Mini 340 g",
+   "packSizeDescription": "340g",
+   "price": {
+    "amount": "3.99",
+    "currency": "CAD"
+   },
+   "unitPrice": {
+    "price": {
+     "amount": "1.17",
+     "currency": "CAD"
+    },
+    "unit": "fop.price.per.100gram",
+    "unitName": "PER_100G"
+   },
+   "available": true,
+   "isVerifiedPurchase": false,
+   "quantityInBasket": 0,
+   "maxQuantityReached": false,
+   "promotions": [
+    {
+     "promoId": "bc8420be-15c4-47e2-a02d-fa986e995b6d",
+     "retailerPromotionId": "208039_75e645ed-4271-4b86-90fd-139363610a79",
+     "description": "SALE",
+     "type": "OFFER",
+     "presentationMode": "DEFAULT",
+     "limitReached": false
+    },
+    {
+     "promoId": "3fa0c9f6-296c-4056-a258-95fe8a1a2e7f",
+     "retailerPromotionId": "9373249_0c4acc95-7a6d-4537-9310-90448fe2fab5",
+     "description": "SCENE+ Buy 1 Earn 50 Points",
+     "type": "LOYALTY",
+     "presentationMode": "DEFAULT",
+     "limitReached": false
+    }
+   ],
+   "taxCodesDisplayNames": [],
+   "imageConfig": {
+    "availableFormats": [
+     "jpg",
+     "webp"
+    ],
+    "availableResolutions": [
+     "100x100",
+     "150x150",
+     "200x200",
+     "300x300",
+     "350x350",
+     "410x410",
+     "500x500",
+     "640x640",
+     "800x800",
+     "960x960",
+     "1120x1120",
+     "1280x1280"
+    ]
+   },
+   "imageIds": [
+    "9a9e369a-2ace-4f08-a5ce-7793b8dd57a1"
+   ],
+   "iconAttributes": [],
+   "icons": [],
+   "basketLines": [],
+   "quickAddEligible": true,
+   "timeRestricted": false,
+   "alternatives": [],
+   "isInShoppingList": false,
+   "isInCurrentCatalog": true,
+   "retailerFinancingPlanIds": [],
+   "alcohol": false,
+   "categoryPath": [
+    "Fresh Fruits & Vegetables",
+    "Fresh Cut Fruits & Vegetables",
+    "Fresh Cut Vegetables"
+   ],
+   "isNew": false
+  },
+  {
+   "productId": "bd65ee99-54ec-4e83-84f2-e8f2f50bebf6",
+   "retailerProductId": "961237EA",
+   "type": "REGULAR",
+   "name": "Mango Large 1 Count ",
+   "price": {
+    "amount": "3.99",
+    "currency": "CAD"
+   },
+   "unitPrice": {
+    "price": {
+     "amount": "3.99",
+     "currency": "CAD"
+    },
+    "unit": "fop.price.per.each",
+    "unitName": "EACH"
+   },
+   "available": true,
+   "isVerifiedPurchase": false,
+   "quantityInBasket": 0,
+   "maxQuantityReached": false,
+   "promotions": [
+    {
+     "promoId": "9079537d-b5d1-47f6-bbb3-79a5435ad846",
+     "retailerPromotionId": "900105445_fce4bc3a-61ed-43ba-9d7b-5c2faff5f95d",
+     "description": "SALE",
+     "type": "OFFER",
+     "presentationMode": "DEFAULT",
+     "limitReached": false
+    },
+    {
+     "promoId": "cccc2550-5713-42a2-a027-68bc137d0619",
+     "retailerPromotionId": "4652153_b67455df-7970-4005-98e0-a2aeb89418a3",
+     "description": "SCENE+ Buy 2 Earn 100 Points",
+     "type": "LOYALTY",
+     "presentationMode": "DEFAULT",
+     "limitReached": false
+    }
+   ],
+   "taxCodesDisplayNames": [],
+   "promoPrice": {
+    "amount": "3.79",
+    "currency": "CAD"
+   },
+   "promoUnitPrice": {
+    "price": {
+     "amount": "3.79",
+     "currency": "CAD"
+    },
+    "unit": "fop.price.per.each",
+    "unitName": "EACH"
+   },
+   "imageConfig": {
+    "availableFormats": [
+     "jpg",
+     "webp"
+    ],
+    "availableResolutions": [
+     "100x100",
+     "150x150",
+     "200x200",
+     "300x300",
+     "350x350",
+     "410x410",
+     "500x500",
+     "640x640",
+     "800x800",
+     "960x960",
+     "1120x1120",
+     "1280x1280"
+    ]
+   },
+   "imageIds": [
+    "d58b74c7-a1dd-4899-90b8-837018c729f2"
+   ],
+   "iconAttributes": [],
+   "icons": [],
+   "basketLines": [],
+   "quickAddEligible": true,
+   "timeRestricted": false,
+   "alternatives": [],
+   "isInShoppingList": false,
+   "isInCurrentCatalog": true,
+   "retailerFinancingPlanIds": [],
+   "alcohol": false,
+   "categoryPath": [
+    "Fresh Fruits & Vegetables",
+    "Fresh Fruits",
+    "Tropical & Specialty"
+   ],
+   "isNew": false
+  },
+  {
+   "productId": "d039c1e6-f2cf-4500-a757-f91691a5c66d",
+   "retailerProductId": "15227EA",
+   "type": "REGULAR",
+   "name": "Oasis Lactose Free Smoothie Strawberry Banana 1.6 L",
+   "brand": "Oasis",
+   "packSizeDescription": "1.6L",
+   "price": {
+    "amount": "6.99",
+    "currency": "CAD"
+   },
+   "unitPrice": {
+    "price": {
+     "amount": "0.44",
+     "currency": "CAD"
+    },
+    "unit": "fop.price.per.100ml",
+    "unitName": "PER_100ML"
+   },
+   "available": true,
+   "isVerifiedPurchase": false,
+   "quantityInBasket": 0,
+   "maxQuantityReached": false,
+   "taxCodesDisplayNames": [],
+   "imageConfig": {
+    "availableFormats": [
+     "jpg",
+     "webp"
+    ],
+    "availableResolutions": [
+     "100x100",
+     "150x150",
+     "200x200",
+     "300x300",
+     "350x350",
+     "410x410",
+     "500x500",
+     "640x640",
+     "800x800",
+     "960x960",
+     "1120x1120",
+     "1280x1280"
+    ]
+   },
+   "imageIds": [
+    "e0acbdd4-d942-4ae2-85b7-eeee9dd8d344",
+    "8f022faf-132e-4be6-95b1-326749f6d79e",
+    "2b2bedfb-5485-47f8-a38e-76b47e3b2fb3",
+    "6c72265c-d374-435a-9112-3c933b616d1b",
+    "dfea6d52-e20f-4a2d-9c2b-062dc3e20397"
+   ],
+   "iconAttributes": [],
+   "icons": [],
+   "basketLines": [],
+   "quickAddEligible": true,
+   "timeRestricted": false,
+   "alternatives": [],
+   "isInShoppingList": false,
+   "isInCurrentCatalog": true,
+   "retailerFinancingPlanIds": [],
+   "alcohol": false,
+   "categoryPath": [
+    "Fresh Fruits & Vegetables",
+    "Refrigerated Juices, Smoothies & Kombucha"
+   ],
+   "isNew": false
+  },
+  {
+   "productId": "a5408c5c-827c-4682-805a-c11a937d6666",
+   "retailerProductId": "655583EA",
+   "type": "REGULAR",
+   "name": "Snap Peas 285 g",
+   "packSizeDescription": "285g",
+   "price": {
+    "amount": "5.49",
+    "currency": "CAD"
+   },
+   "unitPrice": {
+    "price": {
+     "amount": "0.02",
+     "currency": "CAD"
+    },
+    "unit": "fop.price.per.gram",
+    "unitName": "PER_1G"
+   },
+   "available": true,
+   "isVerifiedPurchase": false,
+   "quantityInBasket": 0,
+   "maxQuantityReached": false,
+   "taxCodesDisplayNames": [],
+   "imageConfig": {
+    "availableFormats": [
+     "jpg",
+     "webp"
+    ],
+    "availableResolutions": [
+     "100x100",
+     "150x150",
+     "200x200",
+     "300x300",
+     "350x350",
+     "410x410",
+     "500x500",
+     "640x640",
+     "800x800",
+     "960x960",
+     "1120x1120",
+     "1280x1280"
+    ]
+   },
+   "imageIds": [
+    "cc2e527b-2e95-4b21-872f-c54aab5dc158"
+   ],
+   "iconAttributes": [],
+   "icons": [],
+   "basketLines": [],
+   "quickAddEligible": true,
+   "timeRestricted": false,
+   "alternatives": [],
+   "isInShoppingList": false,
+   "isInCurrentCatalog": true,
+   "retailerFinancingPlanIds": [],
+   "alcohol": false,
+   "categoryPath": [
+    "Fresh Fruits & Vegetables",
+    "Fresh Vegetables",
+    "Peas"
+   ],
+   "isNew": false
+  },
+  {
+   "productId": "261fc635-01ae-4d46-86f0-bd23d2d86365",
+   "retailerProductId": "130657EA",
+   "type": "REGULAR",
+   "name": "Organic Onions Yellow 1.36 kg",
+   "packSizeDescription": "1.36kg",
+   "price": {
+    "amount": "6.49",
+    "currency": "CAD"
+   },
+   "unitPrice": {
+    "price": {
+     "amount": "4.77",
+     "currency": "CAD"
+    },
+    "unit": "fop.price.per.kg",
+    "unitName": "PER_1KG"
+   },
+   "available": true,
+   "isVerifiedPurchase": false,
+   "quantityInBasket": 0,
+   "maxQuantityReached": false,
+   "taxCodesDisplayNames": [],
+   "imageConfig": {
+    "availableFormats": [
+     "jpg",
+     "webp"
+    ],
+    "availableResolutions": [
+     "100x100",
+     "150x150",
+     "200x200",
+     "300x300",
+     "350x350",
+     "410x410",
+     "500x500",
+     "640x640",
+     "800x800",
+     "960x960",
+     "1120x1120",
+     "1280x1280"
+    ]
+   },
+   "imageIds": [
+    "cf3c1f48-ea2e-4b18-bac7-97cd5e86f98b"
+   ],
+   "iconAttributes": [
+    {
+     "label": "Vegetarian",
+     "file": "vegetarian"
+    },
+    {
+     "label": "Vegan",
+     "file": "vegan"
+    },
+    {
+     "label": "Organic",
+     "file": "organic"
+    }
+   ],
+   "icons": [],
+   "basketLines": [],
+   "quickAddEligible": true,
+   "timeRestricted": false,
+   "alternatives": [],
+   "isInShoppingList": false,
+   "isInCurrentCatalog": true,
+   "retailerFinancingPlanIds": [],
+   "alcohol": false,
+   "categoryPath": [
+    "Fresh Fruits & Vegetables",
+    "Fresh Vegetables",
+    "Onions & Shallots"
+   ],
+   "isNew": false
+  },
+  {
+   "productId": "4414b327-fb1d-4689-9872-bbe4e89eb2af",
+   "retailerProductId": "683794EA",
+   "type": "REGULAR",
+   "name": "GT's Kombucha Organic & Raw Gingerade 1.4 L",
+   "brand": "GT's Kombucha",
+   "packSizeDescription": "1.4L",
+   "price": {
+    "amount": "11.79",
+    "currency": "CAD"
+   },
+   "unitPrice": {
+    "price": {
+     "amount": "8.42",
+     "currency": "CAD"
+    },
+    "unit": "fop.price.per.litre",
+    "unitName": "PER_LITRE"
+   },
+   "available": true,
+   "isVerifiedPurchase": false,
+   "quantityInBasket": 0,
+   "maxQuantityReached": false,
+   "promotions": [
+    {
+     "promoId": "0bd5ce0c-3c9f-40f6-9818-fbfe61970f64",
+     "retailerPromotionId": "208041_2c8eb2c0-8700-4cc1-9de3-40b7b3872898",
+     "description": "SALE",
+     "type": "OFFER",
+     "presentationMode": "DEFAULT",
+     "limitReached": false
+    }
+   ],
+   "taxCodesDisplayNames": [],
+   "promoPrice": {
+    "amount": "11.59",
+    "currency": "CAD"
+   },
+   "promoUnitPrice": {
+    "price": {
+     "amount": "8.28",
+     "currency": "CAD"
+    },
+    "unit": "fop.price.per.litre",
+    "unitName": "PER_LITRE"
+   },
+   "imageConfig": {
+    "availableFormats": [
+     "jpg",
+     "webp"
+    ],
+    "availableResolutions": [
+     "100x100",
+     "150x150",
+     "200x200",
+     "300x300",
+     "350x350",
+     "410x410",
+     "500x500",
+     "640x640",
+     "800x800",
+     "960x960",
+     "1120x1120",
+     "1280x1280"
+    ]
+   },
+   "imageIds": [
+    "07d28170-2e9c-42e1-a342-1742f0208cb5",
+    "aa806fd5-426d-4a6c-928c-83841de7d12d"
+   ],
+   "iconAttributes": [
+    {
+     "label": "Organic",
+     "file": "organic"
+    }
+   ],
+   "icons": [],
+   "basketLines": [],
+   "quickAddEligible": true,
+   "timeRestricted": false,
+   "alternatives": [],
+   "isInShoppingList": false,
+   "isInCurrentCatalog": true,
+   "retailerFinancingPlanIds": [],
+   "alcohol": false,
+   "categoryPath": [
+    "Fresh Fruits & Vegetables",
+    "Refrigerated Juices, Smoothies & Kombucha"
+   ],
+   "isNew": false
+  },
+  {
+   "productId": "e4e0c4ff-8abe-4033-8958-12ed55f6c9b6",
+   "retailerProductId": "958902EA",
+   "type": "REGULAR",
+   "name": "Banana 1 Count (ripe in 3-4 days)",
+   "brand": "Dole",
+   "price": {
+    "amount": "0.44",
+    "currency": "CAD"
+   },
+   "unitPrice": {
+    "price": {
+     "amount": "0.44",
+     "currency": "CAD"
+    },
+    "unit": "fop.price.per.each",
+    "unitName": "EACH"
+   },
+   "available": true,
+   "isVerifiedPurchase": false,
+   "quantityInBasket": 0,
+   "maxQuantityReached": false,
+   "taxCodesDisplayNames": [],
+   "imageConfig": {
+    "availableFormats": [
+     "jpg",
+     "webp"
+    ],
+    "availableResolutions": [
+     "100x100",
+     "150x150",
+     "200x200",
+     "300x300",
+     "350x350",
+     "410x410",
+     "500x500",
+     "640x640",
+     "800x800",
+     "960x960",
+     "1120x1120",
+     "1280x1280"
+    ]
+   },
+   "imageIds": [
+    "a99db4f1-7540-41fb-aa53-1b10e48f327b"
+   ],
+   "iconAttributes": [],
+   "icons": [],
+   "basketLines": [],
+   "quickAddEligible": true,
+   "timeRestricted": false,
+   "alternatives": [],
+   "isInShoppingList": false,
+   "isInCurrentCatalog": true,
+   "retailerFinancingPlanIds": [],
+   "alcohol": false,
+   "categoryPath": [
+    "Fresh Fruits & Vegetables",
+    "Fresh Fruits",
+    "Bananas"
+   ],
+   "isNew": false
+  }
+ ]
+}

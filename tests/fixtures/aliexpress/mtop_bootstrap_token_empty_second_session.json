@@ -1,0 +1,9 @@
+{
+ "url": "https://acs.aliexpress.com/h5/mtop.aliexpress.pdp.pc.query/1.0/?jsv=2.5.1&appKey=12574478&t=1796983736593&sign=c2654026e914295f6d0449114dbbd815&api=mtop.aliexpress.pdp.pc.query&v=1.0&timeout=5000&type=originaljson&dataType=json&data=%7B%7D",
+ "status": 200,
+ "headers": {
+  "content-type": "application/json;charset=UTF-8",
+  "set-cookie": "_m_h5_tk=35227dd46ab491595712d43dc5f713cd_1796985536770;Path=/;Domain=aliexpress.com;Max-Age=604800;SameSite=None;Secure; _m_h5_tk_enc=9200870963741673d2de808b8d36d3db;Path=/;Domain=aliexpress.com;Max-Age=604800;SameSite=None;Secure"
+ },
+ "body": "{\"api\":\"mtop.aliexpress.pdp.pc.query\",\"data\":{},\"ret\":[\"FAIL_SYS_TOKEN_EMPTY::令牌为空\"],\"traceId\":\"21032e4e17969837367616080e109c\",\"v\":\"1.0\"}"
+}

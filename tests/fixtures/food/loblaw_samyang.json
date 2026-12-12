@@ -1,0 +1,130 @@
+{
+  "code": "21450283_EA",
+  "articleNumber": "21450283",
+  "uom": "EA",
+  "gtin": "08801073142312",
+  "name": "Stir-Fried Noodle Hot Chicken Ramen, Carbo",
+  "brand": "Samyang",
+  "packageSize": "650 g",
+  "ingredients": "Noodle : Enriched Flour, Modified Starch Blend (modified Potato Starch, Modified Tapioca Starch), Palm Oil, Salt, Glycerol, Vegetable Oil, Guar Gum, Water, Potassium Carbonate, Tocopherols, Soy Lecithin, Sodium Carbonate, Sodium Phosphate, Green Tea Extract, Riboflavin, Citric Acid\nSoup : Water, Artificial Flavour, Soy Sauce, Sugar, Chili Pepper, Habanero Pepper, Vegetable Oil, Onion, Chili Pepper Seed Oil, Garlic, Modified Potato Starch, Chili Pepper Oleoresin, Paprika Oleoresin, Black Pepper, Seasoning\nPowder : Milk Powder, Sugar, Salt, Cheese Powder, Modified Potato Starch, Butter Seasoning, Parsley, Vegetable Oil, Garlic, Black Pepper\nContains : Wheat, Milk, Soy",
+  "nutritionFacts": [
+    {
+      "topNutrition": [
+        {
+          "code": "servingSizeEN",
+          "valueInGram": "130 g",
+          "valuePercent": null,
+          "subNutrients": null
+        },
+        {
+          "code": "houseHoldServingSize",
+          "valueInGram": "1.0 package",
+          "valuePercent": null,
+          "subNutrients": null
+        }
+      ],
+      "calories": {
+        "code": "calories",
+        "valueInGram": "560 cal",
+        "valuePercent": null,
+        "subNutrients": null
+      },
+      "totalFat": {
+        "code": "totalFat",
+        "valueInGram": "21 g",
+        "valuePercent": "28 %",
+        "subNutrients": [
+          {
+            "code": "saturatedFat",
+            "valueInGram": "9 g",
+            "valuePercent": null,
+            "subNutrients": null
+          },
+          {
+            "code": "transFat",
+            "valueInGram": "0.0 g",
+            "valuePercent": "28 %",
+            "subNutrients": null
+          },
+          {
+            "code": "saturatedTransFat",
+            "valueInGram": null,
+            "valuePercent": "45 %",
+            "subNutrients": null
+          }
+        ]
+      },
+      "totalCarbohydrate": {
+        "code": "totalCarbohydrate",
+        "valueInGram": "83 g",
+        "valuePercent": "0 %",
+        "subNutrients": [
+          {
+            "code": "sugar",
+            "valueInGram": "10 g",
+            "valuePercent": "10 %",
+            "subNutrients": null
+          },
+          {
+            "code": "dietaryFiber",
+            "valueInGram": "2 g",
+            "valuePercent": "7 %",
+            "subNutrients": null
+          }
+        ]
+      },
+      "protein": {
+        "code": "protein",
+        "valueInGram": "9 g",
+        "valuePercent": null,
+        "subNutrients": null
+      },
+      "potassium": {
+        "code": "potassium",
+        "valueInGram": "250 mg",
+        "valuePercent": "5 %",
+        "subNutrients": null
+      },
+      "microNutrition": [
+        {
+          "code": "vitaminA",
+          "valueInGram": null,
+          "valuePercent": "0 %",
+          "subNutrients": null
+        },
+        {
+          "code": "vitaminC",
+          "valueInGram": null,
+          "valuePercent": "0 %",
+          "subNutrients": null
+        },
+        {
+          "code": "calcium",
+          "valueInGram": "50 mg",
+          "valuePercent": "4 %",
+          "subNutrients": null
+        },
+        {
+          "code": "iron",
+          "valueInGram": "7.0 mg",
+          "valuePercent": "25 %",
+          "subNutrients": null
+        }
+      ],
+      "disclaimer": "SAMYANG BULDAK CARBONARA RAMEN",
+      "ingredients": "Noodle : Enriched Flour, Modified Starch Blend (modified Potato Starch, Modified Tapioca Starch), Palm Oil, Salt, Glycerol, Vegetable Oil, Guar Gum, Water, Potassium Carbonate, Tocopherols, Soy Lecithin, Sodium Carbonate, Sodium Phosphate, Green Tea Extract, Riboflavin, Citric Acid\nSoup : Water, Artificial Flavour, Soy Sauce, Sugar, Chili Pepper, Habanero Pepper, Vegetable Oil, Onion, Chili Pepper Seed Oil, Garlic, Modified Potato Starch, Chili Pepper Oleoresin, Paprika Oleoresin, Black Pepper, Seasoning\nPowder : Milk Powder, Sugar, Salt, Cheese Powder, Modified Potato Starch, Butter Seasoning, Parsley, Vegetable Oil, Garlic, Black Pepper\nContains : Wheat, Milk, Soy",
+      "cholesterol": {
+        "code": "cholesterol",
+        "valueInGram": "5 mg",
+        "valuePercent": null,
+        "subNutrients": null
+      },
+      "sodium": {
+        "code": "sodium",
+        "valueInGram": "1510 mg",
+        "valuePercent": "66 %",
+        "subNutrients": null
+      }
+    }
+  ]
+}

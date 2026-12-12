@@ -1,0 +1,436 @@
+{
+ "data": {
+  "route": {
+   "type": "CATEGORY",
+   "relative_url": "product-categories/tt-snacks-drinks/tt-chips.html",
+   "redirect_code": 0
+  },
+  "products": {
+   "items": []
+  },
+  "categoryList": [
+   {
+    "id": 5015,
+    "name": "Chips",
+    "url_path": "product-categories/tt-snacks-drinks/tt-chips",
+    "url_suffix": ".html",
+    "children": [],
+    "products": {
+     "items": [
+      {
+       "sku": "54607801",
+       "name": "Da Tou Long Sweet Spicy Guizhou Chips (120g)",
+       "type_id": "simple",
+       "url_key": "54607801-dtl-sweet-spicy-guizhou-chip",
+       "url_suffix": ".html",
+       "stock_status": "IN_STOCK",
+       "size_label": "120g",
+       "uom_type": 1,
+       "weight_uom": "",
+       "was_price": 0,
+       "show_price_average_weight": {
+        "isShowAverageWeight": 0,
+        "isShowPricePerLb": 0,
+        "isShowPricePerKg": 0
+       },
+       "price_range": {
+        "minimum_price": {
+         "final_price": {
+          "currency": "CAD",
+          "value": 4.49
+         }
+        }
+       },
+       "product_tags_v2": {
+        "auto_tags": [],
+        "event_tag": null
+       }
+      },
+      {
+       "sku": "54318601",
+       "name": "Xiang Hai Spicy Crispy Shrimp (80g)",
+       "type_id": "simple",
+       "url_key": "54318601-xianghai-spicy-crispy-shrimp",
+       "url_suffix": ".html",
+       "stock_status": "IN_STOCK",
+       "size_label": "80g",
+       "uom_type": 1,
+       "weight_uom": "",
+       "was_price": 0,
+       "show_price_average_weight": {
+        "isShowAverageWeight": 0,
+        "isShowPricePerLb": 0,
+        "isShowPricePerKg": 0
+       },
+       "price_range": {
+        "minimum_price": {
+         "final_price": {
+          "currency": "CAD",
+          "value": 9.99
+         }
+        }
+       },
+       "product_tags_v2": {
+        "auto_tags": [],
+        "event_tag": null
+       }
+      },
+      {
+       "sku": "54318501",
+       "name": "Xiang Hai Original Crispy Shrimp (80g)",
+       "type_id": "simple",
+       "url_key": "54318501-xianghai-original-crispy-shrimp",
+       "url_suffix": ".html",
+       "stock_status": "IN_STOCK",
+       "size_label": "80g",
+       "uom_type": 1,
+       "weight_uom": "",
+       "was_price": 0,
+       "show_price_average_weight": {
+        "isShowAverageWeight": 0,
+        "isShowPricePerLb": 0,
+        "isShowPricePerKg": 0
+       },
+       "price_range": {
+        "minimum_price": {
+         "final_price": {
+          "currency": "CAD",
+          "value": 9.99
+         }
+        }
+       },
+       "product_tags_v2": {
+        "auto_tags": [],
+        "event_tag": null
+       }
+      },
+      {
+       "sku": "54289601",
+       "name": "Orion Samyang Spicy Noodle Potato Chips (70g)",
+       "type_id": "simple",
+       "url_key": "54289601-orion-samyang-spicy-noodle-potato-chips",
+       "url_suffix": ".html",
+       "stock_status": "IN_STOCK",
+       "size_label": "70g",
+       "uom_type": 1,
+       "weight_uom": "",
+       "was_price": 0,
+       "show_price_average_weight": {
+        "isShowAverageWeight": 0,
+        "isShowPricePerLb": 0,
+        "isShowPricePerKg": 0
+       },
+       "price_range": {
+        "minimum_price": {
+         "final_price": {
+          "currency": "CAD",
+          "value": 3.29
+         }
+        }
+       },
+       "product_tags_v2": {
+        "auto_tags": [],
+        "event_tag": null
+       }
+      },
+      {
+       "sku": "53998901",
+       "name": "Prinze Spicy Flavoured Chives Chips (60g)",
+       "type_id": "simple",
+       "url_key": "53998901-prinze-spicy-chives-chips",
+       "url_suffix": ".html",
+       "stock_status": "IN_STOCK",
+       "size_label": "60g",
+       "uom_type": 1,
+       "weight_uom": "",
+       "was_price": 0,
+       "show_price_average_weight": {
+        "isShowAverageWeight": 0,
+        "isShowPricePerLb": 0,
+        "isShowPricePerKg": 0
+       },
+       "price_range": {
+        "minimum_price": {
+         "final_price": {
+          "currency": "CAD",
+          "value": 3.99
+         }
+        }
+       },
+       "product_tags_v2": {
+        "auto_tags": [],
+        "event_tag": null
+       }
+      },
+      {
+       "sku": "53998801",
+       "name": "Prinze Original Chives Chips (60g)",
+       "type_id": "simple",
+       "url_key": "53998801-prinze-original-chives-chips",
+       "url_suffix": ".html",
+       "stock_status": "IN_STOCK",
+       "size_label": "60g",
+       "uom_type": 1,
+       "weight_uom": "",
+       "was_price": 0,
+       "show_price_average_weight": {
+        "isShowAverageWeight": 0,
+        "isShowPricePerLb": 0,
+        "isShowPricePerKg": 0
+       },
+       "price_range": {
+        "minimum_price": {
+         "final_price": {
+          "currency": "CAD",
+          "value": 3.99
+         }
+        }
+       },
+       "product_tags_v2": {
+        "auto_tags": [],
+        "event_tag": null
+       }
+      },
+      {
+       "sku": "54361401",
+       "name": "Dian Er Wa Garlic Butter Flavoured Red Potato Chip (130g)",
+       "type_id": "simple",
+       "url_key": "54361401-dian-er-wa-garlic-butter-red-potato-chip",
+       "url_suffix": ".html",
+       "stock_status": "IN_STOCK",
+       "size_label": "130g",
+       "uom_type": 1,
+       "weight_uom": "",
+       "was_price": 0,
+       "show_price_average_weight": {
+        "isShowAverageWeight": 0,
+        "isShowPricePerLb": 0,
+        "isShowPricePerKg": 0
+       },
+       "price_range": {
+        "minimum_price": {
+         "final_price": {
+          "currency": "CAD",
+          "value": 3.59
+         }
+        }
+       },
+       "product_tags_v2": {
+        "auto_tags": [],
+        "event_tag": null
+       }
+      },
+      {
+       "sku": "54361301",
+       "name": "Dian Er Wa Original Flavoured Red Potato Chip (130g)",
+       "type_id": "simple",
+       "url_key": "54361301-dian-er-wa-original-red-potato-chip",
+       "url_suffix": ".html",
+       "stock_status": "IN_STOCK",
+       "size_label": "130g",
+       "uom_type": 1,
+       "weight_uom": "",
+       "was_price": 0,
+       "show_price_average_weight": {
+        "isShowAverageWeight": 0,
+        "isShowPricePerLb": 0,
+        "isShowPricePerKg": 0
+       },
+       "price_range": {
+        "minimum_price": {
+         "final_price": {
+          "currency": "CAD",
+          "value": 3.59
+         }
+        }
+       },
+       "product_tags_v2": {
+        "auto_tags": [],
+        "event_tag": null
+       }
+      },
+      {
+       "sku": "54299201",
+       "name": "Lumila Coriander Potato Chips (45g)",
+       "type_id": "simple",
+       "url_key": "54299201-lumila-coriander-potato-chip",
+       "url_suffix": ".html",
+       "stock_status": "IN_STOCK",
+       "size_label": "45g",
+       "uom_type": 1,
+       "weight_uom": "",
+       "was_price": 0,
+       "show_price_average_weight": {
+        "isShowAverageWeight": 0,
+        "isShowPricePerLb": 0,
+        "isShowPricePerKg": 0
+       },
+       "price_range": {
+        "minimum_price": {
+         "final_price": {
+          "currency": "CAD",
+          "value": 1.69
+         }
+        }
+       },
+       "product_tags_v2": {
+        "auto_tags": [],
+        "event_tag": null
+       }
+      },
+      {
+       "sku": "54299101",
+       "name": "Lumila Yunnan Dai Style Chips (118g)",
+       "type_id": "simple",
+       "url_key": "54299101-lumila-yunnan-dai-style-chips",
+       "url_suffix": ".html",
+       "stock_status": "IN_STOCK",
+       "size_label": "118g",
+       "uom_type": 1,
+       "weight_uom": "",
+       "was_price": 0,
+       "show_price_average_weight": {
+        "isShowAverageWeight": 0,
+        "isShowPricePerLb": 0,
+        "isShowPricePerKg": 0
+       },
+       "price_range": {
+        "minimum_price": {
+         "final_price": {
+          "currency": "CAD",
+          "value": 3.99
+         }
+        }
+       },
+       "product_tags_v2": {
+        "auto_tags": [],
+        "event_tag": null
+       }
+      },
+      {
+       "sku": "54254501",
+       "name": "Lay's Assorted Wavy Chips Share Pack (210g)",
+       "type_id": "simple",
+       "url_key": "54254501-lays-assorted-wavy-chips-share-pack",
+       "url_suffix": ".html",
+       "stock_status": "IN_STOCK",
+       "size_label": "210g",
+       "uom_type": 1,
+       "weight_uom": "",
+       "was_price": 0,
+       "show_price_average_weight": {
+        "isShowAverageWeight": 0,
+        "isShowPricePerLb": 0,
+        "isShowPricePerKg": 0
+       },
+       "price_range": {
+        "minimum_price": {
+         "final_price": {
+          "currency": "CAD",
+          "value": 6.99
+         }
+        }
+       },
+       "product_tags_v2": {
+        "auto_tags": [],
+        "event_tag": null
+       }
+      },
+      {
+       "sku": "54251801",
+       "name": "Calbee Cheese Ham Potato Chip (52g)",
+       "type_id": "simple",
+       "url_key": "54251801-calbee-cheese-ham-potato-chip",
+       "url_suffix": ".html",
+       "stock_status": "IN_STOCK",
+       "size_label": "52g",
+       "uom_type": 1,
+       "weight_uom": "",
+       "was_price": 0,
+       "show_price_average_weight": {
+        "isShowAverageWeight": 0,
+        "isShowPricePerLb": 0,
+        "isShowPricePerKg": 0
+       },
+       "price_range": {
+        "minimum_price": {
+         "final_price": {
+          "currency": "CAD",
+          "value": 2.39
+         }
+        }
+       },
+       "product_tags_v2": {
+        "auto_tags": [],
+        "event_tag": null
+       }
+      },
+      {
+       "sku": "54265801",
+       "name": "Power Corn Original Flavoured Baked Corn Snack (180g)",
+       "type_id": "simple",
+       "url_key": "54265801-yumili-original-flavor-baked-corn-snack",
+       "url_suffix": ".html",
+       "stock_status": "IN_STOCK",
+       "size_label": "180g",
+       "uom_type": 1,
+       "weight_uom": "",
+       "was_price": 0,
+       "show_price_average_weight": {
+        "isShowAverageWeight": 0,
+        "isShowPricePerLb": 0,
+        "isShowPricePerKg": 0
+       },
+       "price_range": {
+        "minimum_price": {
+         "final_price": {
+          "currency": "CAD",
+          "value": 3.29
+         }
+        }
+       },
+       "product_tags_v2": {
+        "auto_tags": [],
+        "event_tag": null
+       }
+      },
+      {
+       "sku": "54265701",
+       "name": "Power Corn Sea Salt Flavoured Baked Corn Snack (180g)",
+       "type_id": "simple",
+       "url_key": "54265701-yumili-sea-salt-flavor-baked-corn-snack",
+       "url_suffix": ".html",
+       "stock_status": "IN_STOCK",
+       "size_label": "180g",
+       "uom_type": 1,
+       "weight_uom": "",
+       "was_price": 0,
+       "show_price_average_weight": {
+        "isShowAverageWeight": 0,
+        "isShowPricePerLb": 0,
+        "isShowPricePerKg": 0
+       },
+       "price_range": {
+        "minimum_price": {
+         "final_price": {
+          "currency": "CAD",
+          "value": 3.29
+         }
+        }
+       },
+       "product_tags_v2": {
+        "auto_tags": [],
+        "event_tag": null
+       }
+      }
+     ],
+     "page_info": {
+      "total_pages": 8,
+      "current_page": 8
+     },
+     "total_count": 260
+    }
+   }
+  ]
+ }
+}

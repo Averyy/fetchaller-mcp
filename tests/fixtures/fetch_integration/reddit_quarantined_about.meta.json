@@ -1,0 +1,15 @@
+{
+ "captured": "2026-12-11",
+ "request": {
+  "method": "GET",
+  "url": "https://www.reddit.com/r/TheRedPill/about.json",
+  "json": null
+ },
+ "status": 403,
+ "headers": {
+  "content-type": "application/json; charset=UTF-8"
+ },
+ "url": "https://www.reddit.com/r/TheRedPill/about.json",
+ "emulation": "reddit_app",
+ "body_file": "reddit_quarantined_about.json"
+}

@@ -1,0 +1,275 @@
+<title></title>
+<script type="text/javascript">var base_index_url = "https://www.aartech.ca/";</script>
+<script type="text/javascript">
+    window.payloads = {};
+
+    window.isMobile = '' ? true : false;
+    window.hidePartNumber = 0;
+    window.isIe11 = 0
+
+    window.Quote = {};
+    window.Quote.quoteCartEnabled = false;
+    window.Quote.showAddToCartForQuotableProducts = false;
+
+    var onlyDisplayAlternates = "0";
+    var displayAlternateField = "";
+    var maximumQuantityLimitForCart = 9000000;
+    var fullStarImage = base_index_url + 'application/modules/core/assets/images/icons/star.png';
+    var halfStarImage = base_index_url + 'application/modules/core/assets/images/icons/star-half.png';
+    var emptyStarImage = base_index_url + 'application/modules/core/assets/images/icons/star-empty.png';
+</script>
+<script type="text/javascript">
+    var autocompleteTranslations = {
+        autocompletePlaceholder: "Search Aartech",
+        autocompleteLabel: "Search Autocomplete",
+        autocompleteButtonLabel: "Search",
+        productLabel: "Products",
+        categoryLabel: "Categories",
+        manufacturerLabel: "Brands",
+        customPageLabel: "Pages"
+    }
+
+    var searchControlId = 1
+    var hidePartNum = 0
+    var omniboxEnabled = 0
+
+    var omniboxTranslations = {
+        placeholder: "Search products, categories and more",
+        inputLabel: "Search",
+        searchButton: "Search",
+        closeSearch: "Close search",
+        productSection: "Products",
+        categorySection: "Categories",
+        manufacturerSection: "Brands",
+        pageSection: "Pages",
+        blogPostSection: "Blog Posts",
+        fileSection: "Files",
+        scopeSection: "Search within",
+        scopeSuggestion: "::query in ::name",
+        recentSearches: "Recent searches",
+        popularSearches: "Popular searches",
+        relatedSearches: "Related searches",
+        clearRecentSearches: "Clear",
+        viewAllResults: "See all results for ::query",
+        noSuggestions: "No suggestions for ::query",
+        didYouMean: "Did you mean ::term?",
+        productCount: "::count products",
+        productCountSingular: "1 product",
+        partNumber: "Part # ::partNumber",
+        addToCart: "",
+        quantity: "Quantity",
+        backordered: "Backordered",
+        externalLink: "Opens in a new tab",
+        addToCartFailed: "The product could not be added to your cart"
+    }
+</script>
+<script type="text/javascript">
+        window.cartController = window.cartController || {};
+
+        cartController.modalElement = $("#cart-modal");
+        cartController.itemCountElement = $("#cart-count");
+        cartController.updatingProducts = [];
+
+        cartController.show = function()
+        {
+            cartController.modalElement.modal("show");
+        }
+
+        cartController.renderItemCount = function(count)
+        {
+            cartController.itemCountElement.html(count).addClass("hide");
+
+            if (count > 0) {
+                cartController.itemCountElement.removeClass("hide");
+            }
+        }
+
+        cartController.renderCart = function(html)
+        {
+            cartController.modalElement.html(html);
+        }
+
+        cartController.hideConfirmDelete = function()
+        {
+            $("#confirmDelete").hide();
+        }
+
+        cartController.processClearCart = function()
+        {
+            var confirmDelete = $("#confirmDelete");
+
+            if (confirmDelete.length) {
+                confirmDelete.show();
+            } else {
+                cartController.clear();
+            }
+        }
+
+        cartController.clear = function()
+        {
+            $.ajax({
+                url: base_index_url + "cart/clear",
+                type: "POST"
+            }).done(function(data) {
+                cartController.reload(data);
+                $("#confirmDelete").hide();
+            });
+        }
+
+        cartController.reload = function(data)
+        {
+            cartController.renderItemCount(data.cartDetails.cartItemCount);
+            cartController.renderCart(data.cartDetails.cartHtml);
+        }
+
+         cartController.canCheckout = function(endPoint)
+        {
+            cartController.guestEmailValid(endPoint)
+        }
+
+        cartController.guestEmailValid = function(endPoint)
+        {
+            var guestEmail = $("#guest-email");
+
+            if (guestEmail.length == 0) {
+                  cartController.goTo(endPoint);
+            }
+
+            var cartInvalidEmailElement = $(".cart-invlaid-email"),
+                email = guestEmail.val(),
+                valid = isValidEmail(guestEmail.val());
+
+            cartInvalidEmailElement.hide();
+
+            if (!valid) {
+                cartInvalidEmailElement.show();
+            } else {
+               cartController.saveGuestEmail(email).done(function (data) {
+                    if (data.success === true) {
+                        cartController.goTo(endPoint);
+                    }
+
+                    return false;
+                })
+            }
+        }
+
+        cartController.saveGuestEmail = function(email)
+        {
+            return $.ajax({
+                url: base_index_url + "cart/guest-email",
+                method: "PUT",
+                data:  JSON.stringify({guestEmail: email})
+            });
+        }
+
+        cartController.goTo = function(endPoint)
+        {
+            window.location = base_index_url + endPoint;
+        }
+
+        cartController.removeItem = function(id)
+        {
+            return $.ajax({
+                url: base_index_url + "cart/" + id,
+                type: "DELETE",
+                dataType: "json",
+            }).done(function(data) {
+                if (!_.isEmpty(data.cartDetails)) {
+                    cartController.reload(data);
+                }
+
+                $("#confirmDelete").hide();
+
+                if (typeof analyticsRemoveFromCartEvent === "function") {
+                    analyticsRemoveFromCartEvent(data.message);
+                }
+
+                if (typeof dataLayerRemoveFromCartEvent === "function") {
+                    dataLayerRemoveFromCartEvent(data.message);
+                }
+            });
+        }
+
+        cartController.updateQty = function(id, qty)
+        {
+            if (!_.isNumber(qty)) {
+                return;
+            }
+
+            if (qty == 0) {
+                cartController.removeItem(id);
+                return;
+            }
+
+            cartController.clearProductTimeout(id);
+
+            var temp = {sequence: id, currentTimeout: null};
+            temp.currentTimeout = setTimeout(function () {
+                return $.ajax({
+                    url: base_index_url + "cart/" + id,
+                    type: "PUT",
+                    data: JSON.stringify({sequence: id, quantity: qty})
+                }).done(function(data) {
+                    if (!_.isEmpty(data.cartDetails)) {
+                        cartController.reload(data);
+                    }
+
+                    $("#confirmDelete").hide();
+                });
+            }, 200);
+
+            cartController.updatingProducts.push(temp);
+        }
+
+        cartController.clearProductTimeout = function (sequence) {
+            _.remove(cartController.updatingProducts, function (product) {
+                if (product.sequence === sequence) {
+                    clearTimeout(sequence);
+                    return true;
+                }
+            });
+        };
+
+        cartController.processRequest = function(endPoint, type, data = {})
+        {
+            $.ajax({
+                url: base_index_url + endPoint,
+                type: type,
+                data: data
+            }).done(function(data) {
+                if (!_.isEmpty(data.cartDetails)) {
+                    cartController.reload(data);
+                }
+
+                $("#confirmDelete").hide();
+            });
+        }
+
+        cartController.renderItemCount(0);
+
+                    cartController.renderCart(`"<div class="modal-dialog cascading-modal modal-lg"><div class="modal-content cart-content"><div class="modal-header primary-color">
+                    <div class="modal-title"><h3 class="modal-title">Your cart is empty.</h3>
+                    </div>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <i class="fas fa-times" aria-hidden="true"></i>
+                    </button>
+                </div><div class="modal-body"></div></div></div>"`);
+
+            $(document).on("click", "#print-cart-button", function() {
+                $("#cart-modal .cart-content").print({noPrintSelector : ".no-print"});
+            });
+
+            $(document).on("keyup", ".cart-qty", function(event) {
+                var element = $(this);
+
+                if (only_numbers(event)) {
+                    cartController.updateQty(element.data("sequence"), parseInt(element.val()));
+                }
+            });
+            </script>
+<script type="text/javascript">
+    var searchId = '2';
+    var debugEnabled = Boolean('');
+
+    </script>

@@ -285,7 +285,9 @@ class TestRateLimiterWiring:
 
         # Slower than the per-board clients on purpose: they make one request
         # per user action, discovery makes ~50 per invocation.
-        assert discovery_limiter._min_interval >= 1.5
+        from tests.conftest import SHIPPED_INTERVALS
+
+        assert SHIPPED_INTERVALS[id(discovery_limiter)] >= 1.5
 
 
 class TestOrphanedMintSteps:

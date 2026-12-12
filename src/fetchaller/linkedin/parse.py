@@ -14,8 +14,9 @@ from urllib.parse import urlsplit, urlunsplit
 
 from bs4 import BeautifulSoup
 
+from ..jobfilter import bounded
+
 _MAX_FIELD_CHARS = 300
-_MAX_DESCRIPTION_CHARS = 20_000
 _MAX_CRITERIA = 12
 _MAX_BADGES = 4
 _MAX_BADGE_CHARS = 40
@@ -58,6 +59,8 @@ class JobDetail:
     applicants: str = ""
     description: str = ""
     criteria: dict[str, str] = field(default_factory=dict)
+    # Criteria past ``_MAX_CRITERIA``, counted rather than dropped silently.
+    criteria_more: int = 0
     url: str = ""
 
 
@@ -70,11 +73,12 @@ _MARKDOWN_ESCAPE = str.maketrans(
 )
 
 
-def _text(node, limit: int = _MAX_FIELD_CHARS) -> str:
+def _text(node, limit: int | None = _MAX_FIELD_CHARS) -> str:
     if node is None:
         return ""
     value = " ".join(node.get_text(" ", strip=True).split())
-    return value[:limit].translate(_MARKDOWN_ESCAPE)
+    kept, marker = bounded(value, limit)
+    return kept.translate(_MARKDOWN_ESCAPE) + marker
 
 
 def _attr_text(node, attribute: str, limit: int) -> str:
@@ -85,7 +89,8 @@ def _attr_text(node, attribute: str, limit: int) -> str:
     if not isinstance(value, str):
         return ""
     cleaned = "".join(ch for ch in value if ch >= " " and ch != "\x7f")
-    return " ".join(cleaned.split())[:limit].translate(_MARKDOWN_ESCAPE)
+    kept, marker = bounded(" ".join(cleaned.split()), limit)
+    return kept.translate(_MARKDOWN_ESCAPE) + marker
 
 
 def strip_tracking(url: str) -> str:
@@ -146,13 +151,10 @@ def parse_search_fragment(html: str) -> list[JobCard]:
             "time.job-search-card__listdate, time.job-search-card__listdate--new, time"
         )
 
-        badges = []
-        for badge in container.select(".job-posting-benefits__text"):
-            label = _text(badge, _MAX_BADGE_CHARS)
-            if label and label not in badges:
-                badges.append(label)
-            if len(badges) >= _MAX_BADGES:
-                break
+        labels = (_text(b, _MAX_BADGE_CHARS) for b in container.select(".job-posting-benefits__text"))
+        badges = list(dict.fromkeys(label for label in labels if label))
+        if len(badges) > _MAX_BADGES:
+            badges[_MAX_BADGES:] = [f"+{len(badges) - _MAX_BADGES} more"]
 
         card = JobCard(
             badges=tuple(badges),
@@ -198,7 +200,8 @@ def parse_job_detail(html: str, job_id: str = "") -> JobDetail | None:
     resolved_id = job_id or _job_id_from(None, topcard_link.get("href", "") if topcard_link else "")
 
     criteria: dict[str, str] = {}
-    for item in soup.select("li.description__job-criteria-item")[:_MAX_CRITERIA]:
+    items = soup.select("li.description__job-criteria-item")
+    for item in items[:_MAX_CRITERIA]:
         key = _text(item.select_one("h3.description__job-criteria-subheader"), 80)
         value = _text(item.select_one("span.description__job-criteria-text"), 160)
         if key and value:
@@ -212,8 +215,11 @@ def parse_job_detail(html: str, job_id: str = "") -> JobDetail | None:
         location=_text(soup.select_one("span.topcard__flavor--bullet")),
         posted_label=_text(soup.select_one("span.posted-time-ago__text"), 60),
         applicants=_text(soup.select_one(".num-applicants__caption"), 60),
-        description=_text(soup.select_one(".show-more-less-html__markup"), _MAX_DESCRIPTION_CHARS),
+        # Whole (the response is capped at 5 MB): the render cuts it to the
+        # output budget and counts what it left out.
+        description=_text(soup.select_one(".show-more-less-html__markup"), None),
         criteria=criteria,
+        criteria_more=max(0, len(items) - _MAX_CRITERIA),
         url=canonical_job_url(resolved_id)
         or strip_tracking(topcard_link.get("href", "") if topcard_link else ""),
     )

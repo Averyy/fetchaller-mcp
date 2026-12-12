@@ -1,0 +1,1339 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:tt="https://teamtailor.com/locations">
+  <channel>
+    <title>SATS </title>
+    
+    <link>https://sats.teamtailor.com/jobs</link>
+    <item>
+      <title>Salg- og servicemedarbeider SATS Wergeland</title>
+      
+      <pubDate>Fri, 13 Nov 2026 09:00:53 +0100</pubDate>
+      <link>https://careers.sats.com/jobs/8724669-salg-og-servicemedarbeider-sats-wergeland</link>
+      <remoteStatus>onsite</remoteStatus>
+      <guid>7e0a24b6-3c09-429c-86f9-65168d22885c</guid>
+      <tt:locations>
+        <tt:location>
+          <tt:name>SATS Wergeland</tt:name>
+          <tt:address>Storetveitvegen 6</tt:address>
+          <tt:zip>5067</tt:zip>
+          <tt:city>Bergen</tt:city>
+          <tt:country>Norway</tt:country>
+        </tt:location>
+      </tt:locations>
+      <tt:department>Gym</tt:department>
+      <tt:role>Customer Care</tt:role>
+      <tt:division/>
+    </item>
+    <item>
+      <title>Personal Trainereita ELIXIAlle (avoin haku)</title>
+      
+      <pubDate>Mon, 17 Aug 2026 11:41:05 +0200</pubDate>
+      <link>https://careers.sats.com/jobs/8227896-personal-trainereita-elixialle-avoin-haku</link>
+      <remoteStatus>none</remoteStatus>
+      <guid>54355b02-6393-444c-bcd4-abe6e60135c1</guid>
+      <tt:locations>
+        <tt:location>
+          <tt:name>ELIXIA multiple locations</tt:name>
+          <tt:address>Kielotie 1</tt:address>
+          <tt:zip>01300</tt:zip>
+          <tt:city>Vantaa</tt:city>
+          <tt:country>Finland</tt:country>
+        </tt:location>
+      </tt:locations>
+      <tt:department>Gym</tt:department>
+      <tt:role>Personal Trainer</tt:role>
+      <tt:division/>
+    </item>
+    <item>
+      <title>Personal Trainers Wanted Across Norway</title>
+      
+      <pubDate>Thu, 15 Oct 2026 13:14:22 +0200</pubDate>
+      <link>https://careers.sats.com/jobs/8551554-personal-trainers-wanted-across-norway</link>
+      <remoteStatus>none</remoteStatus>
+      <guid>c4b349fe-707a-40fd-9252-4ad8a0807f53</guid>
+      <tt:locations>
+        <tt:location>
+          <tt:name>SATS Vågsbygd</tt:name>
+          <tt:address>Fiskåveien 4</tt:address>
+          <tt:zip>4621</tt:zip>
+          <tt:city>Kristiansand</tt:city>
+          <tt:country>Norway</tt:country>
+        </tt:location>
+        <tt:location>
+          <tt:name>SATS Hoff</tt:name>
+          <tt:address>Hoffsveien 10</tt:address>
+          <tt:zip>0275</tt:zip>
+          <tt:city>Oslo</tt:city>
+          <tt:country>Norway</tt:country>
+        </tt:location>
+        <tt:location>
+          <tt:name>SATS Kalbakken</tt:name>
+          <tt:address>Kalbakkveien 6</tt:address>
+          <tt:zip>0953</tt:zip>
+          <tt:city>Oslo</tt:city>
+          <tt:country>Norway</tt:country>
+        </tt:location>
+        <tt:location>
+          <tt:name>SATS Hellerud</tt:name>
+          <tt:address>Tvetenveien 168</tt:address>
+          <tt:zip>0671</tt:zip>
+          <tt:city>Oslo</tt:city>
+          <tt:country>Norway</tt:country>
+        </tt:location>
+        <tt:location>
+          <tt:name>SATS Karlsrud</tt:name>
+          <tt:address>Cecilie Thoresens vei 3</tt:address>
+          <tt:zip>1153</tt:zip>
+          <tt:city>Oslo</tt:city>
+          <tt:country>Norway</tt:country>
+        </tt:location>
+        <tt:location>
+          <tt:name>SATS Bjørvika</tt:name>
+          <tt:address>Dronning Eufemias gate 18</tt:address>
+          <tt:zip>0191</tt:zip>
+          <tt:city>Oslo</tt:city>
+          <tt:country>Norway</tt:country>
+        </tt:location>
+        <tt:location>
+          <tt:name>SATS Bekkestua</tt:name>
+          <tt:address>Gamle Ringeriksvei 34C</tt:address>
+          <tt:zip>1357</tt:zip>
+          <tt:city>Bekkestua</tt:city>
+          <tt:country>Norway</tt:country>
+        </tt:location>
+        <tt:location>
+          <tt:name>SATS Sandviken</tt:name>
+          <tt:address>Måseskjæret 3</tt:address>
+          <tt:zip>5035</tt:zip>
+          <tt:city>Bergen</tt:city>
+          <tt:country>Norway</tt:country>
+        </tt:location>
+        <tt:location>
+          <tt:name>SATS Sandvika Panorama</tt:name>
+          <tt:address>SATS</tt:address>
+          <tt:zip>1338</tt:zip>
+          <tt:city>Sandvika</tt:city>
+          <tt:country>Norway</tt:country>
+        </tt:location>
+        <tt:location>
+          <tt:name>SATS Jessheim</tt:name>
+          <tt:address>Industrivegen 21</tt:address>
+          <tt:zip>2069</tt:zip>
+          <tt:city>Jessheim</tt:city>
+          <tt:country>Norway</tt:country>
+        </tt:location>
+        <tt:location>
+          <tt:name>SATS Åssiden</tt:name>
+          <tt:address>Ingvald Ludvigsens gate 21</tt:address>
+          <tt:zip>3027</tt:zip>
+          <tt:city>Drammen</tt:city>
+          <tt:country>Norway</tt:country>
+        </tt:location>
+        <tt:location>
+          <tt:name>SATS Fornebu</tt:name>
+          <tt:address>Forneburingen 209</tt:address>
+          <tt:zip>1364</tt:zip>
+          <tt:city>Fornebu</tt:city>
+          <tt:country>Norway</tt:country>
+        </tt:location>
+        <tt:location>
+          <tt:name>SATS CC Vest</tt:name>
+          <tt:address>Lilleakerveien 14</tt:address>
+          <tt:zip>0283</tt:zip>
+          <tt:city>Oslo</tt:city>
+          <tt:country>Norway</tt:country>
+        </tt:location>
+        <tt:location>
+          <tt:name>SATS Ryen</tt:name>
+          <tt:address>Ryensvingen 5</tt:address>
+          <tt:zip>0680</tt:zip>
+          <tt:city>Oslo</tt:city>
+          <tt:country>Norway</tt:country>
+        </tt:location>
+        <tt:location>
+          <tt:name>SATS Sagene</tt:name>
+          <tt:address>Pontoppidans gate 7</tt:address>
+          <tt:zip>0462</tt:zip>
+          <tt:city>Oslo</tt:city>
+          <tt:country>Norway</tt:country>
+        </tt:location>
+        <tt:location>
+          <tt:name>SATS Triaden</tt:name>
+          <tt:address>Triaden Lørenskog Storsenter</tt:address>
+          <tt:zip>1461</tt:zip>
+          <tt:city>Rasta</tt:city>
+          <tt:country>Norway</tt:country>
+        </tt:location>
+        <tt:location>
+          <tt:name>SATS Oasen</tt:name>
+          <tt:address>Folke Bernadottes vei 52</tt:address>
+          <tt:zip>5147</tt:zip>
+          <tt:city>Fyllingsdalen</tt:city>
+          <tt:country>Norway</tt:country>
+        </tt:location>
+        <tt:location>
+          <tt:name>SATS Vinderen</tt:name>
+          <tt:address>Slemdalsveien 70</tt:address>
+          <tt:zip>0370</tt:zip>
+          <tt:city>Oslo</tt:city>
+          <tt:country>Norway</tt:country>
+        </tt:location>
+        <tt:location>
+          <tt:name>SATS Storhaug</tt:name>
+          <tt:address>Kvitsøygata 19B</tt:address>
+          <tt:zip>4014</tt:zip>
+          <tt:city>Stavanger</tt:city>
+          <tt:country>Norway</tt:country>
+        </tt:location>
+        <tt:location>
+          <tt:name>SATS Røa Trening</tt:name>
+          <tt:address>Tore Hals Mejdells vei 18</tt:address>
+          <tt:zip>0752</tt:zip>
+          <tt:city>Oslo</tt:city>
+          <tt:country>Norway</tt:country>
+        </tt:location>
+        <tt:location>
+          <tt:name>SATS Bekkestua Stasjon</tt:name>
+          <tt:address>Bærumsveien 206</tt:address>
+          <tt:zip>1357</tt:zip>
+          <tt:city>Bekkestua</tt:city>
+          <tt:country>Norway</tt:country>
+        </tt:location>
+        <tt:location>
+          <tt:name>SATS Sarpsborg</tt:name>
+          <tt:address>Storbyen Shopping Center</tt:address>
+          <tt:zip>1723</tt:zip>
+          <tt:city>Sarpsborg</tt:city>
+          <tt:country>Norway</tt:country>
+        </tt:location>
+        <tt:location>
+          <tt:name>SATS Stadionparken</tt:name>
+          <tt:address>Jåttåvågveien 7</tt:address>
+          <tt:zip>4020</tt:zip>
+          <tt:city>Stavanger</tt:city>
+          <tt:country>Norway</tt:country>
+        </tt:location>
+        <tt:location>
+          <tt:name>SATS Madla</tt:name>
+          <tt:address>Madlakrossen 9</tt:address>
+          <tt:zip>4042</tt:zip>
+          <tt:city>Hafrsfjord</tt:city>
+          <tt:country>Norway</tt:country>
+        </tt:location>
+        <tt:location>
+          <tt:name>SATS Kampen</tt:name>
+          <tt:address>Hedmarksgata 13</tt:address>
+          <tt:zip>0566</tt:zip>
+          <tt:city>Oslo</tt:city>
+          <tt:country>Norway</tt:country>
+        </tt:location>
+        <tt:location>
+          <tt:name>SATS Trim Towers</tt:name>
+          <tt:address>Larsamyrå 18</tt:address>
+          <tt:zip>4313</tt:zip>
+          <tt:city>Sandnes</tt:city>
+          <tt:country>Norway</tt:country>
+        </tt:location>
+        <tt:location>
+          <tt:name>SATS Bergen LHG</tt:name>
+          <tt:address>Lars Hilles gate 29</tt:address>
+          <tt:zip>5008</tt:zip>
+          <tt:city>Bergen</tt:city>
+          <tt:country>Norway</tt:country>
+        </tt:location>
+        <tt:location>
+          <tt:name>SATS Nationaltheatret</tt:name>
+          <tt:address>Ruseløkkveien 6</tt:address>
+          <tt:zip>0251</tt:zip>
+          <tt:city>Oslo</tt:city>
+          <tt:country>Norway</tt:country>
+        </tt:location>
+        <tt:location>
+          <tt:name>SATS Vestkanten</tt:name>
+          <tt:address>Loddefjordveien 2</tt:address>
+          <tt:zip>5171</tt:zip>
+          <tt:city>Loddefjord</tt:city>
+          <tt:country>Norway</tt:country>
+        </tt:location>
+        <tt:location>
+          <tt:name>SATS Tasta</tt:name>
+          <tt:address>Tastatunet 1-3</tt:address>
+          <tt:zip>4027</tt:zip>
+          <tt:city>Stavanger</tt:city>
+          <tt:country>Norway</tt:country>
+        </tt:location>
+        <tt:location>
+          <tt:name>SATS Hillevåg</tt:name>
+          <tt:address>Hillevågsveien 25</tt:address>
+          <tt:zip>4016</tt:zip>
+          <tt:city>Stavanger</tt:city>
+          <tt:country>Norway</tt:country>
+        </tt:location>
+        <tt:location>
+          <tt:name>SATS Metro</tt:name>
+          <tt:address>Kulturhusgata 2</tt:address>
+          <tt:zip>1473</tt:zip>
+          <tt:city>Lørenskog</tt:city>
+          <tt:country>Norway</tt:country>
+        </tt:location>
+        <tt:location>
+          <tt:name>SATS Bislett</tt:name>
+          <tt:address>Bislettgata 6</tt:address>
+          <tt:zip>0170</tt:zip>
+          <tt:city>Oslo</tt:city>
+          <tt:country>Norway</tt:country>
+        </tt:location>
+        <tt:location>
+          <tt:name>SATS Lagunen</tt:name>
+          <tt:address>Laguneveien 1</tt:address>
+          <tt:zip>5239</tt:zip>
+          <tt:city>Rådal</tt:city>
+          <tt:country>Norway</tt:country>
+        </tt:location>
+        <tt:location>
+          <tt:name>SATS Porsgrunn</tt:name>
+          <tt:address>Jernbanegata 3</tt:address>
+          <tt:zip>3915</tt:zip>
+          <tt:city>Porsgrunn</tt:city>
+          <tt:country>Norway</tt:country>
+        </tt:location>
+        <tt:location>
+          <tt:name>SATS Fagerborg</tt:name>
+          <tt:address>Pilestredet 75C</tt:address>
+          <tt:zip>0354</tt:zip>
+          <tt:city>Oslo</tt:city>
+          <tt:country>Norway</tt:country>
+        </tt:location>
+        <tt:location>
+          <tt:name>SATS Klosterøya</tt:name>
+          <tt:address>3732</tt:address>
+          <tt:zip>3732</tt:zip>
+          <tt:city>Skien</tt:city>
+          <tt:country>Norway</tt:country>
+        </tt:location>
+        <tt:location>
+          <tt:name>SATS alle senter i Norge</tt:name>
+          <tt:address>Nydalsveien 28</tt:address>
+          <tt:zip>0484</tt:zip>
+          <tt:city>Oslo</tt:city>
+          <tt:country>Norway</tt:country>
+        </tt:location>
+        <tt:location>
+          <tt:name>SATS Tunejordet</tt:name>
+          <tt:address>Vingulmorkveien 27</tt:address>
+          <tt:zip>1710</tt:zip>
+          <tt:city>Sarpsborg</tt:city>
+          <tt:country>Norway</tt:country>
+        </tt:location>
+        <tt:location>
+          <tt:name>SATS Njårdhallen</tt:name>
+          <tt:address>Sørkedalsveien 106</tt:address>
+          <tt:zip>0378</tt:zip>
+          <tt:city>Oslo</tt:city>
+          <tt:country>Norway</tt:country>
+        </tt:location>
+        <tt:location>
+          <tt:name>SATS Lambertseter</tt:name>
+          <tt:address>Langbølgen 5</tt:address>
+          <tt:zip>1150</tt:zip>
+          <tt:city>Oslo</tt:city>
+          <tt:country>Norway</tt:country>
+        </tt:location>
+        <tt:location>
+          <tt:name>SATS Carl Berner</tt:name>
+          <tt:address>Trondheimsveien 135</tt:address>
+          <tt:zip>0570</tt:zip>
+          <tt:city>Oslo</tt:city>
+          <tt:country>Norway</tt:country>
+        </tt:location>
+        <tt:location>
+          <tt:name>SATS Porselensfabrikken</tt:name>
+          <tt:address>Porselensvegen 8</tt:address>
+          <tt:zip>3920</tt:zip>
+          <tt:city>Porsgrunn</tt:city>
+          <tt:country>Norway</tt:country>
+        </tt:location>
+        <tt:location>
+          <tt:name>SATS Ila</tt:name>
+          <tt:address>Waldemar Thranes gate 86</tt:address>
+          <tt:zip>0175</tt:zip>
+          <tt:city>Oslo</tt:city>
+          <tt:country>Norway</tt:country>
+        </tt:location>
+        <tt:location>
+          <tt:name>SATS Bryne</tt:name>
+          <tt:address>Trallfaveien 1</tt:address>
+          <tt:zip>4340</tt:zip>
+          <tt:city>Bryne</tt:city>
+          <tt:country>Norway</tt:country>
+        </tt:location>
+        <tt:location>
+          <tt:name>SATS Kolbotn</tt:name>
+          <tt:address>Kolbotnveien 12</tt:address>
+          <tt:zip>1410</tt:zip>
+          <tt:city>Kolbotn</tt:city>
+          <tt:country>Norway</tt:country>
+        </tt:location>
+        <tt:location>
+          <tt:name>SATS Slemmestad</tt:name>
+          <tt:address>Kirkealleen 1</tt:address>
+          <tt:zip>3470</tt:zip>
+          <tt:city>Slemmestad</tt:city>
+          <tt:country>Norway</tt:country>
+        </tt:location>
+        <tt:location>
+          <tt:name>SATS Nesttun</tt:name>
+          <tt:address>Apeltunvegen 2</tt:address>
+          <tt:zip>5222</tt:zip>
+          <tt:city>Nesttun</tt:city>
+          <tt:country>Norway</tt:country>
+        </tt:location>
+        <tt:location>
+          <tt:name>SATS Herbarium</tt:name>
+          <tt:address>Lars Hertervigs gate 6</tt:address>
+          <tt:zip>4005</tt:zip>
+          <tt:city>Stavanger</tt:city>
+          <tt:country>Norway</tt:country>
+        </tt:location>
+        <tt:location>
+          <tt:name>SATS Ringnes Park</tt:name>
+          <tt:address>Sannergata 6B</tt:address>
+          <tt:zip>0557</tt:zip>
+          <tt:city>Oslo</tt:city>
+          <tt:country>Norway</tt:country>
+        </tt:location>
+        <tt:location>
+          <tt:name>SATS Bragernes (tidl. Drammen)</tt:name>
+          <tt:address>Brandtenborggata 1</tt:address>
+          <tt:zip>3012</tt:zip>
+          <tt:city>Drammen</tt:city>
+          <tt:country>Norway</tt:country>
+        </tt:location>
+        <tt:location>
+          <tt:name>SATS Damsgård</tt:name>
+          <tt:address>Damsgårdsveien 135</tt:address>
+          <tt:zip>5160</tt:zip>
+          <tt:city>Laksevåg</tt:city>
+          <tt:country>Norway</tt:country>
+        </tt:location>
+        <tt:location>
+          <tt:name>SATS Aquarama</tt:name>
+          <tt:address>Tangen 8</tt:address>
+          <tt:zip>4608</tt:zip>
+          <tt:city>Kristiansand</tt:city>
+          <tt:country>Norway</tt:country>
+        </tt:location>
+        <tt:location>
+          <tt:name>SATS Strømsø</tt:name>
+          <tt:address>C O Lunds gate 25</tt:address>
+          <tt:zip>3043</tt:zip>
+          <tt:city>Drammen</tt:city>
+          <tt:country>Norway</tt:country>
+        </tt:location>
+        <tt:location>
+          <tt:name>SATS Fredrikstad</tt:name>
+          <tt:address>Kråkerøyveien 4</tt:address>
+          <tt:zip>1671</tt:zip>
+          <tt:city>Kråkerøy</tt:city>
+          <tt:country>Norway</tt:country>
+        </tt:location>
+        <tt:location>
+          <tt:name>SATS Danmarksplass</tt:name>
+          <tt:address>Solheimsgaten 58</tt:address>
+          <tt:zip>5054</tt:zip>
+          <tt:city>Bergen</tt:city>
+          <tt:country>Norway</tt:country>
+        </tt:location>
+        <tt:location>
+          <tt:name>SATS Schous plass</tt:name>
+          <tt:address>Trondheimsveien 2D</tt:address>
+          <tt:zip>0560</tt:zip>
+          <tt:city>Oslo</tt:city>
+          <tt:country>Norway</tt:country>
+        </tt:location>
+        <tt:location>
+          <tt:name>SATS Langnes</tt:name>
+          <tt:address>Huldervegen 8</tt:address>
+          <tt:zip>9016</tt:zip>
+          <tt:city>Tromsø</tt:city>
+          <tt:country>Norway</tt:country>
+        </tt:location>
+        <tt:location>
+          <tt:name>SATS Sandnes</tt:name>
+          <tt:address>Vågsgata 16</tt:address>
+          <tt:zip>4306</tt:zip>
+          <tt:city>Sandnes</tt:city>
+          <tt:country>Norway</tt:country>
+        </tt:location>
+        <tt:location>
+          <tt:name>SATS Linderud</tt:name>
+          <tt:address>Erich Mogensøns vei 38</tt:address>
+          <tt:zip>0594</tt:zip>
+          <tt:city>Oslo</tt:city>
+          <tt:country>Norway</tt:country>
+        </tt:location>
+        <tt:location>
+          <tt:name>SATS Asker</tt:name>
+          <tt:address>Erteløkka 1</tt:address>
+          <tt:zip>1384</tt:zip>
+          <tt:city>Asker</tt:city>
+          <tt:country>Norway</tt:country>
+        </tt:location>
+        <tt:location>
+          <tt:name>SATS Nydalen</tt:name>
+          <tt:address>Sandakerveien 109</tt:address>
+          <tt:zip>0484</tt:zip>
+          <tt:city>Oslo</tt:city>
+          <tt:country>Norway</tt:country>
+        </tt:location>
+        <tt:location>
+          <tt:name>SATS Colosseum</tt:name>
+          <tt:address>5752012_19.12.2012_ok_500_bet, Middelthuns gate 19</tt:address>
+          <tt:zip>0368</tt:zip>
+          <tt:city>Oslo</tt:city>
+          <tt:country>Norway</tt:country>
+        </tt:location>
+        <tt:location>
+          <tt:name>SATS Åsane</tt:name>
+          <tt:address>Zavanna Horisont senter</tt:address>
+          <tt:zip>5130</tt:zip>
+          <tt:city>Nyborg</tt:city>
+          <tt:country>Norway</tt:country>
+        </tt:location>
+        <tt:location>
+          <tt:name>SATS Solli plass</tt:name>
+          <tt:address>Henrik Ibsens gate 100</tt:address>
+          <tt:zip>0255</tt:zip>
+          <tt:city>Oslo</tt:city>
+          <tt:country>Norway</tt:country>
+        </tt:location>
+        <tt:location>
+          <tt:name>SATS Ullevaal Stadion</tt:name>
+          <tt:address>Sognsveien 75E</tt:address>
+          <tt:zip>0855</tt:zip>
+          <tt:city>Oslo</tt:city>
+          <tt:country>Norway</tt:country>
+        </tt:location>
+        <tt:location>
+          <tt:name>SATS Kokstad</tt:name>
+          <tt:address>Kokstadvegen 25B</tt:address>
+          <tt:zip>5257</tt:zip>
+          <tt:city>Kokstad</tt:city>
+          <tt:country>Norway</tt:country>
+        </tt:location>
+        <tt:location>
+          <tt:name>SATS Tromsø</tt:name>
+          <tt:address>Fredrik Langes gate 12</tt:address>
+          <tt:zip>9008</tt:zip>
+          <tt:city>Tromsø</tt:city>
+          <tt:country>Norway</tt:country>
+        </tt:location>
+        <tt:location>
+          <tt:name>SATS Lillestrøm</tt:name>
+          <tt:address>Dampsagveien 12</tt:address>
+          <tt:zip>2004</tt:zip>
+          <tt:city>Lillestrøm</tt:city>
+          <tt:country>Norway</tt:country>
+        </tt:location>
+        <tt:location>
+          <tt:name>SATS Akersgata</tt:name>
+          <tt:address>Akersgata 51</tt:address>
+          <tt:zip>0180</tt:zip>
+          <tt:city>Oslo</tt:city>
+          <tt:country>Norway</tt:country>
+        </tt:location>
+        <tt:location>
+          <tt:name>SATS Billingstad</tt:name>
+          <tt:address>Billingstadsletta 11</tt:address>
+          <tt:zip>1396</tt:zip>
+          <tt:city>Billingstad</tt:city>
+          <tt:country>Norway</tt:country>
+        </tt:location>
+        <tt:location>
+          <tt:name>SATS Hasle</tt:name>
+          <tt:address>Grenseveien 50</tt:address>
+          <tt:zip>0579</tt:zip>
+          <tt:city>Oslo</tt:city>
+          <tt:country>Norway</tt:country>
+        </tt:location>
+        <tt:location>
+          <tt:name>SATS Sjølyst</tt:name>
+          <tt:address>Karenslyst Allé 7</tt:address>
+          <tt:zip>0278</tt:zip>
+          <tt:city>Oslo</tt:city>
+          <tt:country>Norway</tt:country>
+        </tt:location>
+        <tt:location>
+          <tt:name>SATS Skedsmokorset</tt:name>
+          <tt:address>Skedsmo senter</tt:address>
+          <tt:zip>2020</tt:zip>
+          <tt:city>Skedsmokorset</tt:city>
+          <tt:country>Norway</tt:country>
+        </tt:location>
+        <tt:location>
+          <tt:name>SATS Wergeland</tt:name>
+          <tt:address>Storetveitvegen 6</tt:address>
+          <tt:zip>5067</tt:zip>
+          <tt:city>Bergen</tt:city>
+          <tt:country>Norway</tt:country>
+        </tt:location>
+        <tt:location>
+          <tt:name>SATS Forus</tt:name>
+          <tt:address>Svanholmen 2</tt:address>
+          <tt:zip>4033</tt:zip>
+          <tt:city>Stavanger</tt:city>
+          <tt:country>Norway</tt:country>
+        </tt:location>
+        <tt:location>
+          <tt:name>SATS Storo</tt:name>
+          <tt:address>Vitaminveien 5</tt:address>
+          <tt:zip>0485</tt:zip>
+          <tt:city>Oslo</tt:city>
+          <tt:country>Norway</tt:country>
+        </tt:location>
+        <tt:location>
+          <tt:name>SATS Service Office Norway</tt:name>
+          <tt:address>Nydalsveien 28</tt:address>
+          <tt:zip>0484</tt:zip>
+          <tt:city>Oslo</tt:city>
+          <tt:country>Norway</tt:country>
+        </tt:location>
+        <tt:location>
+          <tt:name>SATS Adamstuen</tt:name>
+          <tt:address>Kirkeveien 159</tt:address>
+          <tt:zip>0451</tt:zip>
+          <tt:city>Oslo</tt:city>
+          <tt:country>Norway</tt:country>
+        </tt:location>
+      </tt:locations>
+      <tt:department>Gym</tt:department>
+      <tt:role>Personal Trainer</tt:role>
+      <tt:division/>
+    </item>
+    <item>
+      <title>Cykelinstruktør søges til SATS Taastrup - City 2</title>
+      
+      <pubDate>Thu, 08 Oct 2026 11:39:46 +0200</pubDate>
+      <link>https://careers.sats.com/jobs/8516495-cykelinstruktor-soges-til-sats-taastrup-city-2</link>
+      <remoteStatus>none</remoteStatus>
+      <guid>6f7eb8b6-f9fa-4a4e-a535-a12ab74e3f49</guid>
+      <tt:locations>
+        <tt:location>
+          <tt:name>SATS Taastrup</tt:name>
+          <tt:address>Cityringen 24</tt:address>
+          <tt:zip>2630</tt:zip>
+          <tt:city>Taastrup</tt:city>
+          <tt:country>Denmark</tt:country>
+        </tt:location>
+      </tt:locations>
+      <tt:department>Gym</tt:department>
+      <tt:role>Group Exercise Instructor</tt:role>
+      <tt:division/>
+    </item>
+    <item>
+      <title>Erfaren yogainstruktør til SATS Køge, Roskilde, Taastrup, Vallensbæk</title>
+      
+      <pubDate>Thu, 08 Oct 2026 11:22:50 +0200</pubDate>
+      <link>https://careers.sats.com/jobs/8516370-erfaren-yogainstruktor-til-sats-koge-roskilde-taastrup-vallensbaek</link>
+      <remoteStatus>none</remoteStatus>
+      <guid>0c46620d-d2e9-4ef1-b7d9-ba60bed053b3</guid>
+      <tt:locations>
+        <tt:location>
+          <tt:name>SATS Taastrup</tt:name>
+          <tt:address>Cityringen 24</tt:address>
+          <tt:zip>2630</tt:zip>
+          <tt:city>Taastrup</tt:city>
+          <tt:country>Denmark</tt:country>
+        </tt:location>
+        <tt:location>
+          <tt:name>SATS Vallensbæk</tt:name>
+          <tt:address>Vallensbæk Stationstorv 76</tt:address>
+          <tt:zip>2665</tt:zip>
+          <tt:city>Vallensbæk Strand</tt:city>
+          <tt:country>Denmark</tt:country>
+        </tt:location>
+        <tt:location>
+          <tt:name>SATS Roskilde</tt:name>
+          <tt:address>Ro's Torv 1, 1. 47</tt:address>
+          <tt:zip>4000</tt:zip>
+          <tt:city>Roskilde</tt:city>
+          <tt:country>Denmark</tt:country>
+        </tt:location>
+        <tt:location>
+          <tt:name>SATS Køge - Strædet</tt:name>
+          <tt:address>Rådhusstrædet 7g</tt:address>
+          <tt:zip>4600</tt:zip>
+          <tt:city>Køge</tt:city>
+          <tt:country>Denmark</tt:country>
+        </tt:location>
+      </tt:locations>
+      <tt:department>Gym</tt:department>
+      <tt:role>Group Exercise Instructor</tt:role>
+      <tt:division/>
+    </item>
+    <item>
+      <title>Erfaren TRX instruktør søges til SATS Lyngby og Nærum</title>
+      
+      <pubDate>Wed, 02 Sep 2026 10:59:00 +0200</pubDate>
+      <link>https://careers.sats.com/jobs/8308302-erfaren-trx-instruktor-soges-til-sats-lyngby-og-naerum</link>
+      <remoteStatus>none</remoteStatus>
+      <guid>ac50b95a-4a2b-4615-9241-1c9f431fa1dc</guid>
+      <tt:locations>
+        <tt:location>
+          <tt:name>SATS Nærum</tt:name>
+          <tt:address>Rundforbivej 186</tt:address>
+          <tt:zip>2850</tt:zip>
+          <tt:city>Nærum</tt:city>
+          <tt:country>Denmark</tt:country>
+        </tt:location>
+        <tt:location>
+          <tt:name>SATS Helsingør</tt:name>
+          <tt:address>Rønnebær Alle 110</tt:address>
+          <tt:zip>3000</tt:zip>
+          <tt:city>Helsingør</tt:city>
+          <tt:country>Denmark</tt:country>
+        </tt:location>
+      </tt:locations>
+      <tt:department>Gym</tt:department>
+      <tt:role>Group Exercise Instructor</tt:role>
+      <tt:division/>
+    </item>
+    <item>
+      <title>Erfaren Performance instruktør til SATS Helsingør, Lyngby og Nærum</title>
+      
+      <pubDate>Wed, 02 Sep 2026 10:29:21 +0200</pubDate>
+      <link>https://careers.sats.com/jobs/8307969-erfaren-performance-instruktor-til-sats-helsingor-lyngby-og-naerum</link>
+      <remoteStatus>none</remoteStatus>
+      <guid>105390c3-9be2-44f6-a33d-1dc06dd4f993</guid>
+      <tt:locations>
+        <tt:location>
+          <tt:name>SATS Helsingør</tt:name>
+          <tt:address>Rønnebær Alle 110</tt:address>
+          <tt:zip>3000</tt:zip>
+          <tt:city>Helsingør</tt:city>
+          <tt:country>Denmark</tt:country>
+        </tt:location>
+        <tt:location>
+          <tt:name>SATS Lyngby - Kanalvej</tt:name>
+          <tt:address>Kanalvej 1</tt:address>
+          <tt:zip>2800</tt:zip>
+          <tt:city>Kongens Lyngby</tt:city>
+          <tt:country>Denmark</tt:country>
+        </tt:location>
+        <tt:location>
+          <tt:name>SATS Nærum</tt:name>
+          <tt:address>Rundforbivej 186</tt:address>
+          <tt:zip>2850</tt:zip>
+          <tt:city>Nærum</tt:city>
+          <tt:country>Denmark</tt:country>
+        </tt:location>
+      </tt:locations>
+      <tt:department>Gym</tt:department>
+      <tt:role>Group Exercise Instructor</tt:role>
+      <tt:division/>
+    </item>
+    <item>
+      <title>Erfaren Reformer Gravity instruktør søges til SATS Lyngby</title>
+      
+      <pubDate>Wed, 02 Sep 2026 10:05:14 +0200</pubDate>
+      <link>https://careers.sats.com/jobs/8307692-erfaren-reformer-gravity-instruktor-soges-til-sats-lyngby</link>
+      <remoteStatus>none</remoteStatus>
+      <guid>0ad3f50e-b1bd-498e-b17a-6b349632279c</guid>
+      <tt:locations>
+        <tt:location>
+          <tt:name>SATS Lyngby - Kanalvej</tt:name>
+          <tt:address>Kanalvej 1</tt:address>
+          <tt:zip>2800</tt:zip>
+          <tt:city>Kongens Lyngby</tt:city>
+          <tt:country>Denmark</tt:country>
+        </tt:location>
+      </tt:locations>
+      <tt:department>Gym</tt:department>
+      <tt:role>Group Exercise Instructor</tt:role>
+      <tt:division/>
+    </item>
+    <item>
+      <title>Erfaren Pilatesinstruktør til SATS Birkerød, Helsingør og Lyngby</title>
+      
+      <pubDate>Wed, 02 Sep 2026 09:42:21 +0200</pubDate>
+      <link>https://careers.sats.com/jobs/8307390-erfaren-pilatesinstruktor-til-sats-birkerod-helsingor-og-lyngby</link>
+      <remoteStatus>none</remoteStatus>
+      <guid>bb879bb1-fb53-44ad-8b32-457ceec314cf</guid>
+      <tt:locations>
+        <tt:location>
+          <tt:name>SATS Birkerød</tt:name>
+          <tt:address>Bistrupvej 1</tt:address>
+          <tt:zip>3460</tt:zip>
+          <tt:city>Birkerød</tt:city>
+          <tt:country>Denmark</tt:country>
+        </tt:location>
+        <tt:location>
+          <tt:name>SATS Helsingør</tt:name>
+          <tt:address>Rønnebær Alle 110</tt:address>
+          <tt:zip>3000</tt:zip>
+          <tt:city>Helsingør</tt:city>
+          <tt:country>Denmark</tt:country>
+        </tt:location>
+        <tt:location>
+          <tt:name>SATS Lyngby - Kanalvej</tt:name>
+          <tt:address>Kanalvej 1</tt:address>
+          <tt:zip>2800</tt:zip>
+          <tt:city>Kongens Lyngby</tt:city>
+          <tt:country>Denmark</tt:country>
+        </tt:location>
+      </tt:locations>
+      <tt:department>Gym</tt:department>
+      <tt:role>Group Exercise Instructor</tt:role>
+      <tt:division/>
+    </item>
+    <item>
+      <title>Erfaren Cykelinstruktør søges til SATS Birkerød og Nærum</title>
+      
+      <pubDate>Wed, 02 Sep 2026 09:18:52 +0200</pubDate>
+      <link>https://careers.sats.com/jobs/8307152-erfaren-cykelinstruktor-soges-til-sats-birkerod-og-naerum</link>
+      <remoteStatus>none</remoteStatus>
+      <guid>6bfb653d-d52d-4eab-8801-8d4da42f6536</guid>
+      <tt:locations>
+        <tt:location>
+          <tt:name>SATS Birkerød</tt:name>
+          <tt:address>Bistrupvej 1</tt:address>
+          <tt:zip>3460</tt:zip>
+          <tt:city>Birkerød</tt:city>
+          <tt:country>Denmark</tt:country>
+        </tt:location>
+        <tt:location>
+          <tt:name>SATS Nærum</tt:name>
+          <tt:address>Rundforbivej 186</tt:address>
+          <tt:zip>2850</tt:zip>
+          <tt:city>Nærum</tt:city>
+          <tt:country>Denmark</tt:country>
+        </tt:location>
+      </tt:locations>
+      <tt:department>Gym</tt:department>
+      <tt:role>Group Exercise Instructor</tt:role>
+      <tt:division/>
+    </item>
+    <item>
+      <title>Cykelinstruktør søges til SATS Herlev og Søborg</title>
+      
+      <pubDate>Fri, 21 Aug 2026 15:17:00 +0200</pubDate>
+      <link>https://careers.sats.com/jobs/8254533-cykelinstruktor-soges-til-sats-herlev-og-soborg</link>
+      <remoteStatus>none</remoteStatus>
+      <guid>5f94d9f4-f845-4c70-bcb1-a2781029b178</guid>
+      <tt:locations>
+        <tt:location>
+          <tt:name>SATS Herlev</tt:name>
+          <tt:address>Herlev Torv 28</tt:address>
+          <tt:zip>2730</tt:zip>
+          <tt:city>Herlev</tt:city>
+          <tt:country>Denmark</tt:country>
+        </tt:location>
+        <tt:location>
+          <tt:name>SATS Søborg</tt:name>
+          <tt:address>Tobaksvejen 4</tt:address>
+          <tt:zip>2860</tt:zip>
+          <tt:city>Søborg</tt:city>
+          <tt:country>Denmark</tt:country>
+        </tt:location>
+      </tt:locations>
+      <tt:department>Gym</tt:department>
+      <tt:role>Group Exercise Instructor</tt:role>
+      <tt:division/>
+    </item>
+    <item>
+      <title>Praktisera som Personlig Tränare på SATS i Malmö!</title>
+      
+      <pubDate>Mon, 16 Feb 2026 13:24:37 +0100</pubDate>
+      <link>https://careers.sats.com/jobs/7235349-praktisera-som-personlig-tranare-pa-sats-i-malmo</link>
+      <remoteStatus>none</remoteStatus>
+      <guid>3569f132-8ac7-42e3-af9d-d3ee116deecf</guid>
+      <tt:locations>
+        <tt:location>
+          <tt:name>Malmö</tt:name>
+          <tt:address>Malmo Central Station</tt:address>
+          <tt:zip>211 20</tt:zip>
+          <tt:city>Malmo</tt:city>
+          <tt:country>Sweden</tt:country>
+        </tt:location>
+      </tt:locations>
+      <tt:department>Gym</tt:department>
+      <tt:role>Personal Trainer</tt:role>
+      <tt:division/>
+    </item>
+    <item>
+      <title>Praktisera som Personlig Tränare på SATS i Göteborg!</title>
+      
+      <pubDate>Mon, 16 Feb 2026 13:10:41 +0100</pubDate>
+      <link>https://careers.sats.com/jobs/7235276-praktisera-som-personlig-tranare-pa-sats-i-goteborg</link>
+      <remoteStatus>none</remoteStatus>
+      <guid>eabc980e-e72b-4a4b-9d1d-46dc5f483c68</guid>
+      <tt:locations>
+        <tt:location>
+          <tt:name>Göteborg</tt:name>
+          <tt:address>Göteborgs Centralstation</tt:address>
+          <tt:zip>411 03</tt:zip>
+          <tt:city>Gothenburg</tt:city>
+          <tt:country>Sweden</tt:country>
+        </tt:location>
+      </tt:locations>
+      <tt:department>Gym</tt:department>
+      <tt:role>Personal Trainer</tt:role>
+      <tt:division/>
+    </item>
+    <item>
+      <title>Praktisera som Personlig Tränare på SATS i Stockholm!</title>
+      
+      <pubDate>Mon, 16 Feb 2026 11:33:11 +0100</pubDate>
+      <link>https://careers.sats.com/jobs/7234412-praktisera-som-personlig-tranare-pa-sats-i-stockholm</link>
+      <remoteStatus>none</remoteStatus>
+      <guid>943b63b9-9903-4627-a9fa-6146ed9db888</guid>
+      <tt:locations>
+        <tt:location>
+          <tt:name>Stockholm</tt:name>
+          <tt:address>Stockholms Centralstation</tt:address>
+          <tt:zip>111 20</tt:zip>
+          <tt:city>Stockholm</tt:city>
+          <tt:country>Sweden</tt:country>
+        </tt:location>
+      </tt:locations>
+      <tt:department>Gym</tt:department>
+      <tt:role>Personal Trainer</tt:role>
+      <tt:division/>
+    </item>
+    <item>
+      <title>Personlig Træner til SATS Danmark</title>
+      
+      <pubDate>Thu, 08 Jan 2026 14:10:32 +0100</pubDate>
+      <link>https://careers.sats.com/jobs/7018983-personlig-traener-til-sats-danmark</link>
+      <remoteStatus>none</remoteStatus>
+      <guid>2d73c9c0-d0aa-4678-a5c7-a56ff6e97209</guid>
+      <tt:locations>
+        <tt:location>
+          <tt:name>SATS Frederiksberg - Falkoner</tt:name>
+          <tt:address>Falkoner Pl. 1</tt:address>
+          <tt:zip>2000</tt:zip>
+          <tt:city>Frederiksberg</tt:city>
+          <tt:country>Denmark</tt:country>
+        </tt:location>
+        <tt:location>
+          <tt:name>SATS Amager Strand</tt:name>
+          <tt:address>Amager Strandvej 108</tt:address>
+          <tt:zip>2300</tt:zip>
+          <tt:city>København</tt:city>
+          <tt:country>Denmark</tt:country>
+        </tt:location>
+        <tt:location>
+          <tt:name>SATS Frederiksberg ABC</tt:name>
+          <tt:address>Frederiksberg Allé 98</tt:address>
+          <tt:zip>1820</tt:zip>
+          <tt:city>Frederiksberg</tt:city>
+          <tt:country>Denmark</tt:country>
+        </tt:location>
+        <tt:location>
+          <tt:name>SATS Adelgade</tt:name>
+          <tt:address>Adelgade 5</tt:address>
+          <tt:zip>1304</tt:zip>
+          <tt:city>København</tt:city>
+          <tt:country>Denmark</tt:country>
+        </tt:location>
+        <tt:location>
+          <tt:name>SATS Nygårdsvej</tt:name>
+          <tt:address>Nygårdsvej 5</tt:address>
+          <tt:zip>2100</tt:zip>
+          <tt:city>København</tt:city>
+          <tt:country>Denmark</tt:country>
+        </tt:location>
+        <tt:location>
+          <tt:name>SATS Fisketorvet</tt:name>
+          <tt:address>Fisketorvet Copenhagen Mall</tt:address>
+          <tt:zip>1560</tt:zip>
+          <tt:city>København</tt:city>
+          <tt:country>Denmark</tt:country>
+        </tt:location>
+        <tt:location>
+          <tt:name>SATS Nørrebro</tt:name>
+          <tt:address>Frederikssundsvej 5</tt:address>
+          <tt:zip>2400</tt:zip>
+          <tt:city>København</tt:city>
+          <tt:country>Denmark</tt:country>
+        </tt:location>
+        <tt:location>
+          <tt:name>SATS Frederikssund</tt:name>
+          <tt:address>Sillebroen</tt:address>
+          <tt:zip>3600</tt:zip>
+          <tt:city>Frederikssund</tt:city>
+          <tt:country>Denmark</tt:country>
+        </tt:location>
+        <tt:location>
+          <tt:name>SATS Hørsholm</tt:name>
+          <tt:address>Kammerrådensvej 2</tt:address>
+          <tt:zip>2970</tt:zip>
+          <tt:city>Hørsholm</tt:city>
+          <tt:country>Denmark</tt:country>
+        </tt:location>
+        <tt:location>
+          <tt:name>SATS Taastrup</tt:name>
+          <tt:address>Cityringen 24</tt:address>
+          <tt:zip>2630</tt:zip>
+          <tt:city>Taastrup</tt:city>
+          <tt:country>Denmark</tt:country>
+        </tt:location>
+        <tt:location>
+          <tt:name>SATS Birkerød</tt:name>
+          <tt:address>Bistrupvej 1</tt:address>
+          <tt:zip>3460</tt:zip>
+          <tt:city>Birkerød</tt:city>
+          <tt:country>Denmark</tt:country>
+        </tt:location>
+        <tt:location>
+          <tt:name>SATS Vallensbæk</tt:name>
+          <tt:address>Vallensbæk Stationstorv 76</tt:address>
+          <tt:zip>2665</tt:zip>
+          <tt:city>Vallensbæk Strand</tt:city>
+          <tt:country>Denmark</tt:country>
+        </tt:location>
+        <tt:location>
+          <tt:name>SATS Søborg</tt:name>
+          <tt:address>Tobaksvejen 4</tt:address>
+          <tt:zip>2860</tt:zip>
+          <tt:city>Søborg</tt:city>
+          <tt:country>Denmark</tt:country>
+        </tt:location>
+        <tt:location>
+          <tt:name>SATS Gentofte</tt:name>
+          <tt:address>Gentoftegade 35</tt:address>
+          <tt:zip>2820</tt:zip>
+          <tt:city>Gentofte</tt:city>
+          <tt:country>Denmark</tt:country>
+        </tt:location>
+        <tt:location>
+          <tt:name>SATS Herlev</tt:name>
+          <tt:address>Herlev Torv 28</tt:address>
+          <tt:zip>2730</tt:zip>
+          <tt:city>Herlev</tt:city>
+          <tt:country>Denmark</tt:country>
+        </tt:location>
+        <tt:location>
+          <tt:name>SATS Lyngby - Kanalvej</tt:name>
+          <tt:address>Kanalvej 1</tt:address>
+          <tt:zip>2800</tt:zip>
+          <tt:city>Kongens Lyngby</tt:city>
+          <tt:country>Denmark</tt:country>
+        </tt:location>
+        <tt:location>
+          <tt:name>SATS Nærum</tt:name>
+          <tt:address>Rundforbivej 186</tt:address>
+          <tt:zip>2850</tt:zip>
+          <tt:city>Nærum</tt:city>
+          <tt:country>Denmark</tt:country>
+        </tt:location>
+        <tt:location>
+          <tt:name>SATS Roskilde</tt:name>
+          <tt:address>Ro's Torv 1, 1. 47</tt:address>
+          <tt:zip>4000</tt:zip>
+          <tt:city>Roskilde</tt:city>
+          <tt:country>Denmark</tt:country>
+        </tt:location>
+        <tt:location>
+          <tt:name>SATS Køge - Strædet</tt:name>
+          <tt:address>Rådhusstrædet 7g</tt:address>
+          <tt:zip>4600</tt:zip>
+          <tt:city>Køge</tt:city>
+          <tt:country>Denmark</tt:country>
+        </tt:location>
+        <tt:location>
+          <tt:name>SATS Køge - Den Hvide By</tt:name>
+          <tt:address>Galoche Alle 11</tt:address>
+          <tt:zip>4600</tt:zip>
+          <tt:city>Køge</tt:city>
+          <tt:country>Denmark</tt:country>
+        </tt:location>
+        <tt:location>
+          <tt:name>SATS Vesterport</tt:name>
+          <tt:address>Ved Vesterport 1</tt:address>
+          <tt:zip>1612</tt:zip>
+          <tt:city>København</tt:city>
+          <tt:country>Denmark</tt:country>
+        </tt:location>
+        <tt:location>
+          <tt:name>SATS Sydhavn</tt:name>
+          <tt:address>Scandiagade 15</tt:address>
+          <tt:zip>2450</tt:zip>
+          <tt:city>København</tt:city>
+          <tt:country>Denmark</tt:country>
+        </tt:location>
+        <tt:location>
+          <tt:name>SATS Fields</tt:name>
+          <tt:address>Arne Jacobsens Allé 12</tt:address>
+          <tt:zip>2300</tt:zip>
+          <tt:city>København</tt:city>
+          <tt:country>Denmark</tt:country>
+        </tt:location>
+        <tt:location>
+          <tt:name>SATS Sluseholmen</tt:name>
+          <tt:address>Sluseholmen 15D</tt:address>
+          <tt:zip>2450</tt:zip>
+          <tt:city>København</tt:city>
+          <tt:country>Denmark</tt:country>
+        </tt:location>
+        <tt:location>
+          <tt:name>SATS Helsingør</tt:name>
+          <tt:address>Rønnebær Alle 110</tt:address>
+          <tt:zip>3000</tt:zip>
+          <tt:city>Helsingør</tt:city>
+          <tt:country>Denmark</tt:country>
+        </tt:location>
+        <tt:location>
+          <tt:name>SATS Valby</tt:name>
+          <tt:address>Valby Torvegade 17</tt:address>
+          <tt:zip>2500</tt:zip>
+          <tt:city>København</tt:city>
+          <tt:country>Denmark</tt:country>
+        </tt:location>
+        <tt:location>
+          <tt:name>SATS BLOX</tt:name>
+          <tt:address>Christians Brygge 25</tt:address>
+          <tt:zip>1219</tt:zip>
+          <tt:city>København</tt:city>
+          <tt:country>Denmark</tt:country>
+        </tt:location>
+        <tt:location>
+          <tt:name>SATS Parken</tt:name>
+          <tt:address>Øster Allé 42</tt:address>
+          <tt:zip>2100</tt:zip>
+          <tt:city>København</tt:city>
+          <tt:country>Denmark</tt:country>
+        </tt:location>
+      </tt:locations>
+      <tt:department>Gym</tt:department>
+      <tt:role>Personal Trainer</tt:role>
+      <tt:division/>
+    </item>
+    <item>
+      <title>Vi söker Personlig Tränare till SATS i Malmö!</title>
+      
+      <pubDate>Fri, 15 Aug 2025 15:02:07 +0200</pubDate>
+      <link>https://careers.sats.com/jobs/6310804-vi-soker-personlig-tranare-till-sats-i-malmo</link>
+      <remoteStatus>none</remoteStatus>
+      <guid>b38571b8-3824-4107-91cd-4c07cde88ba7</guid>
+      <tt:locations>
+        <tt:location>
+          <tt:name>SATS Limhamn</tt:name>
+          <tt:address>Glasblåsaregatan 19</tt:address>
+          <tt:zip>216 45</tt:zip>
+          <tt:city>Limhamn</tt:city>
+          <tt:country>Sweden</tt:country>
+        </tt:location>
+        <tt:location>
+          <tt:name>SATS Triangeln</tt:name>
+          <tt:address>S:t Johannesgatan 1</tt:address>
+          <tt:zip>211 46</tt:zip>
+          <tt:city>Malmö</tt:city>
+          <tt:country>Sweden</tt:country>
+        </tt:location>
+        <tt:location>
+          <tt:name>SATS Mobilia</tt:name>
+          <tt:address>Per Albin Hanssons väg 34F</tt:address>
+          <tt:zip>214 32</tt:zip>
+          <tt:city>Malmö</tt:city>
+          <tt:country>Sweden</tt:country>
+        </tt:location>
+        <tt:location>
+          <tt:name>SATS Malmö City</tt:name>
+          <tt:address>Studentgatan 4</tt:address>
+          <tt:zip>211 38</tt:zip>
+          <tt:city>Malmö</tt:city>
+          <tt:country>Sweden</tt:country>
+        </tt:location>
+        <tt:location>
+          <tt:name>SATS Hyllie</tt:name>
+          <tt:address>Hyllie Boulevard 8d</tt:address>
+          <tt:zip>215 32</tt:zip>
+          <tt:city>Malmö</tt:city>
+          <tt:country>Sweden</tt:country>
+        </tt:location>
+        <tt:location>
+          <tt:name>SATS Västra Hamnen</tt:name>
+          <tt:address>Östra Varvsgatan 6B</tt:address>
+          <tt:zip>211 75</tt:zip>
+          <tt:city>Malmö</tt:city>
+          <tt:country>Sweden</tt:country>
+        </tt:location>
+      </tt:locations>
+      <tt:department>Gym</tt:department>
+      <tt:role>Personal Trainer</tt:role>
+      <tt:division/>
+    </item>
+    <item>
+      <title>Personlig Træner til SATS Frederikssund, Køge og Vallensbæk</title>
+      
+      <pubDate>Thu, 03 Apr 2025 09:37:40 +0200</pubDate>
+      <link>https://careers.sats.com/jobs/5767619-personlig-traener-til-sats-frederikssund-koge-og-vallensbaek</link>
+      <remoteStatus>none</remoteStatus>
+      <guid>a9af39d8-925e-4c1f-921a-7ca14339088d</guid>
+      <tt:locations>
+        <tt:location>
+          <tt:name>SATS Frederikssund</tt:name>
+          <tt:address>Sillebroen</tt:address>
+          <tt:zip>3600</tt:zip>
+          <tt:city>Frederikssund</tt:city>
+          <tt:country>Denmark</tt:country>
+        </tt:location>
+        <tt:location>
+          <tt:name>SATS Vallensbæk</tt:name>
+          <tt:address>Vallensbæk Stationstorv 76</tt:address>
+          <tt:zip>2665</tt:zip>
+          <tt:city>Vallensbæk Strand</tt:city>
+          <tt:country>Denmark</tt:country>
+        </tt:location>
+        <tt:location>
+          <tt:name>SATS Køge - Strædet</tt:name>
+          <tt:address>Rådhusstrædet 7g</tt:address>
+          <tt:zip>4600</tt:zip>
+          <tt:city>Køge</tt:city>
+          <tt:country>Denmark</tt:country>
+        </tt:location>
+        <tt:location>
+          <tt:name>SATS Køge - Den Hvide By</tt:name>
+          <tt:address>Galoche Alle 11</tt:address>
+          <tt:zip>4600</tt:zip>
+          <tt:city>Køge</tt:city>
+          <tt:country>Denmark</tt:country>
+        </tt:location>
+      </tt:locations>
+      <tt:department>Gym</tt:department>
+      <tt:role>Personal Trainer</tt:role>
+      <tt:division/>
+    </item>
+    <item>
+      <title>Vi søker stadig flere fysioterapeuter til SATS i hele landet</title>
+      
+      <pubDate>Fri, 20 Dec 2024 11:09:24 +0100</pubDate>
+      <link>https://careers.sats.com/jobs/5373084-vi-soker-stadig-flere-fysioterapeuter-til-sats-i-hele-landet</link>
+      <remoteStatus>none</remoteStatus>
+      <guid>720d32d2-f2b3-4307-8750-89b237c73447</guid>
+      <tt:locations>
+        <tt:location>
+          <tt:name>SATS Klosterøya</tt:name>
+          <tt:address>3732</tt:address>
+          <tt:zip>3732</tt:zip>
+          <tt:city>Skien</tt:city>
+          <tt:country>Norway</tt:country>
+        </tt:location>
+        <tt:location>
+          <tt:name>SATS Langnes</tt:name>
+          <tt:address>Huldervegen 8</tt:address>
+          <tt:zip>9016</tt:zip>
+          <tt:city>Tromsø</tt:city>
+          <tt:country>Norway</tt:country>
+        </tt:location>
+      </tt:locations>
+      <tt:department>Gym</tt:department>
+      <tt:role>Physiotherapist</tt:role>
+      <tt:division/>
+    </item>
+    <item>
+      <title>Vi söker Personlig Tränare till SATS i Stockholm</title>
+      
+      <pubDate>Fri, 04 Oct 2024 14:33:52 +0200</pubDate>
+      <link>https://careers.sats.com/jobs/5049880-vi-soker-personlig-tranare-till-sats-i-stockholm</link>
+      <remoteStatus>none</remoteStatus>
+      <guid>0d0d2212-5c49-49bd-9609-536411c451cf</guid>
+      <tt:locations>
+        <tt:location>
+          <tt:name>Stockholm</tt:name>
+          <tt:address>Stockholms Centralstation</tt:address>
+          <tt:zip>111 20</tt:zip>
+          <tt:city>Stockholm</tt:city>
+          <tt:country>Sweden</tt:country>
+        </tt:location>
+      </tt:locations>
+      <tt:department>Gym</tt:department>
+      <tt:role>Personal Trainer</tt:role>
+      <tt:division/>
+    </item>
+    <item>
+      <title>Vi söker Personlig Tränare till SATS i Göteborg</title>
+      
+      <pubDate>Fri, 04 Oct 2024 15:21:21 +0200</pubDate>
+      <link>https://careers.sats.com/jobs/5050364-vi-soker-personlig-tranare-till-sats-i-goteborg</link>
+      <remoteStatus>none</remoteStatus>
+      <guid>ded0eca5-4ea4-4dcc-8bb7-c0fd314547af</guid>
+      <tt:locations>
+        <tt:location>
+          <tt:name>SATS Torslanda</tt:name>
+          <tt:address>Sörredsbacken 20</tt:address>
+          <tt:zip>418 78</tt:zip>
+          <tt:city>Göteborg</tt:city>
+          <tt:country>Sweden</tt:country>
+        </tt:location>
+        <tt:location>
+          <tt:name>SATS Masthugget</tt:name>
+          <tt:address>Andra Långgatan 44</tt:address>
+          <tt:zip>413 27</tt:zip>
+          <tt:city>Göteborg</tt:city>
+          <tt:country>Sweden</tt:country>
+        </tt:location>
+        <tt:location>
+          <tt:name>SATS Kompassen</tt:name>
+          <tt:address>Kyrkogatan 35</tt:address>
+          <tt:zip>411 07</tt:zip>
+          <tt:city>Göteborg</tt:city>
+          <tt:country>Sweden</tt:country>
+        </tt:location>
+        <tt:location>
+          <tt:name>SATS Sisjön</tt:name>
+          <tt:address>Sisjövägen 49</tt:address>
+          <tt:zip>436 33</tt:zip>
+          <tt:city>Askim</tt:city>
+          <tt:country>Sweden</tt:country>
+        </tt:location>
+        <tt:location>
+          <tt:name>SATS Torpavallen</tt:name>
+          <tt:address>Torpavallsgatan 4</tt:address>
+          <tt:zip>416 73</tt:zip>
+          <tt:city>Göteborg</tt:city>
+          <tt:country>Sweden</tt:country>
+        </tt:location>
+        <tt:location>
+          <tt:name>SATS Landala</tt:name>
+          <tt:address>Kapellplatsen 4</tt:address>
+          <tt:zip>411 31</tt:zip>
+          <tt:city>Göteborg</tt:city>
+          <tt:country>Sweden</tt:country>
+        </tt:location>
+        <tt:location>
+          <tt:name>SATS Eriksberg</tt:name>
+          <tt:address>Kolhamnsgatan 3</tt:address>
+          <tt:zip>417 61</tt:zip>
+          <tt:city>Göteborg</tt:city>
+          <tt:country>Sweden</tt:country>
+        </tt:location>
+        <tt:location>
+          <tt:name>SATS Askim</tt:name>
+          <tt:address>Hantverksvägen 15</tt:address>
+          <tt:zip>436 33</tt:zip>
+          <tt:city>Askim</tt:city>
+          <tt:country>Sweden</tt:country>
+        </tt:location>
+        <tt:location>
+          <tt:name>SATS Gamlestaden</tt:name>
+          <tt:address>Gamlestads torg 7</tt:address>
+          <tt:zip>415 12</tt:zip>
+          <tt:city>Göteborg</tt:city>
+          <tt:country>Sweden</tt:country>
+        </tt:location>
+        <tt:location>
+          <tt:name>SATS Volvo Cars</tt:name>
+          <tt:address>Gunnar Engellaus väg 8</tt:address>
+          <tt:zip>418 78</tt:zip>
+          <tt:city>Göteborg</tt:city>
+          <tt:country>Sweden</tt:country>
+        </tt:location>
+      </tt:locations>
+      <tt:department>Gym</tt:department>
+      <tt:role>Personal Trainer</tt:role>
+      <tt:division/>
+    </item>
+  </channel>
+</rss>

@@ -161,9 +161,6 @@ def _render_form(form: dict, label: str | None = None) -> list[str]:
         return []
     sections = form.get("sections") or []
     lines: list[str] = []
-    if label:
-        lines.append(f"## {label}")
-        lines.append("")
 
     def render_entry(entry: dict) -> str | None:
         field = entry.get("field")
@@ -213,6 +210,11 @@ def _render_form(form: dict, label: str | None = None) -> list[str]:
         lines.extend(rendered)
     while lines and not lines[-1]:
         lines.pop()
+    # No field rendered, no heading: Ashby stopped serving the form in
+    # __appData (2026-12-10), and a bare "## applicationForm" read as a form
+    # with no fields.
+    if lines and label:
+        lines = [f"## {label}", "", *lines]
     return lines
 
 

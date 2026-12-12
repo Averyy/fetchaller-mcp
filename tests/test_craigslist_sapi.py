@@ -1,8 +1,22 @@
-"""Tests for Craigslist SAPI client and search module."""
+"""Craigslist search: URL parsing, area ID resolution, and the SAPI answer read into a listing.
 
-import time
+Fixtures recorded 2026-12-10 21:40:48 UTC:
+- ``search_ottawa_bicycle.html``: GET https://www.craigslist.org/search/area/ottawa?cat=sss&query=bicycle,
+  where https://ottawa.craigslist.org/search/sss?query=bicycle now redirects (301). The results JSON-LD,
+  which carries every posting's map position, is trimmed.
+- ``sapi_ottawa_bicycle.json``: GET https://sapi.craigslist.org/web/v8/postings/search?area_id=76&lang=en&
+  searchPath=sss&query=bicycle, each posting's map position trimmed.
+- ``listing_bike_battery.html``: a listing page; it names no area.
+"""
+
+import json
+from pathlib import Path
+from types import SimpleNamespace
+
+import pytest
 
 from fetchaller.content.craigslist import is_craigslist_search_url
+from fetchaller.craigslist import sapi
 from fetchaller.craigslist.sapi import (
     _format_relative_time,
     cache_area_id,
@@ -12,13 +26,26 @@ from fetchaller.craigslist.sapi import (
     get_total_count,
     parse_sapi_items,
 )
-from fetchaller.craigslist.search import (
-    extract_search_params,
-    format_search_results,
-)
+from fetchaller.craigslist.search import extract_search_params, format_search_results, search_craigslist
+
+_FIXTURES = Path(__file__).parent / "fixtures" / "craigslist"
+SEARCH_PAGE = (_FIXTURES / "search_ottawa_bicycle.html").read_text()
+SAPI_BODY = (_FIXTURES / "sapi_ottawa_bicycle.json").read_text()
+SAPI = json.loads(SAPI_BODY)
+LISTING_PAGE = (_FIXTURES / "listing_bike_battery.html").read_text()
+SAPI_URL = "https://sapi.craigslist.org/web/v8/postings/search?area_id=76&lang=en&searchPath=sss&query=bicycle"
+# The moment SAPI answered (its own ``updated`` field and the response's Date header).
+RECORDED_AT = 1796938848
+
+
+@pytest.fixture
+def recorded_now(monkeypatch):
+    """Relative times are measured from the moment the answer was recorded, not from the wall clock."""
+    monkeypatch.setattr(sapi, "time", SimpleNamespace(time=lambda: RECORDED_AT))
+
 
 # ---------------------------------------------------------------------------
-# URL detection
+# URL detection and parsing
 # ---------------------------------------------------------------------------
 
 
@@ -37,11 +64,6 @@ class TestIsCraigslistSearchUrl:
 
     def test_non_craigslist(self):
         assert not is_craigslist_search_url("https://example.com/search/sss?query=bicycle")
-
-
-# ---------------------------------------------------------------------------
-# Search parameter extraction
-# ---------------------------------------------------------------------------
 
 
 class TestExtractSearchParams:
@@ -77,16 +99,11 @@ class TestExtractSearchParams:
 
 
 class TestExtractAreaId:
-    def test_extracts_area_id(self):
-        html = '...url":"chicago.craigslist.org","areaId":11,"city":"Chicago"...'
-        assert extract_area_id(html) == 11
+    def test_search_page_names_its_area(self):
+        assert extract_area_id(SEARCH_PAGE) == 76
 
-    def test_large_area_id(self):
-        html = '"areaId":462,"city":"Vancouver"'
-        assert extract_area_id(html) == 462
-
-    def test_no_area_id(self):
-        assert extract_area_id("<html><body>no area here</body></html>") is None
+    def test_a_page_that_names_no_area(self):
+        assert extract_area_id(LISTING_PAGE) is None
 
 
 class TestAreaIdCache:
@@ -99,231 +116,87 @@ class TestAreaIdCache:
 
 
 # ---------------------------------------------------------------------------
-# SAPI response parsing
+# The SAPI answer
 # ---------------------------------------------------------------------------
 
 
-def _make_sapi_response(items, total=None, city="chicago", region="IL"):
-    """Build a fake SAPI response dict."""
-    return {
-        "apiVersion": 8,
-        "data": {
-            "items": items,
-            "totalResultCount": total if total is not None else len(items),
-            "location": {
-                "areaId": 11,
-                "city": city,
-                "region": region,
-                "country": "US",
-            },
-        },
-        "errors": [],
-    }
-
-
-def _make_sapi_item(
-    title="Test Item",
-    price=100,
-    price_str="$100",
-    posting_id=7908238463,
-    seo="chicago-test-item",
-    hostname="chicago",
-    subarea="chc",
-    category="sss",
-    description="Chicago",
-    images=None,
-    posted_date=None,
-):
-    """Build a fake SAPI item dict."""
-    if posted_date is None:
-        posted_date = int(time.time()) - 3600  # 1 hour ago
-    item = {
-        "title": title,
-        "price": price,
-        "priceString": price_str,
-        "postingId": posting_id,
-        "seo": seo,
-        "categoryAbbr": category,
-        "postedDate": posted_date,
-        "location": {
-            "areaId": 11,
-            "description": description,
-            "hostname": hostname,
-            "subareaAbbr": subarea,
-            "lat": 41.94,
-            "lon": -87.65,
-        },
-    }
-    if images is not None:
-        item["images"] = images
-    return item
-
-
 class TestParseSapiItems:
-    def test_parses_items(self):
-        data = _make_sapi_response([
-            _make_sapi_item("Klein Quantum Road Bike", 750, "$750", 7915185949,
-                            "chicago-klein-quantum-road-bike-57-cm"),
-            _make_sapi_item("Schwinn Mountain Bike", 200, "$200", 7915185950,
-                            "chicago-schwinn-mountain-bike"),
-        ])
-        items = parse_sapi_items(data)
-        assert len(items) == 2
-        assert items[0]["title"] == "Klein Quantum Road Bike"
-        assert items[0]["price_str"] == "$750"
-        assert "7915185949" in items[0]["url"]
-        assert items[0]["location"] == "Chicago"
-        assert items[1]["title"] == "Schwinn Mountain Bike"
+    def test_postings_are_read_with_their_urls_prices_and_ages(self, recorded_now):
+        items = parse_sapi_items(SAPI)
 
-    def test_builds_correct_url(self):
-        data = _make_sapi_response([
-            _make_sapi_item(
-                "Bike", posting_id=123456, seo="chicago-bike",
-                hostname="chicago", subarea="chc", category="bik",
-            ),
-        ])
-        items = parse_sapi_items(data)
-        assert items[0]["url"] == "https://chicago.craigslist.org/chc/bik/d/chicago-bike/123456.html"
-
-    def test_skips_items_without_title(self):
-        data = _make_sapi_response([
-            _make_sapi_item(""),
-            _make_sapi_item("Valid Item"),
-        ])
-        items = parse_sapi_items(data)
-        assert len(items) == 1
-        assert items[0]["title"] == "Valid Item"
-
-    def test_posted_str_relative_time(self):
-        now = int(time.time())
-        data = _make_sapi_response([
-            _make_sapi_item(posted_date=now - 7200),  # 2 hours ago
-        ])
-        items = parse_sapi_items(data)
-        assert items[0]["posted_str"] == "2h ago"
-
-    def test_posted_str_days(self):
-        now = int(time.time())
-        data = _make_sapi_response([
-            _make_sapi_item(posted_date=now - 86400 * 5),  # 5 days ago
-        ])
-        items = parse_sapi_items(data)
-        assert items[0]["posted_str"] == "5d ago"
-
-    def test_empty_items(self):
-        data = _make_sapi_response([])
-        items = parse_sapi_items(data)
-        assert items == []
+        assert len(items) == 12
+        assert items[0] == {
+            "title": "Giro Child Bike Helmet 46-50cm NEW",
+            "url": "https://ottawa.craigslist.org/bop/d/ottawa-giro-child-bike-helmet-46-50cm/8014130307.html",
+            "price_str": "",
+            "location": "",
+            "posted_str": "1h ago",
+        }
+        battery = items[5]
+        assert battery["title"] == "e bike battery for ninebot Segway G30LP 40Volts"
+        assert (battery["price_str"], battery["location"], battery["posted_str"]) == (
+            "$240", "downtown on Cooper st", "20d ago",
+        )
+        # Past 30 days the date is printed instead.
+        assert items[-1]["posted_str"] == "Oct 28"
 
 
-class TestGetTotalCount:
-    def test_extracts_total(self):
-        data = _make_sapi_response([], total=1787)
-        assert get_total_count(data) == 1787
+class TestCountAndArea:
+    def test_total_count(self):
+        assert get_total_count(SAPI) == 12
 
-    def test_missing_total(self):
+    def test_area_name_capitalized_across_hyphens(self):
+        assert get_area_name(SAPI) == "Ottawa-Hull-Gatineau"
+
+    def test_malformed_answer_has_no_count_or_area(self):
         assert get_total_count({"data": {}}) is None
-
-
-class TestGetAreaName:
-    def test_extracts_city(self):
-        data = _make_sapi_response([], city="new york city", region="NY")
-        assert get_area_name(data) == "New York City"
-
-    def test_single_word_city(self):
-        data = _make_sapi_response([], city="chicago", region="IL")
-        assert get_area_name(data) == "Chicago"
-
-    def test_city_with_abbreviation(self):
-        data = _make_sapi_response([], city="vancouver, BC", region="BC")
-        assert get_area_name(data) == "Vancouver, BC"
-
-    def test_hyphenated_city(self):
-        data = _make_sapi_response([], city="seattle-tacoma", region="WA")
-        assert get_area_name(data) == "Seattle-Tacoma"
-
-    def test_missing_location(self):
         assert get_area_name({"data": {}}) == ""
 
 
 class TestFormatRelativeTime:
-    def test_minutes_ago(self):
-        now = int(time.time())
-        assert _format_relative_time(now - 300) == "5m ago"
+    @pytest.mark.parametrize(
+        ("age", "expected"),
+        [(300, "5m ago"), (7200, "2h ago"), (86400 * 3, "3d ago"), (-1000, "")],
+    )
+    def test_age(self, recorded_now, age, expected):
+        assert _format_relative_time(RECORDED_AT - age) == expected
 
-    def test_hours_ago(self):
-        now = int(time.time())
-        assert _format_relative_time(now - 7200) == "2h ago"
-
-    def test_days_ago(self):
-        now = int(time.time())
-        assert _format_relative_time(now - 86400 * 3) == "3d ago"
-
-    def test_older_than_month_shows_date(self):
-        # 45 days ago → should show month abbreviation
-        now = int(time.time())
-        result = _format_relative_time(now - 86400 * 45)
-        # Should be a date string like "Jan 09"
-        assert len(result) > 0
-        assert "ago" not in result
-
-    def test_future_timestamp(self):
-        now = int(time.time())
-        assert _format_relative_time(now + 1000) == ""
+    def test_older_than_a_month_shows_the_date(self, recorded_now):
+        assert _format_relative_time(RECORDED_AT - 86400 * 45) == "Oct 26"
 
 
 # ---------------------------------------------------------------------------
-# Search result formatting
+# Rendering
 # ---------------------------------------------------------------------------
 
 
 class TestFormatSearchResults:
-    def test_with_results(self):
-        items = [
-            {"title": "Trek Mountain Bike", "price_str": "$450", "location": "North Vancouver",
-             "posted_str": "2h ago",
-             "url": "https://vancouver.craigslist.org/van/bik/d/trek-mountain/123.html"},
-            {"title": "Giant Escape 3", "price_str": "$200", "location": "Burnaby",
-             "posted_str": "5d ago", "url": ""},
-        ]
-        result = format_search_results(items, "bicycle", "Vancouver")
-        assert '"bicycle"' in result
-        assert "Vancouver" in result
-        assert "2 results" in result
-        assert "1. Trek Mountain Bike" in result
-        assert "$450" in result
-        assert "North Vancouver" in result
-        assert "2h ago" in result
-        assert "https://vancouver.craigslist.org/van/bik/d/trek-mountain/123.html" in result
-        assert "2. Giant Escape 3" in result
+    def test_recorded_search(self, recorded_now):
+        result = format_search_results(parse_sapi_items(SAPI), "bicycle", get_area_name(SAPI), get_total_count(SAPI))
+
+        assert result.startswith(
+            'Craigslist: "bicycle" | Ottawa-Hull-Gatineau | 12 results\n\n'
+            "1. Giro Child Bike Helmet 46-50cm NEW\n"
+            "   1h ago\n"
+            "   https://ottawa.craigslist.org/bop/d/ottawa-giro-child-bike-helmet-46-50cm/8014130307.html\n\n"
+        )
+        assert (
+            "6. e bike battery for ninebot Segway G30LP 40Volts\n"
+            "   $240 | downtown on Cooper st | 20d ago\n"
+        ) in result
 
     def test_showing_x_of_y(self):
         """When total > items returned, show 'showing X of Y'."""
-        items = [{"title": f"Item {i}", "price_str": "$100", "location": "Chicago",
-                  "posted_str": "", "url": ""} for i in range(120)]
-        result = format_search_results(items, "bicycle", "Chicago", total=1787)
+        items = [{"title": f"Item {i}", "price_str": "$100", "location": "", "posted_str": "", "url": ""}
+                 for i in range(120)]
+        result = format_search_results(items, "bicycle", "Ottawa-Hull-Gatineau", total=1787)
         assert "showing 120 of 1,787" in result
 
-    def test_exact_count_when_all_returned(self):
-        """When total == items count, show 'N results'."""
-        items = [{"title": "Item 1", "price_str": "$100", "location": "Chicago",
-                  "posted_str": "", "url": ""}]
-        result = format_search_results(items, "bicycle", "Chicago", total=1)
-        assert "1 results" in result
-
-    def test_url_included_in_output(self):
-        items = [{"title": "Test Item", "price_str": "$100", "location": "Chicago",
-                  "posted_str": "", "url": "https://chicago.craigslist.org/chc/sss/d/item/456.html"}]
-        result = format_search_results(items, "test", "Chicago")
-        assert "https://chicago.craigslist.org/chc/sss/d/item/456.html" in result
-
     def test_empty_results(self):
-        result = format_search_results([], "bicycle", "Chicago")
-        assert "No listings found" in result
-
-    def test_no_query(self):
-        result = format_search_results([], "", "Chicago")
-        assert "Chicago" in result
+        result = format_search_results([], "bicycle", "Ottawa-Hull-Gatineau")
+        assert result == 'Craigslist: "bicycle" | Ottawa-Hull-Gatineau | 0 results\n\nNo listings found.'
+        # A search with no query names only the area.
+        assert format_search_results([], "", "Ottawa-Hull-Gatineau").startswith("Craigslist: Ottawa-Hull-Gatineau |")
 
     def test_no_location_info(self):
         items = [{"title": "Bare Item", "price_str": "$50", "location": "",
@@ -331,3 +204,65 @@ class TestFormatSearchResults:
         result = format_search_results(items, "test")
         assert "1. Bare Item" in result
         assert "$50" in result
+
+
+# ---------------------------------------------------------------------------
+# The search end to end (page and SAPI answers replayed)
+# ---------------------------------------------------------------------------
+
+
+class _Answer:
+    def __init__(self, body: str):
+        self.status_code = 200
+        self.text = body
+
+    def json(self):
+        return json.loads(self.text)
+
+
+class _SapiSession:
+    def __init__(self):
+        self.urls: list[str] = []
+
+    async def get(self, url, **kwargs):
+        self.urls.append(url)
+        assert url == SAPI_URL, url  # only the recorded request has a recorded answer
+        return _Answer(SAPI_BODY)
+
+
+class TestSearchCraigslist:
+    @pytest.mark.parametrize(
+        "url",
+        [
+            "https://ottawa.craigslist.org/search/sss?query=bicycle",
+            # The address bar's URL since Craigslist moved its searches (the 301 target above): the area is a
+            # path segment and the category a ``cat`` parameter. It was read as category "area", and its area ID
+            # cached under www.craigslist.org, where every other area's search would have reused it.
+            "https://www.craigslist.org/search/area/ottawa?cat=sss&query=bicycle",
+        ],
+    )
+    async def test_search_url_reads_the_area_then_sapi(self, monkeypatch, recorded_now, url):
+        import fetchaller.tools.fetch as fetch_module
+
+        pages: list[str] = []
+
+        async def fake_fetch_url(url, **kwargs):
+            pages.append(url)
+            return {"content": SEARCH_PAGE}
+
+        session = _SapiSession()
+
+        async def fake_session():
+            return session
+
+        monkeypatch.setattr(sapi, "_area_id_cache", {})
+        monkeypatch.setattr(fetch_module, "fetch_url", fake_fetch_url)
+        monkeypatch.setattr(sapi, "_get_session", fake_session)
+
+        result = await search_craigslist(url)
+
+        assert pages == [url]
+        assert session.urls == [SAPI_URL]
+        assert result["content"].startswith('Craigslist: "bicycle" | Ottawa-Hull-Gatineau | 12 results\n\n1. Giro')
+        assert get_cached_area_id("ottawa.craigslist.org") == 76
+        assert get_cached_area_id("www.craigslist.org") is None

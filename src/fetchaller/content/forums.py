@@ -1,7 +1,9 @@
 """Forum feed detection, URL transforms, RSS/Atom parsing, and generic forum cleanup.
 
-Supports XenForo, vBulletin, phpBB, and Discourse forums. Automatically
-transforms forum listing/thread URLs to RSS/Atom feeds for structured output.
+Supports XenForo, vBulletin, phpBB, and Discourse forums. Listings on listed
+XenForo, phpBB and Discourse hosts (and Discourse threads) are read as their
+RSS/Atom feeds; vBulletin pages are read as pages (thread detection and HTML
+cleanup only).
 
 Exports the standard site interface (SELECTORS_LIST, is_forum_html,
 strip_forum_junk, postprocess_forum) plus forum-specific helpers
@@ -16,6 +18,8 @@ from html import unescape as _html_unescape
 from urllib.parse import parse_qs, urljoin, urlparse, urlunparse
 
 from bs4 import BeautifulSoup
+
+from ._bounded import bounded
 
 _MAX_FEED_ITEMS = 250
 _MAX_FEED_TITLE_CHARS = 512
@@ -37,7 +41,7 @@ class ForumTransformResult:
     url: str  # Transformed URL (feed or original)
     is_forum_feed: bool  # True if transformed to feed URL
     original_url: str  # Original URL for [Feed: ...] note
-    forum_software: str | None  # "xenforo", "vbulletin", "phpbb", "discourse"
+    forum_software: str | None  # "xenforo", "phpbb", "discourse"
     is_thread: bool = False  # True if URL is a known thread (skip autodiscovery)
     # False for a known-software page that is neither a listing nor a thread
     # (phpBB search.php, memberlist.php, ucp.php ...). Such a page still
@@ -68,23 +72,18 @@ class ParsedFeed:
     description: str | None
     items: list[FeedItem]
     feed_type: str  # "rss2" or "atom"
+    omitted_items: int = 0  # items past _MAX_FEED_ITEMS, not parsed
 
 
 # ---------------------------------------------------------------------------
 # Known forum domains → software mapping
 # ---------------------------------------------------------------------------
 
-# hostname → software type
+# hostname → software type. BimmerPost was listed as vBulletin until it moved to its own forum software
+# ("BIMMERPOST Web 2.0"): its external.php RSS now answers 404, and its forumdisplay.php URLs 301 to
+# /forums/showforum/<id>/..., so its pages are read as pages (2026-12-10). No listed host runs vBulletin, and
+# there is no vBulletin feed rewrite: a board's external.php path varies (VBForums serves /external.php).
 _KNOWN_DOMAINS: dict[str, str] = {
-    # BimmerPost (vBulletin) — multiple subdomains
-    "u11.bimmerpost.com": "vbulletin",
-    "f10.bimmerpost.com": "vbulletin",
-    "f30.bimmerpost.com": "vbulletin",
-    "f80.bimmerpost.com": "vbulletin",
-    "f87.bimmerpost.com": "vbulletin",
-    "g20.bimmerpost.com": "vbulletin",
-    "g80.bimmerpost.com": "vbulletin",
-    "g05.bimmerpost.com": "vbulletin",
     # XenForo sites
     "www.avsforum.com": "xenforo",
     "www.vwvortex.com": "xenforo",
@@ -95,9 +94,7 @@ _KNOWN_DOMAINS: dict[str, str] = {
 }
 
 # Wildcard subdomains: suffix → software
-_KNOWN_SUFFIXES: dict[str, str] = {
-    ".bimmerpost.com": "vbulletin",
-}
+_KNOWN_SUFFIXES: dict[str, str] = {}
 
 
 def _get_forum_software(hostname: str) -> str | None:
@@ -116,9 +113,7 @@ def _get_forum_software(hostname: str) -> str | None:
 # URL Transform — Tier 1 (known domain patterns)
 # ---------------------------------------------------------------------------
 
-# vBulletin listing: forumdisplay.php?f={id}
-_VB_LISTING_RE = re.compile(r"/forumdisplay\.php\b")
-# vBulletin thread URLs (skip — external.php doesn't support thread-specific feeds)
+# vBulletin thread URLs: keeps Tier 2 discovery from swapping an unlisted board's thread for its feed
 _VB_THREAD_RE = re.compile(r"/showthread\.php\b")
 
 # XenForo listing (clean URL): /forums/{slug}.{id}/
@@ -150,9 +145,14 @@ _DISCOURSE_THREAD_RE = re.compile(r"/t/([a-z0-9-]+)/(\d+)/?(?:\d+)?$", re.IGNORE
 
 # Already a feed URL
 _FEED_URL_RE = re.compile(
-    r"(?:\.rss$|/index\.rss|/feed/|external\.php\?.*type=RSS|\.atom$)",
+    r"(?:\.rss$|/index\.rss|/feed/|\.atom$)",
     re.IGNORECASE,
 )
+
+
+def _is_xf_index_php_thread(path: str, query: str) -> bool:
+    """XenForo's unrewritten thread form: ``index.php?threads/{slug}.{id}/``."""
+    return "index.php" in path and "threads/" in query
 
 
 def is_thread_url(url: str) -> bool:
@@ -162,11 +162,13 @@ def is_thread_url(url: str) -> bool:
     thread pages with feed content.
     """
     try:
-        path = urlparse(url).path
+        parsed = urlparse(url)
     except Exception:
         return False
+    path = parsed.path
     return bool(
         _XF_THREAD_RE.search(path)
+        or _is_xf_index_php_thread(path, parsed.query)
         or _VB_THREAD_RE.search(path)
         or _DISCOURSE_THREAD_RE.search(path)
         or _PHPBB_RFD_THREAD_RE.search(path)
@@ -199,40 +201,6 @@ def transform_forum_url(url: str) -> ForumTransformResult:
     if _FEED_URL_RE.search(path + "?" + query):
         return ForumTransformResult(url=url, is_forum_feed=True, original_url=url, forum_software=software)
 
-    # --- vBulletin ---
-    if software == "vbulletin":
-        # Thread URLs: skip (external.php doesn't support thread-specific feeds)
-        if _VB_THREAD_RE.search(path):
-            return ForumTransformResult(
-                url=url,
-                is_forum_feed=False,
-                original_url=url,
-                forum_software="vbulletin",
-                is_thread=True,
-            )
-
-        # Listing: forumdisplay.php?f={id}
-        if _VB_LISTING_RE.search(path):
-            qs = parse_qs(query)
-            forum_id = qs.get("f", [None])[0]
-            if forum_id:
-                feed_url = urlunparse(
-                    (
-                        parsed.scheme,
-                        parsed.netloc,
-                        "/forums/external.php",
-                        "",
-                        f"type=RSS2&forumids={forum_id}",
-                        "",
-                    )
-                )
-                return ForumTransformResult(
-                    url=feed_url,
-                    is_forum_feed=True,
-                    original_url=url,
-                    forum_software="vbulletin",
-                )
-
     # --- XenForo ---
     if software == "xenforo":
         # Thread URLs: skip (thread RSS is disabled on most XenForo installs)
@@ -244,7 +212,7 @@ def transform_forum_url(url: str) -> ForumTransformResult:
                 forum_software="xenforo",
                 is_thread=True,
             )
-        if "index.php" in path and query and "threads/" in query:
+        if _is_xf_index_php_thread(path, query):
             return ForumTransformResult(
                 url=url,
                 is_forum_feed=False,
@@ -416,6 +384,18 @@ def _bounded_feed_text(value: str | None, limit: int) -> str | None:
     return value[:limit]
 
 
+def _feed_description(value: str | None) -> str | None:
+    if not isinstance(value, str):
+        return None
+    return _bounded_description(value)
+
+
+def _bounded_description(value: str) -> str:
+    """A description cut on a word, saying how much was cut."""
+    kept, marker = bounded(value, _MAX_FEED_DESCRIPTION_CHARS)
+    return kept + marker
+
+
 def parse_feed(xml_text: str) -> ParsedFeed | None:
     """Parse RSS 2.0 or Atom 1.0 feed XML.
 
@@ -499,7 +479,7 @@ def _parse_rss2(root: ET.Element, rdf: bool = False) -> ParsedFeed | None:
             desc_el = item_el.find("description")
         description = None
         if desc_el is not None and desc_el.text:
-            description = _strip_html(desc_el.text)[:_MAX_FEED_DESCRIPTION_CHARS]
+            description = _bounded_description(_strip_html(desc_el.text))
 
         items.append(
             FeedItem(
@@ -522,12 +502,10 @@ def _parse_rss2(root: ET.Element, rdf: bool = False) -> ParsedFeed | None:
             _text(source.find("link")),
             _MAX_FEED_LINK_CHARS,
         ),
-        description=_bounded_feed_text(
-            _text(source.find("description")),
-            _MAX_FEED_DESCRIPTION_CHARS,
-        ),
+        description=_feed_description(_text(source.find("description"))),
         items=items,
         feed_type="rss2",
+        omitted_items=max(len(item_elements) - _MAX_FEED_ITEMS, 0),
     )
 
 
@@ -559,7 +537,8 @@ def _parse_atom(root: ET.Element) -> ParsedFeed:
     feed_desc = _text(subtitle_el)
 
     items = []
-    for entry in _find_all(root, "entry")[:_MAX_FEED_ITEMS]:
+    entries = _find_all(root, "entry")
+    for entry in entries[:_MAX_FEED_ITEMS]:
         title = (
             _bounded_feed_text(
                 _text(_find(entry, "title")),
@@ -607,7 +586,7 @@ def _parse_atom(root: ET.Element) -> ParsedFeed:
             content_el = _find(entry, "summary")
         description = None
         if content_el is not None and content_el.text:
-            description = _strip_html(content_el.text)[:_MAX_FEED_DESCRIPTION_CHARS]
+            description = _bounded_description(_strip_html(content_el.text))
 
         items.append(
             FeedItem(
@@ -624,12 +603,10 @@ def _parse_atom(root: ET.Element) -> ParsedFeed:
     return ParsedFeed(
         title=_bounded_feed_text(feed_title, _MAX_FEED_TITLE_CHARS),
         link=_bounded_feed_text(feed_link, _MAX_FEED_LINK_CHARS),
-        description=_bounded_feed_text(
-            feed_desc,
-            _MAX_FEED_DESCRIPTION_CHARS,
-        ),
+        description=_feed_description(feed_desc),
         items=items,
         feed_type="atom",
+        omitted_items=max(len(entries) - _MAX_FEED_ITEMS, 0),
     )
 
 
@@ -676,6 +653,9 @@ def format_feed_as_markdown(feed: ParsedFeed) -> str:
             lines.append(f"   > {item.description}")
 
         lines.append("")
+
+    if feed.omitted_items:
+        lines.append(f"+{feed.omitted_items:,} more items not shown")
 
     return "\n".join(lines).strip()
 

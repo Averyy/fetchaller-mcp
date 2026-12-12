@@ -76,6 +76,10 @@ class IndeedUnavailableError(Exception):
     """Indeed failed to answer, as distinct from refusing."""
 
 
+class IndeedNotFoundError(IndeedUnavailableError):
+    """Indeed answered 404: measured for a posting key it does not have."""
+
+
 # A challenge, not merely the presence of Cloudflare's script. `challenge-
 # platform` appears on every ordinary Indeed page and is NOT evidence of a
 # block — keying on it would report a working board as blocked.
@@ -115,6 +119,9 @@ async def _get(session, url: str) -> str:
         raise IndeedBlockedError(str(exc)) from exc
     if resp.status_code >= 500:
         raise IndeedUnavailableError(f"Indeed returned {resp.status_code}")
+    if resp.status_code == 404:
+        # Its "Not found" page, for a key it does not have: not a refusal.
+        raise IndeedNotFoundError("Indeed returned 404")
     if resp.status_code >= 400:
         raise IndeedBlockedError(f"Indeed returned {resp.status_code}")
     body = resp.text or ""
@@ -133,6 +140,10 @@ _MOSAIC_ASSIGNMENT = 'window.mosaic.providerData["mosaic-provider-jobcards"]'
 _MAX_MOSAIC_CHARS = 4_000_000
 _JOBKEY_RE = re.compile(r'data-jk="([a-z0-9]+)"')
 _TOTAL_RE = re.compile(r'"totalJobCount"\s*:\s*(\d+)')
+# A search that matched nothing (2026-12-10): no job-card provider at all, the
+# "The search … did not match any jobs." block, and the page data counting 0.
+_NO_RESULT_MARKER = 'class="jobsearch-NoResult-messageContainer'
+_ZERO_TOTAL_RE = re.compile(r'"totalJobCount"\s*:\s*0\b')
 
 
 def search_url(
@@ -161,6 +172,15 @@ def _pay_amount(value):
     return value if math.isfinite(value) and value > 0 else None
 
 
+def dollars(amount) -> str:
+    """``$80,000`` or ``$37.40``: cents kept when the figure has them.
+
+    Rounded to whole dollars, Indeed's "$37.40–$38.64 an hour" read
+    "$37 - $39", a ceiling the employer never set.
+    """
+    return f"${amount:,.0f}" if float(amount).is_integer() else f"${amount:,.2f}"
+
+
 def _salary(card: dict) -> str:
     """Human-readable band from the numeric fields, not the display string.
 
@@ -173,10 +193,10 @@ def _salary(card: dict) -> str:
     unit = str(extracted.get("type") or "").lower()
     suffix = {"hourly": "hourly", "yearly": "annually", "monthly": "monthly"}.get(unit, unit)
     if low and high and low != high:
-        return f"${low:,.0f} - ${high:,.0f} {suffix}".strip()
+        return f"{dollars(low)} - {dollars(high)} {suffix}".strip()
     single = low or high
     if single:
-        return f"${single:,.0f} {suffix}".strip()
+        return f"{dollars(single)} {suffix}".strip()
     snippet = (card.get("salarySnippet") or {}).get("text") or ""
     return " ".join(html.unescape(snippet).split())
 
@@ -192,10 +212,14 @@ def parse_search(body: str) -> tuple[list[dict], int]:
     container at all. A login shell, a soft 404 and a markup change all arrive
     as HTTP 200 and all previously parsed to ``jobs=[], total=0`` — reported to
     the caller as a confident "No matching postings" for a search that never
-    ran. A genuinely empty result set still HAS the container; its absence means
-    this is not the page we asked for.
+    ran. A genuinely empty result set carries no container either (it once
+    did): it is recognised by Indeed's own "did not match any jobs" block and a
+    count of 0, and anything else without the container is not the page we
+    asked for.
     """
     if _MOSAIC_MARKER not in body:
+        if _NO_RESULT_MARKER in body and _ZERO_TOTAL_RE.search(body):
+            return [], 0
         raise IndeedUnrecognisedPageError(
             "Indeed returned a page with no job-card container"
         )
@@ -319,7 +343,6 @@ def _iter_ld_blocks(body: str):
 
 
 _WS_RE = re.compile(r"[\s\xa0]+")
-_MAX_DESCRIPTION_CHARS = 20_000
 
 
 def _plain(fragment: str) -> str:
@@ -394,7 +417,8 @@ def _parse_page_data(body: str) -> dict | None:
         "posted": _short_text(age, 64),
         "valid_through": "",
         "expired": expired,
-        "description": _plain(description if isinstance(description, str) else "")[:_MAX_DESCRIPTION_CHARS],
+        # Whole: the page is size-capped, and render cuts it and says so.
+        "description": _plain(description if isinstance(description, str) else ""),
     }
 
 
@@ -442,9 +466,7 @@ def parse_job(body: str) -> dict | None:
                 # No other board indexed here publishes an expiry. It is the
                 # direct answer to indexes that list filled requisitions as open.
                 "valid_through": str(entry.get("validThrough") or "")[:10],
-                "description": _plain(str(entry.get("description") or ""))[
-                    :_MAX_DESCRIPTION_CHARS
-                ],
+                "description": _plain(str(entry.get("description") or "")),
             }
     return _parse_page_data(body)
 
@@ -456,7 +478,10 @@ async def fetch_job(job_key: str, *, session) -> dict | None:
     list fine and gate the posting body, and the same body is here in plain
     HTML with a salary band and an expiry attached.
     """
-    body = await _get(session, f"{VIEWJOB_URL}?jk={job_key}")
+    try:
+        body = await _get(session, f"{VIEWJOB_URL}?jk={job_key}")
+    except IndeedNotFoundError:
+        return None
     job = parse_job(body)
     if job is None:
         return None

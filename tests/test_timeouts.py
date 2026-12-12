@@ -49,7 +49,7 @@ async def test_a_hung_request_inside_a_search_is_reported_as_one_request(monkeyp
     assert "timed out after 90s" not in result["error"]
 
 
-async def test_the_budget_itself_running_out_still_says_so(monkeypatch):
+async def test_the_budget_itself_running_out_still_says_so(monkeypatch, virtual_clock):
     async def _session(browser_solver=None):
         return object()
 
@@ -57,12 +57,12 @@ async def test_the_budget_itself_running_out_still_says_so(monkeypatch):
         return "https://eeho.fa.us2.oraclecloud.com"
 
     async def _slow(*args, **kwargs):
-        await asyncio.sleep(5)
+        await asyncio.sleep(600)  # virtual seconds, past the budget
 
     monkeypatch.setattr(oracle_api, "_get_session", _session)
     monkeypatch.setattr(oracle_search, "_resolve_host", _host)
     monkeypatch.setattr(oracle_api, "search_all_requisitions", _slow)
 
-    result = await oracle_search.search_oracle_jobs("oracle", title="software engineer", timeout=0.05)
+    result = await oracle_search.search_oracle_jobs("oracle", title="software engineer", timeout=90)
 
-    assert result["error"] == "Oracle Recruiting search timed out after 0s."
+    assert result["error"] == "Oracle Recruiting search timed out after 90s."

@@ -29,6 +29,18 @@ def is_ti(url: str) -> bool:
 SELECTORS_LIST: list[str] = []
 
 
+# The add-to-cart widget's slots -- "available" (inventory and limit, both empty), "out-of-stock",
+# "login-required" and "error". JavaScript shows one of them; the static page carries all four, once per layout
+# (desktop and phone), with the page's own data sheet, quality, export and packaging sections between the two
+# copies. Each slot is removed on its own: a pattern spanning from one slot to another ran from the first copy
+# to the second and deleted everything in between.
+_INVENTORY_SLOT_PATTERNS = (
+    re.compile(r"(?:^|\n)- Inventory:[ \t]*\n\s*Limit:[ \t]*\n\s*This limit is in place[^\n]*(?=\n|$)"),
+    re.compile(r"(?:^|\n)\*\*Out of stock\*\*[ \t]*(?=\n|$)"),
+    re.compile(r"(?:^|\n)Log in to order\nlock\nLog in to view inventory(?:\n\s*Not available)?[ \t]*(?=\n|$)"),
+)
+
+
 def postprocess_ti(markdown: str) -> str:
     """Remove misleading inventory placeholder blocks.
 
@@ -36,14 +48,8 @@ def postprocess_ti(markdown: str) -> str:
     "Out of stock" as a fallback that doesn't reflect actual availability.
     Also removes empty pricing tables (values populated by JS).
     """
-    # Remove "Log in to order...Out of stock" blocks (appears 2x on part-details pages)
-    markdown = re.sub(
-        r"Log in to order\nlock\nLog in to view inventory\n"
-        r".*?\*\*Out of stock\*\*",
-        "",
-        markdown,
-        flags=re.DOTALL,
-    )
+    for pattern in _INVENTORY_SLOT_PATTERNS:
+        markdown = pattern.sub("\n", markdown)
 
     # Remove empty pricing tables (values loaded by JS, shows only dashes)
     markdown = re.sub(
@@ -55,7 +61,7 @@ def postprocess_ti(markdown: str) -> str:
         markdown,
     )
 
-    return markdown
+    return re.sub(r"\n{3,}", "\n\n", markdown)
 
 
 # ---------------------------------------------------------------------------

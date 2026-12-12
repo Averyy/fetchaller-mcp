@@ -1,0 +1,573 @@
+{
+ "code": "20501132_EA",
+ "name": "Traditional Hummus",
+ "description": "Spread this traditional hummus by Fontaine Sante on a sandwich to add a smooth, rich layer of flavour or use it as a dip for vegetables.",
+ "brand": "Fontaine Sante",
+ "isPrimaryVariant": false,
+ "packageSize": "260 g",
+ "mchCode": "M05350301",
+ "offers": [
+  {
+   "price": {
+    "value": 4.0,
+    "unit": "ea",
+    "quantity": 1,
+    "reasonCode": 1,
+    "type": "SPECIAL",
+    "expiryDate": "2026-12-16T00:00"
+   },
+   "wasPrice": {
+    "value": 5.49,
+    "unit": "ea",
+    "quantity": 1,
+    "reasonCode": null,
+    "type": "WAS",
+    "expiryDate": null
+   },
+   "comparisonPrices": [
+    {
+     "value": 1.54,
+     "unit": "g",
+     "quantity": 100,
+     "reasonCode": null,
+     "type": "REGULAR",
+     "expiryDate": null
+    }
+   ],
+   "memberOnlyPrice": null,
+   "memberOnlyComparisonPrices": [],
+   "sellerId": "",
+   "sellerName": null,
+   "promotions": [
+    {
+     "type": "LOYALTY",
+     "quantity": null,
+     "savings": 3500,
+     "value": null,
+     "promoCode": "121924405",
+     "expiryDate": "2026-12-16T23:59:59Z",
+     "title": "PC Optimum Offer",
+     "promoType": "0004",
+     "pricingMethod": null,
+     "text": "Get 3500 PC Optimum bonus points for every $9.97 spent on participating products",
+     "reward": "3500PC Optimum Points",
+     "callToAction": null
+    }
+   ],
+   "stockStatus": "OK",
+   "fees": null,
+   "shoppable": true,
+   "specifications": null,
+   "offerId": null,
+   "offerType": "OG",
+   "status": null,
+   "badges": {
+    "loyaltyBadge": {
+     "type": "LOYALTY",
+     "text": "PC Optimum Offer",
+     "mopDealText": null,
+     "points": 3500,
+     "name": "LOYALTY",
+     "expiryDate": "2026-12-16T23:59:59Z",
+     "promoType": "0004"
+    },
+    "dealBadge": {
+     "type": "SALE",
+     "text": "SAVE $1.49",
+     "mopDealText": null,
+     "points": null,
+     "name": "SALE",
+     "expiryDate": "2026-12-16T00:00:00Z",
+     "promoType": null
+    },
+    "newItemBadge": null,
+    "hotmBadge": null,
+    "promotionalBadge": null,
+    "recyclingFeeBadge": null,
+    "subscribeEarnBadge": null,
+    "mustTryBadge": null,
+    "preparedInCanadaBadge": {
+     "type": "PREPARED_IN_CANADA",
+     "text": "Prepared in Canada",
+     "mopDealText": null,
+     "points": null,
+     "name": "PREPARED_IN_CANADA",
+     "expiryDate": null,
+     "promoType": null
+    },
+    "madeInCanadaBadge": null,
+    "productOfCanadaBadge": null,
+    "tariffAppliedBadge": null,
+    "preparedInQuebecBadge": null
+   },
+   "dealPrice": null,
+   "mopDealPrice": null,
+   "ehfTotal": null,
+   "deposit": null,
+   "environmentalHandlingFee": null,
+   "taxInfo": ""
+  }
+ ],
+ "pricingUnits": {
+  "type": "SOLD_BY_EACH",
+  "unit": "ea",
+  "interval": 1,
+  "minOrderQuantity": 1,
+  "maxOrderQuantity": 25,
+  "weighted": false
+ },
+ "breadcrumbs": [
+  {
+   "categoryCode": "27985",
+   "name": "Food",
+   "url": "/food/c/27985"
+  },
+  {
+   "categoryCode": "28001",
+   "name": "Deli",
+   "url": "/food/deli/c/28001"
+  },
+  {
+   "categoryCode": "28203",
+   "name": " Dips, Spreads & Antipasto",
+   "url": "/food/deli/dips-spreads-antipasto/c/28203"
+  },
+  {
+   "categoryCode": "29574",
+   "name": "Hummus & Spreads",
+   "url": "/food/deli/dips-spreads-antipasto/hummus-spreads/c/29574"
+  }
+ ],
+ "articleNumber": "20501132",
+ "ingredients": "Cooked Chickpeas, Tahini (sesame Butter), Water, Canola Oil, Concentrated Lemon Juice, Sea Salt, Vinegar, Garlic. Contains: Sesame.",
+ "nutritionFacts": [
+  {
+   "topNutrition": [
+    {
+     "code": "servingSizeEN",
+     "valueInGram": "30 g",
+     "valuePercent": null,
+     "subNutrients": null
+    },
+    {
+     "code": "houseHoldServingSize",
+     "valueInGram": "2 tbsp",
+     "valuePercent": null,
+     "subNutrients": null
+    }
+   ],
+   "calories": {
+    "code": "calories",
+    "valueInGram": "60 cal",
+    "valuePercent": null,
+    "subNutrients": null
+   },
+   "totalFat": {
+    "code": "totalFat",
+    "valueInGram": "4.0 g",
+    "valuePercent": "5 %",
+    "subNutrients": [
+     {
+      "code": "saturatedFat",
+      "valueInGram": "0.5 g",
+      "valuePercent": null,
+      "subNutrients": null
+     },
+     {
+      "code": "transFat",
+      "valueInGram": "0.0 g",
+      "valuePercent": "5 %",
+      "subNutrients": null
+     },
+     {
+      "code": "saturatedTransFat",
+      "valueInGram": null,
+      "valuePercent": "3 %",
+      "subNutrients": null
+     },
+     {
+      "code": "monounsaturatedFat",
+      "valueInGram": "2.0 g",
+      "valuePercent": null,
+      "subNutrients": null
+     },
+     {
+      "code": "polyunsaturatedFat",
+      "valueInGram": "1.5 g",
+      "valuePercent": null,
+      "subNutrients": null
+     }
+    ]
+   },
+   "totalCarbohydrate": {
+    "code": "totalCarbohydrate",
+    "valueInGram": "6 g",
+    "valuePercent": "0 %",
+    "subNutrients": [
+     {
+      "code": "sugar",
+      "valueInGram": "1 g",
+      "valuePercent": "1 %",
+      "subNutrients": null
+     },
+     {
+      "code": "dietaryFiber",
+      "valueInGram": "1 g",
+      "valuePercent": "4 %",
+      "subNutrients": null
+     }
+    ]
+   },
+   "protein": {
+    "code": "protein",
+    "valueInGram": "2 g",
+    "valuePercent": null,
+    "subNutrients": null
+   },
+   "potassium": {
+    "code": "potassium",
+    "valueInGram": "75 mg",
+    "valuePercent": "2 %",
+    "subNutrients": null
+   },
+   "microNutrition": [
+    {
+     "code": "vitaminA",
+     "valueInGram": null,
+     "valuePercent": "0 %",
+     "subNutrients": null
+    },
+    {
+     "code": "vitaminC",
+     "valueInGram": null,
+     "valuePercent": "0 %",
+     "subNutrients": null
+    },
+    {
+     "code": "calcium",
+     "valueInGram": "10 mg",
+     "valuePercent": "1 %",
+     "subNutrients": null
+    },
+    {
+     "code": "iron",
+     "valueInGram": "0.75 mg",
+     "valuePercent": "4 %",
+     "subNutrients": null
+    }
+   ],
+   "disclaimer": "FS TRADITIONAL HUMMUS",
+   "ingredients": "Cooked Chickpeas, Tahini (sesame Butter), Water, Canola Oil, Concentrated Lemon Juice, Sea Salt, Vinegar, Garlic. Contains: Sesame.",
+   "cholesterol": {
+    "code": "cholesterol",
+    "valueInGram": "0 mg",
+    "valuePercent": null,
+    "subNutrients": null
+   },
+   "sodium": {
+    "code": "sodium",
+    "valueInGram": "120 mg",
+    "valuePercent": "5 %",
+    "subNutrients": null
+   }
+  }
+ ],
+ "isVariant": false,
+ "variantTheme": null,
+ "variantGroupId": null,
+ "uom": "EA",
+ "variants": [
+  {
+   "code": "20501132_EA",
+   "name": "Traditional Hummus",
+   "description": "Spread this traditional hummus by Fontaine Sante on a sandwich to add a smooth, rich layer of flavour or use it as a dip for vegetables.",
+   "brand": "Fontaine Sante",
+   "isPrimaryVariant": false,
+   "packageSize": "260 g",
+   "mchCode": "M05350301",
+   "offers": [
+    {
+     "price": {
+      "value": 4.0,
+      "unit": "ea",
+      "quantity": 1,
+      "reasonCode": 1,
+      "type": "SPECIAL",
+      "expiryDate": "2026-12-16T00:00"
+     },
+     "wasPrice": {
+      "value": 5.49,
+      "unit": "ea",
+      "quantity": 1,
+      "reasonCode": null,
+      "type": "WAS",
+      "expiryDate": null
+     },
+     "comparisonPrices": [
+      {
+       "value": 1.54,
+       "unit": "g",
+       "quantity": 100,
+       "reasonCode": null,
+       "type": "REGULAR",
+       "expiryDate": null
+      }
+     ],
+     "memberOnlyPrice": null,
+     "memberOnlyComparisonPrices": [],
+     "sellerId": "",
+     "sellerName": null,
+     "promotions": [
+      {
+       "type": "LOYALTY",
+       "quantity": null,
+       "savings": 3500,
+       "value": null,
+       "promoCode": "121924405",
+       "expiryDate": "2026-12-16T23:59:59Z",
+       "title": "PC Optimum Offer",
+       "promoType": "0004",
+       "pricingMethod": null,
+       "text": "Get 3500 PC Optimum bonus points for every $9.97 spent on participating products",
+       "reward": "3500PC Optimum Points",
+       "callToAction": null
+      }
+     ],
+     "stockStatus": "OK",
+     "fees": null,
+     "shoppable": true,
+     "specifications": null,
+     "offerId": null,
+     "offerType": "OG",
+     "status": null,
+     "badges": {
+      "loyaltyBadge": {
+       "type": "LOYALTY",
+       "text": "PC Optimum Offer",
+       "mopDealText": null,
+       "points": 3500,
+       "name": "LOYALTY",
+       "expiryDate": "2026-12-16T23:59:59Z",
+       "promoType": "0004"
+      },
+      "dealBadge": {
+       "type": "SALE",
+       "text": "SAVE $1.49",
+       "mopDealText": null,
+       "points": null,
+       "name": "SALE",
+       "expiryDate": "2026-12-16T00:00:00Z",
+       "promoType": null
+      },
+      "newItemBadge": null,
+      "hotmBadge": null,
+      "promotionalBadge": null,
+      "recyclingFeeBadge": null,
+      "subscribeEarnBadge": null,
+      "mustTryBadge": null,
+      "preparedInCanadaBadge": {
+       "type": "PREPARED_IN_CANADA",
+       "text": "Prepared in Canada",
+       "mopDealText": null,
+       "points": null,
+       "name": "PREPARED_IN_CANADA",
+       "expiryDate": null,
+       "promoType": null
+      },
+      "madeInCanadaBadge": null,
+      "productOfCanadaBadge": null,
+      "tariffAppliedBadge": null,
+      "preparedInQuebecBadge": null
+     },
+     "dealPrice": null,
+     "mopDealPrice": null,
+     "ehfTotal": null,
+     "deposit": null,
+     "environmentalHandlingFee": null,
+     "taxInfo": ""
+    }
+   ],
+   "pricingUnits": {
+    "type": "SOLD_BY_EACH",
+    "unit": "ea",
+    "interval": 1,
+    "minOrderQuantity": 1,
+    "maxOrderQuantity": 25,
+    "weighted": false
+   },
+   "breadcrumbs": [
+    {
+     "categoryCode": "27985",
+     "name": "Food",
+     "url": "/food/c/27985"
+    },
+    {
+     "categoryCode": "28001",
+     "name": "Deli",
+     "url": "/food/deli/c/28001"
+    },
+    {
+     "categoryCode": "28203",
+     "name": " Dips, Spreads & Antipasto",
+     "url": "/food/deli/dips-spreads-antipasto/c/28203"
+    },
+    {
+     "categoryCode": "29574",
+     "name": "Hummus & Spreads",
+     "url": "/food/deli/dips-spreads-antipasto/hummus-spreads/c/29574"
+    }
+   ],
+   "articleNumber": "20501132",
+   "ingredients": "Cooked Chickpeas, Tahini (sesame Butter), Water, Canola Oil, Concentrated Lemon Juice, Sea Salt, Vinegar, Garlic. Contains: Sesame.",
+   "nutritionFacts": [
+    {
+     "topNutrition": [
+      {
+       "code": "servingSizeEN",
+       "valueInGram": "30 g",
+       "valuePercent": null,
+       "subNutrients": null
+      },
+      {
+       "code": "houseHoldServingSize",
+       "valueInGram": "2 tbsp",
+       "valuePercent": null,
+       "subNutrients": null
+      }
+     ],
+     "calories": {
+      "code": "calories",
+      "valueInGram": "60 cal",
+      "valuePercent": null,
+      "subNutrients": null
+     },
+     "totalFat": {
+      "code": "totalFat",
+      "valueInGram": "4.0 g",
+      "valuePercent": "5 %",
+      "subNutrients": [
+       {
+        "code": "saturatedFat",
+        "valueInGram": "0.5 g",
+        "valuePercent": null,
+        "subNutrients": null
+       },
+       {
+        "code": "transFat",
+        "valueInGram": "0.0 g",
+        "valuePercent": "5 %",
+        "subNutrients": null
+       },
+       {
+        "code": "saturatedTransFat",
+        "valueInGram": null,
+        "valuePercent": "3 %",
+        "subNutrients": null
+       },
+       {
+        "code": "monounsaturatedFat",
+        "valueInGram": "2.0 g",
+        "valuePercent": null,
+        "subNutrients": null
+       },
+       {
+        "code": "polyunsaturatedFat",
+        "valueInGram": "1.5 g",
+        "valuePercent": null,
+        "subNutrients": null
+       }
+      ]
+     },
+     "totalCarbohydrate": {
+      "code": "totalCarbohydrate",
+      "valueInGram": "6 g",
+      "valuePercent": "0 %",
+      "subNutrients": [
+       {
+        "code": "sugar",
+        "valueInGram": "1 g",
+        "valuePercent": "1 %",
+        "subNutrients": null
+       },
+       {
+        "code": "dietaryFiber",
+        "valueInGram": "1 g",
+        "valuePercent": "4 %",
+        "subNutrients": null
+       }
+      ]
+     },
+     "protein": {
+      "code": "protein",
+      "valueInGram": "2 g",
+      "valuePercent": null,
+      "subNutrients": null
+     },
+     "potassium": {
+      "code": "potassium",
+      "valueInGram": "75 mg",
+      "valuePercent": "2 %",
+      "subNutrients": null
+     },
+     "microNutrition": [
+      {
+       "code": "vitaminA",
+       "valueInGram": null,
+       "valuePercent": "0 %",
+       "subNutrients": null
+      },
+      {
+       "code": "vitaminC",
+       "valueInGram": null,
+       "valuePercent": "0 %",
+       "subNutrients": null
+      },
+      {
+       "code": "calcium",
+       "valueInGram": "10 mg",
+       "valuePercent": "1 %",
+       "subNutrients": null
+      },
+      {
+       "code": "iron",
+       "valueInGram": "0.75 mg",
+       "valuePercent": "4 %",
+       "subNutrients": null
+      }
+     ],
+     "disclaimer": "FS TRADITIONAL HUMMUS",
+     "ingredients": "Cooked Chickpeas, Tahini (sesame Butter), Water, Canola Oil, Concentrated Lemon Juice, Sea Salt, Vinegar, Garlic. Contains: Sesame.",
+     "cholesterol": {
+      "code": "cholesterol",
+      "valueInGram": "0 mg",
+      "valuePercent": null,
+      "subNutrients": null
+     },
+     "sodium": {
+      "code": "sodium",
+      "valueInGram": "120 mg",
+      "valuePercent": "5 %",
+      "subNutrients": null
+     }
+    }
+   ],
+   "isVariant": false,
+   "variantTheme": null,
+   "variantGroupId": null,
+   "uom": "EA",
+   "variants": null,
+   "link": "/traditional-hummus/p/20501132_EA",
+   "averageWeight": null,
+   "upcomingSubscriptionDate": null,
+   "subscriptionPoints": null,
+   "subscriptionAvailableCadences": [],
+   "gtin": "00770333022009"
+  }
+ ],
+ "link": "/traditional-hummus/p/20501132_EA",
+ "averageWeight": null,
+ "upcomingSubscriptionDate": null,
+ "subscriptionPoints": null,
+ "subscriptionAvailableCadences": [],
+ "gtin": "00770333022009"
+}

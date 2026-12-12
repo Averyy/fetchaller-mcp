@@ -1,0 +1,565 @@
+{
+ "code": "20326033004_EA",
+ "name": "Vinta Snacks Original Crackers",
+ "description": "<p>Savour the hearty taste of Vinta Snacks Original crackers. Made from a perfected secret recipe in a snackable size, the unique texture and combination of 8 grains and seeds creates a satisfying snack experience whether you're snacking at home, on the go, or packing them in your lunch box. You can enjoy these mini square crackers on their own or with your favourite cheeses, dips or spreads. Vinta Snacks Original crackers are peanut-free and vegetarian-friendly, making them the perfect snack for parties, gatherings, or on-the-go.</p><ul><li>Baked with the delicious taste of 8 grains and seeds</li><li>No Artificial Colours or Flavours</li><li>Free from Trans Fat and Cholesterol, and low in Saturated Fat</li><li>Peanut-free</li><li>Vegetarian</li><li>Made by Dare, a Proudly Canadian Company</li></ul>",
+ "brand": "Dare",
+ "isPrimaryVariant": false,
+ "packageSize": "200 g",
+ "mchCode": "M10210502",
+ "offers": [
+  {
+   "price": {
+    "value": 2.25,
+    "unit": "ea",
+    "quantity": 1,
+    "reasonCode": 1,
+    "type": "SPECIAL",
+    "expiryDate": "2026-12-16T00:00"
+   },
+   "wasPrice": {
+    "value": 2.5,
+    "unit": "ea",
+    "quantity": 1,
+    "reasonCode": null,
+    "type": "WAS",
+    "expiryDate": null
+   },
+   "comparisonPrices": [
+    {
+     "value": 1.13,
+     "unit": "g",
+     "quantity": 100,
+     "reasonCode": null,
+     "type": "REGULAR",
+     "expiryDate": null
+    }
+   ],
+   "memberOnlyPrice": {
+    "value": 2.0,
+    "unit": "ea",
+    "quantity": 1,
+    "reasonCode": null,
+    "type": null,
+    "expiryDate": "2026-12-16T23:59:59"
+   },
+   "memberOnlyComparisonPrices": [
+    {
+     "value": 1.0,
+     "unit": "g",
+     "quantity": 100,
+     "reasonCode": null,
+     "type": null,
+     "expiryDate": null
+    }
+   ],
+   "sellerId": "",
+   "sellerName": null,
+   "promotions": [
+    {
+     "type": "LOYALTY",
+     "quantity": null,
+     "savings": null,
+     "value": null,
+     "promoCode": "2650200221564400002",
+     "expiryDate": "2026-12-16T23:59:59Z",
+     "title": "PC Optimum Offer",
+     "promoType": "00037",
+     "pricingMethod": null,
+     "text": "PC Optimum Points",
+     "reward": null,
+     "callToAction": null
+    }
+   ],
+   "stockStatus": "OK",
+   "fees": null,
+   "shoppable": true,
+   "specifications": null,
+   "offerId": null,
+   "offerType": "OG",
+   "status": null,
+   "badges": {
+    "loyaltyBadge": null,
+    "dealBadge": {
+     "type": "SALE",
+     "text": "SAVE $0.25",
+     "mopDealText": null,
+     "points": null,
+     "name": "SALE",
+     "expiryDate": "2026-12-16T00:00:00Z",
+     "promoType": null
+    },
+    "newItemBadge": null,
+    "hotmBadge": null,
+    "promotionalBadge": null,
+    "recyclingFeeBadge": null,
+    "subscribeEarnBadge": null,
+    "mustTryBadge": null,
+    "preparedInCanadaBadge": {
+     "type": "PREPARED_IN_CANADA",
+     "text": "Prepared in Canada",
+     "mopDealText": null,
+     "points": null,
+     "name": "PREPARED_IN_CANADA",
+     "expiryDate": null,
+     "promoType": null
+    },
+    "madeInCanadaBadge": null,
+    "productOfCanadaBadge": null,
+    "tariffAppliedBadge": null,
+    "preparedInQuebecBadge": null
+   },
+   "dealPrice": null,
+   "mopDealPrice": 2.0,
+   "ehfTotal": null,
+   "deposit": null,
+   "environmentalHandlingFee": null,
+   "taxInfo": ""
+  }
+ ],
+ "pricingUnits": {
+  "type": "SOLD_BY_EACH",
+  "unit": "ea",
+  "interval": 1,
+  "minOrderQuantity": 1,
+  "maxOrderQuantity": 24,
+  "weighted": false
+ },
+ "breadcrumbs": [
+  {
+   "categoryCode": "27985",
+   "name": "Food",
+   "url": "/food/c/27985"
+  },
+  {
+   "categoryCode": "57025",
+   "name": "Snacks, Chips & Candy",
+   "url": "/food/snacks-chips-candy/c/57025"
+  },
+  {
+   "categoryCode": "28242",
+   "name": "Crackers & Cookies",
+   "url": "/food/snacks-chips-candy/crackers-cookies/c/28242"
+  },
+  {
+   "categoryCode": "29919",
+   "name": "Crackers",
+   "url": "/food/snacks-chips-candy/crackers-cookies/crackers/c/29919"
+  }
+ ],
+ "articleNumber": "20326033004",
+ "ingredients": "Wheat Flour, Vegetable Oil (contains Modified Palm Oil), Whole Grains And Seeds (millet, Poppy Seeds, Malted Wheat Flakes, Malted Barley Flour, Wheat Flakes, Rye Flakes, Mustard Seeds, Sesame Seeds, Rolled Oats), Cane Sugar, Salt, Vinegar, Whey Powder, Ammonium Bicarbonate, Baking Soda, Monocalcium Phosphate, Tocopherols, Spices, Natural Flavour, Soya Lecithin.\nContains: Wheat, Barley, Oats, Rye, Soya, Milk, Mustard Seeds, Sesame Seeds. Baked In A Peanut Free Facility.",
+ "nutritionFacts": [
+  {
+   "topNutrition": [
+    {
+     "code": "servingSizeEN",
+     "valueInGram": "20 g",
+     "valuePercent": null,
+     "subNutrients": null
+    },
+    {
+     "code": "houseHoldServingSize",
+     "valueInGram": "6.0 crackers",
+     "valuePercent": null,
+     "subNutrients": null
+    }
+   ],
+   "calories": {
+    "code": "calories",
+    "valueInGram": "100 cal",
+    "valuePercent": null,
+    "subNutrients": null
+   },
+   "totalFat": {
+    "code": "totalFat",
+    "valueInGram": "4.5 g",
+    "valuePercent": "6 %",
+    "subNutrients": [
+     {
+      "code": "saturatedFat",
+      "valueInGram": "1.0 g",
+      "valuePercent": null,
+      "subNutrients": null
+     },
+     {
+      "code": "transFat",
+      "valueInGram": "0.0 g",
+      "valuePercent": "6 %",
+      "subNutrients": null
+     },
+     {
+      "code": "saturatedTransFat",
+      "valueInGram": null,
+      "valuePercent": "5 %",
+      "subNutrients": null
+     }
+    ]
+   },
+   "totalCarbohydrate": {
+    "code": "totalCarbohydrate",
+    "valueInGram": "13 g",
+    "valuePercent": "0 %",
+    "subNutrients": [
+     {
+      "code": "sugar",
+      "valueInGram": "2 g",
+      "valuePercent": "2 %",
+      "subNutrients": null
+     },
+     {
+      "code": "dietaryFiber",
+      "valueInGram": "1 g",
+      "valuePercent": "4 %",
+      "subNutrients": null
+     }
+    ]
+   },
+   "protein": {
+    "code": "protein",
+    "valueInGram": "2 g",
+    "valuePercent": null,
+    "subNutrients": null
+   },
+   "potassium": {
+    "code": "potassium",
+    "valueInGram": "30 mg",
+    "valuePercent": "1 %",
+    "subNutrients": null
+   },
+   "microNutrition": [
+    {
+     "code": "vitaminA",
+     "valueInGram": null,
+     "valuePercent": "0 %",
+     "subNutrients": null
+    },
+    {
+     "code": "vitaminC",
+     "valueInGram": null,
+     "valuePercent": "0 %",
+     "subNutrients": null
+    },
+    {
+     "code": "calcium",
+     "valueInGram": "10 mg",
+     "valuePercent": "1 %",
+     "subNutrients": null
+    },
+    {
+     "code": "iron",
+     "valueInGram": "0.75 mg",
+     "valuePercent": "4 %",
+     "subNutrients": null
+    }
+   ],
+   "disclaimer": "DARE VINTA SQUARES",
+   "ingredients": "Wheat Flour, Vegetable Oil (contains Modified Palm Oil), Whole Grains And Seeds (millet, Poppy Seeds, Malted Wheat Flakes, Malted Barley Flour, Wheat Flakes, Rye Flakes, Mustard Seeds, Sesame Seeds, Rolled Oats), Cane Sugar, Salt, Vinegar, Whey Powder, Ammonium Bicarbonate, Baking Soda, Monocalcium Phosphate, Tocopherols, Spices, Natural Flavour, Soya Lecithin.\nContains: Wheat, Barley, Oats, Rye, Soya, Milk, Mustard Seeds, Sesame Seeds. Baked In A Peanut Free Facility.",
+   "cholesterol": {
+    "code": "cholesterol",
+    "valueInGram": "0 mg",
+    "valuePercent": null,
+    "subNutrients": null
+   },
+   "sodium": {
+    "code": "sodium",
+    "valueInGram": "160 mg",
+    "valuePercent": "7 %",
+    "subNutrients": null
+   }
+  }
+ ],
+ "isVariant": false,
+ "variantTheme": null,
+ "variantGroupId": null,
+ "uom": "EA",
+ "variants": [
+  {
+   "code": "20326033004_EA",
+   "name": "Vinta Snacks Original Crackers",
+   "description": "<p>Savour the hearty taste of Vinta Snacks Original crackers. Made from a perfected secret recipe in a snackable size, the unique texture and combination of 8 grains and seeds creates a satisfying snack experience whether you're snacking at home, on the go, or packing them in your lunch box. You can enjoy these mini square crackers on their own or with your favourite cheeses, dips or spreads. Vinta Snacks Original crackers are peanut-free and vegetarian-friendly, making them the perfect snack for parties, gatherings, or on-the-go.</p><ul><li>Baked with the delicious taste of 8 grains and seeds</li><li>No Artificial Colours or Flavours</li><li>Free from Trans Fat and Cholesterol, and low in Saturated Fat</li><li>Peanut-free</li><li>Vegetarian</li><li>Made by Dare, a Proudly Canadian Company</li></ul>",
+   "brand": "Dare",
+   "isPrimaryVariant": false,
+   "packageSize": "200 g",
+   "mchCode": "M10210502",
+   "offers": [
+    {
+     "price": {
+      "value": 2.25,
+      "unit": "ea",
+      "quantity": 1,
+      "reasonCode": 1,
+      "type": "SPECIAL",
+      "expiryDate": "2026-12-16T00:00"
+     },
+     "wasPrice": {
+      "value": 2.5,
+      "unit": "ea",
+      "quantity": 1,
+      "reasonCode": null,
+      "type": "WAS",
+      "expiryDate": null
+     },
+     "comparisonPrices": [
+      {
+       "value": 1.13,
+       "unit": "g",
+       "quantity": 100,
+       "reasonCode": null,
+       "type": "REGULAR",
+       "expiryDate": null
+      }
+     ],
+     "memberOnlyPrice": {
+      "value": 2.0,
+      "unit": "ea",
+      "quantity": 1,
+      "reasonCode": null,
+      "type": null,
+      "expiryDate": "2026-12-16T23:59:59"
+     },
+     "memberOnlyComparisonPrices": [
+      {
+       "value": 1.0,
+       "unit": "g",
+       "quantity": 100,
+       "reasonCode": null,
+       "type": null,
+       "expiryDate": null
+      }
+     ],
+     "sellerId": "",
+     "sellerName": null,
+     "promotions": [
+      {
+       "type": "LOYALTY",
+       "quantity": null,
+       "savings": null,
+       "value": null,
+       "promoCode": "2650200221564400002",
+       "expiryDate": "2026-12-16T23:59:59Z",
+       "title": "PC Optimum Offer",
+       "promoType": "00037",
+       "pricingMethod": null,
+       "text": "PC Optimum Points",
+       "reward": null,
+       "callToAction": null
+      }
+     ],
+     "stockStatus": "OK",
+     "fees": null,
+     "shoppable": true,
+     "specifications": null,
+     "offerId": null,
+     "offerType": "OG",
+     "status": null,
+     "badges": {
+      "loyaltyBadge": null,
+      "dealBadge": {
+       "type": "SALE",
+       "text": "SAVE $0.25",
+       "mopDealText": null,
+       "points": null,
+       "name": "SALE",
+       "expiryDate": "2026-12-16T00:00:00Z",
+       "promoType": null
+      },
+      "newItemBadge": null,
+      "hotmBadge": null,
+      "promotionalBadge": null,
+      "recyclingFeeBadge": null,
+      "subscribeEarnBadge": null,
+      "mustTryBadge": null,
+      "preparedInCanadaBadge": {
+       "type": "PREPARED_IN_CANADA",
+       "text": "Prepared in Canada",
+       "mopDealText": null,
+       "points": null,
+       "name": "PREPARED_IN_CANADA",
+       "expiryDate": null,
+       "promoType": null
+      },
+      "madeInCanadaBadge": null,
+      "productOfCanadaBadge": null,
+      "tariffAppliedBadge": null,
+      "preparedInQuebecBadge": null
+     },
+     "dealPrice": null,
+     "mopDealPrice": 2.0,
+     "ehfTotal": null,
+     "deposit": null,
+     "environmentalHandlingFee": null,
+     "taxInfo": ""
+    }
+   ],
+   "pricingUnits": {
+    "type": "SOLD_BY_EACH",
+    "unit": "ea",
+    "interval": 1,
+    "minOrderQuantity": 1,
+    "maxOrderQuantity": 24,
+    "weighted": false
+   },
+   "breadcrumbs": [
+    {
+     "categoryCode": "27985",
+     "name": "Food",
+     "url": "/food/c/27985"
+    },
+    {
+     "categoryCode": "57025",
+     "name": "Snacks, Chips & Candy",
+     "url": "/food/snacks-chips-candy/c/57025"
+    },
+    {
+     "categoryCode": "28242",
+     "name": "Crackers & Cookies",
+     "url": "/food/snacks-chips-candy/crackers-cookies/c/28242"
+    },
+    {
+     "categoryCode": "29919",
+     "name": "Crackers",
+     "url": "/food/snacks-chips-candy/crackers-cookies/crackers/c/29919"
+    }
+   ],
+   "articleNumber": "20326033004",
+   "ingredients": "Wheat Flour, Vegetable Oil (contains Modified Palm Oil), Whole Grains And Seeds (millet, Poppy Seeds, Malted Wheat Flakes, Malted Barley Flour, Wheat Flakes, Rye Flakes, Mustard Seeds, Sesame Seeds, Rolled Oats), Cane Sugar, Salt, Vinegar, Whey Powder, Ammonium Bicarbonate, Baking Soda, Monocalcium Phosphate, Tocopherols, Spices, Natural Flavour, Soya Lecithin.\nContains: Wheat, Barley, Oats, Rye, Soya, Milk, Mustard Seeds, Sesame Seeds. Baked In A Peanut Free Facility.",
+   "nutritionFacts": [
+    {
+     "topNutrition": [
+      {
+       "code": "servingSizeEN",
+       "valueInGram": "20 g",
+       "valuePercent": null,
+       "subNutrients": null
+      },
+      {
+       "code": "houseHoldServingSize",
+       "valueInGram": "6.0 crackers",
+       "valuePercent": null,
+       "subNutrients": null
+      }
+     ],
+     "calories": {
+      "code": "calories",
+      "valueInGram": "100 cal",
+      "valuePercent": null,
+      "subNutrients": null
+     },
+     "totalFat": {
+      "code": "totalFat",
+      "valueInGram": "4.5 g",
+      "valuePercent": "6 %",
+      "subNutrients": [
+       {
+        "code": "saturatedFat",
+        "valueInGram": "1.0 g",
+        "valuePercent": null,
+        "subNutrients": null
+       },
+       {
+        "code": "transFat",
+        "valueInGram": "0.0 g",
+        "valuePercent": "6 %",
+        "subNutrients": null
+       },
+       {
+        "code": "saturatedTransFat",
+        "valueInGram": null,
+        "valuePercent": "5 %",
+        "subNutrients": null
+       }
+      ]
+     },
+     "totalCarbohydrate": {
+      "code": "totalCarbohydrate",
+      "valueInGram": "13 g",
+      "valuePercent": "0 %",
+      "subNutrients": [
+       {
+        "code": "sugar",
+        "valueInGram": "2 g",
+        "valuePercent": "2 %",
+        "subNutrients": null
+       },
+       {
+        "code": "dietaryFiber",
+        "valueInGram": "1 g",
+        "valuePercent": "4 %",
+        "subNutrients": null
+       }
+      ]
+     },
+     "protein": {
+      "code": "protein",
+      "valueInGram": "2 g",
+      "valuePercent": null,
+      "subNutrients": null
+     },
+     "potassium": {
+      "code": "potassium",
+      "valueInGram": "30 mg",
+      "valuePercent": "1 %",
+      "subNutrients": null
+     },
+     "microNutrition": [
+      {
+       "code": "vitaminA",
+       "valueInGram": null,
+       "valuePercent": "0 %",
+       "subNutrients": null
+      },
+      {
+       "code": "vitaminC",
+       "valueInGram": null,
+       "valuePercent": "0 %",
+       "subNutrients": null
+      },
+      {
+       "code": "calcium",
+       "valueInGram": "10 mg",
+       "valuePercent": "1 %",
+       "subNutrients": null
+      },
+      {
+       "code": "iron",
+       "valueInGram": "0.75 mg",
+       "valuePercent": "4 %",
+       "subNutrients": null
+      }
+     ],
+     "disclaimer": "DARE VINTA SQUARES",
+     "ingredients": "Wheat Flour, Vegetable Oil (contains Modified Palm Oil), Whole Grains And Seeds (millet, Poppy Seeds, Malted Wheat Flakes, Malted Barley Flour, Wheat Flakes, Rye Flakes, Mustard Seeds, Sesame Seeds, Rolled Oats), Cane Sugar, Salt, Vinegar, Whey Powder, Ammonium Bicarbonate, Baking Soda, Monocalcium Phosphate, Tocopherols, Spices, Natural Flavour, Soya Lecithin.\nContains: Wheat, Barley, Oats, Rye, Soya, Milk, Mustard Seeds, Sesame Seeds. Baked In A Peanut Free Facility.",
+     "cholesterol": {
+      "code": "cholesterol",
+      "valueInGram": "0 mg",
+      "valuePercent": null,
+      "subNutrients": null
+     },
+     "sodium": {
+      "code": "sodium",
+      "valueInGram": "160 mg",
+      "valuePercent": "7 %",
+      "subNutrients": null
+     }
+    }
+   ],
+   "isVariant": false,
+   "variantTheme": null,
+   "variantGroupId": null,
+   "uom": "EA",
+   "variants": null,
+   "link": "/vinta-snacks-original-crackers/p/20326033004_EA",
+   "averageWeight": null,
+   "upcomingSubscriptionDate": null,
+   "subscriptionPoints": null,
+   "subscriptionAvailableCadences": [],
+   "gtin": "00055653641001"
+  }
+ ],
+ "link": "/vinta-snacks-original-crackers/p/20326033004_EA",
+ "averageWeight": null,
+ "upcomingSubscriptionDate": null,
+ "subscriptionPoints": null,
+ "subscriptionAvailableCadences": [],
+ "gtin": "00055653641001"
+}

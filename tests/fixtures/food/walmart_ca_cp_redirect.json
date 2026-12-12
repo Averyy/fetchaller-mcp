@@ -1,0 +1,16 @@
+[
+ {
+  "request": "GET https://www.walmart.ca/en/cp/grocery/pantry-food/cereal-breakfast/6000194328506",
+  "at": "2026-12-10 08:23:34 EST",
+  "status": 301,
+  "location": "https://www.walmart.ca/en/browse/grocery/pantry-food/cereal-breakfast/10019_6000194326346_6000194328506",
+  "body": "<html><head></head><body>Redirecting...</body></html>\n"
+ },
+ {
+  "request": "GET https://www.walmart.ca/en/browse/grocery/pantry-food/cereal-breakfast/10019_6000194326346_6000194328506",
+  "at": "2026-12-10 08:23:37 EST",
+  "status": 307,
+  "location": "/blocked?url=L2VuL2Jyb3dzZS9ncm9jZXJ5L3BhbnRyeS1mb29kL2NlcmVhbC1icmVha2Zhc3QvMTAwMTlfNjAwMDE5NDMyNjM0Nl82MDAwMTk0MzI4NTA2&uuid=e81b1f58-f49c-11f1-89c1-4c8bf98578ad&vid=&g=b",
+  "body": "blocked - redirecting"
+ }
+]

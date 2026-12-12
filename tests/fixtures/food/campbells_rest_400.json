@@ -1,0 +1,7 @@
+{
+ "request": "GET https://www.campbellsoup.ca/wp-json/wp/v2/product?per_page=15&page=99&lang=en&_fields=id,slug,link,title,product-brand,product-dietary-alternative&order=asc&orderby=title&post_parent=0",
+ "recorded": "2026-12-10",
+ "status": 400,
+ "headers": {},
+ "body": "{\"code\":\"rest_post_invalid_page_number\",\"message\":\"The page number requested is larger than the number of pages available.\",\"data\":{\"status\":400}}"
+}

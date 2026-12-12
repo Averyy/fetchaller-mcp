@@ -1,0 +1,105 @@
+{
+ "data": {
+  "products": {
+   "items": [
+    {
+     "sku": "61629501",
+     "name": "Otafuku Yaki Soba Sauce (500g)",
+     "type_id": "simple",
+     "url_key": "61629501-otafuku-yaki-soba-sauce",
+     "url_suffix": ".html",
+     "stock_status": "IN_STOCK",
+     "size_label": "500G",
+     "uom_type": 1,
+     "weight_uom": "",
+     "was_price": 0,
+     "show_price_average_weight": {
+      "isShowAverageWeight": 0,
+      "isShowPricePerLb": 0,
+      "isShowPricePerKg": 0
+     },
+     "price_range": {
+      "minimum_price": {
+       "final_price": {
+        "currency": "CAD",
+        "value": 7.99
+       }
+      }
+     },
+     "product_tags_v2": {
+      "auto_tags": [],
+      "event_tag": null
+     }
+    },
+    {
+     "sku": "61566601",
+     "name": "Yamasa Sashimi Shoyu 200ml     ",
+     "type_id": "simple",
+     "url_key": "61566601-yamasa-sashimi-shoyu",
+     "url_suffix": ".html",
+     "stock_status": "IN_STOCK",
+     "size_label": "200ml",
+     "uom_type": 1,
+     "weight_uom": "",
+     "was_price": 0,
+     "show_price_average_weight": {
+      "isShowAverageWeight": 0,
+      "isShowPricePerLb": 0,
+      "isShowPricePerKg": 0
+     },
+     "price_range": {
+      "minimum_price": {
+       "final_price": {
+        "currency": "CAD",
+        "value": 5.99
+       }
+      }
+     },
+     "product_tags_v2": {
+      "auto_tags": [],
+      "event_tag": null
+     }
+    },
+    {
+     "sku": "61553801",
+     "name": "KIMLAN SOY SAUCE",
+     "type_id": "simple",
+     "url_key": "61553801-kimlan-soy-sauce",
+     "url_suffix": ".html",
+     "stock_status": "IN_STOCK",
+     "size_label": "20oz",
+     "uom_type": 1,
+     "weight_uom": "",
+     "was_price": 5.99,
+     "show_price_average_weight": {
+      "isShowAverageWeight": 0,
+      "isShowPricePerLb": 0,
+      "isShowPricePerKg": 0
+     },
+     "price_range": {
+      "minimum_price": {
+       "final_price": {
+        "currency": "CAD",
+        "value": 3.49
+       }
+      }
+     },
+     "product_tags_v2": {
+      "auto_tags": [
+       {
+        "code": "discount",
+        "text": "-42%"
+       }
+      ],
+      "event_tag": null
+     }
+    }
+   ],
+   "page_info": {
+    "total_pages": 5,
+    "current_page": 2
+   },
+   "total_count": 174
+  }
+ }
+}

@@ -389,6 +389,12 @@ def _format_listing_summary(idx: int, listing: dict) -> str:
     return line
 
 
+# Seller types that are acronyms. A private seller is "FSBO" (for sale by
+# owner; 2026-12-10), which title-casing printed as "Fsbo". The listing's own
+# "For Sale By" attribute calls it Owner.
+_SELLER_TYPE_DISPLAY = {"FSBO": "Owner"}
+
+
 def _format_listing_detail(listing: dict) -> str:
     """Format a full listing detail as markdown."""
     lines: list[str] = []
@@ -422,7 +428,9 @@ def _format_listing_detail(listing: dict) -> str:
     verified = poster.get("verified", False)
     seller_parts: list[str] = []
     if seller_type:
-        seller_parts.append(seller_type.replace("_", " ").title())
+        seller_parts.append(
+            _SELLER_TYPE_DISPLAY.get(seller_type) or seller_type.replace("_", " ").title()
+        )
     if verified:
         seller_parts.append("Verified")
     if seller_parts:

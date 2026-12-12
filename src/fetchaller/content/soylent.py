@@ -117,6 +117,7 @@ SELECTORS_LIST = [
 # ---------------------------------------------------------------------------
 
 _GSF_QUANTITY_RE = re.compile(r'quantity\s*[=:]\s*"?(\d+)"?')
+_GSF_PAGE_TYPE_RE = re.compile(r"page_type\s*:\s*['\"](\w+)['\"]")
 _VARIANT_AVAILABLE_RE = re.compile(r'"available"\s*:\s*(true|false)')
 _INVENTORY_MARKER = "__SOYLENT_INVENTORY_{}__"
 _AVAILABLE_MARKER = "__SOYLENT_AVAILABLE_{}__"
@@ -139,7 +140,10 @@ def extract_inventory(soup: BeautifulSoup) -> None:
     for script in soup.find_all("script"):
         text = script.string or ""
         if quantity is None and "gsf_conversion_data" in text:
-            m = _GSF_QUANTITY_RE.search(text)
+            # Only a product page's data is that product's stock. A collection's (page_type 'category') lists
+            # every product it shows, and its first quantity was printed as the page's stock (2026-12-10).
+            page_type = _GSF_PAGE_TYPE_RE.search(text)
+            m = _GSF_QUANTITY_RE.search(text) if page_type and page_type.group(1) == "product" else None
             if m:
                 quantity = int(m.group(1))
         if available is None and '"available"' in text and "variants" in text:

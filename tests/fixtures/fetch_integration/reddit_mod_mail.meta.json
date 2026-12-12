@@ -1,0 +1,15 @@
+{
+ "captured": "2026-12-11",
+ "request": {
+  "method": "GET",
+  "url": "https://mod.reddit.com/mail/all",
+  "json": null
+ },
+ "status": 302,
+ "headers": {
+  "location": "https://www.reddit.com/mail/all"
+ },
+ "url": "https://mod.reddit.com/mail/all",
+ "emulation": "Profile.Chrome154",
+ "body_file": "reddit_mod_mail.txt"
+}

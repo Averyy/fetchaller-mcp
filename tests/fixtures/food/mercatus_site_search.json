@@ -1,0 +1,924 @@
+{
+ "count": 10,
+ "total": 240,
+ "items": [
+  {
+   "productId": "00065633134652",
+   "sku": "00065633134652",
+   "name": "General Mills - Cheerios Cereal, Family Size",
+   "description": "This cereal is perfect for breakfast with milk, as an afternoon snack, or added to your favourite trail mix or cereal bars. Honey Nut Cheerios Breakfast Cereal is a family favourite perfect for kids, adults, and everyone in between. This tasty cereal is made with real honey and whole grain oats and includes three grams of fibre per serving.",
+   "brand": "General Mills",
+   "priceLabel": "",
+   "priceNumeric": 8.69,
+   "wholePrice": 8.69,
+   "price": "$8.69",
+   "pricePerUnit": "$1.52/100g",
+   "unitOfSize": {
+    "abbreviation": "g",
+    "type": "gram",
+    "label": "Gram",
+    "size": 570.0
+   },
+   "unitOfMeasure": {
+    "abbreviation": "g",
+    "type": "gram",
+    "label": "Gram",
+    "size": 100.0
+   },
+   "unitOfPrice": {
+    "abbreviation": "",
+    "type": "each",
+    "label": "Each",
+    "size": 1.0
+   },
+   "taxDetails": [],
+   "sellBy": "Each",
+   "hasLoyaltyDiscount": false,
+   "attributes": {},
+   "defaultCategory": [
+    {
+     "categoryId": "7b70fd6e-24a0-491d-8d3d-5a4a97f70e9a",
+     "retailerId": "30482",
+     "category": "Cereal",
+     "categoryBreadcrumb": "Grocery/Pantry/Breakfast/Cereal"
+    }
+   ],
+   "categories": [
+    {
+     "categoryId": "6cb5b6f9-c6e8-43d5-b245-1da5a64b4879",
+     "retailerId": "30372",
+     "category": "Grocery",
+     "categoryBreadcrumb": "Grocery"
+    },
+    {
+     "categoryId": "9d201957-eda7-4540-b62e-e7794a09f89e",
+     "retailerId": "31475",
+     "category": "Pantry",
+     "categoryBreadcrumb": "Grocery/Pantry"
+    },
+    {
+     "categoryId": "ff34cb6f-d0f2-4605-aa60-b168f5d91fe9",
+     "retailerId": "30481",
+     "category": "Breakfast",
+     "categoryBreadcrumb": "Grocery/Pantry/Breakfast"
+    },
+    {
+     "categoryId": "7b70fd6e-24a0-491d-8d3d-5a4a97f70e9a",
+     "retailerId": "30482",
+     "category": "Cereal",
+     "categoryBreadcrumb": "Grocery/Pantry/Breakfast/Cereal"
+    }
+   ],
+   "isFavorite": false,
+   "isPastPurchased": false,
+   "image": {
+    "default": "https://images.cdn.saveonfoods.com/cell/00065633134652.jpg",
+    "cell": "https://images.cdn.saveonfoods.com/cell/00065633134652.jpg",
+    "details": "https://images.cdn.saveonfoods.com/detail/00065633134652.jpg",
+    "zoom": "https://images.cdn.saveonfoods.com/zoom/00065633134652.jpg",
+    "template": "https://images.cdn.saveonfoods.com/{size}/00065633134652.jpg"
+   },
+   "promotionInfo": [],
+   "promotions": [],
+   "pointsBasedPromotions": [],
+   "totalNumberOfPromotions": 0,
+   "available": true,
+   "isValid": true,
+   "selection": [],
+   "tprPrice": [],
+   "priceSource": "regular",
+   "isConfigurable": false
+  },
+  {
+   "productId": "00065633132818",
+   "sku": "00065633132818",
+   "name": "General Mills - Cheerios Cereal",
+   "description": "General Mills Original Cheerios Cereal provides a wholesome and delicious option to start your day. Original Cheerios Breakfast Cereal features the classic original toasted oat flavour you know and love. This cereal is perfect for breakfast with milk, as an afternoon snack, or added to your favourite trail mix or cereal bars. Original Cheerios Breakfast Cereal is a family favourite perfect for toddlers, adults, and everyone in between. This tasty kosher cereal is made with 100% whole grain oats and includes three grams of fibre and only one gram of sugar per serving. Cherrios Cereal makes a perfect addition to your weekly groceries. Contains one 350 gram cereal box in total.",
+   "brand": "General Mills",
+   "priceLabel": "",
+   "priceNumeric": 3.99,
+   "wholePrice": 3.99,
+   "price": "$3.99",
+   "wasPriceNumeric": 6.29,
+   "wasPrice": "$6.29",
+   "pricePerUnit": "$1.14/100g",
+   "unitOfSize": {
+    "abbreviation": "g",
+    "type": "gram",
+    "label": "Gram",
+    "size": 350.0
+   },
+   "unitOfMeasure": {
+    "abbreviation": "g",
+    "type": "gram",
+    "label": "Gram",
+    "size": 100.0
+   },
+   "unitOfPrice": {
+    "abbreviation": "",
+    "type": "each",
+    "label": "Each",
+    "size": 1.0
+   },
+   "taxDetails": [],
+   "sellBy": "Each",
+   "hasLoyaltyDiscount": false,
+   "attributes": {},
+   "defaultCategory": [
+    {
+     "categoryId": "7b70fd6e-24a0-491d-8d3d-5a4a97f70e9a",
+     "retailerId": "30482",
+     "category": "Cereal",
+     "categoryBreadcrumb": "Grocery/Pantry/Breakfast/Cereal"
+    }
+   ],
+   "categories": [
+    {
+     "categoryId": "6cb5b6f9-c6e8-43d5-b245-1da5a64b4879",
+     "retailerId": "30372",
+     "category": "Grocery",
+     "categoryBreadcrumb": "Grocery"
+    },
+    {
+     "categoryId": "9d201957-eda7-4540-b62e-e7794a09f89e",
+     "retailerId": "31475",
+     "category": "Pantry",
+     "categoryBreadcrumb": "Grocery/Pantry"
+    },
+    {
+     "categoryId": "ff34cb6f-d0f2-4605-aa60-b168f5d91fe9",
+     "retailerId": "30481",
+     "category": "Breakfast",
+     "categoryBreadcrumb": "Grocery/Pantry/Breakfast"
+    },
+    {
+     "categoryId": "7b70fd6e-24a0-491d-8d3d-5a4a97f70e9a",
+     "retailerId": "30482",
+     "category": "Cereal",
+     "categoryBreadcrumb": "Grocery/Pantry/Breakfast/Cereal"
+    }
+   ],
+   "isFavorite": false,
+   "isPastPurchased": false,
+   "image": {
+    "default": "https://images.cdn.saveonfoods.com/cell/00065633132818.jpg",
+    "cell": "https://images.cdn.saveonfoods.com/cell/00065633132818.jpg",
+    "details": "https://images.cdn.saveonfoods.com/detail/00065633132818.jpg",
+    "zoom": "https://images.cdn.saveonfoods.com/zoom/00065633132818.jpg",
+    "template": "https://images.cdn.saveonfoods.com/{size}/00065633132818.jpg"
+   },
+   "promotionInfo": [],
+   "promotions": [],
+   "pointsBasedPromotions": [],
+   "totalNumberOfPromotions": 0,
+   "available": true,
+   "isValid": true,
+   "selection": [],
+   "wasWholePrice": 6.29,
+   "tprPrice": [
+    {
+     "markdown": 3.99,
+     "label": "",
+     "effectiveFrom": "2026-12-03T07:00:00Z",
+     "effectiveUntil": "2026-12-10T04:59:00Z",
+     "wholePrice": 3.99,
+     "active": true
+    }
+   ],
+   "priceSource": "tpr",
+   "isConfigurable": false
+  },
+  {
+   "productId": "00065633402621",
+   "sku": "00065633402621",
+   "name": "General Mills - Cheerios Cereal, Jumbo",
+   "description": "General Mills Original Cheerios Cereal provides a wholesome and delicious option to start your day. Original Cheerios Breakfast Cereal features the classic original toasted oat flavour you know and love. This cereal is perfect for breakfast with milk, as an afternoon snack, or added to your favourite trail mix or cereal bars. Original Cheerios Breakfast Cereal is a family favourite perfect for toddlers, adults, and everyone in between. This tasty kosher cereal is made with 100% whole grain oats and includes three grams of fibre and only one gram of sugar per serving. Cherrios Cereal makes a perfect addition to your weekly groceries. Contains two 500 gram cereal boxes in total.",
+   "brand": "General Mills",
+   "priceLabel": "",
+   "priceNumeric": 11.99,
+   "wholePrice": 11.99,
+   "price": "$11.99",
+   "pricePerUnit": "$1.20/100g",
+   "unitOfSize": {
+    "abbreviation": "kg",
+    "type": "kilogram",
+    "label": "Kilogram",
+    "size": 1.0
+   },
+   "unitOfMeasure": {
+    "abbreviation": "g",
+    "type": "gram",
+    "label": "Gram",
+    "size": 100.0
+   },
+   "unitOfPrice": {
+    "abbreviation": "",
+    "type": "each",
+    "label": "Each",
+    "size": 1.0
+   },
+   "taxDetails": [],
+   "sellBy": "Each",
+   "hasLoyaltyDiscount": false,
+   "attributes": {},
+   "defaultCategory": [
+    {
+     "categoryId": "7b70fd6e-24a0-491d-8d3d-5a4a97f70e9a",
+     "retailerId": "30482",
+     "category": "Cereal",
+     "categoryBreadcrumb": "Grocery/Pantry/Breakfast/Cereal"
+    }
+   ],
+   "categories": [
+    {
+     "categoryId": "6cb5b6f9-c6e8-43d5-b245-1da5a64b4879",
+     "retailerId": "30372",
+     "category": "Grocery",
+     "categoryBreadcrumb": "Grocery"
+    },
+    {
+     "categoryId": "9d201957-eda7-4540-b62e-e7794a09f89e",
+     "retailerId": "31475",
+     "category": "Pantry",
+     "categoryBreadcrumb": "Grocery/Pantry"
+    },
+    {
+     "categoryId": "ff34cb6f-d0f2-4605-aa60-b168f5d91fe9",
+     "retailerId": "30481",
+     "category": "Breakfast",
+     "categoryBreadcrumb": "Grocery/Pantry/Breakfast"
+    },
+    {
+     "categoryId": "7b70fd6e-24a0-491d-8d3d-5a4a97f70e9a",
+     "retailerId": "30482",
+     "category": "Cereal",
+     "categoryBreadcrumb": "Grocery/Pantry/Breakfast/Cereal"
+    }
+   ],
+   "isFavorite": false,
+   "isPastPurchased": false,
+   "image": {
+    "default": "https://images.cdn.saveonfoods.com/cell/00065633402621.jpg",
+    "cell": "https://images.cdn.saveonfoods.com/cell/00065633402621.jpg",
+    "details": "https://images.cdn.saveonfoods.com/detail/00065633402621.jpg",
+    "zoom": "https://images.cdn.saveonfoods.com/zoom/00065633402621.jpg",
+    "template": "https://images.cdn.saveonfoods.com/{size}/00065633402621.jpg"
+   },
+   "promotionInfo": [],
+   "promotions": [],
+   "pointsBasedPromotions": [],
+   "totalNumberOfPromotions": 0,
+   "available": true,
+   "isValid": true,
+   "selection": [],
+   "tprPrice": [],
+   "priceSource": "regular",
+   "isConfigurable": false
+  },
+  {
+   "productId": "00065633134140",
+   "sku": "00065633134140",
+   "name": "General Mills - Honey Nut Cheerios Cereal, Family Size",
+   "description": "General Mills Honey Nut Cheerios makes every day brighter. With the goodness of Cheerios and the taste of golden honey, savour a bowl of Honey Nut Cheerios and give yourself a moment of enjoyment. Because every day could use a touch of honey. This cereal is perfect for breakfast with milk, as an afternoon snack, or added to your favourite trail mix or cereal bars. Honey Nut Cheerios Breakfast Cereal is a family favourite perfect for kids, adults, and everyone in between. This tasty cereal is made with real honey and whole grain oats and includes three grams of fibre per serving.",
+   "brand": "General Mills",
+   "priceLabel": "",
+   "priceNumeric": 8.69,
+   "wholePrice": 8.69,
+   "price": "$8.69",
+   "pricePerUnit": "$1.20/100g",
+   "unitOfSize": {
+    "abbreviation": "g",
+    "type": "gram",
+    "label": "Gram",
+    "size": 725.0
+   },
+   "unitOfMeasure": {
+    "abbreviation": "g",
+    "type": "gram",
+    "label": "Gram",
+    "size": 100.0
+   },
+   "unitOfPrice": {
+    "abbreviation": "",
+    "type": "each",
+    "label": "Each",
+    "size": 1.0
+   },
+   "taxDetails": [],
+   "sellBy": "Each",
+   "hasLoyaltyDiscount": false,
+   "attributes": {},
+   "defaultCategory": [
+    {
+     "categoryId": "7b70fd6e-24a0-491d-8d3d-5a4a97f70e9a",
+     "retailerId": "30482",
+     "category": "Cereal",
+     "categoryBreadcrumb": "Grocery/Pantry/Breakfast/Cereal"
+    }
+   ],
+   "categories": [
+    {
+     "categoryId": "6cb5b6f9-c6e8-43d5-b245-1da5a64b4879",
+     "retailerId": "30372",
+     "category": "Grocery",
+     "categoryBreadcrumb": "Grocery"
+    },
+    {
+     "categoryId": "9d201957-eda7-4540-b62e-e7794a09f89e",
+     "retailerId": "31475",
+     "category": "Pantry",
+     "categoryBreadcrumb": "Grocery/Pantry"
+    },
+    {
+     "categoryId": "ff34cb6f-d0f2-4605-aa60-b168f5d91fe9",
+     "retailerId": "30481",
+     "category": "Breakfast",
+     "categoryBreadcrumb": "Grocery/Pantry/Breakfast"
+    },
+    {
+     "categoryId": "7b70fd6e-24a0-491d-8d3d-5a4a97f70e9a",
+     "retailerId": "30482",
+     "category": "Cereal",
+     "categoryBreadcrumb": "Grocery/Pantry/Breakfast/Cereal"
+    }
+   ],
+   "isFavorite": false,
+   "isPastPurchased": false,
+   "image": {
+    "default": "https://images.cdn.saveonfoods.com/cell/00065633134140.jpg",
+    "cell": "https://images.cdn.saveonfoods.com/cell/00065633134140.jpg",
+    "details": "https://images.cdn.saveonfoods.com/detail/00065633134140.jpg",
+    "zoom": "https://images.cdn.saveonfoods.com/zoom/00065633134140.jpg",
+    "template": "https://images.cdn.saveonfoods.com/{size}/00065633134140.jpg"
+   },
+   "promotionInfo": [],
+   "promotions": [],
+   "pointsBasedPromotions": [],
+   "totalNumberOfPromotions": 0,
+   "available": true,
+   "isValid": true,
+   "selection": [],
+   "tprPrice": [],
+   "priceSource": "regular",
+   "isConfigurable": false
+  },
+  {
+   "productId": "00065633134157",
+   "sku": "00065633134157",
+   "name": "General Mills - Multi Grain Cheerios Cereal - Family Size",
+   "description": "General Mills Multi Grain Cheerios Cereal provides a wholesome and delicious option to start your day. Family Size Multi Grain Cheerios Breakfast Cereal is made with whole grain oats, whole grain corn, and whole grain rice and toasted before being lightly sweetened. This cereal is perfect for breakfast with milk, as an afternoon snack, or added to your favourite trail mix or cereal bars. Multi Grain Cheerios Breakfast Cereal is a family favourite perfect for kids, adults, and everyone in between. In each serving, this cholesterol free cereal includes 22 grams of whole grains, two grams of fibre, and eight essential vitamins and minerals. Contains one 585 gram cereal box in total.",
+   "brand": "General Mills",
+   "priceLabel": "",
+   "priceNumeric": 8.69,
+   "wholePrice": 8.69,
+   "price": "$8.69",
+   "pricePerUnit": "$1.49/100g",
+   "unitOfSize": {
+    "abbreviation": "g",
+    "type": "gram",
+    "label": "Gram",
+    "size": 585.0
+   },
+   "unitOfMeasure": {
+    "abbreviation": "g",
+    "type": "gram",
+    "label": "Gram",
+    "size": 100.0
+   },
+   "unitOfPrice": {
+    "abbreviation": "",
+    "type": "each",
+    "label": "Each",
+    "size": 1.0
+   },
+   "taxDetails": [],
+   "sellBy": "Each",
+   "hasLoyaltyDiscount": false,
+   "attributes": {},
+   "defaultCategory": [
+    {
+     "categoryId": "7b70fd6e-24a0-491d-8d3d-5a4a97f70e9a",
+     "retailerId": "30482",
+     "category": "Cereal",
+     "categoryBreadcrumb": "Grocery/Pantry/Breakfast/Cereal"
+    }
+   ],
+   "categories": [
+    {
+     "categoryId": "6cb5b6f9-c6e8-43d5-b245-1da5a64b4879",
+     "retailerId": "30372",
+     "category": "Grocery",
+     "categoryBreadcrumb": "Grocery"
+    },
+    {
+     "categoryId": "9d201957-eda7-4540-b62e-e7794a09f89e",
+     "retailerId": "31475",
+     "category": "Pantry",
+     "categoryBreadcrumb": "Grocery/Pantry"
+    },
+    {
+     "categoryId": "ff34cb6f-d0f2-4605-aa60-b168f5d91fe9",
+     "retailerId": "30481",
+     "category": "Breakfast",
+     "categoryBreadcrumb": "Grocery/Pantry/Breakfast"
+    },
+    {
+     "categoryId": "7b70fd6e-24a0-491d-8d3d-5a4a97f70e9a",
+     "retailerId": "30482",
+     "category": "Cereal",
+     "categoryBreadcrumb": "Grocery/Pantry/Breakfast/Cereal"
+    }
+   ],
+   "isFavorite": false,
+   "isPastPurchased": false,
+   "image": {
+    "default": "https://images.cdn.saveonfoods.com/cell/00065633134157.jpg",
+    "cell": "https://images.cdn.saveonfoods.com/cell/00065633134157.jpg",
+    "details": "https://images.cdn.saveonfoods.com/detail/00065633134157.jpg",
+    "zoom": "https://images.cdn.saveonfoods.com/zoom/00065633134157.jpg",
+    "template": "https://images.cdn.saveonfoods.com/{size}/00065633134157.jpg"
+   },
+   "promotionInfo": [],
+   "promotions": [],
+   "pointsBasedPromotions": [],
+   "totalNumberOfPromotions": 0,
+   "available": true,
+   "isValid": true,
+   "selection": [],
+   "tprPrice": [],
+   "priceSource": "regular",
+   "isConfigurable": false
+  },
+  {
+   "productId": "00065633132948",
+   "sku": "00065633132948",
+   "name": "General Mills - Honey Nut Cheerios Cereal",
+   "description": "General Mills Honey Nut Cheerios makes every day brighter. With the goodness of Cheerios and the taste of golden honey, savour a bowl of Honey Nut Cheerios and give yourself a moment of enjoyment. Because every day could use a touch of honey. This cereal is perfect for breakfast with milk, as an afternoon snack, or added to your favourite trail mix or cereal bars. Honey Nut Cheerios Breakfast Cereal is a family favourite perfect for kids, adults, and everyone in between. This tasty cereal is made with real honey and whole grain oats and includes three grams of fibre per serving. Contains one 430 gram cereal box in total.",
+   "brand": "General Mills",
+   "priceLabel": "",
+   "priceNumeric": 3.99,
+   "wholePrice": 3.99,
+   "price": "$3.99",
+   "wasPriceNumeric": 6.29,
+   "wasPrice": "$6.29",
+   "pricePerUnit": "$0.93/100g",
+   "unitOfSize": {
+    "abbreviation": "g",
+    "type": "gram",
+    "label": "Gram",
+    "size": 430.0
+   },
+   "unitOfMeasure": {
+    "abbreviation": "g",
+    "type": "gram",
+    "label": "Gram",
+    "size": 100.0
+   },
+   "unitOfPrice": {
+    "abbreviation": "",
+    "type": "each",
+    "label": "Each",
+    "size": 1.0
+   },
+   "taxDetails": [],
+   "sellBy": "Each",
+   "hasLoyaltyDiscount": false,
+   "attributes": {},
+   "defaultCategory": [
+    {
+     "categoryId": "7b70fd6e-24a0-491d-8d3d-5a4a97f70e9a",
+     "retailerId": "30482",
+     "category": "Cereal",
+     "categoryBreadcrumb": "Grocery/Pantry/Breakfast/Cereal"
+    }
+   ],
+   "categories": [
+    {
+     "categoryId": "6cb5b6f9-c6e8-43d5-b245-1da5a64b4879",
+     "retailerId": "30372",
+     "category": "Grocery",
+     "categoryBreadcrumb": "Grocery"
+    },
+    {
+     "categoryId": "9d201957-eda7-4540-b62e-e7794a09f89e",
+     "retailerId": "31475",
+     "category": "Pantry",
+     "categoryBreadcrumb": "Grocery/Pantry"
+    },
+    {
+     "categoryId": "ff34cb6f-d0f2-4605-aa60-b168f5d91fe9",
+     "retailerId": "30481",
+     "category": "Breakfast",
+     "categoryBreadcrumb": "Grocery/Pantry/Breakfast"
+    },
+    {
+     "categoryId": "7b70fd6e-24a0-491d-8d3d-5a4a97f70e9a",
+     "retailerId": "30482",
+     "category": "Cereal",
+     "categoryBreadcrumb": "Grocery/Pantry/Breakfast/Cereal"
+    }
+   ],
+   "isFavorite": false,
+   "isPastPurchased": false,
+   "image": {
+    "default": "https://images.cdn.saveonfoods.com/cell/00065633132948.jpg",
+    "cell": "https://images.cdn.saveonfoods.com/cell/00065633132948.jpg",
+    "details": "https://images.cdn.saveonfoods.com/detail/00065633132948.jpg",
+    "zoom": "https://images.cdn.saveonfoods.com/zoom/00065633132948.jpg",
+    "template": "https://images.cdn.saveonfoods.com/{size}/00065633132948.jpg"
+   },
+   "promotionInfo": [],
+   "promotions": [],
+   "pointsBasedPromotions": [],
+   "totalNumberOfPromotions": 0,
+   "available": true,
+   "isValid": true,
+   "selection": [],
+   "wasWholePrice": 6.29,
+   "tprPrice": [
+    {
+     "markdown": 3.99,
+     "label": "",
+     "effectiveFrom": "2026-12-03T07:00:00Z",
+     "effectiveUntil": "2026-12-10T04:59:00Z",
+     "wholePrice": 3.99,
+     "active": true
+    }
+   ],
+   "priceSource": "tpr",
+   "isConfigurable": false
+  },
+  {
+   "productId": "00065633132832",
+   "sku": "00065633132832",
+   "name": "General Mills - Multi Grain Cheerios Cereal",
+   "description": "General Mills Multi Grain Cheerios Cereal provides a wholesome and delicious option to start your day. Multi Grain Cheerios Breakfast Cereal is made with whole grain oats, whole grain corn, and whole grain rice and toasted before being lightly sweetened. This cereal is perfect for breakfast with milk, as an afternoon snack, or added to your favourite trail mix or cereal bars. Multi Grain Cheerios Breakfast Cereal is a family favourite perfect for kids, adults, and everyone in between. In each serving, this cholesterol free cereal includes 22 grams of whole grains, two grams of fibre, and eight essential vitamins and minerals. Contains one 342 gram cereal box in total.",
+   "brand": "General Mills",
+   "priceLabel": "",
+   "priceNumeric": 3.99,
+   "wholePrice": 3.99,
+   "price": "$3.99",
+   "wasPriceNumeric": 6.29,
+   "wasPrice": "$6.29",
+   "pricePerUnit": "$1.17/100g",
+   "unitOfSize": {
+    "abbreviation": "g",
+    "type": "gram",
+    "label": "Gram",
+    "size": 342.0
+   },
+   "unitOfMeasure": {
+    "abbreviation": "g",
+    "type": "gram",
+    "label": "Gram",
+    "size": 100.0
+   },
+   "unitOfPrice": {
+    "abbreviation": "",
+    "type": "each",
+    "label": "Each",
+    "size": 1.0
+   },
+   "taxDetails": [],
+   "sellBy": "Each",
+   "hasLoyaltyDiscount": false,
+   "attributes": {},
+   "defaultCategory": [
+    {
+     "categoryId": "7b70fd6e-24a0-491d-8d3d-5a4a97f70e9a",
+     "retailerId": "30482",
+     "category": "Cereal",
+     "categoryBreadcrumb": "Grocery/Pantry/Breakfast/Cereal"
+    }
+   ],
+   "categories": [
+    {
+     "categoryId": "6cb5b6f9-c6e8-43d5-b245-1da5a64b4879",
+     "retailerId": "30372",
+     "category": "Grocery",
+     "categoryBreadcrumb": "Grocery"
+    },
+    {
+     "categoryId": "9d201957-eda7-4540-b62e-e7794a09f89e",
+     "retailerId": "31475",
+     "category": "Pantry",
+     "categoryBreadcrumb": "Grocery/Pantry"
+    },
+    {
+     "categoryId": "ff34cb6f-d0f2-4605-aa60-b168f5d91fe9",
+     "retailerId": "30481",
+     "category": "Breakfast",
+     "categoryBreadcrumb": "Grocery/Pantry/Breakfast"
+    },
+    {
+     "categoryId": "7b70fd6e-24a0-491d-8d3d-5a4a97f70e9a",
+     "retailerId": "30482",
+     "category": "Cereal",
+     "categoryBreadcrumb": "Grocery/Pantry/Breakfast/Cereal"
+    }
+   ],
+   "isFavorite": false,
+   "isPastPurchased": false,
+   "image": {
+    "default": "https://images.cdn.saveonfoods.com/cell/00065633132832.jpg",
+    "cell": "https://images.cdn.saveonfoods.com/cell/00065633132832.jpg",
+    "details": "https://images.cdn.saveonfoods.com/detail/00065633132832.jpg",
+    "zoom": "https://images.cdn.saveonfoods.com/zoom/00065633132832.jpg",
+    "template": "https://images.cdn.saveonfoods.com/{size}/00065633132832.jpg"
+   },
+   "promotionInfo": [],
+   "promotions": [],
+   "pointsBasedPromotions": [],
+   "totalNumberOfPromotions": 0,
+   "available": true,
+   "isValid": true,
+   "selection": [],
+   "wasWholePrice": 6.29,
+   "tprPrice": [
+    {
+     "markdown": 3.99,
+     "label": "",
+     "effectiveFrom": "2026-12-03T07:00:00Z",
+     "effectiveUntil": "2026-12-10T04:59:00Z",
+     "wholePrice": 3.99,
+     "active": true
+    }
+   ],
+   "priceSource": "tpr",
+   "isConfigurable": false
+  },
+  {
+   "productId": "00065633402577",
+   "sku": "00065633402577",
+   "name": "General Mills - Honey Nut Cheerios Cereal, Jumbo",
+   "description": "General Mills Honey Nut Cheerios makes every day brighter. With the goodness of Cheerios and the taste of golden honey, savour a bowl of Honey Nut Cheerios and give yourself a moment of enjoyment. Because every day could use a touch of honey. This cereal is perfect for breakfast with milk, as an afternoon snack, or added to your favourite trail mix or cereal bars. Honey Nut Cheerios Breakfast Cereal is a family favourite perfect for kids, adults, and everyone in between. This tasty cereal is made with real honey and whole grain oats and includes three grams of fibre per serving. Contains two 650 gram Jumbo Size cereal boxes in total.",
+   "brand": "General Mills",
+   "priceLabel": "",
+   "priceNumeric": 11.99,
+   "wholePrice": 11.99,
+   "price": "$11.99",
+   "pricePerUnit": "$0.92/100g",
+   "unitOfSize": {
+    "abbreviation": "kg",
+    "type": "kilogram",
+    "label": "Kilogram",
+    "size": 1.3
+   },
+   "unitOfMeasure": {
+    "abbreviation": "g",
+    "type": "gram",
+    "label": "Gram",
+    "size": 100.0
+   },
+   "unitOfPrice": {
+    "abbreviation": "",
+    "type": "each",
+    "label": "Each",
+    "size": 1.0
+   },
+   "taxDetails": [],
+   "sellBy": "Each",
+   "hasLoyaltyDiscount": false,
+   "attributes": {},
+   "defaultCategory": [
+    {
+     "categoryId": "7b70fd6e-24a0-491d-8d3d-5a4a97f70e9a",
+     "retailerId": "30482",
+     "category": "Cereal",
+     "categoryBreadcrumb": "Grocery/Pantry/Breakfast/Cereal"
+    }
+   ],
+   "categories": [
+    {
+     "categoryId": "6cb5b6f9-c6e8-43d5-b245-1da5a64b4879",
+     "retailerId": "30372",
+     "category": "Grocery",
+     "categoryBreadcrumb": "Grocery"
+    },
+    {
+     "categoryId": "9d201957-eda7-4540-b62e-e7794a09f89e",
+     "retailerId": "31475",
+     "category": "Pantry",
+     "categoryBreadcrumb": "Grocery/Pantry"
+    },
+    {
+     "categoryId": "ff34cb6f-d0f2-4605-aa60-b168f5d91fe9",
+     "retailerId": "30481",
+     "category": "Breakfast",
+     "categoryBreadcrumb": "Grocery/Pantry/Breakfast"
+    },
+    {
+     "categoryId": "7b70fd6e-24a0-491d-8d3d-5a4a97f70e9a",
+     "retailerId": "30482",
+     "category": "Cereal",
+     "categoryBreadcrumb": "Grocery/Pantry/Breakfast/Cereal"
+    }
+   ],
+   "isFavorite": false,
+   "isPastPurchased": false,
+   "image": {
+    "default": "https://images.cdn.saveonfoods.com/cell/00065633402577.jpg",
+    "cell": "https://images.cdn.saveonfoods.com/cell/00065633402577.jpg",
+    "details": "https://images.cdn.saveonfoods.com/detail/00065633402577.jpg",
+    "zoom": "https://images.cdn.saveonfoods.com/zoom/00065633402577.jpg",
+    "template": "https://images.cdn.saveonfoods.com/{size}/00065633402577.jpg"
+   },
+   "promotionInfo": [],
+   "promotions": [],
+   "pointsBasedPromotions": [],
+   "totalNumberOfPromotions": 0,
+   "available": true,
+   "isValid": true,
+   "selection": [],
+   "tprPrice": [],
+   "priceSource": "regular",
+   "isConfigurable": false
+  },
+  {
+   "productId": "00065633134188",
+   "sku": "00065633134188",
+   "name": "General Mills - Cheerios Cereal, Apple Cinnamon, Family Size",
+   "description": "Flavoured with apple puree and a daring amount of cinnamon, heres one breakfast cereal with the whole grain goodness of Cheerios that your family will love.",
+   "brand": "General Mills",
+   "priceLabel": "",
+   "priceNumeric": 8.69,
+   "wholePrice": 8.69,
+   "price": "$8.69",
+   "pricePerUnit": "$1.12/100g",
+   "unitOfSize": {
+    "abbreviation": "g",
+    "type": "gram",
+    "label": "Gram",
+    "size": 778.0
+   },
+   "unitOfMeasure": {
+    "abbreviation": "g",
+    "type": "gram",
+    "label": "Gram",
+    "size": 100.0
+   },
+   "unitOfPrice": {
+    "abbreviation": "",
+    "type": "each",
+    "label": "Each",
+    "size": 1.0
+   },
+   "taxDetails": [],
+   "sellBy": "Each",
+   "hasLoyaltyDiscount": false,
+   "attributes": {},
+   "defaultCategory": [
+    {
+     "categoryId": "7b70fd6e-24a0-491d-8d3d-5a4a97f70e9a",
+     "retailerId": "30482",
+     "category": "Cereal",
+     "categoryBreadcrumb": "Grocery/Pantry/Breakfast/Cereal"
+    }
+   ],
+   "categories": [
+    {
+     "categoryId": "6cb5b6f9-c6e8-43d5-b245-1da5a64b4879",
+     "retailerId": "30372",
+     "category": "Grocery",
+     "categoryBreadcrumb": "Grocery"
+    },
+    {
+     "categoryId": "9d201957-eda7-4540-b62e-e7794a09f89e",
+     "retailerId": "31475",
+     "category": "Pantry",
+     "categoryBreadcrumb": "Grocery/Pantry"
+    },
+    {
+     "categoryId": "ff34cb6f-d0f2-4605-aa60-b168f5d91fe9",
+     "retailerId": "30481",
+     "category": "Breakfast",
+     "categoryBreadcrumb": "Grocery/Pantry/Breakfast"
+    },
+    {
+     "categoryId": "7b70fd6e-24a0-491d-8d3d-5a4a97f70e9a",
+     "retailerId": "30482",
+     "category": "Cereal",
+     "categoryBreadcrumb": "Grocery/Pantry/Breakfast/Cereal"
+    }
+   ],
+   "isFavorite": false,
+   "isPastPurchased": false,
+   "image": {
+    "default": "https://images.cdn.saveonfoods.com/cell/00065633134188.jpg",
+    "cell": "https://images.cdn.saveonfoods.com/cell/00065633134188.jpg",
+    "details": "https://images.cdn.saveonfoods.com/detail/00065633134188.jpg",
+    "zoom": "https://images.cdn.saveonfoods.com/zoom/00065633134188.jpg",
+    "template": "https://images.cdn.saveonfoods.com/{size}/00065633134188.jpg"
+   },
+   "promotionInfo": [],
+   "promotions": [],
+   "pointsBasedPromotions": [],
+   "totalNumberOfPromotions": 0,
+   "available": true,
+   "isValid": true,
+   "selection": [],
+   "tprPrice": [],
+   "priceSource": "regular",
+   "isConfigurable": false
+  },
+  {
+   "productId": "00065633181861",
+   "sku": "00065633181861",
+   "name": "General Mills - Chocolate Cheerios Cereal",
+   "description": "Chocolate Flavour Cheerios makes every day brighter. With the goodness of Cheerios and the delicious chocolate flavour, savour a bowl of Chocolate Flavour Cheerios and give yourself a moment of enjoyment. These toasted Os are made with nutritious whole grain oats and real cocoa. This cereal is perfect for breakfast with milk, as an afternoon snack, or added to your favourite trail mix or cereal bars. Chocolate Flavour Cheerios Breakfast Cereal is a family favourite perfect for kids, adults, and everyone in between. This tasty cereal includes three grams of fibre per serving and includes no artificial flavours or colours.",
+   "brand": "General Mills",
+   "priceLabel": "",
+   "priceNumeric": 3.99,
+   "wholePrice": 3.99,
+   "price": "$3.99",
+   "wasPriceNumeric": 6.29,
+   "wasPrice": "$6.29",
+   "pricePerUnit": "$0.95/100g",
+   "unitOfSize": {
+    "abbreviation": "g",
+    "type": "gram",
+    "label": "Gram",
+    "size": 420.0
+   },
+   "unitOfMeasure": {
+    "abbreviation": "g",
+    "type": "gram",
+    "label": "Gram",
+    "size": 100.0
+   },
+   "unitOfPrice": {
+    "abbreviation": "",
+    "type": "each",
+    "label": "Each",
+    "size": 1.0
+   },
+   "taxDetails": [],
+   "sellBy": "Each",
+   "hasLoyaltyDiscount": false,
+   "attributes": {},
+   "defaultCategory": [
+    {
+     "categoryId": "7b70fd6e-24a0-491d-8d3d-5a4a97f70e9a",
+     "retailerId": "30482",
+     "category": "Cereal",
+     "categoryBreadcrumb": "Grocery/Pantry/Breakfast/Cereal"
+    }
+   ],
+   "categories": [
+    {
+     "categoryId": "6cb5b6f9-c6e8-43d5-b245-1da5a64b4879",
+     "retailerId": "30372",
+     "category": "Grocery",
+     "categoryBreadcrumb": "Grocery"
+    },
+    {
+     "categoryId": "9d201957-eda7-4540-b62e-e7794a09f89e",
+     "retailerId": "31475",
+     "category": "Pantry",
+     "categoryBreadcrumb": "Grocery/Pantry"
+    },
+    {
+     "categoryId": "ff34cb6f-d0f2-4605-aa60-b168f5d91fe9",
+     "retailerId": "30481",
+     "category": "Breakfast",
+     "categoryBreadcrumb": "Grocery/Pantry/Breakfast"
+    },
+    {
+     "categoryId": "7b70fd6e-24a0-491d-8d3d-5a4a97f70e9a",
+     "retailerId": "30482",
+     "category": "Cereal",
+     "categoryBreadcrumb": "Grocery/Pantry/Breakfast/Cereal"
+    }
+   ],
+   "isFavorite": false,
+   "isPastPurchased": false,
+   "image": {
+    "default": "https://images.cdn.saveonfoods.com/cell/00065633181861.jpg",
+    "cell": "https://images.cdn.saveonfoods.com/cell/00065633181861.jpg",
+    "details": "https://images.cdn.saveonfoods.com/detail/00065633181861.jpg",
+    "zoom": "https://images.cdn.saveonfoods.com/zoom/00065633181861.jpg",
+    "template": "https://images.cdn.saveonfoods.com/{size}/00065633181861.jpg"
+   },
+   "promotionInfo": [],
+   "promotions": [],
+   "pointsBasedPromotions": [],
+   "totalNumberOfPromotions": 0,
+   "available": true,
+   "isValid": true,
+   "selection": [],
+   "wasWholePrice": 6.29,
+   "tprPrice": [
+    {
+     "markdown": 3.99,
+     "label": "",
+     "effectiveFrom": "2026-12-03T07:00:00Z",
+     "effectiveUntil": "2026-12-10T04:59:00Z",
+     "wholePrice": 3.99,
+     "active": true
+    }
+   ],
+   "priceSource": "tpr",
+   "isConfigurable": false
+  }
+ ]
+}

@@ -1,0 +1,483 @@
+{
+ "items": [
+  {
+   "shortDescription": "Genesis 23/4pr Cat6 UTP Wire 1000FT/304.8m Box, FT6, CMP Plenum, White",
+   "onSaleEndDate": [],
+   "promotions": [],
+   "quantityBreaks": [],
+   "price": {
+    "amount": 800.75,
+    "amountText": "$800.75 CAD",
+    "listPrice": 800.75,
+    "listPriceText": "$800.75 CAD"
+   },
+   "isAddToCartVisible": true,
+   "minimumOrderQty": 1,
+   "url": "https://www.aartech.ca/gen-63611101/genesis-23-4pr-cat-6-utp-wire-1000ft-304-8m-box-ft6-cmp-white.html",
+   "partNumber": "GEN-63611101",
+   "slug": "gen-63611101",
+   "warehouseId": "00",
+   "productSelector": [],
+   "defaultCategory": {
+    "id": "198",
+    "name": "Network Cable",
+    "description": "<p>Network Cat Cable</p>\n\n<p>Today&#39;s networks are built for speed and you don&#39;t want to trust your data to just any old cable.&nbsp; We carry name brand network cable you can trust every time.</p>\n\n<p>CAT5E Cable</p>\n\n<p>C</p>\n\n<p>CAT6 Cable</p>\n\n<p>CAT6A Cable</p>\n\n<p>CMR FT4 Cable</p>\n\n<p>CMP&nbsp;FT6 Cable</p>\n"
+   },
+   "manufacturer": {
+    "title": "Genesis",
+    "url": "https://www.aartech.ca/genesis",
+    "id": 195
+   },
+   "default_uom": "EACH",
+   "is_quote_only": false,
+   "customFields": [],
+   "unitsOfMeasure": [
+    {
+     "isDefault": true,
+     "isQuoteOnly": false,
+     "listPrice": 800.75,
+     "listPriceText": "$800.75 CAD",
+     "price": 800.75,
+     "code": "EACH",
+     "priceText": "$800.75 CAD",
+     "packSize": 1
+    }
+   ],
+   "isPriceVisible": true,
+   "salesDept": 0,
+   "stock": {
+    "display": {
+     "icon": "fas fa-check",
+     "label": "badge badge-success",
+     "message": "In Stock",
+     "isSpecialOrder": false,
+     "extendedInfo": null,
+     "extendedInfoLabel": null,
+     "available": 5,
+     "backorderMessage": "",
+     "tooltipDescription": "This product is available and in stock at our location"
+    },
+    "uomStock": {
+     "00": {
+      "EACH": {
+       "available": 5
+      }
+     }
+    },
+    "isBackordered": false,
+    "available": 5,
+    "reorderPoint": 0,
+    "warehouseLevels": [
+     {
+      "warehouseId": "00",
+      "warehouseDesc": "Main Warehouse",
+      "display": {
+       "icon": "fas fa-check",
+       "label": "badge badge-success",
+       "message": "In Stock",
+       "isSpecialOrder": false,
+       "extendedInfo": null,
+       "extendedInfoLabel": null,
+       "available": 5,
+       "backorderMessage": "",
+       "tooltipDescription": "This product is available and in stock at our location"
+      }
+     }
+    ],
+    "onHand": 5,
+    "currentOrderQty": 0,
+    "isPickupStock": false
+   },
+   "isPackSizeValidationEnabled": false,
+   "statusImages": [],
+   "productTypeId": "N",
+   "isPurchasable": true,
+   "statusNames": []
+  },
+  {
+   "shortDescription": "Genesis 23/4pr Cat6 UTP Wire 1000FT/304.8m Box, FT6 CMP, Plenum Blue",
+   "onSaleEndDate": [],
+   "promotions": [],
+   "quantityBreaks": [],
+   "price": {
+    "amount": 800.75,
+    "amountText": "$800.75 CAD",
+    "listPrice": 800.75,
+    "listPriceText": "$800.75 CAD"
+   },
+   "isAddToCartVisible": true,
+   "minimumOrderQty": 1,
+   "url": "https://www.aartech.ca/gen-63611106/genesis-23-4pr-cat-6-utp-wire-1000ft-304-8m-box-ft6-cmp-blue.html",
+   "partNumber": "GEN-63611106",
+   "slug": "gen-63611106",
+   "warehouseId": "00",
+   "productSelector": [],
+   "defaultCategory": {
+    "id": "198",
+    "name": "Network Cable",
+    "description": "<p>Network Cat Cable</p>\n\n<p>Today&#39;s networks are built for speed and you don&#39;t want to trust your data to just any old cable.&nbsp; We carry name brand network cable you can trust every time.</p>\n\n<p>CAT5E Cable</p>\n\n<p>C</p>\n\n<p>CAT6 Cable</p>\n\n<p>CAT6A Cable</p>\n\n<p>CMR FT4 Cable</p>\n\n<p>CMP&nbsp;FT6 Cable</p>\n"
+   },
+   "manufacturer": {
+    "title": "Genesis",
+    "url": "https://www.aartech.ca/genesis",
+    "id": 195
+   },
+   "default_uom": "EACH",
+   "is_quote_only": false,
+   "customFields": [],
+   "unitsOfMeasure": [
+    {
+     "isDefault": true,
+     "isQuoteOnly": false,
+     "listPrice": 800.75,
+     "listPriceText": "$800.75 CAD",
+     "price": 800.75,
+     "code": "EACH",
+     "priceText": "$800.75 CAD",
+     "packSize": 1
+    }
+   ],
+   "isPriceVisible": true,
+   "salesDept": 0,
+   "stock": {
+    "display": {
+     "icon": "fas fa-check",
+     "label": "badge badge-success",
+     "message": "In Stock",
+     "isSpecialOrder": false,
+     "extendedInfo": null,
+     "extendedInfoLabel": null,
+     "available": 1,
+     "backorderMessage": "",
+     "tooltipDescription": "This product is available and in stock at our location"
+    },
+    "uomStock": {
+     "00": {
+      "EACH": {
+       "available": 1
+      }
+     }
+    },
+    "isBackordered": false,
+    "available": 1,
+    "reorderPoint": 0,
+    "warehouseLevels": [
+     {
+      "warehouseId": "00",
+      "warehouseDesc": "Main Warehouse",
+      "display": {
+       "icon": "fas fa-check",
+       "label": "badge badge-success",
+       "message": "In Stock",
+       "isSpecialOrder": false,
+       "extendedInfo": null,
+       "extendedInfoLabel": null,
+       "available": 1,
+       "backorderMessage": "",
+       "tooltipDescription": "This product is available and in stock at our location"
+      }
+     }
+    ],
+    "onHand": 1,
+    "currentOrderQty": 0,
+    "isPickupStock": false
+   },
+   "isPackSizeValidationEnabled": false,
+   "statusImages": [],
+   "productTypeId": "N",
+   "isPurchasable": true,
+   "statusNames": []
+  },
+  {
+   "shortDescription": "Genesis 23/4pr Cat6 UTP Wire 1000FT/304.8m Box, FT4 CMR, White",
+   "onSaleEndDate": [],
+   "promotions": [],
+   "quantityBreaks": [],
+   "price": {
+    "amount": 531.14,
+    "amountText": "$531.14 CAD",
+    "listPrice": 531.14,
+    "listPriceText": "$531.14 CAD"
+   },
+   "isAddToCartVisible": true,
+   "minimumOrderQty": 1,
+   "url": "https://www.aartech.ca/gen-63601101/genesis-23-4pr-cat-6-utp-wire-1000ft-304-8m-box-ft4-cmr-white.html",
+   "partNumber": "GEN-63601101",
+   "slug": "gen-63601101",
+   "warehouseId": "00",
+   "productSelector": [],
+   "defaultCategory": {
+    "id": "198",
+    "name": "Network Cable",
+    "description": "<p>Network Cat Cable</p>\n\n<p>Today&#39;s networks are built for speed and you don&#39;t want to trust your data to just any old cable.&nbsp; We carry name brand network cable you can trust every time.</p>\n\n<p>CAT5E Cable</p>\n\n<p>C</p>\n\n<p>CAT6 Cable</p>\n\n<p>CAT6A Cable</p>\n\n<p>CMR FT4 Cable</p>\n\n<p>CMP&nbsp;FT6 Cable</p>\n"
+   },
+   "manufacturer": {
+    "title": "Genesis",
+    "url": "https://www.aartech.ca/genesis",
+    "id": 195
+   },
+   "default_uom": "EACH",
+   "is_quote_only": false,
+   "customFields": [],
+   "unitsOfMeasure": [
+    {
+     "isDefault": true,
+     "isQuoteOnly": false,
+     "listPrice": 531.14,
+     "listPriceText": "$531.14 CAD",
+     "price": 531.14,
+     "code": "EACH",
+     "priceText": "$531.14 CAD",
+     "packSize": 1
+    }
+   ],
+   "isPriceVisible": true,
+   "salesDept": 0,
+   "stock": {
+    "display": {
+     "icon": "fas fa-check",
+     "label": "badge badge-success",
+     "message": "In Stock",
+     "isSpecialOrder": false,
+     "extendedInfo": null,
+     "extendedInfoLabel": null,
+     "available": 1,
+     "backorderMessage": "",
+     "tooltipDescription": "This product is available and in stock at our location"
+    },
+    "uomStock": {
+     "00": {
+      "EACH": {
+       "available": 1
+      }
+     }
+    },
+    "isBackordered": false,
+    "available": 1,
+    "reorderPoint": 0,
+    "warehouseLevels": [
+     {
+      "warehouseId": "00",
+      "warehouseDesc": "Main Warehouse",
+      "display": {
+       "icon": "fas fa-check",
+       "label": "badge badge-success",
+       "message": "In Stock",
+       "isSpecialOrder": false,
+       "extendedInfo": null,
+       "extendedInfoLabel": null,
+       "available": 1,
+       "backorderMessage": "",
+       "tooltipDescription": "This product is available and in stock at our location"
+      }
+     }
+    ],
+    "onHand": 1,
+    "currentOrderQty": 0,
+    "isPickupStock": false
+   },
+   "isPackSizeValidationEnabled": false,
+   "statusImages": [],
+   "productTypeId": "N",
+   "isPurchasable": true,
+   "statusNames": []
+  },
+  {
+   "shortDescription": "Genesis 24/4pr Cat5e UTP Wire 1000FT/304.8m Box, FT4 CMR, Black",
+   "onSaleEndDate": [],
+   "promotions": [],
+   "quantityBreaks": [],
+   "price": {
+    "amount": 395.82,
+    "amountText": "$395.82 CAD",
+    "listPrice": 395.82,
+    "listPriceText": "$395.82 CAD"
+   },
+   "isAddToCartVisible": true,
+   "minimumOrderQty": 1,
+   "url": "https://www.aartech.ca/gen-50781108/genesis-24-4pr-cat-5e-utp-wire-1000ft-304-8m-box-ft4-cmr-black.html",
+   "partNumber": "GEN-50781108",
+   "slug": "gen-50781108",
+   "warehouseId": "00",
+   "productSelector": [],
+   "defaultCategory": {
+    "id": "198",
+    "name": "Network Cable",
+    "description": "<p>Network Cat Cable</p>\n\n<p>Today&#39;s networks are built for speed and you don&#39;t want to trust your data to just any old cable.&nbsp; We carry name brand network cable you can trust every time.</p>\n\n<p>CAT5E Cable</p>\n\n<p>C</p>\n\n<p>CAT6 Cable</p>\n\n<p>CAT6A Cable</p>\n\n<p>CMR FT4 Cable</p>\n\n<p>CMP&nbsp;FT6 Cable</p>\n"
+   },
+   "manufacturer": {
+    "title": "Genesis",
+    "url": "https://www.aartech.ca/genesis",
+    "id": 195
+   },
+   "default_uom": "EACH",
+   "is_quote_only": false,
+   "customFields": [],
+   "unitsOfMeasure": [
+    {
+     "isDefault": true,
+     "isQuoteOnly": false,
+     "listPrice": 395.82,
+     "listPriceText": "$395.82 CAD",
+     "price": 395.82,
+     "code": "EACH",
+     "priceText": "$395.82 CAD",
+     "packSize": 1
+    }
+   ],
+   "isPriceVisible": true,
+   "salesDept": 0,
+   "stock": {
+    "display": {
+     "icon": "fas fa-check",
+     "label": "badge badge-success",
+     "message": "In Stock",
+     "isSpecialOrder": false,
+     "extendedInfo": null,
+     "extendedInfoLabel": null,
+     "available": 2,
+     "backorderMessage": "",
+     "tooltipDescription": "This product is available and in stock at our location"
+    },
+    "uomStock": {
+     "00": {
+      "EACH": {
+       "available": 2
+      }
+     }
+    },
+    "isBackordered": false,
+    "available": 2,
+    "reorderPoint": 0,
+    "warehouseLevels": [
+     {
+      "warehouseId": "00",
+      "warehouseDesc": "Main Warehouse",
+      "display": {
+       "icon": "fas fa-check",
+       "label": "badge badge-success",
+       "message": "In Stock",
+       "isSpecialOrder": false,
+       "extendedInfo": null,
+       "extendedInfoLabel": null,
+       "available": 2,
+       "backorderMessage": "",
+       "tooltipDescription": "This product is available and in stock at our location"
+      }
+     }
+    ],
+    "onHand": 2,
+    "currentOrderQty": 0,
+    "isPickupStock": false
+   },
+   "isPackSizeValidationEnabled": false,
+   "statusImages": [],
+   "productTypeId": "N",
+   "isPurchasable": true,
+   "statusNames": []
+  },
+  {
+   "shortDescription": "Genesis 24/4pr Cat5e UTP Wire 1000FT/304.8m Box, FT4 CMR, Yellow",
+   "onSaleEndDate": [],
+   "promotions": [],
+   "quantityBreaks": [],
+   "price": {
+    "amount": 395.82,
+    "amountText": "$395.82 CAD",
+    "listPrice": 395.82,
+    "listPriceText": "$395.82 CAD"
+   },
+   "isAddToCartVisible": true,
+   "minimumOrderQty": 1,
+   "url": "https://www.aartech.ca/gen-50781102/genesis-24-4pr-cat-5e-utp-wire-1000ft-304-8m-box-ft4-cmr-yellow.html",
+   "partNumber": "GEN-50781102",
+   "slug": "gen-50781102",
+   "warehouseId": "00",
+   "productSelector": [],
+   "defaultCategory": {
+    "id": "198",
+    "name": "Network Cable",
+    "description": "<p>Network Cat Cable</p>\n\n<p>Today&#39;s networks are built for speed and you don&#39;t want to trust your data to just any old cable.&nbsp; We carry name brand network cable you can trust every time.</p>\n\n<p>CAT5E Cable</p>\n\n<p>C</p>\n\n<p>CAT6 Cable</p>\n\n<p>CAT6A Cable</p>\n\n<p>CMR FT4 Cable</p>\n\n<p>CMP&nbsp;FT6 Cable</p>\n"
+   },
+   "manufacturer": {
+    "title": "Genesis",
+    "url": "https://www.aartech.ca/genesis",
+    "id": 195
+   },
+   "default_uom": "EACH",
+   "is_quote_only": false,
+   "customFields": [],
+   "unitsOfMeasure": [
+    {
+     "isDefault": true,
+     "isQuoteOnly": false,
+     "listPrice": 395.82,
+     "listPriceText": "$395.82 CAD",
+     "price": 395.82,
+     "code": "EACH",
+     "priceText": "$395.82 CAD",
+     "packSize": 1
+    }
+   ],
+   "isPriceVisible": true,
+   "salesDept": 0,
+   "stock": {
+    "display": {
+     "icon": "fas fa-check",
+     "label": "badge badge-success",
+     "message": "In Stock",
+     "isSpecialOrder": false,
+     "extendedInfo": null,
+     "extendedInfoLabel": null,
+     "available": 1,
+     "backorderMessage": "",
+     "tooltipDescription": "This product is available and in stock at our location"
+    },
+    "uomStock": {
+     "00": {
+      "EACH": {
+       "available": 1
+      }
+     }
+    },
+    "isBackordered": false,
+    "available": 1,
+    "reorderPoint": 0,
+    "warehouseLevels": [
+     {
+      "warehouseId": "00",
+      "warehouseDesc": "Main Warehouse",
+      "display": {
+       "icon": "fas fa-check",
+       "label": "badge badge-success",
+       "message": "In Stock",
+       "isSpecialOrder": false,
+       "extendedInfo": null,
+       "extendedInfoLabel": null,
+       "available": 1,
+       "backorderMessage": "",
+       "tooltipDescription": "This product is available and in stock at our location"
+      }
+     }
+    ],
+    "onHand": 1,
+    "currentOrderQty": 0,
+    "isPickupStock": false
+   },
+   "isPackSizeValidationEnabled": false,
+   "statusImages": [],
+   "productTypeId": "N",
+   "isPurchasable": true,
+   "statusNames": []
+  }
+ ],
+ "totalHits": 13,
+ "totalTime": 2,
+ "hasAggregations": true,
+ "resultDetails": {
+  "title": "Network Cable",
+  "metadataTitle": "Network Cable",
+  "description": "<p>Network Cat Cable</p>\n\n<p>Today&#39;s networks are built for speed and you don&#39;t want to trust your data to just any old cable.&nbsp; We carry name brand network cable you can trust every time.</p>\n\n<p>CAT5E Cable</p>\n\n<p>C</p>\n\n<p>CAT6 Cable</p>\n\n<p>CAT6A Cable</p>\n\n<p>CMR FT4 Cable</p>\n\n<p>CMP&nbsp;FT6 Cable</p>\n",
+  "url": "https://www.aartech.ca/network-cable"
+ }
+}

@@ -1,0 +1,694 @@
+{
+ "count": 6,
+ "total": 259,
+ "items": [
+  {
+   "productId": "00063448100077",
+   "sku": "00063448100077",
+   "name": "Loxton - Non Alcoholic Semillon Chardonnay",
+   "description": "Wines of Australia. De Alcoholized White Wine.",
+   "brand": "Loxton",
+   "priceLabel": "",
+   "priceNumeric": 8.99,
+   "wholePrice": 8.99,
+   "price": "$8.99",
+   "wasPriceNumeric": 10.99,
+   "wasPrice": "$10.99",
+   "pricePerUnit": "$1.20/100ml",
+   "unitOfSize": {
+    "abbreviation": "ml",
+    "type": "millilitre",
+    "label": "Millilitre",
+    "size": 750.0
+   },
+   "unitOfMeasure": {
+    "abbreviation": "ml",
+    "type": "millilitre",
+    "label": "Millilitre",
+    "size": 100.0
+   },
+   "unitOfPrice": {
+    "abbreviation": "",
+    "type": "each",
+    "label": "Each",
+    "size": 1.0
+   },
+   "taxDetails": [],
+   "sellBy": "Each",
+   "hasLoyaltyDiscount": false,
+   "attributes": {},
+   "defaultCategory": [
+    {
+     "categoryId": "a44cf66d-28cb-4f7b-84f2-98ae6a71e289",
+     "retailerId": "30474",
+     "category": "Non Alcoholic Wine & Spritzers",
+     "categoryBreadcrumb": "Grocery/Pantry/Beverages/Non Alcoholic Drinks/Non Alcoholic Wine & Spritzers"
+    }
+   ],
+   "categories": [
+    {
+     "categoryId": "6cb5b6f9-c6e8-43d5-b245-1da5a64b4879",
+     "retailerId": "30372",
+     "category": "Grocery",
+     "categoryBreadcrumb": "Grocery"
+    },
+    {
+     "categoryId": "9d201957-eda7-4540-b62e-e7794a09f89e",
+     "retailerId": "31475",
+     "category": "Pantry",
+     "categoryBreadcrumb": "Grocery/Pantry"
+    },
+    {
+     "categoryId": "f812216c-6684-40b7-bf81-c4403639ff49",
+     "retailerId": "30385",
+     "category": "Beverages",
+     "categoryBreadcrumb": "Grocery/Pantry/Beverages"
+    },
+    {
+     "categoryId": "c056fc58-efab-4540-bcc9-0be13f9e4587",
+     "retailerId": "30472",
+     "category": "Non Alcoholic Drinks",
+     "categoryBreadcrumb": "Grocery/Pantry/Beverages/Non Alcoholic Drinks"
+    },
+    {
+     "categoryId": "a44cf66d-28cb-4f7b-84f2-98ae6a71e289",
+     "retailerId": "30474",
+     "category": "Non Alcoholic Wine & Spritzers",
+     "categoryBreadcrumb": "Grocery/Pantry/Beverages/Non Alcoholic Drinks/Non Alcoholic Wine & Spritzers"
+    }
+   ],
+   "isFavorite": false,
+   "isPastPurchased": false,
+   "image": {
+    "default": "https://images.cdn.saveonfoods.com/cell/00063448100077.jpg",
+    "cell": "https://images.cdn.saveonfoods.com/cell/00063448100077.jpg",
+    "details": "https://images.cdn.saveonfoods.com/detail/00063448100077.jpg",
+    "zoom": "https://images.cdn.saveonfoods.com/zoom/00063448100077.jpg",
+    "template": "https://images.cdn.saveonfoods.com/{size}/00063448100077.jpg"
+   },
+   "promotionInfo": [],
+   "promotions": [],
+   "pointsBasedPromotions": [],
+   "totalNumberOfPromotions": 0,
+   "available": true,
+   "isValid": true,
+   "selection": [],
+   "wasWholePrice": 10.99,
+   "tprPrice": [
+    {
+     "markdown": 8.99,
+     "label": "",
+     "effectiveFrom": "2026-12-03T07:00:00Z",
+     "effectiveUntil": "2026-12-17T04:59:00Z",
+     "wholePrice": 8.99,
+     "active": true
+    }
+   ],
+   "priceSource": "tpr",
+   "isConfigurable": false
+  },
+  {
+   "productId": "9123",
+   "sku": "9123",
+   "name": "Huer - Wine Gums , Assorted",
+   "description": "Enjoy the firm chewiness & nostalgic flavour of these Huer Wine Gums. Fruity & savoury in every bite! One scoop weighs approx .265 kg.",
+   "brand": "Huer",
+   "priceLabel": "",
+   "priceNumeric": 1.49,
+   "wholePrice": 1.49,
+   "price": "$1.49/100g",
+   "wasPriceNumeric": 1.79,
+   "wasPrice": "$1.79/100g",
+   "pricePerUnit": "$1.49/100g",
+   "unitOfSize": {
+    "abbreviation": "g",
+    "type": "gram",
+    "label": "Gram",
+    "size": 100.0
+   },
+   "unitOfMeasure": {
+    "abbreviation": "g",
+    "type": "gram",
+    "label": "Gram",
+    "size": 100.0
+   },
+   "unitOfPrice": {
+    "abbreviation": "g",
+    "type": "gram",
+    "label": "Gram",
+    "size": 100.0
+   },
+   "taxDetails": [],
+   "sellBy": "Unit",
+   "hasLoyaltyDiscount": false,
+   "attributes": {},
+   "defaultCategory": [
+    {
+     "categoryId": "7db84dca-36ec-45cd-ae2b-50b556763ba4",
+     "retailerId": "30508",
+     "category": "Gummy Candy & Licorice",
+     "categoryBreadcrumb": "Grocery/Pantry/Candy/Gummy Candy & Licorice"
+    },
+    {
+     "categoryId": "2447d586-9c90-4d91-bc8a-3fe17190799a",
+     "retailerId": "30502",
+     "category": "Loose Bulk",
+     "categoryBreadcrumb": "Grocery/Pantry/Bulk/Bulk Foods/Loose Bulk"
+    }
+   ],
+   "categories": [
+    {
+     "categoryId": "6cb5b6f9-c6e8-43d5-b245-1da5a64b4879",
+     "retailerId": "30372",
+     "category": "Grocery",
+     "categoryBreadcrumb": "Grocery"
+    },
+    {
+     "categoryId": "9d201957-eda7-4540-b62e-e7794a09f89e",
+     "retailerId": "31475",
+     "category": "Pantry",
+     "categoryBreadcrumb": "Grocery/Pantry"
+    },
+    {
+     "categoryId": "e857b5c0-272c-467d-9f00-e1debfd4ab20",
+     "retailerId": "30504",
+     "category": "Candy",
+     "categoryBreadcrumb": "Grocery/Pantry/Candy"
+    },
+    {
+     "categoryId": "7db84dca-36ec-45cd-ae2b-50b556763ba4",
+     "retailerId": "30508",
+     "category": "Gummy Candy & Licorice",
+     "categoryBreadcrumb": "Grocery/Pantry/Candy/Gummy Candy & Licorice"
+    },
+    {
+     "categoryId": "fdceec67-86e8-4f2b-ac83-a325ffa4c5b2",
+     "retailerId": "31287",
+     "category": "Bulk",
+     "categoryBreadcrumb": "Grocery/Pantry/Bulk"
+    },
+    {
+     "categoryId": "edb84f20-87e2-4d7a-be06-17d65f4b66e2",
+     "retailerId": "30501",
+     "category": "Bulk Foods",
+     "categoryBreadcrumb": "Grocery/Pantry/Bulk/Bulk Foods"
+    },
+    {
+     "categoryId": "2447d586-9c90-4d91-bc8a-3fe17190799a",
+     "retailerId": "30502",
+     "category": "Loose Bulk",
+     "categoryBreadcrumb": "Grocery/Pantry/Bulk/Bulk Foods/Loose Bulk"
+    }
+   ],
+   "isFavorite": false,
+   "isPastPurchased": false,
+   "image": {
+    "default": "https://images.cdn.saveonfoods.com/cell/9123.jpg",
+    "cell": "https://images.cdn.saveonfoods.com/cell/9123.jpg",
+    "details": "https://images.cdn.saveonfoods.com/detail/9123.jpg",
+    "zoom": "https://images.cdn.saveonfoods.com/zoom/9123.jpg",
+    "template": "https://images.cdn.saveonfoods.com/{size}/9123.jpg"
+   },
+   "promotionInfo": [],
+   "promotions": [],
+   "pointsBasedPromotions": [],
+   "totalNumberOfPromotions": 0,
+   "weightIncrement": {
+    "abbreviation": "g",
+    "type": "gram",
+    "label": "Gram",
+    "size": 50.0,
+    "maxSize": 1500.0,
+    "minSize": 50.0,
+    "range": [
+     50.0,
+     100.0,
+     150.0,
+     200.0,
+     250.0,
+     300.0,
+     350.0,
+     400.0,
+     450.0,
+     500.0,
+     550.0,
+     600.0,
+     650.0,
+     700.0,
+     750.0,
+     800.0,
+     850.0,
+     900.0,
+     950.0,
+     1000.0,
+     1050.0,
+     1100.0,
+     1150.0,
+     1200.0,
+     1250.0,
+     1300.0,
+     1350.0,
+     1400.0,
+     1450.0,
+     1500.0
+    ]
+   },
+   "available": true,
+   "isValid": true,
+   "selection": [],
+   "wasWholePrice": 1.79,
+   "tprPrice": [
+    {
+     "markdown": 1.49,
+     "label": "",
+     "effectiveFrom": "2026-12-03T07:00:00Z",
+     "effectiveUntil": "2027-01-28T04:59:00Z",
+     "wholePrice": 1.49,
+     "active": true
+    }
+   ],
+   "priceSource": "tpr",
+   "isConfigurable": false
+  },
+  {
+   "productId": "09311471890603",
+   "sku": "09311471890603",
+   "name": "Not Guilty - Pinot Grigio Zero Alcohol Wine",
+   "description": "Our Pinot Grigio has been nabbed for its crisp fruit flavour, but theres nothing to see here except a delicious alcohol-free white wine.",
+   "brand": "Not Guilty",
+   "priceLabel": "",
+   "priceNumeric": 9.99,
+   "wholePrice": 9.99,
+   "price": "$9.99",
+   "wasPriceNumeric": 11.99,
+   "wasPrice": "$11.99",
+   "pricePerUnit": "$1.33/100ml",
+   "unitOfSize": {
+    "abbreviation": "ml",
+    "type": "millilitre",
+    "label": "Millilitre",
+    "size": 750.0
+   },
+   "unitOfMeasure": {
+    "abbreviation": "ml",
+    "type": "millilitre",
+    "label": "Millilitre",
+    "size": 100.0
+   },
+   "unitOfPrice": {
+    "abbreviation": "",
+    "type": "each",
+    "label": "Each",
+    "size": 1.0
+   },
+   "taxDetails": [],
+   "sellBy": "Each",
+   "hasLoyaltyDiscount": false,
+   "attributes": {},
+   "defaultCategory": [
+    {
+     "categoryId": "a44cf66d-28cb-4f7b-84f2-98ae6a71e289",
+     "retailerId": "30474",
+     "category": "Non Alcoholic Wine & Spritzers",
+     "categoryBreadcrumb": "Grocery/Pantry/Beverages/Non Alcoholic Drinks/Non Alcoholic Wine & Spritzers"
+    }
+   ],
+   "categories": [
+    {
+     "categoryId": "6cb5b6f9-c6e8-43d5-b245-1da5a64b4879",
+     "retailerId": "30372",
+     "category": "Grocery",
+     "categoryBreadcrumb": "Grocery"
+    },
+    {
+     "categoryId": "9d201957-eda7-4540-b62e-e7794a09f89e",
+     "retailerId": "31475",
+     "category": "Pantry",
+     "categoryBreadcrumb": "Grocery/Pantry"
+    },
+    {
+     "categoryId": "f812216c-6684-40b7-bf81-c4403639ff49",
+     "retailerId": "30385",
+     "category": "Beverages",
+     "categoryBreadcrumb": "Grocery/Pantry/Beverages"
+    },
+    {
+     "categoryId": "c056fc58-efab-4540-bcc9-0be13f9e4587",
+     "retailerId": "30472",
+     "category": "Non Alcoholic Drinks",
+     "categoryBreadcrumb": "Grocery/Pantry/Beverages/Non Alcoholic Drinks"
+    },
+    {
+     "categoryId": "a44cf66d-28cb-4f7b-84f2-98ae6a71e289",
+     "retailerId": "30474",
+     "category": "Non Alcoholic Wine & Spritzers",
+     "categoryBreadcrumb": "Grocery/Pantry/Beverages/Non Alcoholic Drinks/Non Alcoholic Wine & Spritzers"
+    }
+   ],
+   "isFavorite": false,
+   "isPastPurchased": false,
+   "image": {
+    "default": "https://images.cdn.saveonfoods.com/cell/09311471890603.jpg",
+    "cell": "https://images.cdn.saveonfoods.com/cell/09311471890603.jpg",
+    "details": "https://images.cdn.saveonfoods.com/detail/09311471890603.jpg",
+    "zoom": "https://images.cdn.saveonfoods.com/zoom/09311471890603.jpg",
+    "template": "https://images.cdn.saveonfoods.com/{size}/09311471890603.jpg"
+   },
+   "promotionInfo": [],
+   "promotions": [],
+   "pointsBasedPromotions": [],
+   "totalNumberOfPromotions": 0,
+   "available": true,
+   "isValid": true,
+   "selection": [],
+   "wasWholePrice": 11.99,
+   "tprPrice": [
+    {
+     "markdown": 9.99,
+     "label": "",
+     "effectiveFrom": "2026-12-03T07:00:00Z",
+     "effectiveUntil": "2026-12-17T04:59:00Z",
+     "wholePrice": 9.99,
+     "active": true
+    }
+   ],
+   "priceSource": "tpr",
+   "isConfigurable": false
+  },
+  {
+   "productId": "00063448100084",
+   "sku": "00063448100084",
+   "name": "Loxton - Non Alcoholic Cabernet Sauvignon",
+   "description": "Wines of Australia. De Alcoholized Red Wine.",
+   "brand": "Loxton",
+   "priceLabel": "",
+   "priceNumeric": 8.99,
+   "wholePrice": 8.99,
+   "price": "$8.99",
+   "wasPriceNumeric": 10.99,
+   "wasPrice": "$10.99",
+   "pricePerUnit": "$1.20/100ml",
+   "unitOfSize": {
+    "abbreviation": "ml",
+    "type": "millilitre",
+    "label": "Millilitre",
+    "size": 750.0
+   },
+   "unitOfMeasure": {
+    "abbreviation": "ml",
+    "type": "millilitre",
+    "label": "Millilitre",
+    "size": 100.0
+   },
+   "unitOfPrice": {
+    "abbreviation": "",
+    "type": "each",
+    "label": "Each",
+    "size": 1.0
+   },
+   "taxDetails": [],
+   "sellBy": "Each",
+   "hasLoyaltyDiscount": false,
+   "attributes": {},
+   "defaultCategory": [
+    {
+     "categoryId": "a44cf66d-28cb-4f7b-84f2-98ae6a71e289",
+     "retailerId": "30474",
+     "category": "Non Alcoholic Wine & Spritzers",
+     "categoryBreadcrumb": "Grocery/Pantry/Beverages/Non Alcoholic Drinks/Non Alcoholic Wine & Spritzers"
+    }
+   ],
+   "categories": [
+    {
+     "categoryId": "6cb5b6f9-c6e8-43d5-b245-1da5a64b4879",
+     "retailerId": "30372",
+     "category": "Grocery",
+     "categoryBreadcrumb": "Grocery"
+    },
+    {
+     "categoryId": "9d201957-eda7-4540-b62e-e7794a09f89e",
+     "retailerId": "31475",
+     "category": "Pantry",
+     "categoryBreadcrumb": "Grocery/Pantry"
+    },
+    {
+     "categoryId": "f812216c-6684-40b7-bf81-c4403639ff49",
+     "retailerId": "30385",
+     "category": "Beverages",
+     "categoryBreadcrumb": "Grocery/Pantry/Beverages"
+    },
+    {
+     "categoryId": "c056fc58-efab-4540-bcc9-0be13f9e4587",
+     "retailerId": "30472",
+     "category": "Non Alcoholic Drinks",
+     "categoryBreadcrumb": "Grocery/Pantry/Beverages/Non Alcoholic Drinks"
+    },
+    {
+     "categoryId": "a44cf66d-28cb-4f7b-84f2-98ae6a71e289",
+     "retailerId": "30474",
+     "category": "Non Alcoholic Wine & Spritzers",
+     "categoryBreadcrumb": "Grocery/Pantry/Beverages/Non Alcoholic Drinks/Non Alcoholic Wine & Spritzers"
+    }
+   ],
+   "isFavorite": false,
+   "isPastPurchased": false,
+   "image": {
+    "default": "https://images.cdn.saveonfoods.com/cell/00063448100084.jpg",
+    "cell": "https://images.cdn.saveonfoods.com/cell/00063448100084.jpg",
+    "details": "https://images.cdn.saveonfoods.com/detail/00063448100084.jpg",
+    "zoom": "https://images.cdn.saveonfoods.com/zoom/00063448100084.jpg",
+    "template": "https://images.cdn.saveonfoods.com/{size}/00063448100084.jpg"
+   },
+   "promotionInfo": [],
+   "promotions": [],
+   "pointsBasedPromotions": [],
+   "totalNumberOfPromotions": 0,
+   "available": true,
+   "isValid": true,
+   "selection": [],
+   "wasWholePrice": 10.99,
+   "tprPrice": [
+    {
+     "markdown": 8.99,
+     "label": "",
+     "effectiveFrom": "2026-12-03T07:00:00Z",
+     "effectiveUntil": "2026-12-17T04:59:00Z",
+     "wholePrice": 8.99,
+     "active": true
+    }
+   ],
+   "priceSource": "tpr",
+   "isConfigurable": false
+  },
+  {
+   "productId": "00063448100107",
+   "sku": "00063448100107",
+   "name": "Loxton - De-Alcoholized 0.5% Sauvignon Blanc",
+   "description": "Introducing our exquisite alcohol-free wine, crafted to perfection. Experience the delightful essence of crispness and zest, accompanied by tantalizing hints of green apple and subtle herbaceous notes. This invigorating blend culminates in a refreshingly satisfying finish that will leave your taste buds craving for more. Discover the joy of guilt-free indulgence with our alcohol-free wine, offering all the flavor and finesse without compromising on your healthy lifestyle.Notes: Citrus, Green apple, Herbaceous",
+   "brand": "Loxton",
+   "priceLabel": "",
+   "priceNumeric": 8.99,
+   "wholePrice": 8.99,
+   "price": "$8.99",
+   "wasPriceNumeric": 10.99,
+   "wasPrice": "$10.99",
+   "pricePerUnit": "$1.20/100ml",
+   "unitOfSize": {
+    "abbreviation": "ml",
+    "type": "millilitre",
+    "label": "Millilitre",
+    "size": 750.0
+   },
+   "unitOfMeasure": {
+    "abbreviation": "ml",
+    "type": "millilitre",
+    "label": "Millilitre",
+    "size": 100.0
+   },
+   "unitOfPrice": {
+    "abbreviation": "",
+    "type": "each",
+    "label": "Each",
+    "size": 1.0
+   },
+   "taxDetails": [],
+   "sellBy": "Each",
+   "hasLoyaltyDiscount": false,
+   "attributes": {},
+   "defaultCategory": [
+    {
+     "categoryId": "a44cf66d-28cb-4f7b-84f2-98ae6a71e289",
+     "retailerId": "30474",
+     "category": "Non Alcoholic Wine & Spritzers",
+     "categoryBreadcrumb": "Grocery/Pantry/Beverages/Non Alcoholic Drinks/Non Alcoholic Wine & Spritzers"
+    }
+   ],
+   "categories": [
+    {
+     "categoryId": "6cb5b6f9-c6e8-43d5-b245-1da5a64b4879",
+     "retailerId": "30372",
+     "category": "Grocery",
+     "categoryBreadcrumb": "Grocery"
+    },
+    {
+     "categoryId": "9d201957-eda7-4540-b62e-e7794a09f89e",
+     "retailerId": "31475",
+     "category": "Pantry",
+     "categoryBreadcrumb": "Grocery/Pantry"
+    },
+    {
+     "categoryId": "f812216c-6684-40b7-bf81-c4403639ff49",
+     "retailerId": "30385",
+     "category": "Beverages",
+     "categoryBreadcrumb": "Grocery/Pantry/Beverages"
+    },
+    {
+     "categoryId": "c056fc58-efab-4540-bcc9-0be13f9e4587",
+     "retailerId": "30472",
+     "category": "Non Alcoholic Drinks",
+     "categoryBreadcrumb": "Grocery/Pantry/Beverages/Non Alcoholic Drinks"
+    },
+    {
+     "categoryId": "a44cf66d-28cb-4f7b-84f2-98ae6a71e289",
+     "retailerId": "30474",
+     "category": "Non Alcoholic Wine & Spritzers",
+     "categoryBreadcrumb": "Grocery/Pantry/Beverages/Non Alcoholic Drinks/Non Alcoholic Wine & Spritzers"
+    }
+   ],
+   "isFavorite": false,
+   "isPastPurchased": false,
+   "image": {
+    "default": "https://images.cdn.saveonfoods.com/cell/00063448100107.jpg",
+    "cell": "https://images.cdn.saveonfoods.com/cell/00063448100107.jpg",
+    "details": "https://images.cdn.saveonfoods.com/detail/00063448100107.jpg",
+    "zoom": "https://images.cdn.saveonfoods.com/zoom/00063448100107.jpg",
+    "template": "https://images.cdn.saveonfoods.com/{size}/00063448100107.jpg"
+   },
+   "promotionInfo": [],
+   "promotions": [],
+   "pointsBasedPromotions": [],
+   "totalNumberOfPromotions": 0,
+   "available": true,
+   "isValid": true,
+   "selection": [],
+   "wasWholePrice": 10.99,
+   "tprPrice": [
+    {
+     "markdown": 8.99,
+     "label": "",
+     "effectiveFrom": "2026-12-03T07:00:00Z",
+     "effectiveUntil": "2026-12-17T04:59:00Z",
+     "wholePrice": 8.99,
+     "active": true
+    }
+   ],
+   "priceSource": "tpr",
+   "isConfigurable": false
+  },
+  {
+   "productId": "00063448100046",
+   "sku": "00063448100046",
+   "name": "Loxton - Non Alcohol Wine Sparkling Brut",
+   "description": "LW South Australia Silver - World alcohol free awards 2024 LOXTON Wines of Australia Loxton de-alcoholized wines are made from grapes sourced from premium vineyards in Australia. Using industry-leading methods, we're able to remove 99.5% of the alcohol, but we leave all the flavour for you to enjoy.",
+   "brand": "Loxton",
+   "priceLabel": "",
+   "priceNumeric": 8.99,
+   "wholePrice": 8.99,
+   "price": "$8.99",
+   "wasPriceNumeric": 10.99,
+   "wasPrice": "$10.99",
+   "pricePerUnit": "$1.20/100ml",
+   "unitOfSize": {
+    "abbreviation": "ml",
+    "type": "millilitre",
+    "label": "Millilitre",
+    "size": 750.0
+   },
+   "unitOfMeasure": {
+    "abbreviation": "ml",
+    "type": "millilitre",
+    "label": "Millilitre",
+    "size": 100.0
+   },
+   "unitOfPrice": {
+    "abbreviation": "",
+    "type": "each",
+    "label": "Each",
+    "size": 1.0
+   },
+   "taxDetails": [],
+   "sellBy": "Each",
+   "hasLoyaltyDiscount": false,
+   "attributes": {},
+   "defaultCategory": [
+    {
+     "categoryId": "a44cf66d-28cb-4f7b-84f2-98ae6a71e289",
+     "retailerId": "30474",
+     "category": "Non Alcoholic Wine & Spritzers",
+     "categoryBreadcrumb": "Grocery/Pantry/Beverages/Non Alcoholic Drinks/Non Alcoholic Wine & Spritzers"
+    }
+   ],
+   "categories": [
+    {
+     "categoryId": "6cb5b6f9-c6e8-43d5-b245-1da5a64b4879",
+     "retailerId": "30372",
+     "category": "Grocery",
+     "categoryBreadcrumb": "Grocery"
+    },
+    {
+     "categoryId": "9d201957-eda7-4540-b62e-e7794a09f89e",
+     "retailerId": "31475",
+     "category": "Pantry",
+     "categoryBreadcrumb": "Grocery/Pantry"
+    },
+    {
+     "categoryId": "f812216c-6684-40b7-bf81-c4403639ff49",
+     "retailerId": "30385",
+     "category": "Beverages",
+     "categoryBreadcrumb": "Grocery/Pantry/Beverages"
+    },
+    {
+     "categoryId": "c056fc58-efab-4540-bcc9-0be13f9e4587",
+     "retailerId": "30472",
+     "category": "Non Alcoholic Drinks",
+     "categoryBreadcrumb": "Grocery/Pantry/Beverages/Non Alcoholic Drinks"
+    },
+    {
+     "categoryId": "a44cf66d-28cb-4f7b-84f2-98ae6a71e289",
+     "retailerId": "30474",
+     "category": "Non Alcoholic Wine & Spritzers",
+     "categoryBreadcrumb": "Grocery/Pantry/Beverages/Non Alcoholic Drinks/Non Alcoholic Wine & Spritzers"
+    }
+   ],
+   "isFavorite": false,
+   "isPastPurchased": false,
+   "image": {
+    "default": "https://images.cdn.saveonfoods.com/cell/00063448100046.jpg",
+    "cell": "https://images.cdn.saveonfoods.com/cell/00063448100046.jpg",
+    "details": "https://images.cdn.saveonfoods.com/detail/00063448100046.jpg",
+    "zoom": "https://images.cdn.saveonfoods.com/zoom/00063448100046.jpg",
+    "template": "https://images.cdn.saveonfoods.com/{size}/00063448100046.jpg"
+   },
+   "promotionInfo": [],
+   "promotions": [],
+   "pointsBasedPromotions": [],
+   "totalNumberOfPromotions": 0,
+   "available": true,
+   "isValid": true,
+   "selection": [],
+   "wasWholePrice": 10.99,
+   "tprPrice": [
+    {
+     "markdown": 8.99,
+     "label": "",
+     "effectiveFrom": "2026-12-03T07:00:00Z",
+     "effectiveUntil": "2026-12-17T04:59:00Z",
+     "wholePrice": 8.99,
+     "active": true
+    }
+   ],
+   "priceSource": "tpr",
+   "isConfigurable": false
+  }
+ ]
+}

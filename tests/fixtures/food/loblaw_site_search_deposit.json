@@ -1,0 +1,323 @@
+{
+ "query": "soda",
+ "correctedQuery": "soda",
+ "results": [
+  {
+   "code": "21523222_C12",
+   "name": "Zero Sugar Cherry Cola",
+   "link": "/zero-sugar-cherry-cola/p/21523222_C12",
+   "brand": "Pepsi",
+   "packageSize": "12x355.0 ml",
+   "prices": {
+    "price": {
+     "value": 8.99,
+     "unit": "ea",
+     "quantity": 1,
+     "reasonCode": 4,
+     "type": "REGULAR",
+     "expiryDate": "9999-12-31T00:00"
+    },
+    "wasPrice": null,
+    "comparisonPrices": [
+     {
+      "value": 0.21,
+      "unit": "ml",
+      "quantity": 100,
+      "reasonCode": null,
+      "type": "REGULAR",
+      "expiryDate": null
+     }
+    ],
+    "memberOnlyPrice": null,
+    "memberOnlyComparisonPrices": [],
+    "ehfTotal": null,
+    "deposit": 0.96,
+    "environmentalHandlingFee": null,
+    "taxInfo": "Eco fees apply"
+   },
+   "pricingUnits": {
+    "type": "SOLD_BY_EACH",
+    "unit": "ea",
+    "interval": 1,
+    "minOrderQuantity": 1,
+    "maxOrderQuantity": 24,
+    "weighted": false
+   },
+   "shoppable": true,
+   "upcs": [
+    "06900015994"
+   ],
+   "sponsored": true,
+   "stockStatus": "OK",
+   "promotions": [
+    {
+     "type": "DEAL",
+     "quantity": null,
+     "savings": null,
+     "value": null,
+     "promoCode": "000002882496",
+     "expiryDate": "2026-12-16T00:00:00Z",
+     "title": null,
+     "promoType": null,
+     "pricingMethod": "3",
+     "text": "PC Optimum Points",
+     "reward": "$_FIXED",
+     "callToAction": null
+    }
+   ],
+   "badges": {
+    "dealBadge": {
+     "type": "MULTI",
+     "text": "$8.50 MIN 2",
+     "mopDealText": null,
+     "points": null,
+     "name": "MULTI",
+     "expiryDate": null,
+     "promoType": "ZRP3"
+    },
+    "preparedInCanadaBadge": {
+     "type": "PREPARED_IN_CANADA",
+     "text": "Prepared in Canada",
+     "mopDealText": null,
+     "points": null,
+     "name": "PREPARED_IN_CANADA",
+     "expiryDate": null,
+     "promoType": null
+    }
+   }
+  },
+  {
+   "code": "20311645012_EA",
+   "name": "Low Sodium Club Soda",
+   "link": "/low-sodium-club-soda/p/20311645012_EA",
+   "brand": "President's Choice",
+   "packageSize": "2 l",
+   "prices": {
+    "price": {
+     "value": 1.59,
+     "unit": "ea",
+     "quantity": 1,
+     "reasonCode": 3,
+     "type": "SPECIAL",
+     "expiryDate": "2027-01-06T00:00"
+    },
+    "wasPrice": null,
+    "comparisonPrices": [
+     {
+      "value": 0.08,
+      "unit": "ml",
+      "quantity": 100,
+      "reasonCode": null,
+      "type": "REGULAR",
+      "expiryDate": null
+     }
+    ],
+    "memberOnlyPrice": null,
+    "memberOnlyComparisonPrices": [],
+    "ehfTotal": null,
+    "deposit": 0.08,
+    "environmentalHandlingFee": null,
+    "taxInfo": "Eco fees apply"
+   },
+   "pricingUnits": {
+    "type": "SOLD_BY_EACH",
+    "unit": "ea",
+    "interval": 1,
+    "minOrderQuantity": 1,
+    "maxOrderQuantity": 24,
+    "weighted": false
+   },
+   "shoppable": true,
+   "upcs": [
+    "06038312518"
+   ],
+   "sponsored": false,
+   "stockStatus": "OK",
+   "promotions": [],
+   "badges": {
+    "preparedInCanadaBadge": {
+     "type": "PREPARED_IN_CANADA",
+     "text": "Prepared in Canada",
+     "mopDealText": null,
+     "points": null,
+     "name": "PREPARED_IN_CANADA",
+     "expiryDate": null,
+     "promoType": null
+    }
+   }
+  },
+  {
+   "code": "20322361004_C12",
+   "name": "Diet Cola",
+   "link": "/diet-cola/p/20322361004_C12",
+   "brand": "Pepsi",
+   "packageSize": "12x355.0 ml",
+   "prices": {
+    "price": {
+     "value": 8.99,
+     "unit": "ea",
+     "quantity": 1,
+     "reasonCode": 4,
+     "type": "REGULAR",
+     "expiryDate": "9999-12-31T00:00"
+    },
+    "wasPrice": null,
+    "comparisonPrices": [
+     {
+      "value": 0.21,
+      "unit": "ml",
+      "quantity": 100,
+      "reasonCode": null,
+      "type": "REGULAR",
+      "expiryDate": null
+     }
+    ],
+    "memberOnlyPrice": null,
+    "memberOnlyComparisonPrices": [],
+    "ehfTotal": null,
+    "deposit": 0.96,
+    "environmentalHandlingFee": null,
+    "taxInfo": "Eco fees apply"
+   },
+   "pricingUnits": {
+    "type": "SOLD_BY_EACH",
+    "unit": "ea",
+    "interval": 1,
+    "minOrderQuantity": 1,
+    "maxOrderQuantity": 24,
+    "weighted": false
+   },
+   "shoppable": true,
+   "upcs": [
+    "06900001428"
+   ],
+   "sponsored": true,
+   "stockStatus": "OK",
+   "promotions": [
+    {
+     "type": "DEAL",
+     "quantity": null,
+     "savings": null,
+     "value": null,
+     "promoCode": "000002882496",
+     "expiryDate": "2026-12-16T00:00:00Z",
+     "title": null,
+     "promoType": null,
+     "pricingMethod": "3",
+     "text": "PC Optimum Points",
+     "reward": "$_FIXED",
+     "callToAction": null
+    }
+   ],
+   "badges": {
+    "dealBadge": {
+     "type": "MULTI",
+     "text": "$8.50 MIN 2",
+     "mopDealText": null,
+     "points": null,
+     "name": "MULTI",
+     "expiryDate": null,
+     "promoType": "ZRP3"
+    },
+    "preparedInCanadaBadge": {
+     "type": "PREPARED_IN_CANADA",
+     "text": "Prepared in Canada",
+     "mopDealText": null,
+     "points": null,
+     "name": "PREPARED_IN_CANADA",
+     "expiryDate": null,
+     "promoType": null
+    }
+   }
+  },
+  {
+   "code": "21240995_C12",
+   "name": "Zero Sugar Soft Drink",
+   "link": "/zero-sugar-soft-drink/p/21240995_C12",
+   "brand": "Mountain Dew",
+   "packageSize": "12x355.0 ml",
+   "prices": {
+    "price": {
+     "value": 8.99,
+     "unit": "ea",
+     "quantity": 1,
+     "reasonCode": 4,
+     "type": "REGULAR",
+     "expiryDate": "9999-12-31T00:00"
+    },
+    "wasPrice": null,
+    "comparisonPrices": [
+     {
+      "value": 0.21,
+      "unit": "ml",
+      "quantity": 100,
+      "reasonCode": null,
+      "type": "REGULAR",
+      "expiryDate": null
+     }
+    ],
+    "memberOnlyPrice": null,
+    "memberOnlyComparisonPrices": [],
+    "ehfTotal": null,
+    "deposit": 0.96,
+    "environmentalHandlingFee": null,
+    "taxInfo": "Eco fees apply"
+   },
+   "pricingUnits": {
+    "type": "SOLD_BY_EACH",
+    "unit": "ea",
+    "interval": 1,
+    "minOrderQuantity": 1,
+    "maxOrderQuantity": 24,
+    "weighted": false
+   },
+   "shoppable": true,
+   "upcs": [
+    "06900015860"
+   ],
+   "sponsored": true,
+   "stockStatus": "OK",
+   "promotions": [
+    {
+     "type": "DEAL",
+     "quantity": null,
+     "savings": null,
+     "value": null,
+     "promoCode": "000002882496",
+     "expiryDate": "2026-12-16T00:00:00Z",
+     "title": null,
+     "promoType": null,
+     "pricingMethod": "3",
+     "text": "PC Optimum Points",
+     "reward": "$_FIXED",
+     "callToAction": null
+    }
+   ],
+   "badges": {
+    "dealBadge": {
+     "type": "MULTI",
+     "text": "$8.50 MIN 2",
+     "mopDealText": null,
+     "points": null,
+     "name": "MULTI",
+     "expiryDate": null,
+     "promoType": "ZRP3"
+    },
+    "preparedInCanadaBadge": {
+     "type": "PREPARED_IN_CANADA",
+     "text": "Prepared in Canada",
+     "mopDealText": null,
+     "points": null,
+     "name": "PREPARED_IN_CANADA",
+     "expiryDate": null,
+     "promoType": null
+    }
+   }
+  }
+ ],
+ "pagination": {
+  "pageNumber": 0,
+  "pageSize": 48,
+  "totalResults": 250
+ }
+}

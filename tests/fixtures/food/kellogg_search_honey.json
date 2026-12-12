@@ -1,0 +1,678 @@
+{
+ "meta": {
+  "uuid": "01a25da8-fc08-920a-cf7d-73251adef55e",
+  "errors": []
+ },
+ "response": {
+  "businessId": 4189273,
+  "queryId": "01a25da8-fc17-3532-4fef-6a374b7a7299",
+  "resultsCount": 12,
+  "results": [
+   {
+    "data": {
+     "id": "Product_10273150",
+     "type": "ce_cerealProduct",
+     "c_SEOName": "kashi-organic-cereal-honey-oat",
+     "c_primaryImage": "https://s7d9.scene7.com/is/image/wkkellogg/prod_img-10273150_caen",
+     "name": "Kashi Organic Honey Toasted Oat Cereal",
+     "c_webProductFullName": "Kashi® Organic Honey Toasted Oat Cereal",
+     "c_gTINs": [
+      {
+       "brandName": "Retail",
+       "netWeight": "340 g",
+       "gTIN": "00018627112907",
+       "culledDate": "2024-06-25",
+       "smartLabelComplete": "No",
+       "netContent": "340 g",
+       "targetMarket": [
+        "CA"
+       ],
+       "name": "KASHI ORGANIC CEREAL HONEY OAT 340G"
+      },
+      {
+       "brandName": "KASHI",
+       "netContent": "300 g",
+       "name": "KASHI ORGANIC CEREAL HONEY OAT 300G",
+       "gTIN": "00018627114932",
+       "netWeight": "300 g",
+       "smartLabelComplete": "SmartLabelv2",
+       "targetMarket": [
+        "CA"
+       ]
+      },
+      {
+       "netWeight": "386 g",
+       "brandName": "KASHI",
+       "name": "KASHI ORGANIC CEREAL HONEY OAT 386G",
+       "netContent": "386 g",
+       "smartLabelComplete": "SmartLabelv2",
+       "targetMarket": [
+        "CA"
+       ],
+       "gTIN": "00018627116271"
+      }
+     ],
+     "c_consumerBrandIDs": [
+      "Kashi Cereals",
+      "Kashi®"
+     ],
+     "c_locale": "en_CA",
+     "c_webProductName": "Kashi® Organic Honey Toasted Oat Cereal"
+    }
+   },
+   {
+    "data": {
+     "id": "Product_1649302",
+     "type": "ce_cerealProduct",
+     "c_primaryImage": "https://s7d9.scene7.com/is/image/wkkellogg/prod_img-3987727_00064100147638_a1l1_en-24",
+     "c_webProductFullName": "Kellogg’s® Special K® Oat Crunch Honey Flavour Cereal",
+     "c_consumerBrandIDs": [
+      "Special K®",
+      "Special K"
+     ],
+     "name": "SPECIAL K CEREAL HONEY",
+     "c_locale": "en_CA",
+     "c_webProductName": "Kellogg’s® Special K® Oat Crunch Honey Flavour Cereal"
+    }
+   },
+   {
+    "data": {
+     "id": "Product_6766470",
+     "type": "ce_cerealProduct",
+     "c_webProductName": "Kellogg's Frosted Flakes* Honey Nut flavoured cereal",
+     "c_gTINs": [
+      {
+       "name": "Kellogg's Frosted Flakes Cereal Honey Nut 13.7oz",
+       "culledDate": "2024-06-18",
+       "gTIN": "00038000201707",
+       "netWeight": "13.7 oz",
+       "smartLabelComplete": "No",
+       "targetMarket": [
+        "US"
+       ],
+       "brandName": "Kellogg's"
+      },
+      {
+       "brandName": "KELLOGG",
+       "name": "KELLOGG FROSTED FLAKES HONEY NUT 435G",
+       "culledDate": "2024-06-18",
+       "gTIN": "00064100141384",
+       "netWeight": "435 g",
+       "smartLabelComplete": "SmartLabelv2",
+       "targetMarket": [
+        "CA"
+       ]
+      }
+     ],
+     "name": "Kellogg's Frosted Flakes* Honey Nut flavoured cereal",
+     "c_consumerBrandIDs": [
+      "Kellogg's® Frosted Flakes®",
+      "Frosted Flakes®"
+     ],
+     "c_locale": "en_CA",
+     "c_primaryImage": "https://s7d9.scene7.com/is/image/wkkellogg/prod_img-6815711_prod_img-6815711",
+     "c_webProductFullName": "Kellogg's Frosted Flakes* Honey Nut flavoured cereal"
+    }
+   },
+   {
+    "data": {
+     "id": "Product_3451926",
+     "type": "ce_cerealProduct",
+     "c_webProductName": "Special K* Oats & Honey cereal",
+     "c_SEOName": "special-k-oats-honey-cereal-product",
+     "c_gTINs": [
+      {
+       "gTIN": "00038000282164",
+       "netContent": "39.8 oz",
+       "name": "Kellogg's Special K Cereal Oats & Honey 39.8oz",
+       "smartLabelComplete": "No",
+       "netWeight": "39.8 oz",
+       "targetMarket": [
+        "US"
+       ],
+       "brandName": "Kellogg's"
+      }
+     ],
+     "c_locale": "en_CA",
+     "name": "SPECIAL K CEREAL OATS & HONEY"
+    }
+   },
+   {
+    "data": {
+     "id": "Product_4508532",
+     "type": "ce_cerealProduct",
+     "c_gTINs": [
+      {
+       "brandName": "KASHI",
+       "name": "Kashi Go Cereal Honey Almond Flax Crunch 14oz",
+       "smartLabelComplete": "SmartLabelv2",
+       "targetMarket": [
+        "US"
+       ],
+       "netWeight": "14 oz",
+       "netContent": "14 oz",
+       "gTIN": "00018627703396"
+      },
+      {
+       "brandName": "KASHI",
+       "name": "KASHI GO CEREAL HONEY ALMOND FLAX 400G",
+       "smartLabelComplete": "No",
+       "targetMarket": [
+        "CA"
+       ],
+       "gTIN": "00018627597612",
+       "netContent": "400 g",
+       "netWeight": "400 g"
+      },
+      {
+       "brandName": "KASHI",
+       "name": "Kashi Go Cereal Honey Almond Flax 22.2oz",
+       "smartLabelComplete": "SmartLabelv2",
+       "targetMarket": [
+        "US"
+       ],
+       "gTIN": "00018627112136",
+       "netContent": "22.2 oz",
+       "netWeight": "22.2 oz"
+      },
+      {
+       "brandName": "KASHI",
+       "name": "KASHI GO CEREAL HONEY ALMOND FLAX 501G",
+       "netContent": "501 g",
+       "gTIN": "00018627115878",
+       "netWeight": "501 g",
+       "smartLabelComplete": "SmartLabelv2",
+       "targetMarket": [
+        "CA"
+       ]
+      },
+      {
+       "brandName": "KASHI",
+       "netWeight": "17.7 oz",
+       "gTIN": "00018627115793",
+       "name": "Kashi Go Cereal Honey Almond Flax 17.7oz",
+       "netContent": "17.7 oz",
+       "smartLabelComplete": "SmartLabelv2",
+       "targetMarket": [
+        "US"
+       ]
+      },
+      {
+       "brandName": "KASHI",
+       "netWeight": "800 g",
+       "gTIN": "00018627116455",
+       "name": "KASHI GO CEREAL HONEY ALMOND FLAX 800G",
+       "netContent": "800 g",
+       "targetMarket": [
+        "CA"
+       ]
+      }
+     ],
+     "c_SEOName": "kashi-honey-almond-flax-cereal-product",
+     "c_webProductName": "Kashi® GoActive™ Honey Almond Flax Crunch Granola Cereal",
+     "c_primaryImage": "https://s7d9.scene7.com/is/image/wkkellogg/prod_img-4508532_caen",
+     "c_consumerBrandIDs": [
+      "GOLEAN",
+      "Kashi®",
+      "Kashi",
+      "Kashi GO"
+     ],
+     "c_locale": "en_CA",
+     "name": "KASHI GO CEREAL HONEY ALMOND FLAX"
+    }
+   },
+   {
+    "data": {
+     "id": "Product_4508533",
+     "type": "ce_cerealProduct",
+     "c_primaryImage": "https://s7d9.scene7.com/is/image/wkkellogg/prod_img-4508533_caen",
+     "c_webProductName": "Kashi® GoActive™ Original Cereal",
+     "c_webProductFullName": "Kashi® GoActive™ Original Cereal",
+     "name": "KASHI GO CEREAL ORIGINAL",
+     "c_SEOName": "kashi-goactive-original-cereal-product",
+     "c_consumerBrandIDs": [
+      "Kashi®",
+      "Kashi",
+      "Kashi GO"
+     ],
+     "c_locale": "en_CA",
+     "c_gTINs": [
+      {
+       "culledDate": "2013-09-25",
+       "netContent": "370 g",
+       "netWeight": "370 g",
+       "smartLabelComplete": "No",
+       "targetMarket": [
+        "CA"
+       ],
+       "gTIN": "00018627597667",
+       "brandName": "Retail",
+       "name": "KASHI GO CEREAL 370G"
+      },
+      {
+       "culledDate": "2013-09-25",
+       "netWeight": "13.1 oz",
+       "netContent": "13.1 oz",
+       "smartLabelComplete": "SmartLabelv2",
+       "targetMarket": [
+        "US"
+       ],
+       "brandName": "Kashi",
+       "gTIN": "00018627703211",
+       "name": "Kashi Go Cereal 13.1oz"
+      },
+      {
+       "culledDate": "2023-04-20",
+       "brandName": "KASHI",
+       "smartLabelComplete": "SmartLabelv2",
+       "targetMarket": [
+        "CA"
+       ],
+       "netContent": "275 g",
+       "gTIN": "00018627114833",
+       "name": "KASHI GO CEREAL ORIGINAL 275G",
+       "netWeight": "275 g"
+      },
+      {
+       "brandName": "KASHI",
+       "smartLabelComplete": "No",
+       "gTIN": "00018627115281",
+       "targetMarket": [
+        "US"
+       ],
+       "name": "Kashi Go Cereal Original 9.7oz",
+       "netContent": "9.7 oz",
+       "culledDate": "2023-01-16",
+       "netWeight": "9.7 oz"
+      },
+      {
+       "brandName": "Kashi",
+       "netWeight": "20.5 oz",
+       "gTIN": "00018627113263",
+       "name": "Kashi Go Cereal Original 20.5oz",
+       "smartLabelComplete": "No",
+       "netContent": "20.5 oz",
+       "targetMarket": [
+        "US"
+       ]
+      },
+      {
+       "brandName": "Kashi",
+       "netContent": "1.6 oz",
+       "name": "Kashi Go Cereal Original 1.6oz",
+       "gTIN": "00018627446439",
+       "netWeight": "1.6 oz",
+       "smartLabelComplete": "SmartLabelv2",
+       "targetMarket": [
+        "US"
+       ]
+      },
+      {
+       "netContent": "349 g",
+       "brandName": "KASHI",
+       "name": "KASHI GO CEREAL ORIGINAL 349G",
+       "gTIN": "00018627115939",
+       "netWeight": "349 g",
+       "smartLabelComplete": "SmartLabelv2",
+       "targetMarket": [
+        "CA"
+       ]
+      },
+      {
+       "brandName": "KASHI",
+       "netWeight": "12.301 oz",
+       "gTIN": "00018627115717",
+       "netContent": "12.3 oz",
+       "targetMarket": [
+        "US"
+       ],
+       "name": "Kashi Go Cereal Original 12.3oz"
+      }
+     ]
+    }
+   },
+   {
+    "data": {
+     "id": "Product_4508655",
+     "type": "ce_cerealProduct",
+     "name": "RAISIN BRAN CRUNCH",
+     "c_consumerBrandIDs": [
+      "Kellogg’s Raisin Bran®",
+      "Kellogg's®",
+      "Raisin Bran",
+      "Two Scoops Raisin Bran® Cereal"
+     ],
+     "c_webProductName": "Kellogg's Two Scoops Raisin Bran® Crunch Cereal",
+     "c_primaryImage": "https://s7d9.scene7.com/is/image/wkkellogg/prod_img-4508655_caen",
+     "c_gTINs": [
+      {
+       "brandName": "KELLOGG'S",
+       "culledDate": "2026-01-29",
+       "smartLabelComplete": "No",
+       "targetMarket": [
+        "US"
+       ],
+       "netContent": "11.2 oz",
+       "netWeight": "11.197 oz",
+       "name": "Kellogg's Raisin Bran Crunch 11.2oz",
+       "gTIN": "00038000278006"
+      },
+      {
+       "brandName": "KELLOGG'S",
+       "netWeight": "30.499 oz",
+       "smartLabelComplete": "No",
+       "targetMarket": [
+        "US"
+       ],
+       "gTIN": "00038000270826",
+       "name": "Kellogg's Raisin Bran Crunch 30.5oz",
+       "culledDate": "2024-10-30",
+       "netContent": "30.5 oz"
+      },
+      {
+       "brandName": "KELLOGG'S",
+       "netContent": "15.9 oz",
+       "culledDate": "2024-02-07",
+       "name": "Kellogg's Raisin Bran Crunch 15.9oz",
+       "smartLabelComplete": "No",
+       "netWeight": "15.901 oz",
+       "gTIN": "00038000199738",
+       "targetMarket": [
+        "US"
+       ]
+      },
+      {
+       "brandName": "KELLOGG'S",
+       "netContent": "22.5 oz",
+       "gTIN": "00038000199752",
+       "culledDate": "2022-04-20",
+       "smartLabelComplete": "No",
+       "name": "Kellogg's Raisin Bran Crunch 22.5oz",
+       "netWeight": "22.5 oz",
+       "targetMarket": [
+        "US"
+       ]
+      },
+      {
+       "brandName": "KELLOGG'S",
+       "netWeight": "41.999 oz",
+       "netContent": "42 oz",
+       "name": "Kellogg's Raisin Bran Crunch 42oz",
+       "gTIN": "00038000214080",
+       "smartLabelComplete": "No",
+       "culledDate": "2022-06-16",
+       "targetMarket": [
+        "US"
+       ]
+      },
+      {
+       "brandName": "KELLOGG'S",
+       "gTIN": "00038000214103",
+       "netWeight": "56.607 oz",
+       "name": "Kellogg's Raisin Bran Crunch 56.6oz",
+       "netContent": "56.6 oz",
+       "smartLabelComplete": "No",
+       "targetMarket": [
+        "US"
+       ]
+      },
+      {
+       "brandName": "KELLOGG'S",
+       "netContent": "2.8 oz",
+       "netWeight": "2.8 oz",
+       "gTIN": "00038000116308",
+       "name": "Kellogg's Raisin Bran Crunch 2.8oz",
+       "smartLabelComplete": "No",
+       "targetMarket": [
+        "US"
+       ]
+      },
+      {
+       "brandName": "KELLOGG'S",
+       "gTIN": "00041192103360",
+       "name": "Kellogg's Raisin Bran Crunch 24.5oz",
+       "netWeight": "24.5 oz",
+       "netContent": "24.5 oz",
+       "smartLabelComplete": "SmartLabelv2",
+       "targetMarket": [
+        "US"
+       ]
+      },
+      {
+       "gTIN": "00041192102417",
+       "brandName": "KELLOGG'S",
+       "netWeight": "20.7 oz",
+       "name": "Kellogg's Raisin Bran Crunch 20.7oz",
+       "smartLabelComplete": "SmartLabelv2",
+       "targetMarket": [
+        "US"
+       ],
+       "netContent": "20.7 oz"
+      },
+      {
+       "brandName": "KELLOGG'S",
+       "netWeight": "15.4 oz",
+       "gTIN": "00041192102073",
+       "name": "Kellogg's Raisin Bran Crunch 15.4oz",
+       "netContent": "15.4 oz",
+       "smartLabelComplete": "SmartLabelv2",
+       "targetMarket": [
+        "US"
+       ]
+      },
+      {
+       "brandName": "KELLOGG'S",
+       "netContent": "19.7 oz",
+       "name": "Kellogg's Raisin Bran Crunch 19.7oz",
+       "gTIN": "00041192103797",
+       "smartLabelComplete": "SmartLabelv2",
+       "targetMarket": [
+        "US"
+       ],
+       "netWeight": "19.7 oz"
+      },
+      {
+       "netContent": "436 g",
+       "brandName": "KELLOGG",
+       "gTIN": "00064100148109",
+       "name": "KELLOGG RAISIN BRAN CRUNCH 436G",
+       "netWeight": "436 g",
+       "smartLabelComplete": "SmartLabelv2",
+       "targetMarket": [
+        "CA"
+       ]
+      },
+      {
+       "brandName": "KELLOGG'S",
+       "netWeight": "26.7 oz",
+       "name": "Kellogg's Raisin Bran Raisin Bran Crunch 26.7oz",
+       "smartLabelComplete": "No",
+       "netContent": "26.7 oz",
+       "targetMarket": [
+        "US"
+       ],
+       "gTIN": "00041192104640"
+      },
+      {
+       "netWeight": "36.1 oz",
+       "name": "Kellogg's Raisin Bran Cereal 36.1oz",
+       "smartLabelComplete": "No",
+       "netContent": "36.1 oz",
+       "targetMarket": [
+        "US"
+       ],
+       "brandName": "Kellogg's",
+       "gTIN": "00038000262395"
+      },
+      {
+       "brandName": "KELLOGG'S",
+       "netWeight": "13.8 oz",
+       "name": "Kellogg's Raisin Bran Crunch 13.8oz",
+       "smartLabelComplete": "No",
+       "gTIN": "00041192105210",
+       "targetMarket": [
+        "US"
+       ],
+       "netContent": "13.8 oz"
+      }
+     ],
+     "c_locale": "en_CA",
+     "c_SEOName": "raisin-bran-crunch-product",
+     "c_webProductFullName": "Kellogg's Two Scoops Raisin Bran® Crunch Cereal"
+    }
+   },
+   {
+    "data": {
+     "id": "Product_4508518",
+     "type": "ce_cerealProduct",
+     "c_gTINs": [
+      {
+       "netContent": "370 g",
+       "netWeight": "370 g",
+       "smartLabelComplete": "No",
+       "targetMarket": [
+        "CA"
+       ],
+       "culledDate": "2025-04-01",
+       "gTIN": "00018627597667",
+       "brandName": "Retail",
+       "name": "KASHI GO CEREAL 370G"
+      },
+      {
+       "brandName": "Kashi",
+       "netWeight": "13.1 oz",
+       "gTIN": "00018627703211",
+       "name": "Kashi Go Cereal 13.1oz",
+       "netContent": "13.1 oz",
+       "targetMarket": [
+        "US"
+       ]
+      }
+     ],
+     "c_consumerBrandIDs": [
+      "GOLEAN",
+      "Kashi®",
+      "Kashi",
+      "Kashi GO"
+     ],
+     "c_locale": "en_CA",
+     "c_webProductName": "Kashi® GOLEAN® Original Cereal",
+     "c_primaryImage": "https://s7d9.scene7.com/is/image/wkkellogg/prod_img-4508518_caen",
+     "name": "Kashi® GOLEAN® Original Cereal"
+    }
+   },
+   {
+    "data": {
+     "id": "Product_4508709",
+     "type": "ce_cerealProduct",
+     "c_consumerBrandIDs": [
+      "Special K™",
+      "Kellogg's® Special K®",
+      "Special K"
+     ],
+     "name": "Special K* Low Fat Granola Cereal",
+     "c_webProductName": "Special K* Low Fat Granola Cereal",
+     "c_primaryImage": "https://s7d9.scene7.com/is/image/wkkellogg/prod_img-1155541_prod_img-1155541",
+     "c_webProductFullName": "Special K* Low Fat Granola Cereal",
+     "c_webVisibility": "Hidden",
+     "c_locale": "en_CA",
+     "c_gTINs": [
+      {
+       "brandName": "KELLOGG'S",
+       "netContent": "11.3 oz",
+       "netWeight": "11.301 oz",
+       "name": "Kellogg's Special K Cereal Low Fat Granola 11.3oz",
+       "smartLabelComplete": "SmartLabelv2",
+       "targetMarket": [
+        "US"
+       ],
+       "gTIN": "00038000914881"
+      }
+     ]
+    }
+   },
+   {
+    "data": {
+     "id": "Product_4508472",
+     "type": "ce_cerealProduct",
+     "c_SEOName": "bear-naked-cereal-honey-almond-protein-product",
+     "name": "BEAR NAKED CEREAL GRANOLA HONEY ALMOND PROTEIN",
+     "c_gTINs": [
+      {
+       "culledDate": "2024-04-04",
+       "name": "Bear Naked Cereal Granola Honey Almond Protein 11.2oz",
+       "smartLabelComplete": "SmartLabelv2",
+       "targetMarket": [
+        "US"
+       ],
+       "brandName": "Bear Naked",
+       "gTIN": "00884623100343",
+       "netWeight": "11.2 oz"
+      }
+     ],
+     "c_locale": "en_CA",
+     "c_primaryImage": "https://s7d9.scene7.com/is/image/wkkellogg/prod_img-1393345_prod_img-1393345",
+     "c_consumerBrandIDs": [
+      "Bear Naked®"
+     ]
+    }
+   },
+   {
+    "data": {
+     "id": "Product_2808441",
+     "type": "ce_cerealProduct",
+     "name": "MINI-WHEATS FROSTED GOLDEN HONEY",
+     "c_SEOName": "mini-wheats-frosted-golden-honey",
+     "c_consumerBrandIDs": [
+      "Frosted Mini-Wheats®"
+     ],
+     "c_locale": "en_CA",
+     "c_primaryImage": "https://s7d9.scene7.com/is/image/wkkellogg/prod_img-3330486_00038000281464_c1l1",
+     "c_gTINs": [
+      {
+       "name": "Kellogg's Mini-Wheats Cereal Frosted Golden Honey 22oz",
+       "gTIN": "00038000281389",
+       "netWeight": "22 oz",
+       "smartLabelComplete": "SmartLabelv2",
+       "targetMarket": [
+        "US"
+       ],
+       "brandName": "Kellogg's"
+      },
+      {
+       "brandName": "KELLOGG'S",
+       "netWeight": "14.299 oz",
+       "name": "Kellogg's Mini-wheats Frosted Golden Honey 14.3oz",
+       "smartLabelComplete": "No",
+       "gTIN": "00038000281464",
+       "targetMarket": [
+        "US"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "data": {
+     "id": "Product_4508551",
+     "type": "ce_cerealProduct",
+     "name": "KASHI WHOLE HEALTH RTEC HONEY SUNSHINE",
+     "c_locale": "en_CA",
+     "c_SEOName": "kashi-whole-health-rtec-honey-sunshine-product",
+     "c_gTINs": [
+      {
+       "culledDate": "2025-04-01",
+       "smartLabelComplete": "No",
+       "gTIN": "00018627597551",
+       "netWeight": "299.994 g",
+       "name": "KASHI WHOLE HEALTH RTEC HONEY SUNSHINE 300G",
+       "targetMarket": [
+        "CA"
+       ]
+      }
+     ]
+    }
+   }
+  ]
+ }
+}

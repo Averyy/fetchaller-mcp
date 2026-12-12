@@ -27,6 +27,8 @@ services:
       # No REDDIT_* credentials here on purpose. fetchaller reads Reddit
       # anonymously and has no credential path -- see CLAUDE.md. Wafer owns the
       # session identity, so there is no user agent to pin here either.
+      - SHOPPING_COUNTRY=${SHOPPING_COUNTRY:-}
+      - SHOPPING_CURRENCY=${SHOPPING_CURRENCY:-}
       - MOUSER_API_KEY=${MOUSER_API_KEY:-}
       - DIGIKEY_CLIENT_ID=${DIGIKEY_CLIENT_ID:-}
       - DIGIKEY_CLIENT_SECRET=${DIGIKEY_CLIENT_SECRET:-}

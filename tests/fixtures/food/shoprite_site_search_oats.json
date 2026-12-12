@@ -1,0 +1,97 @@
+{
+ "count": 30,
+ "total": 236,
+ "items": [
+  {
+   "available": true,
+   "brand": "Mooala",
+   "description": "Mooala Organic Simple Oat Milk, 32 fl oz",
+   "name": "Mooala Organic Simple Oat Milk, 32 fl oz",
+   "pointsBasedPromotions": [],
+   "price": "$5.49",
+   "pricePerUnit": "$0.17/fl oz",
+   "priceSource": "regular",
+   "productId": "00850038717308",
+   "promotions": [],
+   "sellBy": "Each",
+   "sku": "00850038717308",
+   "tprPrice": [],
+   "unitOfPrice": {
+    "abbreviation": "",
+    "type": "each",
+    "label": "Each",
+    "size": 1.0
+   },
+   "unitOfSize": {
+    "abbreviation": "fl oz",
+    "type": "fluidOunceUS",
+    "label": "Fluid Ounce",
+    "size": 32.0
+   }
+  },
+  {
+   "available": true,
+   "brand": "Quaker",
+   "description": "Quaker Whole Grain Oats Quick 1-Minute Oats 18 Oz",
+   "name": "Quaker Whole Grain Oats Quick 1-Minute Oats 18 Oz",
+   "pointsBasedPromotions": [],
+   "price": "$2.49",
+   "pricePerUnit": "$0.14/oz",
+   "priceSource": "tpr",
+   "productId": "00030000011805",
+   "promotions": [],
+   "sellBy": "Each",
+   "sku": "00030000011805",
+   "tprPrice": [
+    {
+     "markdown": 2.49,
+     "label": "On Sale! Limit 4",
+     "effectiveFrom": "2026-12-06T05:00:00Z",
+     "effectiveUntil": "2026-12-13T00:00:00Z",
+     "wholePrice": 2.49,
+     "active": true
+    }
+   ],
+   "unitOfPrice": {
+    "abbreviation": "",
+    "type": "each",
+    "label": "Each",
+    "size": 1.0
+   },
+   "unitOfSize": {
+    "abbreviation": "oz",
+    "type": "ounce",
+    "label": "Ounce",
+    "size": 18.0
+   },
+   "wasPrice": "$3.59"
+  },
+  {
+   "available": true,
+   "brand": "Califia Farms",
+   "description": "Califia Farms Barista Oatmilk, 48 fl oz",
+   "name": "Califia Farms Barista Oatmilk, 48 fl oz",
+   "pointsBasedPromotions": [],
+   "price": "$6.49",
+   "pricePerUnit": "$0.14/fl oz",
+   "priceSource": "regular",
+   "productId": "00813636024292",
+   "promotions": [],
+   "sellBy": "Each",
+   "sku": "00813636024292",
+   "tprPrice": [],
+   "unitOfPrice": {
+    "abbreviation": "",
+    "type": "each",
+    "label": "Each",
+    "size": 1.0
+   },
+   "unitOfSize": {
+    "abbreviation": "fl oz",
+    "type": "fluidOunceUS",
+    "label": "Fluid Ounce",
+    "size": 48.0
+   }
+  }
+ ]
+}

@@ -7,7 +7,6 @@ import ipaddress
 import os
 import socket
 import threading
-import time
 from contextlib import contextmanager
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from unittest.mock import patch
@@ -15,7 +14,7 @@ from unittest.mock import patch
 import pytest
 
 from fetchaller.security import browser_proxy as browser_proxy_module
-from fetchaller.security.browser_proxy import BrowserEgressProxy, BrowserProxyError
+from fetchaller.security.browser_proxy import BrowserEgressProxy
 from fetchaller.security.ssrf import (
     BLOCK_PRIVATE,
     BLOCK_UNRESOLVED,
@@ -133,6 +132,18 @@ def test_proxy_lifecycle_and_preflight():
 
 def test_connection_limit_rejects_excess_and_recovers_capacity():
     with BrowserEgressProxy(max_connections=1) as proxy:
+        # The first client's handler releases its slot on the proxy's own thread;
+        # this event says it has, so nothing below polls or sleeps.
+        handler_done = threading.Event()
+        handle_client = proxy._handle_client
+
+        def tracked(client, address):
+            try:
+                handle_client(client, address)
+            finally:
+                handler_done.set()
+
+        proxy._handle_client = tracked
         first = _connect_proxy(proxy)
         try:
             port = int(proxy.url.rsplit(":", 1)[1])
@@ -150,15 +161,8 @@ def test_connection_limit_rejects_excess_and_recovers_capacity():
         finally:
             first.close()
 
-        deadline = time.monotonic() + 2
-        while True:
-            try:
-                proxy.preflight()
-                break
-            except BrowserProxyError:
-                if time.monotonic() >= deadline:
-                    raise
-                time.sleep(0.01)
+        assert handler_done.wait(timeout=5)
+        proxy.preflight()  # capacity came back: the probe gets the freed slot
 
 
 @pytest.mark.parametrize(

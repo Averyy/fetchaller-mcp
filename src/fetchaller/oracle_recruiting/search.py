@@ -8,6 +8,7 @@ import re
 from markdownify import markdownify
 
 from ..jobfilter import (
+    bounded,
     broadened_query,
     country_alpha3,
     counts_line,
@@ -35,7 +36,8 @@ def _clean(value, limit: int = 400) -> str:
         parts = [_clean(v, limit) for v in value]
         return " · ".join(p for p in parts if p)
     text = " ".join(str(value or "").split())
-    return text[:limit].translate(_MARKDOWN_ESCAPE)
+    kept, marker = bounded(text, limit)
+    return kept.translate(_MARKDOWN_ESCAPE) + marker
 
 
 def _html(value: str) -> str:

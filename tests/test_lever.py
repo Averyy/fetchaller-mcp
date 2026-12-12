@@ -1,4 +1,13 @@
-"""Unit tests for Lever content module."""
+"""Unit tests for Lever content module.
+
+The site answers are real captures from 2026-12-10 in ``tests/fixtures/lever/``:
+Included Health's posting from ``api.lever.co/v0/postings/...?mode=json`` and
+its ``/apply`` page (its two inline ``<style>`` blocks, 700 KB of fonts,
+trimmed).
+"""
+
+import json
+from pathlib import Path
 
 from fetchaller.content.lever import (
     extract_lever_params,
@@ -6,6 +15,17 @@ from fetchaller.content.lever import (
     parse_lever_apply_form,
     render_lever_job,
 )
+
+FIXTURES = Path(__file__).parent / "fixtures" / "lever"
+POSTING_URL = "https://jobs.lever.co/includedhealth/9b76562f-8355-4d20-8e15-48feefe1ce93"
+EEO = (
+    "U.S. Equal Employment Opportunity information "
+    "(Completion is voluntary and will not subject you to adverse treatment)"
+)
+
+
+def _form() -> list[dict]:
+    return parse_lever_apply_form((FIXTURES / "includedhealth_apply.html").read_text())
 
 
 class TestIsLeverUrl:
@@ -30,152 +50,55 @@ class TestIsLeverUrl:
 
 class TestParseLeverApplyForm:
     def test_sections_preserved(self):
-        html = """
-        <html><body>
-          <section class="section application-form">
-            <ul>
-              <li class="application-question resume">
-                <label>
-                  <div class="application-label">Resume/CV<span class="required">✱</span></div>
-                  <div class="application-field"><input type="file" name="resume"/></div>
-                </label>
-              </li>
-              <li class="application-question custom-question">
-                <label>
-                  <div class="application-label full-width multiple-choice">Sponsorship?<span class="required">✱</span></div>
-                  <div class="application-answer-alternative">Yes</div>
-                  <div class="application-answer-alternative">No</div>
-                </label>
-              </li>
-            </ul>
-          </section>
-          <section class="section eeo-section application-form">
-            <ul>
-              <li class="application-question">
-                <label>
-                  <div class="application-label full-width dropdown">Gender</div>
-                  <select>
-                    <option value="">Select ...</option>
-                    <option>Male</option>
-                    <option>Female</option>
-                  </select>
-                </label>
-              </li>
-            </ul>
-          </section>
-        </body></html>
-        """
-        sections = parse_lever_apply_form(html)
-        # Main section + EEO section
-        assert len(sections) == 2
-        titles = [s["title"] for s in sections]
-        assert "eeo" in titles  # Lever's own class suffix preserved
-        main = [s for s in sections if s["title"] != "eeo"][0]
-        labels = {q["label"] for q in main["questions"]}
-        assert "Resume/CV" in labels
-        assert "Sponsorship?" in labels
-        sponsor = [q for q in main["questions"] if q["label"] == "Sponsorship?"][0]
-        assert sponsor["options"] == ["Yes", "No"]
-        eeo = [s for s in sections if s["title"] == "eeo"][0]
-        gender = eeo["questions"][0]
-        assert gender["label"] == "Gender"
-        assert "Male" in gender["options"] and "Female" in gender["options"]
-
-    def test_required_detected_via_field_class(self):
-        # Regression: required marked ONLY by the .application-field.required-field
-        # class (no <span class="required">). A double " ".join used to char-explode
-        # the class string, so this path always read as optional.
-        html = """
-        <html><body>
-          <section class="section application-form">
-            <ul>
-              <li class="application-question">
-                <label>
-                  <div class="application-label">Full name</div>
-                  <div class="application-field required-field"><input type="text" name="name"/></div>
-                </label>
-              </li>
-              <li class="application-question">
-                <label>
-                  <div class="application-label">LinkedIn</div>
-                  <div class="application-field"><input type="text" name="urls[LinkedIn]"/></div>
-                </label>
-              </li>
-            </ul>
-          </section>
-        </body></html>
-        """
-        sections = parse_lever_apply_form(html)
-        questions = {q["label"]: q for q in sections[0]["questions"]}
-        assert questions["Full name"]["required"] is True
-        assert questions["LinkedIn"]["required"] is False
+        sections = _form()
+        assert [s["title"] for s in sections] == [
+            "Submit your application",
+            "Links",
+            "Zip Code",
+            "Work Authorization Questions",
+            "Legal Disclosure and Confidentiality Confirmation",
+            "SMS/Text Messaging Consent",
+            EEO,
+        ]
+        main = {q["label"]: q for q in sections[0]["questions"]}
+        assert main["Resume/CV"]["field_types"] == ["resume", "input[file]"]
+        assert main["Resume/CV"]["required"] is True
+        assert main["Current location"]["required"] is False
+        work = sections[3]["questions"]
+        assert work[1]["label"].startswith("Will you now or in the future require sponsorship")
+        assert work[1]["options"] == ["Yes", "No"]
+        assert work[1]["required"] is True
+        eeo = {q["label"]: q for q in sections[-1]["questions"]}
+        assert eeo["Gender"]["field_types"] == ["select"]
+        assert eeo["Gender"]["options"] == ["Male", "Female", "Decline to self-identify"]
+        assert eeo["Gender"]["required"] is False
 
 
 class TestRenderLeverJob:
     def test_preserves_raw_fields_and_lists(self):
-        data = {
-            "posting": {
-                "text": "Staff Product Designer",
-                "hostedUrl": "https://jobs.lever.co/acme/abc-123/",
-                "categories": {
-                    "commitment": "Full-Time",
-                    "department": "Product & Design",
-                    "team": "Design",
-                    "location": "Remote",
-                    "allLocations": ["Remote", "San Francisco"],
-                },
-                "workplaceType": "remote",
-                "country": "US",
-                "createdAt": "1774635948824",
-                "description": "<p>Lead design.</p>",
-                "descriptionBody": "<p>Lead design.</p>",
-                "descriptionBodyPlain": "Lead design.",
-                "opening": "",
-                "lists": [
-                    {"text": "Responsibilities:", "content": "<li>Design</li><li>Ship</li>"},
-                ],
-                "additional": "<p>Salary: $150k-$250k</p>",
-                "applyUrl": "https://jobs.lever.co/acme/abc-123/apply",
-            },
-            "form": [
-                {
-                    "title": "",
-                    "questions": [
-                        {"label": "Resume/CV", "field_types": ["input[file]"],
-                         "required": True, "options": [], "description": ""},
-                        {"label": "Sponsorship?", "field_types": ["multiple-choice"],
-                         "required": True, "options": ["Yes", "No"], "description": ""},
-                    ],
-                },
-                {
-                    "title": "eeo",
-                    "questions": [
-                        {"label": "Gender", "field_types": ["dropdown", "select"],
-                         "required": False, "options": ["Male", "Female"], "description": ""},
-                    ],
-                },
-            ],
-        }
-        md = render_lever_job(data, source_url="https://jobs.lever.co/acme/abc-123")
+        posting = json.loads((FIXTURES / "includedhealth_posting.json").read_text())
+        md = render_lever_job({"posting": posting, "form": _form()}, source_url=POSTING_URL)
         # Title (no company in source — just title).
-        assert md.startswith("# Staff Product Designer")
+        assert md.startswith("# Analyst, Client Analytics")
         # Raw field names preserved.
         assert "**workplaceType**: remote" in md  # NOT normalized to "Remote"
         assert "**country**: US" in md
-        # Categories rendered raw as dict JSON or with name joiner.
+        assert '"commitment": "Full-Time"' in md
         # Description
-        assert "Lead design." in md
-        # Raw list title preserved as-is.
-        assert "Responsibilities:" in md
-        assert "Design" in md and "Ship" in md
+        assert "The Insight Enablement & Scale team helps Client Analytics" in md
+        # Raw list titles preserved as-is, with their items.
+        assert "### What you’ll do" in md
+        assert "- Build and improve automated client reporting workflows using SQL and Python." in md
         # Additional content
-        assert "$150k-$250k" in md
-        # Form sections with raw titles.
-        assert "### eeo" in md  # Lever's class-derived section name
+        assert "The base salary range for this full-time position $74,810-$140,000" in md
+        # Form sections with their own titles.
+        assert "### Work Authorization Questions" in md
+        assert f"### {EEO}" in md
         # Every question present with its raw field-type labels.
-        assert "**Resume/CV**" in md and "input[file]" in md
-        assert "**Sponsorship?**" in md and "multiple-choice" in md
+        assert "- **Resume/CV** (resume, input[file], required)" in md
+        assert "(multiple-choice, input[radio], required)" in md
         assert "Options: Yes, No" in md
-        assert "**Gender**" in md and "Options: Male, Female" in md
+        assert "- **Gender** (select, optional)" in md
+        assert "Options: Male, Female, Decline to self-identify" in md
         # Source URL
-        assert "**sourceUrl**: https://jobs.lever.co/acme/abc-123" in md
+        assert f"**sourceUrl**: {POSTING_URL}" in md

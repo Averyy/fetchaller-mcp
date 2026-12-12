@@ -31,6 +31,9 @@ SELECTORS_LIST = [
     "#coordinates",
     ".noprint",
     ".reflist",
+    # The Parsoid read view (en.wikipedia.org by 2026-12) wraps reference and note lists in this alone,
+    # with no .reflist, and every citation ran on at the end of the article.
+    ".mw-references-wrap",
     ".mw-jump-link",
     "#toc",
     ".mw-indicators",

@@ -1,0 +1,106 @@
+{
+ "categoryId": "28148",
+ "categoryDisplayName": "Cookies, Muffins & Desserts",
+ "layout": {
+  "typeId": "productListingPageLayout",
+  "sections": {
+   "productListingSection": {
+    "components": [
+     {
+      "componentId": "productListingComponent",
+      "data": {
+       "productGrid": {
+        "pagination": {
+         "pageNumber": 1,
+         "pageSize": 48,
+         "hasMore": true,
+         "totalResults": 172
+        },
+        "productTiles": [
+         {
+          "productId": "21283357_EA",
+          "title": "Banana Chocolate Chunk Muffins",
+          "link": "/banana-chocolate-chunk-muffins/p/21283357_EA",
+          "brand": "Farmer's Market",
+          "pricing": {
+           "price": "7.50",
+           "wasPrice": null,
+           "displayPrice": "$7.50 Non-Members",
+           "memberOnlyPrice": "4.49",
+           "mopDisplayPrice": "$4.49 Member Price",
+           "ehfTotal": null,
+           "environmentalHandlingFee": null,
+           "taxInfo": ""
+          },
+          "packageSizing": "600 g, $1.25/100g",
+          "inventoryIndicator": null,
+          "deal": null,
+          "productBadge": {
+           "badgeId": "PREPARED_IN_CANADA",
+           "badgeClass": "badge11",
+           "text": "Prepared in Canada",
+           "icon": {
+            "url": "https://dis-prod.assetful.loblaw.ca/content/dam/loblaw-companies-limited/creative-assets/pc-optimum/global-list/maple-leaf-red.png",
+            "altText": "",
+            "placement": "LEFT"
+           }
+          },
+          "mopDeal": {
+           "type": "LIMIT",
+           "text": "Limit 99, after limit $7.50",
+           "points": 0,
+           "name": "LIMIT",
+           "expiryDate": "2027-12-31T23:59:59Z",
+           "dealPrice": 4.49
+          },
+          "pcoDeal": "PC Optimum Offer",
+          "isSponsored": false
+         },
+         {
+          "productId": "21283356_EA",
+          "title": "Blueberry Muffins",
+          "link": "/blueberry-muffins/p/21283356_EA",
+          "brand": "Farmer's Market",
+          "pricing": {
+           "price": "7.50",
+           "wasPrice": null,
+           "displayPrice": "$7.50 Non-Members",
+           "memberOnlyPrice": "4.49",
+           "mopDisplayPrice": "$4.49 Member Price",
+           "ehfTotal": null,
+           "environmentalHandlingFee": null,
+           "taxInfo": ""
+          },
+          "packageSizing": "570 g, $1.32/100g",
+          "inventoryIndicator": null,
+          "deal": null,
+          "productBadge": {
+           "badgeId": "PREPARED_IN_CANADA",
+           "badgeClass": "badge11",
+           "text": "Prepared in Canada",
+           "icon": {
+            "url": "https://dis-prod.assetful.loblaw.ca/content/dam/loblaw-companies-limited/creative-assets/pc-optimum/global-list/maple-leaf-red.png",
+            "altText": "",
+            "placement": "LEFT"
+           }
+          },
+          "mopDeal": {
+           "type": "LIMIT",
+           "text": "Limit 99, after limit $7.50",
+           "points": 0,
+           "name": "LIMIT",
+           "expiryDate": "2027-12-31T23:59:59Z",
+           "dealPrice": 4.49
+          },
+          "pcoDeal": "PC Optimum Offer",
+          "isSponsored": false
+         }
+        ]
+       }
+      }
+     }
+    ]
+   }
+  }
+ }
+}

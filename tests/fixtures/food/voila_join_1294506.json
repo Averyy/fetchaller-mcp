@@ -1,0 +1,15 @@
+{
+ "results": [
+  {
+   "hits": [],
+   "nbHits": 0,
+   "hitsPerPage": 3,
+   "index": "dxp_product_en",
+   "page": 0,
+   "nbPages": 0,
+   "query": "",
+   "params": "hitsPerPage=3&page=0&analytics=false&clickAnalytics=false&filters=articleNumber%3A1294506&attributesToHighlight=%5B%5D",
+   "exhaustiveNbHits": true
+  }
+ ]
+}

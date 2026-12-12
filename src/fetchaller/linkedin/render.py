@@ -2,20 +2,28 @@
 
 from __future__ import annotations
 
-from ..jobfilter import counts_line
+from ..jobfilter import bounded, counts_line
 from .parse import _MARKDOWN_ESCAPE, JobCard, JobDetail
 
 _DESCRIPTION_BUDGET_RATIO = 0.75
 
 
 def _truncate(text: str, limit: int) -> str:
+    """``text`` within ``limit`` characters, cut on a word and saying how much
+    was left out (marker included in the budget)."""
     # A non-positive budget means "no room", not "no limit" — returning the
     # whole string there is how a bound becomes a no-op.
     if limit <= 0:
         return ""
-    if len(text) <= limit:
-        return text
-    return text[: max(0, limit - 1)].rstrip() + "…"
+    room = limit
+    while True:
+        kept, marker = bounded(text, room)
+        over = len(kept) + len(marker) - limit
+        if over <= 0 or not kept:
+            # A budget too small for the marker still gets the marker: saying
+            # the text was cut beats an empty or mid-word answer.
+            return (kept + marker) if kept else marker.lstrip()
+        room = max(0, room - over)
 
 
 def render_search_results(
@@ -47,9 +55,9 @@ def render_search_results(
     lines = [f"# LinkedIn jobs{': ' + scope if scope else ''}", ""]
     offset_note = f", from result {start + 1}" if start else ""
     if location_filtered or examined or truncated_by_limit:
-        # LinkedIn's location filter is a radius, not a city match: a
-        # St. Catharines search returned 15 postings, every one of them in the
-        # GTA, under a flat "15 jobs" heading with no caveat. Every sibling
+        # LinkedIn's location filter is a radius, not a city match: a search
+        # for a smaller Ontario city returned 15 postings, every one of them in
+        # the GTA, under a flat "15 jobs" heading with no caveat. Every sibling
         # client re-checks and reports; this one did not.
         lines.extend(
             counts_line(
@@ -125,12 +133,16 @@ def render_job_detail(detail: JobDetail, *, max_tokens: int = 25_000) -> str:
         lines.extend(["", "## Details", ""])
         for key, value in detail.criteria.items():
             lines.append(f"- **{key}:** {value}")
+        if detail.criteria_more:
+            lines.append(f"- +{detail.criteria_more} more")
 
     total_chars = max_tokens * 4
     if detail.description:
         lines.extend(["", "## Description", ""])
         used = len("\n".join(lines))
-        budget = max(0, int(total_chars * _DESCRIPTION_BUDGET_RATIO) - used)
+        # At least 1: with no room left the description is still named as cut,
+        # never left as an empty section.
+        budget = max(1, int(total_chars * _DESCRIPTION_BUDGET_RATIO) - used)
         lines.append(_truncate(detail.description, budget))
 
     lines.extend(

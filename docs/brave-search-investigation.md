@@ -48,7 +48,7 @@ Docs search does not use it or the ordinary Google SearchGuard route.
 
 Independent verification completed on 2026-10-25 (EDT). Wafer's accepted-reload
 stall and fast spare-token classification race are resolved in this candidate.
-Release approval is written in `../wafer/todo-brave-search.md`. No wafer
+Release approval is recorded with the wafer issue that tracked it. No wafer
 implementation files were changed during verification. Fetchaller now requires
 wafer 0.7.9, and its lockfile uses the published PyPI artifact. All 49 installed
 Python/JavaScript files match the independently approved source bytes.
@@ -160,8 +160,8 @@ its earlier spare recovery was still mislabelled. The race was intermittent.
 `wait_for_brave` retains accepted-new-PoW evidence but starts with no observed
 gate and examines only the latest network document. A fast spare-token reload
 can finish before the first DOM poll, losing the earlier gate evidence.
-The follow-up was documented in `../wafer/todo-brave-search.md`, then resolved
-by `d01c811`; that document now records release approval. No wafer code was
+The follow-up was tracked as a wafer issue, then resolved
+by `d01c811`; that issue now records release approval. No wafer code was
 changed during verification. Its previous reload-stall handoff was incorporated into wafer's
 `docs/ref-brave.md` and removed by `8e9844b`. A recovered flag alone never proves
 fresh PoW or cookie persistence.
@@ -205,7 +205,7 @@ budget or fetchaller egress proxy. The exact DOM-read sub-call and its dependenc
 on queued route flushing remain for wafer to investigate. The detailed no-proxy
 trace is `/tmp/brave-recovery-direct.out`; run the same harness with `--direct`.
 
-The original detailed handoff was `../wafer/todo-brave-search.md` (incorporated
+The original detailed handoff was a wafer issue (incorporated
 into wafer's `docs/ref-brave.md` by `8e9844b`). Historical evidence:
 `/tmp/fetchaller-brave-soak-1.out`, `/tmp/brave-recovery-diagnostic.out`, and the
 observation harness `/tmp/diagnose_brave_recovery.py`. No wafer code was edited.
@@ -298,8 +298,7 @@ provider budget. Those integration gaps are now fixed while preserving the
 Google Docs provider's browser-free path and the shared Brave pacing gate.
 
 At Avery's request, no wafer code was changed. The original implementation and
-verification handoff was written in the sibling checkout at
-`/Users/avery/Code/wafer/todo-brave-search.md` and later incorporated into wafer's
+verification handoff was tracked as a wafer issue and later incorporated into wafer's
 `docs/ref-brave.md`. It included exact capture paths,
 the site's own script URLs and protocol, anonymous-state reuse concerns,
 deadline/pacing requirements, and live acceptance tests. No live search probes

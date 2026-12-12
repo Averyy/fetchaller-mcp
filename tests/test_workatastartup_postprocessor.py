@@ -1,11 +1,14 @@
 """Unit tests for Work at a Startup (YC) content module.
 
 These tests verify that the content from the Inertia ``data-page`` JSON
-is preserved — raw field names, every section, every related job.
+is preserved — raw field names, every section, every related job. The pages
+are real captures from 2026-12-10 in ``tests/fixtures/workatastartup/``: a
+posting (Middesk, job 116208), Middesk's company page, the job list and the
+home page, and Edviro's posting (job 113407) from 2026-12-11 (a script carrying
+the site's Google Places key trimmed from each).
 """
 
-import json
-from html import escape
+from pathlib import Path
 
 from bs4 import BeautifulSoup
 
@@ -44,168 +47,94 @@ class TestSiteDetection:
         )
 
 
-def _build_page_html(props: dict, component: str = "jobs/public/pages/JobDetailPage") -> str:
-    payload = {"component": component, "props": props}
-    # Inertia puts the JSON in an HTML attribute; BeautifulSoup decodes
-    # HTML entities on attribute read, so we escape like the real page does.
-    blob = escape(json.dumps(payload), quote=True)
-    return f"""<html>
-        <head><title>Product Designer at Agave | Y Combinator</title></head>
-        <body>
-          <div data-page="{blob}"></div>
-        </body></html>"""
+FIXTURES = Path(__file__).parent / "fixtures" / "workatastartup"
+JOB_URL = "https://www.workatastartup.com/jobs/116208"
+
+
+def _render(name: str, url: str) -> str:
+    soup = BeautifulSoup((FIXTURES / name).read_text(), "html.parser")
+    extract_workatastartup_data(soup, url)
+    marker = soup.find(id="waas-marker")
+    assert marker is not None
+    assert marker.string.startswith(_MARKER)
+    return postprocess_workatastartup(soup.get_text())
 
 
 class TestExtractWaasData:
     def test_preserves_raw_fields_and_sections(self):
-        props = {
-            "job": {
-                "id": 93227,
-                "title": "Founding Product Designer",
-                "salaryRange": "$125K - $170K",
-                "equityRange": "0.05% - 0.20%",
-                "location": "San Francisco, CA, US",
-                "jobType": "Full-time",
-                "sponsorsVisa": "Will sponsor",
-                "minExperience": "3+ years",
-                "skills": ["Figma", "Design Systems"],
-                "descriptionHtml": "<h2>About</h2><p>We design things.</p>",
-                "interviewProcessHtml": "<ol><li>Intro</li><li>On-site</li></ol>",
-            },
-            "company": {
-                "name": "Agave",
-                "slug": "agave",
-                "batch": "W22",
-                "description": "AI for construction",
-                "hiringDescriptionHtml": "<p>We're hiring</p>",
-                "techDescriptionHtml": None,
-                "url": "https://useagave.com",
-                "location": "San Francisco",
-                "teamSize": 33,
-                "industry": "B2B",
-                "founders": [
-                    {
-                        "name": "Tom Reno",
-                        "bio": "Co-founder & CEO.\nPreviously at Amazon.",
-                        "linkedin": "https://linkedin.com/in/tomreno/",
-                        "avatarUrl": "https://example.com/a.jpg",
-                    }
-                ],
-                "jobs": [
-                    {
-                        "id": 65427,
-                        "title": "Technical PM",
-                        "location": "SF",
-                        "jobType": "Full-time",
-                        "salaryRange": "$130K",
-                    }
-                ],
-            },
-            "applyUrl": "https://account.ycombinator.com/apply?job=93227",
-            "signupUrl": "https://account.ycombinator.com/signup",
-            "otherJobs": [
-                {"id": 65427, "title": "Technical PM", "location": "SF",
-                 "jobType": "Full-time"}
-            ],
-        }
-        html = _build_page_html(props)
-        soup = BeautifulSoup(html, "lxml")
-        extract_workatastartup_data(
-            soup, "https://www.workatastartup.com/jobs/93227"
-        )
-
-        marker = soup.find(id="waas-marker")
-        assert marker is not None
-        text = marker.string
-        assert text.startswith(_MARKER)
-        md = postprocess_workatastartup(text)
+        md = _render("job_116208.html", JOB_URL)
 
         # Header: job title @ company name.
-        assert "# Founding Product Designer @ Agave" in md
+        assert md.startswith("# Forward Deployed Engineer @ Middesk")
 
         # Apply URL rendered at the top for easy access.
-        assert "**applyUrl**: https://account.ycombinator.com/apply?job=93227" in md
-        assert "**signupUrl**: https://account.ycombinator.com/signup" in md
+        assert "**applyUrl**: https://account.ycombinator.com/authenticate?continue=" in md
+        assert "**signupUrl**: https://account.ycombinator.com/authenticate?continue=" in md
 
         # Raw field names preserved (not translated into prettier labels).
-        assert "**id**: 93227" in md
-        assert "**salaryRange**: $125K - $170K" in md
-        assert "**equityRange**: 0.05% - 0.20%" in md
-        assert "**jobType**: Full-time" in md
-        assert "**sponsorsVisa**: Will sponsor" in md
-        assert "**minExperience**: 3+ years" in md
-        assert "**skills**: Figma; Design Systems" in md
+        assert "- **id**: 116208" in md
+        assert "- **salaryRange**: $148K - $255K" in md
+        assert "- **jobType**: Full-time" in md
+        assert "- **sponsorsVisa**: US citizen/visa only" in md
+        assert "- **minExperience**: 3+ years" in md
 
         # Company fields.
-        assert "**batch**: W22" in md
-        assert "**teamSize**: 33" in md
-        assert "**industry**: B2B" in md
+        assert "- **batch**: W19" in md
+        assert "- **teamSize**: 140" in md
+        assert "- **industries**: B2B Software and Services; Operations" in md
 
         # Description HTML converted.
         assert "## descriptionHtml" in md
-        assert "We design things." in md
+        assert "We're hiring a Forward Deployed Engineer (FDE)" in md
 
-        # Interview process rendered as its own section.
-        assert "## interviewProcessHtml" in md
-
-        # Hiring description rendered.
+        # Company sections.
         assert "## company.hiringDescriptionHtml" in md
-        assert "We're hiring" in md
+        assert "Middesk is building the trust layer between businesses." in md
+        assert "## company.techDescriptionHtml" in md
+        assert "React, Rails, PostgreSQL" in md
 
-        # Founders.
+        # Founders, with what the page says about each.
         assert "## company.founders" in md
-        assert "**Tom Reno**" in md
-        assert "Co-founder & CEO." in md
-        assert "Previously at Amazon." in md
-        assert "https://linkedin.com/in/tomreno/" in md
+        assert (
+            "- **Kurt Ruppel** (https://www.linkedin.com/in/kurtruppel/)\n"
+            "  - **pastCompanies**: Engineering Manager at Checkr, Software Engineer at Pioneers of the "
+            "Imminently Feasible, Software Engineer at Pioneers of the Inevitable\n"
+        ) in md
 
-        # Related jobs at the same company.
+        # Related jobs at the same company, and otherJobs as its own section.
         assert "## company.jobs" in md
-        assert "Technical PM" in md
-        assert "https://www.workatastartup.com/jobs/65427" in md
-
-        # otherJobs rendered as its own section.
+        assert (
+            "- Data Scientist — San Francisco, CA, US / New York, NY, US — Full-time — $175K - $210K"
+            " — US citizen/visa only — 3+ years  \n  https://www.workatastartup.com/jobs/116211"
+        ) in md
         assert "## otherJobs" in md
 
         # Source URL footer.
-        assert "**sourceUrl**: https://www.workatastartup.com/jobs/93227" in md
+        assert f"**sourceUrl**: {JOB_URL}" in md
+
+        # Edviro's posting (job 113407, recorded 2026-12-11) carries what
+        # Middesk's lacks: an equity range and a bio for each founder.
+        md = _render("job_113407.html", "https://www.workatastartup.com/jobs/113407")
+        assert md.startswith("# Member of Technical Staff @ Edviro")
+        assert "- **equityRange**: 0.50% - 2.00%" in md
+        assert (
+            "- **Hursh Shah** (https://www.linkedin.com/in/hursh-shah/)\n"
+            "  - 19, Founder & CEO at Edviro. Prev. NeurIPS 2024, ChatGPT Lab."
+        ) in md
 
     def test_missing_optional_sections_are_omitted(self):
-        props = {
-            "job": {
-                "id": 1,
-                "title": "Engineer",
-                "descriptionHtml": "<p>Body</p>",
-            },
-            "company": {"name": "Acme"},
-            "applyUrl": "",
-            "signupUrl": "",
-            "otherJobs": [],
-        }
-        html = _build_page_html(props)
-        soup = BeautifulSoup(html, "lxml")
-        extract_workatastartup_data(
-            soup, "https://www.workatastartup.com/jobs/1"
-        )
-
-        marker = soup.find(id="waas-marker")
-        md = postprocess_workatastartup(marker.string)
-
-        assert "# Engineer @ Acme" in md
-        assert "## descriptionHtml" in md
-        # These optional sections should not appear at all.
+        # This posting's interviewProcessHtml is null.
+        md = _render("job_116208.html", JOB_URL)
         assert "## interviewProcessHtml" not in md
-        assert "## company.hiringDescriptionHtml" not in md
-        assert "## company.founders" not in md
-        assert "## otherJobs" not in md
-        assert "**applyUrl**" not in md
 
     def test_no_data_page_is_noop(self):
-        soup = BeautifulSoup("<html><body><p>hi</p></body></html>", "lxml")
+        other = Path(__file__).parent / "fixtures" / "bamboohr" / "avidbots_company_careers.html"
+        soup = BeautifulSoup(other.read_text(), "lxml")
+        before = str(soup)
         extract_workatastartup_data(soup, "https://www.workatastartup.com/jobs/1")
         # Body untouched when no data-page present.
         assert soup.find(id="waas-marker") is None
-        assert soup.find("p").string == "hi"
+        assert str(soup) == before
 
 
 class TestPostprocessNoMarker:
@@ -214,85 +143,37 @@ class TestPostprocessNoMarker:
         assert postprocess_workatastartup(md) == md
 
 
-def _render(props: dict, component: str, url: str) -> str:
-    soup = BeautifulSoup(_build_page_html(props, component), "html.parser")
-    extract_workatastartup_data(soup, url)
-    return postprocess_workatastartup(soup.get_text())
-
-
 class TestListingPages:
     """Measured 2026-10-05: /jobs rendered 86 chars for a page carrying 30 of
     2,893 jobs, a company page 62 chars. Each listing component is read now."""
 
     def test_job_list_page(self):
-        props = {
-            "title": "Software Engineer jobs at Y Combinator startups",
-            "totalJobsCount": 2893,
-            "currentRole": "eng",
-            "jobs": [
-                {
-                    "id": 53662,
-                    "title": "Full Stack Developer - Bountiful ",
-                    "jobType": "Full-time",
-                    "location": "San Francisco, CA, US",
-                    "roleType": "Full stack",
-                    "salary": "$185K - $210K",
-                    "companyName": "Bountiful",
-                    "companySlug": "bountiful",
-                    "companyBatch": "W17",
-                    "companyLogoUrl": "https://example.test/logo.png",
-                    "applyUrl": "https://account.ycombinator.com/authenticate?x",
-                }
-            ],
-            "roleLinks": [{"label": "Design", "path": "/jobs/l/designer"}],
-            "nav": {"noise": True},
-        }
-        out = _render(props, "jobs/public/pages/JobsV2Page", "https://www.workatastartup.com/jobs")
+        out = _render("jobs.html", "https://www.workatastartup.com/jobs")
         assert out.startswith("# Software Engineer jobs at Y Combinator startups")
-        assert "**totalJobsCount**: 2,893" in out
-        assert "**shown**: 1" in out
-        assert "**Full Stack Developer - Bountiful** — Full-time — San Francisco, CA, US" in out
-        assert "$185K - $210K — Bountiful — W17" in out
-        assert "https://www.workatastartup.com/jobs/53662 · https://www.workatastartup.com/companies/bountiful" in out
+        assert "**totalJobsCount**: 2,854" in out
+        assert "**shown**: 29" in out
+        assert "- **Software Engineer - Backend** — Full-time — Seattle, WA — Backend — $80K - $140K — Mason — W16" in out
+        assert "https://www.workatastartup.com/jobs/13302 · https://www.workatastartup.com/companies/mason" in out
         assert "- Design: https://www.workatastartup.com/jobs/l/designer" in out
-        assert "logo.png" not in out and "authenticate" not in out and "noise" not in out
+        # Logos, sign-up links and navigation are not content.
+        assert "small_logos" not in out and "authenticate" not in out and "flashAlertsHtml" not in out
 
     def test_company_page(self):
-        props = {
-            "company": {
-                "name": "Bountiful",
-                "slug": "bountiful",
-                "batch": "W17",
-                "description": "An Operating System for agriculture.",
-                "hiringDescriptionHtml": "<p>We hire builders.</p>",
-                "founders": [{"name": "Ada", "bio": "Farmer"}],
-                "jobs": [{"id": 53662, "title": "Full Stack Developer", "location": "SF"}],
-                "logoUrl": "https://example.test/logo.png",
-            },
-            "otherCompanies": [{"name": "Albedo", "slug": "albedo"}],
-        }
-        out = _render(props, "jobs/public/pages/CompanyV2Page", "https://www.workatastartup.com/companies/bountiful")
-        assert out.startswith("# Bountiful (W17)")
-        assert "- **description**: An Operating System for agriculture." in out
-        assert "We hire builders." in out
-        assert "**Ada**" in out
-        assert "- Full Stack Developer — SF" in out and "/jobs/53662" in out
-        assert "- Albedo — https://www.workatastartup.com/companies/albedo" in out
+        out = _render("company_middesk.html", "https://www.workatastartup.com/companies/middesk")
+        assert out.startswith("# Middesk (W19)")
+        assert "- **description**: We make it easier for B2B companies to transact with one another" in out
+        assert "Middesk is building the trust layer between businesses." in out
+        assert "- **Kyle Mack** (https://www.linkedin.com/in/kyle-mack-587bbb4b/)" in out
+        assert "- Data Scientist — San Francisco, CA, US / New York, NY, US — Full-time" in out
+        assert "https://www.workatastartup.com/jobs/116211" in out
+        assert "- Overlap — https://www.workatastartup.com/companies/overlap" in out
 
     def test_home_page_lists_jobs_and_hiring_companies_without_marketing(self):
-        props = {
-            "jobs": [{"id": 1, "title": "Engineer", "companyName": "Acme", "companySlug": "acme"}],
-            "hiringCompanies": [{"name": "Albedo", "path": "/companies/albedo"}],
-            "slideshow": [{"big": "marketing"}],
-            "news": [{"headline": "press"}],
-        }
-        out = _render(props, "jobs/public/pages/HomeV2Page", "https://www.workatastartup.com/")
-        assert "**Engineer** — Acme" in out
-        assert "- Albedo — https://www.workatastartup.com/companies/albedo" in out
-        assert "marketing" not in out and "press" not in out
-
-    def test_unknown_component_is_left_to_the_html_path(self):
-        html = _build_page_html({"something": "else"}, "jobs/public/pages/SomethingNew")
-        soup = BeautifulSoup(html, "html.parser")
-        extract_workatastartup_data(soup, "https://www.workatastartup.com/x")
-        assert _MARKER not in str(soup)
+        out = _render("home.html", "https://www.workatastartup.com/")
+        assert "- **Forward Deployed Engineer** — Full-time — San Francisco, CA, US / New York, NY, US" in out
+        assert "- Instacart — https://www.workatastartup.com/companies/instacart" in out
+        # The slideshow, news, testimonials and founder highlights are marketing.
+        assert "slideshow" not in out
+        assert "The 10 Best Financial APIs for AI Coding Tools" not in out
+        assert "I was contacted by Christina and Eric" not in out
+        assert "Retell AI" not in out

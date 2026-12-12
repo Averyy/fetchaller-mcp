@@ -1,0 +1,51 @@
+{
+ "count": 100,
+ "total": 232,
+ "items": [
+  {
+   "productId": "08690766086473",
+   "sku": "08690766086473",
+   "name": "Ülker - Rulokat Hazelnut Wafer Rolls",
+   "description": "Crispy rolled wafers filled with smooth, hazelnut-flavoured cream for a delicious snack or dessert accompaniment.",
+   "brand": "Ülker",
+   "priceLabel": "",
+   "priceNumeric": 4.49,
+   "wholePrice": 4.49,
+   "price": "$4.49",
+   "pricePerUnit": "$2.64/100g",
+   "unitOfSize": {
+    "abbreviation": "g",
+    "type": "gram",
+    "label": "Gram",
+    "size": 170.0
+   },
+   "unitOfMeasure": {
+    "abbreviation": "g",
+    "type": "gram",
+    "label": "Gram",
+    "size": 100.0
+   },
+   "unitOfPrice": {
+    "abbreviation": "",
+    "type": "each",
+    "label": "Each",
+    "size": 1.0
+   },
+   "taxDetails": [],
+   "sellBy": "Each",
+   "hasLoyaltyDiscount": false,
+   "isFavorite": false,
+   "isPastPurchased": false,
+   "promotionInfo": [],
+   "promotions": [],
+   "pointsBasedPromotions": [],
+   "totalNumberOfPromotions": 0,
+   "available": true,
+   "isValid": true,
+   "selection": [],
+   "tprPrice": [],
+   "priceSource": "regular",
+   "isConfigurable": false
+  }
+ ]
+}

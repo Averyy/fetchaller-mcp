@@ -1,0 +1,2666 @@
+{
+ "query": "soup",
+ "correctedQuery": "soup",
+ "results": [
+  {
+   "code": "21736314_EA",
+   "name": "Slow Simmered Chicken Noodle Soup",
+   "link": "/slow-simmered-chicken-noodle-soup/p/21736314_EA",
+   "brand": "President's Choice",
+   "packageSize": "700 ml",
+   "prices": {
+    "price": {
+     "value": 7.5,
+     "unit": "ea",
+     "quantity": 1,
+     "reasonCode": 1,
+     "type": "SPECIAL",
+     "expiryDate": "2026-12-09T00:00"
+    },
+    "wasPrice": null,
+    "comparisonPrices": [
+     {
+      "value": 1.07,
+      "unit": "ml",
+      "quantity": 100,
+      "reasonCode": null,
+      "type": "REGULAR",
+      "expiryDate": null
+     }
+    ],
+    "memberOnlyPrice": null,
+    "memberOnlyComparisonPrices": [],
+    "ehfTotal": null,
+    "deposit": null,
+    "environmentalHandlingFee": null,
+    "taxInfo": ""
+   },
+   "pricingUnits": {
+    "type": "SOLD_BY_EACH",
+    "unit": "ea",
+    "interval": 1,
+    "minOrderQuantity": 1,
+    "maxOrderQuantity": 25,
+    "weighted": false
+   },
+   "shoppable": true,
+   "upcs": [
+    "06038311140"
+   ],
+   "sponsored": true,
+   "stockStatus": "OK",
+   "promotions": [],
+   "badges": {
+    "mustTryBadge": {
+     "type": "MUST_TRY",
+     "text": "Must Try",
+     "mopDealText": null,
+     "points": null,
+     "name": "MUST_TRY",
+     "expiryDate": null,
+     "promoType": null
+    }
+   }
+  },
+  {
+   "code": "21545445_EA",
+   "name": "Butternut Squash and Garlic Soup",
+   "link": "/butternut-squash-and-garlic-soup/p/21545445_EA",
+   "brand": "PC Blue Menu",
+   "packageSize": "500 ml",
+   "prices": {
+    "price": {
+     "value": 2.5,
+     "unit": "ea",
+     "quantity": 1,
+     "reasonCode": 3,
+     "type": "SPECIAL",
+     "expiryDate": "2027-01-06T00:00"
+    },
+    "wasPrice": {
+     "value": 3.0,
+     "unit": "ea",
+     "quantity": 1,
+     "reasonCode": null,
+     "type": "WAS",
+     "expiryDate": null
+    },
+    "comparisonPrices": [
+     {
+      "value": 0.5,
+      "unit": "ml",
+      "quantity": 100,
+      "reasonCode": null,
+      "type": "REGULAR",
+      "expiryDate": null
+     }
+    ],
+    "memberOnlyPrice": null,
+    "memberOnlyComparisonPrices": [],
+    "ehfTotal": null,
+    "deposit": null,
+    "environmentalHandlingFee": null,
+    "taxInfo": ""
+   },
+   "pricingUnits": {
+    "type": "SOLD_BY_EACH",
+    "unit": "ea",
+    "interval": 1,
+    "minOrderQuantity": 1,
+    "maxOrderQuantity": 24,
+    "weighted": false
+   },
+   "shoppable": true,
+   "upcs": [
+    "06038303252"
+   ],
+   "sponsored": false,
+   "stockStatus": "OUT",
+   "promotions": [],
+   "badges": {
+    "dealBadge": {
+     "type": "SALE",
+     "text": "SAVE $0.50",
+     "mopDealText": null,
+     "points": null,
+     "name": "SALE",
+     "expiryDate": "2027-01-06T00:00:00Z",
+     "promoType": null
+    }
+   }
+  },
+  {
+   "code": "21736392_EA",
+   "name": "Slow Simmered Thai Chicken Soup",
+   "link": "/slow-simmered-thai-chicken-soup/p/21736392_EA",
+   "brand": "President's Choice",
+   "packageSize": "700 ml",
+   "prices": {
+    "price": {
+     "value": 7.5,
+     "unit": "ea",
+     "quantity": 1,
+     "reasonCode": 1,
+     "type": "SPECIAL",
+     "expiryDate": "2026-12-09T00:00"
+    },
+    "wasPrice": null,
+    "comparisonPrices": [
+     {
+      "value": 1.07,
+      "unit": "ml",
+      "quantity": 100,
+      "reasonCode": null,
+      "type": "REGULAR",
+      "expiryDate": null
+     }
+    ],
+    "memberOnlyPrice": null,
+    "memberOnlyComparisonPrices": [],
+    "ehfTotal": null,
+    "deposit": null,
+    "environmentalHandlingFee": null,
+    "taxInfo": ""
+   },
+   "pricingUnits": {
+    "type": "SOLD_BY_EACH",
+    "unit": "ea",
+    "interval": 1,
+    "minOrderQuantity": 1,
+    "maxOrderQuantity": 25,
+    "weighted": false
+   },
+   "shoppable": true,
+   "upcs": [
+    "06038311144"
+   ],
+   "sponsored": true,
+   "stockStatus": "LOW",
+   "promotions": [],
+   "badges": {
+    "mustTryBadge": {
+     "type": "MUST_TRY",
+     "text": "Must Try",
+     "mopDealText": null,
+     "points": null,
+     "name": "MUST_TRY",
+     "expiryDate": null,
+     "promoType": null
+    }
+   }
+  },
+  {
+   "code": "20176214001_EA",
+   "name": "Condensed Tomato Soup",
+   "link": "/condensed-tomato-soup/p/20176214001_EA",
+   "brand": "Campbell's",
+   "packageSize": "284 ml",
+   "prices": {
+    "price": {
+     "value": 1.0,
+     "unit": "ea",
+     "quantity": 1,
+     "reasonCode": 1,
+     "type": "SPECIAL",
+     "expiryDate": "2026-12-09T00:00"
+    },
+    "wasPrice": {
+     "value": 1.75,
+     "unit": "ea",
+     "quantity": 1,
+     "reasonCode": null,
+     "type": "WAS",
+     "expiryDate": null
+    },
+    "comparisonPrices": [
+     {
+      "value": 0.35,
+      "unit": "ml",
+      "quantity": 100,
+      "reasonCode": null,
+      "type": "REGULAR",
+      "expiryDate": null
+     }
+    ],
+    "memberOnlyPrice": null,
+    "memberOnlyComparisonPrices": [],
+    "ehfTotal": null,
+    "deposit": null,
+    "environmentalHandlingFee": null,
+    "taxInfo": ""
+   },
+   "pricingUnits": {
+    "type": "SOLD_BY_EACH",
+    "unit": "ea",
+    "interval": 1,
+    "minOrderQuantity": 1,
+    "maxOrderQuantity": 24,
+    "weighted": false
+   },
+   "shoppable": true,
+   "upcs": [
+    "06321100011"
+   ],
+   "sponsored": true,
+   "stockStatus": "LOW",
+   "promotions": [],
+   "badges": {
+    "dealBadge": {
+     "type": "SALE",
+     "text": "SAVE $0.75",
+     "mopDealText": null,
+     "points": null,
+     "name": "SALE",
+     "expiryDate": "2026-12-09T00:00:00Z",
+     "promoType": null
+    }
+   }
+  },
+  {
+   "code": "21480447_EA",
+   "name": "Chunky Chicken Noodle Ready to Serve Soup",
+   "link": "/chunky-chicken-noodle-ready-to-serve-soup/p/21480447_EA",
+   "brand": "Campbell's",
+   "packageSize": "515 ml",
+   "prices": {
+    "price": {
+     "value": 4.29,
+     "unit": "ea",
+     "quantity": 1,
+     "reasonCode": 4,
+     "type": "REGULAR",
+     "expiryDate": "9999-12-31T00:00"
+    },
+    "wasPrice": null,
+    "comparisonPrices": [
+     {
+      "value": 0.83,
+      "unit": "ml",
+      "quantity": 100,
+      "reasonCode": null,
+      "type": "REGULAR",
+      "expiryDate": null
+     }
+    ],
+    "memberOnlyPrice": null,
+    "memberOnlyComparisonPrices": [],
+    "ehfTotal": null,
+    "deposit": null,
+    "environmentalHandlingFee": null,
+    "taxInfo": ""
+   },
+   "pricingUnits": {
+    "type": "SOLD_BY_EACH",
+    "unit": "ea",
+    "interval": 1,
+    "minOrderQuantity": 1,
+    "maxOrderQuantity": 24,
+    "weighted": false
+   },
+   "shoppable": true,
+   "upcs": [
+    "06321128380"
+   ],
+   "sponsored": false,
+   "stockStatus": "OUT",
+   "promotions": [],
+   "badges": {}
+  },
+  {
+   "code": "21545172_EA",
+   "name": "Tomato and Roasted Red Pepper Soup",
+   "link": "/tomato-and-roasted-red-pepper-soup/p/21545172_EA",
+   "brand": "PC Blue Menu",
+   "packageSize": "500 ml",
+   "prices": {
+    "price": {
+     "value": 2.5,
+     "unit": "ea",
+     "quantity": 1,
+     "reasonCode": 3,
+     "type": "SPECIAL",
+     "expiryDate": "2027-01-06T00:00"
+    },
+    "wasPrice": {
+     "value": 3.0,
+     "unit": "ea",
+     "quantity": 1,
+     "reasonCode": null,
+     "type": "WAS",
+     "expiryDate": null
+    },
+    "comparisonPrices": [
+     {
+      "value": 0.5,
+      "unit": "ml",
+      "quantity": 100,
+      "reasonCode": null,
+      "type": "REGULAR",
+      "expiryDate": null
+     }
+    ],
+    "memberOnlyPrice": null,
+    "memberOnlyComparisonPrices": [],
+    "ehfTotal": null,
+    "deposit": null,
+    "environmentalHandlingFee": null,
+    "taxInfo": ""
+   },
+   "pricingUnits": {
+    "type": "SOLD_BY_EACH",
+    "unit": "ea",
+    "interval": 1,
+    "minOrderQuantity": 1,
+    "maxOrderQuantity": 24,
+    "weighted": false
+   },
+   "shoppable": true,
+   "upcs": [
+    "06038305086"
+   ],
+   "sponsored": false,
+   "stockStatus": "OUT",
+   "promotions": [],
+   "badges": {
+    "dealBadge": {
+     "type": "SALE",
+     "text": "SAVE $0.50",
+     "mopDealText": null,
+     "points": null,
+     "name": "SALE",
+     "expiryDate": "2027-01-06T00:00:00Z",
+     "promoType": null
+    }
+   }
+  },
+  {
+   "code": "20176214004_EA",
+   "name": "Condensed Cream of Mushroom Soup",
+   "link": "/condensed-cream-of-mushroom-soup/p/20176214004_EA",
+   "brand": "Campbell's",
+   "packageSize": "284 ml",
+   "prices": {
+    "price": {
+     "value": 1.0,
+     "unit": "ea",
+     "quantity": 1,
+     "reasonCode": 1,
+     "type": "SPECIAL",
+     "expiryDate": "2026-12-09T00:00"
+    },
+    "wasPrice": {
+     "value": 1.75,
+     "unit": "ea",
+     "quantity": 1,
+     "reasonCode": null,
+     "type": "WAS",
+     "expiryDate": null
+    },
+    "comparisonPrices": [
+     {
+      "value": 0.35,
+      "unit": "ml",
+      "quantity": 100,
+      "reasonCode": null,
+      "type": "REGULAR",
+      "expiryDate": null
+     }
+    ],
+    "memberOnlyPrice": null,
+    "memberOnlyComparisonPrices": [],
+    "ehfTotal": null,
+    "deposit": null,
+    "environmentalHandlingFee": null,
+    "taxInfo": ""
+   },
+   "pricingUnits": {
+    "type": "SOLD_BY_EACH",
+    "unit": "ea",
+    "interval": 1,
+    "minOrderQuantity": 1,
+    "maxOrderQuantity": 24,
+    "weighted": false
+   },
+   "shoppable": true,
+   "upcs": [
+    "06321101261"
+   ],
+   "sponsored": false,
+   "stockStatus": "OUT",
+   "promotions": [],
+   "badges": {
+    "dealBadge": {
+     "type": "SALE",
+     "text": "SAVE $0.75",
+     "mopDealText": null,
+     "points": null,
+     "name": "SALE",
+     "expiryDate": "2026-12-09T00:00:00Z",
+     "promoType": null
+    }
+   }
+  },
+  {
+   "code": "20176214002_EA",
+   "name": "Condensed Vegetable Soup",
+   "link": "/condensed-vegetable-soup/p/20176214002_EA",
+   "brand": "Campbell's",
+   "packageSize": "284 ml",
+   "prices": {
+    "price": {
+     "value": 1.0,
+     "unit": "ea",
+     "quantity": 1,
+     "reasonCode": 1,
+     "type": "SPECIAL",
+     "expiryDate": "2026-12-09T00:00"
+    },
+    "wasPrice": {
+     "value": 1.75,
+     "unit": "ea",
+     "quantity": 1,
+     "reasonCode": null,
+     "type": "WAS",
+     "expiryDate": null
+    },
+    "comparisonPrices": [
+     {
+      "value": 0.35,
+      "unit": "ml",
+      "quantity": 100,
+      "reasonCode": null,
+      "type": "REGULAR",
+      "expiryDate": null
+     }
+    ],
+    "memberOnlyPrice": null,
+    "memberOnlyComparisonPrices": [],
+    "ehfTotal": null,
+    "deposit": null,
+    "environmentalHandlingFee": null,
+    "taxInfo": ""
+   },
+   "pricingUnits": {
+    "type": "SOLD_BY_EACH",
+    "unit": "ea",
+    "interval": 1,
+    "minOrderQuantity": 1,
+    "maxOrderQuantity": 24,
+    "weighted": false
+   },
+   "shoppable": true,
+   "upcs": [
+    "06321101021"
+   ],
+   "sponsored": false,
+   "stockStatus": "OUT",
+   "promotions": [],
+   "badges": {
+    "dealBadge": {
+     "type": "SALE",
+     "text": "SAVE $0.75",
+     "mopDealText": null,
+     "points": null,
+     "name": "SALE",
+     "expiryDate": "2026-12-09T00:00:00Z",
+     "promoType": null
+    }
+   }
+  },
+  {
+   "code": "20176214003_EA",
+   "name": "Condensed Chicken Noodle Soup",
+   "link": "/condensed-chicken-noodle-soup/p/20176214003_EA",
+   "brand": "Campbell's",
+   "packageSize": "284 ml",
+   "prices": {
+    "price": {
+     "value": 1.0,
+     "unit": "ea",
+     "quantity": 1,
+     "reasonCode": 1,
+     "type": "SPECIAL",
+     "expiryDate": "2026-12-09T00:00"
+    },
+    "wasPrice": {
+     "value": 1.75,
+     "unit": "ea",
+     "quantity": 1,
+     "reasonCode": null,
+     "type": "WAS",
+     "expiryDate": null
+    },
+    "comparisonPrices": [
+     {
+      "value": 0.35,
+      "unit": "ml",
+      "quantity": 100,
+      "reasonCode": null,
+      "type": "REGULAR",
+      "expiryDate": null
+     }
+    ],
+    "memberOnlyPrice": null,
+    "memberOnlyComparisonPrices": [],
+    "ehfTotal": null,
+    "deposit": null,
+    "environmentalHandlingFee": null,
+    "taxInfo": ""
+   },
+   "pricingUnits": {
+    "type": "SOLD_BY_EACH",
+    "unit": "ea",
+    "interval": 1,
+    "minOrderQuantity": 1,
+    "maxOrderQuantity": 24,
+    "weighted": false
+   },
+   "shoppable": true,
+   "upcs": [
+    "06321101251"
+   ],
+   "sponsored": false,
+   "stockStatus": "OUT",
+   "promotions": [],
+   "badges": {
+    "dealBadge": {
+     "type": "SALE",
+     "text": "SAVE $0.75",
+     "mopDealText": null,
+     "points": null,
+     "name": "SALE",
+     "expiryDate": "2026-12-09T00:00:00Z",
+     "promoType": null
+    }
+   }
+  },
+  {
+   "code": "21736258_EA",
+   "name": "Slow Simmered Broccoli and Cheddar Soup",
+   "link": "/slow-simmered-broccoli-and-cheddar-soup/p/21736258_EA",
+   "brand": "President's Choice",
+   "packageSize": "700 ml",
+   "prices": {
+    "price": {
+     "value": 7.5,
+     "unit": "ea",
+     "quantity": 1,
+     "reasonCode": 1,
+     "type": "SPECIAL",
+     "expiryDate": "2026-12-09T00:00"
+    },
+    "wasPrice": null,
+    "comparisonPrices": [
+     {
+      "value": 1.07,
+      "unit": "ml",
+      "quantity": 100,
+      "reasonCode": null,
+      "type": "REGULAR",
+      "expiryDate": null
+     }
+    ],
+    "memberOnlyPrice": null,
+    "memberOnlyComparisonPrices": [],
+    "ehfTotal": null,
+    "deposit": null,
+    "environmentalHandlingFee": null,
+    "taxInfo": ""
+   },
+   "pricingUnits": {
+    "type": "SOLD_BY_EACH",
+    "unit": "ea",
+    "interval": 1,
+    "minOrderQuantity": 1,
+    "maxOrderQuantity": 25,
+    "weighted": false
+   },
+   "shoppable": true,
+   "upcs": [
+    "06038311142"
+   ],
+   "sponsored": false,
+   "stockStatus": "OK",
+   "promotions": [],
+   "badges": {
+    "mustTryBadge": {
+     "type": "MUST_TRY",
+     "text": "Must Try",
+     "mopDealText": null,
+     "points": null,
+     "name": "MUST_TRY",
+     "expiryDate": null,
+     "promoType": null
+    }
+   }
+  },
+  {
+   "code": "21736276_EA",
+   "name": "Slow Simmered Butternut Squash Soup",
+   "link": "/slow-simmered-butternut-squash-soup/p/21736276_EA",
+   "brand": "President's Choice",
+   "packageSize": "700 ml",
+   "prices": {
+    "price": {
+     "value": 7.5,
+     "unit": "ea",
+     "quantity": 1,
+     "reasonCode": 1,
+     "type": "SPECIAL",
+     "expiryDate": "2026-12-09T00:00"
+    },
+    "wasPrice": null,
+    "comparisonPrices": [
+     {
+      "value": 1.07,
+      "unit": "ml",
+      "quantity": 100,
+      "reasonCode": null,
+      "type": "REGULAR",
+      "expiryDate": null
+     }
+    ],
+    "memberOnlyPrice": null,
+    "memberOnlyComparisonPrices": [],
+    "ehfTotal": null,
+    "deposit": null,
+    "environmentalHandlingFee": null,
+    "taxInfo": ""
+   },
+   "pricingUnits": {
+    "type": "SOLD_BY_EACH",
+    "unit": "ea",
+    "interval": 1,
+    "minOrderQuantity": 1,
+    "maxOrderQuantity": 25,
+    "weighted": false
+   },
+   "shoppable": true,
+   "upcs": [
+    "06038311143"
+   ],
+   "sponsored": false,
+   "stockStatus": "OK",
+   "promotions": [],
+   "badges": {
+    "mustTryBadge": {
+     "type": "MUST_TRY",
+     "text": "Must Try",
+     "mopDealText": null,
+     "points": null,
+     "name": "MUST_TRY",
+     "expiryDate": null,
+     "promoType": null
+    }
+   }
+  },
+  {
+   "code": "21480497_EA",
+   "name": "Chunky Chicken Corn Chowder Ready to Serve Soup",
+   "link": "/chunky-chicken-corn-chowder-ready-to-serve-soup/p/21480497_EA",
+   "brand": "Campbell's",
+   "packageSize": "515 ml",
+   "prices": {
+    "price": {
+     "value": 4.29,
+     "unit": "ea",
+     "quantity": 1,
+     "reasonCode": 4,
+     "type": "REGULAR",
+     "expiryDate": "9999-12-31T00:00"
+    },
+    "wasPrice": null,
+    "comparisonPrices": [
+     {
+      "value": 0.83,
+      "unit": "ml",
+      "quantity": 100,
+      "reasonCode": null,
+      "type": "REGULAR",
+      "expiryDate": null
+     }
+    ],
+    "memberOnlyPrice": null,
+    "memberOnlyComparisonPrices": [],
+    "ehfTotal": null,
+    "deposit": null,
+    "environmentalHandlingFee": null,
+    "taxInfo": ""
+   },
+   "pricingUnits": {
+    "type": "SOLD_BY_EACH",
+    "unit": "ea",
+    "interval": 1,
+    "minOrderQuantity": 1,
+    "maxOrderQuantity": 24,
+    "weighted": false
+   },
+   "shoppable": true,
+   "upcs": [
+    "06321128364"
+   ],
+   "sponsored": false,
+   "stockStatus": "OUT",
+   "promotions": [],
+   "badges": {}
+  },
+  {
+   "code": "21479024_EA",
+   "name": "Herbed Chicken with Rice Ready to Serve Soup",
+   "link": "/herbed-chicken-with-rice-ready-to-serve-soup/p/21479024_EA",
+   "brand": "Campbell's",
+   "packageSize": "515 ml",
+   "prices": {
+    "price": {
+     "value": 3.5,
+     "unit": "ea",
+     "quantity": 1,
+     "reasonCode": 2,
+     "type": "SPECIAL",
+     "expiryDate": "2026-12-09T00:00"
+    },
+    "wasPrice": {
+     "value": 3.99,
+     "unit": "ea",
+     "quantity": 1,
+     "reasonCode": null,
+     "type": "WAS",
+     "expiryDate": null
+    },
+    "comparisonPrices": [
+     {
+      "value": 0.68,
+      "unit": "ml",
+      "quantity": 100,
+      "reasonCode": null,
+      "type": "REGULAR",
+      "expiryDate": null
+     }
+    ],
+    "memberOnlyPrice": null,
+    "memberOnlyComparisonPrices": [],
+    "ehfTotal": null,
+    "deposit": null,
+    "environmentalHandlingFee": null,
+    "taxInfo": ""
+   },
+   "pricingUnits": {
+    "type": "SOLD_BY_EACH",
+    "unit": "ea",
+    "interval": 1,
+    "minOrderQuantity": 1,
+    "maxOrderQuantity": 24,
+    "weighted": false
+   },
+   "shoppable": true,
+   "upcs": [
+    "06321128411"
+   ],
+   "sponsored": false,
+   "stockStatus": "OUT",
+   "promotions": [],
+   "badges": {
+    "dealBadge": {
+     "type": "SALE",
+     "text": "SAVE $0.49",
+     "mopDealText": null,
+     "points": null,
+     "name": "SALE",
+     "expiryDate": "2026-12-09T00:00:00Z",
+     "promoType": null
+    }
+   }
+  },
+  {
+   "code": "21479030_EA",
+   "name": "Italian Wedding Ready to Serve Soup",
+   "link": "/italian-wedding-ready-to-serve-soup/p/21479030_EA",
+   "brand": "Campbell's",
+   "packageSize": "515 ml",
+   "prices": {
+    "price": {
+     "value": 3.5,
+     "unit": "ea",
+     "quantity": 1,
+     "reasonCode": 2,
+     "type": "SPECIAL",
+     "expiryDate": "2026-12-09T00:00"
+    },
+    "wasPrice": {
+     "value": 3.99,
+     "unit": "ea",
+     "quantity": 1,
+     "reasonCode": null,
+     "type": "WAS",
+     "expiryDate": null
+    },
+    "comparisonPrices": [
+     {
+      "value": 0.68,
+      "unit": "ml",
+      "quantity": 100,
+      "reasonCode": null,
+      "type": "REGULAR",
+      "expiryDate": null
+     }
+    ],
+    "memberOnlyPrice": null,
+    "memberOnlyComparisonPrices": [],
+    "ehfTotal": null,
+    "deposit": null,
+    "environmentalHandlingFee": null,
+    "taxInfo": ""
+   },
+   "pricingUnits": {
+    "type": "SOLD_BY_EACH",
+    "unit": "ea",
+    "interval": 1,
+    "minOrderQuantity": 1,
+    "maxOrderQuantity": 24,
+    "weighted": false
+   },
+   "shoppable": true,
+   "upcs": [
+    "06321128412"
+   ],
+   "sponsored": false,
+   "stockStatus": "OUT",
+   "promotions": [],
+   "badges": {
+    "dealBadge": {
+     "type": "SALE",
+     "text": "SAVE $0.49",
+     "mopDealText": null,
+     "points": null,
+     "name": "SALE",
+     "expiryDate": "2026-12-09T00:00:00Z",
+     "promoType": null
+    }
+   }
+  },
+  {
+   "code": "21545876_EA",
+   "name": "Blue Menu Carrot and Ginger Soup",
+   "link": "/blue-menu-carrot-and-ginger-soup/p/21545876_EA",
+   "brand": "PC Blue Menu",
+   "packageSize": "500 ml",
+   "prices": {
+    "price": {
+     "value": 2.5,
+     "unit": "ea",
+     "quantity": 1,
+     "reasonCode": 3,
+     "type": "SPECIAL",
+     "expiryDate": "2027-01-06T00:00"
+    },
+    "wasPrice": {
+     "value": 3.0,
+     "unit": "ea",
+     "quantity": 1,
+     "reasonCode": null,
+     "type": "WAS",
+     "expiryDate": null
+    },
+    "comparisonPrices": [
+     {
+      "value": 0.5,
+      "unit": "ml",
+      "quantity": 100,
+      "reasonCode": null,
+      "type": "REGULAR",
+      "expiryDate": null
+     }
+    ],
+    "memberOnlyPrice": null,
+    "memberOnlyComparisonPrices": [],
+    "ehfTotal": null,
+    "deposit": null,
+    "environmentalHandlingFee": null,
+    "taxInfo": ""
+   },
+   "pricingUnits": {
+    "type": "SOLD_BY_EACH",
+    "unit": "ea",
+    "interval": 1,
+    "minOrderQuantity": 1,
+    "maxOrderQuantity": 25,
+    "weighted": false
+   },
+   "shoppable": true,
+   "upcs": [
+    "06038303253"
+   ],
+   "sponsored": false,
+   "stockStatus": "OUT",
+   "promotions": [],
+   "badges": {
+    "dealBadge": {
+     "type": "SALE",
+     "text": "SAVE $0.50",
+     "mopDealText": null,
+     "points": null,
+     "name": "SALE",
+     "expiryDate": "2027-01-06T00:00:00Z",
+     "promoType": null
+    }
+   }
+  },
+  {
+   "code": "21360265_EA",
+   "name": "Hearty Chicken Noodle Soup",
+   "link": "/hearty-chicken-noodle-soup/p/21360265_EA",
+   "brand": "President's Choice",
+   "packageSize": "540 ml",
+   "prices": {
+    "price": {
+     "value": 3.0,
+     "unit": "ea",
+     "quantity": 1,
+     "reasonCode": 3,
+     "type": "SPECIAL",
+     "expiryDate": "2027-01-06T00:00"
+    },
+    "wasPrice": {
+     "value": 3.79,
+     "unit": "ea",
+     "quantity": 1,
+     "reasonCode": null,
+     "type": "WAS",
+     "expiryDate": null
+    },
+    "comparisonPrices": [
+     {
+      "value": 0.56,
+      "unit": "ml",
+      "quantity": 100,
+      "reasonCode": null,
+      "type": "REGULAR",
+      "expiryDate": null
+     }
+    ],
+    "memberOnlyPrice": null,
+    "memberOnlyComparisonPrices": [],
+    "ehfTotal": null,
+    "deposit": null,
+    "environmentalHandlingFee": null,
+    "taxInfo": ""
+   },
+   "pricingUnits": {
+    "type": "SOLD_BY_EACH",
+    "unit": "ea",
+    "interval": 1,
+    "minOrderQuantity": 1,
+    "maxOrderQuantity": 24,
+    "weighted": false
+   },
+   "shoppable": true,
+   "upcs": [
+    "06038386159"
+   ],
+   "sponsored": false,
+   "stockStatus": "OUT",
+   "promotions": [],
+   "badges": {
+    "dealBadge": {
+     "type": "SALE",
+     "text": "SAVE $0.79",
+     "mopDealText": null,
+     "points": null,
+     "name": "SALE",
+     "expiryDate": "2027-01-06T00:00:00Z",
+     "promoType": null
+    }
+   }
+  },
+  {
+   "code": "21756041_EA",
+   "name": "Butternut Squash Ready to Serve Soup",
+   "link": "/butternut-squash-ready-to-serve-soup/p/21756041_EA",
+   "brand": "Campbell's",
+   "packageSize": "510 ml",
+   "prices": {
+    "price": {
+     "value": 3.5,
+     "unit": "ea",
+     "quantity": 1,
+     "reasonCode": 2,
+     "type": "SPECIAL",
+     "expiryDate": "2026-12-09T00:00"
+    },
+    "wasPrice": {
+     "value": 3.99,
+     "unit": "ea",
+     "quantity": 1,
+     "reasonCode": null,
+     "type": "WAS",
+     "expiryDate": null
+    },
+    "comparisonPrices": [
+     {
+      "value": 0.69,
+      "unit": "ml",
+      "quantity": 100,
+      "reasonCode": null,
+      "type": "REGULAR",
+      "expiryDate": null
+     }
+    ],
+    "memberOnlyPrice": null,
+    "memberOnlyComparisonPrices": [],
+    "ehfTotal": null,
+    "deposit": null,
+    "environmentalHandlingFee": null,
+    "taxInfo": ""
+   },
+   "pricingUnits": {
+    "type": "SOLD_BY_EACH",
+    "unit": "ea",
+    "interval": 1,
+    "minOrderQuantity": 1,
+    "maxOrderQuantity": 25,
+    "weighted": false
+   },
+   "shoppable": true,
+   "upcs": [
+    "06321129268"
+   ],
+   "sponsored": false,
+   "stockStatus": "OUT",
+   "promotions": [],
+   "badges": {
+    "dealBadge": {
+     "type": "SALE",
+     "text": "SAVE $0.49",
+     "mopDealText": null,
+     "points": null,
+     "name": "SALE",
+     "expiryDate": "2026-12-09T00:00:00Z",
+     "promoType": null
+    }
+   }
+  },
+  {
+   "code": "21480539_EA",
+   "name": "Classic Chicken Noodle Ready to Serve Soup",
+   "link": "/classic-chicken-noodle-ready-to-serve-soup/p/21480539_EA",
+   "brand": "Campbell's",
+   "packageSize": "515 ml",
+   "prices": {
+    "price": {
+     "value": 3.5,
+     "unit": "ea",
+     "quantity": 1,
+     "reasonCode": 2,
+     "type": "SPECIAL",
+     "expiryDate": "2026-12-09T00:00"
+    },
+    "wasPrice": {
+     "value": 3.99,
+     "unit": "ea",
+     "quantity": 1,
+     "reasonCode": null,
+     "type": "WAS",
+     "expiryDate": null
+    },
+    "comparisonPrices": [
+     {
+      "value": 0.68,
+      "unit": "ml",
+      "quantity": 100,
+      "reasonCode": null,
+      "type": "REGULAR",
+      "expiryDate": null
+     }
+    ],
+    "memberOnlyPrice": null,
+    "memberOnlyComparisonPrices": [],
+    "ehfTotal": null,
+    "deposit": null,
+    "environmentalHandlingFee": null,
+    "taxInfo": ""
+   },
+   "pricingUnits": {
+    "type": "SOLD_BY_EACH",
+    "unit": "ea",
+    "interval": 1,
+    "minOrderQuantity": 1,
+    "maxOrderQuantity": 24,
+    "weighted": false
+   },
+   "shoppable": true,
+   "upcs": [
+    "06321128416"
+   ],
+   "sponsored": false,
+   "stockStatus": "OUT",
+   "promotions": [],
+   "badges": {
+    "dealBadge": {
+     "type": "SALE",
+     "text": "SAVE $0.49",
+     "mopDealText": null,
+     "points": null,
+     "name": "SALE",
+     "expiryDate": "2026-12-09T00:00:00Z",
+     "promoType": null
+    }
+   }
+  },
+  {
+   "code": "21480538_EA",
+   "name": "Hearty Vegetable Beef Ready to Serve Soup",
+   "link": "/hearty-vegetable-beef-ready-to-serve-soup/p/21480538_EA",
+   "brand": "Campbell's",
+   "packageSize": "515 ml",
+   "prices": {
+    "price": {
+     "value": 3.5,
+     "unit": "ea",
+     "quantity": 1,
+     "reasonCode": 2,
+     "type": "SPECIAL",
+     "expiryDate": "2026-12-09T00:00"
+    },
+    "wasPrice": {
+     "value": 3.99,
+     "unit": "ea",
+     "quantity": 1,
+     "reasonCode": null,
+     "type": "WAS",
+     "expiryDate": null
+    },
+    "comparisonPrices": [
+     {
+      "value": 0.68,
+      "unit": "ml",
+      "quantity": 100,
+      "reasonCode": null,
+      "type": "REGULAR",
+      "expiryDate": null
+     }
+    ],
+    "memberOnlyPrice": null,
+    "memberOnlyComparisonPrices": [],
+    "ehfTotal": null,
+    "deposit": null,
+    "environmentalHandlingFee": null,
+    "taxInfo": ""
+   },
+   "pricingUnits": {
+    "type": "SOLD_BY_EACH",
+    "unit": "ea",
+    "interval": 1,
+    "minOrderQuantity": 1,
+    "maxOrderQuantity": 24,
+    "weighted": false
+   },
+   "shoppable": true,
+   "upcs": [
+    "06321128415"
+   ],
+   "sponsored": false,
+   "stockStatus": "OUT",
+   "promotions": [],
+   "badges": {
+    "dealBadge": {
+     "type": "SALE",
+     "text": "SAVE $0.49",
+     "mopDealText": null,
+     "points": null,
+     "name": "SALE",
+     "expiryDate": "2026-12-09T00:00:00Z",
+     "promoType": null
+    }
+   }
+  },
+  {
+   "code": "21736402_EA",
+   "name": "Slow Simmered Tomato Basil Bisque Soup",
+   "link": "/slow-simmered-tomato-basil-bisque-soup/p/21736402_EA",
+   "brand": "President's Choice",
+   "packageSize": "700 ml",
+   "prices": {
+    "price": {
+     "value": 7.5,
+     "unit": "ea",
+     "quantity": 1,
+     "reasonCode": 1,
+     "type": "SPECIAL",
+     "expiryDate": "2026-12-09T00:00"
+    },
+    "wasPrice": null,
+    "comparisonPrices": [
+     {
+      "value": 1.07,
+      "unit": "ml",
+      "quantity": 100,
+      "reasonCode": null,
+      "type": "REGULAR",
+      "expiryDate": null
+     }
+    ],
+    "memberOnlyPrice": null,
+    "memberOnlyComparisonPrices": [],
+    "ehfTotal": null,
+    "deposit": null,
+    "environmentalHandlingFee": null,
+    "taxInfo": ""
+   },
+   "pricingUnits": {
+    "type": "SOLD_BY_EACH",
+    "unit": "ea",
+    "interval": 1,
+    "minOrderQuantity": 1,
+    "maxOrderQuantity": 25,
+    "weighted": false
+   },
+   "shoppable": true,
+   "upcs": [
+    "06038311146"
+   ],
+   "sponsored": false,
+   "stockStatus": "OK",
+   "promotions": [],
+   "badges": {
+    "mustTryBadge": {
+     "type": "MUST_TRY",
+     "text": "Must Try",
+     "mopDealText": null,
+     "points": null,
+     "name": "MUST_TRY",
+     "expiryDate": null,
+     "promoType": null
+    }
+   }
+  },
+  {
+   "code": "21360274_EA",
+   "name": "Italian-Style Wedding Soup",
+   "link": "/italian-style-wedding-soup/p/21360274_EA",
+   "brand": "President's Choice",
+   "packageSize": "540 ml",
+   "prices": {
+    "price": {
+     "value": 3.0,
+     "unit": "ea",
+     "quantity": 1,
+     "reasonCode": 3,
+     "type": "SPECIAL",
+     "expiryDate": "2027-01-06T00:00"
+    },
+    "wasPrice": {
+     "value": 3.79,
+     "unit": "ea",
+     "quantity": 1,
+     "reasonCode": null,
+     "type": "WAS",
+     "expiryDate": null
+    },
+    "comparisonPrices": [
+     {
+      "value": 0.56,
+      "unit": "ml",
+      "quantity": 100,
+      "reasonCode": null,
+      "type": "REGULAR",
+      "expiryDate": null
+     }
+    ],
+    "memberOnlyPrice": null,
+    "memberOnlyComparisonPrices": [],
+    "ehfTotal": null,
+    "deposit": null,
+    "environmentalHandlingFee": null,
+    "taxInfo": ""
+   },
+   "pricingUnits": {
+    "type": "SOLD_BY_EACH",
+    "unit": "ea",
+    "interval": 1,
+    "minOrderQuantity": 1,
+    "maxOrderQuantity": 24,
+    "weighted": false
+   },
+   "shoppable": true,
+   "upcs": [
+    "06038386160"
+   ],
+   "sponsored": false,
+   "stockStatus": "OUT",
+   "promotions": [],
+   "badges": {
+    "dealBadge": {
+     "type": "SALE",
+     "text": "SAVE $0.79",
+     "mopDealText": null,
+     "points": null,
+     "name": "SALE",
+     "expiryDate": "2027-01-06T00:00:00Z",
+     "promoType": null
+    }
+   }
+  },
+  {
+   "code": "21479186_EA",
+   "name": "Creamy Tomato Ready to Serve Soup",
+   "link": "/creamy-tomato-ready-to-serve-soup/p/21479186_EA",
+   "brand": "Campbell's",
+   "packageSize": "515 ml",
+   "prices": {
+    "price": {
+     "value": 3.5,
+     "unit": "ea",
+     "quantity": 1,
+     "reasonCode": 2,
+     "type": "SPECIAL",
+     "expiryDate": "2026-12-09T00:00"
+    },
+    "wasPrice": {
+     "value": 3.99,
+     "unit": "ea",
+     "quantity": 1,
+     "reasonCode": null,
+     "type": "WAS",
+     "expiryDate": null
+    },
+    "comparisonPrices": [
+     {
+      "value": 0.68,
+      "unit": "ml",
+      "quantity": 100,
+      "reasonCode": null,
+      "type": "REGULAR",
+      "expiryDate": null
+     }
+    ],
+    "memberOnlyPrice": null,
+    "memberOnlyComparisonPrices": [],
+    "ehfTotal": null,
+    "deposit": null,
+    "environmentalHandlingFee": null,
+    "taxInfo": ""
+   },
+   "pricingUnits": {
+    "type": "SOLD_BY_EACH",
+    "unit": "ea",
+    "interval": 1,
+    "minOrderQuantity": 1,
+    "maxOrderQuantity": 24,
+    "weighted": false
+   },
+   "shoppable": true,
+   "upcs": [
+    "06321128406"
+   ],
+   "sponsored": false,
+   "stockStatus": "LOW",
+   "promotions": [],
+   "badges": {
+    "dealBadge": {
+     "type": "SALE",
+     "text": "SAVE $0.49",
+     "mopDealText": null,
+     "points": null,
+     "name": "SALE",
+     "expiryDate": "2026-12-09T00:00:00Z",
+     "promoType": null
+    }
+   }
+  },
+  {
+   "code": "21736353_EA",
+   "name": "Slow Simmered Loaded Baked Potato Soup",
+   "link": "/slow-simmered-loaded-baked-potato-soup/p/21736353_EA",
+   "brand": "President's Choice",
+   "packageSize": "700 ml",
+   "prices": {
+    "price": {
+     "value": 7.5,
+     "unit": "ea",
+     "quantity": 1,
+     "reasonCode": 1,
+     "type": "SPECIAL",
+     "expiryDate": "2026-12-09T00:00"
+    },
+    "wasPrice": null,
+    "comparisonPrices": [
+     {
+      "value": 1.07,
+      "unit": "ml",
+      "quantity": 100,
+      "reasonCode": null,
+      "type": "REGULAR",
+      "expiryDate": null
+     }
+    ],
+    "memberOnlyPrice": null,
+    "memberOnlyComparisonPrices": [],
+    "ehfTotal": null,
+    "deposit": null,
+    "environmentalHandlingFee": null,
+    "taxInfo": ""
+   },
+   "pricingUnits": {
+    "type": "SOLD_BY_EACH",
+    "unit": "ea",
+    "interval": 1,
+    "minOrderQuantity": 1,
+    "maxOrderQuantity": 25,
+    "weighted": false
+   },
+   "shoppable": true,
+   "upcs": [
+    "06038311145"
+   ],
+   "sponsored": false,
+   "stockStatus": "OK",
+   "promotions": [],
+   "badges": {
+    "mustTryBadge": {
+     "type": "MUST_TRY",
+     "text": "Must Try",
+     "mopDealText": null,
+     "points": null,
+     "name": "MUST_TRY",
+     "expiryDate": null,
+     "promoType": null
+    }
+   }
+  },
+  {
+   "code": "21756000_EA",
+   "name": "Condensed Grilled Cheese and Tomato Soup",
+   "link": "/condensed-grilled-cheese-and-tomato-soup/p/21756000_EA",
+   "brand": "Campbell's",
+   "packageSize": "284 ml",
+   "prices": {
+    "price": {
+     "value": 3.29,
+     "unit": "ea",
+     "quantity": 1,
+     "reasonCode": 4,
+     "type": "REGULAR",
+     "expiryDate": "9999-12-31T00:00"
+    },
+    "wasPrice": null,
+    "comparisonPrices": [
+     {
+      "value": 1.16,
+      "unit": "ml",
+      "quantity": 100,
+      "reasonCode": null,
+      "type": "REGULAR",
+      "expiryDate": null
+     }
+    ],
+    "memberOnlyPrice": null,
+    "memberOnlyComparisonPrices": [],
+    "ehfTotal": null,
+    "deposit": null,
+    "environmentalHandlingFee": null,
+    "taxInfo": ""
+   },
+   "pricingUnits": {
+    "type": "SOLD_BY_EACH",
+    "unit": "ea",
+    "interval": 1,
+    "minOrderQuantity": 1,
+    "maxOrderQuantity": 25,
+    "weighted": false
+   },
+   "shoppable": true,
+   "upcs": [
+    "06321129559"
+   ],
+   "sponsored": false,
+   "stockStatus": "OUT",
+   "promotions": [
+    {
+     "type": "DEAL",
+     "quantity": null,
+     "savings": null,
+     "value": null,
+     "promoCode": "000002903401",
+     "expiryDate": "9999-12-31T00:00:00Z",
+     "title": null,
+     "promoType": null,
+     "pricingMethod": "3",
+     "text": "PC Optimum Points",
+     "reward": "$_FIXED",
+     "callToAction": null
+    }
+   ],
+   "badges": {
+    "dealBadge": {
+     "type": "MULTI",
+     "text": "$2.25 MIN 2",
+     "mopDealText": null,
+     "points": null,
+     "name": "MULTI",
+     "expiryDate": null,
+     "promoType": "ZRP3"
+    }
+   }
+  },
+  {
+   "code": "21480479_EA",
+   "name": "Chunky Chicken with Rice Ready to Serve Soup",
+   "link": "/chunky-chicken-with-rice-ready-to-serve-soup/p/21480479_EA",
+   "brand": "Campbell's",
+   "packageSize": "515 ml",
+   "prices": {
+    "price": {
+     "value": 4.29,
+     "unit": "ea",
+     "quantity": 1,
+     "reasonCode": 4,
+     "type": "REGULAR",
+     "expiryDate": "9999-12-31T00:00"
+    },
+    "wasPrice": null,
+    "comparisonPrices": [
+     {
+      "value": 0.83,
+      "unit": "ml",
+      "quantity": 100,
+      "reasonCode": null,
+      "type": "REGULAR",
+      "expiryDate": null
+     }
+    ],
+    "memberOnlyPrice": null,
+    "memberOnlyComparisonPrices": [],
+    "ehfTotal": null,
+    "deposit": null,
+    "environmentalHandlingFee": null,
+    "taxInfo": ""
+   },
+   "pricingUnits": {
+    "type": "SOLD_BY_EACH",
+    "unit": "ea",
+    "interval": 1,
+    "minOrderQuantity": 1,
+    "maxOrderQuantity": 24,
+    "weighted": false
+   },
+   "shoppable": true,
+   "upcs": [
+    "06321128381"
+   ],
+   "sponsored": false,
+   "stockStatus": "OUT",
+   "promotions": [],
+   "badges": {}
+  },
+  {
+   "code": "21617886_EA",
+   "name": "Ready to Serve Thai Chicken Curry Ready to Serve Soup",
+   "link": "/ready-to-serve-thai-chicken-curry-ready-to-serve-s/p/21617886_EA",
+   "brand": "Campbell's",
+   "packageSize": "515 ml",
+   "prices": {
+    "price": {
+     "value": 3.5,
+     "unit": "ea",
+     "quantity": 1,
+     "reasonCode": 2,
+     "type": "SPECIAL",
+     "expiryDate": "2026-12-09T00:00"
+    },
+    "wasPrice": {
+     "value": 3.99,
+     "unit": "ea",
+     "quantity": 1,
+     "reasonCode": null,
+     "type": "WAS",
+     "expiryDate": null
+    },
+    "comparisonPrices": [
+     {
+      "value": 0.68,
+      "unit": "ml",
+      "quantity": 100,
+      "reasonCode": null,
+      "type": "REGULAR",
+      "expiryDate": null
+     }
+    ],
+    "memberOnlyPrice": null,
+    "memberOnlyComparisonPrices": [],
+    "ehfTotal": null,
+    "deposit": null,
+    "environmentalHandlingFee": null,
+    "taxInfo": ""
+   },
+   "pricingUnits": {
+    "type": "SOLD_BY_EACH",
+    "unit": "ea",
+    "interval": 1,
+    "minOrderQuantity": 1,
+    "maxOrderQuantity": 24,
+    "weighted": false
+   },
+   "shoppable": true,
+   "upcs": [
+    "06321128172"
+   ],
+   "sponsored": false,
+   "stockStatus": "OUT",
+   "promotions": [],
+   "badges": {
+    "dealBadge": {
+     "type": "SALE",
+     "text": "SAVE $0.49",
+     "mopDealText": null,
+     "points": null,
+     "name": "SALE",
+     "expiryDate": "2026-12-09T00:00:00Z",
+     "promoType": null
+    }
+   }
+  },
+  {
+   "code": "21736482_EA",
+   "name": "Slow Simmered Lobster Bisque Soup",
+   "link": "/slow-simmered-lobster-bisque-soup/p/21736482_EA",
+   "brand": "President's Choice",
+   "packageSize": "700 ml",
+   "prices": {
+    "price": {
+     "value": 7.5,
+     "unit": "ea",
+     "quantity": 1,
+     "reasonCode": 1,
+     "type": "SPECIAL",
+     "expiryDate": "2026-12-09T00:00"
+    },
+    "wasPrice": null,
+    "comparisonPrices": [
+     {
+      "value": 1.07,
+      "unit": "ml",
+      "quantity": 100,
+      "reasonCode": null,
+      "type": "REGULAR",
+      "expiryDate": null
+     }
+    ],
+    "memberOnlyPrice": null,
+    "memberOnlyComparisonPrices": [],
+    "ehfTotal": null,
+    "deposit": null,
+    "environmentalHandlingFee": null,
+    "taxInfo": ""
+   },
+   "pricingUnits": {
+    "type": "SOLD_BY_EACH",
+    "unit": "ea",
+    "interval": 1,
+    "minOrderQuantity": 1,
+    "maxOrderQuantity": 25,
+    "weighted": false
+   },
+   "shoppable": true,
+   "upcs": [
+    "06038311150"
+   ],
+   "sponsored": false,
+   "stockStatus": "OK",
+   "promotions": [],
+   "badges": {
+    "mustTryBadge": {
+     "type": "MUST_TRY",
+     "text": "Must Try",
+     "mopDealText": null,
+     "points": null,
+     "name": "MUST_TRY",
+     "expiryDate": null,
+     "promoType": null
+    }
+   }
+  },
+  {
+   "code": "21480440_EA",
+   "name": "Chunky Chicken à la King Ready to Serve Soup",
+   "link": "/chunky-chicken-la-king-ready-to-serve-soup/p/21480440_EA",
+   "brand": "Campbell's",
+   "packageSize": "515 ml",
+   "prices": {
+    "price": {
+     "value": 4.29,
+     "unit": "ea",
+     "quantity": 1,
+     "reasonCode": 4,
+     "type": "REGULAR",
+     "expiryDate": "9999-12-31T00:00"
+    },
+    "wasPrice": null,
+    "comparisonPrices": [
+     {
+      "value": 0.83,
+      "unit": "ml",
+      "quantity": 100,
+      "reasonCode": null,
+      "type": "REGULAR",
+      "expiryDate": null
+     }
+    ],
+    "memberOnlyPrice": null,
+    "memberOnlyComparisonPrices": [],
+    "ehfTotal": null,
+    "deposit": null,
+    "environmentalHandlingFee": null,
+    "taxInfo": ""
+   },
+   "pricingUnits": {
+    "type": "SOLD_BY_EACH",
+    "unit": "ea",
+    "interval": 1,
+    "minOrderQuantity": 1,
+    "maxOrderQuantity": 24,
+    "weighted": false
+   },
+   "shoppable": true,
+   "upcs": [
+    "06321128374"
+   ],
+   "sponsored": false,
+   "stockStatus": "OUT",
+   "promotions": [],
+   "badges": {}
+  },
+  {
+   "code": "21736321_EA",
+   "name": "Slow Simmered Beef Chili",
+   "link": "/slow-simmered-beef-chili/p/21736321_EA",
+   "brand": "President's Choice",
+   "packageSize": "700 g",
+   "prices": {
+    "price": {
+     "value": 7.5,
+     "unit": "ea",
+     "quantity": 1,
+     "reasonCode": 1,
+     "type": "SPECIAL",
+     "expiryDate": "2026-12-09T00:00"
+    },
+    "wasPrice": null,
+    "comparisonPrices": [
+     {
+      "value": 1.07,
+      "unit": "g",
+      "quantity": 100,
+      "reasonCode": null,
+      "type": "REGULAR",
+      "expiryDate": null
+     }
+    ],
+    "memberOnlyPrice": null,
+    "memberOnlyComparisonPrices": [],
+    "ehfTotal": null,
+    "deposit": null,
+    "environmentalHandlingFee": null,
+    "taxInfo": ""
+   },
+   "pricingUnits": {
+    "type": "SOLD_BY_EACH",
+    "unit": "ea",
+    "interval": 1,
+    "minOrderQuantity": 1,
+    "maxOrderQuantity": 25,
+    "weighted": false
+   },
+   "shoppable": true,
+   "upcs": [
+    "06038311148"
+   ],
+   "sponsored": false,
+   "stockStatus": "OUT",
+   "promotions": [],
+   "badges": {
+    "mustTryBadge": {
+     "type": "MUST_TRY",
+     "text": "Must Try",
+     "mopDealText": null,
+     "points": null,
+     "name": "MUST_TRY",
+     "expiryDate": null,
+     "promoType": null
+    }
+   }
+  },
+  {
+   "code": "21360401_EA",
+   "name": "Cream of Mushroom Soup",
+   "link": "/cream-of-mushroom-soup/p/21360401_EA",
+   "brand": "President's Choice",
+   "packageSize": "540 ml",
+   "prices": {
+    "price": {
+     "value": 3.0,
+     "unit": "ea",
+     "quantity": 1,
+     "reasonCode": 3,
+     "type": "SPECIAL",
+     "expiryDate": "2027-01-06T00:00"
+    },
+    "wasPrice": {
+     "value": 3.79,
+     "unit": "ea",
+     "quantity": 1,
+     "reasonCode": null,
+     "type": "WAS",
+     "expiryDate": null
+    },
+    "comparisonPrices": [
+     {
+      "value": 0.56,
+      "unit": "ml",
+      "quantity": 100,
+      "reasonCode": null,
+      "type": "REGULAR",
+      "expiryDate": null
+     }
+    ],
+    "memberOnlyPrice": null,
+    "memberOnlyComparisonPrices": [],
+    "ehfTotal": null,
+    "deposit": null,
+    "environmentalHandlingFee": null,
+    "taxInfo": ""
+   },
+   "pricingUnits": {
+    "type": "SOLD_BY_EACH",
+    "unit": "ea",
+    "interval": 1,
+    "minOrderQuantity": 1,
+    "maxOrderQuantity": 24,
+    "weighted": false
+   },
+   "shoppable": true,
+   "upcs": [
+    "06038368095"
+   ],
+   "sponsored": false,
+   "stockStatus": "OUT",
+   "promotions": [],
+   "badges": {
+    "dealBadge": {
+     "type": "SALE",
+     "text": "SAVE $0.79",
+     "mopDealText": null,
+     "points": null,
+     "name": "SALE",
+     "expiryDate": "2027-01-06T00:00:00Z",
+     "promoType": null
+    },
+    "preparedInCanadaBadge": {
+     "type": "PREPARED_IN_CANADA",
+     "text": "Prepared in Canada",
+     "mopDealText": null,
+     "points": null,
+     "name": "PREPARED_IN_CANADA",
+     "expiryDate": null,
+     "promoType": null
+    }
+   }
+  },
+  {
+   "code": "21479122_EA",
+   "name": "Cream of Mushroom Ready to Serve Soup",
+   "link": "/cream-of-mushroom-ready-to-serve-soup/p/21479122_EA",
+   "brand": "Campbell's",
+   "packageSize": "515 ml",
+   "prices": {
+    "price": {
+     "value": 3.5,
+     "unit": "ea",
+     "quantity": 1,
+     "reasonCode": 2,
+     "type": "SPECIAL",
+     "expiryDate": "2026-12-09T00:00"
+    },
+    "wasPrice": {
+     "value": 3.99,
+     "unit": "ea",
+     "quantity": 1,
+     "reasonCode": null,
+     "type": "WAS",
+     "expiryDate": null
+    },
+    "comparisonPrices": [
+     {
+      "value": 0.68,
+      "unit": "ml",
+      "quantity": 100,
+      "reasonCode": null,
+      "type": "REGULAR",
+      "expiryDate": null
+     }
+    ],
+    "memberOnlyPrice": null,
+    "memberOnlyComparisonPrices": [],
+    "ehfTotal": null,
+    "deposit": null,
+    "environmentalHandlingFee": null,
+    "taxInfo": ""
+   },
+   "pricingUnits": {
+    "type": "SOLD_BY_EACH",
+    "unit": "ea",
+    "interval": 1,
+    "minOrderQuantity": 1,
+    "maxOrderQuantity": 24,
+    "weighted": false
+   },
+   "shoppable": true,
+   "upcs": [
+    "06321128409"
+   ],
+   "sponsored": false,
+   "stockStatus": "OUT",
+   "promotions": [],
+   "badges": {
+    "dealBadge": {
+     "type": "SALE",
+     "text": "SAVE $0.49",
+     "mopDealText": null,
+     "points": null,
+     "name": "SALE",
+     "expiryDate": "2026-12-09T00:00:00Z",
+     "promoType": null
+    }
+   }
+  },
+  {
+   "code": "21755938_EA",
+   "name": "Condensed Chicken Soup with Cool Shapes Pasta",
+   "link": "/condensed-chicken-soup-with-cool-shapes-pasta/p/21755938_EA",
+   "brand": "Campbell's",
+   "packageSize": "284 ml",
+   "prices": {
+    "price": {
+     "value": 3.29,
+     "unit": "ea",
+     "quantity": 1,
+     "reasonCode": 4,
+     "type": "REGULAR",
+     "expiryDate": "9999-12-31T00:00"
+    },
+    "wasPrice": null,
+    "comparisonPrices": [
+     {
+      "value": 1.16,
+      "unit": "ml",
+      "quantity": 100,
+      "reasonCode": null,
+      "type": "REGULAR",
+      "expiryDate": null
+     }
+    ],
+    "memberOnlyPrice": null,
+    "memberOnlyComparisonPrices": [],
+    "ehfTotal": null,
+    "deposit": null,
+    "environmentalHandlingFee": null,
+    "taxInfo": ""
+   },
+   "pricingUnits": {
+    "type": "SOLD_BY_EACH",
+    "unit": "ea",
+    "interval": 1,
+    "minOrderQuantity": 1,
+    "maxOrderQuantity": 25,
+    "weighted": false
+   },
+   "shoppable": true,
+   "upcs": [
+    "06321129591"
+   ],
+   "sponsored": false,
+   "stockStatus": "OUT",
+   "promotions": [
+    {
+     "type": "DEAL",
+     "quantity": null,
+     "savings": null,
+     "value": null,
+     "promoCode": "000002903401",
+     "expiryDate": "9999-12-31T00:00:00Z",
+     "title": null,
+     "promoType": null,
+     "pricingMethod": "3",
+     "text": "PC Optimum Points",
+     "reward": "$_FIXED",
+     "callToAction": null
+    }
+   ],
+   "badges": {
+    "dealBadge": {
+     "type": "MULTI",
+     "text": "$2.25 MIN 2",
+     "mopDealText": null,
+     "points": null,
+     "name": "MULTI",
+     "expiryDate": null,
+     "promoType": "ZRP3"
+    }
+   }
+  },
+  {
+   "code": "21751918_EA",
+   "name": "Extra Cheesy Ramen bowl",
+   "link": "/extra-cheesy-ramen-bowl/p/21751918_EA",
+   "brand": "Kraft",
+   "packageSize": "97 g",
+   "prices": {
+    "price": {
+     "value": 3.99,
+     "unit": "ea",
+     "quantity": 1,
+     "reasonCode": 4,
+     "type": "REGULAR",
+     "expiryDate": "9999-12-31T00:00"
+    },
+    "wasPrice": null,
+    "comparisonPrices": [
+     {
+      "value": 4.11,
+      "unit": "g",
+      "quantity": 100,
+      "reasonCode": null,
+      "type": "REGULAR",
+      "expiryDate": null
+     }
+    ],
+    "memberOnlyPrice": null,
+    "memberOnlyComparisonPrices": [],
+    "ehfTotal": null,
+    "deposit": null,
+    "environmentalHandlingFee": null,
+    "taxInfo": ""
+   },
+   "pricingUnits": {
+    "type": "SOLD_BY_EACH",
+    "unit": "ea",
+    "interval": 1,
+    "minOrderQuantity": 1,
+    "maxOrderQuantity": 25,
+    "weighted": false
+   },
+   "shoppable": true,
+   "upcs": [
+    "06810090796"
+   ],
+   "sponsored": false,
+   "stockStatus": "OUT",
+   "promotions": [],
+   "badges": {}
+  },
+  {
+   "code": "20003627001_EA",
+   "name": "Condensed 40% Less Salt Cream of Mushroom Soup",
+   "link": "/condensed-40-less-salt-cream-of-mushroom-soup/p/20003627001_EA",
+   "brand": "Campbell's",
+   "packageSize": "284 ml",
+   "prices": {
+    "price": {
+     "value": 3.49,
+     "unit": "ea",
+     "quantity": 1,
+     "reasonCode": 4,
+     "type": "REGULAR",
+     "expiryDate": "9999-12-31T00:00"
+    },
+    "wasPrice": null,
+    "comparisonPrices": [
+     {
+      "value": 1.23,
+      "unit": "ml",
+      "quantity": 100,
+      "reasonCode": null,
+      "type": "REGULAR",
+      "expiryDate": null
+     }
+    ],
+    "memberOnlyPrice": null,
+    "memberOnlyComparisonPrices": [],
+    "ehfTotal": null,
+    "deposit": null,
+    "environmentalHandlingFee": null,
+    "taxInfo": ""
+   },
+   "pricingUnits": {
+    "type": "SOLD_BY_EACH",
+    "unit": "ea",
+    "interval": 1,
+    "minOrderQuantity": 1,
+    "maxOrderQuantity": 24,
+    "weighted": false
+   },
+   "shoppable": true,
+   "upcs": [
+    "06321110241"
+   ],
+   "sponsored": false,
+   "stockStatus": "OUT",
+   "promotions": [
+    {
+     "type": "DEAL",
+     "quantity": null,
+     "savings": null,
+     "value": null,
+     "promoCode": "000002903401",
+     "expiryDate": "9999-12-31T00:00:00Z",
+     "title": null,
+     "promoType": null,
+     "pricingMethod": "3",
+     "text": "PC Optimum Points",
+     "reward": "$_FIXED",
+     "callToAction": null
+    }
+   ],
+   "badges": {
+    "dealBadge": {
+     "type": "MULTI",
+     "text": "$2.25 MIN 2",
+     "mopDealText": null,
+     "points": null,
+     "name": "MULTI",
+     "expiryDate": null,
+     "promoType": "ZRP3"
+    }
+   }
+  },
+  {
+   "code": "20322348006_EA",
+   "name": "Ready to Use Chicken Broth",
+   "link": "/ready-to-use-chicken-broth/p/20322348006_EA",
+   "brand": "Campbell's",
+   "packageSize": "900 ml",
+   "prices": {
+    "price": {
+     "value": 2.99,
+     "unit": "ea",
+     "quantity": 1,
+     "reasonCode": 4,
+     "type": "REGULAR",
+     "expiryDate": "9999-12-31T00:00"
+    },
+    "wasPrice": null,
+    "comparisonPrices": [
+     {
+      "value": 0.33,
+      "unit": "ml",
+      "quantity": 100,
+      "reasonCode": null,
+      "type": "REGULAR",
+      "expiryDate": null
+     }
+    ],
+    "memberOnlyPrice": null,
+    "memberOnlyComparisonPrices": [],
+    "ehfTotal": null,
+    "deposit": null,
+    "environmentalHandlingFee": null,
+    "taxInfo": ""
+   },
+   "pricingUnits": {
+    "type": "SOLD_BY_EACH",
+    "unit": "ea",
+    "interval": 1,
+    "minOrderQuantity": 1,
+    "maxOrderQuantity": 24,
+    "weighted": false
+   },
+   "shoppable": true,
+   "upcs": [
+    "06321119455"
+   ],
+   "sponsored": false,
+   "stockStatus": "OK",
+   "promotions": [],
+   "badges": {
+    "preparedInCanadaBadge": {
+     "type": "PREPARED_IN_CANADA",
+     "text": "Prepared in Canada",
+     "mopDealText": null,
+     "points": null,
+     "name": "PREPARED_IN_CANADA",
+     "expiryDate": null,
+     "promoType": null
+    }
+   }
+  },
+  {
+   "code": "20322348003_EA",
+   "name": "Ready to Use Beef Broth",
+   "link": "/ready-to-use-beef-broth/p/20322348003_EA",
+   "brand": "Campbell's",
+   "packageSize": "900 ml",
+   "prices": {
+    "price": {
+     "value": 2.99,
+     "unit": "ea",
+     "quantity": 1,
+     "reasonCode": 4,
+     "type": "REGULAR",
+     "expiryDate": "9999-12-31T00:00"
+    },
+    "wasPrice": null,
+    "comparisonPrices": [
+     {
+      "value": 0.33,
+      "unit": "ml",
+      "quantity": 100,
+      "reasonCode": null,
+      "type": "REGULAR",
+      "expiryDate": null
+     }
+    ],
+    "memberOnlyPrice": null,
+    "memberOnlyComparisonPrices": [],
+    "ehfTotal": null,
+    "deposit": null,
+    "environmentalHandlingFee": null,
+    "taxInfo": ""
+   },
+   "pricingUnits": {
+    "type": "SOLD_BY_EACH",
+    "unit": "ea",
+    "interval": 1,
+    "minOrderQuantity": 1,
+    "maxOrderQuantity": 24,
+    "weighted": false
+   },
+   "shoppable": true,
+   "upcs": [
+    "06321114358"
+   ],
+   "sponsored": false,
+   "stockStatus": "OK",
+   "promotions": [],
+   "badges": {
+    "preparedInCanadaBadge": {
+     "type": "PREPARED_IN_CANADA",
+     "text": "Prepared in Canada",
+     "mopDealText": null,
+     "points": null,
+     "name": "PREPARED_IN_CANADA",
+     "expiryDate": null,
+     "promoType": null
+    }
+   }
+  },
+  {
+   "code": "21751719_EA",
+   "name": "Cheesy Ramen bowl with Extra Heat",
+   "link": "/cheesy-ramen-bowl-with-extra-heat/p/21751719_EA",
+   "brand": "Kraft",
+   "packageSize": "97 g",
+   "prices": {
+    "price": {
+     "value": 3.99,
+     "unit": "ea",
+     "quantity": 1,
+     "reasonCode": 4,
+     "type": "REGULAR",
+     "expiryDate": "9999-12-31T00:00"
+    },
+    "wasPrice": null,
+    "comparisonPrices": [
+     {
+      "value": 4.11,
+      "unit": "g",
+      "quantity": 100,
+      "reasonCode": null,
+      "type": "REGULAR",
+      "expiryDate": null
+     }
+    ],
+    "memberOnlyPrice": null,
+    "memberOnlyComparisonPrices": [],
+    "ehfTotal": null,
+    "deposit": null,
+    "environmentalHandlingFee": null,
+    "taxInfo": ""
+   },
+   "pricingUnits": {
+    "type": "SOLD_BY_EACH",
+    "unit": "ea",
+    "interval": 1,
+    "minOrderQuantity": 1,
+    "maxOrderQuantity": 25,
+    "weighted": false
+   },
+   "shoppable": true,
+   "upcs": [
+    "06810090794"
+   ],
+   "sponsored": false,
+   "stockStatus": "OUT",
+   "promotions": [],
+   "badges": {}
+  },
+  {
+   "code": "21189607_EA",
+   "name": "Beef Broth",
+   "link": "/beef-broth/p/21189607_EA",
+   "brand": "No Name",
+   "packageSize": "900 ml",
+   "prices": {
+    "price": {
+     "value": 2.29,
+     "unit": "ea",
+     "quantity": 1,
+     "reasonCode": 4,
+     "type": "REGULAR",
+     "expiryDate": "9999-12-31T00:00"
+    },
+    "wasPrice": null,
+    "comparisonPrices": [
+     {
+      "value": 0.25,
+      "unit": "ml",
+      "quantity": 100,
+      "reasonCode": null,
+      "type": "REGULAR",
+      "expiryDate": null
+     }
+    ],
+    "memberOnlyPrice": null,
+    "memberOnlyComparisonPrices": [],
+    "ehfTotal": null,
+    "deposit": null,
+    "environmentalHandlingFee": null,
+    "taxInfo": ""
+   },
+   "pricingUnits": {
+    "type": "SOLD_BY_EACH",
+    "unit": "ea",
+    "interval": 1,
+    "minOrderQuantity": 1,
+    "maxOrderQuantity": 24,
+    "weighted": false
+   },
+   "shoppable": true,
+   "upcs": [
+    "06038321610"
+   ],
+   "sponsored": false,
+   "stockStatus": "OUT",
+   "promotions": [],
+   "badges": {
+    "preparedInCanadaBadge": {
+     "type": "PREPARED_IN_CANADA",
+     "text": "Prepared in Canada",
+     "mopDealText": null,
+     "points": null,
+     "name": "PREPARED_IN_CANADA",
+     "expiryDate": null,
+     "promoType": null
+    }
+   }
+  },
+  {
+   "code": "21189611_EA",
+   "name": "Chicken Broth",
+   "link": "/chicken-broth/p/21189611_EA",
+   "brand": "No Name",
+   "packageSize": "900 ml",
+   "prices": {
+    "price": {
+     "value": 2.29,
+     "unit": "ea",
+     "quantity": 1,
+     "reasonCode": 4,
+     "type": "REGULAR",
+     "expiryDate": "9999-12-31T00:00"
+    },
+    "wasPrice": null,
+    "comparisonPrices": [
+     {
+      "value": 0.25,
+      "unit": "ml",
+      "quantity": 100,
+      "reasonCode": null,
+      "type": "REGULAR",
+      "expiryDate": null
+     }
+    ],
+    "memberOnlyPrice": null,
+    "memberOnlyComparisonPrices": [],
+    "ehfTotal": null,
+    "deposit": null,
+    "environmentalHandlingFee": null,
+    "taxInfo": ""
+   },
+   "pricingUnits": {
+    "type": "SOLD_BY_EACH",
+    "unit": "ea",
+    "interval": 1,
+    "minOrderQuantity": 1,
+    "maxOrderQuantity": 24,
+    "weighted": false
+   },
+   "shoppable": true,
+   "upcs": [
+    "06038321608"
+   ],
+   "sponsored": false,
+   "stockStatus": "OUT",
+   "promotions": [],
+   "badges": {
+    "preparedInCanadaBadge": {
+     "type": "PREPARED_IN_CANADA",
+     "text": "Prepared in Canada",
+     "mopDealText": null,
+     "points": null,
+     "name": "PREPARED_IN_CANADA",
+     "expiryDate": null,
+     "promoType": null
+    }
+   }
+  },
+  {
+   "code": "20705902_EA",
+   "name": "No Salt Added Vegetable Broth",
+   "link": "/no-salt-added-vegetable-broth/p/20705902_EA",
+   "brand": "Campbell's",
+   "packageSize": "900 ml",
+   "prices": {
+    "price": {
+     "value": 2.99,
+     "unit": "ea",
+     "quantity": 1,
+     "reasonCode": 4,
+     "type": "REGULAR",
+     "expiryDate": "9999-12-31T00:00"
+    },
+    "wasPrice": null,
+    "comparisonPrices": [
+     {
+      "value": 0.33,
+      "unit": "ml",
+      "quantity": 100,
+      "reasonCode": null,
+      "type": "REGULAR",
+      "expiryDate": null
+     }
+    ],
+    "memberOnlyPrice": null,
+    "memberOnlyComparisonPrices": [],
+    "ehfTotal": null,
+    "deposit": null,
+    "environmentalHandlingFee": null,
+    "taxInfo": ""
+   },
+   "pricingUnits": {
+    "type": "SOLD_BY_EACH",
+    "unit": "ea",
+    "interval": 1,
+    "minOrderQuantity": 1,
+    "maxOrderQuantity": 24,
+    "weighted": false
+   },
+   "shoppable": true,
+   "upcs": [
+    "06321120641"
+   ],
+   "sponsored": false,
+   "stockStatus": "OUT",
+   "promotions": [],
+   "badges": {
+    "preparedInCanadaBadge": {
+     "type": "PREPARED_IN_CANADA",
+     "text": "Prepared in Canada",
+     "mopDealText": null,
+     "points": null,
+     "name": "PREPARED_IN_CANADA",
+     "expiryDate": null,
+     "promoType": null
+    }
+   }
+  },
+  {
+   "code": "20091906_EA",
+   "name": "Classique Chili With Beans",
+   "link": "/classique-chili-with-beans/p/20091906_EA",
+   "brand": "Stagg",
+   "packageSize": "425 g",
+   "prices": {
+    "price": {
+     "value": 4.49,
+     "unit": "ea",
+     "quantity": 1,
+     "reasonCode": 4,
+     "type": "REGULAR",
+     "expiryDate": "9999-12-31T00:00"
+    },
+    "wasPrice": null,
+    "comparisonPrices": [
+     {
+      "value": 1.06,
+      "unit": "g",
+      "quantity": 100,
+      "reasonCode": null,
+      "type": "REGULAR",
+      "expiryDate": null
+     }
+    ],
+    "memberOnlyPrice": null,
+    "memberOnlyComparisonPrices": [],
+    "ehfTotal": null,
+    "deposit": null,
+    "environmentalHandlingFee": null,
+    "taxInfo": ""
+   },
+   "pricingUnits": {
+    "type": "SOLD_BY_EACH",
+    "unit": "ea",
+    "interval": 1,
+    "minOrderQuantity": 1,
+    "maxOrderQuantity": 24,
+    "weighted": false
+   },
+   "shoppable": true,
+   "upcs": [
+    "07110630081"
+   ],
+   "sponsored": false,
+   "stockStatus": "OUT",
+   "promotions": [
+    {
+     "type": "DEAL",
+     "quantity": null,
+     "savings": null,
+     "value": null,
+     "promoCode": "000002886009",
+     "expiryDate": "9999-12-31T00:00:00Z",
+     "title": null,
+     "promoType": null,
+     "pricingMethod": "3",
+     "text": "PC Optimum Points",
+     "reward": "$_FIXED",
+     "callToAction": null
+    }
+   ],
+   "badges": {
+    "dealBadge": {
+     "type": "MULTI",
+     "text": "$4.00 MIN 2",
+     "mopDealText": null,
+     "points": null,
+     "name": "MULTI",
+     "expiryDate": null,
+     "promoType": "ZRP3"
+    }
+   }
+  },
+  {
+   "code": "21681758_EA",
+   "name": "Vegan Meal Complement Triple Bean Chili",
+   "link": "/vegan-meal-complement-triple-bean-chili/p/21681758_EA",
+   "brand": "Sprague",
+   "packageSize": "398 ml",
+   "prices": {
+    "price": {
+     "value": 3.49,
+     "unit": "ea",
+     "quantity": 1,
+     "reasonCode": 4,
+     "type": "REGULAR",
+     "expiryDate": "9999-12-31T00:00"
+    },
+    "wasPrice": null,
+    "comparisonPrices": [
+     {
+      "value": 0.88,
+      "unit": "ml",
+      "quantity": 100,
+      "reasonCode": null,
+      "type": "REGULAR",
+      "expiryDate": null
+     }
+    ],
+    "memberOnlyPrice": null,
+    "memberOnlyComparisonPrices": [],
+    "ehfTotal": null,
+    "deposit": null,
+    "environmentalHandlingFee": null,
+    "taxInfo": ""
+   },
+   "pricingUnits": {
+    "type": "SOLD_BY_EACH",
+    "unit": "ea",
+    "interval": 1,
+    "minOrderQuantity": 1,
+    "maxOrderQuantity": 25,
+    "weighted": false
+   },
+   "shoppable": true,
+   "upcs": [
+    "06114817601"
+   ],
+   "sponsored": false,
+   "stockStatus": "OUT",
+   "promotions": [],
+   "badges": {
+    "preparedInCanadaBadge": {
+     "type": "PREPARED_IN_CANADA",
+     "text": "Prepared in Canada",
+     "mopDealText": null,
+     "points": null,
+     "name": "PREPARED_IN_CANADA",
+     "expiryDate": null,
+     "promoType": null
+    }
+   }
+  }
+ ],
+ "pagination": {
+  "pageNumber": 0,
+  "pageSize": 48,
+  "totalResults": 42
+ }
+}

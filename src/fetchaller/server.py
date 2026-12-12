@@ -459,6 +459,12 @@ async def cleanup_server(server) -> None:
     except ImportError:
         pass
 
+    try:
+        from .food import close_all as close_food_sessions  # every grocery session, registered as it is built
+        cleanup_fns.append(close_food_sessions)
+    except ImportError:
+        pass
+
     for fn in cleanup_fns:
         try:
             await fn()
@@ -1405,7 +1411,10 @@ def create_server(
                             "type": "integer",
                             "minimum": 1,
                             "maximum": 300,
-                            "description": "Request timeout in seconds (default: 10)",
+                            "description": (
+                                "Request timeout in seconds (default: 10). A cold read of a site through the "
+                                "browser solver can take up to about 25 s; pass 60 for one."
+                            ),
                         },
                         "raw": {
                             "type": "boolean",
@@ -1780,7 +1789,7 @@ def create_server(
                             "maxLength": 256,
                             "description": (
                                 "City name, optionally with province/state "
-                                "(e.g. \"toronto\", \"st catharines, ON\", \"seattle\")"
+                                "(e.g. \"toronto\", \"ottawa, ON\", \"seattle\")"
                             ),
                         },
                         "platforms": {
@@ -1864,8 +1873,9 @@ def create_server(
                             "description": (
                                 "Re-check each posting's own location against "
                                 "`location`. LinkedIn filters by radius, so a "
-                                "St. Catharines search returns GTA postings; with "
-                                "this on they are dropped and counted."
+                                "smaller city's search can return only postings "
+                                "from the nearest metro area; with this on they are "
+                                "dropped and counted."
                             ),
                         },
                         "geo_id": {
@@ -2505,7 +2515,7 @@ def create_server(
                         "title": {"type": "string", "maxLength": 256,
                                   "description": 'Job title or keywords, e.g. "administrative assistant"'},
                         "location": {"type": "string", "maxLength": 256,
-                                     "description": 'City, e.g. "St. Catharines, ON"'},
+                                     "description": 'City, e.g. "Ottawa, ON"'},
                         "radius_km": {"type": "integer", "minimum": 0, "maximum": 100,
                                       "description": "Search radius in km (0 = Indeed's default 25)"},
                         "strict_title": {"type": "boolean", "default": True,
@@ -2563,7 +2573,7 @@ def create_server(
                             "maxLength": 256,
                             "description": (
                                 'Canadian city, ideally with province, e.g. '
-                                '"St. Catharines, ON". Ambiguous names resolve to the '
+                                '"Ottawa, ON". Ambiguous names resolve to the '
                                 "province given."
                             ),
                         },
@@ -2573,8 +2583,9 @@ def create_server(
                             "maximum": 500,
                             "description": (
                                 "Search radius around the city in km (default: 50, "
-                                "Job Bank's own). Measured from St. Catharines: 10 km "
-                                "gives 152 postings, 25 km 424, 50 km 1036, 100 km 10327."
+                                "Job Bank's own). Measured near a mid-size Ontario city: "
+                                "10 km gave 152 postings, 25 km 424, 50 km 1036, "
+                                "100 km 10327."
                             ),
                         },
                         "strict_title": {
@@ -2635,8 +2646,8 @@ def create_server(
                             "type": "string",
                             "maxLength": 256,
                             "description": (
-                                'Canadian city or province, e.g. "St. Catharines, ON", '
-                                '"Ottawa", "Ontario". "Canada" covers the whole board '
+                                'Canadian city or province, e.g. "Ottawa, ON", '
+                                '"Toronto", "Ontario". "Canada" covers the whole board '
                                 "and is treated as no filter."
                             ),
                         },

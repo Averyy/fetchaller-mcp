@@ -1,5 +1,325 @@
 # Changelog
 
+## 3.9.0 (unreleased)
+
+Pins wafer 0.8.0 (wreq 0.13.1, Patchright 1.64.4): it flags Fastly, Discourse
+and eBay challenges, BJ's `cpr_chlge` 429 and PerimeterX's `/blocked` redirect;
+it reports `browser_outcome` on a challenge it returns; eBay's splash is cleared
+for the URL asked for. fetchaller's own BJ's check and its elapsed-time guess
+at a solve's outcome are gone. faster-whisper and its three dependencies leave
+the lock.
+
+- `fetch` reads grocery and food-manufacturer sites from each site's own data
+  (32 modules in `food/sites/`): product pages with UPC, ingredients and
+  Nutrition Facts where the site publishes them, and category and search
+  listings with paging. Stores: Sobeys, Safeway, Thrifty Foods, FreshCo,
+  Foodland and IGA; the 13 Loblaw banners; Voila; Metro, Food Basics and
+  Super C; Walmart.ca; Costco.ca product pages; Shoppers Drug Mart; London
+  Drugs; Dollarama; Giant Tiger; T&T; Pusateri's; Well.ca; Bulk Barn; Farm Boy;
+  Calgary Co-op and Rexall; Save-On-Foods, Urban Fare, PriceSmart Foods,
+  Quality Foods and ShopRite; BJ's; 19 Kroger banners (Kroger, Fred Meyer,
+  Harris Teeter and King Soopers read live, the other 15 unverified); Stop &
+  Shop, Giant Food, Food Lion, Hannaford and The GIANT Company. Manufacturers
+  (no price): Kraft Heinz, Nestle, Kellogg's, Campbell's, Maple Leaf, McCain,
+  Dempster's, Dairyland, Activia, Oikos, Danone yogurts and Tasty Rewards, all
+  Canada. Per site detail is in `docs/food-sources.md`.
+- Every price names the store or region it is for, and a missing price is
+  "none", never zero. A label value the site does not give is `-`. A barcode
+  is shown as a UPC only when it passes the GS1 check digit; a dropped check
+  digit is restored and marked. A label published only as a photo is said to
+  be one, never read. Search rows with none of the query words are marked. An
+  unknown category, a page past the end, or an unknown product the site
+  answers 200 for is an error, never an empty shelf.
+- A code that passes the check digit but is the store's own is no UPC either.
+  Save-On-Foods and its sister banners show a Bake Shop item's in-store
+  bakery code, laid out 000IIIII00000C (0002IIII00000C when the item starts
+  with 2), with no UPC and a note naming the layout, and the Mercatus UPC
+  lookup returns a looked-up store code (bakery code, padded PLU,
+  store-assigned `2...` code) with no UPC or GTIN and a note. A code of a
+  length no barcode has (under 8 or over 14 digits) is said to be that
+  length, not a failed check digit. Giant Tiger notes a barcode that fails
+  the check digit, and its listings count the rows that have a UPC.
+- A grocery read answered with a 429 that wafer or the site names a
+  challenge (BJ's `cpr_chlge`, metro.ca's Cloudflare 429) is sent to the
+  browser solver; only a plain 429 holds the host.
+- A grocery read refused in a way only the site names as a challenge (a bare
+  403, or Walmart.ca's PerimeterX redirect to `/blocked`) now says wafer does
+  not flag it and reports no browser solve for it. It said the browser solver
+  had failed to clear it.
+- Every fixed store is the site's own configured default (from its config,
+  or what it answers with no location) or a store in the chain's head-office
+  city, never one a site picked from where fetchaller was tested:
+  Kroger Oakley Marketplace, Cincinnati; Harris Teeter Plantation Market,
+  Matthews NC; King Soopers Virginia Village, Denver; Metro and Super C,
+  Montréal; Food Basics, Etobicoke; Atlantic Superstore Joseph Howe Dr,
+  Halifax. Real Canadian Superstore (store 1033, Gerry Fitzgerald Dr, Toronto)
+  and Independent City Market (store 7522) read their sites' own defaults.
+  Rexall's guest is first placed at a Mississauga postal code (Rexall's
+  head-office city), and Dollarama's examples use a Montréal store.
+  Walmart.ca and the other Kroger banners price for the store the site picks
+  from the caller's IP, and Voila for the delivery region its server gives the
+  session, read from the site's own page data; each is named in the output,
+  and a Voila region that cannot be read is said to be unknown.
+- Metro, Food Basics and Super C quote one unit's price ("$6.99 ea."); a
+  multi-buy ("2 / $9.00", $4.50 each) and the site's unit price at that rate
+  are a note.
+- A Costco.ca product URL may end in one of the product's item numbers: the
+  product is read with that item's UPC, label and price. A page for another
+  product or item, or a redirect to another id, is an error naming both, and
+  a price is shown only beside the item it is for.
+- London Drugs reads an ingredient specification the site writes as HTML
+  (line breaks, `&nbsp;`, `&amp;`; Materna Prenatal) as text, its line breaks
+  kept.
+- London Drugs: a page the site sends to its scheduled-maintenance page is
+  reported as maintenance, naming the redirect target, and says to try again
+  later; it was reported as a missing product. Any other redirect away from
+  the page being read is an error naming its target; the site's own
+  slug-correcting redirect is still followed, also when it writes the
+  product code in other letter case.
+- Kellogg's Canada labels show a value smartLabel writes as a bound
+  (`<lt/>1 g`) as written, "Protein (<1 g)", never as the number, and such a
+  value does not fail the label. Vitamin E and soluble and insoluble fibre are
+  shown where the label gives them. A Canadian record that holds a US-format
+  label (some Kashi GO and Bear Naked items) shows its carbohydrate, added
+  sugars and protein % Daily Values and says it is US-format, with no note
+  that its saturated fat %DV covers trans fat. A label with no product name is
+  named for the product's own brand ("Kashi product").
+- A French-only label keeps its own words, "Trans" included.
+  faitavecnestle.ca's % Daily Value written sign first ("% 15") is read as a
+  percent, and a Nestle product whose breadcrumb names no brand takes it from
+  the site's brand menu. Kellogg's French brand pages are titled with the
+  brand alone, though the site spaces their titles with non-breaking spaces.
+- Listings: a Dempster's search page past the end is an error saying the page
+  draws no results or count. The Mercatus banners show the size in a
+  product's name where the site's size is that figure rounded to a whole
+  number (14.1 oz sent as 14), and give the note that a search returns about
+  250 results for any query (every banner but ShopRite, whose count is exact)
+  only for an unfiltered search. T&T's last page says when Magento counts
+  products none of its pages lists. Kroger says how many a multi-buy price
+  ("4 For $5.00") takes, regular or on sale. An unknown Calgary Co-op
+  collection (a 200 placeholder) is an error, and an unknown BJ's collection
+  says the listing service answered HTTP 404.
+- Shoppers Drug Mart, the Ahold banners (DataDome), BJ's product pages and
+  Kroger search and category pages are read through the server's browser
+  solver. A cold read there, and on Calgary Co-op and Rexall (paced API
+  calls; a cold Rexall read places its guest first, about 14-15 s), can take
+  up to about 25 s, past `fetch`'s default 10 s timeout: pass 60. So can
+  Metro, Food Basics and Super C right after another read (paced 24 s apart,
+  because Cloudflare refuses them faster), a Voila page past the first that is
+  not yet cached (walked from page 1), and Walmart.ca, London Drugs and
+  Costco.ca product pages when a refusal goes to the solver. An error says to
+  retry with a longer timeout only when the timeout, not the site, cut the
+  read short; a site module's own failure is an error naming the site.
+- Docker checks on an Apple Silicon Mac (2026-12-08 to 2026-12-10). The Ahold
+  banners' DataDome refusals came from amd64 emulation, which on 2026-12-10
+  was refused every load, stock Chrome with no wafer included; a native Linux
+  arm64 container was served. Such a read fails saying the solve did not clear.
+  Shoppers Drug Mart's page was refused only under emulation, but in the native
+  arm64 container its product API then answered the solved session HTTP 403
+  (Akamai's "Access Denied", 1 of 1), so the read failed there while macOS
+  reads it (tracked as a wafer issue). homedepot.com was refused in every
+  local Docker container, stock Chrome included. The deploy host has not been
+  measured for any of them.
+- `fetch` inflates gzipped sitemaps (`sitemap-1.xml.gz`), up to 100 MB,
+  whether sent as `application/x-gzip` or as `text/plain` at a `.gz` URL (as
+  Open Library sends them), with no Content-Encoding. It renders a sitemap or
+  sitemap index as its URLs with `lastmod`, headed with its count ("1 URL",
+  "1 child sitemap"): up to 500 rows a page, fitted to `maxTokens`, with
+  `#page=N` or `#start=N` on the URL picking the slice and a "Next page" link
+  to the rest. A slice past the end is an error, malformed XML is returned as
+  it is, and `.tar.gz` archives are not inflated.
+- `DomainRateLimiter.wait(fail_on_backoff=True)` raises `BackoffActive` at
+  once while a 429 hold is on, or when one starts during the wait, instead of
+  sleeping through it, so a grocery read of a held host fails saying when to
+  retry; a pacing wait the timeout cannot cover fails at once too.
+  `ratelimit.all_limiters()` lists every limiter wherever it is built, so
+  tests reset them all.
+- Server shutdown closes every grocery session.
+- Until the next wafer release, a Walmart.ca PerimeterX redirect to `/blocked`
+  is reported as a block and not solved (wafer's fix is committed there, not
+  released).
+- Reddit threads: a comment its author deleted no longer claims "score
+  hidden". Reddit returns no score for it, so its heading shows none
+  (`u/[deleted] · <date> · collapsed`). The Reddit parity gate counts these
+  cards.
+- Reddit request queue: when a Reddit backoff (after a 403 or 429) is longer
+  than the queue's maximum wait, a request with a caller timeout fails with
+  the queue's own reason, which names the backoff, instead of a timeout that
+  had not happened. `fetch` and `browse_reddit` still show their own timeout
+  text in its place, so users see no change until they pass it through.
+- A DuckDuckGo search blocked by its bot check (its image-CAPTCHA "anomaly"
+  page) fails saying "DuckDuckGo served its bot check instead of results"; it
+  said DuckDuckGo had served its homepage. The 300-second hold is unchanged.
+- A fetch that timed out while an HTML or PDF parser process was still
+  starting could leave one parser running beyond the limit, and a parser
+  start cancelled before it got a thread could use up an isolated-parser slot
+  for good, slowing every later HTML read until restart. The slot is now held
+  until the child is gone, and a start whose caller has left launches nothing.
+- Pages that keep their spinners hidden by a CSS class or HTML's own hidden
+  content (`<template>`, a closed `<details>` or `<dialog>`, `popover`), or
+  inside links, buttons, labels, modals, popovers and page preloaders, no
+  longer get a false "loading placeholder" `possibly_js_rendered` warning:
+  Discourse forums, Lever application forms, GitHub, Mouser and amazon.ca
+  product pages. A region the page really fills after load, such as Brave's
+  AI answer, is still flagged.
+- Amazon product pages drop Amabot merchandising slots (ads and promos such
+  as amazon.com's Alexa+ banner), so an empty skeleton in one no longer gives
+  amazon.com pages a "loading placeholder" warning.
+- Job boards: Ashby postings no longer show an empty `applicationForm`
+  section (Ashby stopped including the form in the page data). BambooHR
+  postings no longer print an all-null location record. Dayforce board
+  snippets stay on one line when a description mixes plain-text line breaks
+  into its HTML. JazzHR boards without department headings (earthdailyagro)
+  report each posting's department, and keep it out of the location.
+  wellfound.com job URLs without their slug, which now answer HTTP 404, again
+  say to use the full `/jobs/{id}-{slug}` form instead of a bare "HTTP 404".
+- `search_oracle_jobs` (Oracle, Uber) with a location no longer drops
+  postings that match through a secondary location: a Canada search finds a
+  posting listed in Nashville and Kitchener. Netflix (Eightfold classic)
+  searches report the board's own total ("This board has 37 in Canada")
+  instead of saying the board reports none.
+- Apple job pages include the posting's description and its team; both were
+  missing. Meta job pages show compensation as a pay range ("$215,084/year to
+  $250,250/year + bonus + equity") instead of a raw data dump. amazon.jobs pay
+  lines no longer repeat a city Amazon lists twice in different
+  capitalization.
+- gojobs: when a search's results fit on one page, the last posting's closing
+  date no longer runs on into the page footer ("… Home Accessibility Privacy
+  … Top"). City names written with an apostrophe, such as L'Orignal, resolve
+  to the board's city filter again: the board sends them HTML-escaped. A
+  posting's competition status is shown whole instead of being cut
+  mid-sentence, and so is every other posting field (they were cut silently
+  at 400 characters). A field or posting body too long for the output is cut
+  at a word and says how many characters were left out.
+- amazon.jobs, Apple, Indeed, Eightfold, Job Bank, GC Jobs, LinkedIn, Google,
+  Meta, Oracle and Workday cut an over-long field or posting body at a word
+  and say how many characters were left out, as gojobs does, instead of
+  silently mid-word; so do LinkedIn's output budget, a realtor.ca brokerage
+  name and an AliExpress review (a review over 1,000 characters lost its text
+  entirely). Lists cut to fit say how many were left out ("+6 more"):
+  amazon.jobs pay bands, LinkedIn job criteria and badges, and the location
+  names Workday and Meta suggest.
+- The same holds beyond job boards. Reddit listing previews, wiki revision
+  reasons and related-post errors, forum feed descriptions, Cornerstone and
+  Dayforce board snippets and FCC application details are cut at a word and
+  say how much was left out. A feed over 250 items ends with "+N more items
+  not shown". Capped lists say "+N more": the Eightfold location hint, Home
+  Depot product images, AliExpress reviews, SKU prices, variants and
+  specifications, Alibaba price tiers, lead times, variants and
+  specifications, and a page's JSON-LD offers and specifications.
+- AliExpress: a product page that gives its brand and a full 40
+  specifications no longer loses its last specification without notice.
+- `fetch` refuses a host holding ß, ς or a zero-width joiner, whether asked
+  for or reached by a redirect: the two IDN standards spell it as different
+  domains, and `faß.de` was fetched as `fass.de`. A refused redirect now
+  gives its reason (an unresolvable host no longer reads as a private one).
+- AliExpress: with `SHOPPING_COUNTRY` set, `get_aliexpress_product` asks for
+  that country in the language field too (`en_CA`, not `en_US`). MTop takes the
+  location from it, so an item not sold to the US came back with no price,
+  SKUs or specifications for every country. An item not sold to the ship-to
+  country now says so and names `SHOPPING_COUNTRY`. After that answer, or a
+  rate limit, no other product API is asked, and fallback calls are paced.
+  Free shipping given in MTop's delivery layout (as for Canada) is shown.
+  The compose files pass `SHOPPING_COUNTRY`/`SHOPPING_CURRENCY` through
+  (empty, so unset, by default).
+- `SHOPPING_COUNTRY`/`SHOPPING_CURRENCY` default to US/USD: AliExpress search
+  and Alibaba product pages no longer price by the server's IP when they are
+  unset. DigiKey prices in the currency of the DigiKey site the URL names
+  (digikey.com in USD, digikey.co.uk in GBP), not always in CAD, and its
+  product links point back to that site.
+- eBay: a page eBay sends to its sign-in page (sold and completed listings,
+  read logged out) says so, instead of following it into eBay's captcha and
+  reporting the page as bot-protected.
+- GC Jobs: `get_gcjobs_job` flags a citizens-only posting ("Who can apply:
+  Canadian Citizens") with ⚠, like other restricted eligibility.
+- Job Bank: a keyword the board silently ignores is caught on the national
+  listing too (`search_jobbank` with only a title), where postings arriving
+  between the two reads kept the counts from matching ("assistant": 61,969
+  vs 61,971, the same listing). A keyword the board did honour is not
+  reported as ignored.
+- Indeed: a search that matches nothing says "No matching postings" instead
+  of reporting an unrecognised page. `get_indeed_job` on a key Indeed does not
+  have (404) says the posting may have been removed, instead of claiming
+  Indeed declined the request. Hourly pay keeps its cents ("$37.40 - $38.64
+  hourly", not "$37 - $39").
+- eBay search pages list their results again: eBay's current result cards
+  put an untitled image link first, and every card was dropped. Delivery is
+  read as its own value, not the whole attribute row or a title containing
+  "Free", and the result list keeps its layout. Listings keep the item's
+  condition beside the price, and the "Payments:" label above the payment
+  methods instead of folding them into the returns policy.
+- Craigslist searches work from the URL Craigslist now redirects to
+  (`www.craigslist.org/search/area/<area>?cat=...&query=...`). They searched
+  category "area", and every area's www search shared one area ID.
+- Facebook Marketplace shows a reduced price's old price on listing pages
+  (`CA$225 ~~CA$275~~`) and in browse-feed listings ("CAD 50 (was CAD 60)").
+- Kijiji listings by private sellers say "Seller: Owner", not "Seller: Fsbo".
+- AliExpress product reads show shipping again: MTop's fee is read from its
+  formatted amount and names where it ships to ("Shipping to United States:
+  US $1.99 (est. 14 days)"); MTop's "charge" marker had kept shipping from
+  appearing. They show the sold count from MTop's rating module ("4,000+
+  sold"), and a read served from a search snapshot keeps the snapshot's
+  abbreviated count ("4K+ sold").
+- Alibaba search shows a supplier's shipping-time review score as "shipping
+  time ★4.7" beside "service ★", not "Ships: 4.7"; shows no "★0.0 (0
+  reviews)" or "service ★0.0" for offers nobody has reviewed; and no longer
+  splits a bolded word ("Type- C") in titles taken from the marked-up title
+  field.
+- Amazon pages drop the "Verified Purchase" label now that reviews make it a
+  link, and the "Report an issue with this product or seller" line.
+- Costco: product pages list each gallery image from gdx-assets.costco.com
+  once, without its preview label. A search row's promotion terms read as
+  text ("... Limit 2 per member. Terms & Conditions") instead of raw HTML with
+  a link relative to the site. The older search service finds its API key in
+  the page's escaped React Server Component settings again.
+- A homedepot.ca search whose redirect target cannot be read shows the
+  search's own results, with a note saying so.
+- realtor.ca: rental search results show the rent ("$3,500/Monthly"); they
+  showed no price. French listing pages (`/immobilier/`) read the price with
+  its thousands (924 900 $), so "Similar Listings Nearby" searches the right
+  price band, and show the MLS number.
+- Mouser API: a rejected API key is reported as "Invalid Mouser API key"
+  instead of "No results found for part", with no second request.
+- Molex: RoHS, REACH and other compliance rows no longer appear among a
+  part's specifications, and the part's price range from its listing data is
+  shown.
+- TI part pages keep their data sheet links and their quality,
+  export-classification and packaging sections, which were being deleted, and
+  drop the static "Out of stock" placeholder.
+- DigiKey product pages drop the site's category menu and footer (about
+  70 KB of navigation).
+- aartech.ca: a page that does not exist is reported from one request
+  instead of being fetched twice.
+- Hugging Face model and organization cards no longer lose text after a
+  number followed by "model": "Phi-2 model is best suited..." deleted the
+  card's prompt formats and sample code up to the next ")".
+- Soylent collection pages no longer show their first product's inventory as
+  `**Stock: N units**`.
+- Wikipedia: reference and note lists are removed again on the Parsoid read
+  view (`div.mw-references-wrap`), so citations no longer run on after the
+  article.
+- BimmerPost forum listing URLs are read as pages. BimmerPost left vBulletin,
+  and the `external.php` RSS they were rewritten to answers 404, so the read
+  returned "HTTP 404".
+- GitHub: the `{{ message }}` flash placeholder is gone from every page; an
+  issue's or pull request's sticky-header copy of its title, state and branch
+  line is no longer repeated; the search result count header ("384k results
+  (168 ms)") is removed. Issues and directory listings are read from the page
+  data GitHub now ships under the page's route, each comment once.
+- RedFlagDeals: a poster's join date reads "Joined Mar 25, 2021", not
+  "20212021"; a listing's filter panel (sort, date range, store) no longer
+  renders above the threads; a thread lists the deal's retailer and category
+  once instead of twice.
+- Stack Overflow question lists no longer show a stray
+  `0](/questions/tagged/...?tab=Bounties)` fragment under the question count.
+- The `search_marketplace`, `search_indeed`, `search_jobbank` and
+  `search_gcjobs` tool descriptions, and the gojobs and GC Jobs errors that
+  ask for a city, use Ottawa as their example city, and the GC Jobs and Job
+  Bank docs show Ottawa's codes (GC Jobs location `W268`, Job Bank city id
+  22409).
+- The test suites replay real recorded responses, never invented site data,
+  and run pacing and deadlines on a virtual clock instead of sleeping.
+
 ## 3.8.22 (2026-12-09)
 
 - The Docker image runs Python 3.14.11 (was 3.12.12), the version wafer now

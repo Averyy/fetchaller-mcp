@@ -42,7 +42,7 @@ def gcjobs_search_criteria(url: str) -> dict[str, str]:
     """The criteria a search URL carries that this client can honour.
 
     Only ``title`` is lifted. The board's own location input is a coded
-    ``addedLocation=W232`` and a caller pasting a URL is far more likely to
+    ``addedLocation=W268`` and a caller pasting a URL is far more likely to
     hold the plain page than a filtered one.
     """
     parts = _parts(url)

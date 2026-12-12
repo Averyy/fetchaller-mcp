@@ -11,9 +11,9 @@ both, so this module speaks each and picks per tenant at runtime:
 
 ``classic`` (Netflix)
     ``GET /api/apply/v2/jobs`` — ``{domain, query, location, start, num}``,
-    returning ``{positions[], count, facets}``. ``num`` is capped at 10 and
-    ``count`` is only ``start + len(positions)``, so the grand total is not
-    knowable without exhausting the pages. ``GET /api/apply/v2/jobs/{id}``
+    returning ``{positions[], count, facets}``. ``num`` is capped at 10.
+    ``count`` is the search's total: Netflix answered 37 for Canada on the
+    first page and on the second (2026-12-10). ``GET /api/apply/v2/jobs/{id}``
     carries ``job_description``.
 
 Both answer anonymously — no cookie, CSRF token, or referer. A PCSX tenant
@@ -265,8 +265,12 @@ async def search_positions(
             _normalize_classic(p) for p in (body.get("positions") or []) if isinstance(p, dict)
         ]
         facets = body.get("facets") or {}
-        # Classic's `count` is only start + len(positions), never the total.
-        return positions, 0, facets if isinstance(facets, dict) else {}
+        count = body.get("count")
+        return (
+            positions,
+            count if isinstance(count, int) and not isinstance(count, bool) else 0,
+            facets if isinstance(facets, dict) else {},
+        )
 
     data = payload.get("data")
     if not isinstance(data, dict):
@@ -293,7 +297,7 @@ async def search_all_positions(
     """Page until ``limit`` positions are collected or the tenant runs out.
 
     Returns ``(positions, total, facets)``. ``total`` is the tenant's own count
-    for the whole query on PCSX and 0 on classic, which does not report one.
+    for the whole query, 0 when a tenant does not report one.
     """
     collected: list[dict] = []
     total = 0

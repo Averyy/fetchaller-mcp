@@ -1,0 +1,16 @@
+{
+ "captured": "2026-12-10",
+ "request": {
+  "method": "GET",
+  "url": "https://forums.redflagdeals.com/viewtopic.php?t=2836304&amp;p=41427834#p41427834",
+  "json": null
+ },
+ "status": 302,
+ "headers": {
+  "content-type": "text/html; charset=UTF-8",
+  "location": "https://forums.redflagdeals.com/amazon-ca-tp-link-archer-tbe400uh-be6500-wifi-7-tri-band-usb-adapter-2836304/#p41427834"
+ },
+ "url": "https://forums.redflagdeals.com/viewtopic.php?t=2836304&amp;p=41427834#p41427834",
+ "emulation": null,
+ "body_file": "rfd_viewtopic_2836304.txt"
+}

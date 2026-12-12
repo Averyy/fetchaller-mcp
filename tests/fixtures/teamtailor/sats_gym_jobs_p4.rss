@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:tt="https://teamtailor.com/locations">
+  <channel>
+    <title>SATS </title>
+    
+    <link>https://sats.teamtailor.com/jobs</link>
+    <item>
+      <title>Avoin hakemus ELIXIAlle</title>
+      
+      <pubDate>Mon, 01 Aug 2022 11:43:37 +0200</pubDate>
+      <link>https://careers.sats.com/jobs/1948297-avoin-hakemus-elixialle</link>
+      <remoteStatus>none</remoteStatus>
+      <guid>4d269eae-a182-4434-9935-3cb1caddaa03</guid>
+      <tt:locations>
+        <tt:location>
+          <tt:name>ELIXIA Service Office Finland</tt:name>
+          <tt:address>Kutomotie 2</tt:address>
+          <tt:zip>00380</tt:zip>
+          <tt:city>Helsinki</tt:city>
+          <tt:country>Finland</tt:country>
+        </tt:location>
+      </tt:locations>
+      <tt:department>Gym</tt:department>
+      <tt:role>Customer Care</tt:role>
+      <tt:division/>
+    </item>
+  </channel>
+</rss>

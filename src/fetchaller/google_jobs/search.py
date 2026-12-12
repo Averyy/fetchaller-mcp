@@ -8,6 +8,7 @@ import re
 from markdownify import markdownify
 
 from ..jobfilter import (
+    bounded,
     broadened_query,
     counts_line,
     filter_by_title,
@@ -27,6 +28,7 @@ _EXAMINE_CEILING = 200
 SORT = ("relevance", "date")
 _MARKDOWN_ESCAPE = str.maketrans({ch: "\\" + ch for ch in "\\`*_[]()#<>|"})
 _BLANK_LINE_COLLAPSE_RE = re.compile(r"\n{3,}")
+_SUMMARY_CHARS = 300
 
 
 def _clean(value, limit: int = 400) -> str:
@@ -34,10 +36,11 @@ def _clean(value, limit: int = 400) -> str:
         parts = [_clean(v, limit) for v in value]
         return " · ".join(p for p in parts if p)
     text = " ".join(str(value or "").split())
-    return text[:limit].translate(_MARKDOWN_ESCAPE)
+    kept, marker = bounded(text, limit)
+    return kept.translate(_MARKDOWN_ESCAPE) + marker
 
 
-def _html(value: str, limit: int = 0) -> str:
+def _html(value: str) -> str:
     if not value:
         return ""
     md = markdownify(
@@ -47,8 +50,13 @@ def _html(value: str, limit: int = 0) -> str:
         escape_asterisks=False,
         escape_underscores=False,
     )
-    md = _BLANK_LINE_COLLAPSE_RE.sub("\n\n", md).strip()
-    return md[:limit] if limit else md
+    return _BLANK_LINE_COLLAPSE_RE.sub("\n\n", md).strip()
+
+
+def _summary(value: str) -> str:
+    """The description's opening, on one line, saying how much of it follows."""
+    kept, marker = bounded(" ".join(_html(value).split()), _SUMMARY_CHARS)
+    return kept + marker
 
 
 def _title(job: list) -> str:
@@ -110,9 +118,9 @@ def _render_results(
         if updated and updated != posted:
             lines.append(f"- **Updated**: {updated}")
         lines.append(f"- **Req ID**: {_clean(job[api.JOB_ID])}")
-        summary = _html(api.html_field(job, api.JOB_DESCRIPTION), 300)
+        summary = _summary(api.html_field(job, api.JOB_DESCRIPTION))
         if summary:
-            lines.append(f"- {summary.splitlines()[0][:300]}")
+            lines.append(f"- {summary}")
         lines.append("")
 
     return "\n".join(lines).rstrip() + "\n"

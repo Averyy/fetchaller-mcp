@@ -1,0 +1,192 @@
+{
+  "items" : [ {
+    "SearchId" : 1,
+    "Keyword" : "software engineer",
+    "CorrectedKeyword" : null,
+    "UseExactKeywordFlag" : false,
+    "SuggestedKeyword" : null,
+    "ExecuteSpellCheckFlag" : true,
+    "Location" : "Canada",
+    "LocationId" : null,
+    "Radius" : 0,
+    "RadiusUnit" : "MI",
+    "SelectedTitlesFacet" : null,
+    "SelectedCategoriesFacet" : null,
+    "SelectedPostingDatesFacet" : null,
+    "SelectedLocationsFacet" : null,
+    "LastSelectedFacet" : null,
+    "Facets" : "TITLES;LOCATIONS;LOCATION_LEVEL1;LOCATION_LEVEL2;LOCATION_LEVEL3;CATEGORIES;POSTING_DATES;WORK_LOCATIONS;FLEX_FIELDS;ORGANIZATIONS;WORKPLACE_TYPES",
+    "Offset" : 0,
+    "Limit" : 25,
+    "SortBy" : "RELEVANCY",
+    "TotalJobsCount" : 1,
+    "Latitude" : null,
+    "Longitude" : null,
+    "SiteNumber" : "CX_45001",
+    "JobFamilyId" : null,
+    "PostingStartDate" : null,
+    "PostingEndDate" : null,
+    "SelectedWorkLocationsFacet" : null,
+    "RequisitionId" : null,
+    "CandidateNumber" : null,
+    "WorkLocationZipCode" : null,
+    "WorkLocationCountryCode" : null,
+    "SelectedFlexFieldsFacets" : null,
+    "OrganizationId" : null,
+    "SelectedOrganizationsFacet" : null,
+    "UserTargetFacetName" : null,
+    "UserTargetFacetInputTerm" : null,
+    "HotJobFlag" : null,
+    "WorkplaceType" : null,
+    "SelectedWorkplaceTypesFacet" : null,
+    "BotQRShortCode" : null,
+    "requisitionList" : [ {
+      "Id" : "352443",
+      "Title" : "Principal Application Software Engineer, Oracle NetSuite HCM Engineering",
+      "PostedDate" : "2026-12-02",
+      "PostingEndDate" : null,
+      "Language" : "US",
+      "PrimaryLocationCountry" : "US",
+      "GeographyId" : 100000000726870,
+      "HotJobFlag" : false,
+      "WorkplaceTypeCode" : null,
+      "JobFamily" : null,
+      "JobFunction" : null,
+      "WorkerType" : null,
+      "ContractType" : null,
+      "ManagerLevel" : null,
+      "JobSchedule" : null,
+      "JobShift" : null,
+      "JobType" : null,
+      "StudyLevel" : null,
+      "DomesticTravelRequired" : null,
+      "InternationalTravelRequired" : null,
+      "WorkDurationYears" : null,
+      "WorkDurationMonths" : null,
+      "WorkHours" : null,
+      "WorkDays" : null,
+      "LegalEmployer" : null,
+      "BusinessUnit" : null,
+      "Department" : null,
+      "Organization" : null,
+      "BusinessUnitId" : 300001096375301,
+      "LegalEmployerId" : 300000000864772,
+      "OrganizationId" : 300001902541887,
+      "MediaThumbURL" : "https://img.youtube.com/vi/BV0GMCITXg4/hqdefault.jpg",
+      "ShortDescriptionStr" : " Oracle NetSuite’s Workforce Finance team is looking for a confident Principal Application Developer,  with experience in software architecture and familiar with AI coding agents \n\n",
+      "PrimaryLocation" : "Nashville, TN, United States",
+      "Distance" : 40.781338,
+      "TrendingFlag" : true,
+      "BeFirstToApplyFlag" : false,
+      "Relevancy" : 40.78133773803711,
+      "WorkplaceType" : "",
+      "ExternalQualificationsStr" : null,
+      "ExternalResponsibilitiesStr" : null,
+      "secondaryLocations" : [ {
+        "RequisitionLocationId" : 302972114115852,
+        "GeographyNodeId" : 100930937790518,
+        "GeographyId" : 300000303948640,
+        "Name" : "KITCHENER, ON, Canada",
+        "CountryCode" : "CA",
+        "Latitude" : 43.43816,
+        "Longitude" : -80.48831
+      } ]
+    } ],
+    "categoriesFacet" : [ {
+      "Id" : 302958497961752,
+      "Name" : "Product and Research",
+      "TotalCount" : 1
+    } ],
+    "locationsFacet" : [ {
+      "Id" : 300000000106749,
+      "Name" : "Canada",
+      "TotalCount" : 1
+    }, {
+      "Id" : 300000000149325,
+      "Name" : "United States",
+      "TotalCount" : 1
+    }, {
+      "Id" : 100000000686062,
+      "Name" : "TN, United States",
+      "TotalCount" : 1
+    }, {
+      "Id" : 300000303948619,
+      "Name" : "ON, Canada",
+      "TotalCount" : 1
+    }, {
+      "Id" : 100000000726870,
+      "Name" : "Nashville, TN, United States",
+      "TotalCount" : 1
+    }, {
+      "Id" : 300000303948640,
+      "Name" : "KITCHENER, ON, Canada",
+      "TotalCount" : 1
+    } ],
+    "postingDatesFacet" : [ {
+      "Id" : 30,
+      "Name" : "Less than 30 days",
+      "TotalCount" : 1
+    } ],
+    "titlesFacet" : [ {
+      "Id" : "SWE",
+      "Name" : "Software Engineering",
+      "TotalCount" : 1
+    } ],
+    "workLocationsFacet" : [ ],
+    "flexFieldsFacet" : [ {
+      "Name" : "AttributeChar29",
+      "Label" : "Role"
+    }, {
+      "Name" : "AttributeChar4",
+      "Label" : "Job Type"
+    }, {
+      "Name" : "AttributeChar13",
+      "Label" : "Experience Level"
+    }, {
+      "Name" : "AttributeChar15",
+      "Label" : "Line of Business"
+    }, {
+      "Name" : "AttributeChar6",
+      "Label" : "Years"
+    }, {
+      "Name" : "AttributeChar12",
+      "Label" : "Applicants"
+    }, {
+      "Name" : "AttributeChar16",
+      "Label" : "Tag"
+    }, {
+      "Name" : "AttributeChar14",
+      "Label" : "Tag2"
+    } ],
+    "organizationsFacet" : [ {
+      "Id" : 300001902541887,
+      "Name" : "CLBPTS - All Lines of Business",
+      "TotalCount" : 1
+    } ],
+    "workplaceTypesFacet" : [ {
+      "Id" : "ORA_ON_SITE",
+      "Name" : "On-site",
+      "TotalCount" : 1
+    } ]
+  } ],
+  "count" : 1,
+  "hasMore" : false,
+  "limit" : 200,
+  "offset" : 0,
+  "links" : [ {
+    "rel" : "self",
+    "href" : "https://eeho.fa.us2.oraclecloud.com:443/hcmRestApi/resources/11.13.18.05/recruitingCEJobRequisitions",
+    "name" : "recruitingCEJobRequisitions",
+    "kind" : "collection"
+  }, {
+    "rel" : "action",
+    "href" : "https://eeho.fa.us2.oraclecloud.com:443/hcmRestApi/resources/11.13.18.05/recruitingCEJobRequisitions/action/getRequisitionsLocationCoordinates",
+    "name" : "getRequisitionsLocationCoordinates",
+    "kind" : "other"
+  }, {
+    "rel" : "action",
+    "href" : "https://eeho.fa.us2.oraclecloud.com:443/hcmRestApi/resources/11.13.18.05/recruitingCEJobRequisitions/action/getRequisitionDetailsForMap",
+    "name" : "getRequisitionDetailsForMap",
+    "kind" : "other"
+  } ]
+}

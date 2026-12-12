@@ -1,0 +1,27 @@
+{
+ "errors": [
+  {
+   "message": "Listing id is invalid or listing not found (ListingId=1000000001)",
+   "locations": [
+    {
+     "line": 3,
+     "column": 3
+    }
+   ],
+   "path": [
+    "listing"
+   ],
+   "extensions": {
+    "silent": false,
+    "statusCode": 404,
+    "code": "NOT_FOUND_ERROR",
+    "exception": {
+     "statusCode": 404
+    }
+   }
+  }
+ ],
+ "data": {
+  "listing": null
+ }
+}

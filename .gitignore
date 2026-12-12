@@ -46,3 +46,7 @@ baselines/*
 # Runtime data (cookie caches, etc.)
 data/
 .codex-dobby/
+.dobby/
+
+# Claude Code local settings, skills and agent memory: never published from this repo
+.claude/

@@ -282,10 +282,15 @@ _RELATIVE_TIME_RE = re.compile(
 # Standalone "Filter" line on list pages
 _FILTER_LINE_RE = re.compile(r"(?:^|\n)Filter(?:\n|$)")
 
-# "More" dropdown sort tabs (Bountied N, Frequent, Score, Trending, Week, Month, etc.)
+# "More" dropdown sort tabs (Bountied N, Frequent, Score, Trending, Week, Month, etc.). A tab's link text can run
+# onto a second line: Bountied carries its bounty count there ("[Bountied\n  0](...)"), so a tab is matched to the
+# end of its link, a line break or two allowed, before the rest of its line (2026-12-11).
+_SO_TAB = (
+    r"-\s*\[(?:Bountied|Unanswered|Frequent|Score|Trending|Week|Month)\b"
+    r"(?:[^\]\n]*(?:\n[^\]\n]*){0,2}\]\([^\)\n]*\))?[^\n]*\n"
+)
 _MORE_TABS_RE = re.compile(
-    r"(?:^|\n)-\s*\[(?:Bountied|Unanswered|Frequent|Score|Trending|Week|Month)\b[^\n]*\n"
-    r"(?:-\s*\[(?:Bountied|Unanswered|Frequent|Score|Trending|Week|Month)\b[^\n]*\n)*"
+    rf"(?:^|\n){_SO_TAB}(?:{_SO_TAB})*"
     r"(?:-\s*Unanswered \(my tags\)\n?)?"
 )
 

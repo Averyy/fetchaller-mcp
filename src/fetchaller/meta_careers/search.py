@@ -4,11 +4,12 @@ from __future__ import annotations
 
 import asyncio
 
-from ..jobfilter import counts_line, filter_by_title, location_matches, tokens
+from ..jobfilter import bounded, counts_line, filter_by_title, location_matches, tokens
 from ..timeouts import timeout_error
 from . import api
 
 _MARKDOWN_ESCAPE = str.maketrans({ch: "\\" + ch for ch in "\\`*_[]()#<>|"})
+_OFFICES_SHOWN = 16
 
 
 def _clean(value, limit: int = 400) -> str:
@@ -16,7 +17,8 @@ def _clean(value, limit: int = 400) -> str:
         parts = [_clean(v, limit) for v in value]
         return " · ".join(p for p in parts if p)
     text = " ".join(str(value or "").split())
-    return text[:limit].translate(_MARKDOWN_ESCAPE)
+    kept, marker = bounded(text, limit)
+    return kept.translate(_MARKDOWN_ESCAPE) + marker
 
 
 def _job_url(job: dict) -> str:
@@ -152,7 +154,10 @@ async def search_meta_jobs(
             if not location_applied and all_offices:
                 wanted = tokens(location)
                 near = [o for o in all_offices if any(t in o.casefold() for t in wanted)]
-                hint = ", ".join(_clean(o) for o in (near or all_offices)[:16])
+                shown = near or all_offices
+                hint = ", ".join(_clean(o) for o in shown[:_OFFICES_SHOWN])
+                if len(shown) > _OFFICES_SHOWN:
+                    hint += f", +{len(shown) - _OFFICES_SHOWN} more"
 
             return {
                 "content": _render(
@@ -177,6 +182,28 @@ async def search_meta_jobs(
         return {"error": f"Meta careers search failed ({type(exc).__name__})."}
 
 
+def _compensation(value) -> str:
+    """``public_compensation``: a list of ``{compensation_amount_minimum, ..._maximum,
+    has_bonus, has_equity, error_apology_note}`` objects, one per pay region."""
+    entries = value if isinstance(value, list) else [value]
+    ranges: list[str] = []
+    for entry in entries:
+        if not isinstance(entry, dict):
+            if isinstance(entry, str) and _clean(entry):
+                ranges.append(_clean(entry))
+            continue
+        low = _clean(entry.get("compensation_amount_minimum"))
+        high = _clean(entry.get("compensation_amount_maximum"))
+        text = f"{low} to {high}" if low and high and low != high else (low or high)
+        if not text:
+            text = _clean(entry.get("error_apology_note"))
+        if not text:
+            continue
+        extras = [name for name, key in (("bonus", "has_bonus"), ("equity", "has_equity")) if entry.get(key)]
+        ranges.append(" + ".join([text, *extras]))
+    return "; ".join(ranges)
+
+
 def _render_detail(detail: dict) -> str:
     title = _clean(detail.get("title")) or "Job Posting"
     lines = [f"# {title}", ""]
@@ -188,11 +215,13 @@ def _render_detail(detail: dict) -> str:
         ("Sub-team", ("sub_teams", "internal_departments")),
         ("Posted", ("datePosted",)),
         ("Type", ("employmentType",)),
-        ("Compensation", ("public_compensation",)),
     ):
         value = next((_clean(detail.get(k)) for k in keys if _clean(detail.get(k))), "")
         if value:
             lines.append(f"- **{label}**: {value}")
+    pay = _compensation(detail.get("public_compensation"))
+    if pay:
+        lines.append(f"- **Compensation**: {pay}")
     job_id = detail.get("id")
     if job_id:
         lines.append(f"- **Req ID**: {_clean(job_id)}")

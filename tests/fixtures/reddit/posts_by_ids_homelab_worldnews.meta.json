@@ -1,0 +1,30 @@
+{
+ "captured": "2026-12-11",
+ "request": {
+  "method": "POST",
+  "url": "https://gql-fed.reddit.com/",
+  "json": {
+   "operationName": "PostsByIds",
+   "variables": {
+    "ids": [
+     "t3_1vue0tm",
+     "t3_1pshzol",
+     "t3_1wg3ez4"
+    ]
+   },
+   "extensions": {
+    "persistedQuery": {
+     "version": 1,
+     "sha256Hash": "29a8d4c6e135fffb95fc4cd303c57ad926c6c5ff582f4c4577c8a69b7f322d91"
+    }
+   }
+  }
+ },
+ "status": 200,
+ "headers": {
+  "content-type": "application/graphql-response+json"
+ },
+ "url": "https://gql-fed.reddit.com/",
+ "emulation": "reddit_app",
+ "body_file": "posts_by_ids_homelab_worldnews.json"
+}

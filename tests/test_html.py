@@ -3,11 +3,14 @@
 import asyncio
 import json
 import multiprocessing
+import threading
 import time
+from pathlib import Path
 from unittest.mock import mock_open, patch
 
 import pytest
 
+from fetchaller.content import html as html_module
 from fetchaller.content.html import (
     _MAX_HTML_INPUT_BYTES,
     _MAX_HTML_INPUT_CHARS,
@@ -20,11 +23,19 @@ from fetchaller.content.html import (
     validate_html_input_size,
 )
 
+
+def _html_parser_pids() -> set[int]:
+    return {child.pid for child in multiprocessing.active_children() if child.name == "fetchaller-html-parser"}
+
+
 # --- clean_html ---
 
 
 class TestCleanHtml:
-    """Tests for HTML cleanup before conversion."""
+    """Tests for HTML cleanup before conversion.
+
+    The inputs are generic markup for the cleaner's own rules (junk selectors, lazy images, URL
+    resolution, data URIs) on example.com; no real site's identity is claimed for them."""
 
     def test_removes_scripts_and_styles(self):
         html = "<div><script>alert(1)</script><style>.x{}</style><p>text</p></div>"
@@ -101,22 +112,6 @@ class TestCleanHtml:
         assert "ad" not in soup.text
         assert "keep" in soup.text
 
-    def test_reddit_selectors(self):
-        html = '<div class="side">sidebar</div><div class="content">post</div>'
-        soup, _ = clean_html(html, is_reddit=True)
-        assert "sidebar" not in soup.text
-        assert "post" in soup.text
-
-    def test_reddit_selectors_not_applied_by_default(self):
-        html = '<div class="side">sidebar</div>'
-        soup, _ = clean_html(html, is_reddit=False)
-        assert "sidebar" in soup.text
-
-    def test_reddit_removes_footer_parent(self):
-        html = '<div class="footer-parent">foot</div><p>keep</p>'
-        soup, _ = clean_html(html, is_reddit=True)
-        assert "foot" not in soup.text
-
     def test_preserves_main_content(self):
         html = "<article><h1>Title</h1><p>Paragraph one.</p><p>Paragraph two.</p></article>"
         soup, _ = clean_html(html)
@@ -173,45 +168,6 @@ class TestCleanHtml:
         html = '<div class="breadcrumb">Home > Section</div><p>content</p>'
         soup, _ = clean_html(html)
         assert "Home > Section" not in soup.text
-
-    # C5: Wikipedia selectors
-
-    def test_wikipedia_removes_edit_sections(self):
-        html = '<h2>History <span class="mw-editsection">[edit]</span></h2><p>content</p>'
-        soup, _ = clean_html(html, url="https://en.wikipedia.org/wiki/Python")
-        assert "[edit]" not in soup.text
-        assert "History" in soup.text
-        assert "content" in soup.text
-
-    def test_wikipedia_removes_navbox(self):
-        html = '<div class="navbox">Navigation box</div><p>content</p>'
-        soup, _ = clean_html(html, url="https://en.wikipedia.org/wiki/Python")
-        assert "Navigation box" not in soup.text
-
-    def test_wikipedia_removes_reflist(self):
-        html = '<div class="reflist">References list</div><p>content</p>'
-        soup, _ = clean_html(html, url="https://en.wikipedia.org/wiki/Python")
-        assert "References" not in soup.text
-
-    def test_wikipedia_removes_toc(self):
-        html = '<div id="toc">Table of contents</div><p>content</p>'
-        soup, _ = clean_html(html, url="https://en.wikipedia.org/wiki/Python")
-        assert "Table of contents" not in soup.text
-
-    def test_wikipedia_removes_catlinks(self):
-        html = '<div class="catlinks">Categories: Foo</div><p>content</p>'
-        soup, _ = clean_html(html, url="https://en.wikipedia.org/wiki/Python")
-        assert "Categories" not in soup.text
-
-    def test_wikipedia_selectors_not_applied_to_other_sites(self):
-        html = '<div class="reflist">References</div><p>content</p>'
-        soup, _ = clean_html(html, url="https://example.com/page")
-        assert "References" in soup.text
-
-    def test_wikipedia_detects_subdomains(self):
-        html = '<div class="navbox">Nav</div><p>content</p>'
-        soup, _ = clean_html(html, url="https://de.wikipedia.org/wiki/Python")
-        assert "Nav" not in soup.text
 
     # C2: Lazy image recovery
 
@@ -299,7 +255,10 @@ class TestCleanHtml:
 
 
 class TestHtmlToMarkdown:
-    """Tests for full HTML to markdown conversion."""
+    """Tests for full HTML to markdown conversion.
+
+    The inputs are generic markup for the converter's own behaviour, malformed JSON-LD a parser must
+    survive, and oversized or slow input for its process limits; no real site's identity is claimed."""
 
     async def test_basic_conversion(self):
         html = "<html><head><title>Test</title></head><body><h1>Hello</h1><p>World</p></body></html>"
@@ -407,15 +366,9 @@ class TestHtmlToMarkdown:
         assert md == "" or md.strip() == ""
 
     async def test_rejects_oversized_input_before_parser_spawn(self):
-        with pytest.raises(HtmlProcessingError, match="too large"):
-            await html_to_markdown("x" * (_MAX_HTML_INPUT_CHARS + 1))
-        cleanup_deadline = time.monotonic() + 2
-        while (
-            any(child.name == "fetchaller-html-parser" for child in multiprocessing.active_children())
-            and time.monotonic() < cleanup_deadline
-        ):
-            await asyncio.sleep(0.01)
-        assert not any(child.name == "fetchaller-html-parser" for child in multiprocessing.active_children())
+        with patch.object(html_module, "_process_context", side_effect=AssertionError("a parser was spawned")):
+            with pytest.raises(HtmlProcessingError, match="too large"):
+                await html_to_markdown("x" * (_MAX_HTML_INPUT_CHARS + 1))
 
     async def test_output_bound_is_explicit(self):
         html = "<html><body><p>" + ("content " * 1_000) + "</p></body></html>"
@@ -426,7 +379,11 @@ class TestHtmlToMarkdown:
         assert len(markdown) <= 160
         assert markdown.endswith("[HTML conversion truncated at the safe processing limit]")
 
-    async def test_timeout_reaps_worker_and_releases_capacity(self):
+    async def test_timeout_reaps_worker_and_releases_capacity(self, monkeypatch):
+        # One slot, released only once its child is reaped: the conversion after the timeouts can start only
+        # when both timed-out workers are gone, so it needs no polling for them.
+        monkeypatch.setattr(html_module, "_MAX_CONCURRENT_HTML_PROCESSES", 1)
+        baseline = _html_parser_pids()
         results = await asyncio.gather(
             *(
                 html_to_markdown(
@@ -438,48 +395,48 @@ class TestHtmlToMarkdown:
             return_exceptions=True,
         )
         assert all(isinstance(result, HtmlProcessingError) and "timed out" in str(result) for result in results)
-        cleanup_deadline = time.monotonic() + 2
-        while (
-            any(child.name == "fetchaller-html-parser" for child in multiprocessing.active_children())
-            and time.monotonic() < cleanup_deadline
-        ):
-            await asyncio.sleep(0.01)
-        assert not any(child.name == "fetchaller-html-parser" for child in multiprocessing.active_children())
 
         markdown, _ = await html_to_markdown(
             "<html><body><p>after timeout</p></body></html>",
         )
         assert markdown == "after timeout"
+        assert not _html_parser_pids() - baseline
 
-    async def test_slow_process_start_does_not_block_timeout_or_event_loop(self):
+    async def test_slow_process_start_does_not_block_timeout_or_event_loop(self, virtual_clock):
         loop_progressed = asyncio.Event()
+        start_may_finish = threading.Event()
+        real_start = html_module._start_html_process
 
         async def mark_progress():
             await asyncio.sleep(0.005)
             loop_progressed.set()
 
-        def slow_start(*_args):
-            time.sleep(0.2)
-            return True
+        def slow_start(start):
+            # Held until the timeout has been reported; the wait bound only matters if the start ran on the loop.
+            start_may_finish.wait(30)
+            return real_start(start)
 
         progress_task = asyncio.create_task(mark_progress())
         started = time.monotonic()
-        with patch(
-            "fetchaller.content.html._start_html_process",
-            side_effect=slow_start,
-        ):
-            with pytest.raises(HtmlProcessingError, match="timed out"):
-                await html_to_markdown(
-                    "<html><body><p>slow start</p></body></html>",
-                    timeout=0.02,
-                )
-        elapsed = time.monotonic() - started
+        try:
+            with patch.object(html_module, "_start_html_process", side_effect=slow_start):
+                with pytest.raises(HtmlProcessingError, match="timed out"):
+                    await html_to_markdown(
+                        "<html><body><p>slow start</p></body></html>",
+                        timeout=0.02,
+                    )
+            elapsed = time.monotonic() - started
+        finally:
+            start_may_finish.set()
         await progress_task
 
-        assert elapsed < 0.1
+        assert elapsed == pytest.approx(0.02, abs=1e-3)
         assert loop_progressed.is_set()
 
-    async def test_cancellation_reaps_worker_and_releases_capacity(self):
+    async def test_cancellation_reaps_worker_and_releases_capacity(self, monkeypatch):
+        # One slot, released only once its child is reaped (see the timeout test above).
+        monkeypatch.setattr(html_module, "_MAX_CONCURRENT_HTML_PROCESSES", 1)
+        baseline = _html_parser_pids()
         html = "<html><body>" + ("<p>content</p>" * 100_000) + "</body></html>"
         tasks = [asyncio.create_task(html_to_markdown(html, timeout=30)) for _ in range(2)]
         await asyncio.sleep(0)
@@ -488,17 +445,11 @@ class TestHtmlToMarkdown:
         results = await asyncio.gather(*tasks, return_exceptions=True)
         assert all(isinstance(result, asyncio.CancelledError) for result in results)
 
-        cleanup_deadline = time.monotonic() + 2
-        while (
-            any(child.name == "fetchaller-html-parser" for child in multiprocessing.active_children())
-            and time.monotonic() < cleanup_deadline
-        ):
-            await asyncio.sleep(0.01)
-        assert not any(child.name == "fetchaller-html-parser" for child in multiprocessing.active_children())
         markdown, _ = await html_to_markdown(
             "<html><body><p>after cancellation</p></body></html>",
         )
         assert markdown == "after cancellation"
+        assert not _html_parser_pids() - baseline
 
     async def test_heading_styles_atx(self):
         html = "<body><h1>H1</h1><h2>H2</h2><h3>H3</h3></body>"
@@ -526,12 +477,6 @@ class TestHtmlToMarkdown:
         assert "Two" in md
         assert "Three" in md
 
-    async def test_reddit_mode(self):
-        html = '<html><body><div class="side">sidebar</div><div class="content"><p>post</p></div></body></html>'
-        md, _ = await html_to_markdown(html, is_reddit=True)
-        assert "sidebar" not in md
-        assert "post" in md
-
     async def test_junk_removed_from_output(self):
         html = "<html><body><nav>nav stuff</nav><script>evil()</script><p>real content</p></body></html>"
         md, _ = await html_to_markdown(html)
@@ -544,24 +489,73 @@ class TestHtmlToMarkdown:
         md, _ = await html_to_markdown(html, url="https://example.com/page")
         assert "https://example.com/photo.jpg" in md
 
-    async def test_wikipedia_cleanup(self):
-        html = """<html><body>
-            <h2>History <span class="mw-editsection">[edit]</span></h2>
-            <p>Article content here.</p>
-            <div class="reflist">References...</div>
-            <div class="navbox">Navigation...</div>
-        </body></html>"""
-        md, _ = await html_to_markdown(html, url="https://en.wikipedia.org/wiki/Test")
-        assert "Article content" in md
-        assert "[edit]" not in md
-        assert "References..." not in md
-        assert "Navigation..." not in md
+
+
+# --- Site selectors on real pages (provenance: tests/fixtures/reddit/*.meta.json, tests/fixtures/wikipedia/README.md) ---
+
+FIXTURES = Path(__file__).parent / "fixtures"
+REDDIT_WIKI_URL = "https://www.reddit.com/r/Python/wiki/index/"
+WIKIPEDIA_URL = "https://en.wikipedia.org/wiki/Python_(programming_language)"
+
+
+def _fixture(path: str) -> str:
+    return (FIXTURES / path).read_text(encoding="utf-8")
+
+
+class TestRedditPage:
+    """New Reddit's server-rendered HTML (what ``raw=true`` and the wiki read), captured 2026-12-10."""
+
+    async def test_reddit_mode_removes_the_shell_and_keeps_the_page(self):
+        html = _fixture("reddit/wiki_python_index_page.html")
+
+        md, _ = await html_to_markdown(html, is_reddit=True, url=REDDIT_WIKI_URL)
+
+        assert "# Welcome to [r/Python](/r/Python)" in md
+        assert "Join the most real place on the internet" not in md
+        assert "sidebar promoted post thumbnail" not in md
+
+    def test_reddit_selectors_apply_only_in_reddit_mode(self):
+        html = _fixture("reddit/wiki_python_index_page.html")
+
+        soup, site = clean_html(html, is_reddit=True)
+        assert site == "reddit"
+        assert soup.find("reddit-header-large") is None
+        assert soup.select("faceplate-tracker") == []
+
+        soup, site = clean_html(html, is_reddit=False)
+        assert site is None
+        assert soup.find("reddit-header-large") is not None
+
+
+class TestWikipediaPage:
+    """A Parsoid read view of en.wikipedia.org, captured 2026-12-10."""
+
+    def test_article_is_kept_and_the_wiki_chrome_removed(self):
+        soup, site = clean_html(_fixture("wikipedia/python_programming_language.html"), url=WIKIPEDIA_URL)
+
+        assert site == "wikipedia"
+        for selector in (".navbox", ".catlinks", ".vector-header", ".vector-column-start", ".mw-jump-link",
+                         ".interlanguage-link", "#p-lang-btn", ".sister-logo"):
+            assert soup.select(selector) == [], selector
+        assert "began working on Python in the late 1980s" in soup.get_text()
+
+    async def test_reference_list_is_removed(self):
+        """Wikipedia's Parsoid read view wraps the reference list in ``div.mw-references-wrap`` and no longer
+        emits ``div.reflist``, so every citation was appended to the article (2026-12-10)."""
+        md, _ = await html_to_markdown(_fixture("wikipedia/python_programming_language.html"), url=WIKIPEDIA_URL)
+
+        assert "Python was conceived in the late 1980s" in md
+        assert "General Python FAQ – Python 3 documentation" not in md
+        assert "He has since come out of retirement" not in md
 
 
 class TestCareersLinkPreservation:
     """Nav/header/footer are stripped as junk — right for reading a page, wrong
     for the one link a crawler is usually there to find. A company's careers
-    page is almost never linked from the body copy; it lives in the chrome."""
+    page is almost never linked from the body copy; it lives in the chrome.
+
+    The inputs are generic chrome markup on example.com for this rule's own
+    matching, resolution and bounds; no real site's identity is claimed."""
 
     def test_careers_link_survives_nav_removal(self):
         html = """
@@ -626,19 +620,9 @@ class TestCareersLinkPreservation:
         assert "Careers links" not in soup.get_text()
         assert soup.find_all("a") == []
 
-    def test_same_page_anchors_are_not_preserved(self):
-        """doveka.com's entire nav is '#'-anchors; there is nothing to follow."""
-        html = (
-            "<html><body><nav>"
-            '<a href="#careers">Careers</a><a href="#mission">Mission</a>'
-            "</nav><main><p>Body.</p></main></body></html>"
-        )
-        soup, _ = clean_html(html, url="https://example.com/")
-
-        assert "Careers links" not in soup.get_text()
-
-    @pytest.mark.parametrize("scheme", ["javascript:void(0)", "mailto:jobs@x.com", "tel:+15551234"])
+    @pytest.mark.parametrize("scheme", ["#careers", "javascript:void(0)", "mailto:jobs@x.com", "tel:+15551234"])
     def test_non_navigable_schemes_are_not_preserved(self, scheme):
+        """Nothing to follow: a same-page anchor (a one-page site's whole nav) or a non-HTTP scheme."""
         html = f'<html><body><nav><a href="{scheme}">Careers</a></nav><p>x</p></body></html>'
         soup, _ = clean_html(html, url="https://example.com/")
 

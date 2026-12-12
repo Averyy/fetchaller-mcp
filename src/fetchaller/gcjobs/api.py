@@ -28,13 +28,14 @@ walks whatever search the session holds. That makes a search a conversation
 keyed to ``JSESSIONID``, and two cannot share a session at once — hence
 ``_exchange_lock``.
 
-An earlier probe sent ``wLocation=232`` (the *criteria-button* index from
+An earlier probe sent ``wLocation=268`` (the *criteria-button* index from
 ``critMap`` in the page's script, not an input name) and POSTed the criteria,
 and concluded the location filter could not be applied over GET. Both were
-the wrong request. ``addedLocation=W232`` narrowed the board from 414 to 84;
-the page echoes every applied criterion back as an ``addTopSearchCritButton``
-call, and ``applied_criteria`` reads that echo so a filter the board dropped
-is never reported as one it applied.
+the wrong request. ``addedLocation=W268`` (Ottawa) is the filter, and a
+mid-size Ontario city's code narrowed the board from 414 to 84; the page
+echoes every applied criterion back as an ``addTopSearchCritButton`` call, and
+``applied_criteria`` reads that echo so a filter the board dropped is never
+reported as one it applied.
 
 **The page is 20 rows and the count is on it.** "Jobs open to the public (N)"
 is the board's own figure for the executed query; the pagination strip says
@@ -351,13 +352,13 @@ def parse_search_response(body: str) -> tuple[list[dict], int, int]:
 
 
 # The page echoes every criterion the server applied as one of these calls,
-# e.g.  addTopSearchCritButton("wLocation", "addedLocation"+"W"+ 232, "St. …
+# e.g.  addTopSearchCritButton("wLocation", "addedLocation"+"W" + "268", "Ottawa …
 # That echo is the only proof a filter was honoured; an ignored parameter
 # produces a normal page with the whole board on it.
 _CRIT_CALL_RE = re.compile(r"addTopSearchCritButton\(([^)]*)\)", re.S)
 _CRIT_TYPE_RE = re.compile(r'^\s*"(\w+)"')
 # A province is echoed as  "addedLocation"+"P"+ 4  and a city, differently,
-# as  "addedLocation"+"W" + "232"  — the id quoted. Both are the same value.
+# as  "addedLocation"+"W" + "268"  — the id quoted. Both are the same value.
 _CRIT_LOCATION_RE = re.compile(r'"addedLocation"\s*\+\s*"(\w)"\s*\+\s*"?(\d+)"?')
 _CRIT_SALARY_RE = re.compile(r'"jobSalaryRange(\d+)"')
 
@@ -365,7 +366,7 @@ _CRIT_SALARY_RE = re.compile(r'"jobSalaryRange(\d+)"')
 def applied_criteria(body: str) -> dict[str, list[str]]:
     """``{criterion_type: [values]}`` the board says it applied.
 
-    Location values are ``W232``-style codes and salary values band numbers;
+    Location values are ``W268``-style codes and salary values band numbers;
     the other criteria (``jobTtile`` — the board's own spelling —
     ``organization``, ``lang``, ``datePosted``) are echoed by presence only,
     with an empty string as their value.
@@ -481,7 +482,7 @@ async def search_all(
     ``complete`` is False only when ``max_records`` stopped the walk with
     pages still unread. Reaching the strip's last page is complete even when
     the board's count is higher than the distinct rows its pages served —
-    measured, St. Catharines counted 84 and served 83 — because the gap is
+    measured, one city search counted 84 and served 83 — because the gap is
     the board's arithmetic, and nothing a narrower query would recover.
     """
     async with _exchange_lock:
@@ -629,7 +630,7 @@ def parse_job(body: str, poster_id: str = "") -> dict | None:
             label = _text(label)
             value = _text(value)
             if label in _FACT_LABELS and value and label not in facts:
-                facts[label] = value[:600]
+                facts[label] = value
         classification = ""
         salary = facts.get("Salary", "")
         if salary:
@@ -659,7 +660,7 @@ def parse_job(body: str, poster_id: str = "") -> dict | None:
             label = _text(label).title()
             value = _text(value)
             if value and label not in facts:
-                facts[label] = value[:600]
+                facts[label] = value
         title_match = re.search(r"<p>\s*([^<]{3,200}?)\s*</p>", main, re.S)
         org_match = re.search(r"<td>\s*([^<]{2,200}?)\s*</td>", main, re.S)
         closing_text = facts.pop("Deadline", "")

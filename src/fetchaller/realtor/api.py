@@ -35,6 +35,7 @@ import wafer
 from bs4 import BeautifulSoup
 
 from ..config import get_wafer_cache_dir
+from ..content._bounded import bounded
 
 API = "https://api2.realtor.ca"
 SITE = "https://www.realtor.ca"
@@ -317,12 +318,36 @@ async def property_search(
 
 _COORD_RE = re.compile(r"destination=([\d.\-]+)(?:%2c|%2C|,)([\d.\-]+)")
 _GEOID_RE = re.compile(r"\bg[0-9]0_[a-z0-9]+\b")
-_PRICE_DIGITS_RE = re.compile(r"[\d,]+")
+# The price's number, digit groups and all: "$924,900" on the English page, "924 900 $" (no-break space) on the
+# French one, where a comma is the decimal mark ("6 373,44 $").
+_PRICE_NUMBER_RE = re.compile(r"\d[\d,.\s\xa0\u202f]*")
 _MLS_RE = re.compile(r"MLS\W{0,5}Number\W{0,4}([A-Z0-9]{5,})")
+_MLS_VALUE_RE = re.compile(r"^[A-Z0-9]{5,}$")
+
+
+def _price_value(price: str) -> int | None:
+    """Whole dollars from a listing's displayed price, in either language's number format."""
+    match = _PRICE_NUMBER_RE.search(price or "")
+    if not match:
+        return None
+    number = re.sub(r"[\s\xa0\u202f]", "", match.group(0)).rstrip(",.")
+    # A separator followed by one or two final digits is a decimal mark; any other one groups thousands.
+    whole = re.split(r"[.,](?=\d{1,2}$)", number)[0]
+    digits = re.sub(r"\D", "", whole)
+    return int(digits) if digits else None
 
 
 def _extract_mls(soup: BeautifulSoup) -> str:
-    """MLS number lives in an ``id*=MLS`` element as 'MLS ® Number: X12345678'."""
+    """The listing's MLS number.
+
+    Both languages carry it in ``#MLNumberVal``; the label around it is 'MLS® Number:' in English and
+    'Numéro MLS® :' in French, so the label pattern is only the fallback.
+    """
+    value = soup.select_one("#MLNumberVal")
+    if value is not None:
+        text = value.get_text(strip=True)
+        if _MLS_VALUE_RE.match(text):
+            return text
     for el in soup.select("[id*=MLS], [id*=Mls]"):
         m = _MLS_RE.search(el.get_text(" ", strip=True))
         if m:
@@ -379,7 +404,8 @@ def _extract_agent(soup: BeautifulSoup) -> tuple[str, str]:
                 brokerage = txt.split(kw, 1)[0].strip() + " " + kw
                 break
         else:
-            brokerage = _OFFICE_ADDR_RE.split(txt, 1)[0].strip()[:80]
+            kept, marker = bounded(_OFFICE_ADDR_RE.split(txt, 1)[0].strip(), 80)
+            brokerage = kept + marker
     return agent, brokerage
 
 
@@ -428,14 +454,7 @@ def parse_listing_html(html: str, url: str) -> dict:
     location_description = _extract_location_desc(soup)
     agent, brokerage = _extract_agent(soup)
 
-    price_value = None
-    if price:
-        pm = _PRICE_DIGITS_RE.search(price)
-        if pm:
-            try:
-                price_value = int(pm.group(0).replace(",", ""))
-            except ValueError:
-                price_value = None
+    price_value = _price_value(price)
 
     # Detail URLs do not encode sale vs rent, but the SSR document does.  Prefer
     # the site's own numeric transaction id and use visible rent cadence/text as

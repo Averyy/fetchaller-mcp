@@ -1,0 +1,22 @@
+{
+ "captured": "2026-12-10",
+ "request": {
+  "method": "POST",
+  "url": "https://www.reddit.com/svc/shreddit/graphql",
+  "json": {
+   "operation": "WikiPageRevisionsV2",
+   "variables": {
+    "subredditName": "Python",
+    "wikiPageName": "index"
+   },
+   "csrf_token": "00000000000000000000000000000000"
+  }
+ },
+ "status": 200,
+ "headers": {
+  "content-type": "application/json; charset=utf-8"
+ },
+ "url": "https://www.reddit.com/svc/shreddit/graphql",
+ "emulation": "Profile.Chrome154",
+ "body_file": "wiki_python_index_revisions.json"
+}

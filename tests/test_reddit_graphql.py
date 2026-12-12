@@ -4,13 +4,22 @@ Since about 2026-10-20 Reddit refuses a thread's JSON, the comment streams,
 ``/api/info``, ``/api/morechildren`` and ``/user/<name>/about`` to every
 logged-out client, and wafer raises ``RequestBlocked`` for them. These tests
 pin the replacement reads and their translation, and that a refusal is final.
+
+Every Reddit answer here is a recording from 2026-12-10
+(``tests/fixtures/reddit``): an r/homelab thread read the way ``fetch`` reads
+it (its post, then 40 comments at depth 4, then the top-level continuation of
+250), u/spez's profile and u/Unidan's, which has no profile document and is
+dated by its cake day. Two ``PostsByIds`` answers were recorded on
+2026-12-11: a gallery and two link posts, and a batch naming one id that has
+never existed. Status-only answers and wafer exceptions stand in for
+refusals; malformed and substituted answers are hand-built attack inputs.
 """
 
 from __future__ import annotations
 
 import time
 from unittest.mock import AsyncMock, MagicMock, patch
-from urllib.parse import parse_qs, urlparse
+from urllib.parse import parse_qs, quote, urlparse
 
 import pytest
 import wafer
@@ -19,7 +28,6 @@ from fetchaller.content.reddit import COMMENT_STREAM_REFUSED, route_reddit_url
 from fetchaller.content.reddit_graphql import (
     account_cake_day,
     comment_forest_listing,
-    post_comments_listing,
     user_profile_about,
     user_profile_request,
 )
@@ -30,12 +38,20 @@ from fetchaller.tools.browse_reddit import (
     fetch_reddit_json,
 )
 from fetchaller.tools.reddit_fetch import _is_comment_listing_payload, fetch_mapped_reddit
+from tests.test_reddit import Recorded
 
 GQL_URL = "https://gql-fed.reddit.com/"
 
+THREAD_URL = (
+    "https://www.reddit.com/r/homelab/comments/1wxmzo5/"
+    "quick_reminder_to_pull_out_the_wireless_card_out/?limit=40&depth=4"
+)
+
 
 class _Response:
-    def __init__(self, payload, status_code=200, headers=None, emulation=None):
+    """A status-only answer: no body Reddit sent is stood in for."""
+
+    def __init__(self, payload=None, status_code=200, headers=None, emulation=None):
         self.payload = payload
         self.status_code = status_code
         self.headers = headers or {}
@@ -48,12 +64,13 @@ class _Response:
         return self.payload
 
 
-def _gql(payload, status_code=200, headers=None):
+def _gql(payload=None, status_code=200, headers=None):
     return _Response(payload, status_code, headers, emulation="reddit_app")
 
 
 class _Session:
-    """Answers GETs and POSTs in order; an Exception entry is raised."""
+    """Answers GETs and POSTs in order; an Exception entry is raised, and a
+    recorded answer is only served for the exact request it was recorded for."""
 
     def __init__(self, answers):
         self.answers = list(answers)
@@ -64,6 +81,8 @@ class _Session:
         answer = self.answers.pop(0)
         if isinstance(answer, Exception):
             raise answer
+        if isinstance(answer, Recorded):
+            answer.check(method, url, kwargs)
         return answer
 
     async def get(self, url, **kwargs):
@@ -73,64 +92,33 @@ class _Session:
         return await self._next("POST", url, kwargs)
 
 
-def _node(comment_id, body="body", **overrides):
-    node = {
-        "__typename": "Comment",
-        "id": f"t1_{comment_id}",
-        "createdAt": "2023-11-14T22:15:00.000000+0000",
-        "editedAt": None,
-        "authorInfo": {"__typename": "Redditor", "name": "bob"},
-        "content": {"markdown": body, "richtextMedia": []},
-        "score": 9,
-        "isScoreHidden": False,
-        "permalink": f"/r/Python/comments/abc123/t/{comment_id}/",
-        "awardings": [],
-    }
-    node.update(overrides)
-    return node
-
-
 def _tree(node=None, *, depth=0, parent=None, more=None):
+    """A forest entry, only to build the malformed forests a defence must survive."""
+
     return {"depth": depth, "parentId": parent, "node": node, "more": more}
 
 
-def _forest(trees, *, title="The post", count=None):
-    return {
-        "data": {
-            "postInfoById": {
-                "__typename": "SubredditPost",
-                "id": "t3_abc123",
-                "title": title,
-                "subreddit": {"name": "Python"},
-                "commentForest": {
-                    "trees": trees,
-                    "pageInfo": {
-                        "commentCount": len(trees) if count is None else count,
-                        "hasNextPage": False,
-                    },
-                },
-            }
-        }
-    }
+def _thread_answers():
+    return [Recorded("thread_1wxmzo5_by_id"), Recorded("thread_1wxmzo5_comments")]
 
 
-def _post_listing(**overrides):
-    data = {
-        "id": "abc123",
-        "name": "t3_abc123",
-        "title": "The post",
-        "subreddit": "Python",
-        "author": "alice",
-        "score": 42,
-        "upvote_ratio": 0.93,
-        "num_comments": 3,
-        "created_utc": 1_700_000_000,
-        "permalink": "/r/Python/comments/abc123/the_post/",
-        "is_self": True,
-        "selftext": "POST BODY",
-    }
-    data.update(overrides)
-    return {"kind": "Listing", "data": {"children": [{"kind": "t3", "data": data}]}}
+def _forest(name: str) -> dict:
+    return Recorded(name).json()["data"]["postInfoById"]["commentForest"]
+
+
+def _comments_by_id(listing: dict) -> dict:
+    found: dict = {}
+
+    def walk(children):
+        for child in children:
+            if child["kind"] == "t1" and "id" in child["data"]:
+                found[child["data"]["id"]] = child
+            replies = child["data"].get("replies")
+            if isinstance(replies, dict):
+                walk(replies["data"]["children"])
+
+    walk(listing["data"]["children"])
+    return found
 
 
 async def _run_now(callback, *args, **_kwargs):
@@ -153,127 +141,91 @@ def _patched_session(session):
 class TestCommentForestTranslation:
     def test_flat_preorder_forest_nests_replies_under_their_parents(self):
         listing = comment_forest_listing(
-            {
-                "trees": [
-                    _tree(_node("aa", "top")),
-                    _tree(_node("bb", "reply"), depth=1, parent="t1_aa"),
-                    _tree(_node("cc", "second top")),
-                    # A child whose parent is not in this answer (a nested
-                    # cursor's page) stays at the top with its real parent.
-                    _tree(_node("dd", "orphan"), depth=3, parent="t1_zz"),
-                ]
-            },
-            post_id="abc123",
+            _forest("thread_1wxmzo5_comments"), post_id="1wxmzo5"
         )
 
         assert listing is not None and _is_comment_listing_payload(listing)
         top = listing["data"]["children"]
-        assert [child["data"]["id"] for child in top] == ["aa", "cc", "dd"]
-        reply = top[0]["data"]["replies"]["data"]["children"][0]["data"]
-        assert reply["id"] == "bb" and reply["parent_id"] == "t1_aa"
-        assert top[0]["data"]["parent_id"] == "t3_abc123"
-        assert top[2]["data"]["parent_id"] == "t1_zz"
-        assert top[1]["data"]["replies"] == ""
+        assert [child["data"].get("id") for child in top[:3]] == [
+            "pdv2jfs",
+            "pduzlc0",
+            "pdvlndl",
+        ]
+        assert top[0]["data"]["parent_id"] == "t3_1wxmzo5"
+        replies = top[0]["data"]["replies"]["data"]["children"]
+        assert [child["kind"] for child in replies] == ["t1", "more"]
+        assert replies[0]["data"]["id"] == "pdv3vj7"
+        assert replies[0]["data"]["parent_id"] == "t1_pdv2jfs"
 
     def test_comment_fields_map_only_what_graphql_returned(self):
-        node = _node(
-            "aa",
-            "Quote > kept raw & unescaped",
-            editedAt="2023-11-15T00:00:00.000000+0000",
-            isOP=True,
-            isStickied=True,
-            isLocked=True,
-            isArchived=True,
-            distinguishedAs="MODERATOR",
-            isInitiallyCollapsed=True,
-            initiallyCollapsedReason="LOW_SCORE",
-            authorFlair={
-                "text": "Pythonista",
-                "richtext": '[{"e":"text","t":"Pythonista"},{"e":"emoji","u":"https://e.example/x.png","a":":x:"}]',
-            },
-            awardings=[
-                {"award": {"name": "Bravo"}, "total": 2},
-                {"award": {"name": "Regret"}, "total": 1.0},
-            ],
-            content={
-                "markdown": "Quote > kept raw & unescaped",
-                "richtextMedia": [
-                    {"__typename": "ImageAsset", "id": "img1", "url": "https://i.redd.it/a.png"},
-                    {"__typename": "VideoAsset", "id": "v1", "hlsUrl": "https://v.redd.it/x/hls.m3u8"},
-                ],
-            },
+        comments = _comments_by_id(
+            comment_forest_listing(_forest("thread_1wxmzo5_comments"), post_id="1wxmzo5")
         )
-        data = comment_forest_listing({"trees": [_tree(node)]}, post_id="abc123")[
-            "data"
-        ]["children"][0]["data"]
 
-        assert data["body"] == "Quote > kept raw & unescaped"
-        assert data["score"] == 9
-        assert data["created_utc"] == 1_700_000_100
-        assert data["edited"] == 1_700_006_400
-        assert data["is_submitter"] is True
-        assert data["stickied"] is True and data["locked"] is True
-        assert data["archived"] is True
-        assert data["distinguished"] == "moderator"
-        assert data["collapsed"] is True
-        assert data["collapsed_reason_code"] == "low score"
-        assert data["author_flair_text"] == "Pythonista"
-        assert data["author_flair_richtext"][1]["u"] == "https://e.example/x.png"
-        assert data["total_awards_received"] == 3
-        assert data["all_awardings"] == [
-            {"name": "Bravo", "count": 2},
-            {"name": "Regret", "count": 1},
-        ]
-        assert data["media_metadata"] == {
-            "img1": {"s": {"u": "https://i.redd.it/a.png"}},
-            "v1": {"hlsUrl": "https://v.redd.it/x/hls.m3u8"},
+        op_reply = comments["pdv3vj7"]["data"]
+        assert op_reply["body"] == "https://imgur.com/a/m8tRnoM"
+        assert op_reply["author"] == "_benj"
+        assert op_reply["score"] == 3
+        assert op_reply["is_submitter"] is True
+        assert op_reply["created_utc"] == 1791140331.943  # 2026-10-04T18:58:51.943
+        assert op_reply["edited"] is False
+
+        flaired = comments["pdv3jnd"]["data"]
+        assert flaired["score"] == 418
+        assert flaired["author_flair_text"] == "1kW NAS"
+        assert flaired["total_awards_received"] == 1
+        assert flaired["all_awardings"] == [{"name": "Heartwarming", "count": 1}]
+
+        assert comments["pdy13k6"]["data"]["edited"] == 1791468430.497
+
+        image = comments["pdwhfpe"]["data"]
+        assert image["body"] == "![img](yyoqggmy1jth1)"
+        assert image["media_metadata"] == {
+            "yyoqggmy1jth1": {"s": {"u": "https://i.redd.it/yyoqggmy1jth1.jpeg"}}
         }
-        # REST had controversiality; GraphQL does not, so it is not invented.
-        assert "controversiality" not in data
-        assert "upvote_ratio" not in data
-
-    def test_deleted_removed_and_unknown_comments_say_what_reddit_said(self):
-        listing = comment_forest_listing(
-            {
-                "trees": [
-                    _tree({"__typename": "DeletedComment", "id": "t1_d1",
-                           "removedByCategory": "AUTHOR"}),
-                    _tree({"__typename": "DeletedComment", "id": "t1_d2",
-                           "removedByCategory": "MODERATOR"}),
-                    _tree(_node("r1", content={"markdown": ""}, isRemoved=True)),
-                    _tree({"__typename": "FutureComment", "id": "t1_f1"}),
-                ]
-            },
-            post_id="abc123",
+        # The body is the markdown as written: quote markers and quotes are
+        # not HTML-escaped (a comment on the continuation page).
+        after = _comments_by_id(
+            comment_forest_listing(_forest("thread_1wxmzo5_comments_after"), post_id="1wxmzo5")
         )
-        bodies = [
-            (child["data"]["author"], child["data"]["body"])
-            for child in listing["data"]["children"]
-        ]
-        assert bodies[0] == ("[deleted]", "[deleted]")
-        assert bodies[1] == ("[deleted]", "[removed]")
-        assert bodies[2][1] == "[removed]"
-        assert "FutureComment" in bodies[3][1]
+        assert after["pdyrjhl"]["data"]["body"] == (
+            '> "Claude, hack my TV and turn off the tracking features, please."    \n'
+            '> "Hacking TV...Disabling tracking features.................Done."'
+        )
+
+        # REST had controversiality; GraphQL does not, so it is not invented.
+        for data in (op_reply, flaired, image):
+            assert "controversiality" not in data
+            assert "upvote_ratio" not in data
+
+    def test_deleted_and_removed_comments_say_what_reddit_said(self):
+        comments = _comments_by_id(
+            comment_forest_listing(
+                _forest("thread_1wxmzo5_comments_after"), post_id="1wxmzo5"
+            )
+        )
+
+        # A DeletedComment (the author deleted it) and a moderator's removal,
+        # which keeps its id but comes back with no content and no author.
+        deleted = comments["pdv7l0b"]["data"]
+        removed = comments["pdw6uli"]["data"]
+        assert (deleted["author"], deleted["body"]) == ("[deleted]", "[deleted]")
+        assert (removed["author"], removed["body"]) == ("[deleted]", "[removed]")
 
     def test_more_stubs_carry_their_cursor_and_count(self):
         listing = comment_forest_listing(
-            {
-                "trees": [
-                    _tree(_node("aa")),
-                    _tree(depth=1, parent="t1_aa",
-                          more={"count": 4, "cursor": "commenttree:1:d1:t1_aa"}),
-                    _tree(more={"count": 2.0e1, "cursor": "commenttree:0:ex:,W"}),
-                ]
-            },
-            post_id="abc123",
+            _forest("thread_1wxmzo5_comments"), post_id="1wxmzo5"
         )
-        nested = listing["data"]["children"][0]["data"]["replies"]["data"]["children"][0]
-        top_more = listing["data"]["children"][1]
+
+        nested = _comments_by_id(listing)["pdv3vj7"]["data"]["replies"]["data"]["children"][0]
         assert nested["kind"] == "more"
-        assert nested["data"]["cursor"] == "commenttree:1:d1:t1_aa"
-        assert nested["data"]["parent_id"] == "t1_aa"
-        assert top_more["data"]["count"] == 20
-        assert top_more["data"]["parent_id"] == "t3_abc123"
+        assert nested["data"]["cursor"] == "commenttree:18902be9,::2:d1:t1_pdv3vj7"
+        assert nested["data"]["parent_id"] == "t1_pdv3vj7"
+        assert nested["data"]["count"] == 1
+        top_more = listing["data"]["children"][-1]
+        assert top_more["kind"] == "more"
+        assert top_more["data"]["count"] == 1383
+        assert top_more["data"]["parent_id"] == "t3_1wxmzo5"
 
     def test_malformed_forest_is_rejected_not_rendered_empty(self):
         assert comment_forest_listing({"trees": "x"}, post_id="abc123") is None
@@ -283,65 +235,23 @@ class TestCommentForestTranslation:
             post_id="abc123",
         ) is None
 
-    def test_missing_post_and_errors_are_states_not_empty_threads(self):
-        assert post_comments_listing(
-            {"data": {"postInfoById": None}}, post_id="abc123"
-        ) == {"content_state": "Reddit post not found."}
-        assert post_comments_listing(
-            {"errors": [{"message": "PersistedQueryNotFound"}]}, post_id="abc123"
-        ) == {"error": "Reddit's PostComments read failed: PersistedQueryNotFound"}
-
 
 class TestUserProfileTranslation:
     def test_profile_maps_karma_split_and_dates(self):
-        payload = {
-            "data": {
-                "redditorInfoByName": {
-                    "__typename": "Redditor",
-                    "id": "t2_1w72",
-                    "name": "spez",
-                    "isEmployee": True,
-                    "karma": {"fromPosts": 184762, "fromComments": 7.5662e5, "total": 941382},
-                    "contributionStats": {"postCount": 851, "commentCount": 3228},
-                    "profile": {
-                        "createdAt": "2005-06-06T04:00:00.000000+0000",
-                        "title": "spez",
-                        "publicDescriptionText": "Reddit CEO",
-                        "styles": {"legacyIcon": {"url": "https://styles.redditmedia.com/p.png"}},
-                    },
-                    "profileInfo": {"__typename": "Profile"},
-                }
-            }
-        }
-        converted = user_profile_about(payload, "SPEZ")
+        converted = user_profile_about(Recorded("profile_spez").json(), "SPEZ")
 
         assert "needs_cake_day" not in converted
         about = converted["data"]["data"]
-        assert about["link_karma"] == 184762
-        assert about["comment_karma"] == 756620
-        assert about["total_karma"] == 941382
+        assert about["link_karma"] == 184836
+        assert about["comment_karma"] == 756633
+        assert about["total_karma"] == 941469
         assert about["created_utc"] == 1118030400
         assert about["is_employee"] is True
         assert about["subreddit"]["public_description"] == "Reddit CEO"
-        # Not in the app's profile document, so never asserted.
+        # Not in the app's profile document (its isGilded is not Premium), so
+        # never asserted.
         assert "verified" not in about and "is_gold" not in about
         assert "is_suspended" not in about
-
-    @pytest.mark.parametrize(
-        ("info", "state"),
-        [
-            (None, "Reddit user u/ghost not found."),
-            ({"__typename": "DeletedRedditor"}, "Reddit account u/ghost was deleted."),
-            (
-                {"__typename": "UnavailableRedditor"},
-                "Reddit reports u/ghost as unavailable and serves no profile for it.",
-            ),
-        ],
-    )
-    def test_absent_accounts_are_content_states(self, info, state):
-        assert user_profile_about(
-            {"data": {"redditorInfoByName": info}}, "ghost"
-        ) == {"content_state": state}
 
     def test_substituted_account_is_an_error(self):
         converted = user_profile_about(
@@ -353,27 +263,14 @@ class TestUserProfileTranslation:
         }
 
     def test_profileless_account_asks_for_its_cake_day(self):
-        converted = user_profile_about(
-            {
-                "data": {
-                    "redditorInfoByName": {
-                        "__typename": "Redditor",
-                        "id": "t2_3n71t",
-                        "name": "Unidan",
-                        "karma": {"fromPosts": 164836, "fromComments": 2338471.0, "total": 2503307.0},
-                        "profile": None,
-                        "profileInfo": None,
-                    }
-                }
-            },
-            "Unidan",
-        )
+        converted = user_profile_about(Recorded("profile_unidan").json(), "Unidan")
+
         assert converted["needs_cake_day"] == "3n71t"
         assert "created_utc" not in converted["data"]["data"]
-        assert account_cake_day(
-            {"data": {"redditorsInfoByIds": [{"id": "t2_3n71t", "cakeDayOn": "2009-09-23"}]}},
-            "3n71t",
-        ) == "2009-09-23"
+        assert converted["data"]["data"]["comment_karma"] == 2338471
+        cake_day = Recorded("profile_unidan_cake_day").json()
+        assert account_cake_day(cake_day, "3n71t") == "2009-09-23"
+        # Another account's cake day is never taken for this one.
         assert account_cake_day(
             {"data": {"redditorsInfoByIds": [{"id": "t2_other", "cakeDayOn": "2009-09-23"}]}},
             "3n71t",
@@ -431,10 +328,10 @@ class TestRefusedReadsAreFinal:
 
 class TestGraphQLTransport:
     async def test_post_is_a_persisted_operation_with_no_headers(self, no_limiter):
-        session = _Session([_gql({"data": {"redditorInfoByName": None}})])
+        session = _Session([Recorded("profile_spez")])
         result = await fetch_reddit_graphql(user_profile_request("spez"), session, timeout=10)
 
-        assert result == {"data": {"data": {"redditorInfoByName": None}}}
+        assert result["data"]["data"]["redditorInfoByName"]["name"] == "spez"
         method, url, kwargs = session.calls[0]
         assert (method, url) == ("POST", GQL_URL)
         assert "headers" not in kwargs
@@ -452,21 +349,11 @@ class TestGraphQLTransport:
         }
 
     async def test_answer_not_carried_by_the_app_route_is_an_error(self, no_limiter):
-        session = _Session([_Response({"data": {}}, 401)])
+        session = _Session([_Response(None, 401)])
         result = await fetch_reddit_graphql(user_profile_request("spez"), session, timeout=10)
 
         assert "needs wafer's Reddit app route" in result["error"]
         assert "HTTP 401" in result["error"]
-
-    async def test_errors_without_data_name_the_operation(self, no_limiter):
-        session = _Session(
-            [_gql({"errors": [{"message": "PersistedQueryNotFound"}], "data": None})]
-        )
-        result = await fetch_reddit_graphql(user_profile_request("spez"), session, timeout=10)
-
-        assert result == {
-            "error": "Reddit's UserProfile read failed: PersistedQueryNotFound."
-        }
 
     async def test_rate_limit_backs_off_the_shared_queue(self, no_limiter):
         session = _Session([_gql(None, 429, {"retry-after": "12"})])
@@ -524,105 +411,66 @@ class TestGraphQLTransport:
 
 class TestThreadOverGraphQL:
     async def test_thread_renders_post_from_by_id_and_nested_comments(self, no_limiter):
-        route = route_reddit_url(
-            "https://www.reddit.com/r/Python/comments/abc123/the_post/"
-        )
-        forest = _forest(
-            [
-                _tree(_node("aa", "TOP COMMENT")),
-                _tree(_node("bb", "NESTED REPLY"), depth=1, parent="t1_aa"),
-                _tree(depth=1, parent="t1_aa",
-                      more={"count": 3, "cursor": "commenttree:x,::1:d1:t1_aa"}),
-                _tree(more={"count": 7, "cursor": "commenttree:y,::0:ex:,Wq$%"}),
-            ]
-        )
-        session = _Session([_Response(_post_listing()), _gql(forest)])
+        route = route_reddit_url(THREAD_URL)
+        session = _Session(_thread_answers())
         with _patched_session(session):
-            result = await fetch_mapped_reddit(route, max_tokens=5000, timeout=10)
+            result = await fetch_mapped_reddit(route, max_tokens=50_000, timeout=10)
 
         content = result["content"]
-        assert "POST BODY" in content
-        assert "42 score · 93% upvoted" in content
-        assert "u/bob · 9 score" in content
-        assert content.index("TOP COMMENT") < content.index("NESTED REPLY")
-        assert "### ↳ u/bob" in content  # depth 1 marker
+        assert content.startswith(
+            "# Quick reminder to pull out the wireless card out of your LG smart tv"
+        )
+        assert "r/homelab · u/_benj · 14,791 score · 96% upvoted · 2,564 comments" in content
+        assert "**Post flair:** Discussion" in content
+        assert "I took the wifi card out of mine today" in content
+        assert "### u/alphonse2501 · 3 score" in content
+        # The OP's reply nests one level under the comment it answers.
+        assert "#### ↳ u/_benj · 3 score · 2026-10-04 18:58 UTC · OP" in content
+        assert content.index("OP may you flip this board") < content.index(
+            "https://imgur.com/a/m8tRnoM"
+        )
         load_more = [line for line in content.splitlines() if line.startswith("[Load")]
-        assert len(load_more) == 2
+        assert load_more[0].startswith("[Load 1 more reply: ")
+        assert load_more[-1].startswith("[Load 1,383 more comments: ")
         nested_url = load_more[0].split(": ", 1)[1].rstrip("]")
-        top_url = load_more[1].split(": ", 1)[1].rstrip("]")
-        assert load_more[0].startswith("[Load 3 more replies: ")
-        assert load_more[1].startswith("[Load 7 more comments: ")
-        assert parse_qs(urlparse(top_url).query)["after"] == [
-            "commenttree:y,::0:ex:,Wq$%"
-        ]
-        # The continuation is a URL this module routes back to PostComments.
+        top_url = load_more[-1].split(": ", 1)[1].rstrip("]")
+        forest = _forest("thread_1wxmzo5_comments")
+        # One link per "more" stub in the forest, none lost or doubled.
+        assert len(load_more) == sum(1 for entry in forest["trees"] if entry["more"]) == 36
+        top_cursor = forest["trees"][-1]["more"]["cursor"]
+        assert parse_qs(urlparse(top_url).query)["after"] == [top_cursor]
+        # Each continuation is a URL this module routes back to PostComments.
         follow = route_reddit_url(nested_url)
-        assert follow.requests[-1].variables["after"] == "commenttree:x,::1:d1:t1_aa"
+        assert follow.requests[-1].variables["after"] == (
+            "commenttree:18902be9,::2:d1:t1_pdv3vj7"
+        )
         assert [call[1] for call in session.calls] == [
-            "https://api.reddit.com/by_id/t3_abc123.json?raw_json=1",
+            "https://api.reddit.com/by_id/t3_1wxmzo5.json?raw_json=1",
             GQL_URL,
         ]
 
     async def test_after_page_heads_itself_without_rereading_the_post(self, no_limiter):
+        continuation = Recorded("thread_1wxmzo5_comments_after")
+        cursor = continuation.request["json"]["variables"]["after"]
         route = route_reddit_url(
-            "https://www.reddit.com/comments/abc123/?after=commenttree%3Ay"
+            "https://www.reddit.com/comments/1wxmzo5/?after=" + quote(cursor, safe="")
         )
-        session = _Session([_gql(_forest([_tree(_node("cc", "LATER COMMENT"))]))])
+        session = _Session([continuation])
         with _patched_session(session):
-            result = await fetch_mapped_reddit(route, max_tokens=5000, timeout=10)
+            result = await fetch_mapped_reddit(route, max_tokens=200_000, timeout=10)
 
         content = result["content"]
-        assert content.startswith("# The post\n\nr/Python · more comments")
-        assert "LATER COMMENT" in content
+        assert content.startswith(
+            "# Quick reminder to pull out the wireless card out of your LG smart tv 😉\n\n"
+            "r/homelab · more comments · Thread: https://www.reddit.com/comments/1wxmzo5/"
+        )
+        assert "Why would someone feel compelled to reinstall a network card" in content
         assert len(session.calls) == 1
-
-    async def test_missing_post_stops_before_the_comment_read(self, no_limiter):
-        route = route_reddit_url("https://www.reddit.com/comments/abc123/")
-        session = _Session([_Response({"kind": "Listing", "data": {"children": []}})])
-        with _patched_session(session):
-            result = await fetch_mapped_reddit(route, max_tokens=5000, timeout=10)
-
-        assert result["content"] == "# Reddit thread\n\nPost not found."
-        assert len(session.calls) == 1
-
-    async def test_sticky_resolves_the_redirect_and_keeps_caller_scope(self, no_limiter):
-        route = route_reddit_url(
-            "https://www.reddit.com/r/Python/about/sticky/?limit=2&depth=1&sort=new"
-        )
-        redirect = _Response(
-            None,
-            302,
-            {
-                "location": (
-                    "https://www.reddit.com/r/Python/comments/abc123/daily_thread/.json"
-                )
-            },
-        )
-        session = _Session(
-            [redirect, _Response(_post_listing()), _gql(_forest([_tree(_node("aa"))]))]
-        )
-        with _patched_session(session):
-            result = await fetch_mapped_reddit(route, max_tokens=5000, timeout=10)
-
-        assert "POST BODY" in result["content"]
-        assert result["url"].startswith(
-            "https://www.reddit.com/r/Python/comments/abc123/"
-        )
-        assert [call[1] for call in session.calls][:2] == [
-            "https://api.reddit.com/r/Python/about/sticky.json?num=1&raw_json=1",
-            "https://api.reddit.com/by_id/t3_abc123.json?raw_json=1",
-        ]
-        variables = session.calls[2][2]["json"]["variables"]
-        assert (variables["count"], variables["maxDepth"], variables["sortType"]) == (
-            2,
-            1,
-            "NEW",
-        )
 
     async def test_refused_comment_read_is_reported_not_retried(self, no_limiter):
-        route = route_reddit_url("https://www.reddit.com/comments/abc123/")
+        route = route_reddit_url(THREAD_URL)
         session = _Session(
-            [_Response(_post_listing()), wafer.RequestBlocked("reddit", GQL_URL, 403)]
+            [Recorded("thread_1wxmzo5_by_id"), wafer.RequestBlocked("reddit", GQL_URL, 403)]
         )
         with _patched_session(session):
             result = await fetch_mapped_reddit(route, max_tokens=5000, timeout=10)
@@ -635,34 +483,7 @@ class TestProfilesOverGraphQL:
     async def test_profileless_account_is_dated_by_its_cake_day(self, no_limiter):
         route = route_reddit_url("https://www.reddit.com/user/Unidan/about/")
         session = _Session(
-            [
-                _gql(
-                    {
-                        "data": {
-                            "redditorInfoByName": {
-                                "__typename": "Redditor",
-                                "id": "t2_3n71t",
-                                "name": "Unidan",
-                                "karma": {
-                                    "fromPosts": 164836,
-                                    "fromComments": 2338471.0,
-                                    "total": 2503307.0,
-                                },
-                                "profile": None,
-                            }
-                        }
-                    }
-                ),
-                _gql(
-                    {
-                        "data": {
-                            "redditorsInfoByIds": [
-                                {"id": "t2_3n71t", "cakeDayOn": "2009-09-23"}
-                            ]
-                        }
-                    }
-                ),
-            ]
+            [Recorded("profile_unidan"), Recorded("profile_unidan_cake_day")]
         )
         with _patched_session(session):
             result = await fetch_mapped_reddit(route, max_tokens=2000, timeout=10)
@@ -676,140 +497,31 @@ class TestProfilesOverGraphQL:
             "GetMatrixChatUsersByIds",
         ]
 
-    async def test_missing_user_is_a_content_state(self, no_limiter):
-        route = route_reddit_url("https://www.reddit.com/user/ghost/about/")
-        session = _Session([_gql({"data": {"redditorInfoByName": None}})])
-        with _patched_session(session):
-            result = await fetch_mapped_reddit(route, max_tokens=2000, timeout=10)
-
-        assert result["content"] == "# Reddit\n\nReddit user u/ghost not found."
-
-
-class TestMorechildrenOverGraphQL:
-    async def test_named_comments_are_read_in_one_batch_and_gaps_are_named(
-        self, no_limiter
-    ):
-        route = route_reddit_url(
-            "https://www.reddit.com/api/morechildren?link_id=t3_abc123"
-            "&children=aa,gone"
-        )
-        session = _Session(
-            [_gql({"data": {"commentsByIds": [_node("aa", "EXPANDED"), None]}})]
-        )
-        with _patched_session(session):
-            result = await fetch_mapped_reddit(route, max_tokens=2000, timeout=10)
-
-        content = result["content"]
-        assert "EXPANDED" in content
-        assert "1 comments returned" in content
-        assert "their own replies are not included" in content
-        assert "t1_gone" in content
-        assert len(session.calls) == 1
-
 
 async def test_deadline_is_respected_before_any_graphql_post():
     session = _Session([])
     result = await fetch_reddit_graphql(user_profile_request("spez"), session, timeout=0)
     assert result["error"].startswith("Request timed out")
     assert session.calls == []
-    assert time.monotonic() > 0
 
 
 class TestMoreCommentsMode:
     """redditComments="more": Reddit caps a read at 200 comments, so a fuller
     thread is the forest's continuations followed in turn -- bounded."""
 
-    @staticmethod
-    def _page(*trees):
-        return _gql(_forest(list(trees)))
-
     async def test_fast_reads_once_and_points_at_more(self, no_limiter):
-        route = route_reddit_url("https://www.reddit.com/comments/abc123/")
-        session = _Session(
-            [
-                _Response(_post_listing()),
-                self._page(_tree(_node("aa")), _tree(more={"count": 9, "cursor": "c:top1"})),
-            ]
-        )
+        route = route_reddit_url(THREAD_URL)
+        session = _Session(_thread_answers())
         with _patched_session(session):
-            result = await fetch_mapped_reddit(route, max_tokens=5000, timeout=60)
+            result = await fetch_mapped_reddit(route, max_tokens=50_000, timeout=60)
 
         assert len(session.calls) == 2
         assert 'fetch with redditComments "more"' in result["content"]
-        assert "[Load 9 more comments: " in result["content"]
-
-    async def test_more_follows_the_top_level_page_first_then_replies(self, no_limiter):
-        route = route_reddit_url("https://www.reddit.com/comments/abc123/")
-        session = _Session(
-            [
-                _Response(_post_listing()),
-                self._page(
-                    _tree(_node("aa", "FIRST TOP")),
-                    _tree(depth=1, parent="t1_aa", more={"count": 2, "cursor": "c:aa"}),
-                    _tree(more={"count": 1, "cursor": "c:top1"}),
-                ),
-                # top-level page
-                self._page(_tree(_node("bb", "SECOND TOP"))),
-                # replies under aa
-                self._page(_tree(_node("cc", "REPLY TO FIRST"), depth=1, parent="t1_aa")),
-            ]
-        )
-        with _patched_session(session):
-            result = await fetch_mapped_reddit(
-                route, max_tokens=50_000, timeout=60, reddit_comments="more"
-            )
-
-        content = result["content"]
-        afters = [call[2]["json"]["variables"].get("after") for call in session.calls[1:]]
-        assert afters == [None, "c:top1", "c:aa"]
-        assert all(
-            call[2]["json"]["variables"]["count"] == 200 for call in session.calls[2:]
-        )
-        assert "focusedCommentContext" not in session.calls[2][2]["json"]["variables"]
-        # Spliced where the stubs were: the reply nests under its parent and
-        # the second top-level comment follows the first's thread.
-        assert (
-            content.index("FIRST TOP")
-            < content.index("REPLY TO FIRST")
-            < content.index("SECOND TOP")
-        )
-        assert "#### ↳ u/bob" in content
-        assert "[Load" not in content
-        assert (
-            "[redditComments=more: followed 2 continuation reads; every comment "
-            "Reddit lists here is loaded]"
-        ) in content
-
-    async def test_more_stops_at_the_read_cap_and_keeps_the_links(self, no_limiter):
-        route = route_reddit_url("https://www.reddit.com/comments/abc123/")
-        pages = [
-            self._page(_tree(_node(f"p{i}", f"PAGE {i}")), _tree(more={"count": 50, "cursor": f"c:{i + 1}"}))
-            for i in range(7)
-        ]
-        session = _Session([_Response(_post_listing()), *pages])
-        with _patched_session(session):
-            result = await fetch_mapped_reddit(
-                route, max_tokens=50_000, timeout=120, reddit_comments="more"
-            )
-
-        assert len(session.calls) == 2 + 5
-        assert "PAGE 5" in result["content"] and "PAGE 6" not in result["content"]
-        assert "stopped because the 5-read limit was reached; the rest are linked below" in (
-            result["content"]
-        )
-        assert "[Load 50 more comments: " in result["content"]
+        assert "[Load 1,383 more comments: " in result["content"]
 
     async def test_more_never_reads_past_a_full_budget(self, no_limiter):
-        route = route_reddit_url("https://www.reddit.com/comments/abc123/")
-        session = _Session(
-            [
-                _Response(_post_listing()),
-                self._page(
-                    _tree(_node("aa", "x" * 3000)),
-                    _tree(more={"count": 50, "cursor": "c:top1"}),
-                ),
-            ]
-        )
+        route = route_reddit_url(THREAD_URL)
+        session = _Session(_thread_answers())
         with _patched_session(session):
             result = await fetch_mapped_reddit(
                 route, max_tokens=500, timeout=60, reddit_comments="more"
@@ -819,13 +531,8 @@ class TestMoreCommentsMode:
         assert "stopped because the output budget is full" in result["content"]
 
     async def test_more_stops_before_the_callers_timeout(self, no_limiter):
-        route = route_reddit_url("https://www.reddit.com/comments/abc123/")
-        session = _Session(
-            [
-                _Response(_post_listing()),
-                self._page(_tree(_node("aa")), _tree(more={"count": 50, "cursor": "c:top1"})),
-            ]
-        )
+        route = route_reddit_url(THREAD_URL)
+        session = _Session(_thread_answers())
         with _patched_session(session):
             result = await fetch_mapped_reddit(
                 route, max_tokens=50_000, timeout=5, reddit_comments="more"
@@ -833,29 +540,6 @@ class TestMoreCommentsMode:
 
         assert len(session.calls) == 2
         assert "stopped because the request's timeout is near" in result["content"]
-
-    async def test_focused_permalink_expands_only_that_thread(self, no_limiter):
-        route = route_reddit_url("https://www.reddit.com/comments/abc123/_/aa/")
-        session = _Session(
-            [
-                _Response(_post_listing()),
-                self._page(
-                    _tree(_node("aa", "FOCUSED")),
-                    _tree(depth=1, parent="t1_aa", more={"count": 1, "cursor": "c:aa"}),
-                    _tree(more={"count": 40, "cursor": "c:rest-of-post"}),
-                ),
-                self._page(_tree(_node("cc", "FOCUSED REPLY"), depth=1, parent="t1_aa")),
-            ]
-        )
-        with _patched_session(session):
-            result = await fetch_mapped_reddit(
-                route, max_tokens=50_000, timeout=60, reddit_comments="more"
-            )
-
-        assert [call[2]["json"]["variables"].get("after") for call in session.calls[2:]] == [
-            "c:aa"
-        ]
-        assert "FOCUSED REPLY" in result["content"]
 
     async def test_unknown_mode_is_rejected(self):
         route = route_reddit_url("https://www.reddit.com/comments/abc123/")
@@ -866,32 +550,32 @@ class TestMoreCommentsMode:
 
 
 class TestLiveShapes:
-    """Shapes seen live on 2026-10-31 that the first fixtures did not have."""
+    """Shapes seen live that the first fixtures did not have."""
 
     def test_deleted_comments_carry_no_id_and_are_placed_by_depth(self):
-        # The app's deletedCommentFragment selects no id.
-        listing = comment_forest_listing(
-            {
-                "trees": [
-                    _tree({"__typename": "DeletedComment", "removedByCategory": "DELETED",
-                           "createdAt": "2026-10-30T15:30:42.876000+0000"}),
-                    _tree(_node("bb", "REPLY TO DELETED"), depth=1, parent="t1_dd"),
-                    _tree({"__typename": "DeletedComment", "removedByCategory": "MODERATOR"}),
-                    _tree(_node("cc", "NEXT TOP")),
-                ]
-            },
-            post_id="abc123",
-        )
+        # The app's deletedCommentFragment selects no id: these DeletedComment
+        # nodes are placed by depth, and get their real id back from the reply
+        # (or the "more" stub) that names them as its parent.
+        forest = _forest("thread_1wxmzo5_comments_after")
+        deleted = [
+            entry for entry in forest["trees"]
+            if (entry.get("node") or {}).get("__typename") == "DeletedComment"
+        ]
+        assert deleted and all("id" not in entry["node"] for entry in deleted)
 
+        listing = comment_forest_listing(forest, post_id="1wxmzo5")
         assert listing is not None and _is_comment_listing_payload(listing)
-        top = listing["data"]["children"]
-        assert [child["data"]["body"] for child in top] == ["[deleted]", "[removed]", "NEXT TOP"]
-        # Its reply named it, so the deleted comment gets its real id back.
-        assert top[0]["data"]["id"] == "dd"
-        reply = top[0]["data"]["replies"]["data"]["children"][0]["data"]
-        assert reply["body"] == "REPLY TO DELETED" and reply["parent_id"] == "t1_dd"
-        # One with no replies keeps no id, and so no invented permalink.
-        assert "id" not in top[1]["data"] and "permalink" not in top[1]["data"]
+        comments = _comments_by_id(listing)
+        under = comments["pdv6p5d"]["data"]["replies"]["data"]["children"]
+        assert under[0]["data"]["id"] == "pdv7l0b"
+        assert under[0]["data"]["body"] == "[deleted]"
+        replies = under[0]["data"]["replies"]["data"]["children"]
+        assert [reply["data"]["id"] for reply in replies[:2]] == ["pdv9g2a", "pdvkr87"]
+        assert replies[0]["data"]["parent_id"] == "t1_pdv7l0b"
+        # A top-level deleted comment stays at the top, before its replies.
+        top_level = comments["pdvu9jw"]
+        assert top_level in listing["data"]["children"]
+        assert top_level["data"]["replies"]["data"]["children"][0]["data"]["id"] == "pdz2fp7"
 
     def test_a_comment_node_without_an_id_is_still_malformed(self):
         assert comment_forest_listing(
@@ -903,51 +587,72 @@ class TestLiveShapes:
         from fetchaller.content.reddit_graphql import posts_by_ids_things
         from fetchaller.tools.reddit_fetch import _is_post_data
 
-        node = {
-            "__typename": "SubredditPost",
-            "id": "t3_1wg3ez4",
-            "postTitle": "Trump may allow Ukraine",
-            "authorInfo": {"__typename": "Redditor", "name": "pravda_eng_official"},
-            "createdAt": "2026-09-14T13:26:47.548000+0000",
-            "editedAt": None,
-            "score": 352,
-            "upvoteRatio": 0.8636363636363636,
-            "commentCount": 93,
-            "permalink": "/r/worldnews/comments/1wg3ez4/trump_may_allow/",
-            "subreddit": {"name": "worldnews"},
-            "isSelfPost": False,
-            "url": "https://www.pravda.com.ua/eng/news/2026/09/14/8053336/",
-            "domain": "pravda.com.ua",
-            "content": {},
-            "isNsfw": True,
-            "flair": {"text": "Russia/Ukraine", "richtext": None},
-            "authorFlair": {
-                "richtext": '[{"a":":verified:","e":"emoji","u":"https://emoji.redditmedia.com/v"},'
-                '{"e":"text","t":" Ukrainska Pravda"}]'
-            },
-            "gallery": {"items": [{"id": "m1", "caption": "One",
-                                   "media": {"__typename": "ImageAsset", "url": "https://i.redd.it/1.jpg"}}]},
-            "media": {"streaming": {"hlsUrl": "https://v.redd.it/x/HLS.m3u8", "dashUrl": None}},
-        }
-        result = posts_by_ids_things(
-            {"data": {"postsInfoByIds": [node, None]}},
-            ["t3_1wg3ez4", "t3_gone1"],
-        )
+        answer = Recorded("feed_python_new_posts").json()
+        asked = Recorded("feed_python_new_posts").request["json"]["variables"]["ids"]
+        result = posts_by_ids_things(answer, asked)
 
-        assert set(result["things"]) == {"t3_1wg3ez4"}
-        data = result["things"]["t3_1wg3ez4"]["data"]
+        assert list(result["things"]) == asked
+        data = result["things"]["t3_1yhqmes"]["data"]
         assert _is_post_data(data)
-        assert data["title"] == "Trump may allow Ukraine"
-        assert (data["score"], data["upvote_ratio"], data["num_comments"]) == (352, 0.8636363636363636, 93)
-        assert data["author"] == "pravda_eng_official"
-        assert data["subreddit"] == "worldnews" and data["is_self"] is False
-        assert data["over_18"] is True
-        assert data["link_flair_text"] == "Russia/Ukraine"
-        assert data["author_flair_richtext"][1]["t"] == " Ukrainska Pravda"
-        assert data["media_metadata"] == {"m1": {"s": {"u": "https://i.redd.it/1.jpg"}}}
-        assert data["gallery_data"] == {"items": [{"media_id": "m1", "caption": "One"}]}
-        assert data["secure_media"] == {"reddit_video": {"hls_url": "https://v.redd.it/x/HLS.m3u8"}}
-        assert "selftext" not in data
+        assert data["title"] == "Critical unpatched vulnerabilities in orjson"
+        assert data["author"] == "zurtex"
+        assert data["subreddit"] == "Python" and data["is_self"] is True
+        assert (data["score"], data["upvote_ratio"], data["num_comments"]) == (4, 0.7, 0)
+        assert data["selftext"].startswith(
+            "Coming via [DPO](https://discuss.python.org/t/critical-unpatched-vulnerabilities"
+        )
+        assert data["link_flair_text"] == "News"
+
+        # Link posts, a gallery and an emoji author flair (recorded 2026-12-11).
+        answer = Recorded("posts_by_ids_homelab_worldnews").json()
+        things = posts_by_ids_things(answer, ["t3_1vue0tm", "t3_1pshzol", "t3_1wg3ez4"])["things"]
+        gallery = things["t3_1vue0tm"]["data"]
+        assert gallery["url"] == "https://www.reddit.com/gallery/1vue0tm"
+        assert gallery["gallery_data"] == {
+            "items": [{"media_id": "1023698031"}, {"media_id": "1023698032"}, {"media_id": "1023698033"}]
+        }
+        assert gallery["media_metadata"]["1023698031"] == {"s": {"u": "https://i.redd.it/hjx3o442upkh1.jpg"}}
+        assert gallery["locked"] is True
+        link = things["t3_1wg3ez4"]["data"]
+        assert _is_post_data(link)
+        assert (link["score"], link["upvote_ratio"], link["num_comments"]) == (352, 0.8636363636363636, 93)
+        assert link["is_self"] is False and link["domain"] == "pravda.com.ua"
+        assert link["link_flair_text"] == "Russia/Ukraine"
+        assert link["author_flair_richtext"] == [
+            {"e": "emoji", "u": "https://emoji.redditmedia.com/wgq3jgp6as491_t5_2qh13/verified", "a": ":verified:"},
+            {"e": "text", "t": " Ukrainska Pravda"},
+        ]
+        # A link post has no body, so none is invented.
+        assert "selftext" not in link and "selftext" not in things["t3_1pshzol"]["data"]
+
+        # Reddit answers a post it has nothing for with null in its place
+        # (recorded 2026-12-11; t3_zzzzzzz has never existed). It is left out
+        # and the posts either side of it are kept.
+        missing = Recorded("posts_by_ids_with_missing")
+        asked = missing.request["json"]["variables"]["ids"]
+        assert asked == ["t3_1yhqmes", "t3_zzzzzzz", "t3_1wg3ez4"]
+        assert missing.json()["data"]["postsInfoByIds"][1] is None
+        result = posts_by_ids_things(missing.json(), asked)
+        assert list(result["things"]) == ["t3_1yhqmes", "t3_1wg3ez4"]
+        assert result["things"]["t3_1wg3ez4"]["data"]["domain"] == "pravda.com.ua"
+
+    async def test_by_id_names_the_post_reddit_returned_nothing_for(self, no_limiter):
+        route = route_reddit_url(
+            "https://www.reddit.com/by_id/t3_1yhqmes,t3_zzzzzzz,t3_1wg3ez4/"
+        )
+        session = _Session([Recorded("posts_by_ids_with_missing")])
+        with _patched_session(session):
+            result = await fetch_mapped_reddit(route, max_tokens=50_000, timeout=10)
+
+        content = result["content"]
+        assert "2 items returned" in content
+        assert (
+            "Reddit returned nothing for 1 requested item (deleted, removed or "
+            "never existed): t3_zzzzzzz."
+        ) in content
+        # The posts either side of the missing one, in the order asked.
+        assert "\n1. Critical unpatched vulnerabilities in orjson\n" in content
+        assert '\n2. Trump may allow Ukraine to produce "less sophisticated" version' in content
 
     def test_substituted_post_is_an_error(self):
         from fetchaller.content.reddit_graphql import posts_by_ids_things

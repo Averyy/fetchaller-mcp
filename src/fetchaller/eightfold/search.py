@@ -37,6 +37,9 @@ def _employer_label(board_url: str, employer: str) -> str:
     return root.split("://", 1)[-1]
 
 
+_HINT_LOCATIONS = 12
+
+
 def _location_hint(facets: dict) -> str:
     """A few spellings the tenant actually uses, for a location that matched nothing.
 
@@ -48,12 +51,15 @@ def _location_hint(facets: dict) -> str:
     if not isinstance(locations, list):
         return ""
     names: list[str] = []
-    for entry in locations[:12]:
+    for entry in locations[:_HINT_LOCATIONS]:
         if isinstance(entry, (list, tuple)) and entry:
             names.append(str(entry[0]))
         elif isinstance(entry, str):
             names.append(entry)
-    return ", ".join(n for n in names if n)
+    hint = ", ".join(n for n in names if n)
+    if hint and len(locations) > _HINT_LOCATIONS:
+        hint += f", +{len(locations) - _HINT_LOCATIONS} more"
+    return hint
 
 
 async def search_eightfold_jobs(

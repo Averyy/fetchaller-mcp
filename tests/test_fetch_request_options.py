@@ -3,7 +3,14 @@
 Plenty of job boards and search backends (Getro, Algolia, GraphQL gateways)
 answer only to POST. Their HTML looks static and fetches fine, so a GET-only
 fetcher reports an empty board on a site that appears to work.
+
+A real site's answer here is either its recorded answer (``fixtures/request_options/``)
+or status-only, where only the requests sent are asserted. The ``*.example`` hosts
+are generic transport fakes for the request plumbing; no real site's identity is
+claimed for them.
 """
+
+from pathlib import Path
 
 import pytest
 
@@ -16,6 +23,13 @@ from fetchaller.tools.fetch import (
     validate_request_headers,
     validate_request_method,
 )
+
+# The fetch budget for a read that parses its answer, where the time limit is not what the test checks. The
+# network is faked, but each parse still spawns a real parser process, which on a loaded Mac spends seconds
+# importing the parser stack: under load these reads failed at the 10 s default.
+_PARSER_BUDGET = 120
+
+FIXTURES = Path(__file__).parent / "fixtures" / "request_options"
 
 
 @pytest.fixture(autouse=True)
@@ -177,7 +191,7 @@ class TestRequestPlumbing:
             method="POST",
             headers={"Accept": "application/json"},
             body='{"hitsPerPage":1}',
-            timeout=10,
+            timeout=_PARSER_BUDGET,
         )
 
         assert seen["method"] == "POST"
@@ -202,7 +216,7 @@ class TestRequestPlumbing:
             method="POST",
             body="a=1",
             headers={"Content-Type": "application/x-www-form-urlencoded"},
-            timeout=10,
+            timeout=_PARSER_BUDGET,
         )
 
         assert seen["content-type"] == "application/x-www-form-urlencoded"
@@ -235,7 +249,7 @@ class TestRequestPlumbing:
             "https://api.example.com/x",
             method="POST",
             body="{}",
-            timeout=10,
+            timeout=_PARSER_BUDGET,
             cache=cache,
         )
 
@@ -245,12 +259,14 @@ class TestRequestPlumbing:
     @pytest.mark.parametrize(
         "url",
         [
-            "https://www.aliexpress.com/item/1005.html",
-            "https://www.alibaba.com/product-detail/foo_1005.html",
+            # Each URL is one its interceptor takes on a GET: an item id of 8+ digits, a
+            # posting rather than a board for Greenhouse and Lever.
+            "https://www.aliexpress.com/item/10050000000001.html",
+            "https://www.alibaba.com/product-detail/foo_1600000000001.html",
             "https://www.aliexpress.com/w/wholesale-widget.html",
-            "https://boards.greenhouse.io/example",
+            "https://boards.greenhouse.io/example/jobs/1234567",
             "https://jobs.ashbyhq.com/example",
-            "https://jobs.lever.co/example",
+            "https://jobs.lever.co/example/00000000-0000-0000-0000-000000000001",
             "https://example.bamboohr.com/careers",
             "https://example.teamtailor.com/jobs",
             "https://www.reddit.com/r/python/",
@@ -266,16 +282,17 @@ class TestRequestPlumbing:
 
         Asserted at the transport: an interceptor that fires is visible either
         as a session.get() or as its own outbound call, and neither may happen.
+        Every interceptor fires before the fetch, so the answers are status-only.
         """
         seen = []
 
         async def _fake_request(self, method, target, **kwargs):
             seen.append((method, target))
-            return _JsonResponse(target)
+            return _Status(target)
 
         async def _fake_get(self, target, **kwargs):
             seen.append(("GET", target))
-            return _JsonResponse(target)
+            return _Status(target)
 
         async def _no_wait():
             return None
@@ -291,7 +308,7 @@ class TestRequestPlumbing:
         monkeypatch.setattr("fetchaller.ratelimit.reddit_limiter.wait", _no_wait)
         await close_reddit_session()
 
-        await _fetch_url_impl(url, method="POST", body="{}", timeout=10)
+        await _fetch_url_impl(url, method="POST", body="{}", timeout=_PARSER_BUDGET)
 
         assert seen == [("POST", url)], f"interceptor fired for {url}: {seen}"
 
@@ -305,7 +322,7 @@ class TestRequestPlumbing:
         monkeypatch.setattr("wafer.AsyncSession.get", _fake_get)
         monkeypatch.setattr("fetchaller.tools.fetch.check_host", _allow_host)
 
-        await _fetch_url_impl("https://api.example.com/x", timeout=10)
+        await _fetch_url_impl("https://api.example.com/x", timeout=_PARSER_BUDGET)
 
         assert seen["url"] == "https://api.example.com/x"
 
@@ -330,7 +347,7 @@ class TestRedirectSemantics:
             "https://api.example.com/search",
             method="POST",
             body="{}",
-            timeout=10,
+            timeout=_PARSER_BUDGET,
         )
 
         assert calls[0][1] == "POST"
@@ -352,7 +369,7 @@ class TestRedirectSemantics:
             "https://api.example.com/search",
             method="POST",
             body='{"q":1}',
-            timeout=10,
+            timeout=_PARSER_BUDGET,
         )
 
         assert calls == [("POST", '{"q":1}'), ("POST", '{"q":1}')]
@@ -422,7 +439,7 @@ class TestRedirectSemantics:
                 "Accept": "application/json",
                 "Accept-Language": "en-CA",
             },
-            timeout=10,
+            timeout=_PARSER_BUDGET,
         )
 
         assert seen[0]["authorization"] == "Bearer secret"
@@ -454,6 +471,17 @@ class _JsonResponse:
         self.headers = _Headers({"content-type": "application/json"})
         self.text = '{"results":{"count":1}}'
         self.content = self.text.encode()
+
+
+class _Status:
+    """A status-only answer, no headers and no body: for a real site where only the requests sent are asserted."""
+
+    def __init__(self, url, status_code=200):
+        self.status_code = status_code
+        self.url = url
+        self.headers = _Headers()
+        self.text = ""
+        self.content = b""
 
 
 class _Redirect:
@@ -489,7 +517,7 @@ class TestCredentialsFollowTheOrigin:
         await _fetch_url_impl(
             start,
             headers={"Authorization": "Bearer secret", "Accept": "application/json"},
-            timeout=10,
+            timeout=_PARSER_BUDGET,
         )
         return seen
 
@@ -536,7 +564,7 @@ class TestRedditRefererIsPinned:
 
         async def _fake_get(self, target, **kwargs):
             seen.append(kwargs.get("headers") or {})
-            return _JsonResponse(target)
+            return _Status(target)
 
         async def _no_wait():
             return None
@@ -549,7 +577,7 @@ class TestRedditRefererIsPinned:
         await _fetch_url_impl(
             "https://www.reddit.com/r/python/.json",
             headers={"Referer": "https://leaky.example/secret-path"},
-            timeout=10,
+            timeout=_PARSER_BUDGET,
         )
 
         headers = seen[0]
@@ -565,97 +593,63 @@ class TestPostSkipsPostFetchEmbedHandlers:
     structures, and each match issues its OWN secondary request and REPLACES the
     body with that board. On a POST that returns HTML, the caller would get a
     GET of somebody else's board instead of their own response.
+
+    Each page is the site's recorded answer to a POST (fixtures/request_options/README.md),
+    replayed for the same POST; read with GET, the same markup arms its handler. A
+    Teamtailor career site answers a POST with 404, so it has no such page and no test.
     """
 
     @staticmethod
-    async def _post_html(monkeypatch, html):
+    async def _post(monkeypatch, url, fixture, content_type):
+        html = (FIXTURES / fixture).read_text(encoding="utf-8")
         seen = []
 
         async def _fake_request(self, method, target, **kwargs):
             seen.append((method, target))
-            return _HtmlResponse(target, html)
+            return _HtmlResponse(target, html, content_type)
 
         async def _fake_get(self, target, **kwargs):
+            # Only a handler that fires would GET, and the assertion on `seen` fails it.
             seen.append(("GET", target))
-            return _HtmlResponse(target, "<html><body>secondary</body></html>")
+            return _Status(target)
 
         monkeypatch.setattr("wafer.AsyncSession.request", _fake_request)
         monkeypatch.setattr("wafer.AsyncSession.get", _fake_get)
         monkeypatch.setattr("fetchaller.tools.fetch.check_host", _allow_host)
 
-        result = await _fetch_url_impl(
-            "https://careers.example.com/",
-            method="POST",
-            body="{}",
-            timeout=20,
-        )
-        return seen, result
+        result = await _fetch_url_impl(url, method="POST", body="{}", timeout=_PARSER_BUDGET)
+        return html, seen, result
 
     async def test_bamboohr_embed_does_not_hijack_a_post(self, monkeypatch):
-        html = (
-            "<html><body><h1>Our openings</h1>"
-            '<div id="BambooHR" data-domain="acme.bamboohr.com"></div>'
-            "</body></html>"
+        url = "https://avidbots.com/company/careers/"
+        html, seen, result = await self._post(
+            monkeypatch, url, "avidbots_careers_post.html", "text/html; charset=utf-8"
         )
-        seen, result = await self._post_html(monkeypatch, html)
 
-        assert seen == [("POST", "https://careers.example.com/")], seen
-        assert "Our openings" in result.get("content", "")
+        assert '<div id="BambooHR" data-domain="avidbots.bamboohr.com"' in html
+        assert seen == [("POST", url)], seen
+        assert result["content"].startswith("# Avidbots careers — Create the future today")
 
     async def test_ashby_embed_does_not_hijack_a_post(self, monkeypatch):
-        html = (
-            "<html><body><h1>Our openings</h1>"
-            '<script src="https://jobs.ashbyhq.com/acme/embed"></script>'
-            "</body></html>"
-        )
-        seen, _ = await self._post_html(monkeypatch, html)
+        url = "https://skywatch.com/careers/"
+        html, seen, _ = await self._post(monkeypatch, url, "skywatch_careers_post.html", "text/html; charset=UTF-8")
 
-        assert seen == [("POST", "https://careers.example.com/")], seen
-
-    async def test_teamtailor_board_does_not_hijack_a_post(self, monkeypatch):
-        html = (
-            "<html><body><h1>Our openings</h1>"
-            '<script src="https://assets-aws.teamtailor-cdn.com/assets/careersite-1.js"></script>'
-            '<a href="https://app.teamtailor.com/companies/abc@eu/dashboard">Log in</a>'
-            "</body></html>"
-        )
-        seen = []
-
-        async def _fake_request(self, method, target, **kwargs):
-            seen.append((method, target))
-            return _HtmlResponse(target, html)
-
-        async def _fake_get(self, target, **kwargs):
-            seen.append(("GET", target))
-            return _HtmlResponse(target, "<html><body>secondary</body></html>")
-
-        monkeypatch.setattr("wafer.AsyncSession.request", _fake_request)
-        monkeypatch.setattr("wafer.AsyncSession.get", _fake_get)
-        monkeypatch.setattr("fetchaller.tools.fetch.check_host", _allow_host)
-
-        result = await _fetch_url_impl(
-            "https://careers.example.com/jobs", method="POST", body="{}", timeout=20
-        )
-
-        assert seen == [("POST", "https://careers.example.com/jobs")], seen
-        assert "Our openings" in result.get("content", "")
+        assert '<script src="https://jobs.ashbyhq.com/skywatch/embed">' in html
+        assert seen == [("POST", url)], seen
 
     async def test_feed_autodiscovery_does_not_hijack_a_post(self, monkeypatch):
-        html = (
-            "<html><head>"
-            '<link rel="alternate" type="application/rss+xml" href="https://careers.example.com/feed">'
-            "</head><body><p>Discourse forum posts</p></body></html>"
-        )
-        seen, _ = await self._post_html(monkeypatch, html)
+        url = "https://www.phpbb.com/community/"
+        html, seen, _ = await self._post(monkeypatch, url, "phpbb_community_post.html", "text/html; charset=UTF-8")
 
-        assert seen == [("POST", "https://careers.example.com/")], seen
+        assert '<link rel="alternate" type="application/atom+xml" title="Feed - phpBB.com" href="/community/feed" />' in html
+        assert seen == [("POST", url)], seen
 
 
 class _HtmlResponse:
-    def __init__(self, url, html):
+    def __init__(self, url, html, content_type="text/html; charset=utf-8"):
         self.status_code = 200
         self.url = url
-        self.headers = _Headers({"content-type": "text/html; charset=utf-8"})
+        self.headers = _Headers({"content-type": content_type})
         self.text = html
         self.content = html.encode()
 
@@ -716,6 +710,62 @@ class TestPostRedirectsAreStillSsrfChecked:
 
         assert result == {"error": "Redirect target is not a valid HTTP(S) URL."}
         assert set(seen) == {"api.example.com"}  # the target was never resolved
+
+    async def test_ebays_redirect_to_its_sign_in_page_is_reported_not_followed(self, monkeypatch):
+        """eBay answers a logged-out read of sold listings with a 302 to sign-in
+        (the Location is the one it sent on 2026-12-11). Requested on its own,
+        the sign-in page draws eBay's captcha, and the caller was told the page
+        was bot-protected and to try again."""
+        search = "https://www.ebay.com/sch/i.html?_nkw=raspberry+pi+5&LH_Sold=1&LH_Complete=1"
+        sign_in = (
+            "https://signin.ebay.com/ws/eBayISAPI.dll?SignIn&siteid=0&ru=https%3A%2F%2Fwww.ebay.com"
+            "%2Fsch%2Fi.html%3F_nkw%3Draspberry%2Bpi%2B5%26LH_Sold%3D1%26LH_Complete%3D1&sgfl=srch"
+        )
+        seen = []
+
+        async def _check(hostname):
+            seen.append(hostname)
+            return await _allow_host(hostname)
+
+        async def _fake_get(self, target, **kwargs):
+            seen.append(target)
+            return _Redirect(sign_in, 302, url=target)
+
+        monkeypatch.setattr("wafer.AsyncSession.get", _fake_get)
+        monkeypatch.setattr("fetchaller.tools.fetch.check_host", _check)
+
+        result = await _fetch_url_impl(search, timeout=10)
+
+        assert "sign-in page" in result["error"]
+        assert [item for item in seen if item.startswith("http")] == [search]
+        assert not any("signin" in item for item in seen), seen
+
+    @pytest.mark.parametrize("start", ["https://faß.example/x", "https://api.example.com/x"])
+    async def test_a_host_the_idn_standards_spell_differently_is_refused(self, monkeypatch, start):
+        """faß is fass.example to the resolver (IDNA 2003) but xn--fa-hia.example
+        to the transport (UTS 46): wafer 0.7.22 fetched fass.example, another
+        domain, and later wafer refuses the URL. Refused here, before any lookup,
+        whether the caller named it or a redirect did."""
+        seen = []
+
+        async def _check(hostname):
+            seen.append(hostname)
+            return await _allow_host(hostname)
+
+        async def _fake_get(self, target, **kwargs):
+            seen.append(target)
+            return _Redirect("https://faß.example/y", 302, url=target)
+
+        monkeypatch.setattr("wafer.AsyncSession.get", _fake_get)
+        monkeypatch.setattr("fetchaller.tools.fetch.check_host", _check)
+
+        result = await _fetch_url_impl(start, timeout=10)
+
+        assert "faß.example" in result["error"]
+        assert not any("fass" in str(item) or "faß" in str(item) for item in seen), seen
+
+
+class TestTerminalChallengeAdvice:
     """A firewall rule denying the request is not a state to wait out.
 
     wafer reported a Cloudflare WAF block (Error 1020) as `generic_js`, a
@@ -1000,7 +1050,7 @@ class TestSharedCacheIsolation:
         monkeypatch.setattr("fetchaller.tools.fetch.check_host", _allow_host)
 
         result = await _fetch_url_impl(
-            "https://api.example.com/account", timeout=10, cache=cache, **kwargs
+            "https://api.example.com/account", timeout=_PARSER_BUDGET, cache=cache, **kwargs
         )
         return cache, result
 
@@ -1050,12 +1100,12 @@ class TestSharedCacheIsolation:
 
         async def _fake_get(self, target, **kw):
             seen.append(target)
-            return TestSharedCacheIsolation._html(target)
+            return _Status(target)
 
         monkeypatch.setattr("wafer.AsyncSession.get", _fake_get)
         monkeypatch.setattr("fetchaller.tools.fetch.check_host", _allow_host)
 
-        url = "https://boards.greenhouse.io/example"
-        await _fetch_url_impl(url, timeout=10, headers={"Authorization": "Bearer s"})
+        url = "https://boards.greenhouse.io/example/jobs/1234567"  # a posting: the interceptor takes it on a plain GET
+        await _fetch_url_impl(url, timeout=_PARSER_BUDGET, headers={"Authorization": "Bearer s"})
 
         assert seen == [url], f"interceptor fired for a header-carrying GET: {seen}"

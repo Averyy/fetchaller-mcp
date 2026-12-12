@@ -1,0 +1,10 @@
+{
+ "data": {
+  "storeConfigCached": {
+   "store_code": "default",
+   "default_postcode": "L3T",
+   "default_source_code": "UV",
+   "grid_per_page": 35
+  }
+ }
+}

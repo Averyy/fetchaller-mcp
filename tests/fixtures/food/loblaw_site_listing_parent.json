@@ -1,0 +1,228 @@
+{
+ "categoryId": "27998",
+ "categoryDisplayName": "Meat",
+ "layout": {
+  "sections": {
+   "categoryNavigationSection": {
+    "components": [
+     {
+      "componentId": "categoryNavigationComponent",
+      "data": {
+       "navigation": {
+        "displayName": "Meat",
+        "url": "/food/meat/c/27998",
+        "childNodes": [
+         {
+          "displayName": "Bacon",
+          "url": "/food/meat/bacon/c/59252"
+         },
+         {
+          "displayName": "Hot Dogs",
+          "url": "/food/meat/hot-dogs/c/59253"
+         },
+         {
+          "displayName": "Kebabs & Marinated Meat",
+          "url": "/food/meat/kebabs-marinated-meat/c/28173"
+         },
+         {
+          "displayName": "Beef",
+          "url": "/food/meat/beef/c/28174"
+         }
+        ]
+       }
+      }
+     }
+    ]
+   },
+   "mainContentCollection": {
+    "components": [
+     {
+      "componentId": "productCarouselComponent",
+      "data": {
+       "productTiles": [
+        {
+         "productId": "21742294_EA",
+         "title": "Beef Wellie Bites",
+         "link": "/beef-wellie-bites/p/21742294_EA",
+         "brand": "President's Choice",
+         "pricing": {
+          "price": "10.00",
+          "wasPrice": null,
+          "displayPrice": "$10.00",
+          "memberOnlyPrice": null,
+          "mopDisplayPrice": null,
+          "ehfTotal": null,
+          "environmentalHandlingFee": null,
+          "taxInfo": ""
+         },
+         "packageSizing": "288 g, $3.47/100g",
+         "inventoryIndicator": null,
+         "deal": null,
+         "productBadge": {
+          "badgeId": "MUST_TRY",
+          "badgeClass": "badge08",
+          "text": "Must Try",
+          "icon": null
+         },
+         "mopDeal": null,
+         "pcoDeal": null,
+         "isSponsored": false
+        },
+        {
+         "productId": "21741312_EA",
+         "title": "The Great Canadian Cottage Roast",
+         "link": "/the-great-canadian-cottage-roast/p/21741312_EA",
+         "brand": "President's Choice",
+         "pricing": {
+          "price": "14.00",
+          "wasPrice": null,
+          "displayPrice": "$14.00",
+          "memberOnlyPrice": null,
+          "mopDisplayPrice": null,
+          "ehfTotal": null,
+          "environmentalHandlingFee": null,
+          "taxInfo": ""
+         },
+         "packageSizing": "1 kg, $1.40/100g",
+         "inventoryIndicator": null,
+         "deal": null,
+         "productBadge": {
+          "badgeId": "NEW",
+          "badgeClass": null,
+          "text": "New",
+          "icon": null
+         },
+         "mopDeal": null,
+         "pcoDeal": null,
+         "isSponsored": false
+        },
+        {
+         "productId": "21742930_EA",
+         "title": "Mozza and Pesto Bombas",
+         "link": "/mozza-and-pesto-bombas/p/21742930_EA",
+         "brand": "President's Choice",
+         "pricing": {
+          "price": "7.00",
+          "wasPrice": null,
+          "displayPrice": "$7.00",
+          "memberOnlyPrice": null,
+          "mopDisplayPrice": null,
+          "ehfTotal": null,
+          "environmentalHandlingFee": null,
+          "taxInfo": ""
+         },
+         "packageSizing": "240 g, $2.92/100g",
+         "inventoryIndicator": null,
+         "deal": null,
+         "productBadge": null,
+         "mopDeal": null,
+         "pcoDeal": null,
+         "isSponsored": false
+        }
+       ]
+      }
+     },
+     {
+      "componentId": "productCarouselComponent",
+      "data": {
+       "productTiles": [
+        {
+         "productId": "21100092_EA",
+         "title": "Minced Turkey",
+         "link": "/minced-turkey/p/21100092_EA",
+         "brand": "PC Blue Menu",
+         "pricing": {
+          "price": "9.00",
+          "wasPrice": null,
+          "displayPrice": "$9.00",
+          "memberOnlyPrice": null,
+          "mopDisplayPrice": null,
+          "ehfTotal": null,
+          "environmentalHandlingFee": null,
+          "taxInfo": ""
+         },
+         "packageSizing": "454 g, $1.98/100g",
+         "inventoryIndicator": null,
+         "deal": null,
+         "productBadge": {
+          "badgeId": "PREPARED_IN_CANADA",
+          "badgeClass": "badge11",
+          "text": "Prepared in Canada",
+          "icon": {
+           "url": "https://dis-prod.assetful.loblaw.ca/content/dam/loblaw-companies-limited/creative-assets/pc-optimum/global-list/maple-leaf-red.png",
+           "altText": "",
+           "placement": "LEFT"
+          }
+         },
+         "mopDeal": null,
+         "pcoDeal": null,
+         "isSponsored": false
+        },
+        {
+         "productId": "21702618_EA",
+         "title": "Chicken Thighs Southern Style Bbq Tennessee Whisky",
+         "link": "/chicken-thighs-southern-style-bbq-tennessee-whisky/p/21702618_EA",
+         "brand": "Pinty's",
+         "pricing": {
+          "price": "19.00",
+          "wasPrice": null,
+          "displayPrice": "$19.00",
+          "memberOnlyPrice": null,
+          "mopDisplayPrice": null,
+          "ehfTotal": null,
+          "environmentalHandlingFee": null,
+          "taxInfo": ""
+         },
+         "packageSizing": "730 g, $2.60/100g",
+         "inventoryIndicator": null,
+         "deal": null,
+         "productBadge": {
+          "badgeId": "SPONSORED",
+          "badgeClass": null,
+          "text": "Sponsored",
+          "icon": null
+         },
+         "mopDeal": null,
+         "pcoDeal": null,
+         "isSponsored": true
+        },
+        {
+         "productId": "21191827_EA",
+         "title": "Popcorn Chicken, Fully Cooked",
+         "link": "/popcorn-chicken-fully-cooked/p/21191827_EA",
+         "brand": "Janes",
+         "pricing": {
+          "price": "15.00",
+          "wasPrice": null,
+          "displayPrice": "$15.00",
+          "memberOnlyPrice": null,
+          "mopDisplayPrice": null,
+          "ehfTotal": null,
+          "environmentalHandlingFee": null,
+          "taxInfo": ""
+         },
+         "packageSizing": "700 g, $2.14/100g",
+         "inventoryIndicator": null,
+         "deal": null,
+         "productBadge": {
+          "badgeId": "PREPARED_IN_CANADA",
+          "badgeClass": "badge11",
+          "text": "Prepared in Canada",
+          "icon": {
+           "url": "https://dis-prod.assetful.loblaw.ca/content/dam/loblaw-companies-limited/creative-assets/pc-optimum/global-list/maple-leaf-red.png",
+           "altText": "",
+           "placement": "LEFT"
+          }
+         },
+         "mopDeal": null,
+         "pcoDeal": null,
+         "isSponsored": false
+        }
+       ]
+      }
+     }
+    ]
+   }
+  }
+ }
+}

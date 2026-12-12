@@ -1,0 +1,1182 @@
+<!doctype html>
+<html lang="en" class="">
+	<head>
+		<meta charset="utf-8" />
+
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+
+		<meta name="description" content="Dataset with 52.5B rows (Tabular, Text). Explore, preview and download it on Hugging Face." />
+
+		<meta property="fb:app_id" content="1321688464574422" />
+
+		<meta name="twitter:card" content="summary_large_image" />
+
+		<meta name="twitter:site" content="@huggingface" />
+
+		<meta name="twitter:image" content="https://cdn-thumbnails.huggingface.co/social-thumbnails/datasets/HuggingFaceFW/fineweb.png" />
+
+		<meta property="og:title" content="HuggingFaceFW/fineweb · Datasets at Hugging Face" />
+
+		<meta property="og:description" content="Dataset with 52.5B rows (Tabular, Text). Explore, preview and download it on Hugging Face." />
+
+		<meta property="og:type" content="website" />
+
+		<meta property="og:url" content="https://huggingface.co/datasets/HuggingFaceFW/fineweb" />
+
+		<meta property="og:image" content="https://cdn-thumbnails.huggingface.co/social-thumbnails/datasets/HuggingFaceFW/fineweb.png" />
+
+		<noscript>
+			
+		</noscript>
+
+		<title>HuggingFaceFW/fineweb · Datasets at Hugging Face</title>
+
+	</head>
+	<body class="flex flex-col min-h-dvh bg-white dark:bg-gray-950 text-black DatasetPage">
+		<!--[--><div class="flex min-h-dvh flex-col"><div class="SVELTE_HYDRATER contents" data-target="ClientErrorCatcher"></div> <div class="SVELTE_HYDRATER contents" data-target="SystemThemeMonitor"></div> <!--[0--><div class="SVELTE_HYDRATER contents" data-target="MainHeader"><header class="border-b border-gray-100 "><div class="w-full px-4 container flex h-16 items-center"><div class="flex min-w-0 flex-1 items-center"><a class="mr-5 flex flex-none items-center lg:mr-6" href="/"><img alt="Hugging Face's logo" class="w-7 md:mr-2" src="/front/assets/huggingface_logo-noborder.svg"/> <span class="hidden whitespace-nowrap text-lg font-bold md:block">Hugging Face</span></a> <div class="min-w-0 flex-1 lg:max-w-sm mr-2 sm:mr-4 md:mr-3 xl:mr-6"><button type="button" class="form-input-alt flex h-9 w-full cursor-text items-center gap-2 text-left text-gray-400 hover:border-gray-300 dark:bg-gray-950 dark:hover:border-gray-800 dark:focus:ring-gray-700" aria-haspopup="dialog"> <span class="truncate">Search models, datasets, users...</span> <kbd aria-hidden="true" class="ml-auto flex-none whitespace-nowrap rounded-sm bg-gray-100 px-1.5 font-mono text-xs text-gray-400 dark:bg-gray-800 dark:text-gray-500 max-md:hidden">⌘K</kbd></button></div> <!--[-1--> <dialog aria-label="Search" class="shadow-alternate z-40 mx-4 my-auto h-fit select-text overflow-hidden rounded-xl bg-white max-sm:max-w-[calc(100dvw-2rem)] sm:mx-auto lg:mt-26 md:portrait:mt-30 xl:mt-30 2xl:mt-32 w-full lg:w-7/12 max-w-[calc(100%-4rem)] md:max-w-2xl border border-gray-200/70 outline-2 outline-white/20 dark:border-gray-800/60 dark:bg-gray-950 dark:outline-white/5 mt-(--palette-top)! [--palette-top:clamp(1rem,10dvh,8rem)] "><div tabindex="-1" class="outline-none focus:ring-0 focus-visible:ring-0"><!--[-1--></div></dialog> <div class="flex flex-none items-center justify-center p-0.5 place-self-stretch lg:hidden"><button class="relative z-40 flex h-6 w-8 items-center justify-center" type="button"><!--[--> <!--[-1--></button> <!--[-1--></div></div> <nav aria-label="Main" class="ml-auto hidden lg:block"><ul class="flex items-center gap-x-1 2xl:gap-x-2"><!--[--><li class="hover:text-indigo-700"><a class="group flex items-center px-2 py-0.5 dark:text-gray-300 dark:hover:text-gray-100" href="/models"><!--[--> Models</a></li><li class="hover:text-red-700"><a class="group flex items-center px-2 py-0.5 dark:text-gray-300 dark:hover:text-gray-100" href="/datasets"><!--[--> Datasets</a></li><li class="hover:text-blue-700"><a class="group flex items-center px-2 py-0.5 dark:text-gray-300 dark:hover:text-gray-100" href="/spaces"><!--[--> Spaces</a></li><li class="hover:text-blue-700 max-xl:hidden"><a class="group flex items-center px-2 py-0.5 dark:text-gray-300 dark:hover:text-gray-100" href="/storage"><!--[--> Buckets</a></li><li class="hover:text-yellow-700"><a class="group flex items-center px-2 py-0.5 dark:text-gray-300 dark:hover:text-gray-100" href="/docs"><!--[--> Docs</a></li><li class="hover:text-black dark:hover:text-white max-2xl:hidden"><a class="group flex items-center px-2 py-0.5 dark:text-gray-300 dark:hover:text-gray-100" href="/enterprise"><!--[--> Enterprise</a></li> <li><a class="group flex items-center px-2 py-0.5 dark:text-gray-300 dark:hover:text-gray-100" href="/pricing">Pricing</a></li> <li><div class="relative group"><button id="s2-button" class="px-2 py-0.5 hover:text-gray-500 dark:hover:text-gray-600 flex items-center " aria-expanded="false" type="button"><!--[0--> <span class="sr-only">More</span> <!--[-1--></button> <!--[0--><nav class="sr-only" inert=""><!--[-1--> <ul><!--[0--><!--[--><li class="border-b border-gray-100 py-1 last:border-b-0"><p class="px-4 pb-0.5 pt-1.5 text-[0.825rem] leading-tight text-gray-400">Website</p> <ul><!--[--><li><a class="focus-visible:outline-hidden flex w-full cursor-pointer items-center whitespace-nowrap px-3 py-1.5 text-left leading-tight hover:bg-gray-50 focus-visible:bg-gray-50 dark:hover:bg-gray-800 dark:focus-visible:bg-gray-800 px-4! 2xl:py-2 hover:underline " href="/tasks"><!--[-1--><!--[0--><!--[--> <span class="truncate">Tasks</span></a> </li><li><a class="focus-visible:outline-hidden flex w-full cursor-pointer items-center whitespace-nowrap px-3 py-1.5 text-left leading-tight hover:bg-gray-50 focus-visible:bg-gray-50 dark:hover:bg-gray-800 dark:focus-visible:bg-gray-800 px-4! 2xl:py-2 hover:underline " href="/chat"><!--[-1--><!--[0--><!--[--> <span class="truncate">HuggingChat</span></a> </li><li><a class="focus-visible:outline-hidden flex w-full cursor-pointer items-center whitespace-nowrap px-3 py-1.5 text-left leading-tight hover:bg-gray-50 focus-visible:bg-gray-50 dark:hover:bg-gray-800 dark:focus-visible:bg-gray-800 px-4! 2xl:py-2 hover:underline " href="/collections"><!--[-1--><!--[0--><!--[--> <span class="truncate">Collections</span></a> </li><li><a class="focus-visible:outline-hidden flex w-full cursor-pointer items-center whitespace-nowrap px-3 py-1.5 text-left leading-tight hover:bg-gray-50 focus-visible:bg-gray-50 dark:hover:bg-gray-800 dark:focus-visible:bg-gray-800 px-4! 2xl:py-2 hover:underline " href="/languages"><!--[-1--><!--[0--><!--[--> <span class="truncate">Languages</span></a> </li><li><a class="focus-visible:outline-hidden flex w-full cursor-pointer items-center whitespace-nowrap px-3 py-1.5 text-left leading-tight hover:bg-gray-50 focus-visible:bg-gray-50 dark:hover:bg-gray-800 dark:focus-visible:bg-gray-800 px-4! 2xl:py-2 hover:underline " href="/organizations"><!--[-1--><!--[0--><!--[--> <span class="truncate">Organizations</span></a> </li></ul></li><li class="border-b border-gray-100 py-1 last:border-b-0"><p class="px-4 pb-0.5 pt-1.5 text-[0.825rem] leading-tight text-gray-400">Community</p> <ul><!--[--><li><a class="focus-visible:outline-hidden flex w-full cursor-pointer items-center whitespace-nowrap px-3 py-1.5 text-left leading-tight hover:bg-gray-50 focus-visible:bg-gray-50 dark:hover:bg-gray-800 dark:focus-visible:bg-gray-800 px-4! 2xl:py-2 hover:underline " href="/blog"><!--[-1--><!--[0--><!--[--> <span class="truncate">Blog</span></a> </li><li><a class="focus-visible:outline-hidden flex w-full cursor-pointer items-center whitespace-nowrap px-3 py-1.5 text-left leading-tight hover:bg-gray-50 focus-visible:bg-gray-50 dark:hover:bg-gray-800 dark:focus-visible:bg-gray-800 px-4! 2xl:py-2 hover:underline " href="/posts"><!--[-1--><!--[0--><!--[--> <span class="truncate">Posts</span></a> </li><li><a class="focus-visible:outline-hidden flex w-full cursor-pointer items-center whitespace-nowrap px-3 py-1.5 text-left leading-tight hover:bg-gray-50 focus-visible:bg-gray-50 dark:hover:bg-gray-800 dark:focus-visible:bg-gray-800 px-4! 2xl:py-2 hover:underline " href="/papers"><!--[-1--><!--[0--><!--[--> <span class="truncate">Daily Papers</span></a> </li><li><a class="focus-visible:outline-hidden flex w-full cursor-pointer items-center whitespace-nowrap px-3 py-1.5 text-left leading-tight hover:bg-gray-50 focus-visible:bg-gray-50 dark:hover:bg-gray-800 dark:focus-visible:bg-gray-800 px-4! 2xl:py-2 hover:underline " href="/hardware"><!--[-1--><!--[0--><!--[--> <span class="truncate">Hardware</span></a> </li><li><a class="focus-visible:outline-hidden flex w-full cursor-pointer items-center whitespace-nowrap px-3 py-1.5 text-left leading-tight hover:bg-gray-50 focus-visible:bg-gray-50 dark:hover:bg-gray-800 dark:focus-visible:bg-gray-800 px-4! 2xl:py-2 hover:underline " href="/learn"><!--[-1--><!--[0--><!--[--> <span class="truncate">Learn</span></a> </li><li><a class="focus-visible:outline-hidden flex w-full cursor-pointer items-center whitespace-nowrap px-3 py-1.5 text-left leading-tight hover:bg-gray-50 focus-visible:bg-gray-50 dark:hover:bg-gray-800 dark:focus-visible:bg-gray-800 px-4! 2xl:py-2 hover:underline " href="/join/discord" target="_blank"><!--[-1--><!--[0--><!--[--> <span class="truncate">Discord</span></a> </li><li><a class="focus-visible:outline-hidden flex w-full cursor-pointer items-center whitespace-nowrap px-3 py-1.5 text-left leading-tight hover:bg-gray-50 focus-visible:bg-gray-50 dark:hover:bg-gray-800 dark:focus-visible:bg-gray-800 px-4! 2xl:py-2 hover:underline " href="https://discuss.huggingface.co/" target="_blank"><!--[-1--><!--[0--><!--[--> <span class="truncate">Forum</span></a> </li><li><a class="focus-visible:outline-hidden flex w-full cursor-pointer items-center whitespace-nowrap px-3 py-1.5 text-left leading-tight hover:bg-gray-50 focus-visible:bg-gray-50 dark:hover:bg-gray-800 dark:focus-visible:bg-gray-800 px-4! 2xl:py-2 hover:underline " href="https://github.com/huggingface" target="_blank"><!--[-1--><!--[0--><!--[--> <span class="truncate">GitHub</span></a> </li></ul></li><li class="border-b border-gray-100 py-1 last:border-b-0"><p class="px-4 pb-0.5 pt-1.5 text-[0.825rem] leading-tight text-gray-400">Solutions</p> <ul><!--[--><li><a class="focus-visible:outline-hidden flex w-full cursor-pointer items-center whitespace-nowrap px-3 py-1.5 text-left leading-tight hover:bg-gray-50 focus-visible:bg-gray-50 dark:hover:bg-gray-800 dark:focus-visible:bg-gray-800 px-4! 2xl:py-2 hover:underline " href="/enterprise"><!--[-1--><!--[0--><!--[--> <span class="truncate">Team &amp; Enterprise</span></a> </li><li><a class="focus-visible:outline-hidden flex w-full cursor-pointer items-center whitespace-nowrap px-3 py-1.5 text-left leading-tight hover:bg-gray-50 focus-visible:bg-gray-50 dark:hover:bg-gray-800 dark:focus-visible:bg-gray-800 px-4! 2xl:py-2 hover:underline " href="/pro"><!--[-1--><!--[0--><!--[--> <span class="truncate">Hugging Face PRO</span></a> </li><li><a class="focus-visible:outline-hidden flex w-full cursor-pointer items-center whitespace-nowrap px-3 py-1.5 text-left leading-tight hover:bg-gray-50 focus-visible:bg-gray-50 dark:hover:bg-gray-800 dark:focus-visible:bg-gray-800 px-4! 2xl:py-2 hover:underline " href="/support"><!--[-1--><!--[0--><!--[--> <span class="truncate">Enterprise Support</span></a> </li><li><a class="focus-visible:outline-hidden flex w-full cursor-pointer items-center whitespace-nowrap px-3 py-1.5 text-left leading-tight hover:bg-gray-50 focus-visible:bg-gray-50 dark:hover:bg-gray-800 dark:focus-visible:bg-gray-800 px-4! 2xl:py-2 hover:underline " href="/inference/models"><!--[-1--><!--[0--><!--[--> <span class="truncate">Inference Providers</span></a> </li><li><a class="focus-visible:outline-hidden flex w-full cursor-pointer items-center whitespace-nowrap px-3 py-1.5 text-left leading-tight hover:bg-gray-50 focus-visible:bg-gray-50 dark:hover:bg-gray-800 dark:focus-visible:bg-gray-800 px-4! 2xl:py-2 hover:underline " href="/inference-endpoints" target="_blank"><!--[-1--><!--[0--><!--[--> <span class="truncate">Inference Endpoints</span></a> </li><li><a class="focus-visible:outline-hidden flex w-full cursor-pointer items-center whitespace-nowrap px-3 py-1.5 text-left leading-tight hover:bg-gray-50 focus-visible:bg-gray-50 dark:hover:bg-gray-800 dark:focus-visible:bg-gray-800 px-4! 2xl:py-2 hover:underline " href="/storage"><!--[-1--><!--[0--><!--[--> <span class="truncate">Storage Buckets</span></a> </li></ul></li></ul></nav>  <!--[-1--></div></li> <li><hr class="h-5 w-0.5 border-none bg-gray-100 dark:bg-gray-800"/></li> <!--[-1--><li><a class="block cursor-pointer whitespace-nowrap px-2 py-0.5 hover:text-gray-500 dark:text-gray-300 dark:hover:text-gray-100" href="/login">Log In</a></li> <!--[0--><li><a class="whitespace-nowrap rounded-full border border-transparent bg-gray-900 px-3 py-1 leading-none text-white hover:border-black hover:bg-white hover:text-black" href="/join">Sign Up</a></li></ul></nav></div></header></div> <!--[-1--> <!--[-1--> <!--[-1--> <!--[0--><div class="SVELTE_HYDRATER contents" data-target="SSOBanner"><!--[-1--></div> <!--[-1--> <main class="flex flex-1 flex-col"><!--[-1--> <div class="SVELTE_HYDRATER contents" data-target="DatasetHeader"><!--[-1--> <header class="bg-linear-to-t border-b border-gray-100 pt-6 sm:pt-9 from-gray-50-to-white via-white dark:via-gray-950 "><!--[--> <div class="container relative "><h1 class="flex flex-wrap items-center max-md:leading-tight mb-3 gap-y-1.5 text-lg md:text-xl"><!--[0--><a href="/datasets" class="group flex items-center "><!--[--> <span class="mr-2.5 font-semibold text-gray-400 group-hover:text-gray-500 dark:group-hover:text-gray-300 max-sm:hidden">Datasets:</span></a> <hr class="mx-1.5 h-2 translate-y-px rounded-sm border-r dark:border-gray-600 sm:hidden"/> <!--[0--><div class="group flex flex-none items-center"><div class="relative mr-1 flex items-center"><!--[-1--> <!--[-1--><!--[--><span class="inline-block "><span class="contents"><a href="/HuggingFaceFW" class="text-gray-400 hover:text-blue-600"><div class="flex-none  "><img alt="" class="max-w-none size-3.5 rounded-sm  flex-none select-none " src="https://cdn-avatars.huggingface.co/v1/production/uploads/62596f9e1c0a084224b93e00/1NVyAAh-WfULT4i_LWZNB.png" crossorigin="anonymous"/> <!--[-1--></div></a></span> <!--[-1--></span></div> <!--[--><span class="inline-block "><span class="contents"><a href="/HuggingFaceFW" class="text-gray-400 hover:text-blue-600">HuggingFaceFW</a></span> <!--[-1--></span> <div class="mx-0.5 text-gray-300">/</div></div> <div class="max-w-full "><a class="break-words font-mono font-semibold hover:text-blue-600 " href="/datasets/HuggingFaceFW/fineweb">fineweb</a> <!--[0--><button class="text-sm mr-4 focus:outline-hidden  inline-flex cursor-pointer items-center text-sm  mx-0.5   text-gray-600  " title="Copy dataset name to clipboard" type="button"><!--[0--><!--[--> <!--[-1--> </button></div> <!--[-1--> <!--[-1--> <!--[0--><div class="inline-flex items-center overflow-hidden whitespace-nowrap rounded-md border bg-white text-sm leading-none text-gray-500 transition-shadow duration-100 ease-in-out   mr-2 shrink-0 svelte-149bse7"><span class="inline-block "><span class="contents"><button class="bg-linear-to-t relative flex items-center overflow-hidden from-red-500/10 to-transparent hover:from-red-500/20 dark:from-red-500/15 dark:hover:from-red-500/25 px-1.5 py-1 focus:outline-hidden svelte-149bse7" title="Like"> <!--[-1--> <span class="ml-4 pl-0.5 font-medium   svelte-149bse7">Like</span></button></span> <!--[-1--></span> <button class="focus:outline-hidden flex items-center border-l px-1.5 py-1 text-gray-500 hover:bg-gray-50 focus:bg-gray-100 dark:hover:bg-gray-900 dark:focus:bg-gray-800 svelte-149bse7" title="See users who liked this repository">3.66k</button></div> <!--[0--><!--[-1--> <dialog class="shadow-alternate z-40 mx-4 my-auto h-fit select-text overflow-hidden rounded-xl bg-white max-sm:max-w-[calc(100dvw-2rem)] sm:mx-auto lg:mt-26 md:portrait:mt-30 xl:mt-30 2xl:mt-32 w-full sm:w-96 max-w-[calc(100%-4rem)] text-base  "><div tabindex="-1" class="outline-none focus:ring-0 focus-visible:ring-0"><!--[-1--></div></dialog> <!--[0--><!--[0--><div class="relative flex items-center gap-1.5  "><!--[2--><div class="mr-2 inline-flex h-6 items-center overflow-hidden whitespace-nowrap rounded-md border text-sm text-gray-500"><button class="focus:outline-hidden relative flex h-full max-w-56 items-center gap-1.5 overflow-hidden px-1.5 hover:bg-gray-50 focus:bg-gray-100 dark:hover:bg-gray-900 dark:focus:bg-gray-800" type="button"><div class="flex h-full flex-1 items-center justify-center "><!--[-1-->Follow</div> <img alt="" class="rounded-xs size-3 flex-none select-none" src="https://cdn-avatars.huggingface.co/v1/production/uploads/62596f9e1c0a084224b93e00/1NVyAAh-WfULT4i_LWZNB.png" loading="lazy"/> <span class="truncate">FineData</span></button> <!--[0--><button class="focus:outline-hidden flex h-full items-center border-l pl-1.5 pr-1.5 text-gray-400 hover:bg-gray-50 focus:bg-gray-100 dark:hover:bg-gray-900 dark:focus:bg-gray-800" title="Show FineData's followers" type="button">1.99k</button></div> <!--[-1--></div> <!--[--></h1> <!--[--><!--[0--><div class="mb-3 flex flex-wrap md:mb-4"><!--[--><!--[--><div class="mr-1 flex flex-wrap items-center"><!--[0--><span class="mb-1 mr-1 p-1 text-sm leading-tight text-gray-400 md:mb-1.5">Tasks:</span> <!--[--><!--[0--><!--[-1--><!--[0--><!--[-1--><a class="mb-1 mr-1 md:mb-1.5 md:mr-1.5 rounded-lg" href="/datasets?task_categories=task_categories%3Atext-generation"><div class="tag   tag-white "><!--[1--><div class="tag-ico -ml-2 tag-ico-red "><!--[--></div> <!--[-1--> <!--[0--><span>Text Generation</span> <!--[-1--> <!--[--></div></a> <!--[-1--></div><div class="mr-1 flex flex-wrap items-center"><!--[0--><span class="mb-1 mr-1 p-1 text-sm leading-tight text-gray-400 md:mb-1.5">Modalities:</span> <!--[--><!--[0--><!--[-1--><!--[0--><!--[-1--><a class="mb-1 mr-1 md:mb-1.5 md:mr-1.5 rounded-lg" href="/datasets?modality=modality%3Atabular"><div class="tag   tag-white "><!--[8--><!--[--> <!--[-1--> <!--[-1--><span>Tabular</span> <!--[-1--> <!--[--></div></a><!--[0--><!--[-1--><!--[0--><!--[-1--><a class="mb-1 mr-1 md:mb-1.5 md:mr-1.5 rounded-lg" href="/datasets?modality=modality%3Atext"><div class="tag   tag-white "><!--[8--><!--[--> <!--[-1--> <!--[-1--><span>Text</span> <!--[-1--> <!--[--></div></a> <!--[-1--></div><div class="mr-1 flex flex-wrap items-center"><!--[0--><span class="mb-1 mr-1 p-1 text-sm leading-tight text-gray-400 md:mb-1.5">Formats:</span> <!--[--><!--[0--><!--[-1--><!--[0--><!--[-1--><a class="mb-1 mr-1 md:mb-1.5 md:mr-1.5 rounded-lg" href="/datasets?format=format%3Aparquet"><div class="tag   tag-white "><!--[8--><!--[--> <!--[-1--> <!--[-1--><span>parquet</span> <!--[-1--> <!--[--></div></a> <!--[-1--></div><div class="mr-1 flex flex-wrap items-center"><!--[0--><span class="mb-1 mr-1 p-1 text-sm leading-tight text-gray-400 md:mb-1.5">Languages:</span> <!--[--><!--[0--><!--[-1--><!--[0--><!--[-1--><a class="mb-1 mr-1 md:mb-1.5 md:mr-1.5 rounded-lg" href="/datasets?language=language%3Aen"><div class="tag   tag-white "><!--[8--><!--[--> <!--[-1--> <!--[-1--><span>English</span> <!--[-1--> <!--[--></div></a> <!--[-1--></div><div class="mr-1 flex flex-wrap items-center"><!--[0--><span class="mb-1 mr-1 p-1 text-sm leading-tight text-gray-400 md:mb-1.5">Size:</span> <!--[--><!--[0--><!--[-1--><!--[0--><!--[-1--><a class="mb-1 mr-1 md:mb-1.5 md:mr-1.5 rounded-lg" href="/datasets?size_categories=size_categories%3A10B%3Cn%3C100B"><div class="tag   tag-white "><!--[-1--> <!--[-1--> <!--[-1--><span>10B - 100B</span> <!--[-1--> <!--[--></div></a> <!--[-1--></div><div class="mr-1 flex flex-wrap items-center"><!--[0--><span class="mb-1 mr-1 p-1 text-sm leading-tight text-gray-400 md:mb-1.5">ArXiv:</span> <!--[--><!--[0--><!--[0--><div class="relative inline-block "><button id="s4-button" class="group mr-1 mb-1 md:mr-1.5 md:mb-1.5  rounded-full rounded-br-none " aria-expanded="false" type="button"><!--[0--><div><div class="tag rounded-full  tag-white relative rounded-br-none pr-2.5"><!--[8--><!--[--> <!--[-1--> <!--[1--><!--[0--><span class="-mr-2 text-gray-400">arxiv:</span> <span>2306.01116</span> <!--[-1--> <!--[--><!--[0--><div class="border-br-gray-200 absolute bottom-0.5 right-0.5 h-1 w-1 border-[3px] border-l-transparent border-t-transparent border-b-gray-200 border-r-gray-200 group-hover:border-b-gray-400 group-hover:border-r-gray-400 dark:border-b-gray-700 dark:border-r-gray-700 group-hover:dark:border-b-gray-400 group-hover:dark:border-r-gray-400"></div></div></div> <!--[-1--></button> <!--[-1-->  <!--[-1--></div><!--[0--><!--[0--><div class="relative inline-block "><button id="s5-button" class="group mr-1 mb-1 md:mr-1.5 md:mb-1.5  rounded-full rounded-br-none " aria-expanded="false" type="button"><!--[0--><div><div class="tag rounded-full  tag-white relative rounded-br-none pr-2.5"><!--[8--><!--[--> <!--[-1--> <!--[1--><!--[0--><span class="-mr-2 text-gray-400">arxiv:</span> <span>2109.07445</span> <!--[-1--> <!--[--><!--[0--><div class="border-br-gray-200 absolute bottom-0.5 right-0.5 h-1 w-1 border-[3px] border-l-transparent border-t-transparent border-b-gray-200 border-r-gray-200 group-hover:border-b-gray-400 group-hover:border-r-gray-400 dark:border-b-gray-700 dark:border-r-gray-700 group-hover:dark:border-b-gray-400 group-hover:dark:border-r-gray-400"></div></div></div> <!--[-1--></button> <!--[-1-->  <!--[-1--></div><!--[0--><!--[0--><div class="relative inline-block "><button id="s6-button" class="group mr-1 mb-1 md:mr-1.5 md:mb-1.5  rounded-full rounded-br-none " aria-expanded="false" type="button"><!--[0--><div><div class="tag rounded-full  tag-white relative rounded-br-none pr-2.5"><!--[8--><!--[--> <!--[-1--> <!--[1--><!--[0--><span class="-mr-2 text-gray-400">arxiv:</span> <span>2406.17557</span> <!--[-1--> <!--[--><!--[0--><div class="border-br-gray-200 absolute bottom-0.5 right-0.5 h-1 w-1 border-[3px] border-l-transparent border-t-transparent border-b-gray-200 border-r-gray-200 group-hover:border-b-gray-400 group-hover:border-r-gray-400 dark:border-b-gray-700 dark:border-r-gray-700 group-hover:dark:border-b-gray-400 group-hover:dark:border-r-gray-400"></div></div></div> <!--[-1--></button> <!--[-1-->  <!--[-1--></div> <!--[-1--></div><div class="mr-1 flex flex-wrap items-center"><!--[0--><span class="mb-1 mr-1 p-1 text-sm leading-tight text-gray-400 md:mb-1.5">DOI:</span> <!--[--><!--[0--><!--[0--><div class="relative inline-block "><button id="s7-button" class="group mr-1 mb-1 md:mr-1.5 md:mb-1.5  rounded-lg rounded-br-none " aria-expanded="false" type="button"><!--[0--><div><div class="tag   tag-white relative rounded-br-none pr-2.5"><!--[-1--> <!--[-1--> <!--[-1--><span>doi:10.57967/hf/2493</span> <!--[-1--> <!--[--><!--[0--><div class="border-br-gray-200 absolute bottom-0.5 right-0.5 h-1 w-1 border-[3px] border-l-transparent border-t-transparent border-b-gray-200 border-r-gray-200 group-hover:border-b-gray-400 group-hover:border-r-gray-400 dark:border-b-gray-700 dark:border-r-gray-700 group-hover:dark:border-b-gray-400 group-hover:dark:border-r-gray-400"></div></div></div> <!--[-1--></button> <!--[-1-->  <!--[-1--></div> <!--[-1--></div><div class="mr-1 flex flex-wrap items-center"><!--[0--><span class="mb-1 mr-1 p-1 text-sm leading-tight text-gray-400 md:mb-1.5">Libraries:</span> <!--[--><!--[0--><!--[-1--><!--[0--><!--[-1--><a class="mb-1 mr-1 md:mb-1.5 md:mr-1.5 rounded-lg" href="/datasets?library=library%3Adatasets"><div class="tag   tag-white "><!--[5--><!--[0--><!--[--> <!--[-1--> <!--[-1--><span>Datasets</span> <!--[-1--> <!--[--></div></a><!--[0--><!--[-1--><!--[0--><!--[-1--><a class="mb-1 mr-1 md:mb-1.5 md:mr-1.5 rounded-lg" href="/datasets?library=library%3Adask"><div class="tag   tag-white "><!--[5--><!--[0--><!--[--> <!--[-1--> <!--[-1--><span>Dask</span> <!--[-1--> <!--[--></div></a><!--[0--><!--[-1--><!--[0--><!--[-1--><a class="mb-1 mr-1 md:mb-1.5 md:mr-1.5 rounded-lg" href="/datasets?library=library%3Apolars"><div class="tag   tag-white "><!--[5--><!--[0--><!--[--> <!--[-1--> <!--[-1--><span>Polars</span> <!--[-1--> <!--[--></div></a><!--[-1--> <!--[0--><button class="tag tag-ghost px-1! -ml-0.5 mb-1 md:mb-1.5" type="button">+ 1</button></div><div class="mr-1 flex flex-wrap items-center"><!--[0--><span class="mb-1 mr-1 p-1 text-sm leading-tight text-gray-400 md:mb-1.5">License:</span> <!--[--><!--[0--><!--[1--><div class="relative inline-block "><button id="s8-button" class="group mr-1 mb-1 md:mr-1.5 md:mb-1.5  rounded-full rounded-br-none " aria-expanded="false" type="button"><!--[0--><div><div class="tag rounded-full  tag-white relative rounded-br-none pr-2.5"><!--[8--><!--[--> <!--[-1--> <!--[-1--><span>odc-by</span> <!--[-1--> <!--[--><!--[0--><div class="border-br-gray-200 absolute bottom-0.5 right-0.5 h-1 w-1 border-[3px] border-l-transparent border-t-transparent border-b-gray-200 border-r-gray-200 group-hover:border-b-gray-400 group-hover:border-r-gray-400 dark:border-b-gray-700 dark:border-r-gray-700 group-hover:dark:border-b-gray-400 group-hover:dark:border-r-gray-400"></div></div></div> <!--[-1--></button> <!--[-1-->  <!--[-1--></div> <!--[-1--></div><div class="mr-1 flex flex-wrap items-center"><!--[-1--> <!--[--><!--[0--><!--[-1--><!--[-1--> <!--[-1--></div></div> <div class="flex flex-col-reverse lg:flex-row lg:items-center lg:justify-between"><!--[--><div class="-mb-px flex h-12 items-center overflow-x-auto overflow-y-hidden "><!--[-1--> <!--[0--><!--[--><a class="tab-alternate active" href="/datasets/HuggingFaceFW/fineweb"><!--[0--><!--[--> <!--[0-->Dataset card <!--[-1--> <!--[-1--></a><a class="tab-alternate" href="/datasets/HuggingFaceFW/fineweb/viewer/"><!--[0--><!--[--> <!--[0-->Data Studio <!--[-1--> <!--[-1--></a><a class="tab-alternate" href="/datasets/HuggingFaceFW/fineweb/tree/main"><!--[0--><!--[--> <!--[-1--><span class="xl:hidden">Files</span> <span class="hidden xl:inline">Files and versions</span> <!--[-1--> <!--[0--><span class="inline-block "><span class="contents"><div class="shadow-purple-500/10 ml-2 inline-flex -translate-y-px items-center gap-0.5 rounded-md border bg-white px-1 py-0.5 align-middle text-xs font-semibold leading-none text-gray-800 shadow-sm dark:border-gray-700 dark:bg-gradient-to-b dark:from-gray-925 dark:to-gray-925 dark:text-gray-300"> <span>xet</span></div></span> <!--[-1--></span></a><a class="tab-alternate" href="/datasets/HuggingFaceFW/fineweb/discussions"><!--[0--><!--[--> <!--[0-->Community <!--[0--><div class="ml-1.5 flex h-4 min-w-[1rem] items-center justify-center rounded px-1 text-xs leading-none shadow-sm bg-black text-white dark:bg-gray-800 dark:text-gray-200">79</div> <!--[-1--></a></div> <!--[--></div></div></header> <!--[0--><!--[-1--> <dialog class="shadow-alternate z-40 mx-4 my-auto h-fit select-text overflow-hidden rounded-xl bg-white max-sm:max-w-[calc(100dvw-2rem)] sm:mx-auto lg:mt-26 md:portrait:mt-30 xl:mt-30 2xl:mt-32 w-full sm:w-96 max-w-[calc(100%-4rem)] text-base  "><div tabindex="-1" class="outline-none focus:ring-0 focus-visible:ring-0"><!--[-1--></div></dialog></div> <div class="container relative flex flex-col md:grid md:space-y-0 w-full md:grid-cols-12 md:flex-1 md:grid-rows-full space-y-4 md:gap-6  "><!--[-1--><section class="pt-6 border-gray-100 md:col-span-8 pb-24 relative break-words copiable-code-container"><!--[-1--> <!--[-1--> <!--[0--><div class="SVELTE_HYDRATER contents" data-target="UnsafeBanner"><!--[-1--></div> <!--[-1--> <!--[0--><div class="mb-10"><!--[-1--><!--[-1--> <div class="SVELTE_HYDRATER contents" data-target="DatasetViewer"><!--[-1--><div class="flex flex-col overflow-hidden shadow-xs mx-auto rounded-lg border pt-2 dark:ring dark:ring-white/5  px-2.5"><!--[1--><div class="mb-2 flex flex-wrap items-center gap-2"><div class="mr-auto flex items-center"><!--[-1--> <div class="whitespace-nowrap font-semibold">Dataset Viewer</div> <!--[-1--></div> <!--[0--><a href="/datasets/HuggingFaceFW/fineweb/tree/refs%2Fconvert%2Fparquet/default" class="group mr-1 text-xs text-gray-400 max-sm:hidden"> <span class="underline decoration-gray-300 group-hover:decoration-gray-400 dark:decoration-gray-500 dark:group-hover:decoration-gray-300">Auto-converted</span> to Parquet</a> <!--[0--><button class="btn shadow-xs flex cursor-pointer items-center rounded-sm border px-1 py-0.5 text-xs font-normal text-gray-700 hover:text-gray-800 hover:shadow-inner dark:hover:text-gray-200">API</button> <!--[0--><button class="btn shadow-xs flex cursor-pointer items-center rounded-sm border px-1 py-0.5 text-xs font-normal text-gray-700 hover:text-gray-800 hover:shadow-inner dark:hover:text-gray-200">Embed</button> <a class="bg-linear-to-b shadow-xs flex items-center gap-1.5 rounded border from-white to-indigo-100/90 px-2 py-0.5 text-xs font-medium text-[#2D3648] transition-shadow hover:shadow-inner dark:from-gray-900 dark:to-indigo-800/30 dark:text-gray-100 dark:hover:shadow-inner dark:hover:shadow-indigo-800/30" href="/datasets/HuggingFaceFW/fineweb?duplicate=true"> <span>Duplicate</span></a> <button class="bg-linear-to-b shadow-xs flex items-center gap-1.5 rounded-full border from-white to-red-100/90 px-2 py-0.5 text-xs font-medium text-[#2D3648] transition-shadow hover:shadow-inner dark:from-gray-900 dark:to-red-800/30 dark:text-gray-100 dark:hover:shadow-inner dark:hover:shadow-red-800/30"> <span>Data Studio</span></button></div> <!--[-1--><div class="flex flex-1 flex-col overflow-hidden -mx-2.5"><div class="flex flex-1 flex-col overflow-hidden"><div class="flex min-h-0 flex-1"><div class="flex flex-1 flex-col overflow-hidden"><div class="md:-mx-2.5 flex min-w-0 flex-wrap border-t"><div class="flex min-w-0 flex-1 flex-wrap"><div class="grid flex-1 grid-cols-1 overflow-hidden text-sm md:grid-cols-2 md:place-content-center sm:mx-2.5"><!--[0--><label class="relative block flex-1 px-3 py-2 hover:bg-gray-50 dark:border-gray-850 dark:hover:bg-gray-900 md:border-r max-md:first:border-b md:border-r" title="default"><span class="text-gray-500">Subset (114)</span> <div class="flex items-center whitespace-nowrap"><span class="truncate">default</span> <!--[0--><span class="mx-2 text-gray-500">·</span> <!--[-1--><span class="text-gray-500">25.9B rows</span> </div> <select class="absolute inset-0 z-10 w-full cursor-pointer border-0 bg-white text-base opacity-0"><optgroup label="Subset (114)"><!--[--><option value="default" selected="">default (25.9B rows)</option><option value="CC-MAIN-2013-20">CC-MAIN-2013-20 (215M rows)</option><option value="CC-MAIN-2013-48">CC-MAIN-2013-48 (220M rows)</option><option value="CC-MAIN-2014-10">CC-MAIN-2014-10 (217M rows)</option><option value="CC-MAIN-2014-15">CC-MAIN-2014-15 (200M rows)</option><option value="CC-MAIN-2014-23">CC-MAIN-2014-23 (234M rows)</option><option value="CC-MAIN-2014-35">CC-MAIN-2014-35 (216M rows)</option><option value="CC-MAIN-2014-41">CC-MAIN-2014-41 (224M rows)</option><option value="CC-MAIN-2014-42">CC-MAIN-2014-42 (201M rows)</option><option value="CC-MAIN-2014-49">CC-MAIN-2014-49 (171M rows)</option><option value="CC-MAIN-2014-52">CC-MAIN-2014-52 (212M rows)</option><option value="CC-MAIN-2015-06">CC-MAIN-2015-06 (193M rows)</option><option value="CC-MAIN-2015-11">CC-MAIN-2015-11 (195M rows)</option><option value="CC-MAIN-2015-14">CC-MAIN-2015-14 (181M rows)</option><option value="CC-MAIN-2015-18">CC-MAIN-2015-18 (210M rows)</option><option value="CC-MAIN-2015-22">CC-MAIN-2015-22 (204M rows)</option><option value="CC-MAIN-2015-27">CC-MAIN-2015-27 (180M rows)</option><option value="CC-MAIN-2015-32">CC-MAIN-2015-32 (189M rows)</option><option value="CC-MAIN-2015-35">CC-MAIN-2015-35 (191M rows)</option><option value="CC-MAIN-2015-40">CC-MAIN-2015-40 (150M rows)</option><option value="CC-MAIN-2015-48">CC-MAIN-2015-48 (187M rows)</option><option value="CC-MAIN-2016-07">CC-MAIN-2016-07 (180M rows)</option><option value="CC-MAIN-2016-18">CC-MAIN-2016-18 (157M rows)</option><option value="CC-MAIN-2016-22">CC-MAIN-2016-22 (160M rows)</option><option value="CC-MAIN-2016-26">CC-MAIN-2016-26 (132M rows)</option><option value="CC-MAIN-2016-30">CC-MAIN-2016-30 (178M rows)</option><option value="CC-MAIN-2016-36">CC-MAIN-2016-36 (172M rows)</option><option value="CC-MAIN-2016-40">CC-MAIN-2016-40 (200M rows)</option><option value="CC-MAIN-2016-44">CC-MAIN-2016-44 (266M rows)</option><option value="CC-MAIN-2016-50">CC-MAIN-2016-50 (252M rows)</option><option value="CC-MAIN-2017-04">CC-MAIN-2017-04 (267M rows)</option><option value="CC-MAIN-2017-09">CC-MAIN-2017-09 (277M rows)</option><option value="CC-MAIN-2017-13">CC-MAIN-2017-13 (320M rows)</option><option value="CC-MAIN-2017-17">CC-MAIN-2017-17 (325M rows)</option><option value="CC-MAIN-2017-22">CC-MAIN-2017-22 (244M rows)</option><option value="CC-MAIN-2017-26">CC-MAIN-2017-26 (275M rows)</option><option value="CC-MAIN-2017-30">CC-MAIN-2017-30 (241M rows)</option><option value="CC-MAIN-2017-34">CC-MAIN-2017-34 (290M rows)</option><option value="CC-MAIN-2017-39">CC-MAIN-2017-39 (248M rows)</option><option value="CC-MAIN-2017-43">CC-MAIN-2017-43 (303M rows)</option><option value="CC-MAIN-2017-47">CC-MAIN-2017-47 (253M rows)</option><option value="CC-MAIN-2017-51">CC-MAIN-2017-51 (250M rows)</option><option value="CC-MAIN-2018-05">CC-MAIN-2018-05 (266M rows)</option><option value="CC-MAIN-2018-09">CC-MAIN-2018-09 (273M rows)</option><option value="CC-MAIN-2018-13">CC-MAIN-2018-13 (263M rows)</option><option value="CC-MAIN-2018-17">CC-MAIN-2018-17 (238M rows)</option><option value="CC-MAIN-2018-22">CC-MAIN-2018-22 (220M rows)</option><option value="CC-MAIN-2018-26">CC-MAIN-2018-26 (250M rows)</option><option value="CC-MAIN-2018-30">CC-MAIN-2018-30 (277M rows)</option><option value="CC-MAIN-2018-34">CC-MAIN-2018-34 (217M rows)</option><option value="CC-MAIN-2018-39">CC-MAIN-2018-39 (232M rows)</option><option value="CC-MAIN-2018-43">CC-MAIN-2018-43 (247M rows)</option><option value="CC-MAIN-2018-47">CC-MAIN-2018-47 (221M rows)</option><option value="CC-MAIN-2018-51">CC-MAIN-2018-51 (265M rows)</option><option value="CC-MAIN-2019-04">CC-MAIN-2019-04 (234M rows)</option><option value="CC-MAIN-2019-09">CC-MAIN-2019-09 (246M rows)</option><option value="CC-MAIN-2019-13">CC-MAIN-2019-13 (219M rows)</option><option value="CC-MAIN-2019-18">CC-MAIN-2019-18 (223M rows)</option><option value="CC-MAIN-2019-22">CC-MAIN-2019-22 (227M rows)</option><option value="CC-MAIN-2019-26">CC-MAIN-2019-26 (217M rows)</option><option value="CC-MAIN-2019-30">CC-MAIN-2019-30 (219M rows)</option><option value="CC-MAIN-2019-35">CC-MAIN-2019-35 (239M rows)</option><option value="CC-MAIN-2019-39">CC-MAIN-2019-39 (206M rows)</option><option value="CC-MAIN-2019-43">CC-MAIN-2019-43 (223M rows)</option><option value="CC-MAIN-2019-47">CC-MAIN-2019-47 (208M rows)</option><option value="CC-MAIN-2019-51">CC-MAIN-2019-51 (188M rows)</option><option value="CC-MAIN-2020-05">CC-MAIN-2020-05 (253M rows)</option><option value="CC-MAIN-2020-10">CC-MAIN-2020-10 (194M rows)</option><option value="CC-MAIN-2020-16">CC-MAIN-2020-16 (238M rows)</option><option value="CC-MAIN-2020-24">CC-MAIN-2020-24 (213M rows)</option><option value="CC-MAIN-2020-29">CC-MAIN-2020-29 (256M rows)</option><option value="CC-MAIN-2020-34">CC-MAIN-2020-34 (197M rows)</option><option value="CC-MAIN-2020-40">CC-MAIN-2020-40 (293M rows)</option><option value="CC-MAIN-2020-45">CC-MAIN-2020-45 (221M rows)</option><option value="CC-MAIN-2020-50">CC-MAIN-2020-50 (221M rows)</option><option value="CC-MAIN-2021-04">CC-MAIN-2021-04 (293M rows)</option><option value="CC-MAIN-2021-10">CC-MAIN-2021-10 (236M rows)</option><option value="CC-MAIN-2021-17">CC-MAIN-2021-17 (280M rows)</option><option value="CC-MAIN-2021-21">CC-MAIN-2021-21 (228M rows)</option><option value="CC-MAIN-2021-25">CC-MAIN-2021-25 (214M rows)</option><option value="CC-MAIN-2021-31">CC-MAIN-2021-31 (304M rows)</option><option value="CC-MAIN-2021-39">CC-MAIN-2021-39 (260M rows)</option><option value="CC-MAIN-2021-43">CC-MAIN-2021-43 (301M rows)</option><option value="CC-MAIN-2021-49">CC-MAIN-2021-49 (206M rows)</option><option value="CC-MAIN-2022-05">CC-MAIN-2022-05 (260M rows)</option><option value="CC-MAIN-2022-21">CC-MAIN-2022-21 (326M rows)</option><option value="CC-MAIN-2022-27">CC-MAIN-2022-27 (287M rows)</option><option value="CC-MAIN-2022-33">CC-MAIN-2022-33 (215M rows)</option><option value="CC-MAIN-2022-40">CC-MAIN-2022-40 (295M rows)</option><option value="CC-MAIN-2022-49">CC-MAIN-2022-49 (308M rows)</option><option value="CC-MAIN-2023-06">CC-MAIN-2023-06 (307M rows)</option><option value="CC-MAIN-2023-14">CC-MAIN-2023-14 (295M rows)</option><option value="CC-MAIN-2023-23">CC-MAIN-2023-23 (306M rows)</option><option value="CC-MAIN-2023-40">CC-MAIN-2023-40 (327M rows)</option><option value="CC-MAIN-2023-50">CC-MAIN-2023-50 (318M rows)</option><option value="CC-MAIN-2024-10">CC-MAIN-2024-10 (276M rows)</option><option value="CC-MAIN-2024-18">CC-MAIN-2024-18 (247M rows)</option><option value="CC-MAIN-2024-22">CC-MAIN-2024-22 (237M rows)</option><option value="CC-MAIN-2024-26">CC-MAIN-2024-26 (237M rows)</option><option value="CC-MAIN-2024-30">CC-MAIN-2024-30 (215M rows)</option><option value="CC-MAIN-2024-33">CC-MAIN-2024-33 (191M rows)</option><option value="CC-MAIN-2024-38">CC-MAIN-2024-38 (242M rows)</option><option value="CC-MAIN-2024-42">CC-MAIN-2024-42 (206M rows)</option><option value="CC-MAIN-2024-46">CC-MAIN-2024-46 (225M rows)</option><option value="CC-MAIN-2024-51">CC-MAIN-2024-51 (179M rows)</option><option value="CC-MAIN-2025-05">CC-MAIN-2025-05 (266M rows)</option><option value="CC-MAIN-2025-08">CC-MAIN-2025-08 (224M rows)</option><option value="CC-MAIN-2025-13">CC-MAIN-2025-13 (233M rows)</option><option value="CC-MAIN-2025-18">CC-MAIN-2025-18 (241M rows)</option><option value="CC-MAIN-2025-21">CC-MAIN-2025-21 (219M rows)</option><option value="CC-MAIN-2025-26">CC-MAIN-2025-26 (197M rows)</option><option value="sample-100BT">sample-100BT (148M rows)</option><option value="sample-10BT">sample-10BT (14.9M rows)</option><option value="sample-350BT">sample-350BT (518M rows)</option><!></optgroup></select></label> <!--[0--><label class="relative block flex-1 px-3 py-2 hover:bg-gray-50 dark:border-gray-850 dark:hover:bg-gray-900 md:border-r md:border-r-0" title="train"><div class="text-gray-500">Split (1)</div> <div class="flex items-center overflow-hidden whitespace-nowrap"><span class="truncate">train</span> <!--[0--><span class="mx-2 text-gray-500">·</span> <!--[-1--><span class="text-gray-500">25.9B rows</span> </div> <select class="absolute inset-0 z-10 w-full cursor-pointer border-0 bg-white text-base opacity-0"><optgroup label="Split (1)"><!--[--><option value="train" selected="">train (25.9B rows)</option><!></optgroup></select></label></div></div> <!--[-1--></div> <!--[-1--><div class="flex min-h-0 flex-1 flex-col "><!--[1--><div class="bg-linear-to-r text-smd relative flex items-center dark:border-gray-900 dark:bg-gray-950 false border-t [&amp;:has(:focus)]:from-gray-50 [&amp;:has(:focus)]:to-transparent [&amp;:has(:focus)]:to-20% dark:[&amp;:has(:focus)]:from-gray-900"><!--[-1--><div class="flex w-full items-center justify-between "><div class="flex flex-1 items-center"><div class="flex h-9 flex-1 items-center px-3 text-gray-400">Search is not available for this dataset</div></div> <div class="flex items-center gap-2 px-2 py-1"><!--[-1--> <!--[0--><button type="button" class="hover:bg-yellow-200/70 flex items-center gap-1 rounded-md border border-yellow-200 bg-yellow-100 pl-0.5 pr-1 text-[.8rem] leading-normal text-gray-700 dark:border-orange-500/25 dark:bg-orange-500/20 dark:text-gray-300 dark:hover:brightness-110 hidden"><div class="rounded-sm bg-yellow-300 px-1 font-mono text-[.7rem] font-bold text-black dark:bg-yellow-700 dark:text-gray-200">SQL</div> Console</button></div></div></div> <div class="flex flex-1 flex-col overflow-hidden  border-t"><!--[-1--><!--[-1--> <!--[0--><div class="max-h-96 relative overflow-auto"><!--[-1--><table class="w-full table-auto rounded-lg font-mono text-xs text-gray-900"><thead class="shadow-xs sticky left-0 right-0 top-0 z-20 bg-white align-top"><tr class="space-y-54 h-full min-w-fit border-b text-left"><!--[--><th class="h-full max-w-sm p-2 text-left  relative w-auto "><div class="flex h-full flex-col flex-nowrap justify-between"><div><div class="flex min-w-0 items-center justify-between"><span class="min-w-0 truncate" title="text">text</span> <!--[-1--></div> <div class="mb-2 whitespace-nowrap text-xs font-normal text-gray-500"><span>string</span><!--[-1--></div></div> <div><!--[-1--></div></div> <!--[0--><div class="absolute right-0 top-0 z-10 h-full w-1 cursor-col-resize hover:bg-indigo-100 active:bg-indigo-500 dark:hover:bg-indigo-800 dark:active:bg-indigo-600/80"><div class="absolute right-0 top-0 h-full w-1"></div></div></th><th class="h-full max-w-sm p-2 text-left  relative w-auto border-l"><div class="flex h-full flex-col flex-nowrap justify-between"><div><div class="flex min-w-0 items-center justify-between"><span class="min-w-0 truncate" title="id">id</span> <!--[-1--></div> <div class="mb-2 whitespace-nowrap text-xs font-normal text-gray-500"><span>string</span><!--[-1--></div></div> <div><!--[-1--></div></div> <!--[0--><div class="absolute right-0 top-0 z-10 h-full w-1 cursor-col-resize hover:bg-indigo-100 active:bg-indigo-500 dark:hover:bg-indigo-800 dark:active:bg-indigo-600/80"><div class="absolute right-0 top-0 h-full w-1"></div></div></th><th class="h-full max-w-sm p-2 text-left  relative w-auto border-l"><div class="flex h-full flex-col flex-nowrap justify-between"><div><div class="flex min-w-0 items-center justify-between"><span class="min-w-0 truncate" title="dump">dump</span> <!--[-1--></div> <div class="mb-2 whitespace-nowrap text-xs font-normal text-gray-500"><span>string</span><!--[-1--></div></div> <div><!--[-1--></div></div> <!--[0--><div class="absolute right-0 top-0 z-10 h-full w-1 cursor-col-resize hover:bg-indigo-100 active:bg-indigo-500 dark:hover:bg-indigo-800 dark:active:bg-indigo-600/80"><div class="absolute right-0 top-0 h-full w-1"></div></div></th><th class="h-full max-w-sm p-2 text-left  relative w-auto border-l"><div class="flex h-full flex-col flex-nowrap justify-between"><div><div class="flex min-w-0 items-center justify-between"><span class="min-w-0 truncate" title="url">url</span> <!--[-1--></div> <div class="mb-2 whitespace-nowrap text-xs font-normal text-gray-500"><span>string</span><!--[-1--></div></div> <div><!--[-1--></div></div> <!--[0--><div class="absolute right-0 top-0 z-10 h-full w-1 cursor-col-resize hover:bg-indigo-100 active:bg-indigo-500 dark:hover:bg-indigo-800 dark:active:bg-indigo-600/80"><div class="absolute right-0 top-0 h-full w-1"></div></div></th><th class="h-full max-w-sm p-2 text-left  relative w-auto border-l"><div class="flex h-full flex-col flex-nowrap justify-between"><div><div class="flex min-w-0 items-center justify-between"><span class="min-w-0 truncate" title="date">date</span> <!--[-1--></div> <div class="mb-2 whitespace-nowrap text-xs font-normal text-gray-500"><span>string</span><!--[-1--></div></div> <div><!--[-1--></div></div> <!--[0--><div class="absolute right-0 top-0 z-10 h-full w-1 cursor-col-resize hover:bg-indigo-100 active:bg-indigo-500 dark:hover:bg-indigo-800 dark:active:bg-indigo-600/80"><div class="absolute right-0 top-0 h-full w-1"></div></div></th><th class="h-full max-w-sm p-2 text-left  relative w-auto border-l"><div class="flex h-full flex-col flex-nowrap justify-between"><div><div class="flex min-w-0 items-center justify-between"><span class="min-w-0 truncate" title="file_path">file_path</span> <!--[-1--></div> <div class="mb-2 whitespace-nowrap text-xs font-normal text-gray-500"><span>string</span><!--[-1--></div></div> <div><!--[-1--></div></div> <!--[0--><div class="absolute right-0 top-0 z-10 h-full w-1 cursor-col-resize hover:bg-indigo-100 active:bg-indigo-500 dark:hover:bg-indigo-800 dark:active:bg-indigo-600/80"><div class="absolute right-0 top-0 h-full w-1"></div></div></th><th class="h-full max-w-sm p-2 text-left  relative w-auto border-l"><div class="flex h-full flex-col flex-nowrap justify-between"><div><div class="flex min-w-0 items-center justify-between"><span class="min-w-0 truncate" title="language">language</span> <!--[-1--></div> <div class="mb-2 whitespace-nowrap text-xs font-normal text-gray-500"><span>string</span><!--[-1--></div></div> <div><!--[-1--></div></div> <!--[0--><div class="absolute right-0 top-0 z-10 h-full w-1 cursor-col-resize hover:bg-indigo-100 active:bg-indigo-500 dark:hover:bg-indigo-800 dark:active:bg-indigo-600/80"><div class="absolute right-0 top-0 h-full w-1"></div></div></th><th class="h-full max-w-sm p-2 text-left  relative w-auto border-l"><div class="flex h-full flex-col flex-nowrap justify-between"><div><div class="flex min-w-0 items-center justify-between"><span class="min-w-0 truncate" title="language_score">language_score</span> <!--[-1--></div> <div class="mb-2 whitespace-nowrap text-xs font-normal text-gray-500"><span>float64</span><!--[-1--></div></div> <div><!--[-1--></div></div> <!--[0--><div class="absolute right-0 top-0 z-10 h-full w-1 cursor-col-resize hover:bg-indigo-100 active:bg-indigo-500 dark:hover:bg-indigo-800 dark:active:bg-indigo-600/80"><div class="absolute right-0 top-0 h-full w-1"></div></div></th><th class="h-full max-w-sm p-2 text-left  relative w-auto border-l"><div class="flex h-full flex-col flex-nowrap justify-between"><div><div class="flex min-w-0 items-center justify-between"><span class="min-w-0 truncate" title="token_count">token_count</span> <!--[-1--></div> <div class="mb-2 whitespace-nowrap text-xs font-normal text-gray-500"><span>int64</span><!--[-1--></div></div> <div><!--[-1--></div></div> <!--[0--><div class="absolute right-0 top-0 z-10 h-full w-1 cursor-col-resize hover:bg-indigo-100 active:bg-indigo-500 dark:hover:bg-indigo-800 dark:active:bg-indigo-600/80"><div class="absolute right-0 top-0 h-full w-1"></div></div></th></tr></thead><tbody class="h-16 overflow-scroll"><!--[--><tr class="group cursor-pointer space-x-4 divide-x border-b outline-offset-[-2px] odd:bg-gray-50 hover:bg-gray-100 dark:odd:bg-gray-925 dark:hover:bg-gray-850  last:border-none" tabindex="0" data-row-idx="0" data-table-row-index="0"><!--[--><td class="group relative min-w-fit max-w-sm break-words p-2" data-table-row-index="0" data-column-index="0"><div class="line-clamp-2 "><!--[-1--><div dir="auto"><!--[-1--><!--[11--><div class="relative"><!--[-1--> <span class="block ">How AP reported in all formats from tornado-stricken regionsMarch 8, 2012
+When the first serious bout of tornadoes of 2012 blew through middle America in the middle of the night, they touched down in places hours from any AP bureau. Our closest video journalist was Chicago-based Robert Ray, who dropped his plans to tra...</span></div> <!--[-1--></div></div> <!--[-1--></td><td class="group relative min-w-fit max-w-sm break-words p-2 border-l" data-table-row-index="0" data-column-index="1"><div class="line-clamp-2 "><!--[-1--><div dir="auto"><!--[-1--><!--[11--><div class="relative"><!--[-1--> <span class="block ">&lt;urn:uuid:d66bc6fe-8477-4adf-b430-f6a558ccc8ff></span></div> <!--[-1--></div></div> <!--[-1--></td><td class="group relative min-w-fit max-w-sm break-words p-2 border-l" data-table-row-index="0" data-column-index="2"><div class="line-clamp-2 "><!--[-1--><div dir="auto"><!--[-1--><!--[11--><div class="relative"><!--[-1--> <span class="block ">CC-MAIN-2013-20</span></div> <!--[-1--></div></div> <!--[-1--></td><td class="group relative min-w-fit max-w-sm break-words p-2 border-l" data-table-row-index="0" data-column-index="3"><div class="line-clamp-2 "><!--[-1--><div dir="auto"><!--[-1--><!--[11--><div class="relative"><!--[-1--> <span class="block ">http://%20jwashington@ap.org/Content/Press-Release/2012/How-AP-reported-in-all-formats-from-tornado-stricken-regions</span></div> <!--[-1--></div></div> <!--[-1--></td><td class="group relative min-w-fit max-w-sm break-words p-2 border-l" data-table-row-index="0" data-column-index="4"><div class="line-clamp-2 "><!--[-1--><div dir="auto"><!--[-1--><!--[11--><div class="relative"><!--[-1--> <span class="block ">2013-05-18T05:48:54Z</span></div> <!--[-1--></div></div> <!--[-1--></td><td class="group relative min-w-fit max-w-sm break-words p-2 border-l" data-table-row-index="0" data-column-index="5"><div class="line-clamp-2 "><!--[-1--><div dir="auto"><!--[-1--><!--[11--><div class="relative"><!--[-1--> <span class="block ">s3://commoncrawl/crawl-data/CC-MAIN-2013-20/segments/1368696381249/warc/CC-MAIN-20130516092621-00000-ip-10-60-113-184.ec2.internal.warc.gz</span></div> <!--[-1--></div></div> <!--[-1--></td><td class="group relative min-w-fit max-w-sm break-words p-2 border-l" data-table-row-index="0" data-column-index="6"><div class="line-clamp-2 "><!--[-1--><div dir="auto"><!--[-1--><!--[11--><div class="relative"><!--[-1--> <span class="block ">en</span></div> <!--[-1--></div></div> <!--[-1--></td><td class="group relative min-w-fit max-w-sm break-words p-2 border-l" data-table-row-index="0" data-column-index="7"><div class="line-clamp-2 "><!--[-1--><div class="text-right" dir="auto"><!--[-1--><!--[7-->0.972142</div></div> <!--[-1--></td><td class="group relative min-w-fit max-w-sm break-words p-2 border-l" data-table-row-index="0" data-column-index="8"><div class="line-clamp-2 "><!--[-1--><div class="text-right" dir="auto"><!--[-1--><!--[7-->717</div></div> <!--[-1--></td></tr><tr class="group cursor-pointer space-x-4 divide-x border-b outline-offset-[-2px] odd:bg-gray-50 hover:bg-gray-100 dark:odd:bg-gray-925 dark:hover:bg-gray-850  last:border-none" tabindex="0" data-row-idx="1" data-table-row-index="1"><!--[--><td class="group relative min-w-fit max-w-sm break-words p-2" data-table-row-index="1" data-column-index="0"><div class="line-clamp-2 "><!--[-1--><div dir="auto"><!--[-1--><!--[11--><div class="relative"><!--[-1--> <span class="block ">Did you know you have two little yellow, nine-volt-battery-sized adrenal glands in your body, just chilling out, maxin’, relaxin’ all cool on top of your kidneys? Someone told me this and I checked it out. Turns out it’s true.
+It seems as though your adrenal glands are kind of like those British Royal Guards with the b...</span></div> <!--[-1--></div></div> <!--[-1--></td><td class="group relative min-w-fit max-w-sm break-words p-2 border-l" data-table-row-index="1" data-column-index="1"><div class="line-clamp-2 "><!--[-1--><div dir="auto"><!--[-1--><!--[11--><div class="relative"><!--[-1--> <span class="block ">&lt;urn:uuid:803e14c3-dc2e-43d6-b75d-6fb3981c4fe6></span></div> <!--[-1--></div></div> <!--[-1--></td><td class="group relative min-w-fit max-w-sm break-words p-2 border-l" data-table-row-index="1" data-column-index="2"><div class="line-clamp-2 "><!--[-1--><div dir="auto"><!--[-1--><!--[11--><div class="relative"><!--[-1--> <span class="block ">CC-MAIN-2013-20</span></div> <!--[-1--></div></div> <!--[-1--></td><td class="group relative min-w-fit max-w-sm break-words p-2 border-l" data-table-row-index="1" data-column-index="3"><div class="line-clamp-2 "><!--[-1--><div dir="auto"><!--[-1--><!--[11--><div class="relative"><!--[-1--> <span class="block ">http://1000awesomethings.com/2012/09/24/934-adrenaline/</span></div> <!--[-1--></div></div> <!--[-1--></td><td class="group relative min-w-fit max-w-sm break-words p-2 border-l" data-table-row-index="1" data-column-index="4"><div class="line-clamp-2 "><!--[-1--><div dir="auto"><!--[-1--><!--[11--><div class="relative"><!--[-1--> <span class="block ">2013-05-18T08:11:45Z</span></div> <!--[-1--></div></div> <!--[-1--></td><td class="group relative min-w-fit max-w-sm break-words p-2 border-l" data-table-row-index="1" data-column-index="5"><div class="line-clamp-2 "><!--[-1--><div dir="auto"><!--[-1--><!--[11--><div class="relative"><!--[-1--> <span class="block ">s3://commoncrawl/crawl-data/CC-MAIN-2013-20/segments/1368696381249/warc/CC-MAIN-20130516092621-00000-ip-10-60-113-184.ec2.internal.warc.gz</span></div> <!--[-1--></div></div> <!--[-1--></td><td class="group relative min-w-fit max-w-sm break-words p-2 border-l" data-table-row-index="1" data-column-index="6"><div class="line-clamp-2 "><!--[-1--><div dir="auto"><!--[-1--><!--[11--><div class="relative"><!--[-1--> <span class="block ">en</span></div> <!--[-1--></div></div> <!--[-1--></td><td class="group relative min-w-fit max-w-sm break-words p-2 border-l" data-table-row-index="1" data-column-index="7"><div class="line-clamp-2 "><!--[-1--><div class="text-right" dir="auto"><!--[-1--><!--[7-->0.947991</div></div> <!--[-1--></td><td class="group relative min-w-fit max-w-sm break-words p-2 border-l" data-table-row-index="1" data-column-index="8"><div class="line-clamp-2 "><!--[-1--><div class="text-right" dir="auto"><!--[-1--><!--[7-->821</div></div> <!--[-1--></td></tr><tr class="group cursor-pointer space-x-4 divide-x border-b outline-offset-[-2px] odd:bg-gray-50 hover:bg-gray-100 dark:odd:bg-gray-925 dark:hover:bg-gray-850  last:border-none" tabindex="0" data-row-idx="2" data-table-row-index="2"><!--[--><td class="group relative min-w-fit max-w-sm break-words p-2" data-table-row-index="2" data-column-index="0"><div class="line-clamp-2 "><!--[-1--><div dir="auto"><!--[-1--><!--[11--><div class="relative"><!--[-1--> <span class="block ">Car Wash For Clara!
+Now is your chance to help! 2 year old Clara Woodward has Cancer! Clara can’t say “Neuroblastoma” but she knows how it feels. You can help!!
+A Car Wash will be held Saturday July 23, 11am-2pm at Java Jet on the corner of Edison &amp; Canal Drive in Kennewick.
+There is also an account set up in Clara’s n...</span></div> <!--[-1--></div></div> <!--[-1--></td><td class="group relative min-w-fit max-w-sm break-words p-2 border-l" data-table-row-index="2" data-column-index="1"><div class="line-clamp-2 "><!--[-1--><div dir="auto"><!--[-1--><!--[11--><div class="relative"><!--[-1--> <span class="block ">&lt;urn:uuid:ac1bbfff-9519-4967-9c64-3dc3a4b471ec></span></div> <!--[-1--></div></div> <!--[-1--></td><td class="group relative min-w-fit max-w-sm break-words p-2 border-l" data-table-row-index="2" data-column-index="2"><div class="line-clamp-2 "><!--[-1--><div dir="auto"><!--[-1--><!--[11--><div class="relative"><!--[-1--> <span class="block ">CC-MAIN-2013-20</span></div> <!--[-1--></div></div> <!--[-1--></td><td class="group relative min-w-fit max-w-sm break-words p-2 border-l" data-table-row-index="2" data-column-index="3"><div class="line-clamp-2 "><!--[-1--><div dir="auto"><!--[-1--><!--[11--><div class="relative"><!--[-1--> <span class="block ">http://1027kord.com/car-wash-for-clara/</span></div> <!--[-1--></div></div> <!--[-1--></td><td class="group relative min-w-fit max-w-sm break-words p-2 border-l" data-table-row-index="2" data-column-index="4"><div class="line-clamp-2 "><!--[-1--><div dir="auto"><!--[-1--><!--[11--><div class="relative"><!--[-1--> <span class="block ">2013-05-18T06:49:55Z</span></div> <!--[-1--></div></div> <!--[-1--></td><td class="group relative min-w-fit max-w-sm break-words p-2 border-l" data-table-row-index="2" data-column-index="5"><div class="line-clamp-2 "><!--[-1--><div dir="auto"><!--[-1--><!--[11--><div class="relative"><!--[-1--> <span class="block ">s3://commoncrawl/crawl-data/CC-MAIN-2013-20/segments/1368696381249/warc/CC-MAIN-20130516092621-00000-ip-10-60-113-184.ec2.internal.warc.gz</span></div> <!--[-1--></div></div> <!--[-1--></td><td class="group relative min-w-fit max-w-sm break-words p-2 border-l" data-table-row-index="2" data-column-index="6"><div class="line-clamp-2 "><!--[-1--><div dir="auto"><!--[-1--><!--[11--><div class="relative"><!--[-1--> <span class="block ">en</span></div> <!--[-1--></div></div> <!--[-1--></td><td class="group relative min-w-fit max-w-sm break-words p-2 border-l" data-table-row-index="2" data-column-index="7"><div class="line-clamp-2 "><!--[-1--><div class="text-right" dir="auto"><!--[-1--><!--[7-->0.911518</div></div> <!--[-1--></td><td class="group relative min-w-fit max-w-sm break-words p-2 border-l" data-table-row-index="2" data-column-index="8"><div class="line-clamp-2 "><!--[-1--><div class="text-right" dir="auto"><!--[-1--><!--[7-->125</div></div> <!--[-1--></td></tr><tr class="group cursor-pointer space-x-4 divide-x border-b outline-offset-[-2px] odd:bg-gray-50 hover:bg-gray-100 dark:odd:bg-gray-925 dark:hover:bg-gray-850  last:border-none" tabindex="0" data-row-idx="3" data-table-row-index="3"><!--[--><td class="group relative min-w-fit max-w-sm break-words p-2" data-table-row-index="3" data-column-index="0"><div class="line-clamp-2 "><!--[-1--><div dir="auto"><!--[-1--><!--[11--><div class="relative"><!--[-1--> <span class="block ">Listeners Get Sky-high View of Missoula From Hot Air Balloons
+On Friday, June 1, during the Graduation Matters carnival, Townsquare Media – Missoula offered hot air balloon rides to members of the community at the Missoula County Fairgrounds.
+Thank you to all of our sponsors, including Southgate Mall and Town Pump.
+Her...</span></div> <!--[-1--></div></div> <!--[-1--></td><td class="group relative min-w-fit max-w-sm break-words p-2 border-l" data-table-row-index="3" data-column-index="1"><div class="line-clamp-2 "><!--[-1--><div dir="auto"><!--[-1--><!--[11--><div class="relative"><!--[-1--> <span class="block ">&lt;urn:uuid:c1445c58-b111-4c4e-badd-1e43ec317df7></span></div> <!--[-1--></div></div> <!--[-1--></td><td class="group relative min-w-fit max-w-sm break-words p-2 border-l" data-table-row-index="3" data-column-index="2"><div class="line-clamp-2 "><!--[-1--><div dir="auto"><!--[-1--><!--[11--><div class="relative"><!--[-1--> <span class="block ">CC-MAIN-2013-20</span></div> <!--[-1--></div></div> <!--[-1--></td><td class="group relative min-w-fit max-w-sm break-words p-2 border-l" data-table-row-index="3" data-column-index="3"><div class="line-clamp-2 "><!--[-1--><div dir="auto"><!--[-1--><!--[11--><div class="relative"><!--[-1--> <span class="block ">http://1075zoofm.com/listeners-get-sky-high-view-of-missoula-from-hot-air-balloons/</span></div> <!--[-1--></div></div> <!--[-1--></td><td class="group relative min-w-fit max-w-sm break-words p-2 border-l" data-table-row-index="3" data-column-index="4"><div class="line-clamp-2 "><!--[-1--><div dir="auto"><!--[-1--><!--[11--><div class="relative"><!--[-1--> <span class="block ">2013-05-18T06:25:20Z</span></div> <!--[-1--></div></div> <!--[-1--></td><td class="group relative min-w-fit max-w-sm break-words p-2 border-l" data-table-row-index="3" data-column-index="5"><div class="line-clamp-2 "><!--[-1--><div dir="auto"><!--[-1--><!--[11--><div class="relative"><!--[-1--> <span class="block ">s3://commoncrawl/crawl-data/CC-MAIN-2013-20/segments/1368696381249/warc/CC-MAIN-20130516092621-00000-ip-10-60-113-184.ec2.internal.warc.gz</span></div> <!--[-1--></div></div> <!--[-1--></td><td class="group relative min-w-fit max-w-sm break-words p-2 border-l" data-table-row-index="3" data-column-index="6"><div class="line-clamp-2 "><!--[-1--><div dir="auto"><!--[-1--><!--[11--><div class="relative"><!--[-1--> <span class="block ">en</span></div> <!--[-1--></div></div> <!--[-1--></td><td class="group relative min-w-fit max-w-sm break-words p-2 border-l" data-table-row-index="3" data-column-index="7"><div class="line-clamp-2 "><!--[-1--><div class="text-right" dir="auto"><!--[-1--><!--[7-->0.956516</div></div> <!--[-1--></td><td class="group relative min-w-fit max-w-sm break-words p-2 border-l" data-table-row-index="3" data-column-index="8"><div class="line-clamp-2 "><!--[-1--><div class="text-right" dir="auto"><!--[-1--><!--[7-->103</div></div> <!--[-1--></td></tr><tr class="group cursor-pointer space-x-4 divide-x border-b outline-offset-[-2px] odd:bg-gray-50 hover:bg-gray-100 dark:odd:bg-gray-925 dark:hover:bg-gray-850  last:border-none" tabindex="0" data-row-idx="4" data-table-row-index="4"><!--[--><td class="group relative min-w-fit max-w-sm break-words p-2" data-table-row-index="4" data-column-index="0"><div class="line-clamp-2 "><!--[-1--><div dir="auto"><!--[-1--><!--[11--><div class="relative"><!--[-1--> <span class="block ">Log In Please enter your ECode to log in.
+Forgotten your eCode? If you created your login but do not remember your eCode please enter your e-mail address in the box below and click on E-mail My Login Info. This will e-mail your login info to you
+Copyright 2007, a2z, Inc. All rights reserved.</span></div> <!--[-1--></div></div> <!--[-1--></td><td class="group relative min-w-fit max-w-sm break-words p-2 border-l" data-table-row-index="4" data-column-index="1"><div class="line-clamp-2 "><!--[-1--><div dir="auto"><!--[-1--><!--[11--><div class="relative"><!--[-1--> <span class="block ">&lt;urn:uuid:e5829f7d-b944-4468-9573-61b7cb3078cc></span></div> <!--[-1--></div></div> <!--[-1--></td><td class="group relative min-w-fit max-w-sm break-words p-2 border-l" data-table-row-index="4" data-column-index="2"><div class="line-clamp-2 "><!--[-1--><div dir="auto"><!--[-1--><!--[11--><div class="relative"><!--[-1--> <span class="block ">CC-MAIN-2013-20</span></div> <!--[-1--></div></div> <!--[-1--></td><td class="group relative min-w-fit max-w-sm break-words p-2 border-l" data-table-row-index="4" data-column-index="3"><div class="line-clamp-2 "><!--[-1--><div dir="auto"><!--[-1--><!--[11--><div class="relative"><!--[-1--> <span class="block ">http://1105govinfoevents.com/enterprisearchitectureevent/public/MyBriefcasef671.html?ID=563&amp;sortMenu=103001&amp;exp=1%2F26%2F2009+3%3A27%3A46+PM</span></div> <!--[-1--></div></div> <!--[-1--></td><td class="group relative min-w-fit max-w-sm break-words p-2 border-l" data-table-row-index="4" data-column-index="4"><div class="line-clamp-2 "><!--[-1--><div dir="auto"><!--[-1--><!--[11--><div class="relative"><!--[-1--> <span class="block ">2013-05-18T05:27:01Z</span></div> <!--[-1--></div></div> <!--[-1--></td><td class="group relative min-w-fit max-w-sm break-words p-2 border-l" data-table-row-index="4" data-column-index="5"><div class="line-clamp-2 "><!--[-1--><div dir="auto"><!--[-1--><!--[11--><div class="relative"><!--[-1--> <span class="block ">s3://commoncrawl/crawl-data/CC-MAIN-2013-20/segments/1368696381249/warc/CC-MAIN-20130516092621-00000-ip-10-60-113-184.ec2.internal.warc.gz</span></div> <!--[-1--></div></div> <!--[-1--></td><td class="group relative min-w-fit max-w-sm break-words p-2 border-l" data-table-row-index="4" data-column-index="6"><div class="line-clamp-2 "><!--[-1--><div dir="auto"><!--[-1--><!--[11--><div class="relative"><!--[-1--> <span class="block ">en</span></div> <!--[-1--></div></div> <!--[-1--></td><td class="group relative min-w-fit max-w-sm break-words p-2 border-l" data-table-row-index="4" data-column-index="7"><div class="line-clamp-2 "><!--[-1--><div class="text-right" dir="auto"><!--[-1--><!--[7-->0.798235</div></div> <!--[-1--></td><td class="group relative min-w-fit max-w-sm break-words p-2 border-l" data-table-row-index="4" data-column-index="8"><div class="line-clamp-2 "><!--[-1--><div class="text-right" dir="auto"><!--[-1--><!--[7-->75</div></div> <!--[-1--></td></tr></tbody></table> <!--[0--><div class="bg-linear-to-b sticky left-0 border-t border-dashed border-gray-300 from-gray-100 to-white py-3 text-center font-mono text-xs dark:border-gray-700 dark:from-gray-950 dark:to-gray-900">End of preview. <!--[0--><a href="/datasets/HuggingFaceFW/fineweb/viewer/default/train" class="group"><span class="underline decoration-gray-300 group-hover:decoration-gray-400 dark:decoration-gray-500 dark:group-hover:decoration-gray-300">Expand</span> in Data Studio</a></div> <!--[-1--></div> <!--[-1--> <!--[-1--> <!--[-1--> <!--[-1--> <!--[0--><div class="bg-linear-to-b from-gray-100 to-white dark:from-gray-950 dark:to-gray-900 "><hr class="flex-none -translate-y-px border-t border-dashed border-gray-300 bg-white dark:border-gray-700 dark:bg-gray-950"/> <!--[0--><nav><ul class="flex select-none items-center justify-between space-x-2 text-gray-700 sm:justify-center py-1 text-center font-mono text-xs rounded-b-lg"><li><a class=" flex items-center rounded-lg px-2.5 py-1 hover:bg-gray-50 dark:hover:bg-gray-800 pointer-events-none cursor-default text-gray-400 hover:text-gray-700 " href=""><!--[0--> Previous</a></li> <!--[--><li class="hidden sm:block"><a class=" rounded-lg px-2.5 py-1 bg-gray-50 font-semibold ring-1 ring-inset ring-gray-200 dark:bg-gray-900 dark:text-yellow-500 dark:ring-gray-900 hover:bg-gray-50 dark:hover:bg-gray-800 " href="/datasets/HuggingFaceFW/fineweb/viewer/default/train?p=0">1</a></li><li class="hidden sm:block"><a class=" rounded-lg px-2.5 py-1  hover:bg-gray-50 dark:hover:bg-gray-800 " href="/datasets/HuggingFaceFW/fineweb/viewer/default/train?p=1">2</a></li><li class="hidden sm:block"><a class=" rounded-lg px-2.5 py-1  hover:bg-gray-50 dark:hover:bg-gray-800 " href="/datasets/HuggingFaceFW/fineweb/viewer/default/train?p=2">3</a></li><li class="hidden sm:block"><a class=" rounded-lg px-2.5 py-1  pointer-events-none cursor-default " href="#">...</a></li><li class="hidden sm:block"><a class=" rounded-lg px-2.5 py-1  hover:bg-gray-50 dark:hover:bg-gray-800 " href="/datasets/HuggingFaceFW/fineweb/viewer/default/train?p=258863644">258,863,645</a></li> <li><a class=" flex items-center rounded-lg px-2.5 py-1 hover:bg-gray-50 dark:hover:bg-gray-800  " href="/datasets/HuggingFaceFW/fineweb/viewer/default/train?p=1"><!--[-1-->Next </a></li></ul></nav></div></div> <!--[-1--> <dialog class="shadow-alternate z-40 mx-4 my-auto h-fit select-text overflow-hidden rounded-xl bg-white max-sm:max-w-[calc(100dvw-2rem)] sm:mx-auto lg:mt-26 md:portrait:mt-30 xl:mt-30 2xl:mt-32 w-full lg:w-10/12 xl:w-8/12 2xl:w-7/12 max-w-[calc(100%-4rem)] lg:max-w-4xl  "><div tabindex="-1" class="outline-none focus:ring-0 focus-visible:ring-0"><!--[-1--></div></dialog> <!--[0--><!--[-1--> <dialog class="shadow-alternate z-40 mx-4 my-auto h-fit select-text overflow-hidden rounded-xl bg-white max-sm:max-w-[calc(100dvw-2rem)] sm:mx-auto lg:mt-26 md:portrait:mt-30 xl:mt-30 2xl:mt-32 w-full lg:w-10/12 xl:w-8/12 2xl:w-7/12 max-w-[calc(100%-4rem)] lg:max-w-4xl  "><div tabindex="-1" class="outline-none focus:ring-0 focus-visible:ring-0"><!--[-1--></div></dialog></div></div></div></div></div></div></div></div> <!--[0--><!--[1--><!--[-1--> <div class="SVELTE_HYDRATER contents" data-target="RepoCodeCopy"><div></div></div> <!--[-1--> <div class="SVELTE_HYDRATER contents" data-target="SideNavigation"><!--[0--><div class="absolute -left-12 bottom-0 top-0 z-30 top-6"><div class="sticky top-4 flex"><div class="h-7 pt-[0.175rem]"><span class="peer" tabindex="0"><button class="select-none text-gray-400 hover:cursor-pointer hover:text-gray-800 dark:text-gray-500 dark:hover:text-gray-400"></button></span> <div class="invisible w-0 -translate-x-8 -translate-y-6 overflow-hidden rounded-xl border bg-white transition-transform hover:visible hover:w-52 hover:translate-x-0 peer-focus-within:visible peer-focus-within:w-52 peer-focus-within:translate-x-0"><nav aria-label="Secondary" class="max-h-[550px] overflow-y-auto p-3"><ul><!--[--><li class="mb-3 text-sm last:mb-0"><a class="mb-1 block break-words font-semibold text-gray-700 *:break-words hover:underline active:text-gray-900 dark:active:text-gray-200" href="#what-is-it" title="What is it?">What is it?</a> <ul class="pl-1"><!--[--></ul></li><li class="mb-3 text-sm last:mb-0"><a class="mb-1 block break-words font-semibold text-gray-700 *:break-words hover:underline active:text-gray-900 dark:active:text-gray-200" href="#what-is-being-released" title="What is being released?">What is being released?</a> <ul class="pl-1"><!--[--></ul></li><li class="mb-3 text-sm last:mb-0"><a class="mb-1 block break-words font-semibold text-gray-700 *:break-words hover:underline active:text-gray-900 dark:active:text-gray-200" href="#changelog" title="Changelog">Changelog</a> <ul class="pl-1"><!--[--></ul></li><li class="mb-3 text-sm last:mb-0"><a class="mb-1 block break-words font-semibold text-gray-700 *:break-words hover:underline active:text-gray-900 dark:active:text-gray-200" href="#how-to-download-and-use-🍷-fineweb" title="How to download and use 🍷 FineWeb">How to download and use 🍷 FineWeb</a> <ul class="pl-1"><!--[--><li><a class="mb-0.5 block break-words hover:underline active:text-gray-700 dark:active:text-gray-300 text-gray-500" href="#smaller-sample-versions" title="(Smaller) sample versions">(Smaller) sample versions</a> <ul class="pl-2"><!--[--></ul></li><li><a class="mb-0.5 block break-words hover:underline active:text-gray-700 dark:active:text-gray-300 text-gray-500" href="#using-🏭-datatrovehttpsgithubcomhuggingfacedatatrove" title="Using 🏭 &lt;code>datatrove&lt;/code>">Using 🏭 <code>datatrove</code></a> <ul class="pl-2"><!--[--></ul></li><li><a class="mb-0.5 block break-words hover:underline active:text-gray-700 dark:active:text-gray-300 text-gray-500" href="#using-huggingface_hub" title="Using &lt;code>huggingface_hub&lt;/code>">Using <code>huggingface_hub</code></a> <ul class="pl-2"><!--[--></ul></li><li><a class="mb-0.5 block break-words hover:underline active:text-gray-700 dark:active:text-gray-300 text-gray-500" href="#using-datasets" title="Using &lt;code>datasets&lt;/code>">Using <code>datasets</code></a> <ul class="pl-2"><!--[--></ul></li></ul></li><li class="mb-3 text-sm last:mb-0"><a class="mb-1 block break-words font-semibold text-gray-700 *:break-words hover:underline active:text-gray-900 dark:active:text-gray-200" href="#breakdown-by-dumpcrawl" title="Breakdown by dump/crawl">Breakdown by dump/crawl</a> <ul class="pl-1"><!--[--></ul></li><li class="mb-3 text-sm last:mb-0"><a class="mb-1 block break-words font-semibold text-gray-700 *:break-words hover:underline active:text-gray-900 dark:active:text-gray-200" href="#dataset-performance-evaluation-and-ablations" title="Dataset performance evaluation and ablations">Dataset performance evaluation and ablations</a> <ul class="pl-1"><!--[--><li><a class="mb-0.5 block break-words hover:underline active:text-gray-700 dark:active:text-gray-300 text-gray-500" href="#hyper-parameters-for-ablation-models" title="Hyper-parameters for ablation models">Hyper-parameters for ablation models</a> <ul class="pl-2"><!--[--></ul></li><li><a class="mb-0.5 block break-words hover:underline active:text-gray-700 dark:active:text-gray-300 text-gray-500" href="#ablation-evaluation-benchmarks" title="Ablation evaluation benchmarks">Ablation evaluation benchmarks</a> <ul class="pl-2"><!--[--></ul></li><li><a class="mb-0.5 block break-words hover:underline active:text-gray-700 dark:active:text-gray-300 text-gray-500" href="#comparison-with-other-datasets" title="Comparison with other datasets">Comparison with other datasets</a> <ul class="pl-2"><!--[--></ul></li><li><a class="mb-0.5 block break-words hover:underline active:text-gray-700 dark:active:text-gray-300 text-gray-500" href="#dataset-summary" title="Dataset Summary">Dataset Summary</a> <ul class="pl-2"><!--[--></ul></li></ul></li><li class="mb-3 text-sm last:mb-0"><a class="mb-1 block break-words font-semibold text-gray-700 *:break-words hover:underline active:text-gray-900 dark:active:text-gray-200" href="#dataset-structure" title="Dataset Structure">Dataset Structure</a> <ul class="pl-1"><!--[--><li><a class="mb-0.5 block break-words hover:underline active:text-gray-700 dark:active:text-gray-300 text-gray-500" href="#data-instances" title="Data Instances">Data Instances</a> <ul class="pl-2"><!--[--></ul></li><li><a class="mb-0.5 block break-words hover:underline active:text-gray-700 dark:active:text-gray-300 text-gray-500" href="#data-fields" title="Data Fields">Data Fields</a> <ul class="pl-2"><!--[--></ul></li><li><a class="mb-0.5 block break-words hover:underline active:text-gray-700 dark:active:text-gray-300 text-gray-500" href="#data-splits" title="Data Splits">Data Splits</a> <ul class="pl-2"><!--[--></ul></li></ul></li><li class="mb-3 text-sm last:mb-0"><a class="mb-1 block break-words font-semibold text-gray-700 *:break-words hover:underline active:text-gray-900 dark:active:text-gray-200" href="#dataset-creation" title="Dataset Creation">Dataset Creation</a> <ul class="pl-1"><!--[--><li><a class="mb-0.5 block break-words hover:underline active:text-gray-700 dark:active:text-gray-300 text-gray-500" href="#curation-rationale" title="Curation Rationale">Curation Rationale</a> <ul class="pl-2"><!--[--></ul></li><li><a class="mb-0.5 block break-words hover:underline active:text-gray-700 dark:active:text-gray-300 text-gray-500" href="#source-data" title="Source Data">Source Data</a> <ul class="pl-2"><!--[--></ul></li><li><a class="mb-0.5 block break-words hover:underline active:text-gray-700 dark:active:text-gray-300 text-gray-500" href="#data-processing-steps" title="Data processing steps">Data processing steps</a> <ul class="pl-2"><!--[--></ul></li><li><a class="mb-0.5 block break-words hover:underline active:text-gray-700 dark:active:text-gray-300 text-gray-500" href="#annotations" title="Annotations">Annotations</a> <ul class="pl-2"><!--[--></ul></li><li><a class="mb-0.5 block break-words hover:underline active:text-gray-700 dark:active:text-gray-300 text-gray-500" href="#personal-and-sensitive-information" title="Personal and Sensitive Information">Personal and Sensitive Information</a> <ul class="pl-2"><!--[--></ul></li></ul></li><li class="mb-3 text-sm last:mb-0"><a class="mb-1 block break-words font-semibold text-gray-700 *:break-words hover:underline active:text-gray-900 dark:active:text-gray-200" href="#considerations-for-using-the-data" title="Considerations for Using the Data">Considerations for Using the Data</a> <ul class="pl-1"><!--[--><li><a class="mb-0.5 block break-words hover:underline active:text-gray-700 dark:active:text-gray-300 text-gray-500" href="#social-impact-of-dataset" title="Social Impact of Dataset">Social Impact of Dataset</a> <ul class="pl-2"><!--[--></ul></li><li><a class="mb-0.5 block break-words hover:underline active:text-gray-700 dark:active:text-gray-300 text-gray-500" href="#discussion-of-biases" title="Discussion of Biases">Discussion of Biases</a> <ul class="pl-2"><!--[--></ul></li><li><a class="mb-0.5 block break-words hover:underline active:text-gray-700 dark:active:text-gray-300 text-gray-500" href="#other-known-limitations" title="Other Known Limitations">Other Known Limitations</a> <ul class="pl-2"><!--[--></ul></li></ul></li><li class="mb-3 text-sm last:mb-0"><a class="mb-1 block break-words font-semibold text-gray-700 *:break-words hover:underline active:text-gray-900 dark:active:text-gray-200" href="#additional-information" title="Additional Information">Additional Information</a> <ul class="pl-1"><!--[--><li><a class="mb-0.5 block break-words hover:underline active:text-gray-700 dark:active:text-gray-300 text-gray-500" href="#licensing-information" title="Licensing Information">Licensing Information</a> <ul class="pl-2"><!--[--></ul></li><li><a class="mb-0.5 block break-words hover:underline active:text-gray-700 dark:active:text-gray-300 text-gray-500" href="#future-work" title="Future work">Future work</a> <ul class="pl-2"><!--[--></ul></li></ul></li><li class="mb-3 text-sm last:mb-0"><a class="mb-1 block break-words font-semibold text-gray-700 *:break-words hover:underline active:text-gray-900 dark:active:text-gray-200" href="#citation-information" title="Citation Information">Citation Information</a> <ul class="pl-1"><!--[--></ul></li></ul></nav></div></div></div></div></div> <!--[0--><div class="2xl:pr-6"><div class="prose pl-6 -ml-6 hf-sanitized hf-sanitized-ZdGIw3ptcl8ISqG4pAuaR copiable-code-container"><!--[-1--> <h1 class="relative group flex items-baseline">
+	<a id="🍷-fineweb" class="block pr-1.5 text-lg md:absolute md:p-1.5 md:opacity-0 md:group-hover:opacity-100 md:right-full" href="#🍷-fineweb" rel="nofollow">
+		<span class="header-link"></span>
+	</a>
+	<span>
+		🍷 FineWeb
+	</span>
+</h1>
+<center>
+    <img src="https://huggingface.co/datasets/HuggingFaceFW/admin/resolve/main/fineweb-logo.png" alt="FineWeb: The finest collection of data the web has to offer">
+</center>
+
+<blockquote>
+<p>15 trillion tokens of the finest data the 🌐 web has to offer</p>
+</blockquote>
+<h2 class="relative group flex items-baseline">
+	<a id="what-is-it" class="block pr-1.5 text-lg md:absolute md:p-1.5 md:opacity-0 md:group-hover:opacity-100 md:right-full" href="#what-is-it" rel="nofollow">
+		<span class="header-link"></span>
+	</a>
+	<span>
+		What is it?
+	</span>
+</h2>
+<p>The 🍷 FineWeb dataset consists of more than <strong>18.5T tokens</strong> (originally 15T tokens) of cleaned and deduplicated english web data from CommonCrawl. The data processing pipeline is optimized for LLM performance and ran on the 🏭 <a href="https://github.com/huggingface/datatrove/" rel="nofollow"><code>datatrove</code></a> library, our large scale data processing library. </p>
+<p>🍷 FineWeb was originally meant to be a fully open replication of 🦅 <a href="https://huggingface.co/papers/2306.01116" rel="nofollow">RefinedWeb</a>, with a release of the <strong>full dataset</strong> under the <strong>ODC-By 1.0 license</strong>. However, by carefully adding additional filtering steps, we managed to push the performance of 🍷 FineWeb well above that of the original 🦅 RefinedWeb, and models trained on our dataset also outperform models trained on other commonly used high quality web datasets (like C4, Dolma-v1.6, The Pile, SlimPajama, RedPajam2) on our aggregate group of <a href="https://huggingface.co/datasets/HuggingFaceFW/fineweb/blob/main/lighteval_tasks.py" rel="nofollow">benchmark tasks</a>.</p>
+<p>That said, we think there is still room for additional filtering and improvement and intend to continue exploring how to improve the dataset quality in coming versions of 🍷 FineWeb.</p>
+<h2 class="relative group flex items-baseline">
+	<a id="what-is-being-released" class="block pr-1.5 text-lg md:absolute md:p-1.5 md:opacity-0 md:group-hover:opacity-100 md:right-full" href="#what-is-being-released" rel="nofollow">
+		<span class="header-link"></span>
+	</a>
+	<span>
+		What is being released?
+	</span>
+</h2>
+<p>Along with the dataset, which includes all CommonCrawl dumps since 2013, we also share all the code needed to fully reproduce our processing setup using the 🏭 <a href="https://github.com/huggingface/datatrove/" rel="nofollow"><code>datatrove</code></a> library <a href="https://github.com/huggingface/datatrove/blob/main/examples/fineweb.py" rel="nofollow">here</a>. To enable full replication of our results, we have also published the small ablation models we have trained using <a href="https://github.com/huggingface/nanotron/" rel="nofollow"><code>nanotron</code></a> to validate the dataset and compare it with other reference datasets. You will find them <a href="https://huggingface.co/collections/HuggingFaceFW/ablation-models-662457b0d213e8c14fe47f32" rel="nofollow">here</a>, with checkpoints every 1000 steps. We have also published our evaluation results <a href="https://huggingface.co/datasets/HuggingFaceFW/fineweb/blob/main/eval_results.csv" rel="nofollow">here</a>. Our evaluation setup is available <a href="https://huggingface.co/datasets/HuggingFaceFW/fineweb/blob/main/lighteval_tasks.py" rel="nofollow">here</a>.</p>
+<p>You will find details on the different processing decisions we took and some interesting explorations of deduplication methods on our <a href="https://huggingface.co/spaces/HuggingFaceFW/blogpost-fineweb-v1" rel="nofollow">blogpost</a>.</p>
+<h2 class="relative group flex items-baseline">
+	<a id="changelog" class="block pr-1.5 text-lg md:absolute md:p-1.5 md:opacity-0 md:group-hover:opacity-100 md:right-full" href="#changelog" rel="nofollow">
+		<span class="header-link"></span>
+	</a>
+	<span>
+		Changelog
+	</span>
+</h2>
+<p><em>Previous versions remain available in the branch <code>version name</code>.</em></p>
+<ul>
+<li><strong>v1.4.0 (11-07-2025):</strong> Added 6 new snapshots: <code>CC-MAIN-2025-05</code>, <code>CC-MAIN-2025-08</code>, <code>CC-MAIN-2025-13</code>, <code>CC-MAIN-2025-18</code>, <code>CC-MAIN-2025-21</code>, and <code>CC-MAIN-2025-26</code> (January to June 2025)</li>
+<li><strong>v1.3.0 (31-01-2025):</strong> Fixed an issue with some dumps where some documents hadn't been processed: <code>CC-MAIN-2024-10</code>, <code>CC-MAIN-2024-18</code>, <code>CC-MAIN-2024-22</code>, <code>CC-MAIN-2024-26</code>, <code>CC-MAIN-2024-30</code>, <code>CC-MAIN-2024-33</code>, <code>CC-MAIN-2024-38</code>, <code>CC-MAIN-2024-42</code>, <code>CC-MAIN-2024-46</code> -- they now contain more data (~400B additional tokens). We also removed specific domains in response to a <a href="https://huggingface.co/datasets/huggingface-legal/takedown-notices/blob/main/2025/2025-01-22-Torstar.md" rel="nofollow">C&amp;D notice</a>.</li>
+<li><strong>v1.2.0 (03-01-2025):</strong> Added 8 new snapshots: <code>CC-MAIN-2024-22</code>, <code>CC-MAIN-2024-26</code>, <code>CC-MAIN-2024-30</code>, <code>CC-MAIN-2024-33</code>, <code>CC-MAIN-2024-38</code>, <code>CC-MAIN-2024-42</code>, <code>CC-MAIN-2024-46</code>, <code>CC-MAIN-2024-51</code>, covering May to December 2024.</li>
+<li><strong>v1.1.0 (31-05-2024):</strong> We reprocessed and reuploaded 11 dumps, <code>CC-MAIN-2021-49</code> to <code>CC-MAIN-2023-40</code>, as we found a bug on their deduplication. We also added the most recent dump: <code>CC-MAIN-2024-18</code>, crawled over April 2024. Expect a small perf improvement</li>
+<li><strong>v1.0.0 (21-04-2024):</strong> Initial version</li>
+</ul>
+<h2 class="relative group flex items-baseline">
+	<a id="how-to-download-and-use-🍷-fineweb" class="block pr-1.5 text-lg md:absolute md:p-1.5 md:opacity-0 md:group-hover:opacity-100 md:right-full" href="#how-to-download-and-use-🍷-fineweb" rel="nofollow">
+		<span class="header-link"></span>
+	</a>
+	<span>
+		How to download and use 🍷 FineWeb
+	</span>
+</h2>
+<p>You can load the full dataset or a specific crawl/dump (see table below). Dumps have the format <code>CC-MAIN-(year)-(week number)</code>.</p>
+<h3 class="relative group flex items-baseline">
+	<a id="smaller-sample-versions" class="block pr-1.5 text-lg md:absolute md:p-1.5 md:opacity-0 md:group-hover:opacity-100 md:right-full" href="#smaller-sample-versions" rel="nofollow">
+		<span class="header-link"></span>
+	</a>
+	<span>
+		(Smaller) sample versions
+	</span>
+</h3>
+<p>Along with config <code>default</code> (all the data), and the configs for each individual dump, you can also download the following configs:</p>
+<ul>
+<li><code>sample-350BT</code>: a subset randomly sampled from the whole dataset of around 350B gpt2 tokens (388GB)</li>
+<li><code>sample-100BT</code>: a subset randomly sampled from the whole dataset of around 100B gpt2 tokens (277.4GB)</li>
+<li><code>sample-10BT</code>: a subset randomly sampled from the whole dataset of around 10B gpt2 tokens (27.6GB)</li>
+</ul>
+<p><code>sample-10B</code> was sampled from <code>sample-100B</code> which in turn was sampled from <code>sample-350BT</code>.</p>
+<h3 class="relative group flex items-baseline">
+	<a id="using-🏭-datatrove" class="block pr-1.5 text-lg md:absolute md:p-1.5 md:opacity-0 md:group-hover:opacity-100 md:right-full" href="#using-🏭-datatrove" rel="nofollow">
+		<span class="header-link"></span>
+	</a>
+	<span>
+		Using 🏭 <a href="https://github.com/huggingface/datatrove/" rel="nofollow"><code>datatrove</code></a>
+	</span>
+</h3>
+<pre><code class="language-python"><span class="hljs-keyword">from</span> datatrove.pipeline.readers <span class="hljs-keyword">import</span> ParquetReader
+
+<span class="hljs-comment"># limit determines how many documents will be streamed (remove for all)</span>
+<span class="hljs-comment"># to fetch a specific dump: hf://datasets/HuggingFaceFW/fineweb/data/CC-MAIN-2024-10</span>
+<span class="hljs-comment"># replace "data" with "sample/100BT" to use the 100BT sample</span>
+data_reader = ParquetReader(<span class="hljs-string">"hf://datasets/HuggingFaceFW/fineweb/data"</span>, limit=<span class="hljs-number">1000</span>) 
+<span class="hljs-keyword">for</span> document <span class="hljs-keyword">in</span> data_reader():
+    <span class="hljs-comment"># do something with document</span>
+    <span class="hljs-built_in">print</span>(document)
+
+<span class="hljs-comment">###############################    </span>
+<span class="hljs-comment"># OR for a processing pipeline:</span>
+<span class="hljs-comment">###############################</span>
+
+<span class="hljs-keyword">from</span> datatrove.executor <span class="hljs-keyword">import</span> LocalPipelineExecutor
+<span class="hljs-keyword">from</span> datatrove.pipeline.readers <span class="hljs-keyword">import</span> ParquetReader
+<span class="hljs-keyword">from</span> datatrove.pipeline.filters <span class="hljs-keyword">import</span> LambdaFilter
+<span class="hljs-keyword">from</span> datatrove.pipeline.writers <span class="hljs-keyword">import</span> JsonlWriter
+
+pipeline_exec = LocalPipelineExecutor(
+    pipeline=[
+        <span class="hljs-comment"># replace "data/CC-MAIN-2024-10" with "sample/100BT" to use the 100BT sample</span>
+        ParquetReader(<span class="hljs-string">"hf://datasets/HuggingFaceFW/fineweb/data/CC-MAIN-2024-10"</span>, limit=<span class="hljs-number">1000</span>),
+        LambdaFilter(<span class="hljs-keyword">lambda</span> doc: <span class="hljs-string">"hugging"</span> <span class="hljs-keyword">in</span> doc.text),
+        JsonlWriter(<span class="hljs-string">"some-output-path"</span>)
+    ],
+    tasks=<span class="hljs-number">10</span>
+)
+pipeline_exec.run()
+</code></pre>
+<h3 class="relative group flex items-baseline">
+	<a id="using-huggingface_hub" class="block pr-1.5 text-lg md:absolute md:p-1.5 md:opacity-0 md:group-hover:opacity-100 md:right-full" href="#using-huggingface_hub" rel="nofollow">
+		<span class="header-link"></span>
+	</a>
+	<span>
+		Using <code>huggingface_hub</code>
+	</span>
+</h3>
+<pre><code class="language-python"><span class="hljs-keyword">from</span> huggingface_hub <span class="hljs-keyword">import</span> snapshot_download
+folder = snapshot_download(
+                <span class="hljs-string">"HuggingFaceFW/fineweb"</span>, 
+                repo_type=<span class="hljs-string">"dataset"</span>,
+                local_dir=<span class="hljs-string">"./fineweb/"</span>,
+                <span class="hljs-comment"># replace "data/CC-MAIN-2023-50/*" with "sample/100BT/*" to use the 100BT sample</span>
+                allow_patterns=<span class="hljs-string">"data/CC-MAIN-2023-50/*"</span>)
+</code></pre>
+<p>For faster downloads, make sure to install <code>pip install huggingface_hub[hf_transfer]</code> and set the environment variable <code>HF_HUB_ENABLE_HF_TRANSFER=1</code>.</p>
+<h3 class="relative group flex items-baseline">
+	<a id="using-datasets" class="block pr-1.5 text-lg md:absolute md:p-1.5 md:opacity-0 md:group-hover:opacity-100 md:right-full" href="#using-datasets" rel="nofollow">
+		<span class="header-link"></span>
+	</a>
+	<span>
+		Using <code>datasets</code>
+	</span>
+</h3>
+<pre><code class="language-python"><span class="hljs-keyword">from</span> datasets <span class="hljs-keyword">import</span> load_dataset
+<span class="hljs-comment"># use name="sample-10BT" to use the 10BT sample</span>
+fw = load_dataset(<span class="hljs-string">"HuggingFaceFW/fineweb"</span>, name=<span class="hljs-string">"CC-MAIN-2024-10"</span>, split=<span class="hljs-string">"train"</span>, streaming=<span class="hljs-literal">True</span>)
+</code></pre>
+<h2 class="relative group flex items-baseline">
+	<a id="breakdown-by-dumpcrawl" class="block pr-1.5 text-lg md:absolute md:p-1.5 md:opacity-0 md:group-hover:opacity-100 md:right-full" href="#breakdown-by-dumpcrawl" rel="nofollow">
+		<span class="header-link"></span>
+	</a>
+	<span>
+		Breakdown by dump/crawl
+	</span>
+</h2>
+<div class="max-w-full overflow-auto">
+	<table>
+		<thead><tr>
+<th>Dump</th>
+<th>Time period</th>
+<th>Disk size (GB)</th>
+<th>gpt2 tokens (billions)</th>
+</tr>
+
+		</thead><tbody><tr>
+<td>CC-MAIN-2025-26</td>
+<td>June 2025</td>
+<td>419.6</td>
+<td>152.4</td>
+</tr>
+<tr>
+<td>CC-MAIN-2025-21</td>
+<td>May 2025</td>
+<td>462.8</td>
+<td>168.1</td>
+</tr>
+<tr>
+<td>CC-MAIN-2025-18</td>
+<td>April 2025</td>
+<td>506.8</td>
+<td>184.2</td>
+</tr>
+<tr>
+<td>CC-MAIN-2025-13</td>
+<td>March 2025</td>
+<td>491.1</td>
+<td>178.5</td>
+</tr>
+<tr>
+<td>CC-MAIN-2025-08</td>
+<td>February 2025</td>
+<td>472.0</td>
+<td>171.6</td>
+</tr>
+<tr>
+<td>CC-MAIN-2025-05</td>
+<td>January 2025</td>
+<td>558.8</td>
+<td>203.5</td>
+</tr>
+<tr>
+<td>CC-MAIN-2024-51</td>
+<td>December 2024</td>
+<td>362.6</td>
+<td>131.2</td>
+</tr>
+<tr>
+<td>CC-MAIN-2024-46</td>
+<td>November 2024</td>
+<td>474.6</td>
+<td>172.9</td>
+</tr>
+<tr>
+<td>CC-MAIN-2024-42</td>
+<td>October 2024</td>
+<td>434.0</td>
+<td>158.1</td>
+</tr>
+<tr>
+<td>CC-MAIN-2024-38</td>
+<td>September 2024</td>
+<td>506.2</td>
+<td>184.6</td>
+</tr>
+<tr>
+<td>CC-MAIN-2024-33</td>
+<td>August 2024</td>
+<td>400.6</td>
+<td>145.9</td>
+</tr>
+<tr>
+<td>CC-MAIN-2024-30</td>
+<td>July 2024</td>
+<td>451.3</td>
+<td>164.6</td>
+</tr>
+<tr>
+<td>CC-MAIN-2024-26</td>
+<td>June 2024</td>
+<td>496.5</td>
+<td>181.2</td>
+</tr>
+<tr>
+<td>CC-MAIN-2024-22</td>
+<td>May 2024</td>
+<td>499.7</td>
+<td>182.5</td>
+</tr>
+<tr>
+<td>CC-MAIN-2024-18</td>
+<td>April 2024</td>
+<td>520.6</td>
+<td>190.3</td>
+</tr>
+<tr>
+<td>CC-MAIN-2024-10</td>
+<td>February/March 2024</td>
+<td>581.3</td>
+<td>212.6</td>
+</tr>
+<tr>
+<td>CC-MAIN-2023-50</td>
+<td>November/December 2023</td>
+<td>650.0</td>
+<td>239.7</td>
+</tr>
+<tr>
+<td>CC-MAIN-2023-40</td>
+<td>September/October 2023</td>
+<td>668.7</td>
+<td>252.0</td>
+</tr>
+<tr>
+<td>CC-MAIN-2023-23</td>
+<td>May/June 2023</td>
+<td>654.4</td>
+<td>249.2</td>
+</tr>
+<tr>
+<td>CC-MAIN-2023-14</td>
+<td>March/April 2023</td>
+<td>621.3</td>
+<td>236.5</td>
+</tr>
+<tr>
+<td>CC-MAIN-2023-06</td>
+<td>January/February 2023</td>
+<td>621.9</td>
+<td>233.9</td>
+</tr>
+<tr>
+<td>CC-MAIN-2022-49</td>
+<td>November/December 2022</td>
+<td>631.2</td>
+<td>237.5</td>
+</tr>
+<tr>
+<td>CC-MAIN-2022-40</td>
+<td>September/October 2022</td>
+<td>606.4</td>
+<td>228.7</td>
+</tr>
+<tr>
+<td>CC-MAIN-2022-33</td>
+<td>August 2022</td>
+<td>434.6</td>
+<td>163.5</td>
+</tr>
+<tr>
+<td>CC-MAIN-2022-27</td>
+<td>June/July 2022</td>
+<td>574.9</td>
+<td>216.1</td>
+</tr>
+<tr>
+<td>CC-MAIN-2022-21</td>
+<td>May 2022</td>
+<td>646.4</td>
+<td>242.7</td>
+</tr>
+<tr>
+<td>CC-MAIN-2022-05</td>
+<td>January 2022</td>
+<td>520.1</td>
+<td>195.4</td>
+</tr>
+<tr>
+<td>CC-MAIN-2021-49</td>
+<td>November/December 2021</td>
+<td>413.7</td>
+<td>155.5</td>
+</tr>
+<tr>
+<td>CC-MAIN-2021-43</td>
+<td>October 2021</td>
+<td>601.5</td>
+<td>221.0</td>
+</tr>
+<tr>
+<td>CC-MAIN-2021-43</td>
+<td>October 2021</td>
+<td>601.5</td>
+<td>221.0</td>
+</tr>
+<tr>
+<td>CC-MAIN-2021-39</td>
+<td>September 2021</td>
+<td>518.9</td>
+<td>190.6</td>
+</tr>
+<tr>
+<td>CC-MAIN-2021-31</td>
+<td>July/August 2021</td>
+<td>593.9</td>
+<td>217.7</td>
+</tr>
+<tr>
+<td>CC-MAIN-2021-25</td>
+<td>June 2021</td>
+<td>424.4</td>
+<td>155.7</td>
+</tr>
+<tr>
+<td>CC-MAIN-2021-21</td>
+<td>May 2021</td>
+<td>455.9</td>
+<td>167.4</td>
+</tr>
+<tr>
+<td>CC-MAIN-2021-17</td>
+<td>April 2021</td>
+<td>556.0</td>
+<td>204.1</td>
+</tr>
+<tr>
+<td>CC-MAIN-2021-10</td>
+<td>February/March 2021</td>
+<td>463.2</td>
+<td>169.6</td>
+</tr>
+<tr>
+<td>CC-MAIN-2021-04</td>
+<td>January 2021</td>
+<td>562.4</td>
+<td>205.4</td>
+</tr>
+<tr>
+<td>CC-MAIN-2020-50</td>
+<td>November/December 2020</td>
+<td>422.8</td>
+<td>154.3</td>
+</tr>
+<tr>
+<td>CC-MAIN-2020-45</td>
+<td>October 2020</td>
+<td>426.9</td>
+<td>155.8</td>
+</tr>
+<tr>
+<td>CC-MAIN-2020-40</td>
+<td>September 2020</td>
+<td>555.5</td>
+<td>202.4</td>
+</tr>
+<tr>
+<td>CC-MAIN-2020-34</td>
+<td>August 2020</td>
+<td>379.6</td>
+<td>138.7</td>
+</tr>
+<tr>
+<td>CC-MAIN-2020-29</td>
+<td>July 2020</td>
+<td>489.6</td>
+<td>178.7</td>
+</tr>
+<tr>
+<td>CC-MAIN-2020-24</td>
+<td>May/June 2020</td>
+<td>398.7</td>
+<td>145.1</td>
+</tr>
+<tr>
+<td>CC-MAIN-2020-16</td>
+<td>March/April 2020</td>
+<td>454.0</td>
+<td>165.6</td>
+</tr>
+<tr>
+<td>CC-MAIN-2020-10</td>
+<td>February 2020</td>
+<td>369.6</td>
+<td>134.7</td>
+</tr>
+<tr>
+<td>CC-MAIN-2020-05</td>
+<td>January 2020</td>
+<td>483.3</td>
+<td>176.4</td>
+</tr>
+<tr>
+<td>CC-MAIN-2019-51</td>
+<td>December 2019</td>
+<td>359.3</td>
+<td>130.9</td>
+</tr>
+<tr>
+<td>CC-MAIN-2019-47</td>
+<td>November 2019</td>
+<td>395.4</td>
+<td>144.0</td>
+</tr>
+<tr>
+<td>CC-MAIN-2019-43</td>
+<td>October 2019</td>
+<td>422.3</td>
+<td>153.9</td>
+</tr>
+<tr>
+<td>CC-MAIN-2019-39</td>
+<td>September 2019</td>
+<td>394.4</td>
+<td>143.7</td>
+</tr>
+<tr>
+<td>CC-MAIN-2019-35</td>
+<td>August 2019</td>
+<td>454.2</td>
+<td>165.4</td>
+</tr>
+<tr>
+<td>CC-MAIN-2019-30</td>
+<td>July 2019</td>
+<td>416.6</td>
+<td>151.5</td>
+</tr>
+<tr>
+<td>CC-MAIN-2019-26</td>
+<td>June 2019</td>
+<td>412.9</td>
+<td>150.1</td>
+</tr>
+<tr>
+<td>CC-MAIN-2019-22</td>
+<td>May 2019</td>
+<td>432.8</td>
+<td>157.4</td>
+</tr>
+<tr>
+<td>CC-MAIN-2019-18</td>
+<td>April 2019</td>
+<td>426.7</td>
+<td>155.3</td>
+</tr>
+<tr>
+<td>CC-MAIN-2019-13</td>
+<td>March 2019</td>
+<td>417.8</td>
+<td>152.1</td>
+</tr>
+<tr>
+<td>CC-MAIN-2019-09</td>
+<td>February 2019</td>
+<td>467.2</td>
+<td>169.9</td>
+</tr>
+<tr>
+<td>CC-MAIN-2019-04</td>
+<td>January 2019</td>
+<td>438.1</td>
+<td>158.7</td>
+</tr>
+<tr>
+<td>CC-MAIN-2018-51</td>
+<td>December 2018</td>
+<td>498.6</td>
+<td>180.8</td>
+</tr>
+<tr>
+<td>CC-MAIN-2018-47</td>
+<td>November 2018</td>
+<td>437.7</td>
+<td>158.9</td>
+</tr>
+<tr>
+<td>CC-MAIN-2018-43</td>
+<td>October 2018</td>
+<td>468.8</td>
+<td>169.9</td>
+</tr>
+<tr>
+<td>CC-MAIN-2018-39</td>
+<td>September 2018</td>
+<td>429.2</td>
+<td>155.2</td>
+</tr>
+<tr>
+<td>CC-MAIN-2018-34</td>
+<td>August 2018</td>
+<td>408.2</td>
+<td>148.0</td>
+</tr>
+<tr>
+<td>CC-MAIN-2018-30</td>
+<td>July 2018</td>
+<td>501.5</td>
+<td>181.4</td>
+</tr>
+<tr>
+<td>CC-MAIN-2018-26</td>
+<td>June 2018</td>
+<td>467.5</td>
+<td>170.0</td>
+</tr>
+<tr>
+<td>CC-MAIN-2018-22</td>
+<td>May 2018</td>
+<td>398.6</td>
+<td>144.2</td>
+</tr>
+<tr>
+<td>CC-MAIN-2018-17</td>
+<td>April 2018</td>
+<td>435.1</td>
+<td>158.1</td>
+</tr>
+<tr>
+<td>CC-MAIN-2018-13</td>
+<td>March 2018</td>
+<td>471.5</td>
+<td>171.5</td>
+</tr>
+<tr>
+<td>CC-MAIN-2018-09</td>
+<td>February 2018</td>
+<td>490.2</td>
+<td>178.0</td>
+</tr>
+<tr>
+<td>CC-MAIN-2018-05</td>
+<td>January 2018</td>
+<td>493.5</td>
+<td>180.7</td>
+</tr>
+<tr>
+<td>CC-MAIN-2017-51</td>
+<td>December 2017</td>
+<td>442.6</td>
+<td>161.5</td>
+</tr>
+<tr>
+<td>CC-MAIN-2017-47</td>
+<td>November 2017</td>
+<td>457.9</td>
+<td>167.1</td>
+</tr>
+<tr>
+<td>CC-MAIN-2017-43</td>
+<td>October 2017</td>
+<td>535.6</td>
+<td>194.9</td>
+</tr>
+<tr>
+<td>CC-MAIN-2017-39</td>
+<td>September 2017</td>
+<td>444.5</td>
+<td>162.3</td>
+</tr>
+<tr>
+<td>CC-MAIN-2017-34</td>
+<td>August 2017</td>
+<td>503.2</td>
+<td>183.4</td>
+</tr>
+<tr>
+<td>CC-MAIN-2017-30</td>
+<td>July 2017</td>
+<td>439.2</td>
+<td>161.2</td>
+</tr>
+<tr>
+<td>CC-MAIN-2017-26</td>
+<td>June 2017</td>
+<td>491.5</td>
+<td>179.8</td>
+</tr>
+<tr>
+<td>CC-MAIN-2017-22</td>
+<td>May 2017</td>
+<td>441.0</td>
+<td>161.5</td>
+</tr>
+<tr>
+<td>CC-MAIN-2017-17</td>
+<td>April 2017</td>
+<td>596.8</td>
+<td>218.6</td>
+</tr>
+<tr>
+<td>CC-MAIN-2017-13</td>
+<td>March 2017</td>
+<td>579.8</td>
+<td>212.1</td>
+</tr>
+<tr>
+<td>CC-MAIN-2017-09</td>
+<td>February 2017</td>
+<td>492.2</td>
+<td>180.2</td>
+</tr>
+<tr>
+<td>CC-MAIN-2017-04</td>
+<td>January 2017</td>
+<td>474.3</td>
+<td>174.4</td>
+</tr>
+<tr>
+<td>CC-MAIN-2016-50</td>
+<td>December 2016</td>
+<td>448.9</td>
+<td>165.4</td>
+</tr>
+<tr>
+<td>CC-MAIN-2016-44</td>
+<td>October 2016</td>
+<td>467.8</td>
+<td>172.0</td>
+</tr>
+<tr>
+<td>CC-MAIN-2016-40</td>
+<td>September 2016</td>
+<td>386.1</td>
+<td>142.8</td>
+</tr>
+<tr>
+<td>CC-MAIN-2016-36</td>
+<td>August 2016</td>
+<td>339.6</td>
+<td>126.3</td>
+</tr>
+<tr>
+<td>CC-MAIN-2016-30</td>
+<td>July 2016</td>
+<td>346.0</td>
+<td>128.4</td>
+</tr>
+<tr>
+<td>CC-MAIN-2016-26</td>
+<td>June 2016</td>
+<td>256.5</td>
+<td>95.5</td>
+</tr>
+<tr>
+<td>CC-MAIN-2016-22</td>
+<td>May 2016</td>
+<td>310.9</td>
+<td>115.4</td>
+</tr>
+<tr>
+<td>CC-MAIN-2016-18</td>
+<td>April 2016</td>
+<td>298.1</td>
+<td>110.8</td>
+</tr>
+<tr>
+<td>CC-MAIN-2016-07</td>
+<td>February 2016</td>
+<td>342.7</td>
+<td>127.2</td>
+</tr>
+<tr>
+<td>CC-MAIN-2015-48</td>
+<td>November 2015</td>
+<td>353.9</td>
+<td>131.3</td>
+</tr>
+<tr>
+<td>CC-MAIN-2015-40</td>
+<td>September 2015</td>
+<td>284.0</td>
+<td>105.5</td>
+</tr>
+<tr>
+<td>CC-MAIN-2015-35</td>
+<td>August 2015</td>
+<td>359.4</td>
+<td>133.2</td>
+</tr>
+<tr>
+<td>CC-MAIN-2015-32</td>
+<td>July 2015</td>
+<td>352.4</td>
+<td>130.1</td>
+</tr>
+<tr>
+<td>CC-MAIN-2015-27</td>
+<td>June 2015</td>
+<td>335.5</td>
+<td>124.0</td>
+</tr>
+<tr>
+<td>CC-MAIN-2015-22</td>
+<td>May 2015</td>
+<td>380.2</td>
+<td>140.4</td>
+</tr>
+<tr>
+<td>CC-MAIN-2015-18</td>
+<td>April 2015</td>
+<td>389.0</td>
+<td>143.8</td>
+</tr>
+<tr>
+<td>CC-MAIN-2015-14</td>
+<td>March 2015</td>
+<td>337.5</td>
+<td>124.5</td>
+</tr>
+<tr>
+<td>CC-MAIN-2015-11</td>
+<td>February 2015</td>
+<td>361.4</td>
+<td>133.3</td>
+</tr>
+<tr>
+<td>CC-MAIN-2015-06</td>
+<td>January 2015</td>
+<td>356.1</td>
+<td>131.3</td>
+</tr>
+<tr>
+<td>CC-MAIN-2014-52</td>
+<td>December 2014</td>
+<td>388.5</td>
+<td>143.3</td>
+</tr>
+<tr>
+<td>CC-MAIN-2014-49</td>
+<td>November 2014</td>
+<td>319.9</td>
+<td>117.7</td>
+</tr>
+<tr>
+<td>CC-MAIN-2014-42</td>
+<td>October 2014</td>
+<td>371.1</td>
+<td>136.4</td>
+</tr>
+<tr>
+<td>CC-MAIN-2014-41</td>
+<td>September 2014</td>
+<td>408.1</td>
+<td>150.2</td>
+</tr>
+<tr>
+<td>CC-MAIN-2014-35</td>
+<td>August 2014</td>
+<td>395.7</td>
+<td>145.6</td>
+</tr>
+<tr>
+<td>CC-MAIN-2014-23</td>
+<td>July 2014</td>
+<td>425.0</td>
+<td>156.5</td>
+</tr>
+<tr>
+<td>CC-MAIN-2014-15</td>
+<td>April 2014</td>
+<td>369.1</td>
+<td>135.7</td>
+</tr>
+<tr>
+<td>CC-MAIN-2014-10</td>
+<td>March 2014</td>
+<td>396.2</td>
+<td>146.2</td>
+</tr>
+<tr>
+<td>CC-MAIN-2013-48</td>
+<td>Winter 2013</td>
+<td>396.8</td>
+<td>145.9</td>
+</tr>
+<tr>
+<td>CC-MAIN-2013-20</td>
+<td>Summer 2013</td>
+<td>393.9</td>
+<td>144.5</td>
+</tr>
+<tr>
+<td>Total</td>
+<td></td>
+<td>50,446.9</td>
+<td>18,527.0</td>
+</tr>
+</tbody>
+	</table>
+</div>
+<h2 class="relative group flex items-baseline">
+	<a id="dataset-performance-evaluation-and-ablations" class="block pr-1.5 text-lg md:absolute md:p-1.5 md:opacity-0 md:group-hover:opacity-100 md:right-full" href="#dataset-performance-evaluation-and-ablations" rel="nofollow">
+		<span class="header-link"></span>
+	</a>
+	<span>
+		Dataset performance evaluation and ablations
+	</span>
+</h2>
+<p>We conducted our dataset performance ablations and evaluations by training a series of 1.8B parameters models on 27 billion tokens. To compare 🍷 FineWeb with other datasets, we also trained one of these 1.8B models per target dataset, on 350 billion tokens sampled from it (or the entire dataset when its size was &lt; 350 billion tokens).</p>
+<h3 class="relative group flex items-baseline">
+	<a id="hyper-parameters-for-ablation-models" class="block pr-1.5 text-lg md:absolute md:p-1.5 md:opacity-0 md:group-hover:opacity-100 md:right-full" href="#hyper-parameters-for-ablation-models" rel="nofollow">
+		<span class="header-link"></span>
+	</a>
+	<span>
+		Hyper-parameters for ablation models
+	</span>
+</h3>
+<p>The detailed configurations for training the 1.8B parameters ablation model can be found here (link will be added soon).</p>
+<h3 class="relative group flex items-baseline">
+	<a id="ablation-evaluation-benchmarks" class="block pr-1.5 text-lg md:absolute md:p-1.5 md:opacity-0 md:group-hover:opacity-100 md:right-full" href="#ablation-evaluation-benchmarks" rel="nofollow">
+		<span class="header-link"></span>
+	</a>
+	<span>
+		Ablation evaluation benchmarks
+	</span>
+</h3>
+<p>To conduct the ablations for each of our dataset filtering choices, we selected a set of benchmarks which we identified as “high-signal” benchmarks. These benchmarks were selected according to the following criteria:</p>
+<ul>
+<li>small variance between runs trained on different samplings of the same dataset</li>
+<li>performance increasing monotically during training (or close)</li>
+<li>separation between runs on datasets of known quality (C4, The Pile, RedPajama) higher than the variance between runs with various modeling/data seeds</li>
+</ul>
+<p>We used the following list of benchmark for our ablation runs:</p>
+<ul>
+<li>commonsense_qa (acc/acc_norm)</li>
+<li>hellaswag (acc/acc_norm)</li>
+<li>openbookqa (acc/acc_norm)</li>
+<li>piqa (acc/acc_norm)</li>
+<li>siqa (acc/acc_norm)</li>
+<li>winogrande (acc/acc_norm)</li>
+<li>arc (acc/acc_norm)</li>
+<li>mmlu (acc/acc_norm)</li>
+</ul>
+<p>To compare runs we consider an aggregate score, the average of the scores for these tasks.</p>
+<p>The prompts for all these benchmarks are formatted in order to compute and compare the log-likelihood of the full answers for each multiple choice question. All the implementation details for the benchmarks are available in <code>lighteval</code> <a href="https://huggingface.co/datasets/HuggingFaceFW/fineweb/blob/main/lighteval_tasks.py" rel="nofollow">here</a>.</p>
+<h3 class="relative group flex items-baseline">
+	<a id="comparison-with-other-datasets" class="block pr-1.5 text-lg md:absolute md:p-1.5 md:opacity-0 md:group-hover:opacity-100 md:right-full" href="#comparison-with-other-datasets" rel="nofollow">
+		<span class="header-link"></span>
+	</a>
+	<span>
+		Comparison with other datasets
+	</span>
+</h3>
+<p>We compared 🍷 FineWeb with the following datasets:</p>
+<ul>
+<li><a href="https://huggingface.co/datasets/tiiuae/falcon-refinedweb" rel="nofollow">RefinedWeb</a></li>
+<li><a href="https://huggingface.co/datasets/allenai/c4" rel="nofollow">C4</a></li>
+<li><a href="https://huggingface.co/datasets/allenai/dolma" rel="nofollow">Dolma v1.6</a> (the CommonCrawl part)</li>
+<li><a href="https://huggingface.co/datasets/EleutherAI/pile" rel="nofollow">The Pile</a></li>
+<li><a href="https://huggingface.co/datasets/cerebras/SlimPajama-627B" rel="nofollow">SlimPajama</a></li>
+<li><a href="https://huggingface.co/datasets/togethercomputer/RedPajama-Data-V2" rel="nofollow">RedPajama2</a> (deduplicated)</li>
+</ul>
+<p>You will find these models on <a href="https://huggingface.co/collections/HuggingFaceFW/ablation-models-662457b0d213e8c14fe47f32" rel="nofollow">this collection</a>. We have uploaded checkpoints at every 1000 training steps. You will also find our full <a href="https://huggingface.co/datasets/HuggingFaceFW/fineweb/blob/main/eval_results.csv" rel="nofollow">evaluation results here</a>.</p>
+<center>
+    <img src="https://huggingface.co/datasets/HuggingFaceFW/admin/resolve/main/fineweb-ablations.png" alt="ablations">
+</center>
+
+<p><em>Note:</em> The plot is smoothed by averaging 5k steps in a rolling window.</p>
+<h1 class="relative group flex items-baseline">
+	<a id="dataset-card-for-🍷-fineweb" class="block pr-1.5 text-lg md:absolute md:p-1.5 md:opacity-0 md:group-hover:opacity-100 md:right-full" href="#dataset-card-for-🍷-fineweb" rel="nofollow">
+		<span class="header-link"></span>
+	</a>
+	<span>
+		Dataset card for 🍷 FineWeb
+	</span>
+</h1>
+<h3 class="relative group flex items-baseline">
+	<a id="dataset-summary" class="block pr-1.5 text-lg md:absolute md:p-1.5 md:opacity-0 md:group-hover:opacity-100 md:right-full" href="#dataset-summary" rel="nofollow">
+		<span class="header-link"></span>
+	</a>
+	<span>
+		Dataset Summary
+	</span>
+</h3>
+<p>This dataset was created by processing 96 <a href="https://commoncrawl.org/" rel="nofollow">CommonCrawl</a> dumps comprising web data crawled from the summer of 2013 to April of 2024. 🍷 FineWeb includes a variety of domains and topics in English and is primarily intended to be used as a research artifact on public data in the context of pretraining dataset for large language models. The CommonCrawl data was carefully processed, filtered and deduplicated with the 🏭 <a href="https://github.com/huggingface/datatrove/" rel="nofollow"><code>datatrove</code></a> library, resulting in the largest publicly available clean LLM pretraining dataset, counting around 15 trillion tokens (gpt2 tokenizer).</p>
+<h2 class="relative group flex items-baseline">
+	<a id="dataset-structure" class="block pr-1.5 text-lg md:absolute md:p-1.5 md:opacity-0 md:group-hover:opacity-100 md:right-full" href="#dataset-structure" rel="nofollow">
+		<span class="header-link"></span>
+	</a>
+	<span>
+		Dataset Structure
+	</span>
+</h2>
+<h3 class="relative group flex items-baseline">
+	<a id="data-instances" class="block pr-1.5 text-lg md:absolute md:p-1.5 md:opacity-0 md:group-hover:opacity-100 md:right-full" href="#data-instances" rel="nofollow">
+		<span class="header-link"></span>
+	</a>
+	<span>
+		Data Instances
+	</span>
+</h3>
+<p>The following is an example sample from the dataset. It is part of the <code>CC-MAIN-2021-43</code> and was crawled on <code>2021-10-15T21:20:12Z</code>.</p>
+<pre><code class="language-json"><span class="hljs-punctuation">{</span>
+   <span class="hljs-attr">"text"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"This is basically a peanut flavoured cream thickened with egg yolks and then set into a ramekin on top of some jam. Tony, one of the Wedgwood chefs, suggested sprinkling on some toasted crushed peanuts at the end to create extra crunch, which I thought was a great idea. The result is excellent."</span><span class="hljs-punctuation">,</span>
+   <span class="hljs-attr">"id"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"&lt;urn:uuid:e5a3e79a-13d4-4147-a26e-167536fcac5d&gt;"</span><span class="hljs-punctuation">,</span>
+   <span class="hljs-attr">"dump"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"CC-MAIN-2021-43"</span><span class="hljs-punctuation">,</span>
+   <span class="hljs-attr">"url"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"&lt;http://allrecipes.co.uk/recipe/24758/peanut-butter-and-jam-creme-brulee.aspx?o_is=SimilarRecipes&amp;o_ln=SimRecipes_Photo_7&gt;"</span><span class="hljs-punctuation">,</span>
+   <span class="hljs-attr">"date"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"2021-10-15T21:20:12Z"</span><span class="hljs-punctuation">,</span>
+   <span class="hljs-attr">"file_path"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"s3://commoncrawl/crawl-data/CC-MAIN-2021-43/segments/1634323583083.92/warc/CC-MAIN-20211015192439-20211015222439-00600.warc.gz"</span><span class="hljs-punctuation">,</span>
+   <span class="hljs-attr">"language"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"en"</span><span class="hljs-punctuation">,</span>
+   <span class="hljs-attr">"language_score"</span><span class="hljs-punctuation">:</span> <span class="hljs-number">0.948729</span><span class="hljs-punctuation">,</span>
+   <span class="hljs-attr">"token_count"</span><span class="hljs-punctuation">:</span> <span class="hljs-number">69</span>
+<span class="hljs-punctuation">}</span>
+</code></pre>
+<h3 class="relative group flex items-baseline">
+	<a id="data-fields" class="block pr-1.5 text-lg md:absolute md:p-1.5 md:opacity-0 md:group-hover:opacity-100 md:right-full" href="#data-fields" rel="nofollow">
+		<span class="header-link"></span>
+	</a>
+	<span>
+		Data Fields
+	</span>
+</h3>
+<ul>
+<li><code>text</code> (string): the main text content</li>
+<li><code>id</code> (string): original unique identifier for this sample from CommonCrawl</li>
+<li><code>dump</code> (string): the CommonCrawl dump this sample was a part of</li>
+<li><code>url</code> (string): url to the original page where <code>text</code> was present</li>
+<li><code>date</code> (string): crawl date (from CommonCrawl)</li>
+<li><code>file_path</code> (string): s3 path for the individual CommonCrawl warc file containing this sample</li>
+<li><code>language</code> (string): <code>en</code> for all the samples in this dataset</li>
+<li><code>language_score</code> (float): language prediction score (<code>0.01.0</code>) as reported by the <a href="https://github.com/huggingface/datatrove/blob/main/src/datatrove/pipeline/filters/language_filter.py" rel="nofollow">fastText language classifier</a></li>
+<li><code>token_count</code> (int): number of tokens when applying the <code>gpt2</code> tokenizer to this sample</li>
+</ul>
+<h3 class="relative group flex items-baseline">
+	<a id="data-splits" class="block pr-1.5 text-lg md:absolute md:p-1.5 md:opacity-0 md:group-hover:opacity-100 md:right-full" href="#data-splits" rel="nofollow">
+		<span class="header-link"></span>
+	</a>
+	<span>
+		Data Splits
+	</span>
+</h3>
+<p>The <code>default</code> subset includes the entire dataset. If you would like to only use the data from a particular <a href="https://commoncrawl.org/overview" rel="nofollow">CommonCrawl dump</a>, you can use the dump name as a subset. You will find the full list of available dumps on the table above.
+From experiments we have run, not all dumps give the same performance. For relatively small trainings (&lt;550 billion tokens) we recommend using the recent <code>CC-MAIN-2023-50</code>, <code>CC-MAIN-2024-10</code> and <code>CC-MAIN-2024-18</code>. </p>
+<h2 class="relative group flex items-baseline">
+	<a id="dataset-creation" class="block pr-1.5 text-lg md:absolute md:p-1.5 md:opacity-0 md:group-hover:opacity-100 md:right-full" href="#dataset-creation" rel="nofollow">
+		<span class="header-link"></span>
+	</a>
+	<span>
+		Dataset Creation
+	</span>
+</h2>
+<h3 class="relative group flex items-baseline">
+	<a id="curation-rationale" class="block pr-1.5 text-lg md:absolute md:p-1.5 md:opacity-0 md:group-hover:opacity-100 md:right-full" href="#curation-rationale" rel="nofollow">
+		<span class="header-link"></span>
+	</a>
+	<span>
+		Curation Rationale
+	</span>
+</h3>
+<p>While multiple open-weights models have regularly been released in recent months, these releases often do not include the model's training data. With 🍷 FineWeb we aim to provide the open source community with a very large clean pretraining dataset that can be used to push the envelope on truly open source models (open source models where data is also released). </p>
+<h3 class="relative group flex items-baseline">
+	<a id="source-data" class="block pr-1.5 text-lg md:absolute md:p-1.5 md:opacity-0 md:group-hover:opacity-100 md:right-full" href="#source-data" rel="nofollow">
+		<span class="header-link"></span>
+	</a>
+	<span>
+		Source Data
+	</span>
+</h3>
+<p>The source data consists of webpages crawled by the CommonCrawl foundation over the 2013-2024 time period.</p>
+<p>We then extracted the main page text from the html of each webpage, carefully filtered each sample and deduplicated each individual CommonCrawl dump/crawl.</p>
+<p>While we originally intended to deduplicate the dataset as a whole, our ablations showed that training on a sampling of individually deduplicated dumps/crawls outperformed training on a sampling of all the dumps/crawls deduplicated together. You will find more details on our <a href="https://huggingface.co/spaces/HuggingFaceFW/blogpost-fineweb-v1" rel="nofollow">blogpost</a>.</p>
+<h3 class="relative group flex items-baseline">
+	<a id="data-processing-steps" class="block pr-1.5 text-lg md:absolute md:p-1.5 md:opacity-0 md:group-hover:opacity-100 md:right-full" href="#data-processing-steps" rel="nofollow">
+		<span class="header-link"></span>
+	</a>
+	<span>
+		Data processing steps
+	</span>
+</h3>
+<p>We used the 🏭 <code>datatrove</code> library to process the data.
+You can find a <strong>working script</strong> that launches the <a href="https://github.com/huggingface/datatrove/blob/main/examples/fineweb.py" rel="nofollow">entire processing pipeline here</a>.</p>
+<p>The data processing pipeline consists of:</p>
+<ol>
+<li><a href="https://github.com/huggingface/datatrove/blob/9a88bebc86a554f8521faa70b12ad4fa0c227537/src/datatrove/pipeline/filters/url_filter.py" rel="nofollow">Url Filtering</a>, removing documents originating from Malicious and NSFW websites, using both block-list as well as subwords detection</li>
+<li><a href="https://github.com/huggingface/datatrove/blob/9a88bebc86a554f8521faa70b12ad4fa0c227537/src/datatrove/pipeline/extractors/trafilatura.py" rel="nofollow">Trafilatura</a> text extraction on the raw HTML from CommonCrawl’s warc files</li>
+<li><a href="https://github.com/huggingface/datatrove/blob/9a88bebc86a554f8521faa70b12ad4fa0c227537/src/datatrove/pipeline/filters/language_filter.py" rel="nofollow">FastText LanguageFilter</a>, removing any document with <code>en</code> language score lower than <strong>0.65</strong></li>
+<li>Quality filtering<ol>
+<li><a href="https://github.com/huggingface/datatrove/blob/9a88bebc86a554f8521faa70b12ad4fa0c227537/src/datatrove/pipeline/filters/gopher_repetition_filter.py" rel="nofollow">Gopher Repetition /</a> <a href="https://github.com/huggingface/datatrove/blob/9a88bebc86a554f8521faa70b12ad4fa0c227537/src/datatrove/pipeline/filters/gopher_quality_filter.py" rel="nofollow">Quality</a></li>
+<li><a href="https://github.com/huggingface/datatrove/blob/9a88bebc86a554f8521faa70b12ad4fa0c227537/src/datatrove/pipeline/filters/c4_quality_filter.py" rel="nofollow">C4 Quality filters</a> except <code>terminal_punct</code> rule</li>
+<li><a href="https://github.com/huggingface/datatrove/blob/05194d3960741e7d5c0bd0d6dd69d44514622549/src/datatrove/pipeline/filters/fineweb_quality_filter.py" rel="nofollow">FineWeb custom filters</a>, consisting of heuristics for removing list-like documents, documents with repeated lines and documents with likely wrong line formatting.</li>
+</ol>
+</li>
+<li><a href="https://github.com/huggingface/datatrove/blob/6daa5e879e06b21e6886b37e2b1be4ae58a658b6/src/datatrove/pipeline/dedup/minhash.py" rel="nofollow">MinHash deduplication</a> with each crawl deduplicated individually (5-grams, 14x8 hash functions)</li>
+<li><a href="https://github.com/huggingface/datatrove/blob/main/src/datatrove/pipeline/formatters/pii.py" rel="nofollow">PII Formatting</a> to anonymize email and public IP addresses</li>
+</ol>
+<h3 class="relative group flex items-baseline">
+	<a id="annotations" class="block pr-1.5 text-lg md:absolute md:p-1.5 md:opacity-0 md:group-hover:opacity-100 md:right-full" href="#annotations" rel="nofollow">
+		<span class="header-link"></span>
+	</a>
+	<span>
+		Annotations
+	</span>
+</h3>
+<p>We augment the original samples with the <code>language</code>, <code>language_score</code> and <code>token_count</code> annotations. The language related annotations are automatically generated by our <a href="https://github.com/huggingface/datatrove/blob/main/src/datatrove/pipeline/filters/language_filter.py" rel="nofollow">language filter</a>. <code>token_count</code> is generated by <a href="https://github.com/huggingface/datatrove/blob/main/src/datatrove/pipeline/tokens/counter.py" rel="nofollow">applying the gpt2 tokenizer</a> to the <code>text</code> column.</p>
+<h3 class="relative group flex items-baseline">
+	<a id="personal-and-sensitive-information" class="block pr-1.5 text-lg md:absolute md:p-1.5 md:opacity-0 md:group-hover:opacity-100 md:right-full" href="#personal-and-sensitive-information" rel="nofollow">
+		<span class="header-link"></span>
+	</a>
+	<span>
+		Personal and Sensitive Information
+	</span>
+</h3>
+<p>We anonymize email addresses and public IP addresses. </p>
+<p>For emails, we apply a regex pattern and replace any occurrence of an email address with either <code>email@example.com</code> or <code>firstname.lastname@example.org</code>. For IP addresses, we also employ a regex pattern and then further filter to only anonymize IP addresses <a href="https://www.iana.org/assignments/iana-ipv4-special-registry/iana-ipv4-special-registry.xhtml" rel="nofollow">allocated for public networks</a>. Matched IP addresses are then replaced with one of the following randomly generated IP addresses, which at the time of dataset creation were not responding to ping requests: <code>22.214.171.124</code>, <code>126.96.36.199</code>, <code>188.8.131.52</code>, <code>184.108.40.206</code>, <code>220.127.116.11</code>, and <code>18.104.22.168</code>. We decided against applying regex patterns for phone numbers due to the high false positive rate.</p>
+<p>Despite our efforts, given that 🍷 FineWeb is sourced from the internet at large, it is very likely that some personable identifiable information (PII) will be present. If you find your own PII in 🍷 FineWeb and would like it removed, please fill out our <a href="https://forms.gle/VyNT3ZAUPZjPuWp39" rel="nofollow">PII removal form</a>.</p>
+<h2 class="relative group flex items-baseline">
+	<a id="considerations-for-using-the-data" class="block pr-1.5 text-lg md:absolute md:p-1.5 md:opacity-0 md:group-hover:opacity-100 md:right-full" href="#considerations-for-using-the-data" rel="nofollow">
+		<span class="header-link"></span>
+	</a>
+	<span>
+		Considerations for Using the Data
+	</span>
+</h2>
+<h3 class="relative group flex items-baseline">
+	<a id="social-impact-of-dataset" class="block pr-1.5 text-lg md:absolute md:p-1.5 md:opacity-0 md:group-hover:opacity-100 md:right-full" href="#social-impact-of-dataset" rel="nofollow">
+		<span class="header-link"></span>
+	</a>
+	<span>
+		Social Impact of Dataset
+	</span>
+</h3>
+<p>With the release of this dataset we aim to make model training more accessible to the machine learning community at large. </p>
+<p>While multiple open-weights models with strong performance have been publicly released in the past, more often than not these releases are not accompanied by the corresponding training dataset. This is unfortunate as the dataset specificities and characteristics have been demonstrated to have a very large impact and role in the performances of the models. As the creation of a high quality training dataset is a fundamental requirement to training an LLM capable of excelling at downstream tasks, with 🍷 FineWeb we (a) not only make the dataset creation process more transparent, by sharing our entire processing setup including the codebase used, we also (b) help alleviate the costs of dataset curation, both in time and in compute, for model creators by publicly releasing our dataset with the community.</p>
+<h3 class="relative group flex items-baseline">
+	<a id="discussion-of-biases" class="block pr-1.5 text-lg md:absolute md:p-1.5 md:opacity-0 md:group-hover:opacity-100 md:right-full" href="#discussion-of-biases" rel="nofollow">
+		<span class="header-link"></span>
+	</a>
+	<span>
+		Discussion of Biases
+	</span>
+</h3>
+<p>Efforts were made to minimize the amount of NSFW and toxic content present in the dataset by employing filtering on the URL level. However, there are still a significant number of documents present in the final dataset that could be considered toxic or contain harmful content. As 🍷 FineWeb was sourced from the web as a whole, any harmful biases typically present in it may be reproduced on our dataset.</p>
+<p>We deliberately avoided using machine learning filtering methods that define text quality based on the similarity to a “gold” source such as wikipedia or toxicity classifiers as these methods have been known to <a href="https://aclanthology.org/D16-1120/" rel="nofollow">disproportionately remove content in specific dialects</a> and <a href="https://arxiv.org/pdf/2109.07445.pdf" rel="nofollow">overclassify as toxic text related to specific social identities</a>, respectively.</p>
+<h3 class="relative group flex items-baseline">
+	<a id="other-known-limitations" class="block pr-1.5 text-lg md:absolute md:p-1.5 md:opacity-0 md:group-hover:opacity-100 md:right-full" href="#other-known-limitations" rel="nofollow">
+		<span class="header-link"></span>
+	</a>
+	<span>
+		Other Known Limitations
+	</span>
+</h3>
+<p>As a consequence of some of the filtering steps applied, it is likely that code content is not prevalent in our dataset. If you are training a model that should also perform code tasks, we recommend you use 🍷 FineWeb with a code dataset, such as <a href="https://huggingface.co/datasets/bigcode/the-stack-v2" rel="nofollow">The Stack v2</a>. You should also probably consider complementing 🍷 FineWeb with specialized curated sources (such as Wikipedia, for example) as they will likely have better formatting than the wikipedia content included in 🍷 FineWeb (we did not tailor the processing to individual websites).</p>
+<h2 class="relative group flex items-baseline">
+	<a id="additional-information" class="block pr-1.5 text-lg md:absolute md:p-1.5 md:opacity-0 md:group-hover:opacity-100 md:right-full" href="#additional-information" rel="nofollow">
+		<span class="header-link"></span>
+	</a>
+	<span>
+		Additional Information
+	</span>
+</h2>
+<h3 class="relative group flex items-baseline">
+	<a id="licensing-information" class="block pr-1.5 text-lg md:absolute md:p-1.5 md:opacity-0 md:group-hover:opacity-100 md:right-full" href="#licensing-information" rel="nofollow">
+		<span class="header-link"></span>
+	</a>
+	<span>
+		Licensing Information
+	</span>
+</h3>
+<p>The dataset is released under the <strong>Open Data Commons Attribution License (ODC-By) v1.0</strong> <a href="https://opendatacommons.org/licenses/by/1-0/" rel="nofollow">license</a>. The use of this dataset is also subject to <a href="https://commoncrawl.org/terms-of-use" rel="nofollow">CommonCrawl's Terms of Use</a>.</p>
+<h3 class="relative group flex items-baseline">
+	<a id="future-work" class="block pr-1.5 text-lg md:absolute md:p-1.5 md:opacity-0 md:group-hover:opacity-100 md:right-full" href="#future-work" rel="nofollow">
+		<span class="header-link"></span>
+	</a>
+	<span>
+		Future work
+	</span>
+</h3>
+<p>We plan to not only continue but also expand our efforts to create open-source high quality training datasets and to improve 🍷 FineWeb itself in future iterations.</p>
+<h2 class="relative group flex items-baseline">
+	<a id="citation-information" class="block pr-1.5 text-lg md:absolute md:p-1.5 md:opacity-0 md:group-hover:opacity-100 md:right-full" href="#citation-information" rel="nofollow">
+		<span class="header-link"></span>
+	</a>
+	<span>
+		Citation Information
+	</span>
+</h2>
+<p>Paper on <a href="https://arxiv.org/abs/2406.17557" rel="nofollow">arXiv</a></p>
+<pre><code>@inproceedings{
+  penedo2024the,
+  title={The FineWeb Datasets: Decanting the Web for the Finest Text Data at Scale},
+  author={Guilherme Penedo and Hynek Kydl{\'\i}{\v{c}}ek and Loubna Ben allal and Anton Lozhkov and Margaret Mitchell and Colin Raffel and Leandro Von Werra and Thomas Wolf},
+  booktitle={The Thirty-eight Conference on Neural Information Processing Systems Datasets and Benchmarks Track},
+  year={2024},
+  url={https://openreview.net/forum?id=n6SCkn2QaG}
+}
+</code></pre>
+</div> <!--[-1--></div></section> <section class="pt-6 border-gray-100 md:pb-24 md:pl-6 md:w-64 lg:w-80 xl:w-96 flex-none order-first md:order-none md:border-l pt-5! md:pt-6!"><div class="flex flex-row flex-wrap gap-2"><!--[0--><div class="SVELTE_HYDRATER contents" data-target="CopyToBucketModal"><button class="btn text-sm flex-1" type="button"> Copy to bucket</button>   <!--[-1--> <dialog class="shadow-alternate z-40 mx-4 my-auto h-fit select-text overflow-hidden rounded-xl bg-white max-sm:max-w-[calc(100dvw-2rem)] sm:mx-auto lg:mt-26 md:portrait:mt-30 xl:mt-30 2xl:mt-32 w-full lg:w-7/12 max-w-[calc(100%-4rem)] md:max-w-2xl  "><div tabindex="-1" class="outline-none focus:ring-0 focus-visible:ring-0"><!--[-1--></div></dialog></div> <div class="flex flex-1 gap-x-2 max-md:basis-full"><div class="SVELTE_HYDRATER contents" data-target="DatasetLibrary"><!--[0--><div class="relative flex-1"><button id="s9-button" class="from-gray-800! to-black! max-xl:mb-2 text-white! gap-1! border-gray-800! dark:border-gray-900! mb-0! btn w-full cursor-pointer text-sm" aria-expanded="false" type="button"><!--[-1--><!--[0--><!--[--> Use this dataset <!--[0--></button> <!--[-1-->  <!--[-1--></div> <!--[-1--></div> <!--[0--><div class="SVELTE_HYDRATER contents" data-target="DatasetAndModelActionsDropdown"><div><div class="relative "><button id="s10-button" class="btn px-1.5 py-1.5 " aria-expanded="false" type="button"><!--[0--> <span class="sr-only">More actions</span> <!--[-1--></button> <!--[-1-->  <!--[-1--></div></div> <!--[-1--> <dialog class="shadow-alternate z-40 mx-4 my-auto h-fit select-text overflow-hidden rounded-xl bg-white max-sm:max-w-[calc(100dvw-2rem)] sm:mx-auto lg:mt-26 md:portrait:mt-30 xl:mt-30 2xl:mt-32 w-full lg:w-10/12 xl:w-8/12 2xl:w-7/12 max-w-[calc(100%-4rem)] lg:max-w-4xl  "><div tabindex="-1" class="outline-none focus:ring-0 focus-visible:ring-0"><!--[-1--></div></dialog> <!--[0--><!--[-1--> <dialog class="shadow-alternate z-40 mx-4 my-auto h-fit select-text overflow-hidden rounded-xl bg-white max-sm:max-w-[calc(100dvw-2rem)] sm:mx-auto lg:mt-26 md:portrait:mt-30 xl:mt-30 2xl:mt-32 w-full lg:w-7/12 max-w-[calc(100%-4rem)] md:max-w-2xl  "><div tabindex="-1" class="outline-none focus:ring-0 focus-visible:ring-0"><!--[-1--></div></dialog> <!--[-1--> <!--[-1--> <!--[-1--> <!--[-1--> <!--[-1--></div></div> <!--[-1--></div> <div class="divider-column-vertical"></div> <dl class="flex items-baseline justify-between"><dt class="text-sm text-gray-500">Downloads last month</dt> <div class="mx-4 flex-1 border-b border-dotted"></div> <dd class="font-semibold">454,596</dd></dl> <!--[-1--> <!--[0--><div class="divider-column-vertical"></div> <div class="flex flex-col flex-wrap xl:flex-row"><!--[0--><!--[--><!--[0--><a class="bg-linear-to-r dark:via-none group mb-1.5 flex max-w-full flex-col overflow-hidden rounded-lg border border-gray-100 from-white via-white to-white px-2 py-1 hover:from-gray-50 dark:from-gray-900 dark:to-gray-925 dark:hover:to-gray-900 md:mr-1.5 " href="https://huggingface.co/datasets/HuggingFaceFW/fineweb" rel="nofollow" target="_blank"><div class="truncate text-xs text-gray-400">Homepage and Repository:</div> <div class="truncate text-sm group-hover:underline">huggingface.co</div></a><!--[0--><a class="bg-linear-to-r dark:via-none group mb-1.5 flex max-w-full flex-col overflow-hidden rounded-lg border border-gray-100 from-white via-white to-white px-2 py-1 hover:from-gray-50 dark:from-gray-900 dark:to-gray-925 dark:hover:to-gray-900 md:mr-1.5 pointer-events-none" rel="nofollow" target="_blank"><div class="truncate text-xs text-gray-400">Point of Contact:</div> <div class="truncate text-sm ">please create a discussion on the Community tab</div></a><!--[0--><a class="bg-linear-to-r dark:via-none group mb-1.5 flex max-w-full flex-col overflow-hidden rounded-lg border border-gray-100 from-white via-white to-white px-2 py-1 hover:from-gray-50 dark:from-gray-900 dark:to-gray-925 dark:hover:to-gray-900 md:mr-1.5 pointer-events-none" rel="nofollow" target="_blank"><div class="truncate text-xs text-gray-400">License:</div> <div class="truncate text-sm ">Open Data Commons Attribution License (ODC-By) v1.0</div></a><!--[0--><a class="bg-linear-to-r dark:via-none group mb-1.5 flex max-w-full flex-col overflow-hidden rounded-lg border border-gray-100 from-white via-white to-white px-2 py-1 hover:from-gray-50 dark:from-gray-900 dark:to-gray-925 dark:hover:to-gray-900 md:mr-1.5 pointer-events-none" rel="nofollow" target="_blank"><div class="truncate text-xs text-gray-400">Number of rows:</div> <div class="truncate text-sm ">52,453,695,892</div></a> <!--[0--><!--[0--><a class="bg-linear-to-r dark:via-none group mb-1.5 flex max-w-full flex-col overflow-hidden rounded-lg border border-gray-100 from-white via-white to-white px-2 py-1 hover:from-gray-50 dark:from-gray-900 dark:to-gray-925 dark:hover:to-gray-900 md:mr-1.5 pointer-events-none" rel="nofollow" target="_blank"><div class="truncate text-xs text-gray-400">Total file size:</div> <div class="truncate text-sm ">54.8 TB</div></a></div> <!--[-1--> <!--[-1--> <!--[0--><div class="divider-column-vertical"></div> <h2 class="text-smd mb-5 flex items-baseline overflow-hidden whitespace-nowrap font-semibold text-gray-800"> Models trained or fine-tuned on <span class="ml-1 truncate font-mono text-[0.87rem] font-medium">HuggingFaceFW/fineweb</span></h2> <div class="space-y-3"><!--[--><div><article class="overview-card-wrapper group/repo  "><a class="flex items-center justify-between gap-4 p-2" href="/Horizon-Labs/multilingual-reranker-small"><div class="@container w-full truncate"><header class="flex items-center mb-1" title="Horizon-Labs/multilingual-reranker-small"><!--[0--><div class="flex-none  mr-1.5"><img alt="" class="max-w-none size-3 rounded-full  flex-none select-none " src="https://cdn-avatars.huggingface.co/v1/production/uploads/6ab120eb1ff4e21c619df4c6/0AKNjiFcMJnqc7Lv2DoAA.png" crossorigin="anonymous"/> <!--[-1--></div> <h4 class="text-md truncate font-mono text-black dark:group-hover/repo:text-yellow-500 group-hover/repo:text-indigo-600 text-sm">Horizon-Labs/multilingual-reranker-small</h4> <!--[-1--> <!--[-1--></header> <div class="mr-1 flex items-center overflow-hidden whitespace-nowrap text-sm leading-tight text-gray-400"><!--[1--><span class="flex-none" title="Text Ranking"><!--[--></span> <span class="@max-xs:hidden @max-sm:shrink @max-sm:truncate flex-none">Text Ranking</span> <span class="px-1.5 text-gray-300 dark:text-gray-500">•</span> <!--[0--><span title="Number of parameters in the model: 0.1B" class="inline-flex flex-none items-center"> 0.1B</span> <span class="px-1.5 text-gray-300 dark:text-gray-500">•</span> <span class="@max-sm:not-last:hidden @max-sm:[&amp;+span]:hidden truncate"><span class="@max-md:hidden">Updated</span> <time datetime="2026-11-30T21:57:57" title="Mon, 30 Nov 2026 21:57:57 GMT">10 days ago</time></span>  <!--[0--><span class="px-1.5 text-gray-300 dark:text-gray-500">•</span>  168k <!--[0--><span class="px-1.5 text-gray-300 dark:text-gray-500">•</span> <span class="-mx-[2px] flex-none" title="Inference Providers available"></span> <!--[0--><span class="px-1.5 text-gray-300 dark:text-gray-500">•</span> <!--[--> 3 </div></div> <!--[-1--></a></article></div><div><article class="overview-card-wrapper group/repo  "><a class="flex items-center justify-between gap-4 p-2" href="/Vxtzq/Crowd-v1.5"><div class="@container w-full truncate"><header class="flex items-center mb-1" title="Vxtzq/Crowd-v1.5"><!--[0--><div class="flex-none  mr-1.5"><img alt="" class="max-w-none size-3 rounded-full  flex-none select-none " src="https://cdn-avatars.huggingface.co/v1/production/uploads/678024fee11224514e5992da/ik6ZlBMAIIYVaprv0ooUd.png" crossorigin="anonymous"/> <!--[-1--></div> <h4 class="text-md truncate font-mono text-black dark:group-hover/repo:text-yellow-500 group-hover/repo:text-indigo-600 text-sm">Vxtzq/Crowd-v1.5</h4> <!--[-1--> <!--[-1--></header> <div class="mr-1 flex items-center overflow-hidden whitespace-nowrap text-sm leading-tight text-gray-400"><!--[1--><span class="flex-none" title="Text Generation"><!--[--></span> <span class="@max-xs:hidden @max-sm:shrink @max-sm:truncate flex-none">Text Generation</span> <span class="px-1.5 text-gray-300 dark:text-gray-500">•</span> <!--[-1--> <span class="@max-sm:not-last:hidden @max-sm:[&amp;+span]:hidden truncate"><span class="@max-md:hidden">Updated</span> <time datetime="2026-12-06T21:57:28" title="Sun, 06 Dec 2026 21:57:28 GMT">4 days ago</time></span>  <!--[0--><span class="px-1.5 text-gray-300 dark:text-gray-500">•</span>  60.1k <!--[-1--> <!--[0--><span class="px-1.5 text-gray-300 dark:text-gray-500">•</span> <!--[--> 6 </div></div> <!--[-1--></a></article></div><div><article class="overview-card-wrapper group/repo  "><a class="flex items-center justify-between gap-4 p-2" href="/Vxtzq/Crowd-v1"><div class="@container w-full truncate"><header class="flex items-center mb-1" title="Vxtzq/Crowd-v1"><!--[0--><div class="flex-none  mr-1.5"><img alt="" class="max-w-none size-3 rounded-full  flex-none select-none " src="https://cdn-avatars.huggingface.co/v1/production/uploads/678024fee11224514e5992da/ik6ZlBMAIIYVaprv0ooUd.png" crossorigin="anonymous"/> <!--[-1--></div> <h4 class="text-md truncate font-mono text-black dark:group-hover/repo:text-yellow-500 group-hover/repo:text-indigo-600 text-sm">Vxtzq/Crowd-v1</h4> <!--[-1--> <!--[-1--></header> <div class="mr-1 flex items-center overflow-hidden whitespace-nowrap text-sm leading-tight text-gray-400"><!--[1--><span class="flex-none" title="Text Generation"><!--[--></span> <span class="@max-xs:hidden @max-sm:shrink @max-sm:truncate flex-none">Text Generation</span> <span class="px-1.5 text-gray-300 dark:text-gray-500">•</span> <!--[0--><span title="Number of parameters in the model: 1B" class="inline-flex flex-none items-center"> 1B</span> <span class="px-1.5 text-gray-300 dark:text-gray-500">•</span> <span class="@max-sm:not-last:hidden @max-sm:[&amp;+span]:hidden truncate"><span class="@max-md:hidden">Updated</span> <time datetime="2026-11-22T14:14:54" title="Sun, 22 Nov 2026 14:14:54 GMT">18 days ago</time></span>  <!--[0--><span class="px-1.5 text-gray-300 dark:text-gray-500">•</span>  31.9k <!--[-1--> <!--[0--><span class="px-1.5 text-gray-300 dark:text-gray-500">•</span> <!--[--> 40 </div></div> <!--[-1--></a></article></div><div><article class="overview-card-wrapper group/repo  "><a class="flex items-center justify-between gap-4 p-2" href="/Rahspide/MNN-Pocket-0.3B-RU"><div class="@container w-full truncate"><header class="flex items-center mb-1" title="Rahspide/MNN-Pocket-0.3B-RU"><!--[0--><div class="flex-none  mr-1.5"><img alt="" class="max-w-none size-3 rounded-full  flex-none select-none " src="https://cdn-avatars.huggingface.co/v1/production/uploads/no-auth/VttRPCsjk_TicWHstJEIw.png" crossorigin="anonymous"/> <!--[-1--></div> <h4 class="text-md truncate font-mono text-black dark:group-hover/repo:text-yellow-500 group-hover/repo:text-indigo-600 text-sm">Rahspide/MNN-Pocket-0.3B-RU</h4> <!--[-1--> <!--[-1--></header> <div class="mr-1 flex items-center overflow-hidden whitespace-nowrap text-sm leading-tight text-gray-400"><!--[1--><span class="flex-none" title="Text Generation"><!--[--></span> <span class="@max-xs:hidden @max-sm:shrink @max-sm:truncate flex-none">Text Generation</span> <span class="px-1.5 text-gray-300 dark:text-gray-500">•</span> <!--[0--><span title="Number of parameters in the model: 0.3B" class="inline-flex flex-none items-center"> 0.3B</span> <span class="px-1.5 text-gray-300 dark:text-gray-500">•</span> <span class="@max-sm:not-last:hidden @max-sm:[&amp;+span]:hidden truncate"><span class="@max-md:hidden">Updated</span> <time datetime="2026-12-02T10:46:52" title="Wed, 02 Dec 2026 10:46:52 GMT">8 days ago</time></span>  <!--[0--><span class="px-1.5 text-gray-300 dark:text-gray-500">•</span>  14.8k <!--[-1--> <!--[0--><span class="px-1.5 text-gray-300 dark:text-gray-500">•</span> <!--[--> 2 </div></div> <!--[-1--></a></article></div><div class="hidden md:block"><article class="overview-card-wrapper group/repo  "><a class="flex items-center justify-between gap-4 p-2" href="/mradermacher/Tiny-LLM-GGUF"><div class="@container w-full truncate"><header class="flex items-center mb-1" title="mradermacher/Tiny-LLM-GGUF"><!--[0--><div class="flex-none  mr-1.5"><img alt="" class="max-w-none size-3 rounded-full  flex-none select-none " src="/avatars/96d0c12e8eb411b44ecefc1b6508a420.svg" crossorigin="anonymous"/> <!--[-1--></div> <h4 class="text-md truncate font-mono text-black dark:group-hover/repo:text-yellow-500 group-hover/repo:text-indigo-600 text-sm">mradermacher/Tiny-LLM-GGUF</h4> <!--[-1--> <!--[-1--></header> <div class="mr-1 flex items-center overflow-hidden whitespace-nowrap text-sm leading-tight text-gray-400"><!--[-1--> <!--[0--><span title="Number of parameters in the model: 13M" class="inline-flex flex-none items-center"> 13M</span> <span class="px-1.5 text-gray-300 dark:text-gray-500">•</span> <span class="@max-sm:not-last:hidden @max-sm:[&amp;+span]:hidden truncate"><span class="@max-md:hidden">Updated</span> <time datetime="2025-02-10T06:27:00" title="Mon, 10 Feb 2025 06:27:00 GMT">Feb 10, 2025</time></span>  <!--[0--><span class="px-1.5 text-gray-300 dark:text-gray-500">•</span>  8.25k <!--[-1--> <!--[0--><span class="px-1.5 text-gray-300 dark:text-gray-500">•</span> <!--[--> 7 </div></div> <!--[-1--></a></article></div><div class="hidden md:block"><article class="overview-card-wrapper group/repo  "><a class="flex items-center justify-between gap-4 p-2" href="/Vxtzq/Crowd-v1.6"><div class="@container w-full truncate"><header class="flex items-center mb-1" title="Vxtzq/Crowd-v1.6"><!--[0--><div class="flex-none  mr-1.5"><img alt="" class="max-w-none size-3 rounded-full  flex-none select-none " src="https://cdn-avatars.huggingface.co/v1/production/uploads/678024fee11224514e5992da/ik6ZlBMAIIYVaprv0ooUd.png" crossorigin="anonymous"/> <!--[-1--></div> <h4 class="text-md truncate font-mono text-black dark:group-hover/repo:text-yellow-500 group-hover/repo:text-indigo-600 text-sm">Vxtzq/Crowd-v1.6</h4> <!--[-1--> <!--[-1--></header> <div class="mr-1 flex items-center overflow-hidden whitespace-nowrap text-sm leading-tight text-gray-400"><!--[1--><span class="flex-none" title="Text Generation"><!--[--></span> <span class="@max-xs:hidden @max-sm:shrink @max-sm:truncate flex-none">Text Generation</span> <span class="px-1.5 text-gray-300 dark:text-gray-500">•</span> <!--[-1--> <span class="@max-sm:not-last:hidden @max-sm:[&amp;+span]:hidden truncate"><span class="@max-md:hidden">Updated</span> <time datetime="2026-12-10T22:12:09" title="Thu, 10 Dec 2026 22:12:09 GMT">2 minutes ago</time></span>  <!--[0--><span class="px-1.5 text-gray-300 dark:text-gray-500">•</span>  5.79k <!--[-1--> <!--[0--><span class="px-1.5 text-gray-300 dark:text-gray-500">•</span> <!--[--> 2 </div></div> <!--[-1--></a></article></div> <!--[0--><a class="flex items-center pt-1 text-sm text-gray-500 underline hover:text-gray-700" href="/models?dataset=dataset:HuggingFaceFW/fineweb">Browse 747 models trained on this dataset</a></div> <!--[0--><div class="divider-column-vertical"></div> <h2 class="text-smd mb-5 flex items-baseline overflow-hidden whitespace-nowrap font-semibold text-gray-800"> Spaces using <span class="ml-1 truncate font-mono text-[0.86rem] font-medium">HuggingFaceFW/fineweb</span> <span class="ml-3 font-normal text-gray-400">24</span></h2> <div class="SVELTE_HYDRATER contents" data-target="LinkedSpacesList"><!--[0--><nav class="flex max-w-full flex-wrap gap-x-2.5 gap-y-2"><!--[--><a href="/spaces/HuggingFaceFW/blogpost-fineweb-v1" class="relative isolate flex min-w-0 items-center overflow-hidden whitespace-nowrap rounded-lg border px-2 text-xs leading-relaxed shadow-sm md:text-sm md:leading-relaxed   !border-amber-500/15 bg-amber-500/5 text-amber-600 hover:text-amber-700 dark:text-amber-500/90 dark:hover:text-amber-500"><!--[0--><div class="flex-none  mr-1.5"><img alt="" class="max-w-none size-3 rounded-xs  flex-none select-none " src="https://cdn-avatars.huggingface.co/v1/production/uploads/62596f9e1c0a084224b93e00/1NVyAAh-WfULT4i_LWZNB.png" crossorigin="anonymous"/> <!--[-1--></div> <div class="z-1 truncate group-hover:underline">HuggingFaceFW/blogpost-fineweb-v1</div> <!--[0--> <div class="bg-radial from-yellow-500/30 dark:from-yellow-500/35 via-yellow-500/7 dark:via-yellow-500/15 absolute -bottom-2 right-0 size-20 translate-x-1/2 translate-y-1/2 rounded-full from-10% via-50% to-transparent to-70% dark:block dark:to-70%"></div> <!--[--></a><a href="/spaces/emanforhelp/model-pulse" class="relative isolate flex min-w-0 items-center overflow-hidden whitespace-nowrap rounded-lg border px-2 text-xs leading-relaxed shadow-sm md:text-sm md:leading-relaxed   border-gray-100 text-gray-500 hover:text-gray-800 dark:hover:text-gray-200"><!--[-1--><div class="mr-1.5 flex-none text-[0.6rem]">📈</div> <div class="z-1 truncate group-hover:underline">emanforhelp/model-pulse</div> <!--[-1--> <!--[--></a><a href="/spaces/Ki-Seki/blogpost-fineweb-v1" class="relative isolate flex min-w-0 items-center overflow-hidden whitespace-nowrap rounded-lg border px-2 text-xs leading-relaxed shadow-sm md:text-sm md:leading-relaxed   border-gray-100 text-gray-500 hover:text-gray-800 dark:hover:text-gray-200"><!--[-1--><div class="mr-1.5 flex-none text-[0.6rem]">🍷</div> <div class="z-1 truncate group-hover:underline">Ki-Seki/blogpost-fineweb-v1</div> <!--[-1--> <!--[--></a><a href="/spaces/strangertoolshf/huggingface-tree" class="relative isolate flex min-w-0 items-center overflow-hidden whitespace-nowrap rounded-lg border px-2 text-xs leading-relaxed shadow-sm md:text-sm md:leading-relaxed   border-gray-100 text-gray-500 hover:text-gray-800 dark:hover:text-gray-200"><!--[-1--><div class="mr-1.5 flex-none text-[0.6rem]">🤗</div> <div class="z-1 truncate group-hover:underline">strangertoolshf/huggingface-tree</div> <!--[-1--> <!--[--></a><a href="/spaces/datasets-topics/HuggingFaceFW-fineweb" class="relative isolate flex min-w-0 items-center overflow-hidden whitespace-nowrap rounded-lg border px-2 text-xs leading-relaxed shadow-sm md:text-sm md:leading-relaxed   border-gray-100 text-gray-500 hover:text-gray-800 dark:hover:text-gray-200"><!--[-1--><div class="mr-1.5 flex-none text-[0.6rem]">🚀</div> <div class="z-1 truncate group-hover:underline">datasets-topics/HuggingFaceFW-fineweb</div> <!--[-1--> <!--[--></a><a href="/spaces/Highgroundbkk/blogpost-fineweb-v1" class="relative isolate flex min-w-0 items-center overflow-hidden whitespace-nowrap rounded-lg border px-2 text-xs leading-relaxed shadow-sm md:text-sm md:leading-relaxed  hidden! md:flex! border-gray-100 text-gray-500 hover:text-gray-800 dark:hover:text-gray-200"><!--[-1--><div class="mr-1.5 flex-none text-[0.6rem]">🍷</div> <div class="z-1 truncate group-hover:underline">Highgroundbkk/blogpost-fineweb-v1</div> <!--[-1--> <!--[--></a><a href="/spaces/vynor/stt4" class="relative isolate flex min-w-0 items-center overflow-hidden whitespace-nowrap rounded-lg border px-2 text-xs leading-relaxed shadow-sm md:text-sm md:leading-relaxed  hidden! md:flex! border-gray-100 text-gray-500 hover:text-gray-800 dark:hover:text-gray-200"><!--[-1--><div class="mr-1.5 flex-none text-[0.6rem]">🧠</div> <div class="z-1 truncate group-hover:underline">vynor/stt4</div> <!--[-1--> <!--[--></a><a href="/spaces/lhoestq/Common-Crawl-Pipeline-Creator" class="relative isolate flex min-w-0 items-center overflow-hidden whitespace-nowrap rounded-lg border px-2 text-xs leading-relaxed shadow-sm md:text-sm md:leading-relaxed opacity-40 hidden! md:flex! border-gray-100 text-gray-500 hover:text-gray-800 dark:hover:text-gray-200"><!--[-1--><div class="mr-1.5 flex-none text-[0.6rem]">🕸️➡️📚</div> <div class="z-1 truncate group-hover:underline">lhoestq/Common-Crawl-Pipeline-Creator</div> <!--[-1--> <!--[--></a> <!--[0--><!--[0--><button class="flex items-center rounded-lg border-gray-100 px-2 text-xs leading-relaxed text-gray-600 hover:bg-gray-100 hover:text-gray-600 hover:ring-1 hover:ring-inset hover:ring-gray-100 dark:hover:bg-gray-800 dark:hover:text-gray-300 dark:hover:ring-gray-700 md:hidden md:text-sm">+ 19 Spaces</button> <!--[0--><button class="hidden items-center rounded-lg border-gray-100 px-2 text-xs leading-relaxed text-gray-600 hover:bg-gray-100 hover:text-gray-600 hover:ring-1 hover:ring-inset hover:ring-gray-100 dark:hover:bg-gray-800 dark:hover:text-gray-300 dark:hover:ring-gray-700 md:flex md:text-sm">+ 16 Spaces</button></nav></div> <!--[0--><div class="divider-column-vertical"></div> <h2 class="text-smd mb-5 flex items-baseline overflow-hidden whitespace-nowrap font-semibold text-gray-800"> Collection including <span class="ml-1 truncate font-mono text-[0.86rem] font-medium">HuggingFaceFW/fineweb</span></h2> <div class="flex flex-col gap-3"><!--[--><div class="flex flex-col"><article class="overview-card-wrapper group/collection rounded-md! from-white! to-white! dark:from-gray-900! dark:to-gray-900! relative  peer"><a href="/collections/HuggingFaceFW/fineweb" class="block p-2"><header class="mb-0.5 flex items-center" title="🍷 FineWeb"><h4 class="text-md text-smd truncate font-semibold group-hover/collection:underline">🍷 FineWeb</h4> <div class="ml-2 flex items-center rounded-sm sm:ml-2.5 bg-pink-500/10 py-0.5 pl-1 pr-1.5 text-xs leading-none text-gray-700"> Collection</div></header> <div class="mr-1 flex items-center overflow-hidden whitespace-nowrap text-sm leading-tight text-gray-400"><!--[-1--> <span>7 items</span> <span class="px-1.5 text-gray-300">•</span> <span class="truncate">Updated <time datetime="2025-06-20T10:26:25" title="2025-06-20T10:26:25.990Z">Jun 20, 2025</time></span> <!--[0--><span class="px-1.5 text-gray-300">•</span> <!--[-1--> 37</div></a></article> <!--[0--><div class="overview-card-wrapper rounded-md! bg-linear-to-t! -z-1  from-gray-50! to-gray-50! shadow-none! dark:from-gray-925! dark:to-gray-925! -mt-[1.60rem] h-8 scale-x-[98%] transition-transform peer-hover:-translate-y-[2px] peer-hover:from-gray-100/80 dark:peer-hover:from-black"></div></div></div> <!--[0--><div class="divider-column-vertical"></div> <h2 class="text-smd mb-5 flex items-baseline overflow-hidden whitespace-nowrap font-semibold text-gray-800"> Papers for <span class="ml-1 truncate font-mono text-[0.86rem] font-medium">HuggingFaceFW/fineweb</span></h2> <div class="flex flex-col gap-3"><!--[--><article class="overview-card-wrapper group/paper rounded-sm! "><a href="/papers/2406.17557" class="block p-2"><header class="flex items-center mb-1" title="arxiv:2406.17557"> <h4 class="truncate font-serif text-black dark:group-hover/paper:text-orange-500 text-smd">The FineWeb Datasets: Decanting the Web for the Finest Text Data at
+  Scale</h4></header> <div class="mr-1 flex items-center overflow-hidden whitespace-nowrap text-sm leading-tight text-gray-400"> Paper <span class="px-1.5 text-gray-300">•</span> 2406.17557 <span class="px-1.5 text-gray-300">•</span> <span class="truncate">Published <time datetime="2024-06-25T13:50:56" title="Tue, 25 Jun 2024 13:50:56 GMT">Jun 25, 2024</time></span> <!--[0--><span class="px-1.5 text-gray-300">•</span> <!--[-1--> 105 </div></a></article><article class="overview-card-wrapper group/paper rounded-sm! "><a href="/papers/2306.01116" class="block p-2"><header class="flex items-center mb-1" title="arxiv:2306.01116"> <h4 class="truncate font-serif text-black dark:group-hover/paper:text-orange-500 text-smd">The RefinedWeb Dataset for Falcon LLM: Outperforming Curated Corpora
+  with Web Data, and Web Data Only</h4></header> <div class="mr-1 flex items-center overflow-hidden whitespace-nowrap text-sm leading-tight text-gray-400"> Paper <span class="px-1.5 text-gray-300">•</span> 2306.01116 <span class="px-1.5 text-gray-300">•</span> <span class="truncate">Published <time datetime="2023-06-01T20:03:56" title="Thu, 01 Jun 2023 20:03:56 GMT">Jun 1, 2023</time></span> <!--[0--><span class="px-1.5 text-gray-300">•</span> <!--[-1--> 45 </div></a></article><article class="overview-card-wrapper group/paper rounded-sm! "><a href="/papers/2109.07445" class="block p-2"><header class="flex items-center mb-1" title="arxiv:2109.07445"> <h4 class="truncate font-serif text-black dark:group-hover/paper:text-orange-500 text-smd">Challenges in Detoxifying Language Models</h4></header> <div class="mr-1 flex items-center overflow-hidden whitespace-nowrap text-sm leading-tight text-gray-400"> Paper <span class="px-1.5 text-gray-300">•</span> 2109.07445 <span class="px-1.5 text-gray-300">•</span> <span class="truncate">Published <time datetime="2021-09-15T17:27:06" title="Wed, 15 Sep 2021 17:27:06 GMT">Sep 15, 2021</time></span> <!--[0--><span class="px-1.5 text-gray-300">•</span> <!--[-1--> 3 </div></a></article></div> <!--[-1--> <div class="divider-column-vertical mb-0 md:hidden"></div></section></div></main> <!--[1--><footer class="b-12 mb-2 flex border-t border-gray-100 md:h-14"><nav class="container relative flex flex-col justify-between space-y-2 py-6 text-gray-500 max-md:*:self-start md:flex-row md:items-center md:space-y-0 md:py-0 md:text-sm"><div class="SVELTE_HYDRATER contents" data-target="ThemeSwitcher"><!--[-1--><div class="relative inline-block max-md:mb-5 max-md:*:self-start"><button id="s11-button" class="rounded-full border border-gray-100 pl-2 py-1 pr-2.5  flex items-center text-sm text-gray-500 bg-white hover:bg-purple-50 hover:border-purple-200 dark:hover:bg-gray-800 dark:hover:border-gray-950 dark:border-gray-800 " aria-expanded="false" type="button"><!--[-1--><!--[0--><!--[--> System theme <!--[-1--></button> <!--[-1-->  <!--[-1--></div></div> <div class="font-semibold text-black md:hidden">Company</div> <a class="hover:underline" href="/terms-of-service">TOS</a> <a class="hover:underline" href="/privacy">Privacy</a> <a class="hover:underline" href="/huggingface">About</a> <a class="hover:underline" href="https://apply.workable.com/huggingface/">Careers</a> <a href="/" class="max-md:mb-4! max-md:mt-8! group flex-none max-md:order-last" aria-label="Hugging Face"></a> <div class="max-md:mt-8! font-semibold text-black md:hidden">Website</div> <a class="hover:underline" href="/models">Models</a> <a class="hover:underline" href="/datasets">Datasets</a> <a class="hover:underline" href="/spaces">Spaces</a> <a class="hover:underline" href="/pricing">Pricing</a> <a class="hover:underline" href="/docs">Docs</a></nav></footer></div>
+
+	</body>
+</html>

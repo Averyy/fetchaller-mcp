@@ -1,0 +1,43 @@
+{
+ "meta": {
+  "uuid": "01a251e0-67d9-c48b-cc5e-7efb47c74d9c",
+  "errors": []
+ },
+ "response": {
+  "docs": [
+   {
+    "$key": {
+     "locale": "en-CA",
+     "primary_key": "2018389189"
+    },
+    "c_SEOName": "froot-loops-less-sugar-cereal-froot-loops",
+    "c_consumerBrandIDs": [
+     "Froot Loops®"
+    ],
+    "c_gTINs": [
+     {
+      "brandName": "KELLOGG",
+      "gTIN": "00059724103795",
+      "iD": "Each_382320",
+      "itemID": "059724103795",
+      "name": "KELLOGG FROOT LOOPS FROOT LOOPS 250G",
+      "netContent": "250 g",
+      "netWeight": "250 g",
+      "smartLabelComplete": "SmartLabelv2",
+      "targetMarket": [
+       "CA"
+      ]
+     }
+    ],
+    "c_locale": "en_CA",
+    "c_primaryImage": "https://s7d9.scene7.com/is/image/wkkellogg/prod_img-382318_caen",
+    "c_webProductFullName": "Kellogg's® Froot Loops® Less Sugar Cereal",
+    "c_webProductName": "Kellogg's® Froot Loops® Less Sugar Cereal",
+    "description": "The classic yummy Froot Loops® cereal fruity flavours…..but with 50% less sugar!†\n\n†Froot Loops® Less Sugar cereal contains 6 g sugar per 31 g serving and Froot Loops® Original cereal contains 14 g sugar per 39 g serving",
+    "id": "Product_382318",
+    "name": "FROOT LOOPS 1/3 LESS SUGAR CEREAL FROOT LOOPS"
+   }
+  ],
+  "count": 1
+ }
+}

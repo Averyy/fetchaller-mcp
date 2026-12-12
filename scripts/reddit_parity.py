@@ -1139,9 +1139,12 @@ _SOURCE_POST_METADATA = re.compile(
     r"(?: · \d+% upvoted)? · [\d,]+ comments · "
     r"\d{4}-\d{2}-\d{2} \d{2}:\d{2} UTC$"
 )
+# A comment its author deleted comes back from Reddit's GraphQL with no score
+# at all, and its card states none; every other card carries one.
 _COMMENT_HEADING = re.compile(
-    r"(?m)^#{3,6} (?:↳ )*u/(?:[A-Za-z0-9_-]+|\[deleted\]) · "
-    r"(?:score hidden|-?[\d,]+ score) · "
+    r"(?m)^#{3,6} (?:↳ )*u/"
+    r"(?:[A-Za-z0-9_-]+ · (?:score hidden|-?[\d,]+ score)"
+    r"|\[deleted\](?: · (?:score hidden|-?[\d,]+ score))?) · "
     r"\d{4}-\d{2}-\d{2} \d{2}:\d{2} UTC"
 )
 _COMMENT_BODY = re.compile(

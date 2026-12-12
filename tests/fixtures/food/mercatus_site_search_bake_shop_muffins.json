@@ -1,0 +1,210 @@
+{
+ "count": 100,
+ "total": 249,
+ "items": [
+  {
+   "metadata": {
+    "iterationCorrelationId": "427099590b10426583f740f822c6b57f",
+    "lastModification": "2026-12-10T06:37:23",
+    "correlationId": "427099590b10426583f740f822c6b57f"
+   },
+   "productId": "00097200000008",
+   "sku": "00097200000008",
+   "name": "Bake Shop - Blueberry Muffins, 6 Pack",
+   "description": "Juicy blueberries baked into a moist muffin for a burst of sweetness in every bite",
+   "brand": "Bake Shop",
+   "priceLabel": "",
+   "priceNumeric": 7.99,
+   "wholePrice": 7.99,
+   "price": "$7.99",
+   "pricePerUnit": "$1.17/100g",
+   "unitOfSize": {
+    "abbreviation": "g",
+    "type": "gram",
+    "label": "Gram",
+    "size": 684.0
+   },
+   "unitOfMeasure": {
+    "abbreviation": "g",
+    "type": "gram",
+    "label": "Gram",
+    "size": 100.0
+   },
+   "unitOfPrice": {
+    "abbreviation": "",
+    "type": "each",
+    "label": "Each",
+    "size": 1.0
+   },
+   "taxDetails": [],
+   "sellBy": "Each",
+   "hasLoyaltyDiscount": false,
+   "attributes": {},
+   "defaultCategory": [
+    {
+     "categoryId": "304de3cf-4e1d-4acd-95d7-3525980c0793",
+     "retailerId": "30883",
+     "category": "Muffins",
+     "categoryBreadcrumb": "Grocery/Bakery/Dessert & Pastries/Muffins"
+    }
+   ],
+   "categories": [
+    {
+     "categoryId": "6cb5b6f9-c6e8-43d5-b245-1da5a64b4879",
+     "retailerId": "30372",
+     "category": "Grocery",
+     "categoryBreadcrumb": "Grocery"
+    },
+    {
+     "categoryId": "c72483e7-af46-4d84-82b3-a838ccf43664",
+     "retailerId": "30846",
+     "category": "Bakery",
+     "categoryBreadcrumb": "Grocery/Bakery"
+    },
+    {
+     "categoryId": "6fc505df-1ec5-4c6f-867c-13788109cc3f",
+     "retailerId": "30879",
+     "category": "Dessert & Pastries",
+     "categoryBreadcrumb": "Grocery/Bakery/Dessert & Pastries"
+    },
+    {
+     "categoryId": "304de3cf-4e1d-4acd-95d7-3525980c0793",
+     "retailerId": "30883",
+     "category": "Muffins",
+     "categoryBreadcrumb": "Grocery/Bakery/Dessert & Pastries/Muffins"
+    }
+   ],
+   "isFavorite": false,
+   "isPastPurchased": false,
+   "image": {
+    "default": "https://images.cdn.saveonfoods.com/cell/00097200000008.jpg",
+    "cell": "https://images.cdn.saveonfoods.com/cell/00097200000008.jpg",
+    "details": "https://images.cdn.saveonfoods.com/detail/00097200000008.jpg",
+    "zoom": "https://images.cdn.saveonfoods.com/zoom/00097200000008.jpg",
+    "template": "https://images.cdn.saveonfoods.com/{size}/00097200000008.jpg"
+   },
+   "promotionInfo": [],
+   "promotions": [],
+   "pointsBasedPromotions": [],
+   "totalNumberOfPromotions": 0,
+   "available": true,
+   "isValid": true,
+   "selection": [],
+   "tprPrice": [],
+   "priceSource": "regular",
+   "isConfigurable": false
+  },
+  {
+   "metadata": {
+    "iterationCorrelationId": "f3fa44d980224112b0c17a58fe7b4940",
+    "lastModification": "2026-12-08T09:21:19",
+    "correlationId": "150a69f3-a465-4620-9966-f3986d8f9145",
+    "messageType": "Mwg.Ecm.Search.Messages.Commands.Ecommerce.EcommerceUpdateCommand",
+    "messageId": "01000000-6e1e-3659-5538-08df550c9e86"
+   },
+   "productId": "00062639419226",
+   "sku": "00062639419226",
+   "name": "Bake Shop - Blueberry Bagels",
+   "description": "",
+   "brand": "Bake Shop",
+   "priceLabel": "",
+   "priceNumeric": 4.79,
+   "wholePrice": 4.79,
+   "price": "$4.79",
+   "pricePerUnit": "$0.80 each",
+   "unitOfSize": {
+    "abbreviation": "",
+    "type": "each",
+    "label": "Each",
+    "size": 6.0
+   },
+   "unitOfMeasure": {
+    "abbreviation": "",
+    "type": "each",
+    "label": "Each",
+    "size": 1.0
+   },
+   "unitOfPrice": {
+    "abbreviation": "",
+    "type": "each",
+    "label": "Each",
+    "size": 1.0
+   },
+   "taxDetails": [],
+   "sellBy": "Each",
+   "hasLoyaltyDiscount": false,
+   "attributes": {
+    "Made in Canada": true,
+    "Product of Canada": false,
+    "Additional filters": [
+     "Made in Canada"
+    ]
+   },
+   "defaultCategory": [
+    {
+     "categoryId": "0479ba3e-eb75-4c75-afee-747abbc278d5",
+     "retailerId": "30848",
+     "category": "Bagels",
+     "categoryBreadcrumb": "Grocery/Bakery/Bagels & English Muffins/Bagels"
+    },
+    {
+     "categoryId": "17c2dd27-8913-4cc3-a63e-adf118514452",
+     "retailerId": "1202042915",
+     "category": "Canadian Products",
+     "categoryBreadcrumb": "Grocery/Canadian Products"
+    }
+   ],
+   "categories": [
+    {
+     "categoryId": "6cb5b6f9-c6e8-43d5-b245-1da5a64b4879",
+     "retailerId": "30372",
+     "category": "Grocery",
+     "categoryBreadcrumb": "Grocery"
+    },
+    {
+     "categoryId": "c72483e7-af46-4d84-82b3-a838ccf43664",
+     "retailerId": "30846",
+     "category": "Bakery",
+     "categoryBreadcrumb": "Grocery/Bakery"
+    },
+    {
+     "categoryId": "53c50aa2-c8b0-4363-87a7-eda944944d92",
+     "retailerId": "30847",
+     "category": "Bagels & English Muffins",
+     "categoryBreadcrumb": "Grocery/Bakery/Bagels & English Muffins"
+    },
+    {
+     "categoryId": "0479ba3e-eb75-4c75-afee-747abbc278d5",
+     "retailerId": "30848",
+     "category": "Bagels",
+     "categoryBreadcrumb": "Grocery/Bakery/Bagels & English Muffins/Bagels"
+    },
+    {
+     "categoryId": "17c2dd27-8913-4cc3-a63e-adf118514452",
+     "retailerId": "1202042915",
+     "category": "Canadian Products",
+     "categoryBreadcrumb": "Grocery/Canadian Products"
+    }
+   ],
+   "isFavorite": false,
+   "isPastPurchased": false,
+   "image": {
+    "default": "https://images.cdn.saveonfoods.com/cell/00062639419226.jpg",
+    "cell": "https://images.cdn.saveonfoods.com/cell/00062639419226.jpg",
+    "details": "https://images.cdn.saveonfoods.com/detail/00062639419226.jpg",
+    "zoom": "https://images.cdn.saveonfoods.com/zoom/00062639419226.jpg",
+    "template": "https://images.cdn.saveonfoods.com/{size}/00062639419226.jpg"
+   },
+   "promotionInfo": [],
+   "promotions": [],
+   "pointsBasedPromotions": [],
+   "totalNumberOfPromotions": 0,
+   "available": true,
+   "isValid": true,
+   "selection": [],
+   "tprPrice": [],
+   "priceSource": "regular",
+   "isConfigurable": false
+  }
+ ]
+}

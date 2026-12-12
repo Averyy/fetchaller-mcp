@@ -1,0 +1,13 @@
+{
+ "errors": [
+  {
+   "message": "currentPage value 99 specified is greater than the 5 page(s) available.",
+   "extensions": {
+    "category": "graphql-input"
+   }
+  }
+ ],
+ "data": {
+  "products": null
+ }
+}

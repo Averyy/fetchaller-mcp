@@ -1,0 +1,355 @@
+{
+ "results": [
+  {
+   "hits": [
+    {
+     "itemAmountUnit": "G",
+     "productOfCanada": false,
+     "moistureContentPercentageConcat": null,
+     "updatedAt": 1796859563,
+     "moistureContentRoundedOffPercentage": null,
+     "brand": "Compliments Organic",
+     "milkFatContentPercentageConcat": "",
+     "weight": "0.275 KG",
+     "countryOfOrigin": "",
+     "inventoryLevel": 0,
+     "scaleLabelFixedWeight": null,
+     "itemPackCount": null,
+     "itemAmountValue": "227",
+     "allergens": {
+      "alcohol": false,
+      "nutFree": false,
+      "peanutFree": false,
+      "mustardFree": false,
+      "glutenFree": false,
+      "vegan": false,
+      "kosher": false,
+      "shellfishFree": false,
+      "oatFree": false,
+      "sulphitesFree": false,
+      "eggFree": false,
+      "sesameFree": false,
+      "lactoseFree": false,
+      "vegetarian": false,
+      "milkFree": false,
+      "halal": false,
+      "tobacco": false,
+      "wheatFree": false,
+      "soyaFree": false,
+      "organic": true
+     },
+     "name": "Compliments Organic Mushrooms Whole Cremini 227 g",
+     "isMassOffers": false,
+     "linkedItems": [],
+     "description": "Intensely flavourful, hearty and versatile.",
+     "uom": "EA",
+     "scaleLabelFixedWeightUOM": null,
+     "catchWeightMax": "",
+     "storeId": "9862",
+     "promotions": [],
+     "persoOffer": [
+      {
+       "posOfferID": "51813576466",
+       "promotionNumber": 9415586,
+       "startDate": 1796256000,
+       "endDate": 1796860799
+      },
+      {
+       "posOfferID": "51813482849",
+       "promotionNumber": 4659998,
+       "startDate": 1796256000,
+       "endDate": 1796860799
+      },
+      {
+       "posOfferID": "51813604968",
+       "promotionNumber": 9424556,
+       "startDate": 1796256000,
+       "endDate": 1796860799
+      },
+      {
+       "posOfferID": "51813576468",
+       "promotionNumber": 9415588,
+       "startDate": 1796256000,
+       "endDate": 1796860799
+      },
+      {
+       "posOfferID": "51813604965",
+       "promotionNumber": 9424553,
+       "startDate": 1796256000,
+       "endDate": 1796860799
+      },
+      {
+       "posOfferID": "51813482852",
+       "promotionNumber": 4660001,
+       "startDate": 1796256000,
+       "endDate": 1796860799
+      },
+      {
+       "posOfferID": "51813604966",
+       "promotionNumber": 9424554,
+       "startDate": 1796256000,
+       "endDate": 1796860799
+      },
+      {
+       "posOfferID": "51813605038",
+       "promotionNumber": 9424622,
+       "startDate": 1796256000,
+       "endDate": 1796860799
+      },
+      {
+       "posOfferID": "51813482850",
+       "promotionNumber": 4659999,
+       "startDate": 1796256000,
+       "endDate": 1796860799
+      },
+      {
+       "posOfferID": "51813576465",
+       "promotionNumber": 9415585,
+       "startDate": 1796256000,
+       "endDate": 1796860799
+      },
+      {
+       "posOfferID": "51813605040",
+       "promotionNumber": 9424624,
+       "startDate": 1796256000,
+       "endDate": 1796860799
+      },
+      {
+       "posOfferID": "51813482851",
+       "promotionNumber": 4660000,
+       "startDate": 1796256000,
+       "endDate": 1796860799
+      },
+      {
+       "posOfferID": "51813605039",
+       "promotionNumber": 9424623,
+       "startDate": 1796256000,
+       "endDate": 1796860799
+      },
+      {
+       "posOfferID": "51813576467",
+       "promotionNumber": 9415587,
+       "startDate": 1796256000,
+       "endDate": 1796860799
+      },
+      {
+       "posOfferID": "51813604967",
+       "promotionNumber": 9424555,
+       "startDate": 1796256000,
+       "endDate": 1796860799
+      },
+      {
+       "posOfferID": "51813605037",
+       "promotionNumber": 9424621,
+       "startDate": 1796256000,
+       "endDate": 1796860799
+      },
+      {
+       "posOfferID": "51823605039",
+       "promotionNumber": 9485222,
+       "startDate": 1796860800,
+       "endDate": 1797465599
+      },
+      {
+       "posOfferID": "51823576467",
+       "promotionNumber": 9476190,
+       "startDate": 1796860800,
+       "endDate": 1797465599
+      },
+      {
+       "posOfferID": "51823576468",
+       "promotionNumber": 9476191,
+       "startDate": 1796860800,
+       "endDate": 1797465599
+      },
+      {
+       "posOfferID": "51823605037",
+       "promotionNumber": 9485220,
+       "startDate": 1796860800,
+       "endDate": 1797465599
+      },
+      {
+       "posOfferID": "51823482852",
+       "promotionNumber": 4678994,
+       "startDate": 1796860800,
+       "endDate": 1797465599
+      },
+      {
+       "posOfferID": "51823605038",
+       "promotionNumber": 9485221,
+       "startDate": 1796860800,
+       "endDate": 1797465599
+      },
+      {
+       "posOfferID": "51823604968",
+       "promotionNumber": 9485155,
+       "startDate": 1796860800,
+       "endDate": 1797465599
+      },
+      {
+       "posOfferID": "51823576465",
+       "promotionNumber": 9476188,
+       "startDate": 1796860800,
+       "endDate": 1797465599
+      },
+      {
+       "posOfferID": "51823482849",
+       "promotionNumber": 4678991,
+       "startDate": 1796860800,
+       "endDate": 1797465599
+      },
+      {
+       "posOfferID": "51823482850",
+       "promotionNumber": 4678992,
+       "startDate": 1796860800,
+       "endDate": 1797465599
+      },
+      {
+       "posOfferID": "51823576466",
+       "promotionNumber": 9476189,
+       "startDate": 1796860800,
+       "endDate": 1797465599
+      },
+      {
+       "posOfferID": "51823604967",
+       "promotionNumber": 9485154,
+       "startDate": 1796860800,
+       "endDate": 1797465599
+      },
+      {
+       "posOfferID": "51823605040",
+       "promotionNumber": 9485223,
+       "startDate": 1796860800,
+       "endDate": 1797465599
+      },
+      {
+       "posOfferID": "51823604966",
+       "promotionNumber": 9485153,
+       "startDate": 1796860800,
+       "endDate": 1797465599
+      },
+      {
+       "posOfferID": "51823604965",
+       "promotionNumber": 9485152,
+       "startDate": 1796860800,
+       "endDate": 1797465599
+      },
+      {
+       "posOfferID": "51823482851",
+       "promotionNumber": 4678993,
+       "startDate": 1796860800,
+       "endDate": 1797465599
+      }
+     ],
+     "milkFatContentRoundedOffPercentage": null,
+     "upc": "055742386158,056243001205",
+     "monounsaturatedPublishNutritional": null,
+     "price": 3.99,
+     "taxes": [
+      {
+       "salesOrganization": "8000",
+       "provinceCode": "ON",
+       "unitOfMeasure": "EA",
+       "taxCode1": "N",
+       "taxCode2": "N",
+       "taxCode3": "N",
+       "taxCode4": "N",
+       "taxConditional": "N",
+       "taxQualifying": "N",
+       "sweetBakedGoods": "N",
+       "ospTaxType": "Z",
+       "ospAdditionalFlag": null,
+       "validFrom": "2026-05-06",
+       "validTo": "9999-12-31"
+      }
+     ],
+     "objectID": "192395_EA_9862",
+     "keywords": [],
+     "scaleLabelFixedWeightConcat": null,
+     "nutritionalInformation": {
+      "sugarRoundedOffValue": 2,
+      "calciumValuePercentage": 0,
+      "proteinRoundedOffValue": 2,
+      "saturatedAndTransFatValuePercentage": 1,
+      "fatRoundedOffValue": 0.3,
+      "vitaminAValuePercentage": 0,
+      "sobeysMayContain": "",
+      "sugarAlcoholRoundedOffValue": 0,
+      "omega6PublishNutritional": 0,
+      "ingredients": [
+       ""
+      ],
+      "omega3PublishNutritional": 0,
+      "caloriesRoundedOffValue": 20,
+      "saturatedAndTransFatRoundedOffValue": 0.1,
+      "servingSize": "85 g",
+      "proteinValuePercentage": null,
+      "fibreValuePercentage": 4,
+      "sodiumValuePercentage": 1,
+      "polyunsaturatedPublishNutritional": 0.1,
+      "potassiumValuePercentage": 9,
+      "potassiumRoundedOffValue": 300,
+      "carbohydratesRoundedOffValue": 3,
+      "servingUOM": "g",
+      "calciumRoundedOffValue": 0,
+      "vitaminCValuePercentage": 0,
+      "fibreRoundedOffValue": 1,
+      "sugarValuePercentage": 2,
+      "transFatRoundedOffValue": 0,
+      "fatValuePercentage": 1,
+      "ironRoundedOffValue": 0.3,
+      "metricServingSizeRoundedOffValue": null,
+      "cholesterolRoundedOffValue": 0,
+      "householdMeasureQuantity": null,
+      "saturatedFatRoundedOffValue": 0.1,
+      "saturatedFatValuePercentage": null,
+      "householdUOM": "",
+      "carbohydratesValuePercentage": null,
+      "ironValuePercentage": 2,
+      "sodiumRoundedOffValue": 10,
+      "cholesterolValuePercentage": null
+     },
+     "pageSlug": "compliments-organic-mushrooms-whole-cremini-227-g",
+     "slugTranslation": "compliments-champignons-mini-bella-biologique-227-g",
+     "durableLifeCustomerShelfLife": null,
+     "priceQuantity": "1",
+     "inStock": true,
+     "hierarchicalCategories": {
+      "lvl0": [
+       "Fresh Fruits & Vegetables"
+      ],
+      "lvl1": [
+       "Fresh Fruits & Vegetables > Vegetables"
+      ],
+      "lvl2": [
+       "Fresh Fruits & Vegetables > Vegetables > Mushrooms"
+      ]
+     },
+     "categories": [
+      "Fresh Fruits & Vegetables",
+      "Vegetables",
+      "Mushrooms"
+     ],
+     "storageInstructions": "2 GC - 5 GC",
+     "articleNumber": "192395",
+     "scenePlusPoints": 0,
+     "gtin": null,
+     "catchWeightMin": "",
+     "seasonedRequired": "false",
+     "isVisible": true,
+     "channel": "Voila,Private Label",
+     "createdAt": 1796250377,
+     "numberOfItemsInPack": 1
+    }
+   ],
+   "nbHits": 857,
+   "hitsPerPage": 1,
+   "index": "dxp_product_en",
+   "page": 0,
+   "nbPages": 857,
+   "query": "056243001205",
+   "params": "query=056243001205&hitsPerPage=1",
+   "exhaustiveNbHits": false
+  }
+ ]
+}

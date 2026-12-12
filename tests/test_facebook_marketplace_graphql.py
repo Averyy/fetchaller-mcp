@@ -1,4 +1,18 @@
-"""Tests for Facebook Marketplace GraphQL client and URL detection."""
+"""Facebook Marketplace: URL detection, the GraphQL request variables, and Facebook's answers read.
+
+Answers recorded 2026-12-10 from https://www.facebook.com/api/graphql/ (logged out). Sellers' names and ids
+are scrubbed, and the image host's edge label (``scontent-<pop>.xx``, chosen from the capturing IP) reads
+``scontent.xx``; the listing detail keeps the fields the reader reads and drops the seller and the listing's
+map position.
+- ``search_replay_ottawa_kayak.json``: the search the page
+  https://www.facebook.com/marketplace/ottawa/search?query=kayak&minPrice=100&maxPrice=800 runs
+  (doc_id 29067770479589887, its own variables), sent as the page sends it.
+- ``listing_28591161730557064.json`` / ``..._images.json``: the listing detail and photo queries for
+  https://www.facebook.com/marketplace/item/28591161730557064/.
+"""
+
+import json
+from pathlib import Path
 
 from fetchaller.content.facebook_marketplace import (
     extract_listing_id,
@@ -9,6 +23,8 @@ from fetchaller.content.facebook_marketplace import (
     is_facebook_marketplace_listing,
     is_facebook_marketplace_search,
 )
+from fetchaller.facebook_marketplace import graphql as g
+from fetchaller.facebook_marketplace import listing as fb_listing
 from fetchaller.facebook_marketplace.graphql import (
     build_listing_variables,
     build_search_variables,
@@ -17,6 +33,12 @@ from fetchaller.facebook_marketplace.graphql import (
     parse_search_response,
 )
 from fetchaller.facebook_marketplace.search import format_search_results
+
+_FIXTURES = Path(__file__).parent / "fixtures" / "facebook_marketplace"
+SEARCH_ANSWER = g.decode_graphql_body((_FIXTURES / "search_replay_ottawa_kayak.json").read_text())
+LISTING_ID = "28591161730557064"
+DETAIL_ANSWER = json.loads((_FIXTURES / f"listing_{LISTING_ID}.json").read_text())
+IMAGES_ANSWER = json.loads((_FIXTURES / f"listing_{LISTING_ID}_images.json").read_text())
 
 # ---------------------------------------------------------------------------
 # URL detection
@@ -174,13 +196,13 @@ class TestExtractPriceFilters:
 
 class TestBuildSearchVariables:
     def test_basic(self):
-        result = build_search_variables("bicycle", latitude=49.28, longitude=-123.12)
+        result = build_search_variables("bicycle", latitude=45.4167, longitude=-75.7)
         assert result["count"] == 24
         params = result["params"]
         assert params["bqf"]["query"] == "bicycle"
         browse = params["browse_request_params"]
-        assert browse["filter_location_latitude"] == 49.28
-        assert browse["filter_location_longitude"] == -123.12
+        assert browse["filter_location_latitude"] == 45.4167
+        assert browse["filter_location_longitude"] == -75.7
         assert browse["filter_radius_km"] == 50
         # custom_request_params required by GraphQL schema
         assert params["custom_request_params"]["surface"] == "SEARCH"
@@ -219,322 +241,118 @@ class TestBuildListingVariables:
 
 
 # ---------------------------------------------------------------------------
-# Response parsing
+# Search answer
 # ---------------------------------------------------------------------------
 
 
 class TestParseSearchResponse:
-    def test_parses_listings(self):
-        data = {
-            "data": {
-                "marketplace_search": {
-                    "feed_units": {
-                        "edges": [
-                            {
-                                "node": {
-                                    "listing": {
-                                        "id": "123",
-                                        "marketplace_listing_title": "Trek Bike",
-                                        "listing_price": {"formatted_amount": "CA$450"},
-                                        "location": {
-                                            "reverse_geocode": {"city": "Vancouver"}
-                                        },
-                                        "condition_text": "Used - Good",
-                                        "is_pending": False,
-                                        "primary_listing_photo": {
-                                            "image": {"uri": "https://example.com/img.jpg"}
-                                        },
-                                    }
-                                }
-                            }
-                        ]
-                    }
-                }
-            }
-        }
-        listings = parse_search_response(data)
-        assert len(listings) == 1
-        assert listings[0]["title"] == "Trek Bike"
-        assert listings[0]["price"] == "CA$450"
-        assert listings[0]["location"] == "Vancouver"
-        assert listings[0]["condition"] == "Used - Good"
-        assert listings[0]["url"] == "https://www.facebook.com/marketplace/item/123/"
+    def test_parses_listings_with_their_original_price(self):
+        listings = parse_search_response(SEARCH_ANSWER)
 
-    def test_pending_listing(self):
-        data = {
-            "data": {
-                "marketplace_search": {
-                    "feed_units": {
-                        "edges": [
-                            {
-                                "node": {
-                                    "listing": {
-                                        "id": "456",
-                                        "marketplace_listing_title": "Pending Bike",
-                                        "listing_price": {"formatted_amount": "$100"},
-                                        "is_pending": True,
-                                    }
-                                }
-                            }
-                        ]
-                    }
-                }
-            }
-        }
-        listings = parse_search_response(data)
-        assert listings[0]["status"] == "Pending"
-
-    def test_strikethrough_price(self):
-        data = {
-            "data": {
-                "marketplace_search": {
-                    "feed_units": {
-                        "edges": [
-                            {
-                                "node": {
-                                    "listing": {
-                                        "id": "789",
-                                        "marketplace_listing_title": "Discounted Item",
-                                        "listing_price": {"formatted_amount": "$30"},
-                                        "strikethrough_price": {"formatted_amount": "$40"},
-                                    }
-                                }
-                            }
-                        ]
-                    }
-                }
-            }
-        }
-        listings = parse_search_response(data)
-        assert listings[0]["price"] == "$30"
-        assert listings[0]["original_price"] == "$40"
-
-    def test_empty_response(self):
-        data = {"data": {"marketplace_search": {"feed_units": {"edges": []}}}}
-        assert parse_search_response(data) == []
+        assert len(listings) == 15
+        first = listings[0]
+        assert (first["id"], first["title"], first["price"], first["original_price"], first["location"]) == (
+            LISTING_ID, "Kayak", "CA$225", "CA$275", "Gatineau, Quebec",
+        )
+        assert first["url"] == f"https://www.facebook.com/marketplace/item/{LISTING_ID}/"
+        assert "original_price" not in listings[1]
+        assert [item.get("status") for item in listings] == [None] * 15
 
     def test_missing_data(self):
         assert parse_search_response({}) == []
 
-    def test_missing_listing_in_node(self):
-        data = {
-            "data": {
-                "marketplace_search": {
-                    "feed_units": {
-                        "edges": [{"node": {}}]
-                    }
-                }
-            }
-        }
-        assert parse_search_response(data) == []
+
+class TestFormatSearchResults:
+    def test_recorded_search(self):
+        result = format_search_results(parse_search_response(SEARCH_ANSWER), "kayak", "Ottawa", 65)
+        assert result.startswith(
+            'Facebook Marketplace: "kayak" | Ottawa | 65km\n\n'
+            "1. **Kayak**\n"
+            "   CA$225 (was CA$275) | Gatineau, Quebec\n"
+            f"   https://www.facebook.com/marketplace/item/{LISTING_ID}/\n\n"
+            "2. **Pelican Magna Kayak**\n"
+            "   CA$300 | Ottawa, Ontario\n"
+        )
+
+    def test_empty_results(self):
+        result = format_search_results([], "kayak", "Ottawa")
+        assert result == 'Facebook Marketplace: "kayak" | Ottawa | 50km\n\nNo listings found.'
+
+    def test_no_query_header(self):
+        result = format_search_results([], "", "Ottawa")
+        assert result.startswith("Facebook Marketplace: Ottawa | 50km")
 
 
 # ---------------------------------------------------------------------------
-# Listing detail parsing
+# Listing detail
 # ---------------------------------------------------------------------------
 
 
 class TestParseListingResponse:
-    def _make_response(self, **overrides):
-        """Build a minimal listing detail response for testing."""
-        target = {
-            "id": "1215019180833109",
-            "marketplace_listing_title": "Bicycle",
-            "base_marketplace_listing_title": "Bicycle",
-            "listing_price": {
-                "formatted_amount_zeros_stripped": "$50",
-                "amount": "50.00",
-                "currency": "USD",
-                "amount_with_offset_in_currency": "5000",
-            },
-            "strikethrough_price": None,
-            "redacted_description": {"text": "Good condition bike."},
-            "location_text": {"text": "Vancouver, WA"},
-            "is_pending": False,
-            "is_sold": False,
-            "is_live": True,
-            "attribute_data": [
-                {"attribute_name": "Condition", "value": "used_good", "label": "Used - Good"},
-            ],
-            "delivery_types": ["IN_PERSON"],
-            "creation_time": 1771738008,
-            "comparable_price": None,
-            "comparable_price_type": None,
-            "marketplaceListingRenderableIfLoggedOut": {
-                "marketplace_listing_category_name": "Bicycles",
-                "id": "1215019180833109",
-            },
-        }
-        target.update(overrides)
-        return {
-            "data": {
-                "viewer": {
-                    "marketplace_product_details_page": {
-                        "target": target,
-                        "marketplace_listing_renderable_target": {
-                            "seo_virtual_category": {
-                                "taxonomy_path": [
-                                    {"seo_info": {"seo_url": "hobbies"}, "id": "459026188375950"},
-                                ],
-                            },
-                        },
-                    }
-                }
-            }
-        }
-
     def test_parses_basic_fields(self):
-        listing = parse_listing_response(self._make_response())
-        assert listing["id"] == "1215019180833109"
-        assert listing["title"] == "Bicycle"
-        assert listing["price"] == "$50"
-        assert listing["description"] == "Good condition bike."
-        assert listing["location"] == "Vancouver, WA"
+        listing = parse_listing_response(DETAIL_ANSWER)
+        assert listing["id"] == LISTING_ID
+        assert listing["title"] == "Kayak"
+        assert (listing["price"], listing["price_amount"], listing["price_currency"]) == ("CA$225", "225.00", "CAD")
+        assert listing["description"] == "Kayak usage pratiquement jamais servi en bonne état"
+        assert listing["location"] == "Gatineau, QC"
         assert listing["condition"] == "Used - Good"
-        assert listing["category"] == "Bicycles"
+        assert listing["category"] == "Sports & Outdoors"
+        assert listing["taxonomy"] == "sports > outdoor-recreation-gear > water-sports-boating-gear > kayaks"
+        assert listing["delivery"] == ["IN_PERSON"]
         assert listing["status"] == "Available"
-        assert listing["url"] == "https://www.facebook.com/marketplace/item/1215019180833109/"
+        assert listing["url"] == f"https://www.facebook.com/marketplace/item/{LISTING_ID}/"
 
-    def test_sold_status(self):
-        listing = parse_listing_response(self._make_response(is_sold=True))
-        assert listing["status"] == "Sold"
-
-    def test_pending_status(self):
-        listing = parse_listing_response(self._make_response(is_pending=True))
-        assert listing["status"] == "Pending"
-
-    def test_unavailable_status(self):
-        listing = parse_listing_response(self._make_response(is_live=False))
-        assert listing["status"] == "Unavailable"
-
-    def test_strikethrough_price(self):
-        listing = parse_listing_response(self._make_response(
-            listing_price={
-                "formatted_amount_zeros_stripped": "$30",
-                "amount": "30.00",
-                "currency": "USD",
-            },
-            strikethrough_price={"formatted_amount_zeros_stripped": "$40"},
-        ))
-        assert listing["price"] == "$30"
-        assert listing["original_price"] == "$40"
-
-    def test_delivery_types(self):
-        listing = parse_listing_response(self._make_response(
-            delivery_types=["IN_PERSON", "SHIPPING"],
-        ))
-        assert listing["delivery"] == ["IN_PERSON", "SHIPPING"]
+    def test_reduced_price_keeps_the_price_it_was(self):
+        # The detail query names the old price formattedAmountWithoutDecimals, not the search's field name, so
+        # the listing page dropped the reduction its search result showed.
+        assert parse_listing_response(DETAIL_ANSWER)["original_price"] == "CA$275"
 
     def test_empty_response(self):
         assert parse_listing_response({}) is None
 
-    def test_missing_target(self):
-        data = {"data": {"viewer": {"marketplace_product_details_page": {"target": {}}}}}
-        assert parse_listing_response(data) is None
-
 
 class TestParseListingImages:
     def test_parses_images(self):
-        data = {
-            "data": {
-                "viewer": {
-                    "marketplace_product_details_page": {
-                        "target": {
-                            "listing_photos": [
-                                {
-                                    "accessibility_caption": "Bike photo",
-                                    "image": {
-                                        "uri": "https://scontent.xx.fbcdn.net/img1.jpg",
-                                        "width": 960,
-                                        "height": 720,
-                                    },
-                                },
-                                {
-                                    "accessibility_caption": "No photo description available.",
-                                    "image": {
-                                        "uri": "https://scontent.xx.fbcdn.net/img2.jpg",
-                                        "width": 720,
-                                        "height": 960,
-                                    },
-                                },
-                            ]
-                        }
-                    }
-                }
-            }
-        }
-        images = parse_listing_images(data)
+        images = parse_listing_images(IMAGES_ANSWER)
         assert len(images) == 2
-        assert images[0]["uri"] == "https://scontent.xx.fbcdn.net/img1.jpg"
-        assert images[0]["alt"] == "Bike photo"
-        assert images[1]["width"] == 720
-
-    def test_empty_photos(self):
-        data = {
-            "data": {
-                "viewer": {
-                    "marketplace_product_details_page": {
-                        "target": {"listing_photos": []}
-                    }
-                }
-            }
-        }
-        assert parse_listing_images(data) == []
+        assert images[0]["uri"] == (
+            "https://scontent.xx.fbcdn.net/v/t39.84726-6/932943730_2571349106689220_1845034233471735775_n.jpg"
+            "?stp=dst-jpg_p720x720_tt6&_nc_cat=110&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=92e707"
+            "&_nc_ohc=M21_Twk4iTMQ7kNvwGDdhB_&_nc_oc=AdrQYCLETHue8412cG-y159fJX2n6sMipv7NFDD5HCvDV16dwdC2CNxdVrzpker3HFU"
+            "&_nc_zt=14&_nc_ht=scontent.xx&_nc_gid=4aBONurPoT4-B8EvWtkXiw&_nc_ss=7a389"
+            "&oh=00_AQWGpYum-U7Iy8rJsS7-p8osxJp5oGCaCfRWE3YZVvh0uw&oe=6B20F149"
+        )
+        assert (images[0]["width"], images[0]["height"]) == (720, 960)
+        assert images[1]["alt"] == "No photo description available."
 
     def test_missing_data(self):
         assert parse_listing_images({}) == []
 
 
-# ---------------------------------------------------------------------------
-# Result formatting
-# ---------------------------------------------------------------------------
+class TestGetListing:
+    async def test_detail_and_photos_are_rendered(self, monkeypatch):
+        """The two recorded queries, answered with their recorded answers."""
+        answers = {
+            (g.DOC_ID_LISTING, json.dumps(build_listing_variables(LISTING_ID))): DETAIL_ANSWER,
+            (g.DOC_ID_LISTING_IMAGES, json.dumps({"targetId": LISTING_ID})): IMAGES_ANSWER,
+        }
 
+        async def replay(doc_id, variables):
+            return answers[(doc_id, json.dumps(variables))]
 
-class TestFormatSearchResults:
-    def test_with_results(self):
-        listings = [
-            {
-                "title": "Trek Mountain Bike",
-                "price": "$450",
-                "location": "North Vancouver",
-                "condition": "Used - Good",
-                "url": "https://www.facebook.com/marketplace/item/123/",
-            },
-            {
-                "title": "Specialized Road Bike",
-                "price": "$600",
-                "location": "Burnaby",
-                "status": "Pending",
-                "url": "https://www.facebook.com/marketplace/item/456/",
-            },
-        ]
-        result = format_search_results(listings, "bicycle", "Vancouver, BC", 50)
-        assert '"bicycle"' in result
-        assert "Vancouver, BC" in result
-        assert "50km" in result
-        assert "Trek Mountain Bike" in result
-        assert "$450" in result
-        assert "Used - Good" in result
-        assert "Specialized Road Bike" in result
-        assert "Pending" in result
+        monkeypatch.setattr(fb_listing, "graphql_request", replay)
+        content = (await fb_listing.get_listing(LISTING_ID))["content"]
 
-    def test_empty_results(self):
-        result = format_search_results([], "bicycle", "Vancouver, BC")
-        assert "No listings found" in result
-
-    def test_strikethrough_price(self):
-        listings = [
-            {
-                "title": "Discounted Item",
-                "price": "$30",
-                "original_price": "$40",
-                "url": "https://www.facebook.com/marketplace/item/789/",
-            },
-        ]
-        result = format_search_results(listings, "deals", "Test")
-        assert "$30 (was $40)" in result
-
-    def test_no_query_header(self):
-        result = format_search_results([], "", "Vancouver, BC")
-        assert "Facebook Marketplace:" in result
-        assert "Vancouver, BC" in result
+        assert content.startswith(
+            "# Kayak\n\n"
+            "**Price:** CA$225 ~~CA$275~~\n"
+            "**Condition:** Used - Good\n"
+            "**Category:** Sports & Outdoors\n"
+            "**Location:** Gatineau, QC\n"
+            "**Delivery:** In Person\n"
+            "**Listed:** November 29, 2026\n\n"
+            "## Description\n\nKayak usage pratiquement jamais servi en bonne état\n\n"
+            "## Photos (2)\n\n- [Photo 1](https://scontent.xx.fbcdn.net/"
+        )
+        assert content.endswith(f"**Link:** https://www.facebook.com/marketplace/item/{LISTING_ID}/")

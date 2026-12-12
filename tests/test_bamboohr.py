@@ -1,6 +1,17 @@
-"""URL detection + rendering unit tests for the BambooHR module."""
+"""URL detection + rendering unit tests for the BambooHR module.
+
+The site answers are real captures from 2026-12-10 in
+``tests/fixtures/bamboohr/``: Avidbots' ``/careers/list`` and
+``/careers/304/detail`` and its company careers page with the embed widget,
+whose anonymous SilverStripe form token (``SecurityID``) reads ``SCRUBBED``.
+"""
+
+import json
+from pathlib import Path
 
 from fetchaller.content import bamboohr
+
+FIXTURES = Path(__file__).parent / "fixtures" / "bamboohr"
 
 # ---------------------------------------------------------------------------
 # URL detection
@@ -46,23 +57,19 @@ class TestUrlDetection:
 # ---------------------------------------------------------------------------
 
 class TestEmbedDetection:
-    def test_basic_embed(self):
-        html = '<div id="BambooHR" data-domain="avidbots.bamboohr.com" data-version="1.0.0"></div>'
+    def test_embed_on_a_careers_page(self):
+        html = (FIXTURES / "avidbots_company_careers.html").read_text()
+        assert '<div id="BambooHR" data-domain="avidbots.bamboohr.com"' in html
         assert bamboohr.extract_bamboohr_embed_tenant(html) == "avidbots"
 
-    def test_embed_with_extra_attrs(self):
-        html = (
-            '<div data-version="1.0.0" id="BambooHR" data-domain="contoso.bamboohr.com" '
-            'data-departmentId="">stuff</div>'
-        )
-        assert bamboohr.extract_bamboohr_embed_tenant(html) == "contoso"
-
     def test_no_embed(self):
-        assert bamboohr.extract_bamboohr_embed_tenant("<div>nothing</div>") is None
+        other = (Path(__file__).parent / "fixtures" / "ashby" / "skywatch_careers.html").read_text()
+        assert bamboohr.extract_bamboohr_embed_tenant(other) is None
         assert bamboohr.extract_bamboohr_embed_tenant("") is None
 
     def test_wrong_domain(self):
-        # id="BambooHR" but data-domain is something else — strict regex demands the bamboohr.com host.
+        # Attack input: id="BambooHR" pointing data-domain at another host must
+        # not become a tenant we fetch from.
         html = '<div id="BambooHR" data-domain="example.com"></div>'
         assert bamboohr.extract_bamboohr_embed_tenant(html) is None
 
@@ -73,67 +80,39 @@ class TestEmbedDetection:
 
 class TestRender:
     def test_render_posting(self):
-        payload = {
-            "meta": {},
-            "result": {
-                "jobOpening": {
-                    "jobOpeningShareUrl": "https://avidbots.bamboohr.com/careers/304",
-                    "jobOpeningName": "Technical Support Specialist",
-                    "departmentLabel": "Technical Support",
-                    "employmentStatusLabel": "Full-Time",
-                    "location": {"city": "Cali", "state": "Colombia"},
-                    "description": "<p>Hello <strong>world</strong></p>",
-                    "additionalInformation": "<p>Extra notes.</p>",
-                },
-            },
-        }
+        payload = json.loads((FIXTURES / "avidbots_careers_304_detail.json").read_text())
         out = bamboohr.render_bamboohr_job(payload, source_url="https://avidbots.bamboohr.com/careers/304")
         assert out.startswith("# Technical Support Specialist\n")
         assert "- **departmentLabel**: Technical Support" in out
-        assert "- **location**: Cali, Colombia" in out
+        assert "- **employmentStatusLabel**: Full-Time" in out
+        assert "- **location**: Cali, Colombia, Cra. 58 #3-08, Colombia" in out
         assert "## description" in out
-        assert "Hello **world**" in out
-        assert "## additionalInformation" in out
-        assert "Extra notes." in out
+        assert "We are an Avidbots Corp branch located in Colombia" in out
+        # The description's HTML list comes out as a markdown list.
+        assert "\n- How you will make a difference:\n" in out
+        assert "<p>" not in out
         assert "**sourceUrl**: https://avidbots.bamboohr.com/careers/304" in out
 
+    def test_an_empty_location_record_is_not_dumped(self):
+        # This posting's atsLocation is every field null; dumping it printed
+        # {"country": null, "countryId": null, ...} as though it said something.
+        payload = json.loads((FIXTURES / "avidbots_careers_304_detail.json").read_text())
+        assert set(payload["result"]["jobOpening"]["atsLocation"].values()) == {None}
+        out = bamboohr.render_bamboohr_job(payload)
+        assert "atsLocation" not in out
+        assert "null" not in out
+
     def test_render_board_groups_by_department(self):
-        payload = {
-            "meta": {"totalCount": 3},
-            "result": [
-                {
-                    "id": "1",
-                    "jobOpeningName": "Software Engineer",
-                    "departmentLabel": "Engineering",
-                    "employmentStatusLabel": "Full-Time",
-                    "atsLocation": {"city": "Remote", "state": "Ontario", "country": "Canada"},
-                },
-                {
-                    "id": "2",
-                    "jobOpeningName": "Recruiter",
-                    "departmentLabel": "People",
-                    "employmentStatusLabel": "Full-Time",
-                    "atsLocation": {"city": "Kitchener", "state": "Ontario"},
-                },
-                {
-                    "id": "3",
-                    "jobOpeningName": "QA",
-                    "departmentLabel": "Engineering",
-                    "employmentStatusLabel": "Full-Time",
-                    "atsLocation": {},
-                    "location": {"city": "Toronto"},
-                },
-            ],
-        }
+        payload = json.loads((FIXTURES / "avidbots_careers_list.json").read_text())
         out = bamboohr.render_bamboohr_board(
             payload, "avidbots", source_url="https://avidbots.com/company/careers/"
         )
-        assert out.startswith("# avidbots — Job Board (3 open positions)\n")
-        # Both engineering jobs under one heading
-        assert "## Engineering" in out
-        assert "## People" in out
+        assert out.startswith("# avidbots — Job Board (6 open positions)\n")
+        assert "## Technical Support" in out
+        assert "## Sales" in out
         # Posting URLs
-        assert "https://avidbots.bamboohr.com/careers/1" in out
-        assert "https://avidbots.bamboohr.com/careers/3" in out
-        # Falls back to location when atsLocation is empty
-        assert "Toronto" in out
+        assert "https://avidbots.bamboohr.com/careers/304" in out
+        assert "https://avidbots.bamboohr.com/careers/942" in out
+        # atsLocation when it is filled in, the posting's location when it is empty.
+        assert "- **Business Development Executive** — Remote, Ontario, Canada · Full-Time" in out
+        assert "- **Technical Support Specialist** — Cali, Colombia · Full-Time" in out

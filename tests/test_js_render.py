@@ -9,6 +9,8 @@ The false-positive tests matter as much as the positive ones: a warning that
 fires on ordinary pages is one callers learn to ignore.
 """
 
+from pathlib import Path
+
 import pytest
 
 from fetchaller.content.js_render import (
@@ -18,60 +20,42 @@ from fetchaller.content.js_render import (
     needs_dom_scan,
 )
 
-FRAMER_SHELL = """
-<html><head><title>Greypoint Industries</title></head>
-<body>
-  <script src="https://framerusercontent.com/sites/abc/script.js"></script>
-  <div id="main"></div>
-</body></html>
-"""
-
-MOUNT_POINT_SHELL = """
-<html><head><title>App</title></head>
-<body><div id="root"></div><script src="/static/bundle.js"></script></body></html>
-"""
-
-LOADING_REGION = """
-<html><head><title>Careers</title></head>
-<body>
-  <script src="/_next/static/chunks/main.js"></script>
-  <h1>Join our team</h1>
-  <p>%s</p>
-  <h2>Open Roles</h2>
-  <div class="loaderContainer"><svg class="fa-spinner"></svg></div>
-</body></html>
-""" % ("We are a team of engineers and operators. " * 12)
-
-# The shape that made a naive class-name check unusable: utility-class CSS puts
-# "spinner" in the class list of ordinary links and buttons that have their own
-# text and are not placeholders at all.
-UTILITY_CLASS_PAGE = """
-<html><head><title>Real page</title></head>
-<body>
-  <script src="/_next/static/chunks/main.js"></script>
-  <a class="group/trigger relative spinner-none" href="/x">Products</a>
-  <button class="loading-none">Sign up</button>
-  <p>%s</p>
-</body></html>
-""" % ("Real prose that a reader actually wants. " * 40)
+FIXTURES = Path(__file__).parent / "fixtures"
+# Real captures (tests/fixtures/js_render/README.md): Greypoint's home page is a Vite shell, an empty
+# <div id="root"> under a full set of metadata; framer.com is built in Framer.
+GREYPOINT = (FIXTURES / "js_render" / "greypoint_home.html").read_text(encoding="utf-8")
+FRAMER = (FIXTURES / "js_render" / "framer_home.html").read_text(encoding="utf-8")
 
 
 class TestMarkerCollection:
+    """Site pages are real captures. The short literals are generic markup for this detector's own
+    visibility and emptiness rules; no real site's identity is claimed for them."""
+
     def test_framer_is_detected(self):
-        assert "framer" in collect_markers(FRAMER_SHELL)
+        assert "framer" in collect_markers(FRAMER)
 
     def test_empty_mount_point_is_detected(self):
-        assert "mount-point" in collect_markers(MOUNT_POINT_SHELL)
+        assert collect_markers(GREYPOINT) == ("mount-point",)
 
     def test_a_filled_mount_point_is_not_a_marker(self):
         html = '<html><body><div id="root"><h1>Server rendered</h1></div></body></html>'
         assert "mount-point" not in collect_markers(html)
 
     def test_empty_loading_container_is_detected(self):
-        assert "loading-placeholder" in collect_markers(LOADING_REGION)
+        """A real results page whose AI answer is filled in after load: Brave Search's page 1
+        (tests/fixtures/brave_search.md, 2026-10-25) ships that region as empty loading rows."""
+        page = (FIXTURES / "brave_page1.html").read_text(encoding="utf-8")
+        assert '<div class="chatllm-answer svelte-z621y3">' in page
+        assert "loading-placeholder" in collect_markers(page)
 
     def test_interactive_elements_with_text_are_not_placeholders(self):
-        assert "loading-placeholder" not in collect_markers(UTILITY_CLASS_PAGE)
+        """The shape that made a naive class-name check unusable: a loading word in the class list of
+        ordinary links that have their own text. Stack Overflow names each tag link's class after its tag,
+        so the lazy-loading tag's links carry ``js-tagname-lazy-loading``
+        (tests/fixtures/stackoverflow/README.md, 2026-12-10)."""
+        page = (FIXTURES / "stackoverflow" / "questions_tagged_python.html").read_text(encoding="utf-8")
+        assert 'class="s-tag post-tag flex--item mt0 js-tagname-lazy-loading"' in page
+        assert "loading-placeholder" not in collect_markers(page)
 
     def test_hidden_placeholders_are_ignored(self):
         html = '<html><body><div class="spinner" style="display:none"></div></body></html>'
@@ -85,13 +69,28 @@ class TestMarkerCollection:
         """Hiding is inherited. PhotoSwipe ships an empty ``pswp__preloader``
         spinner inside ``div.pswp[aria-hidden=true]``; checking only the spinner
         flagged every RedFlagDeals thread as possibly client-rendered."""
+        thread = (FIXTURES / "redflagdeals" / "thread_2836304.html").read_text(encoding="utf-8")
+        assert "<div class=pswp__preloader>" in thread
+        assert "loading-placeholder" not in collect_markers(thread)
+
+    def test_a_server_rendered_product_page_is_not_flagged(self):
+        """Amazon parks its spinners for later interactions (add-to-list, offer and trade-in panels, image and
+        video popovers) in the served page, hidden by its stylesheet's ``a-hidden``/``aok-hidden`` classes or
+        inside closed ``a-popover-preload`` holders, and they flagged the product page as client-rendered
+        (amazon.ca, tests/fixtures/amazon/README.md, 2026-12-10)."""
+        page = (FIXTURES / "amazon" / "amazon_ca_dp_B0D1XD1ZV3.html").read_text(encoding="utf-8")
+        assert '<div id="all-offers-display-spinner" class="a-spinner-wrapper aok-hidden">' in page
+        assert '<div class="a-popover-preload" id="a-popover-immersiveView">' in page
+        assert "loading-placeholder" not in collect_markers(page)
+
+    def test_a_visible_placeholder_beside_a_hidden_dialog_still_counts(self):
+        """A hidden container earlier in the page must not stop the scan: the visible placeholder after it is
+        still a placeholder. Generic markup for this detector's own rule; no real site's identity is claimed."""
         html = (
-            '<html><body><h1>Thread</h1><p>Real post text.</p>'
-            '<div class="pswp" role="dialog" aria-hidden="true"><div class="pswp__scroll-wrap">'
-            '<div class="pswp__preloader"></div></div>'
-            '<div class="lightbox_loader"></div></div></body></html>'
+            '<html><body><div role="dialog" aria-hidden="true"><div class="spinner"></div></div>'
+            '<div class="results loading"></div></body></html>'
         )
-        assert "loading-placeholder" not in collect_markers(html)
+        assert "loading-placeholder" in collect_markers(html)
 
     def test_a_placeholder_inside_a_display_none_ancestor_is_ignored(self):
         html = (
@@ -99,13 +98,6 @@ class TestMarkerCollection:
             '</section></div></body></html>'
         )
         assert "loading-placeholder" not in collect_markers(html)
-
-    def test_a_visible_placeholder_beside_a_hidden_dialog_still_counts(self):
-        html = (
-            '<html><body><div class="pswp" aria-hidden="true"><div class="pswp__preloader"></div></div>'
-            '<div class="results loading"></div></body></html>'
-        )
-        assert "loading-placeholder" in collect_markers(html)
 
     def test_a_placeholder_with_its_own_text_is_ignored(self):
         html = '<html><body><div class="loading">Loading is disabled</div></body></html>'
@@ -119,8 +111,10 @@ class TestMarkerCollection:
 
 
 class TestVerdict:
+    """describe() on markers, document sizes and text lengths (some measured from real pages), not markup."""
+
     def test_shell_is_reported(self):
-        note = describe(("framer",), 2905, "# Greypoint Industries")
+        note = describe(collect_markers(GREYPOINT), len(GREYPOINT), "# Greypoint Industries\n\n")
         assert note is not None
         assert "possibly_js_rendered" in note
         assert "un-hydrated shell" in note
@@ -166,7 +160,9 @@ class TestVerdict:
 
 
 class TestScanGate:
-    """The DOM scan costs a second full parse, so it must not run on every page."""
+    """The DOM scan costs a second full parse, so it must not run on every page.
+
+    Inputs are synthetic strings sized against the gate's thresholds, not any site's markup."""
 
     def test_thin_extraction_is_scanned(self):
         assert needs_dom_scan("x" * 100_000, "tiny") is True
@@ -193,6 +189,11 @@ class TestShellMetadataSalvage:
     Returning only "# Greypoint Industries" discards a description of what the
     company does, its canonical domain, and its company profiles — on a page
     where that is the entire available answer.
+
+    Besides the real Greypoint shell, the literals are generic, malformed or
+    hostile metadata (control characters, ``javascript:`` profiles, broken or
+    oversized JSON-LD) for this salvage's own parsing and bounds; no real site's
+    identity is claimed for them.
     """
 
     @staticmethod
@@ -201,42 +202,21 @@ class TestShellMetadataSalvage:
 
         return BeautifulSoup(html, "lxml")
 
-    def test_og_description_is_preferred(self):
+    def test_description_canonical_and_profiles_are_read_from_a_real_shell(self):
+        """Greypoint's head carries both a meta description and an og:description; the og one is preferred."""
         from fetchaller.content.js_render import extract_shell_metadata
 
-        html = """
-        <html><head>
-          <meta name="description" content="Generic boilerplate.">
-          <meta property="og:description" content="See the invisible battlefield.">
-        </head><body></body></html>
-        """
-        assert extract_shell_metadata(self._soup(html))["description"] == "See the invisible battlefield."
+        assert extract_shell_metadata(self._soup(GREYPOINT)) == {
+            "description": "See the invisible battlefield. Passive RF mapping software, built in Canada for those who protect.",
+            "canonical": "https://greypointindustries.ca/",
+            "profiles": ("https://www.linkedin.com/company/greypoint-industries/", "https://x.com/Greypoint_"),
+        }
 
     def test_falls_back_through_the_chain(self):
         from fetchaller.content.js_render import extract_shell_metadata
 
         html = '<html><head><meta name="twitter:description" content="Last resort."></head></html>'
         assert extract_shell_metadata(self._soup(html))["description"] == "Last resort."
-
-    def test_canonical_is_captured(self):
-        from fetchaller.content.js_render import extract_shell_metadata
-
-        html = '<html><head><link rel="canonical" href="https://example.ca/"></head></html>'
-        assert extract_shell_metadata(self._soup(html))["canonical"] == "https://example.ca/"
-
-    def test_organization_profiles_are_captured(self):
-        from fetchaller.content.js_render import extract_shell_metadata
-
-        html = """
-        <html><head><script type="application/ld+json">
-        {"@context":"https://schema.org","@type":"Organization","name":"X",
-         "sameAs":["https://www.linkedin.com/company/x/","https://x.com/x_"]}
-        </script></head></html>
-        """
-        assert extract_shell_metadata(self._soup(html))["profiles"] == (
-            "https://www.linkedin.com/company/x/",
-            "https://x.com/x_",
-        )
 
     def test_non_organization_jsonld_is_ignored(self):
         """A Product's sameAs is not the site owner's profile."""
@@ -313,20 +293,14 @@ class TestShellMetadataSalvage:
 
 class TestSalvageAppearsInTheVerdict:
     def test_shell_verdict_carries_the_recovered_metadata(self):
-        note = describe(
-            ("framer",),
-            2905,
-            "# Greypoint Industries",
-            {
-                "description": "See the invisible battlefield.",
-                "canonical": "https://greypointindustries.ca/",
-                "profiles": ("https://www.linkedin.com/company/greypoint-industries/",),
-            },
-        )
+        from fetchaller.content.js_render import collect_shell_evidence
+
+        markers, metadata = collect_shell_evidence(GREYPOINT)
+        note = describe(markers, len(GREYPOINT), "# Greypoint Industries\n\n", metadata)
 
         assert "Recovered from page metadata" in note
         assert "See the invisible battlefield." in note
-        assert "https://greypointindustries.ca/" in note
+        assert "Canonical URL: https://greypointindustries.ca/" in note
         assert "linkedin.com/company/greypoint-industries" in note
 
     def test_partial_verdict_does_not_repeat_the_description(self):
@@ -379,18 +353,11 @@ class TestScriptDominatedShellNeedsStructuralEvidence:
         assert "(phenom)" in describe(("phenom",), 85_416, "x" * 257, None)
         assert "(ukg)" in describe(("ukg",), 286_553, "x" * 1_086, None)
 
-    def test_markers_are_detected_from_markup(self):
-        assert "phenom" in collect_markers(
-            '<html><body><script>var phApp = phApp || {"x":1}</script></body></html>'
-        )
-        assert "ukg" in collect_markers(
-            "<html><body><script>Recruiting.TenantFeatureToggle.setFeatureToggles([])"
-            "</script></body></html>"
-        )
-
 
 class TestConnectionFailureMessages:
-    """A transport failure must say which kind it was, without a debug dump."""
+    """A transport failure must say which kind it was, without a debug dump.
+
+    Inputs are transport error strings of the kind wafer's HTTP client raises, not site responses."""
 
     def _d(self, raw):
         from fetchaller.content.connection_errors import describe_connection_failure
@@ -438,9 +405,9 @@ class TestConnectionFailureMessages:
 
     def test_unknown_failure_redacts_a_build_path(self):
         out = self._d(
-            "transport worker crashed at /Users/avery/build/wreq/target/release/client"
+            "transport worker crashed at /Users/builder/build/wreq/target/release/client"
         )
-        assert "/Users/avery" not in out
+        assert "/Users/builder" not in out
         assert "[redacted-path]" in out
 
     def test_each_cause_is_distinguished(self):

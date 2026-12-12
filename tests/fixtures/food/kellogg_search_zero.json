@@ -1,0 +1,13 @@
+{
+ "meta": {
+  "uuid": "01a251e4-ca2f-0e2e-5219-34f893663699",
+  "errors": []
+ },
+ "response": {
+  "businessId": 4189273,
+  "queryId": "01a251e4-ca3d-2a6b-043e-20f4665b5c6a",
+  "resultsCount": 0,
+  "results": [],
+  "source": "KNOWLEDGE_MANAGER"
+ }
+}

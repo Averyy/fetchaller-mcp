@@ -415,11 +415,16 @@ def parse_listing_response(data: dict) -> dict | None:
         price_amount = price_info.get("amount", "") if price_info else ""
         price_currency = price_info.get("currency", "") if price_info else ""
 
-        # Strikethrough price
+        # Strikethrough price. The detail query names it
+        # formattedAmountWithoutDecimals ({"formattedAmountWithoutDecimals":
+        # "CA$275"} on 2026-12-10), unlike listing_price.
         strikethrough = target.get("strikethrough_price")
         original_price = ""
         if strikethrough:
-            original_price = strikethrough.get("formatted_amount_zeros_stripped", "")
+            original_price = (
+                strikethrough.get("formatted_amount_zeros_stripped", "")
+                or strikethrough.get("formattedAmountWithoutDecimals", "")
+            )
 
         # Description
         desc_obj = target.get("redacted_description", {})

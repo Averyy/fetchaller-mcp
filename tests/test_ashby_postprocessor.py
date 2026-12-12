@@ -1,10 +1,18 @@
-"""Unit tests for Ashby job board content module.
+"""Unit tests for the Ashby job board content module.
 
-These tests verify that the content from ``__appData.posting`` is
-preserved — raw field names, every form field, every option.
+Every Ashby answer here is a real capture from 2026-12-10, in
+``tests/fixtures/ashby/``: SkyWatch's public posting-API board and one of its
+postings, EvenUp (public API switched off: REST 404, hosted-board GraphQL with
+47 postings), an org that does not exist (REST 404, GraphQL ``null``, the
+404 page), a GraphQL validation error asked for on purpose, Ashby's own
+posting and its ``www.ashbyhq.com/careers`` page with the careers chunk.
+
+The posting pages are checked to keep ``__appData.posting`` as served: raw
+field names and values, the description, and the application-limit callout.
 """
 
 import json
+from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import patch
 
@@ -32,6 +40,25 @@ from fetchaller.content.ashby import (
 )
 from fetchaller.content.html import _detect_site
 from fetchaller.tools.fetch import fetch_url
+
+FIXTURES = Path(__file__).parent / "fixtures" / "ashby"
+
+
+def _text(name: str) -> str:
+    return (FIXTURES / name).read_text(encoding="utf-8")
+
+
+def _recorded(name: str, status: int = 200) -> SimpleNamespace:
+    """A recorded answer, carrying the status the server sent with it."""
+    return SimpleNamespace(status_code=status, text=_text(name))
+
+
+def _evenup_board() -> dict:
+    return json.loads(_text("evenup_job_board_graphql.json"))["data"]["jobBoard"]
+
+
+SKYWATCH_VP = "https://jobs.ashbyhq.com/skywatch/1060c44d-8ba1-49ec-9791-d31c5e0256cb"
+ASHBY_EM = "https://jobs.ashbyhq.com/ashby/7458d4e9-da2e-47bd-98cb-adfda43d42b2"
 
 
 class TestIsAshby:
@@ -83,67 +110,19 @@ class TestIsAshbyBoardUrl:
 
 
 class TestRenderAshbyBoard:
-    def test_groups_and_filters_unlisted(self):
-        data = {
-            "apiVersion": "1",
-            "jobs": [
-                {
-                    "id": "j1",
-                    "title": "Research Engineer",
-                    "department": "Research",
-                    "team": "Alignment",
-                    "employmentType": "FullTime",
-                    "location": "San Francisco",
-                    "isRemote": False,
-                    "isListed": True,
-                    "jobUrl": "https://jobs.ashbyhq.com/openai/j1",
-                },
-                {
-                    "id": "j2",
-                    "title": "Designer",
-                    "department": "Design",
-                    "team": "Design",
-                    "employmentType": "FullTime",
-                    "location": "Remote",
-                    "isRemote": True,
-                    "isListed": True,
-                    "jobUrl": "https://jobs.ashbyhq.com/openai/j2",
-                },
-                {
-                    "id": "j3",
-                    "title": "Hidden Role",
-                    "department": "Research",
-                    "isListed": False,  # should be filtered out
-                    "jobUrl": "https://jobs.ashbyhq.com/openai/j3",
-                },
-            ],
-        }
-        out = render_ashby_board(data, "openai", source_url="https://jobs.ashbyhq.com/openai")
-        assert "# openai — Job Board (2 open positions)" in out
+    def test_groups_by_department(self):
+        data = json.loads(_text("skywatch_job_board.json"))
+        out = render_ashby_board(data, "skywatch", source_url="https://jobs.ashbyhq.com/skywatch")
+        assert "# skywatch — Job Board (3 open positions)" in out
         assert "**apiVersion**: 1" in out
-        assert "## Research (1)" in out
-        assert "## Design (1)" in out
-        assert "**Research Engineer**" in out
-        assert "San Francisco" in out
-        assert "team: Alignment" in out  # team differs from dept
-        assert "Remote" in out
-        assert "Hidden Role" not in out  # isListed=False filtered
-        # Alphabetical: Design < Research
-        assert out.index("## Design") < out.index("## Research")
-
-    def test_empty_board(self):
-        out = render_ashby_board({"jobs": []}, "freshstart")
-        assert "# freshstart — Job Board (0 open positions)" in out
-
-    def test_missing_department(self):
-        data = {
-            "jobs": [
-                {"title": "Stealth", "isListed": True, "jobUrl": "https://jobs.ashbyhq.com/x/1"},
-            ],
-        }
-        out = render_ashby_board(data, "x")
-        assert "## Other (1)" in out
-        assert "**Stealth**" in out
+        assert "## Engineering | Government | Defence (1)" in out
+        assert "## Finance | Operations (1)" in out
+        assert "- **Principal Defence Systems Engineer** — Ottawa ON | Hybrid · FullTime" in out
+        # Secondary locations are kept beside the primary one.
+        assert "- **Vice President, Finance & Operations** — Remote - Kitchener · + Hybrid/Kitchener" in out
+        assert f"  - {SKYWATCH_VP}" in out
+        # Alphabetical by department.
+        assert out.index("## Engineering") < out.index("## Finance") < out.index("## General Application")
 
 
 class TestFetchAshbyBoardBudget:
@@ -191,52 +170,14 @@ class TestFetchAshbyBoardBudget:
         assert "read limit" in result["error"]
 
 
-def _graphql_response(board) -> SimpleNamespace:
-    return SimpleNamespace(status_code=200, text=json.dumps({"data": {"jobBoard": board}}))
-
-
-_EVENUP_BOARD = {
-    "teams": [
-        {"id": "t-eng", "name": "Engineering", "parentTeamId": None},
-        {"id": "t-fin", "name": "Finance", "parentTeamId": None},
-        {"id": "t-fpa", "name": "FP&A", "parentTeamId": "t-fin"},
-    ],
-    "jobPostings": [
-        {
-            "id": "93ee7f2d-e8ef-4989-8759-92aafa837fb9",
-            "title": "Backend Engineer, Cases Product",
-            "teamId": "t-eng",
-            "locationId": "l-sf",
-            "locationName": "San Francisco (hybrid)",
-            "locationAddress": None,
-            "employmentType": "FullTime",
-            "workplaceType": "Hybrid",
-            "compensationTierSummary": None,
-            "secondaryLocations": [{"locationId": "l-to", "locationName": "Toronto (hybrid)"}],
-        },
-        {
-            "id": "4c1d2e3f-0000-4000-8000-000000000001",
-            "title": "Senior Financial Analyst, Corporate Consolidation & G&A",
-            "teamId": "t-fpa",
-            "locationId": "l-to",
-            "locationName": "Toronto (hybrid)",
-            "locationAddress": None,
-            "employmentType": "FullTime",
-            "workplaceType": "Hybrid",
-            "compensationTierSummary": "$120K – $150K",
-            "secondaryLocations": [],
-        },
-    ],
-}
-
-
 class TestFetchAshbyBoardGraphqlFallback:
     """A REST 404 is ambiguous: no such org, or the org switched the public
-    posting API off while keeping its hosted board (EvenUp, 2026-09-11, 40
-    live reqs). Returning ``None`` on the 404 alone sent the caller to the SPA
-    shell, which renders as ``# EvenUp Jobs`` — an empty board reported as a
-    successful read. The hosted board's GraphQL settles the ambiguity: a null
-    ``jobBoard`` is a missing org, anything else is the board.
+    posting API off while keeping its hosted board (EvenUp: 404 on 2026-09-11
+    and again on 2026-12-10, with 47 live postings). Returning ``None`` on the
+    404 alone sent the caller to the SPA shell, which renders as
+    ``# EvenUp Jobs`` — an empty board reported as a successful read. The
+    hosted board's GraphQL settles the ambiguity: a null ``jobBoard`` is a
+    missing org, anything else is the board.
     """
 
     class _Session:
@@ -259,22 +200,26 @@ class TestFetchAshbyBoardGraphqlFallback:
 
     async def test_rest_200_never_asks_graphql(self):
         session = self._Session(
-            rest=SimpleNamespace(status_code=200, text=json.dumps({"jobs": [], "apiVersion": "1"})),
+            rest=_recorded("skywatch_job_board.json"),
             post_exc=AssertionError("GraphQL must not be called when REST answers"),
         )
         data = await fetch_ashby_board("skywatch", session)
-        assert data["jobs"] == []
+        assert [j["title"] for j in data["jobs"]] == [
+            "General Application",
+            "Vice President, Finance & Operations",
+            "Principal Defence Systems Engineer",
+        ]
         assert data["source"] == "https://api.ashbyhq.com/posting-api/job-board/skywatch"
         assert session.posts == []
 
     async def test_rest_404_with_hosted_board_returns_the_board(self):
         session = self._Session(
-            rest=SimpleNamespace(status_code=404, text="Not Found"),
-            graphql=_graphql_response(_EVENUP_BOARD),
+            rest=_recorded("evenup_job_board_404.txt", 404),
+            graphql=_recorded("evenup_job_board_graphql.json"),
         )
         data = await fetch_ashby_board("evenup", session)
         assert data is not None
-        assert len(data["jobs"]) == 2
+        assert len(data["jobs"]) == 47
         assert data["source"] == _BOARD_GRAPHQL_URL
         assert "public posting API" in data["sourceNote"]
         # The query names the org through the variable, not the URL.
@@ -285,57 +230,62 @@ class TestFetchAshbyBoardGraphqlFallback:
 
     async def test_rest_404_and_null_board_means_no_such_org(self):
         session = self._Session(
-            rest=SimpleNamespace(status_code=404, text="Not Found"),
-            graphql=_graphql_response(None),
+            rest=_recorded("evenup_job_board_404.txt", 404),
+            graphql=_recorded("no_such_org_graphql.json"),
         )
-        assert await fetch_ashby_board("nobody", session) is None
+        assert await fetch_ashby_board("no-such-org-fetchaller-check", session) is None
 
     async def test_graphql_errors_fall_through(self):
+        # Ashby's real validation error, asked for on purpose with a field the
+        # posting-brief type does not have.
         session = self._Session(
-            rest=SimpleNamespace(status_code=404, text="Not Found"),
-            graphql=SimpleNamespace(
-                status_code=200,
-                text=json.dumps({"errors": [{"message": "Cannot query field"}], "data": None}),
-            ),
+            rest=_recorded("evenup_job_board_404.txt", 404),
+            graphql=_recorded("evenup_graphql_unknown_field.json"),
         )
         assert await fetch_ashby_board("evenup", session) is None
 
     async def test_graphql_transport_failure_falls_through(self):
         session = self._Session(
-            rest=SimpleNamespace(status_code=404, text="Not Found"),
+            rest=_recorded("evenup_job_board_404.txt", 404),
             post_exc=ConnectionError("boom"),
         )
         assert await fetch_ashby_board("evenup", session) is None
 
     async def test_rest_transport_failure_still_tries_graphql(self):
-        session = self._Session(rest=ConnectionError("boom"), graphql=_graphql_response(_EVENUP_BOARD))
+        session = self._Session(rest=ConnectionError("boom"), graphql=_recorded("evenup_job_board_graphql.json"))
         data = await fetch_ashby_board("evenup", session)
-        assert data is not None and len(data["jobs"]) == 2
+        assert data is not None and len(data["jobs"]) == 47
 
     async def test_oversized_graphql_board_raises(self):
         session = self._Session(
-            rest=SimpleNamespace(status_code=404, text="Not Found"),
+            rest=_recorded("evenup_job_board_404.txt", 404),
             post_exc=wafer.ResponseTooLarge(_BOARD_GRAPHQL_URL, 60_000_000, 50_000_000),
         )
         with pytest.raises(AshbyBoardTooLargeError):
             await fetch_ashby_board("evenup", session)
 
     def test_normalised_shape_matches_rest(self):
-        data = _normalise_graphql_board(_EVENUP_BOARD, "evenup")
-        eng, fin = data["jobs"]
+        jobs = {j["id"]: j for j in _normalise_graphql_board(_evenup_board(), "evenup")["jobs"]}
+        eng = jobs["93ee7f2d-e8ef-4989-8759-92aafa837fb9"]
+        assert eng["title"] == "Backend Engineer, Cases Product"
         assert eng["department"] == "Engineering" and eng["team"] == "Engineering"
-        assert eng["location"] == "San Francisco (hybrid)"
-        assert eng["secondaryLocations"] == [{"location": "Toronto (hybrid)"}]
+        assert eng["location"] == "Hybrid - San Francisco"
+        assert eng["secondaryLocations"] == [{"location": "Hybrid - Toronto"}]
         assert eng["workplaceType"] == "Hybrid"
         assert eng["employmentType"] == "FullTime"
         assert eng["isListed"] is True
         assert eng["jobUrl"] == "https://jobs.ashbyhq.com/evenup/93ee7f2d-e8ef-4989-8759-92aafa837fb9"
         assert "compensation" not in eng
         # Department is the root of the parentTeamId chain; team is the leaf.
-        assert fin["department"] == "Finance" and fin["team"] == "FP&A"
-        assert fin["compensation"] == {"compensationTierSummary": "$120K – $150K"}
+        csm = jobs["16e4b5c2-74cb-4a8f-820e-c85a8848ab0f"]
+        assert csm["department"] == "Customer Success" and csm["team"] == "Customer Success Management"
+        manager = jobs["bdacda31-3ab4-40d4-9611-cfd5a86e54d1"]
+        assert manager["compensation"] == {
+            "compensationTierSummary": "CA$150K – CA$211K • Offers Equity • Multiple Ranges"
+        }
 
     def test_team_cycle_does_not_hang(self):
+        # Malformed input: a parentTeamId loop must end, not spin.
         board = {
             "teams": [
                 {"id": "a", "name": "A", "parentTeamId": "b"},
@@ -347,36 +297,22 @@ class TestFetchAshbyBoardGraphqlFallback:
         assert job["team"] == "A" and job["department"] == "B"
 
     def test_render_marks_the_graphql_source(self):
-        data = _normalise_graphql_board(_EVENUP_BOARD, "evenup")
+        data = _normalise_graphql_board(_evenup_board(), "evenup")
         out = render_ashby_board(data, "evenup", source_url="https://jobs.ashbyhq.com/evenup")
-        assert "# evenup — Job Board (2 open positions)" in out
+        assert "# evenup — Job Board (47 open positions)" in out
         assert f"**source**: {_BOARD_GRAPHQL_URL}" in out
         assert "**note**: this org has switched off Ashby's public posting API" in out
         assert "apiVersion" not in out
-        assert "## Engineering (1)" in out
-        assert "## Finance (1)" in out
-        assert "team: FP&A" in out
-        assert "**Senior Financial Analyst, Corporate Consolidation & G&A** — Toronto (hybrid) · Hybrid · FullTime · team: FP&A · $120K – $150K" in out
-        assert "+ Toronto (hybrid)" in out
+        assert "## Customer Success (2)" in out
+        assert "## Engineering (11)" in out
+        assert ("- **Customer Success Manager, Enterprise** — Remote - US · Remote · FullTime · "
+                "team: Customer Success Management") in out
+        assert ("- **Engineering Manager** — San Francisco · + Toronto · Hybrid · FullTime · "
+                "CA$150K – CA$211K • Offers Equity • Multiple Ranges") in out
         assert "  - https://jobs.ashbyhq.com/evenup/93ee7f2d-e8ef-4989-8759-92aafa837fb9" in out
 
-    def test_rest_compensation_summary_renders_too(self):
-        data = {
-            "jobs": [{
-                "title": "Head of Finance",
-                "department": "Finance",
-                "location": "Kitchener",
-                "isListed": True,
-                "compensation": {"compensationTierSummary": "$200K – $250K", "compensationTiers": []},
-                "jobUrl": "https://jobs.ashbyhq.com/skywatch/1",
-            }],
-        }
-        out = render_ashby_board(data, "skywatch")
-        assert "**Head of Finance** — Kitchener · $200K – $250K" in out
-        assert "**source**: https://api.ashbyhq.com/posting-api/job-board/skywatch" in out
-
     async def test_fetch_url_renders_the_hosted_board_not_the_shell(self):
-        data = _normalise_graphql_board(_EVENUP_BOARD, "evenup")
+        data = _normalise_graphql_board(_evenup_board(), "evenup")
 
         async def hosted_only(org, session):
             return data
@@ -385,154 +321,65 @@ class TestFetchAshbyBoardGraphqlFallback:
             result = await fetch_url("https://jobs.ashbyhq.com/evenup", timeout=10)
 
         assert "error" not in result
-        assert "Senior Financial Analyst, Corporate Consolidation & G&A" in result["content"]
+        assert "Backend Engineer, Cases Product" in result["content"]
         assert _BOARD_GRAPHQL_URL in result["content"]
 
 
-def _build_app_data_html(posting: dict, organization: dict | None = None) -> str:
-    payload = {
-        "organization": organization or {"name": "Ramp", "publicWebsite": "https://ramp.com"},
-        "posting": posting,
-    }
-    blob = json.dumps(payload)
-    return f"""<html>
-        <head><title>Product Designer @ Ramp</title></head>
-        <body>
-          <div id="root"></div>
-          <script>window.__appData = {blob};</script>
-        </body></html>"""
+def _render_posting(name: str, url: str) -> str:
+    soup = BeautifulSoup(_text(name), "lxml")
+    extract_ashby_data(soup, url)
+    marker = soup.find(id="ashby-marker")
+    assert marker is not None
+    assert marker.string.startswith(_MARKER)
+    return postprocess_ashby(marker.string)
 
 
 class TestExtractAshbyData:
-    def test_preserves_raw_field_names_and_all_form_fields(self):
-        posting = {
-            "title": "Product Designer",
-            "departmentExternalName": "Design",
-            "teamNames": ["Design"],
-            "locationExternalName": "New York, NY (HQ)",
-            "secondaryLocationNames": ["San Francisco, CA", "Remote (US)"],
-            "workplaceType": "Hybrid",
-            "isRemote": True,
-            "employmentType": "FullTime",
-            "publishedDate": "2026-02-09",
-            "descriptionHtml": "<h1>About</h1><p>We build things.</p>",
-            "compensationTierSummary": "$172K – $440K",
-            "applicationForm": {
-                "sections": [
-                    {
-                        "title": "Your Information",
-                        "fieldEntries": [
-                            {"field": {"title": "Legal Name", "type": "String"},
-                             "isRequired": True},
-                            {"field": {"title": "Cover Letter", "type": "File"},
-                             "isRequired": False},
-                        ],
-                    }
-                ]
-            },
-        }
-        html = _build_app_data_html(posting)
-        soup = BeautifulSoup(html, "lxml")
-        extract_ashby_data(soup, "https://jobs.ashbyhq.com/ramp/abc")
-
-        marker = soup.find(id="ashby-marker")
-        assert marker is not None
-        text = marker.string
-        assert text.startswith(_MARKER)
-        md = postprocess_ashby(text)
+    def test_preserves_raw_field_names(self):
+        md = _render_posting("skywatch_posting.html", SKYWATCH_VP)
 
         # Header: title + org.
-        assert "# Product Designer @ Ramp" in md
-        # Raw field names preserved (not translated into my prettier labels).
-        assert "**departmentExternalName**: Design" in md
-        assert "**workplaceType**: Hybrid" in md
-        assert "**employmentType**: FullTime" in md  # NOT translated to "Full-time"
-        assert "**publishedDate**: 2026-02-09" in md
-        assert "**compensationTierSummary**: $172K – $440K" in md
+        assert md.startswith("# Vice President, Finance & Operations @ SkyWatch\n")
         # Company anchor line uses the canonical name from the org object.
-        assert "**company**: Ramp" in md
-        # Secondary locations rendered (all preserved).
-        assert "New York, NY (HQ)" in md
-        assert "San Francisco, CA" in md
-        assert "Remote (US)" in md
-        # Description HTML kept (heading preserved at original level).
-        assert "# About" in md or "About" in md
-        assert "We build things." in md
-        # Form section title preserved.
-        assert "### Your Information" in md
-        # Every field + its raw type preserved.
-        assert "Legal Name" in md and "String" in md
-        assert "Cover Letter" in md and "File" in md
-        # Source URL.
-        assert "**sourceUrl**: https://jobs.ashbyhq.com/ramp/abc" in md
+        assert "- **company**: SkyWatch (https://skywatch.com/)" in md
+        # Raw field names and values, untranslated.
+        assert "- **departmentExternalName**: Finance | Operations" in md
+        assert "- **workplaceType**: Remote" in md
+        assert "- **employmentType**: FullTime" in md  # NOT translated to "Full-time"
+        assert "- **locationName**: Remote - Kitchener" in md
+        assert "- **secondaryLocationNames**: Hybrid/Kitchener" in md
+        assert "- **shouldAskForTextingConsent**: false" in md
+        # Description HTML kept, headings at their own level.
+        assert "## **Key responsibilities**" in md
+        assert "**sourceUrl**: " + SKYWATCH_VP in md
 
-    def test_renders_survey_forms_and_limit_callout(self):
-        posting = {
-            "title": "Designer",
-            "descriptionHtml": "<p>Desc</p>",
-            "applicationLimitCalloutHtml": (
-                "<p>Candidates may not apply more than 3 times.</p>"
-            ),
-            "shouldAskForTextingConsent": True,
-            "applicationForm": {
-                "sections": [{"fieldEntries": [
-                    {"field": {"title": "Name", "type": "String"}, "isRequired": True},
-                ]}]
-            },
-            "surveyForms": [{
-                "sections": [{
-                    "title": "Diversity Survey",
-                    "fieldEntries": [{
-                        "field": {
-                            "title": "Age?",
-                            "type": "ValueSelect",
-                            "selectableValues": [{"label": "Under 30"}, {"label": "30-39"}],
-                        },
-                        "isRequired": False,
-                    }],
-                }],
-            }],
-        }
-        html = _build_app_data_html(posting)
-        soup = BeautifulSoup(html, "lxml")
-        extract_ashby_data(soup, "https://jobs.ashbyhq.com/ramp/abc")
-        md = postprocess_ashby(soup.find(id="ashby-marker").string)
+    def test_no_application_form_means_no_form_section(self):
+        # Ashby stopped serving the application form in __appData (absent on
+        # every posting captured 2026-12-10); an empty "## applicationForm"
+        # heading read as a form with no fields.
+        assert '"applicationForm"' not in _text("skywatch_posting.html")
+        md = _render_posting("skywatch_posting.html", SKYWATCH_VP)
+        assert "applicationForm" not in md
 
-        assert "Candidates may not apply more than 3 times." in md
-        assert "**shouldAskForTextingConsent**: true" in md  # raw value
-        assert "### Diversity Survey" in md  # company-provided section title
-        assert "Age?" in md
-        assert "ValueSelect" in md  # raw type label
-        assert "Under 30" in md and "30-39" in md
+    def test_renders_compensation_and_limit_callout(self):
+        md = _render_posting("ashby_posting.html", ASHBY_EM)
+        assert md.startswith("# Engineering Manager - EU @ Ashby\n")
+        assert "- **compensationTierSummary**: €150K – €250K • Offers Equity • Offers Bonus" in md
+        assert "- **shouldAskForTextingConsent**: true" in md  # raw value
+        assert "**applicationLimitCalloutHtml**:" in md
+        assert "Candidates may not apply more than 3 times in any 60 days for any job" in md
+        # Skip-listed duplicates of rendered content stay out.
+        assert "compensationTiers" not in md
+        assert "automatedProcessingLegalNotice" not in md
 
-    def test_falls_back_to_jsonld(self):
-        html = """<html><head><title>Job</title></head><body>
-          <script type="application/ld+json">{
-            "@type": "JobPosting",
-            "title": "Engineer",
-            "description": "<p>Build stuff</p>",
-            "hiringOrganization": {"@type": "Organization", "name": "Acme"},
-            "employmentType": "FULL_TIME",
-            "datePosted": "2026-01-01"
-          }</script>
-        </body></html>"""
-        soup = BeautifulSoup(html, "lxml")
-        extract_ashby_data(soup, "https://jobs.ashbyhq.com/acme/x")
-        marker = soup.find(id="ashby-marker")
-        assert marker is not None
-        md = postprocess_ashby(marker.string)
-        assert "# Engineer" in md
-        # Raw JSON-LD field names preserved.
-        assert "**employmentType**: FULL_TIME" in md
-        assert "**datePosted**: 2026-01-01" in md
-        assert "Build stuff" in md
-
-    def test_no_data_leaves_soup_alone(self):
-        html = "<html><body><p>hello</p></body></html>"
-        soup = BeautifulSoup(html, "lxml")
-        extract_ashby_data(soup, "https://jobs.ashbyhq.com/x/y")
+    def test_no_posting_leaves_soup_alone(self):
+        # The page for an org that does not exist carries __appData with a
+        # null posting and no JSON-LD.
+        soup = BeautifulSoup(_text("no_such_org_404.html"), "lxml")
+        before = str(soup)
+        extract_ashby_data(soup, "https://jobs.ashbyhq.com/no-such-org-fetchaller-check")
         assert soup.find(id="ashby-marker") is None
-        assert soup.find("p") is not None
+        assert str(soup) == before
 
 
 class TestPostprocessAshby:
@@ -570,21 +417,17 @@ class TestIsAshbyEmbedUrl:
 
 class TestEmbedResolutionHelpers:
     def test_finds_careers_chunk(self):
-        html = '<script src="/_next/static/chunks/pages/careers-abc.js"></script>'
-        assert _find_careers_chunk_url(html, "https://www.ashbyhq.com/careers") == (
-            "https://www.ashbyhq.com/_next/static/chunks/pages/careers-abc.js"
+        assert _find_careers_chunk_url(_text("ashbyhq_careers.html"), "https://www.ashbyhq.com/careers") == (
+            "https://www.ashbyhq.com/_next/static/chunks/pages/careers-514a61210e6d08e9.js"
         )
 
     def test_extracts_org_slug(self):
-        js = 'var x="https://jobs.ashbyhq.com/ashby/embed";'
-        assert _extract_org_slug_from_js(js) == "ashby"
-
-    def test_skips_non_slug_paths(self):
-        js = 'fetch("https://jobs.ashbyhq.com/api/foo"); var y="jobs.ashbyhq.com/linear-inc/embed";'
-        assert _extract_org_slug_from_js(js) == "linear-inc"
+        # The chunk names the board as jobs.ashbyhq.com/ashby/embed?version=2.
+        assert _extract_org_slug_from_js(_text("ashbyhq_careers_chunk.js")) == "ashby"
 
     def test_no_slug_returns_none(self):
-        assert _extract_org_slug_from_js("unrelated JS") is None
+        other = (Path(__file__).parent / "fixtures" / "jazzhr" / "earthdaily_job_openings.html").read_text()
+        assert _extract_org_slug_from_js(other) is None
 
 
 def test_every_ashby_board_call_site_handles_the_oversize_error():

@@ -1,0 +1,214 @@
+{
+ "count": 100,
+ "total": 245,
+ "items": [
+  {
+   "available": true,
+   "brand": "Western Family",
+   "description": "100% whole wheat. Fat free, Low in sodium, no preservatives.",
+   "name": "Western Family - Cereal, Puffed Wheat",
+   "pointsBasedPromotions": [],
+   "price": "$5.99",
+   "pricePerUnit": "$1.50/100g",
+   "priceSource": "promotion",
+   "productId": "00062639250560",
+   "promotions": [
+    {
+     "id": "1587702057",
+     "name": "$5.99 Each When You Buy 2 or More",
+     "description": "$5.99 Each When You Buy 2 or More",
+     "additionalInformation": null,
+     "startDate": "12/3/2026",
+     "startDateUtc": "2026-12-03T07:00:00Z",
+     "endDate": "12/9/2026",
+     "endDateUtc": "2026-12-10T06:59:59Z",
+     "limit": 0,
+     "threshold": 1,
+     "minimumQuantity": 2,
+     "pointsBased": false,
+     "imageUrl": null,
+     "limitPerSku": null,
+     "externalOffers": false,
+     "promotionType": "ProductPromotion",
+     "loyaltyBased": true,
+     "isMoneyOff": true
+    }
+   ],
+   "sellBy": "Each",
+   "sku": "00062639250560",
+   "tprPrice": [],
+   "unitOfPrice": {
+    "abbreviation": "",
+    "type": "each",
+    "label": "Each",
+    "size": 1.0
+   },
+   "unitOfSize": {
+    "abbreviation": "g",
+    "type": "gram",
+    "label": "Gram",
+    "size": 400.0
+   },
+   "wasPrice": "$7.39",
+   "wasUnitPrice": "$1.85/100g",
+   "wholePrice": 7.39
+  },
+  {
+   "available": true,
+   "brand": "Buckwheat",
+   "description": "One Scoop Equals to Average of .185 Kg.",
+   "name": "Buckwheat - Organic Groats, Bulk",
+   "pointsBasedPromotions": [],
+   "price": "$0.99/100g",
+   "pricePerUnit": "$0.99/100g",
+   "priceSource": "regular",
+   "productId": "503",
+   "promotions": [],
+   "sellBy": "Unit",
+   "sku": "503",
+   "tprPrice": [],
+   "unitOfPrice": {
+    "abbreviation": "g",
+    "type": "gram",
+    "label": "Gram",
+    "size": 100.0
+   },
+   "unitOfSize": {
+    "abbreviation": "g",
+    "type": "gram",
+    "label": "Gram",
+    "size": 100.0
+   },
+   "wholePrice": 0.99
+  },
+  {
+   "available": true,
+   "brand": "Wonder",
+   "description": "Canadian Baked & Owned, our delicious, soft, Wonder White Texas Toast Bread never contains artificial flavours or colours. With every loaf containing 10 essential nutrients you can feel good about serving Wonder to your entire family.",
+   "name": "Wonder - Texas Toast White Bread",
+   "pointsBasedPromotions": [],
+   "price": "$2.49",
+   "pricePerUnit": "$0.44/100g",
+   "priceSource": "promotion",
+   "productId": "00063400020405",
+   "promotions": [
+    {
+     "id": "349569852999",
+     "name": "Hot Deals",
+     "description": "Hot Deals",
+     "additionalInformation": null,
+     "startDate": "12/3/2026",
+     "startDateUtc": "2026-12-03T07:00:00Z",
+     "endDate": "12/9/2026",
+     "endDateUtc": "2026-12-10T06:59:59Z",
+     "limit": 0,
+     "threshold": null,
+     "minimumQuantity": null,
+     "pointsBased": false,
+     "imageUrl": null,
+     "limitPerSku": null,
+     "externalOffers": false,
+     "promotionType": "ProductPromotion",
+     "loyaltyBased": true,
+     "isMoneyOff": true
+    },
+    {
+     "id": "1577401396",
+     "name": "$2.49 Each When You Buy 3 or More",
+     "description": "$2.49 Each When You Buy 3 or More",
+     "additionalInformation": null,
+     "startDate": "12/3/2026",
+     "startDateUtc": "2026-12-03T07:00:00Z",
+     "endDate": "12/9/2026",
+     "endDateUtc": "2026-12-10T06:59:59Z",
+     "limit": 0,
+     "threshold": 2,
+     "minimumQuantity": 3,
+     "pointsBased": false,
+     "imageUrl": null,
+     "limitPerSku": null,
+     "externalOffers": false,
+     "promotionType": "ProductPromotion",
+     "loyaltyBased": true,
+     "isMoneyOff": true
+    }
+   ],
+   "sellBy": "Each",
+   "sku": "00063400020405",
+   "tprPrice": [
+    {
+     "markdown": 3.49,
+     "label": "",
+     "effectiveFrom": "2026-12-03T07:00:00Z",
+     "effectiveUntil": "2026-12-10T04:59:00Z",
+     "wholePrice": 3.49,
+     "active": true
+    }
+   ],
+   "unitOfPrice": {
+    "abbreviation": "",
+    "type": "each",
+    "label": "Each",
+    "size": 1.0
+   },
+   "unitOfSize": {
+    "abbreviation": "g",
+    "type": "gram",
+    "label": "Gram",
+    "size": 570.0
+   },
+   "wasPrice": "$3.99",
+   "wasUnitPrice": "$0.70/100g",
+   "wholePrice": 3.49
+  },
+  {
+   "available": true,
+   "brand": "Value Priced",
+   "description": "Strawberry Flavoured Ice Wafers",
+   "name": "Value Priced - Strawberry Flavoured Ice Wafers",
+   "pointsBasedPromotions": [
+    {
+     "id": "1513114690.1",
+     "name": "Buy 2 Get 300 Points",
+     "description": "Buy 2 Get 300 Points",
+     "additionalInformation": null,
+     "startDate": "1/29/2026",
+     "startDateUtc": "2026-01-29T08:00:00Z",
+     "endDate": "1/27/2027",
+     "endDateUtc": "2027-01-28T06:59:59Z",
+     "limit": 0,
+     "threshold": null,
+     "minimumQuantity": null,
+     "pointsBased": true,
+     "imageUrl": null,
+     "limitPerSku": null,
+     "externalOffers": false,
+     "promotionType": "TargetPromotion",
+     "loyaltyBased": true,
+     "isMoneyOff": false
+    }
+   ],
+   "price": "$3.19",
+   "pricePerUnit": "$1.41/100g",
+   "priceSource": "regular",
+   "productId": "00062639362447",
+   "promotions": [],
+   "sellBy": "Each",
+   "sku": "00062639362447",
+   "tprPrice": [],
+   "unitOfPrice": {
+    "abbreviation": "",
+    "type": "each",
+    "label": "Each",
+    "size": 1.0
+   },
+   "unitOfSize": {
+    "abbreviation": "g",
+    "type": "gram",
+    "label": "Gram",
+    "size": 227.0
+   },
+   "wholePrice": 3.19
+  }
+ ]
+}

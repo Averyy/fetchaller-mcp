@@ -1,0 +1,10 @@
+{
+ "request": "GET https://www.campbellsoup.ca/wp-json/wp/v2/product?per_page=15&page=1&lang=en&_fields=id,slug,link,title,product-brand,product-dietary-alternative&order=asc&orderby=title&post_parent=0&product-brand=999999",
+ "recorded": "2026-12-10",
+ "status": 200,
+ "headers": {
+  "x-wp-total": "0",
+  "x-wp-totalpages": "0"
+ },
+ "body": "[]"
+}

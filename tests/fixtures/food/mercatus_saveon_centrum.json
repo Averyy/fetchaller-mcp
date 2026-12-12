@@ -1,0 +1,26 @@
+{
+  "ui": {
+    "pdpModal": {
+      "pdpError": false
+    }
+  },
+  "product": {
+    "sku": "00062107084703",
+    "name": "Centrum - Multivitamin for Women",
+    "brand": "Centrum",
+    "ingredients": "",
+    "servingSize": {
+      "description": "",
+      "size": 0,
+      "type": ""
+    },
+    "numberOfServings": 0,
+    "unitOfSize": {
+      "abbreviation": "",
+      "label": "Each",
+      "size": 90,
+      "type": "each"
+    },
+    "nutritionProfiles": {}
+  }
+}

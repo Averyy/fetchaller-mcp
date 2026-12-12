@@ -255,8 +255,8 @@ async def search_linkedin_jobs(
                 }
 
             # LinkedIn's location filter is a radius around the geoId, not a
-            # city match. A St. Catharines search came back 15-for-15 in the
-            # GTA under a flat "15 jobs" heading. The board's filter is an
+            # city match. A search for a smaller Ontario city came back
+            # 15-for-15 in the GTA under a flat "15 jobs" heading. The board's filter is an
             # optimisation; the caller's is the guarantee.
             examined = len(collected)
             location_dropped = 0

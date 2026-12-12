@@ -435,12 +435,13 @@ class TestResolverIsolation:
 
     async def test_resolves_while_default_executor_is_saturated(self):
         import asyncio
-        import time as _time
+        import threading
 
         loop = asyncio.get_running_loop()
-        # Occupy far more slots than the default executor has.
-        hogs = [loop.run_in_executor(None, _time.sleep, 5) for _ in range(64)]
-        await asyncio.sleep(0.2)
+        # Occupy far more slots than the default executor has: every job queued
+        # behind these blocks until the gate opens, so nothing here sleeps.
+        gate = threading.Event()
+        hogs = [loop.run_in_executor(None, gate.wait, 30) for _ in range(64)]
 
         try:
             verdict = await check_host("localhost.")  # resolves without network
@@ -450,8 +451,8 @@ class TestResolverIsolation:
                 "DNS was starved by the default executor — resolver isolation failed"
             )
         finally:
-            for h in hogs:
-                h.cancel()
+            gate.set()
+            await asyncio.gather(*hogs)
 
     def test_dns_uses_a_dedicated_executor(self):
         assert ssrf._DNS_EXECUTOR is not None
@@ -714,8 +715,10 @@ class TestFallbackIsBounded:
         assert ssrf._DOH_TOTAL_TIMEOUT <= ssrf._DOH_TIMEOUT + 2
         assert len(ssrf._doh_query_urls("x.example")) > 1
 
-    async def test_unreachable_resolvers_return_within_the_deadline(self, monkeypatch):
+    async def test_unreachable_resolvers_return_within_the_deadline(self, monkeypatch, virtual_clock):
         import time as _time
+
+        asked = []
 
         class _Hang:
             def __init__(self, *args, **kwargs):
@@ -728,19 +731,22 @@ class TestFallbackIsBounded:
                 return False
 
             async def get(self, url, **kwargs):
+                asked.append(url)
                 await asyncio.sleep(float(kwargs.get("timeout", 30)))
                 raise TimeoutError
 
         monkeypatch.setattr("wafer.AsyncSession", _Hang)
-        monkeypatch.setattr(ssrf, "_DOH_TIMEOUT", 0.4)
-        monkeypatch.setattr(ssrf, "_DOH_TOTAL_TIMEOUT", 0.6)
+        # The fallback runs only when opted into; without this nothing is asked.
+        monkeypatch.setenv("DNS_DOH_FALLBACK", "1")
 
+        # Virtual seconds, at the shipped timeouts: each hung query waits out its timeout.
         started = _time.monotonic()
         result = await ssrf._resolve_via_doh("slow.example")
         elapsed = _time.monotonic() - started
 
         assert result == []
-        assert elapsed < 1.2, f"fallback ran past its total deadline: {elapsed:.2f}s"
+        assert 1 < len(asked) < len(ssrf._doh_query_urls("slow.example"))
+        assert elapsed <= ssrf._DOH_TOTAL_TIMEOUT + 1e-6, f"fallback ran past its total deadline: {elapsed:.2f}s"
 
     def test_confirmed_sinkhole_is_remembered_longer_than_a_hiccup(self):
         """Re-deciding a stable condition every 2s re-runs the whole fallback

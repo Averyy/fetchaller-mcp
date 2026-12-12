@@ -1,0 +1,15 @@
+{
+ "captured": "2026-12-10",
+ "request": {
+  "method": "GET",
+  "url": "https://api.reddit.com/r/homelab/top.json?limit=10&raw_json=1&t=year",
+  "json": null
+ },
+ "status": 200,
+ "headers": {
+  "content-type": "application/json; charset=UTF-8"
+ },
+ "url": "https://api.reddit.com/r/homelab/top.json?limit=10&raw_json=1&t=year",
+ "emulation": "reddit_app",
+ "body_file": "listing_homelab_top_year.json"
+}

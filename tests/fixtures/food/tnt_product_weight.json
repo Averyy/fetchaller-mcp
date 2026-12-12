@@ -1,0 +1,101 @@
+{
+ "data": {
+  "route": {
+   "type": "PRODUCT",
+   "relative_url": "05026801-seedless-green-grape.html",
+   "redirect_code": 0
+  },
+  "products": {
+   "items": [
+    {
+     "id": 8468,
+     "sku": "05026801",
+     "name": "Seedless Green Grape (~2.5lb)",
+     "type_id": "simple",
+     "url_key": "05026801-seedless-green-grape",
+     "url_suffix": ".html",
+     "stock_status": "IN_STOCK",
+     "size_label": "lb",
+     "uom_type": 2,
+     "weight_uom": "lb",
+     "was_price": 0,
+     "promotion_date": "",
+     "use_after_sale_price": false,
+     "is_pre_order_product": 0,
+     "availability_schedule_text": null,
+     "show_price_average_weight": {
+      "isShowAverageWeight": 1,
+      "isShowPricePerLb": 0,
+      "isShowPricePerKg": 13.21
+     },
+     "price_range": {
+      "minimum_price": {
+       "final_price": {
+        "currency": "CAD",
+        "value": 5.99
+       }
+      }
+     },
+     "price_notice": {
+      "fee": null,
+      "tax": null
+     },
+     "more_infomation": [
+      {
+       "code": "size_label",
+       "label": "Size",
+       "value": "lb"
+      }
+     ],
+     "new_description": {
+      "html": "",
+      "list": []
+     },
+     "description": {
+      "html": ""
+     },
+     "short_description": {
+      "html": "<ul>\r\n<li>Enjoy the crisp and refreshing taste, perfect for snacking and entertaining.</li>\r\n<li>Offers ample amounts of these sweet, juicy grapes for your family and friends.</li>\r\n<li>Conveniently seedless, these grapes are easy to eat and ideal for adding to salads, desserts, or enjoying on their own.</li>\r\n</ul>"
+     },
+     "product_description": null,
+     "media_gallery_entries": [
+      {
+       "file": "/0/5/050268_-_seedless_green_grapes_long_2019.jpg",
+       "media_type": "image",
+       "disabled": false
+      }
+     ],
+     "breadcrumbs": [
+      {
+       "label": "Product Categories",
+       "url": "product-categories.html"
+      },
+      {
+       "label": "Fruits & Vegetables",
+       "url": "product-categories/tt-fruits-vegetables.html"
+      },
+      {
+       "label": "Fresh Fruits",
+       "url": "product-categories/tt-fruits-vegetables/tt-fresh-fruits.html"
+      },
+      {
+       "label": "Seedless Green Grape (~2.5lb)",
+       "url": null
+      }
+     ],
+     "review_count": 0,
+     "review": {
+      "review_avg_score": 4.6379,
+      "review_total_rating": 538,
+      "review_total_vote": 116
+     },
+     "product_tags_v2": {
+      "auto_tags": [],
+      "event_tag": null
+     }
+    }
+   ]
+  },
+  "categoryList": []
+ }
+}

@@ -1,12 +1,20 @@
-"""Unit tests for Alibaba.com content module (URL detection, CSS dispatch, postprocessors)."""
+"""Alibaba.com on the fetch tool's HTML path: URL detection and the page clean-up.
+
+The page is a real capture (tests/fixtures/alibaba/, see its README): the "usb c cable" listing page
+of 2026-12-10, its scripts, styles and SVG dropped.
+"""
+
+from pathlib import Path
 
 from fetchaller.content.alibaba import (
     extract_product_id_from_url,
     is_alibaba,
     is_alibaba_search_url,
-    postprocess_alibaba,
 )
-from fetchaller.content.html import clean_html
+from fetchaller.content.html import _html_to_markdown_sync, clean_html
+
+LISTING = Path(__file__).parent / "fixtures" / "alibaba" / "products_usb_c_cable_pricef1_pricet2_markup.html"
+LISTING_URL = "https://www.alibaba.com/products/usb_c_cable.html?pricef=1&pricet=2"
 
 # ---------------------------------------------------------------------------
 # URL detection
@@ -80,73 +88,21 @@ class TestSearchUrlDetection:
 
 
 # ---------------------------------------------------------------------------
-# CSS selector dispatch
+# The page clean-up
 # ---------------------------------------------------------------------------
 
 
-class TestCssSelectorDispatch:
-    """Alibaba CSS selectors applied through clean_html pipeline."""
+class TestHtmlPath:
+    def test_the_header_and_chat_buttons_go_and_the_listing_stays(self):
+        page = LISTING.read_text()
+        assert "Sell on Alibaba.com" in page and "search-card-e-chat-now" in page
 
-    def test_footer_removed(self):
-        html = '<html><body><div class="footer">Footer noise</div><p>Content</p></body></html>'
-        soup, site = clean_html(html, url="https://www.alibaba.com/product-detail/foo_123.html")
+        soup, site = clean_html(page, url=LISTING_URL)
+        markdown, _ = _html_to_markdown_sync(page, url=LISTING_URL)
+
         assert site == "alibaba"
-        assert "Footer noise" not in soup.get_text()
-        assert "Content" in soup.get_text()
-
-    def test_header_removed(self):
-        html = '<html><body><div class="header">Header</div><p>Product</p></body></html>'
-        soup, site = clean_html(html, url="https://www.alibaba.com/trade/search?q=test")
-        assert site == "alibaba"
-        assert "Header" not in soup.get_text()
-
-    def test_hidden_inputs_removed(self):
-        html = '<html><body><input type="hidden" value="csrf_token"><p>Product</p></body></html>'
-        soup, site = clean_html(html, url="https://www.alibaba.com/product-detail/foo_123.html")
-        assert site == "alibaba"
-        assert soup.find("input") is None
-
-
-# ---------------------------------------------------------------------------
-# Regex postprocessors
-# ---------------------------------------------------------------------------
-
-
-class TestPostprocessAlibaba:
-    """Markdown post-processing for Alibaba.com."""
-
-    def test_strips_sign_in(self):
-        assert "Sign in" not in postprocess_alibaba("Content\nSign in\nMore content")
-
-    def test_strips_join_free(self):
-        assert "Join Free" not in postprocess_alibaba("Content\nJoin Free\nMore")
-
-    def test_strips_download_app(self):
-        result = postprocess_alibaba("Content\nDownload the Alibaba app\nMore")
-        assert "Download" not in result
-
-    def test_strips_alibaba_group_footer(self):
-        text = "Content\nAlibaba.com Site: International - Espanol\nMore\nIntellectual Property Protection\nEnd"
-        result = postprocess_alibaba(text)
-        assert "Alibaba.com Site:" not in result
-
-    def test_strips_browse_alphabetically(self):
-        text = "Content\nBrowse Alphabetically: A B C D E F\nMore items\n\nReal content"
-        result = postprocess_alibaba(text)
-        assert "Browse Alphabetically" not in result
-
-    def test_strips_trade_assurance_noise(self):
-        result = postprocess_alibaba("Content\nTrade Assurance\nMore")
-        assert "Trade Assurance" not in result
-
-    def test_strips_title_prefix(self):
-        result = postprocess_alibaba("Alibaba.com - Waterproof Switch")
-        assert result == "Waterproof Switch"
-
-    def test_collapses_excessive_newlines(self):
-        result = postprocess_alibaba("A\n\n\n\n\nB")
-        assert result == "A\n\nB"
-
-    def test_preserves_content(self):
-        text = "# Waterproof Switch\n\nPrice: $0.50-1.20\n\nMOQ: 100 pieces"
-        assert postprocess_alibaba(text) == text
+        assert soup.select('[class*="header-wrapper"]') == []
+        assert soup.select(".search-card-e-chat-now") == []
+        for header_link in ("Sell on Alibaba.com", "Buyer Central", "Get the app", "Order protection"):
+            assert header_link not in markdown, header_link
+        assert "Shenzhen All-Define Electronic Technology Co., Ltd." in markdown

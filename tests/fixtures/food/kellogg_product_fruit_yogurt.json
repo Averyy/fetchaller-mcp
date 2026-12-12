@@ -1,0 +1,209 @@
+{
+ "meta": {
+  "uuid": "01a251eb-894e-dea1-511c-2c7a1bd2d2e4",
+  "errors": []
+ },
+ "response": {
+  "docs": [
+   {
+    "$key": {
+     "locale": "en-CA",
+     "primary_key": "1083093028"
+    },
+    "c_SEOName": "special-k-fruit-yogurt-flavour-cereal-product",
+    "c_consumerBrandIDs": [
+     "Special K®",
+     "Special K™",
+     "Kellogg's® Special K®",
+     "Special K"
+    ],
+    "c_gTINs": [
+     {
+      "brandName": "Kellogg's",
+      "culledDate": "2022-12-16",
+      "gTIN": "00038000482441",
+      "iD": "Each_286069",
+      "itemID": "038000482441",
+      "marketingSize": "360 g",
+      "name": "Kellogg's Special K Cereal Fruit & Yogurt 2.7oz",
+      "netContent": "2.7 oz",
+      "netWeight": "2.7 oz",
+      "primaryItem": true,
+      "servingsPerContainer": "1",
+      "smartLabelComplete": "SmartLabelv2",
+      "targetMarket": [
+       "US"
+      ]
+     },
+     {
+      "brandName": "KELLOGG",
+      "culledDate": "2023-04-20",
+      "gTIN": "00064100351349",
+      "iD": "Each_292257",
+      "itemID": "064100351349",
+      "name": "KELLOGG SPECIAL K CEREAL FRUIT & YOGURT 360G",
+      "netContent": "360 g",
+      "netWeight": "360 g",
+      "servingsPerContainer": "About 13",
+      "smartLabelComplete": "SmartLabelv2",
+      "targetMarket": [
+       "CA"
+      ]
+     },
+     {
+      "brandName": "KELLOGG'S",
+      "culledDate": "2024-06-10",
+      "gTIN": "00038000143656",
+      "iD": "Each_295856",
+      "itemID": "038000143656",
+      "name": "Kellogg's Special K Cereal Fruit & Yogurt 19.1oz",
+      "netContent": "19.1 oz",
+      "netWeight": "19.1 oz",
+      "servingsPerContainer": "About 15",
+      "smartLabelComplete": "No",
+      "targetMarket": [
+       "US"
+      ]
+     },
+     {
+      "brandName": "Kellogg's",
+      "culledDate": "2025-03-19",
+      "gTIN": "00038000267970",
+      "iD": "Each_311673",
+      "itemID": "038000267970",
+      "name": "Kellogg's Special K Cereal Fruit & Yogurt 22oz",
+      "netContent": "22 oz",
+      "netWeight": "22 oz",
+      "servingsPerContainer": "About 9",
+      "smartLabelComplete": "No",
+      "targetMarket": [
+       "US"
+      ]
+     },
+     {
+      "brandName": "KELLOGG'S",
+      "gTIN": "00038000200458",
+      "iD": "Each_406567",
+      "itemID": "038000200458",
+      "name": "Kellogg's Special K Cereal Fruit & Yogurt 13oz",
+      "netContent": "13 oz",
+      "netWeight": "13 oz",
+      "servingsPerContainer": "About 24",
+      "smartLabelComplete": "No",
+      "targetMarket": [
+       "US"
+      ]
+     },
+     {
+      "brandName": "Kellogg's",
+      "gTIN": "00038000278051",
+      "iD": "Each_1316293",
+      "itemID": "038000278051",
+      "name": "Kellogg's Special K Cereal Fruit & Yogurt 37oz",
+      "netContent": "37 oz",
+      "netWeight": "37 oz",
+      "servingsPerContainer": "About 16",
+      "smartLabelComplete": "SmartLabelv2",
+      "targetMarket": [
+       "US"
+      ]
+     },
+     {
+      "brandName": "KELLOGG'S",
+      "gTIN": "00041192103346",
+      "iD": "Each_3443632",
+      "itemID": "041192103346",
+      "name": "Kellogg's Special K Cereal Fruit & Yogurt 24.3oz",
+      "netContent": "24.3 oz",
+      "netWeight": "24.3 oz",
+      "servingsPerContainer": "About 14",
+      "smartLabelComplete": "No",
+      "targetMarket": [
+       "US"
+      ]
+     },
+     {
+      "brandName": "KELLOGG'S",
+      "gTIN": "00041192103308",
+      "iD": "Each_3443749",
+      "itemID": "041192103308",
+      "name": "Kellogg's Special K Cereal Fruit & Yogurt 22oz",
+      "netContent": "22 oz",
+      "netWeight": "22 oz",
+      "servingsPerContainer": "About 12",
+      "smartLabelComplete": "No",
+      "targetMarket": [
+       "US"
+      ]
+     },
+     {
+      "brandName": "KELLOGG'S",
+      "gTIN": "00041192102493",
+      "iD": "Each_3555837",
+      "itemID": "041192102493",
+      "name": "Kellogg's Special K Cereal Fruit & Yogurt 17.9oz",
+      "netContent": "17.9 oz",
+      "netWeight": "17.9 oz",
+      "servingsPerContainer": "About 8",
+      "smartLabelComplete": "SmartLabelv2",
+      "targetMarket": [
+       "US"
+      ]
+     },
+     {
+      "brandName": "KELLOGG'S",
+      "gTIN": "00041192102172",
+      "iD": "Each_3569081",
+      "itemID": "041192102172",
+      "name": "Kellogg's Special K Cereal Fruit & Yogurt 12.6oz",
+      "netContent": "12.6 oz",
+      "netWeight": "12.6 oz",
+      "servingsPerContainer": "About 11",
+      "smartLabelComplete": "SmartLabelv2",
+      "targetMarket": [
+       "US"
+      ]
+     },
+     {
+      "brandName": "KELLOGG'S",
+      "gTIN": "00041192103636",
+      "iD": "Each_3599701",
+      "itemID": "041192103636",
+      "name": "Kellogg's Special K Cereal Fruit & Yogurt 17.1oz",
+      "netContent": "17.1 oz",
+      "netWeight": "17.1 oz",
+      "servingsPerContainer": "About 7",
+      "smartLabelComplete": "SmartLabelv2",
+      "targetMarket": [
+       "US"
+      ]
+     },
+     {
+      "brandName": "KELLOGG'S",
+      "gTIN": "00041192105234",
+      "iD": "Each_3893411",
+      "itemID": "041192105234",
+      "name": "Kellogg's Special K Cereal Fruit & Yogurt 11.3oz",
+      "netContent": "11.3 oz",
+      "netWeight": "11.3 oz",
+      "smartLabelComplete": "SmartLabelv2",
+      "targetMarket": [
+       "US"
+      ]
+     }
+    ],
+    "c_locale": "en_CA",
+    "c_primaryImage": "https://s7d9.scene7.com/is/image/wkkellogg/prod_img-4508703_caen",
+    "c_webProductFullName": "Special K® Fruit & Yogurt Flavour Cereal",
+    "c_webProductName": "Special K® Fruit & Yogurt Flavour Cereal",
+    "description": "Special K® Fruit & Yogurt Flavour cereal brings the delicious and wholesome tastes you love together in one place: your bowl! Smooth yogurt and lively berry-flavoured clusters surrounded by crispy rice and wheat flakes come together in perfect harmony, so you get lots of flavour per serving.",
+    "id": "Product_4508703",
+    "name": "SPECIAL K CEREAL FRUIT & YOGURT",
+    "websiteUrl": {
+     "url": "https://www.wkkellogg.com/products/fruit-yogurt-cereal"
+    }
+   }
+  ],
+  "count": 1
+ }
+}

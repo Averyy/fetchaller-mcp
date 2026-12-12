@@ -1,0 +1,104 @@
+{
+ "items": [
+  {
+   "shortDescription": "Foscam 8MP 4K IP Turret Camera, PoE, Google, Alexa, AI Support",
+   "onSaleEndDate": [],
+   "promotions": [],
+   "quantityBreaks": [],
+   "price": {
+    "amount": 129.99,
+    "amountText": "$129.99 CAD",
+    "listPrice": 129.99,
+    "listPriceText": "$129.99 CAD"
+   },
+   "isAddToCartVisible": true,
+   "minimumOrderQty": 1,
+   "url": "https://www.aartech.ca/t8ep/foscam-8mp-4k-ip-turret-camera-poe-google-alexa-ai-support.html",
+   "partNumber": "T8EP",
+   "slug": "t8ep",
+   "warehouseId": "00",
+   "productSelector": [],
+   "defaultCategory": {
+    "id": "ip-turret-cameras",
+    "name": "IP Turret Cameras",
+    "description": "<h2>IP Turret Cameras - Network Turret Cameras</h2>\n\n<p>IP Turret Cameras are perfect for indoor and outdoor applications to protect residential and business properties.&nbsp; Network Turret cameras like these don&#39;t have a dome cover that can sometimes complicate installation.&nbsp; Most IP Turret cameras are outdoor rated to withstand harsh weather.&nbsp; These cameras are sometimes called eyeball domes because of their shape.</p>\n\n<p>Shop for IP Network Turret Cameras at Aartech Canada - your trusted Canadian security&nbsp;store since 2002.</p>\n"
+   },
+   "manufacturer": {
+    "title": "Foscam",
+    "url": "https://www.aartech.ca/foscam",
+    "id": 111
+   },
+   "default_uom": "EACH",
+   "is_quote_only": false,
+   "customFields": [],
+   "unitsOfMeasure": [
+    {
+     "isDefault": true,
+     "isQuoteOnly": false,
+     "listPrice": 129.99,
+     "listPriceText": "$129.99 CAD",
+     "price": 129.99,
+     "code": "EACH",
+     "priceText": "$129.99 CAD",
+     "packSize": 1
+    }
+   ],
+   "isPriceVisible": true,
+   "salesDept": 0,
+   "stock": {
+    "display": {
+     "icon": "fas fa-ban",
+     "label": "badge badge-danger",
+     "message": "Sold Out",
+     "isSpecialOrder": false,
+     "extendedInfo": "Sold Out",
+     "extendedInfoLabel": "Sold Out",
+     "available": 0,
+     "backorderMessage": "Normally ships in 5-7 days",
+     "tooltipDescription": "This product is sold out"
+    },
+    "uomStock": {
+     "00": {
+      "EACH": {
+       "available": 0
+      }
+     }
+    },
+    "isBackordered": false,
+    "available": 0,
+    "reorderPoint": 0,
+    "warehouseLevels": [
+     {
+      "warehouseId": "00",
+      "warehouseDesc": "Main Warehouse",
+      "display": {
+       "icon": "fas fa-ban",
+       "label": "badge badge-danger",
+       "message": "Sold Out",
+       "isSpecialOrder": false,
+       "extendedInfo": "Sold Out",
+       "extendedInfoLabel": "Sold Out",
+       "available": 0,
+       "backorderMessage": "Normally ships in 5-7 days",
+       "tooltipDescription": "This product is sold out"
+      }
+     }
+    ],
+    "onHand": 0,
+    "currentOrderQty": 0,
+    "isPickupStock": false
+   },
+   "isPackSizeValidationEnabled": false,
+   "statusImages": [],
+   "productTypeId": "N",
+   "isPurchasable": false,
+   "statusNames": []
+  }
+ ],
+ "totalHits": 111,
+ "totalTime": 5,
+ "hasAggregations": true,
+ "resultDetails": {
+  "title": "Search Results"
+ }
+}

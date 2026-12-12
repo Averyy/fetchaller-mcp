@@ -1,0 +1,3002 @@
+<!DOCTYPE html>
+<html id="XF" lang="en-US" dir="LTR"
+	data-xf="2.3"
+	data-app="public"
+
+	data-template="forum_list"
+	data-container-key=""
+	data-content-key=""
+	data-logged-in="false"
+	data-cookie-prefix="xf_"
+	data-csrf="SCRUBBED"
+	class="has-no-js template-forum_list XenBase layout-default style-var(--xf-styleType) sidebar-right    xb-toggle-default xb-sidebar-show "
+	>
+<head>
+
+	<meta charset="utf-8" />
+	
+	<title>Windows 10 Forums</title>
+
+	<link rel="manifest" href="/webmanifest.php">
+
+	<meta http-equiv="X-UA-Compatible" content="IE=Edge" />
+	<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+			<meta name="theme-color" media="(prefers-color-scheme: light)" content="#3465ab" />
+
+			<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#202123" />
+
+	<meta name="apple-mobile-web-app-title" content="Ten Forums">
+	
+		<link rel="apple-touch-icon" href="/data/assets/logo/10-192.png">
+
+		<meta name="description" content="Windows 10 troubleshooting help and support forum, plus thousands of tutorials to help you fix, customize and get the most from Microsoft Windows 10." />
+		<meta property="og:description" content="Windows 10 troubleshooting help and support forum, plus thousands of tutorials to help you fix, customize and get the most from Microsoft Windows 10." />
+		<meta property="twitter:description" content="Windows 10 troubleshooting help and support forum, plus thousands of tutorials to help you fix, customize and get the most from Microsoft Windows 10." />
+
+		<link rel="canonical" href="https://www.tenforums.com/" />
+	
+		<link rel="alternate" type="application/rss+xml" title="RSS feed for Windows 10 Forums" href="/forums/-/index.rss" />
+
+	<meta property="og:site_name" content="Windows 10 Forums" />
+
+	<meta property="og:type" content="website" />
+
+		<meta property="og:title" content="Windows 10 Forums" />
+		<meta property="twitter:title" content="Windows 10 Forums" />
+
+	<meta property="og:url" content="https://www.tenforums.com/" />
+
+	<link rel="stylesheet" href="/css.php?css=public%3Anormalize.css%2Cpublic%3Afa.css%2Cpublic%3Avariations.less%2Cpublic%3Acore.less%2Cpublic%3Aapp.less&amp;s=3&amp;l=1&amp;d=1796455624&amp;k=7527826c37aeee5f773c58be9f09a1e8161f42c4" />
+
+	<link rel="stylesheet" href="/css.php?css=public%3Aef_tqs_quick_search.less%2Cpublic%3Anode_list.less%2Cpublic%3Ath_covers.less%2Cpublic%3Axb.less%2Cpublic%3Aextra.less&amp;s=3&amp;l=1&amp;d=1796455624&amp;k=fc3d619d278185bd70298b23e5e066f945d5c72d" />
+
+		<link rel="icon" type="image/png" href="https://www.tenforums.com/data/assets/logo/10-32.png" sizes="32x32" />
+
+</head>
+<body data-template="forum_list">
+
+<div class="p-pageWrapper" id="top">
+<div class="p-pageWrapper--helper"></div>
+
+<div class="xb-page-wrapper xb-canvasNoCollapse">
+
+	<div class="xb-page-wrapper--helper"></div>
+
+	<header class="p-header" id="header">
+		<div class="p-header-inner">
+			<div class="p-header-content">
+				<div class="p-header-logo p-header-logo--image">
+					<a href="/">
+						
+						<div class="logo-default">
+
+	<picture data-variations="{&quot;default&quot;:{&quot;1&quot;:&quot;\/data\/assets\/logo_default\/10logo.png&quot;,&quot;2&quot;:null},&quot;alternate&quot;:{&quot;1&quot;:&quot;\/data\/assets\/logo_default\/10logo.png&quot;,&quot;2&quot;:null}}">
+
+		<img src="/data/assets/logo_default/10logo.png"  width="215" height="50" alt="Windows 10 Forums"  />
+	</picture>
+
+						</div>
+
+					</a>
+				</div>
+
+			</div>
+		</div>
+	</header>
+
+<div class="xb-content-wrapper">
+	<div class="navigation-helper"></div>
+
+		<div class="p-navSticky p-navSticky--primary" data-xf-init="sticky-header">
+			
+		<div class="p-nav--wrapper">
+		<nav class="p-nav">
+			<div class="p-nav-inner">
+				<button type="button" class="button button--plain p-nav-menuTrigger" data-xf-click="off-canvas" data-menu=".js-headerOffCanvasMenu" tabindex="0" aria-label="Menu"><span class="button-text">
+					<i aria-hidden="true"></i>
+				</span></button>
+
+				<div class="p-nav-smallLogo">
+					<a href="/">
+							
+						<div class="logo-default">
+
+	<picture data-variations="{&quot;default&quot;:{&quot;1&quot;:&quot;\/data\/assets\/logo_default\/10logo.png&quot;,&quot;2&quot;:null},&quot;alternate&quot;:{&quot;1&quot;:&quot;\/data\/assets\/logo_default\/10logo.png&quot;,&quot;2&quot;:null}}">
+
+		<img src="/data/assets/logo_default/10logo.png"  width="215" height="50" alt="Windows 10 Forums"  />
+	</picture>
+
+						</div>
+
+					</a>
+				</div>
+
+				<div class="p-nav-scroller hScroller" data-xf-init="h-scroller" data-auto-scroll=".p-navEl.is-selected">
+					<div class="hScroller-scroll">
+						<ul class="p-nav-list js-offCanvasNavSource">
+							
+								<li class="navforums">
+									
+	<div class="p-navEl is-selected" data-has-children="true">
+
+	<a href="/"
+	class="p-navEl-link p-navEl-link--splitMenu "
+
+	data-nav-id="forums">Forums</a>
+
+		<a data-xf-key="1"
+			data-xf-click="menu"
+			data-menu-pos-ref="< .p-navEl"
+			class="p-navEl-splitTrigger"
+			role="button"
+			tabindex="0"
+			aria-label="Toggle expanded"
+			aria-expanded="false"
+			aria-haspopup="true"></a>
+
+		<div class="menu menu--structural" data-menu="menu" aria-hidden="true">
+			<div class="menu-content">
+
+	<a href="/whats-new/posts/"
+	class="menu-linkRow u-indentDepth0 js-offCanvasCopy "
+
+	data-nav-id="newPosts">New posts</a>
+
+	<a href="/search/?type=post"
+	class="menu-linkRow u-indentDepth0 js-offCanvasCopy "
+
+	data-nav-id="searchForums">Search forums</a>
+
+			</div>
+		</div>
+	
+	</div>
+
+								</li>
+							
+								<li class="navwhatsNew">
+									
+	<div class="p-navEl " data-has-children="true">
+
+	<a href="/whats-new/"
+	class="p-navEl-link p-navEl-link--splitMenu "
+
+	data-nav-id="whatsNew">What's new</a>
+
+		<a data-xf-key="2"
+			data-xf-click="menu"
+			data-menu-pos-ref="< .p-navEl"
+			class="p-navEl-splitTrigger"
+			role="button"
+			tabindex="0"
+			aria-label="Toggle expanded"
+			aria-expanded="false"
+			aria-haspopup="true"></a>
+
+		<div class="menu menu--structural" data-menu="menu" aria-hidden="true">
+			<div class="menu-content">
+
+	<a href="/featured/"
+	class="menu-linkRow u-indentDepth0 js-offCanvasCopy "
+
+	data-nav-id="featured">Featured content</a>
+
+	<a href="/whats-new/posts/"
+	class="menu-linkRow u-indentDepth0 js-offCanvasCopy "
+	 rel="nofollow"
+	
+	data-nav-id="whatsNewPosts">New posts</a>
+
+	<a href="/whats-new/profile-posts/"
+	class="menu-linkRow u-indentDepth0 js-offCanvasCopy "
+	 rel="nofollow"
+	
+	data-nav-id="whatsNewProfilePosts">New profile posts</a>
+
+	<a href="/whats-new/latest-activity"
+	class="menu-linkRow u-indentDepth0 js-offCanvasCopy "
+	 rel="nofollow"
+	
+	data-nav-id="latestActivity">Latest activity</a>
+
+			</div>
+		</div>
+	
+	</div>
+
+								</li>
+							
+								<li class="navmembers">
+									
+	<div class="p-navEl " data-has-children="true">
+
+	<a href="/members/"
+	class="p-navEl-link p-navEl-link--splitMenu "
+
+	data-nav-id="members">Members</a>
+
+		<a data-xf-key="3"
+			data-xf-click="menu"
+			data-menu-pos-ref="< .p-navEl"
+			class="p-navEl-splitTrigger"
+			role="button"
+			tabindex="0"
+			aria-label="Toggle expanded"
+			aria-expanded="false"
+			aria-haspopup="true"></a>
+
+		<div class="menu menu--structural" data-menu="menu" aria-hidden="true">
+			<div class="menu-content">
+
+	<a href="/online/"
+	class="menu-linkRow u-indentDepth0 js-offCanvasCopy "
+
+	data-nav-id="currentVisitors">Current visitors</a>
+
+	<a href="/whats-new/profile-posts/"
+	class="menu-linkRow u-indentDepth0 js-offCanvasCopy "
+	 rel="nofollow"
+	
+	data-nav-id="newProfilePosts">New profile posts</a>
+
+	<a href="/search/?type=profile_post"
+	class="menu-linkRow u-indentDepth0 js-offCanvasCopy "
+
+	data-nav-id="searchProfilePosts">Search profile posts</a>
+
+			</div>
+		</div>
+	
+	</div>
+
+								</li>
+							
+								<li class="navtutz">
+									
+	<div class="p-navEl " data-has-children="true">
+
+	<a href="https://www.tenforums.com/forums/tutorials/"
+	class="p-navEl-link p-navEl-link--splitMenu "
+
+	data-nav-id="tutz">Tutorials</a>
+
+		<a data-xf-key="4"
+			data-xf-click="menu"
+			data-menu-pos-ref="< .p-navEl"
+			class="p-navEl-splitTrigger"
+			role="button"
+			tabindex="0"
+			aria-label="Toggle expanded"
+			aria-expanded="false"
+			aria-haspopup="true"></a>
+
+		<div class="menu menu--structural" data-menu="menu" aria-hidden="true">
+			<div class="menu-content">
+
+	<a href="https://www.tenforums.com/tutorial-index/"
+	class="menu-linkRow u-indentDepth0 js-offCanvasCopy "
+
+	data-nav-id="tutindex">Tutorial Index</a>
+
+			</div>
+		</div>
+	
+	</div>
+
+								</li>
+							
+						</ul>
+					</div>
+				</div>
+
+				<div class="p-nav-opposite">
+					<div class="p-navgroup p-account p-navgroup--guest">
+						
+							<a href="/login/" class="p-navgroup-link p-navgroup-link--textual p-navgroup-link--logIn"
+								data-xf-click="overlay" data-follow-redirects="on">
+								<span class="p-navgroup-linkText">Log in</span>
+							</a>
+							
+								<a href="/login/register" class="p-navgroup-link p-navgroup-link--textual p-navgroup-link--register"
+									data-follow-redirects="on">
+									<span class="p-navgroup-linkText">Register</span>
+								</a>
+
+							<a href="/misc/style-variation" rel="nofollow"
+							   class="p-navgroup-link p-navgroup-link--iconic p-navgroup-link--variations js-styleVariationsLink"
+							   data-xf-init="tooltip" title="Style variation"
+							   data-menu-pos-ref="< .p-navgroup"
+							   data-xf-click="menu" role="button" aria-expanded="false" aria-haspopup="true">
+
+								<i class="fa--xf fal fa-adjust "></i>
+							</a>
+
+							<div class="menu" data-menu="menu" aria-hidden="true">
+								<div class="menu-content js-styleVariationsMenu">
+
+	<a href="/misc/style-variation?reset=1"
+		class="menu-linkRow is-selected"
+		rel="nofollow"
+		data-xf-click="style-variation" data-variation="">
+
+		<i class="fa--xf fal fa-adjust "></i>
+
+			System
+		
+	</a>
+
+	<a href="/misc/style-variation?variation=default"
+		class="menu-linkRow "
+		rel="nofollow"
+		data-xf-click="style-variation" data-variation="default">
+
+		<i class="fa--xf fal fa-sun "></i>
+
+			Light
+		
+	</a>
+
+	<a href="/misc/style-variation?variation=alternate"
+		class="menu-linkRow "
+		rel="nofollow"
+		data-xf-click="style-variation" data-variation="alternate">
+
+		<i class="fa--xf fal fa-moon "></i>
+
+			Dark
+		
+	</a>
+
+								</div>
+							</div>
+
+					</div>
+
+					<div class="p-navgroup p-discovery">
+						<a href="/whats-new/"
+							class="p-navgroup-link p-navgroup-link--iconic p-navgroup-link--whatsnew"
+							aria-label="What&#039;s new"
+							title="What&#039;s new">
+							<i aria-hidden="true"></i>
+							<span class="p-navgroup-linkText">What's new</span>
+						</a>
+
+							<a href="/search/"
+								class="p-navgroup-link p-navgroup-link--iconic p-navgroup-link--search"
+								data-xf-click="menu"
+								data-xf-key="/"
+								aria-label="Search"
+								aria-expanded="false"
+								aria-haspopup="true"
+								title="Search">
+								<i aria-hidden="true"></i>
+								<span class="p-navgroup-linkText">Search</span>
+							</a>
+							<div class="menu menu--structural menu--wide" data-menu="menu" aria-hidden="true">
+
+<ul class="tabPanes efTqs-tabPanes">
+
+		<li role="tabpanel" id="ef-tqs-google-search" class="efTqs-pane efTqs-pane--google is-active">
+			<div class="efTqs-googlePanel">
+				
+					<div class="efTqs-googleSearchBox">
+						<div class="gcse-search"></div>
+					</div>
+
+			</div>
+		</li>
+	
+</ul>
+
+							</div>
+						
+					</div>
+				</div>
+					
+			</div>
+		</nav>
+		</div>
+	
+		</div>
+
+			<div class="p-sectionLinks--wrapper">
+			<div class="p-sectionLinks">
+				<div class="p-sectionLinks-inner">
+				<div class="hScroller" data-xf-init="h-scroller">
+					<div class="hScroller-scroll">
+						<ul class="p-sectionLinks-list">
+							
+								<li>
+									
+	<div class="p-navEl " >
+
+	<a href="/whats-new/posts/"
+	class="p-navEl-link "
+	
+	data-xf-key="alt+1"
+	data-nav-id="newPosts">New posts</a>
+
+	</div>
+
+								</li>
+							
+								<li>
+									
+	<div class="p-navEl " >
+
+	<a href="/search/?type=post"
+	class="p-navEl-link "
+	
+	data-xf-key="alt+2"
+	data-nav-id="searchForums">Search forums</a>
+
+	</div>
+
+								</li>
+							
+						</ul>
+					</div>
+				</div>
+			<div class="p-sectionLinks-right">
+
+			</div>
+			</div>
+		</div>
+		</div>
+
+	<div class="offCanvasMenu offCanvasMenu--nav js-headerOffCanvasMenu" data-menu="menu" aria-hidden="true" data-ocm-builder="navigation">
+		<div class="offCanvasMenu-backdrop" data-menu-close="true"></div>
+		<div class="offCanvasMenu-content">
+		<div class="offCanvasMenu-content--inner">
+		
+			<div class="offCanvasMenu-header">
+				Menu
+				<a class="offCanvasMenu-closer" data-menu-close="true" role="button" tabindex="0" aria-label="Close"></a>
+			</div>
+			
+				<div class="p-offCanvasRegisterLink">
+					<div class="offCanvasMenu-linkHolder">
+						<a href="/login/" class="offCanvasMenu-link" data-xf-click="overlay" data-menu-close="true">
+							Log in
+						</a>
+					</div>
+					<hr class="offCanvasMenu-separator" />
+					
+						<div class="offCanvasMenu-linkHolder">
+							<a href="/login/register" class="offCanvasMenu-link" data-xf-click="overlay" data-menu-close="true">
+								Register
+							</a>
+						</div>
+						<hr class="offCanvasMenu-separator" />
+					
+				</div>
+			
+			<div class="offCanvasMenu-subHeader">Navigation</div>
+			<div class="js-offCanvasNavTarget"></div>
+			<div class="offCanvasMenu-installBanner js-installPromptContainer" style="display: none;" data-xf-init="install-prompt">
+				<div class="offCanvasMenu-installBanner-header">Install the app</div>
+				<button type="button" class="button js-installPromptButton"><span class="button-text">Install</span></button>
+				<template class="js-installTemplateIOS">
+					<div class="js-installTemplateContent">
+						<div class="overlay-title">How to install the app on iOS</div>
+						<div class="block-body">
+							<div class="block-row">
+								<p>
+									Follow along with the video below to see how to install our site as a web app on your home screen.
+								</p>
+								<p style="text-align: center">
+									<video src="/styles/default/xenforo/add_to_home.mp4"
+										width="280" height="480" autoplay loop muted playsinline></video>
+								</p>
+								<p>
+									<small><strong>Note:</strong> This feature may not be available in some browsers.</small>
+								</p>
+							</div>
+						</div>
+					</div>
+				</template>
+			</div>
+			<div class="offCanvasMenu-subHeader">More options</div>
+			
+				<a href="/misc/style-variation" rel="nofollow"
+				   class="offCanvasMenu-link offCanvasMenu-link--variations js-styleVariationsLink"
+				   data-xf-init="tooltip" title="Style variation"
+				   data-nav-id="styleVariation"
+				   data-xf-click="menu" role="button" aria-expanded="false" aria-haspopup="true">
+
+					Style variation
+				</a>
+
+				<div class="menu" data-menu="menu" aria-hidden="true">
+					<div class="menu-content js-styleVariationsMenu">
+
+	<a href="/misc/style-variation?reset=1"
+		class="menu-linkRow is-selected"
+		rel="nofollow"
+		data-xf-click="style-variation" data-variation="">
+
+		<i class="fa--xf fal fa-adjust "></i>
+
+			System
+		
+	</a>
+
+	<a href="/misc/style-variation?variation=default"
+		class="menu-linkRow "
+		rel="nofollow"
+		data-xf-click="style-variation" data-variation="default">
+
+		<i class="fa--xf fal fa-sun "></i>
+
+			Light
+		
+	</a>
+
+	<a href="/misc/style-variation?variation=alternate"
+		class="menu-linkRow "
+		rel="nofollow"
+		data-xf-click="style-variation" data-variation="alternate">
+
+		<i class="fa--xf fal fa-moon "></i>
+
+			Dark
+		
+	</a>
+
+					</div>
+				</div>
+
+					<div class="offCanvasMenu-linkHolder">
+						<a href="/misc/contact" class="offCanvasMenu-link" data-menu-close="true" data-nav-id="contactUs" data-xf-click="overlay">Contact us</a>
+					</div>
+
+			<div class="offCanvasMenu-linkHolder">
+				<a class="offCanvasMenu-link" data-menu-close="true" data-nav-id="closeMenu" role="button" tabindex="0" aria-label="Close">Close Menu</a>
+			</div>
+			
+			</div>
+		</div>
+	</div>
+
+	<div class="p-body">
+		<div class="p-body-inner">
+
+	<noscript class="js-jsWarning"><div class="blockMessage blockMessage--important blockMessage--iconic u-noJsOnly">JavaScript is disabled. For a better experience, please enable JavaScript in your browser before proceeding.</div></noscript>
+
+	<div class="blockMessage blockMessage--important blockMessage--iconic js-browserWarning" style="display: none">You are using an out of date browser. It  may not display this or other websites correctly.<br />You should upgrade or use an <a href="https://www.google.com/chrome/" target="_blank" rel="noopener">alternative browser</a>.</div>
+
+<div class="p-body-header "
+style=" ">
+
+							<div class="p-title ">
+
+										<h1 class="p-title-value">Windows 10 Forums</h1>
+
+										<div class="p-title-pageAction">
+	
+		<a href="/whats-new/posts/" class="button button--icon button--icon--bolt "><i class="fa--xf fal fa-bolt "></i><span class="button-text">
+			New posts
+		</span></a>
+
+</div>
+
+							</div>
+
+				</div>
+
+			<div class="p-body-main p-body-main--withSidebar ">
+				
+				<div class="p-body-contentCol"></div>
+				
+					<div class="p-body-sidebarCol"></div>
+
+				<div class="p-body-content">
+
+					<div class="p-body-pageContent">
+
+	<div class="block block--category block--category114" data-node-id="114">
+		<span class="u-anchorTarget" id="windows-10-forums.114"></span>
+		<div class="block-container">
+			<div class="block-header-wrapper">
+			<h2 class="block-header">
+				<span class="block-header--image"></span>
+				<span class="block-header--left">
+				<a href="/#windows-10-forums.114">Windows 10 Forums</a>
+
+				</span>
+					
+			</h2>
+			</div>
+			<div class="block-body is-active nodenormal">
+
+	<div class="node node--id115 node--depth2 node--forum node--unread">
+		<div class="node-body">
+			<span class="node-icon" aria-hidden="true">
+				<i class="fa--xf fal fa-comments "></i>
+			</span>
+			<div class="node-main js-nodeMain">
+
+				<h3 class="node-title">
+					<a href="/forums/windows-10-news.115/" data-xf-init="element-tooltip" data-shortcut="node-description">Windows 10 News</a>
+
+        <span class="sv-user-activity--viewer-count">(1,046 Viewers)</span>
+
+				</h3>
+				
+					<div class="node-description node-description--tooltip js-nodeDescTooltip">All the latest Windows 10 related News and Gossip</div>
+
+				<div class="node-meta">
+					
+						<div class="node-statsMeta">
+							<dl class="pairs pairs--inline">
+								<dt>Threads</dt>
+								<dd>10.8K</dd>
+							</dl>
+							<dl class="pairs pairs--inline">
+								<dt>Messages</dt>
+								<dd>200K</dd>
+							</dl>
+						</div>
+
+				</div>
+
+			</div>
+
+				<div class="node-stats">
+					<dl class="pairs pairs--rows">
+						<dt>Threads</dt>
+						<dd>10.8K</dd>
+					</dl>
+					<dl class="pairs pairs--rows">
+						<dt>Messages</dt>
+						<dd>200K</dd>
+					</dl>
+				</div>
+
+			<div class="node-extra">
+				
+					<div class="node-extra-icon">
+						
+							<a href="/members/davexnet.20386/" class="avatar avatar--xs avatar--default avatar--default--dynamic" data-user-id="20386" data-xf-init="member-tooltip" style="background-color: #66a329; color: #0d1405">
+			<span class="avatar-u20386-s" role="img" aria-label="davexnet">D</span> 
+		</a>
+						
+					</div>
+					<div class="node-extra-row">
+						
+							<a href="/threads/kb5143583-windows-10-out-of-band-esu-update-build-19045-7943-22h2-dec-10.223892/post-2744968" class="node-extra-title" title="KB5143583 Windows 10 Out-of-band ESU Update build 19045.7943 (22H2) - Dec. 10"><span class="label label--update" dir="auto">Windows Update</span><span class="label-append">&nbsp;</span>KB5143583 Windows 10 Out-of-band ESU Update build 19045.7943 (22H2) - Dec. 10</a>
+						
+					</div>
+					<div class="node-extra-row">
+						<ul class="listInline listInline--bullet">
+							<li><time  class="node-extra-date u-dt" dir="auto" datetime="2026-12-10T18:17:16-0500" data-timestamp="1796944636" data-date="Dec 10, 2026" data-time="6:17 PM" data-short="10h" title="Dec 10, 2026 at 6:17 PM">Yesterday at 6:17 PM</time></li>
+							
+								<li class="node-extra-user"><a href="/members/davexnet.20386/" class="username " dir="auto" data-user-id="20386" data-xf-init="member-tooltip">davexnet</a></li>
+							
+						</ul>
+					</div>
+				
+			</div>
+		</div>
+	</div>
+
+	<div class="node node--id116 node--depth2 node--forum node--unread">
+		<div class="node-body">
+			<span class="node-icon" aria-hidden="true">
+				<i class="fa--xf fal fa-comments "></i>
+			</span>
+			<div class="node-main js-nodeMain">
+
+				<h3 class="node-title">
+					<a href="/forums/general-support.116/" data-xf-init="element-tooltip" data-shortcut="node-description">General Support</a>
+
+        <span class="sv-user-activity--viewer-count">(1,460 Viewers)</span>
+
+				</h3>
+				
+					<div class="node-description node-description--tooltip js-nodeDescTooltip">Windows 10 general discussion, help, advice and support.</div>
+
+				<div class="node-meta">
+					
+						<div class="node-statsMeta">
+							<dl class="pairs pairs--inline">
+								<dt>Threads</dt>
+								<dd>28.9K</dd>
+							</dl>
+							<dl class="pairs pairs--inline">
+								<dt>Messages</dt>
+								<dd>274.1K</dd>
+							</dl>
+						</div>
+
+				</div>
+
+			</div>
+
+				<div class="node-stats">
+					<dl class="pairs pairs--rows">
+						<dt>Threads</dt>
+						<dd>28.9K</dd>
+					</dl>
+					<dl class="pairs pairs--rows">
+						<dt>Messages</dt>
+						<dd>274.1K</dd>
+					</dl>
+				</div>
+
+			<div class="node-extra">
+				
+					<div class="node-extra-icon">
+						
+							<a href="/members/jeff-root.222642/" class="avatar avatar--xs avatar--default avatar--default--dynamic" data-user-id="222642" data-xf-init="member-tooltip" style="background-color: #85a3e0; color: #24478f">
+			<span class="avatar-u222642-s" role="img" aria-label="Jeff Root">J</span> 
+		</a>
+						
+					</div>
+					<div class="node-extra-row">
+						
+							<a href="/threads/how-to-remove-microsoft-edge-from-start-menu-alphabetical-list.223895/post-2744998" class="node-extra-title" title="How to remove Microsoft Edge from Start Menu alphabetical list?">How to remove Microsoft Edge from Start Menu alphabetical list?</a>
+						
+					</div>
+					<div class="node-extra-row">
+						<ul class="listInline listInline--bullet">
+							<li><time  class="node-extra-date u-dt" dir="auto" datetime="2026-12-11T04:15:32-0500" data-timestamp="1796980532" data-date="Dec 11, 2026" data-time="4:15 AM" data-short="55m" title="Dec 11, 2026 at 4:15 AM">55 minutes ago</time></li>
+							
+								<li class="node-extra-user"><a href="/members/jeff-root.222642/" class="username " dir="auto" data-user-id="222642" data-xf-init="member-tooltip">Jeff Root</a></li>
+							
+						</ul>
+					</div>
+				
+			</div>
+		</div>
+	</div>
+
+	<div class="node node--id4 node--depth2 node--forum node--unread">
+		<div class="node-body">
+			<span class="node-icon" aria-hidden="true">
+				<i class="fa--xf fal fa-file-alt "></i>
+			</span>
+			<div class="node-main js-nodeMain">
+
+				<h3 class="node-title">
+					<a href="/forums/Tutorials/" data-xf-init="element-tooltip" data-shortcut="node-description">Tutorials</a>
+
+        <span class="sv-user-activity--viewer-count">(656 Viewers)</span>
+
+				</h3>
+				
+					<div class="node-description node-description--tooltip js-nodeDescTooltip">Windows 10 tutorials, tricks, tips, and guides.</div>
+
+				<div class="node-meta">
+					
+						<div class="node-statsMeta">
+							<dl class="pairs pairs--inline">
+								<dt>Threads</dt>
+								<dd>3.2K</dd>
+							</dl>
+							<dl class="pairs pairs--inline">
+								<dt>Messages</dt>
+								<dd>63.2K</dd>
+							</dl>
+						</div>
+
+				</div>
+
+			</div>
+
+				<div class="node-stats">
+					<dl class="pairs pairs--rows">
+						<dt>Threads</dt>
+						<dd>3.2K</dd>
+					</dl>
+					<dl class="pairs pairs--rows">
+						<dt>Messages</dt>
+						<dd>63.2K</dd>
+					</dl>
+				</div>
+
+			<div class="node-extra">
+				
+					<div class="node-extra-icon">
+						
+							<a href="/members/rdwray.15054/" class="avatar avatar--xs avatar--default avatar--default--dynamic" data-user-id="15054" data-xf-init="member-tooltip" style="background-color: #663366; color: #c388c3">
+			<span class="avatar-u15054-s" role="img" aria-label="rdwray">R</span> 
+		</a>
+						
+					</div>
+					<div class="node-extra-row">
+						
+							<a href="/threads/enable-or-disable-windows-security-in-windows-10.110230/post-2744963" class="node-extra-title" title="Enable or Disable Windows Security in Windows 10"><span class="label label--primary" dir="auto">Security System</span><span class="label-append">&nbsp;</span>Enable or Disable Windows Security in Windows 10</a>
+						
+					</div>
+					<div class="node-extra-row">
+						<ul class="listInline listInline--bullet">
+							<li><time  class="node-extra-date u-dt" dir="auto" datetime="2026-12-10T16:19:43-0500" data-timestamp="1796937583" data-date="Dec 10, 2026" data-time="4:19 PM" data-short="12h" title="Dec 10, 2026 at 4:19 PM">Yesterday at 4:19 PM</time></li>
+							
+								<li class="node-extra-user"><a href="/members/rdwray.15054/" class="username " dir="auto" data-user-id="15054" data-xf-init="member-tooltip">rdwray</a></li>
+							
+						</ul>
+					</div>
+				
+			</div>
+		</div>
+	</div>
+
+	<div class="node node--id117 node--depth2 node--forum node--unread">
+		<div class="node-body">
+			<span class="node-icon" aria-hidden="true">
+				<i class="fa--xf fal fa-comments "></i>
+			</span>
+			<div class="node-main js-nodeMain">
+
+				<h3 class="node-title">
+					<a href="/forums/installation-and-upgrade.117/" data-xf-init="element-tooltip" data-shortcut="node-description">Installation and Upgrade</a>
+
+        <span class="sv-user-activity--viewer-count">(682 Viewers)</span>
+
+				</h3>
+				
+					<div class="node-description node-description--tooltip js-nodeDescTooltip">Installation, Upgrade and Setup Help.</div>
+
+				<div class="node-meta">
+					
+						<div class="node-statsMeta">
+							<dl class="pairs pairs--inline">
+								<dt>Threads</dt>
+								<dd>9.9K</dd>
+							</dl>
+							<dl class="pairs pairs--inline">
+								<dt>Messages</dt>
+								<dd>108.9K</dd>
+							</dl>
+						</div>
+
+				</div>
+
+			</div>
+
+				<div class="node-stats">
+					<dl class="pairs pairs--rows">
+						<dt>Threads</dt>
+						<dd>9.9K</dd>
+					</dl>
+					<dl class="pairs pairs--rows">
+						<dt>Messages</dt>
+						<dd>108.9K</dd>
+					</dl>
+				</div>
+
+			<div class="node-extra">
+				
+					<div class="node-extra-icon">
+						
+							<a href="/members/zbook.99726/" class="avatar avatar--xs avatar--default avatar--default--dynamic" data-user-id="99726" data-xf-init="member-tooltip" style="background-color: #996699; color: #2e1f2e">
+			<span class="avatar-u99726-s" role="img" aria-label="zbook">Z</span> 
+		</a>
+						
+					</div>
+					<div class="node-extra-row">
+						
+							<a href="/threads/trying-to-upgrade-a-w7-pc-but-it-continually-fails.223884/post-2744960" class="node-extra-title" title="Trying to upgrade a W7 PC but it continually fails">Trying to upgrade a W7 PC but it continually fails</a>
+						
+					</div>
+					<div class="node-extra-row">
+						<ul class="listInline listInline--bullet">
+							<li><time  class="node-extra-date u-dt" dir="auto" datetime="2026-12-10T15:32:13-0500" data-timestamp="1796934733" data-date="Dec 10, 2026" data-time="3:32 PM" data-short="13h" title="Dec 10, 2026 at 3:32 PM">Yesterday at 3:32 PM</time></li>
+							
+								<li class="node-extra-user"><a href="/members/zbook.99726/" class="username " dir="auto" data-user-id="99726" data-xf-init="member-tooltip">zbook</a></li>
+							
+						</ul>
+					</div>
+				
+			</div>
+		</div>
+	</div>
+
+	<div class="node node--id123 node--depth2 node--forum node--unread">
+		<div class="node-body">
+			<span class="node-icon" aria-hidden="true">
+				<i class="fa--xf fal fa-comments "></i>
+			</span>
+			<div class="node-main js-nodeMain">
+
+				<h3 class="node-title">
+					<a href="/forums/performance-maintenance.123/" data-xf-init="element-tooltip" data-shortcut="node-description">Performance &amp; Maintenance</a>
+
+        <span class="sv-user-activity--viewer-count">(365 Viewers)</span>
+
+				</h3>
+				
+					<div class="node-description node-description--tooltip js-nodeDescTooltip">Windows 10 tweaking, maintenance and optimization.</div>
+
+				<div class="node-meta">
+					
+						<div class="node-statsMeta">
+							<dl class="pairs pairs--inline">
+								<dt>Threads</dt>
+								<dd>6.5K</dd>
+							</dl>
+							<dl class="pairs pairs--inline">
+								<dt>Messages</dt>
+								<dd>66.8K</dd>
+							</dl>
+						</div>
+
+				</div>
+
+			</div>
+
+				<div class="node-stats">
+					<dl class="pairs pairs--rows">
+						<dt>Threads</dt>
+						<dd>6.5K</dd>
+					</dl>
+					<dl class="pairs pairs--rows">
+						<dt>Messages</dt>
+						<dd>66.8K</dd>
+					</dl>
+				</div>
+
+			<div class="node-extra">
+				
+					<div class="node-extra-icon">
+						
+							<a href="/members/bree.79364/" class="avatar avatar--xs" data-user-id="79364" data-xf-init="member-tooltip">
+			<img src="/data/avatars/s/79/79364.jpg?1792572893" srcset="/data/avatars/m/79/79364.jpg?1792572893 2x" alt="Bree" class="avatar-u79364-s" width="48" height="48" loading="lazy" /> 
+		</a>
+						
+					</div>
+					<div class="node-extra-row">
+						
+							<a href="/threads/lets-run-win10-on-really-really-old-hardware.6909/post-2744517" class="node-extra-title" title="Let&#039;s run Win10 on really really old hardware">Let&#039;s run Win10 on really really old hardware</a>
+						
+					</div>
+					<div class="node-extra-row">
+						<ul class="listInline listInline--bullet">
+							<li><time  class="node-extra-date u-dt" dir="auto" datetime="2026-12-03T13:13:25-0500" data-timestamp="1796321605" data-date="Dec 3, 2026" data-time="1:13 PM" data-short="7d" title="Dec 3, 2026 at 1:13 PM">Dec 3, 2026</time></li>
+							
+								<li class="node-extra-user"><a href="/members/bree.79364/" class="username " dir="auto" data-user-id="79364" data-xf-init="member-tooltip">Bree</a></li>
+							
+						</ul>
+					</div>
+				
+			</div>
+		</div>
+	</div>
+
+	<div class="node node--id124 node--depth2 node--forum node--unread">
+		<div class="node-body">
+			<span class="node-icon" aria-hidden="true">
+				<i class="fa--xf fal fa-comments "></i>
+			</span>
+			<div class="node-main js-nodeMain">
+
+				<h3 class="node-title">
+					<a href="/forums/network-and-sharing.124/" data-xf-init="element-tooltip" data-shortcut="node-description">Network and Sharing</a>
+
+        <span class="sv-user-activity--viewer-count">(1,153 Viewers)</span>
+
+				</h3>
+				
+					<div class="node-description node-description--tooltip js-nodeDescTooltip">Internet, network, sharing and OneDrive support.</div>
+
+				<div class="node-meta">
+					
+						<div class="node-statsMeta">
+							<dl class="pairs pairs--inline">
+								<dt>Threads</dt>
+								<dd>8.1K</dd>
+							</dl>
+							<dl class="pairs pairs--inline">
+								<dt>Messages</dt>
+								<dd>63.5K</dd>
+							</dl>
+						</div>
+
+				</div>
+
+			</div>
+
+				<div class="node-stats">
+					<dl class="pairs pairs--rows">
+						<dt>Threads</dt>
+						<dd>8.1K</dd>
+					</dl>
+					<dl class="pairs pairs--rows">
+						<dt>Messages</dt>
+						<dd>63.5K</dd>
+					</dl>
+				</div>
+
+			<div class="node-extra">
+				
+					<div class="node-extra-icon">
+						
+							<a href="/members/brink.2/" class="avatar avatar--xs" data-user-id="2" data-xf-init="member-tooltip">
+			<img src="/data/avatars/s/0/2.jpg?1795787449" srcset="/data/avatars/m/0/2.jpg?1795787449 2x" alt="Brink" class="avatar-u2-s" width="48" height="48" loading="lazy" /> 
+		</a>
+						
+					</div>
+					<div class="node-extra-row">
+						
+							<a href="/threads/latest-intel-wireless-bluetooth-driver-for-windows-10.156889/post-2744816" class="node-extra-title" title="Latest Intel Wireless Bluetooth Driver for Windows 10">Latest Intel Wireless Bluetooth Driver for Windows 10</a>
+						
+					</div>
+					<div class="node-extra-row">
+						<ul class="listInline listInline--bullet">
+							<li><time  class="node-extra-date u-dt" dir="auto" datetime="2026-12-08T08:38:54-0500" data-timestamp="1796737134" data-date="Dec 8, 2026" data-time="8:38 AM" data-short="2d" title="Dec 8, 2026 at 8:38 AM">Tuesday at 8:38 AM</time></li>
+							
+								<li class="node-extra-user"><a href="/members/brink.2/" class="username " dir="auto" data-user-id="2" data-xf-init="member-tooltip"><span class="username--staff username--admin">Brink</span></a></li>
+							
+						</ul>
+					</div>
+				
+			</div>
+		</div>
+	</div>
+
+	<div class="node node--id125 node--depth2 node--forum node--unread">
+		<div class="node-body">
+			<span class="node-icon" aria-hidden="true">
+				<i class="fa--xf fal fa-comments "></i>
+			</span>
+			<div class="node-main js-nodeMain">
+
+				<h3 class="node-title">
+					<a href="/forums/drivers-and-hardware.125/" data-xf-init="element-tooltip" data-shortcut="node-description">Drivers and Hardware</a>
+
+        <span class="sv-user-activity--viewer-count">(1,115 Viewers)</span>
+
+				</h3>
+				
+					<div class="node-description node-description--tooltip js-nodeDescTooltip">Windows 10 compatible hardware and driver support.</div>
+
+				<div class="node-meta">
+					
+						<div class="node-statsMeta">
+							<dl class="pairs pairs--inline">
+								<dt>Threads</dt>
+								<dd>12.3K</dd>
+							</dl>
+							<dl class="pairs pairs--inline">
+								<dt>Messages</dt>
+								<dd>115.5K</dd>
+							</dl>
+						</div>
+
+				</div>
+
+			</div>
+
+				<div class="node-stats">
+					<dl class="pairs pairs--rows">
+						<dt>Threads</dt>
+						<dd>12.3K</dd>
+					</dl>
+					<dl class="pairs pairs--rows">
+						<dt>Messages</dt>
+						<dd>115.5K</dd>
+					</dl>
+				</div>
+
+			<div class="node-extra">
+				
+					<div class="node-extra-icon">
+						
+							<a href="/members/brink.2/" class="avatar avatar--xs" data-user-id="2" data-xf-init="member-tooltip">
+			<img src="/data/avatars/s/0/2.jpg?1795787449" srcset="/data/avatars/m/0/2.jpg?1795787449 2x" alt="Brink" class="avatar-u2-s" width="48" height="48" loading="lazy" /> 
+		</a>
+						
+					</div>
+					<div class="node-extra-row">
+						
+							<a href="/threads/latest-amd-chipset-drivers-released.7992/post-2744570" class="node-extra-title" title="Latest AMD Chipset Drivers Released">Latest AMD Chipset Drivers Released</a>
+						
+					</div>
+					<div class="node-extra-row">
+						<ul class="listInline listInline--bullet">
+							<li><time  class="node-extra-date u-dt" dir="auto" datetime="2026-12-04T09:18:11-0500" data-timestamp="1796393891" data-date="Dec 4, 2026" data-time="9:18 AM" data-short="6d" title="Dec 4, 2026 at 9:18 AM">Dec 4, 2026</time></li>
+							
+								<li class="node-extra-user"><a href="/members/brink.2/" class="username " dir="auto" data-user-id="2" data-xf-init="member-tooltip"><span class="username--staff username--admin">Brink</span></a></li>
+							
+						</ul>
+					</div>
+				
+			</div>
+		</div>
+	</div>
+
+	<div class="node node--id126 node--depth2 node--forum node--unread">
+		<div class="node-body">
+			<span class="node-icon" aria-hidden="true">
+				<i class="fa--xf fal fa-comments "></i>
+			</span>
+			<div class="node-main js-nodeMain">
+
+				<h3 class="node-title">
+					<a href="/forums/graphic-cards.126/" data-xf-init="element-tooltip" data-shortcut="node-description">Graphic Cards</a>
+
+        <span class="sv-user-activity--viewer-count">(217 Viewers)</span>
+
+				</h3>
+				
+					<div class="node-description node-description--tooltip js-nodeDescTooltip">Help and solutions with graphic cards in Windows 10.</div>
+
+				<div class="node-meta">
+					
+						<div class="node-statsMeta">
+							<dl class="pairs pairs--inline">
+								<dt>Threads</dt>
+								<dd>3.3K</dd>
+							</dl>
+							<dl class="pairs pairs--inline">
+								<dt>Messages</dt>
+								<dd>31.4K</dd>
+							</dl>
+						</div>
+
+				</div>
+
+			</div>
+
+				<div class="node-stats">
+					<dl class="pairs pairs--rows">
+						<dt>Threads</dt>
+						<dd>3.3K</dd>
+					</dl>
+					<dl class="pairs pairs--rows">
+						<dt>Messages</dt>
+						<dd>31.4K</dd>
+					</dl>
+				</div>
+
+			<div class="node-extra">
+				
+					<div class="node-extra-icon">
+						
+							<a href="/members/davidhelp.203901/" class="avatar avatar--xs avatar--default avatar--default--dynamic" data-user-id="203901" data-xf-init="member-tooltip" style="background-color: #145214; color: #47d147">
+			<span class="avatar-u203901-s" role="img" aria-label="davidhelp">D</span> 
+		</a>
+						
+					</div>
+					<div class="node-extra-row">
+						
+							<a href="/threads/monitor-turns-black-when-using-a-cable-matters-kvm-switch.223882/post-2744895" class="node-extra-title" title="Monitor turns black when using a Cable Matters KVM switch">Monitor turns black when using a Cable Matters KVM switch</a>
+						
+					</div>
+					<div class="node-extra-row">
+						<ul class="listInline listInline--bullet">
+							<li><time  class="node-extra-date u-dt" dir="auto" datetime="2026-12-09T17:41:00-0500" data-timestamp="1796856060" data-date="Dec 9, 2026" data-time="5:41 PM" data-short="1d" title="Dec 9, 2026 at 5:41 PM">Wednesday at 5:41 PM</time></li>
+							
+								<li class="node-extra-user"><a href="/members/davidhelp.203901/" class="username " dir="auto" data-user-id="203901" data-xf-init="member-tooltip">davidhelp</a></li>
+							
+						</ul>
+					</div>
+				
+			</div>
+		</div>
+	</div>
+
+	<div class="node node--id127 node--depth2 node--forum node--unread">
+		<div class="node-body">
+			<span class="node-icon" aria-hidden="true">
+				<i class="fa--xf fal fa-comments "></i>
+			</span>
+			<div class="node-main js-nodeMain">
+
+				<h3 class="node-title">
+					<a href="/forums/sound-audio.127/" data-xf-init="element-tooltip" data-shortcut="node-description">Sound &amp; Audio</a>
+
+        <span class="sv-user-activity--viewer-count">(250 Viewers)</span>
+
+				</h3>
+				
+					<div class="node-description node-description--tooltip js-nodeDescTooltip">Sound card and general audio support.</div>
+
+				<div class="node-meta">
+					
+						<div class="node-statsMeta">
+							<dl class="pairs pairs--inline">
+								<dt>Threads</dt>
+								<dd>2.4K</dd>
+							</dl>
+							<dl class="pairs pairs--inline">
+								<dt>Messages</dt>
+								<dd>27.7K</dd>
+							</dl>
+						</div>
+
+				</div>
+
+			</div>
+
+				<div class="node-stats">
+					<dl class="pairs pairs--rows">
+						<dt>Threads</dt>
+						<dd>2.4K</dd>
+					</dl>
+					<dl class="pairs pairs--rows">
+						<dt>Messages</dt>
+						<dd>27.7K</dd>
+					</dl>
+				</div>
+
+			<div class="node-extra">
+				
+					<div class="node-extra-icon">
+						
+							<a href="/members/dalchina.2819/" class="avatar avatar--xs" data-user-id="2819" data-xf-init="member-tooltip">
+			<img src="/data/avatars/s/2/2819.jpg?1792572853"  alt="dalchina" class="avatar-u2819-s" width="48" height="48" loading="lazy" /> 
+		</a>
+						
+					</div>
+					<div class="node-extra-row">
+						
+							<a href="/threads/how-to-eliminate-volume-control-sound.223226/post-2744995" class="node-extra-title" title="How to eliminate volume control sound?">How to eliminate volume control sound?</a>
+						
+					</div>
+					<div class="node-extra-row">
+						<ul class="listInline listInline--bullet">
+							<li><time  class="node-extra-date u-dt" dir="auto" datetime="2026-12-11T04:03:47-0500" data-timestamp="1796979827" data-date="Dec 11, 2026" data-time="4:03 AM" data-short="1h" title="Dec 11, 2026 at 4:03 AM">Today at 4:03 AM</time></li>
+							
+								<li class="node-extra-user"><a href="/members/dalchina.2819/" class="username " dir="auto" data-user-id="2819" data-xf-init="member-tooltip">dalchina</a></li>
+							
+						</ul>
+					</div>
+				
+			</div>
+		</div>
+	</div>
+
+	<div class="node node--id128 node--depth2 node--forum node--unread">
+		<div class="node-body">
+			<span class="node-icon" aria-hidden="true">
+				<i class="fa--xf fal fa-comments "></i>
+			</span>
+			<div class="node-main js-nodeMain">
+
+				<h3 class="node-title">
+					<a href="/forums/bsod-crashes-and-debugging.128/" data-xf-init="element-tooltip" data-shortcut="node-description">BSOD Crashes and Debugging</a>
+
+        <span class="sv-user-activity--viewer-count">(275 Viewers)</span>
+
+				</h3>
+				
+					<div class="node-description node-description--tooltip js-nodeDescTooltip">BSOD crash analysis and help.</div>
+
+				<div class="node-meta">
+					
+						<div class="node-statsMeta">
+							<dl class="pairs pairs--inline">
+								<dt>Threads</dt>
+								<dd>8.3K</dd>
+							</dl>
+							<dl class="pairs pairs--inline">
+								<dt>Messages</dt>
+								<dd>88.4K</dd>
+							</dl>
+						</div>
+
+				</div>
+
+			</div>
+
+				<div class="node-stats">
+					<dl class="pairs pairs--rows">
+						<dt>Threads</dt>
+						<dd>8.3K</dd>
+					</dl>
+					<dl class="pairs pairs--rows">
+						<dt>Messages</dt>
+						<dd>88.4K</dd>
+					</dl>
+				</div>
+
+			<div class="node-extra">
+				
+					<div class="node-extra-icon">
+						
+							<a href="/members/siw2.4803/" class="avatar avatar--xs" data-user-id="4803" data-xf-init="member-tooltip">
+			<img src="/data/avatars/s/4/4803.jpg?1792572853"  alt="SIW2" class="avatar-u4803-s" width="48" height="48" loading="lazy" /> 
+		</a>
+						
+					</div>
+					<div class="node-extra-row">
+						
+							<a href="/threads/bsod-on-startup-cant-restore-boot-files.223813/post-2743782" class="node-extra-title" title="BSoD on startup, can&#039;t restore boot files">BSoD on startup, can&#039;t restore boot files</a>
+						
+					</div>
+					<div class="node-extra-row">
+						<ul class="listInline listInline--bullet">
+							<li><time  class="node-extra-date u-dt" dir="auto" datetime="2026-11-19T21:48:31-0500" data-timestamp="1795142911" data-date="Nov 19, 2026" data-time="9:48 PM" data-short="21d" title="Nov 19, 2026 at 9:48 PM">Nov 19, 2026</time></li>
+							
+								<li class="node-extra-user"><a href="/members/siw2.4803/" class="username " dir="auto" data-user-id="4803" data-xf-init="member-tooltip">SIW2</a></li>
+							
+						</ul>
+					</div>
+				
+			</div>
+		</div>
+	</div>
+
+	<div class="node node--id129 node--depth2 node--forum node--unread">
+		<div class="node-body">
+			<span class="node-icon" aria-hidden="true">
+				<i class="fa--xf fal fa-comments "></i>
+			</span>
+			<div class="node-main js-nodeMain">
+
+				<h3 class="node-title">
+					<a href="/forums/software-and-apps.129/" data-xf-init="element-tooltip" data-shortcut="node-description">Software and Apps</a>
+
+        <span class="sv-user-activity--viewer-count">(627 Viewers)</span>
+
+				</h3>
+				
+					<div class="node-description node-description--tooltip js-nodeDescTooltip">General software and App help and support.</div>
+
+				<div class="node-meta">
+					
+						<div class="node-statsMeta">
+							<dl class="pairs pairs--inline">
+								<dt>Threads</dt>
+								<dd>10K</dd>
+							</dl>
+							<dl class="pairs pairs--inline">
+								<dt>Messages</dt>
+								<dd>85.2K</dd>
+							</dl>
+						</div>
+
+				</div>
+
+			</div>
+
+				<div class="node-stats">
+					<dl class="pairs pairs--rows">
+						<dt>Threads</dt>
+						<dd>10K</dd>
+					</dl>
+					<dl class="pairs pairs--rows">
+						<dt>Messages</dt>
+						<dd>85.2K</dd>
+					</dl>
+				</div>
+
+			<div class="node-extra">
+				
+					<div class="node-extra-icon">
+						
+							<a href="/members/siw2.4803/" class="avatar avatar--xs" data-user-id="4803" data-xf-init="member-tooltip">
+			<img src="/data/avatars/s/4/4803.jpg?1792572853"  alt="SIW2" class="avatar-u4803-s" width="48" height="48" loading="lazy" /> 
+		</a>
+						
+					</div>
+					<div class="node-extra-row">
+						
+							<a href="/threads/win10xpe-build-your-own-rescue-media-2.182581/post-2744991" class="node-extra-title" title="Win10XPE - Build Your Own Rescue Media [2]">Win10XPE - Build Your Own Rescue Media [2]</a>
+						
+					</div>
+					<div class="node-extra-row">
+						<ul class="listInline listInline--bullet">
+							<li><time  class="node-extra-date u-dt" dir="auto" datetime="2026-12-11T03:04:03-0500" data-timestamp="1796976243" data-date="Dec 11, 2026" data-time="3:04 AM" data-short="2h" title="Dec 11, 2026 at 3:04 AM">Today at 3:04 AM</time></li>
+							
+								<li class="node-extra-user"><a href="/members/siw2.4803/" class="username " dir="auto" data-user-id="4803" data-xf-init="member-tooltip">SIW2</a></li>
+							
+						</ul>
+					</div>
+				
+			</div>
+		</div>
+	</div>
+
+	<div class="node node--id169 node--depth2 node--forum node--unread">
+		<div class="node-body">
+			<span class="node-icon" aria-hidden="true">
+				<i class="fa--xf fal fa-comments "></i>
+			</span>
+			<div class="node-main js-nodeMain">
+
+				<h3 class="node-title">
+					<a href="/forums/microsoft-office-and-365.169/" data-xf-init="element-tooltip" data-shortcut="node-description">Microsoft Office and 365</a>
+
+        <span class="sv-user-activity--viewer-count">(179 Viewers)</span>
+
+				</h3>
+				
+					<div class="node-description node-description--tooltip js-nodeDescTooltip">Help with Microsoft office products.</div>
+
+				<div class="node-meta">
+					
+						<div class="node-statsMeta">
+							<dl class="pairs pairs--inline">
+								<dt>Threads</dt>
+								<dd>2.6K</dd>
+							</dl>
+							<dl class="pairs pairs--inline">
+								<dt>Messages</dt>
+								<dd>19.6K</dd>
+							</dl>
+						</div>
+
+				</div>
+
+			</div>
+
+				<div class="node-stats">
+					<dl class="pairs pairs--rows">
+						<dt>Threads</dt>
+						<dd>2.6K</dd>
+					</dl>
+					<dl class="pairs pairs--rows">
+						<dt>Messages</dt>
+						<dd>19.6K</dd>
+					</dl>
+				</div>
+
+			<div class="node-extra">
+				
+					<div class="node-extra-icon">
+						
+							<a href="/members/brink.2/" class="avatar avatar--xs" data-user-id="2" data-xf-init="member-tooltip">
+			<img src="/data/avatars/s/0/2.jpg?1795787449" srcset="/data/avatars/m/0/2.jpg?1795787449 2x" alt="Brink" class="avatar-u2-s" width="48" height="48" loading="lazy" /> 
+		</a>
+						
+					</div>
+					<div class="node-extra-row">
+						
+							<a href="/threads/latest-office-and-microsoft-365-updates-for-windows.106223/post-2744966" class="node-extra-title" title="Latest Office and Microsoft 365 Updates for Windows">Latest Office and Microsoft 365 Updates for Windows</a>
+						
+					</div>
+					<div class="node-extra-row">
+						<ul class="listInline listInline--bullet">
+							<li><time  class="node-extra-date u-dt" dir="auto" datetime="2026-12-10T17:04:10-0500" data-timestamp="1796940250" data-date="Dec 10, 2026" data-time="5:04 PM" data-short="12h" title="Dec 10, 2026 at 5:04 PM">Yesterday at 5:04 PM</time></li>
+							
+								<li class="node-extra-user"><a href="/members/brink.2/" class="username " dir="auto" data-user-id="2" data-xf-init="member-tooltip"><span class="username--staff username--admin">Brink</span></a></li>
+							
+						</ul>
+					</div>
+				
+			</div>
+		</div>
+	</div>
+
+	<div class="node node--id150 node--depth2 node--forum node--unread">
+		<div class="node-body">
+			<span class="node-icon" aria-hidden="true">
+				<i class="fa--xf fal fa-comments "></i>
+			</span>
+			<div class="node-main js-nodeMain">
+
+				<h3 class="node-title">
+					<a href="/forums/backup-and-restore.150/" data-xf-init="element-tooltip" data-shortcut="node-description">Backup and Restore</a>
+
+        <span class="sv-user-activity--viewer-count">(426 Viewers)</span>
+
+				</h3>
+				
+					<div class="node-description node-description--tooltip js-nodeDescTooltip">Windows 10 backup and restore help and support</div>
+
+				<div class="node-meta">
+					
+						<div class="node-statsMeta">
+							<dl class="pairs pairs--inline">
+								<dt>Threads</dt>
+								<dd>3.5K</dd>
+							</dl>
+							<dl class="pairs pairs--inline">
+								<dt>Messages</dt>
+								<dd>44K</dd>
+							</dl>
+						</div>
+
+				</div>
+
+			</div>
+
+				<div class="node-stats">
+					<dl class="pairs pairs--rows">
+						<dt>Threads</dt>
+						<dd>3.5K</dd>
+					</dl>
+					<dl class="pairs pairs--rows">
+						<dt>Messages</dt>
+						<dd>44K</dd>
+					</dl>
+				</div>
+
+			<div class="node-extra">
+				
+					<div class="node-extra-icon">
+						
+							<a href="/members/cuspate.168706/" class="avatar avatar--xs avatar--default avatar--default--dynamic" data-user-id="168706" data-xf-init="member-tooltip" style="background-color: #ccadeb; color: #732eb8">
+			<span class="avatar-u168706-s" role="img" aria-label="Cuspate">C</span> 
+		</a>
+						
+					</div>
+					<div class="node-extra-row">
+						
+							<a href="/threads/new-macrium-reflect-updates-2.143557/post-2744290" class="node-extra-title" title="New Macrium Reflect Updates [2]">New Macrium Reflect Updates [2]</a>
+						
+					</div>
+					<div class="node-extra-row">
+						<ul class="listInline listInline--bullet">
+							<li><time  class="node-extra-date u-dt" dir="auto" datetime="2026-11-29T11:18:38-0500" data-timestamp="1795969118" data-date="Nov 29, 2026" data-time="11:18 AM" data-short="11d" title="Nov 29, 2026 at 11:18 AM">Nov 29, 2026</time></li>
+							
+								<li class="node-extra-user"><a href="/members/cuspate.168706/" class="username " dir="auto" data-user-id="168706" data-xf-init="member-tooltip">Cuspate</a></li>
+							
+						</ul>
+					</div>
+				
+			</div>
+		</div>
+	</div>
+
+	<div class="node node--id130 node--depth2 node--forum node--unread">
+		<div class="node-body">
+			<span class="node-icon" aria-hidden="true">
+				<i class="fa--xf fal fa-comments "></i>
+			</span>
+			<div class="node-main js-nodeMain">
+
+				<h3 class="node-title">
+					<a href="/forums/windows-updates-and-activation.130/" data-xf-init="element-tooltip" data-shortcut="node-description">Windows Updates and Activation</a>
+
+        <span class="sv-user-activity--viewer-count">(521 Viewers)</span>
+
+				</h3>
+				
+					<div class="node-description node-description--tooltip js-nodeDescTooltip">Windows 10 updates and activation discussion.</div>
+
+				<div class="node-meta">
+					
+						<div class="node-statsMeta">
+							<dl class="pairs pairs--inline">
+								<dt>Threads</dt>
+								<dd>6.4K</dd>
+							</dl>
+							<dl class="pairs pairs--inline">
+								<dt>Messages</dt>
+								<dd>62.2K</dd>
+							</dl>
+						</div>
+
+				</div>
+
+			</div>
+
+				<div class="node-stats">
+					<dl class="pairs pairs--rows">
+						<dt>Threads</dt>
+						<dd>6.4K</dd>
+					</dl>
+					<dl class="pairs pairs--rows">
+						<dt>Messages</dt>
+						<dd>62.2K</dd>
+					</dl>
+				</div>
+
+			<div class="node-extra">
+				
+					<div class="node-extra-icon">
+						
+							<a href="/members/nick-adsl-uk.2380/" class="avatar avatar--xs" data-user-id="2380" data-xf-init="member-tooltip">
+			<img src="/data/avatars/s/2/2380.jpg?1792572853" srcset="/data/avatars/m/2/2380.jpg?1792572853 2x" alt="NICK ADSL UK" class="avatar-u2380-s" width="48" height="48" loading="lazy" /> 
+		</a>
+						
+					</div>
+					<div class="node-extra-row">
+						
+							<a href="/threads/microsoft-december-2026-security-updates.223878/post-2744827" class="node-extra-title" title="Microsoft December 2026 Security Updates">Microsoft December 2026 Security Updates</a>
+						
+					</div>
+					<div class="node-extra-row">
+						<ul class="listInline listInline--bullet">
+							<li><time  class="node-extra-date u-dt" dir="auto" datetime="2026-12-08T13:11:54-0500" data-timestamp="1796753514" data-date="Dec 8, 2026" data-time="1:11 PM" data-short="2d" title="Dec 8, 2026 at 1:11 PM">Tuesday at 1:11 PM</time></li>
+							
+								<li class="node-extra-user"><a href="/members/nick-adsl-uk.2380/" class="username " dir="auto" data-user-id="2380" data-xf-init="member-tooltip">NICK ADSL UK</a></li>
+							
+						</ul>
+					</div>
+				
+			</div>
+		</div>
+	</div>
+
+	<div class="node node--id131 node--depth2 node--forum node--unread">
+		<div class="node-body">
+			<span class="node-icon" aria-hidden="true">
+				<i class="fa--xf fal fa-comments "></i>
+			</span>
+			<div class="node-main js-nodeMain">
+
+				<h3 class="node-title">
+					<a href="/forums/user-accounts-and-family-safety.131/" data-xf-init="element-tooltip" data-shortcut="node-description">User Accounts and Family Safety</a>
+
+        <span class="sv-user-activity--viewer-count">(183 Viewers)</span>
+
+				</h3>
+				
+					<div class="node-description node-description--tooltip js-nodeDescTooltip">User account and parental setting help and support.</div>
+
+				<div class="node-meta">
+					
+						<div class="node-statsMeta">
+							<dl class="pairs pairs--inline">
+								<dt>Threads</dt>
+								<dd>3.8K</dd>
+							</dl>
+							<dl class="pairs pairs--inline">
+								<dt>Messages</dt>
+								<dd>26.7K</dd>
+							</dl>
+						</div>
+
+				</div>
+
+			</div>
+
+				<div class="node-stats">
+					<dl class="pairs pairs--rows">
+						<dt>Threads</dt>
+						<dd>3.8K</dd>
+					</dl>
+					<dl class="pairs pairs--rows">
+						<dt>Messages</dt>
+						<dd>26.7K</dd>
+					</dl>
+				</div>
+
+			<div class="node-extra">
+				
+					<div class="node-extra-icon">
+						
+							<a href="/members/gvd.225700/" class="avatar avatar--xs avatar--default avatar--default--dynamic" data-user-id="225700" data-xf-init="member-tooltip" style="background-color: #666699; color: #d1d1e0">
+			<span class="avatar-u225700-s" role="img" aria-label="GvD">G</span> 
+		</a>
+						
+					</div>
+					<div class="node-extra-row">
+						
+							<a href="/threads/microsoft-sign-in-pop-ups-sso-and-windows-hello-in-w10.223880/post-2744838" class="node-extra-title" title="Microsoft sign-in pop-ups (SSO and Windows Hello) in W10">Microsoft sign-in pop-ups (SSO and Windows Hello) in W10</a>
+						
+					</div>
+					<div class="node-extra-row">
+						<ul class="listInline listInline--bullet">
+							<li><time  class="node-extra-date u-dt" dir="auto" datetime="2026-12-08T15:06:20-0500" data-timestamp="1796760380" data-date="Dec 8, 2026" data-time="3:06 PM" data-short="2d" title="Dec 8, 2026 at 3:06 PM">Tuesday at 3:06 PM</time></li>
+							
+								<li class="node-extra-user"><a href="/members/gvd.225700/" class="username " dir="auto" data-user-id="225700" data-xf-init="member-tooltip">GvD</a></li>
+							
+						</ul>
+					</div>
+				
+			</div>
+		</div>
+	</div>
+
+	<div class="node node--id132 node--depth2 node--forum node--unread">
+		<div class="node-body">
+			<span class="node-icon" aria-hidden="true">
+				<i class="fa--xf fal fa-comments "></i>
+			</span>
+			<div class="node-main js-nodeMain">
+
+				<h3 class="node-title">
+					<a href="/forums/browsers-and-email.132/" data-xf-init="element-tooltip" data-shortcut="node-description">Browsers and Email</a>
+
+        <span class="sv-user-activity--viewer-count">(767 Viewers)</span>
+
+				</h3>
+				
+					<div class="node-description node-description--tooltip js-nodeDescTooltip">Internet browser and Email help and support.</div>
+
+				<div class="node-meta">
+					
+						<div class="node-statsMeta">
+							<dl class="pairs pairs--inline">
+								<dt>Threads</dt>
+								<dd>7.3K</dd>
+							</dl>
+							<dl class="pairs pairs--inline">
+								<dt>Messages</dt>
+								<dd>72K</dd>
+							</dl>
+						</div>
+
+				</div>
+
+			</div>
+
+				<div class="node-stats">
+					<dl class="pairs pairs--rows">
+						<dt>Threads</dt>
+						<dd>7.3K</dd>
+					</dl>
+					<dl class="pairs pairs--rows">
+						<dt>Messages</dt>
+						<dd>72K</dd>
+					</dl>
+				</div>
+
+			<div class="node-extra">
+				
+					<div class="node-extra-icon">
+						
+							<a href="/members/dortmunder.99238/" class="avatar avatar--xs avatar--default avatar--default--dynamic" data-user-id="99238" data-xf-init="member-tooltip" style="background-color: #3366cc; color: #c2d1f0">
+			<span class="avatar-u99238-s" role="img" aria-label="dortmunder">D</span> 
+		</a>
+						
+					</div>
+					<div class="node-extra-row">
+						
+							<a href="/threads/logging-in-to-sites-using-passkey.223890/post-2744989" class="node-extra-title" title="Logging in to sites using Passkey"><span class="label label--green" dir="auto">Solved</span><span class="label-append">&nbsp;</span>Logging in to sites using Passkey</a>
+						
+					</div>
+					<div class="node-extra-row">
+						<ul class="listInline listInline--bullet">
+							<li><time  class="node-extra-date u-dt" dir="auto" datetime="2026-12-11T02:04:13-0500" data-timestamp="1796972653" data-date="Dec 11, 2026" data-time="2:04 AM" data-short="3h" title="Dec 11, 2026 at 2:04 AM">Today at 2:04 AM</time></li>
+							
+								<li class="node-extra-user"><a href="/members/dortmunder.99238/" class="username " dir="auto" data-user-id="99238" data-xf-init="member-tooltip">dortmunder</a></li>
+							
+						</ul>
+					</div>
+				
+			</div>
+		</div>
+	</div>
+
+	<div class="node node--id135 node--depth2 node--forum node--unread">
+		<div class="node-body">
+			<span class="node-icon" aria-hidden="true">
+				<i class="fa--xf fal fa-comments "></i>
+			</span>
+			<div class="node-main js-nodeMain">
+
+				<h3 class="node-title">
+					<a href="/forums/antivirus-firewalls-and-system-security.135/" data-xf-init="element-tooltip" data-shortcut="node-description">AntiVirus, Firewalls and System Security</a>
+
+        <span class="sv-user-activity--viewer-count">(248 Viewers)</span>
+
+				</h3>
+				
+					<div class="node-description node-description--tooltip js-nodeDescTooltip">Windows 10 Antivirus and firewall help and support.</div>
+
+				<div class="node-meta">
+					
+						<div class="node-statsMeta">
+							<dl class="pairs pairs--inline">
+								<dt>Threads</dt>
+								<dd>4.3K</dd>
+							</dl>
+							<dl class="pairs pairs--inline">
+								<dt>Messages</dt>
+								<dd>45.1K</dd>
+							</dl>
+						</div>
+
+				</div>
+
+			</div>
+
+				<div class="node-stats">
+					<dl class="pairs pairs--rows">
+						<dt>Threads</dt>
+						<dd>4.3K</dd>
+					</dl>
+					<dl class="pairs pairs--rows">
+						<dt>Messages</dt>
+						<dd>45.1K</dd>
+					</dl>
+				</div>
+
+			<div class="node-extra">
+				
+					<div class="node-extra-icon">
+						
+							<a href="/members/zbook.99726/" class="avatar avatar--xs avatar--default avatar--default--dynamic" data-user-id="99726" data-xf-init="member-tooltip" style="background-color: #996699; color: #2e1f2e">
+			<span class="avatar-u99726-s" role="img" aria-label="zbook">Z</span> 
+		</a>
+						
+					</div>
+					<div class="node-extra-row">
+						
+							<a href="/threads/windows-security-quick-scan-fails.223894/post-2744997" class="node-extra-title" title="Windows security quick scan fails">Windows security quick scan fails</a>
+						
+					</div>
+					<div class="node-extra-row">
+						<ul class="listInline listInline--bullet">
+							<li><time  class="node-extra-date u-dt" dir="auto" datetime="2026-12-11T04:15:24-0500" data-timestamp="1796980524" data-date="Dec 11, 2026" data-time="4:15 AM" data-short="55m" title="Dec 11, 2026 at 4:15 AM">55 minutes ago</time></li>
+							
+								<li class="node-extra-user"><a href="/members/zbook.99726/" class="username " dir="auto" data-user-id="99726" data-xf-init="member-tooltip">zbook</a></li>
+							
+						</ul>
+					</div>
+				
+			</div>
+		</div>
+	</div>
+
+	<div class="node node--id136 node--depth2 node--forum node--read">
+		<div class="node-body">
+			<span class="node-icon" aria-hidden="true">
+				<i class="fa--xf fal fa-comments "></i>
+			</span>
+			<div class="node-main js-nodeMain">
+
+				<h3 class="node-title">
+					<a href="/forums/virtualization.136/" data-xf-init="element-tooltip" data-shortcut="node-description">Virtualization</a>
+
+        <span class="sv-user-activity--viewer-count">(97 Viewers)</span>
+
+				</h3>
+				
+					<div class="node-description node-description--tooltip js-nodeDescTooltip">Windows 10 Virtualization technology discussion.</div>
+
+				<div class="node-meta">
+					
+						<div class="node-statsMeta">
+							<dl class="pairs pairs--inline">
+								<dt>Threads</dt>
+								<dd>1.2K</dd>
+							</dl>
+							<dl class="pairs pairs--inline">
+								<dt>Messages</dt>
+								<dd>8.6K</dd>
+							</dl>
+						</div>
+
+				</div>
+
+			</div>
+
+				<div class="node-stats">
+					<dl class="pairs pairs--rows">
+						<dt>Threads</dt>
+						<dd>1.2K</dd>
+					</dl>
+					<dl class="pairs pairs--rows">
+						<dt>Messages</dt>
+						<dd>8.6K</dd>
+					</dl>
+				</div>
+
+			<div class="node-extra">
+				
+					<div class="node-extra-icon">
+						
+							<a href="/members/cereberus.45380/" class="avatar avatar--xs" data-user-id="45380" data-xf-init="member-tooltip">
+			<img src="/data/avatars/s/45/45380.jpg?1792572883"  alt="cereberus" class="avatar-u45380-s" width="48" height="48" loading="lazy" /> 
+		</a>
+						
+					</div>
+					<div class="node-extra-row">
+						
+							<a href="/threads/move-hyper-v-guest-to-new-drive.223504/post-2738106" class="node-extra-title" title="Move Hyper-V Guest to New drive.">Move Hyper-V Guest to New drive.</a>
+						
+					</div>
+					<div class="node-extra-row">
+						<ul class="listInline listInline--bullet">
+							<li><time  class="node-extra-date u-dt" dir="auto" datetime="2026-08-23T05:21:46-0400" data-timestamp="1787476906" data-date="Aug 23, 2026" data-time="5:21 AM" data-short="Aug 23" title="Aug 23, 2026 at 5:21 AM">Aug 23, 2026</time></li>
+							
+								<li class="node-extra-user"><a href="/members/cereberus.45380/" class="username " dir="auto" data-user-id="45380" data-xf-init="member-tooltip">cereberus</a></li>
+							
+						</ul>
+					</div>
+				
+			</div>
+		</div>
+	</div>
+
+	<div class="node node--id133 node--depth2 node--forum node--unread">
+		<div class="node-body">
+			<span class="node-icon" aria-hidden="true">
+				<i class="fa--xf fal fa-comments "></i>
+			</span>
+			<div class="node-main js-nodeMain">
+
+				<h3 class="node-title">
+					<a href="/forums/customization.133/" data-xf-init="element-tooltip" data-shortcut="node-description">Customization</a>
+
+        <span class="sv-user-activity--viewer-count">(196 Viewers)</span>
+
+				</h3>
+				
+					<div class="node-description node-description--tooltip js-nodeDescTooltip">Themes and Windows 10 customization.</div>
+
+				<div class="node-meta">
+					
+						<div class="node-statsMeta">
+							<dl class="pairs pairs--inline">
+								<dt>Threads</dt>
+								<dd>3.4K</dd>
+							</dl>
+							<dl class="pairs pairs--inline">
+								<dt>Messages</dt>
+								<dd>25.6K</dd>
+							</dl>
+						</div>
+
+				</div>
+
+			</div>
+
+				<div class="node-stats">
+					<dl class="pairs pairs--rows">
+						<dt>Threads</dt>
+						<dd>3.4K</dd>
+					</dl>
+					<dl class="pairs pairs--rows">
+						<dt>Messages</dt>
+						<dd>25.6K</dd>
+					</dl>
+				</div>
+
+			<div class="node-extra">
+				
+					<div class="node-extra-icon">
+						
+							<a href="/members/davy49.3210/" class="avatar avatar--xs" data-user-id="3210" data-xf-init="member-tooltip">
+			<img src="/data/avatars/s/3/3210.jpg?1792572853"  alt="Davy49" class="avatar-u3210-s" width="48" height="48" loading="lazy" /> 
+		</a>
+						
+					</div>
+					<div class="node-extra-row">
+						
+							<a href="/threads/center-windows-10-taskbar-icons-just-like-11.182613/post-2744944" class="node-extra-title" title="Center Windows 10 Taskbar Icons Just Like 11"><span class="label label--green" dir="auto">Solved</span><span class="label-append">&nbsp;</span>Center Windows 10 Taskbar Icons Just Like 11</a>
+						
+					</div>
+					<div class="node-extra-row">
+						<ul class="listInline listInline--bullet">
+							<li><time  class="node-extra-date u-dt" dir="auto" datetime="2026-12-10T12:36:14-0500" data-timestamp="1796924174" data-date="Dec 10, 2026" data-time="12:36 PM" data-short="16h" title="Dec 10, 2026 at 12:36 PM">Yesterday at 12:36 PM</time></li>
+							
+								<li class="node-extra-user"><a href="/members/davy49.3210/" class="username " dir="auto" data-user-id="3210" data-xf-init="member-tooltip">Davy49</a></li>
+							
+						</ul>
+					</div>
+				
+			</div>
+		</div>
+	</div>
+
+	<div class="node node--id134 node--depth2 node--forum node--unread">
+		<div class="node-body">
+			<span class="node-icon" aria-hidden="true">
+				<i class="fa--xf fal fa-comments "></i>
+			</span>
+			<div class="node-main js-nodeMain">
+
+				<h3 class="node-title">
+					<a href="/forums/gaming.134/" data-xf-init="element-tooltip" data-shortcut="node-description">Gaming</a>
+
+        <span class="sv-user-activity--viewer-count">(121 Viewers)</span>
+
+				</h3>
+				
+					<div class="node-description node-description--tooltip js-nodeDescTooltip">Latest games discussion, information and tweaks.</div>
+
+				<div class="node-meta">
+					
+						<div class="node-statsMeta">
+							<dl class="pairs pairs--inline">
+								<dt>Threads</dt>
+								<dd>1.6K</dd>
+							</dl>
+							<dl class="pairs pairs--inline">
+								<dt>Messages</dt>
+								<dd>17.8K</dd>
+							</dl>
+						</div>
+
+				</div>
+
+			</div>
+
+				<div class="node-stats">
+					<dl class="pairs pairs--rows">
+						<dt>Threads</dt>
+						<dd>1.6K</dd>
+					</dl>
+					<dl class="pairs pairs--rows">
+						<dt>Messages</dt>
+						<dd>17.8K</dd>
+					</dl>
+				</div>
+
+			<div class="node-extra">
+				
+					<div class="node-extra-icon">
+						
+							<a href="/members/malneb.202405/" class="avatar avatar--xs" data-user-id="202405" data-xf-init="member-tooltip">
+			<img src="/data/avatars/s/202/202405.jpg?1792572940" srcset="/data/avatars/m/202/202405.jpg?1792572940 2x" alt="Malneb" class="avatar-u202405-s" width="48" height="48" loading="lazy" /> 
+		</a>
+						
+					</div>
+					<div class="node-extra-row">
+						
+							<a href="/threads/what-games-are-you-playing-right-now-3.200681/post-2743368" class="node-extra-title" title="What Games are you playing right now? [3]">What Games are you playing right now? [3]</a>
+						
+					</div>
+					<div class="node-extra-row">
+						<ul class="listInline listInline--bullet">
+							<li><time  class="node-extra-date u-dt" dir="auto" datetime="2026-11-12T08:15:30-0500" data-timestamp="1794489330" data-date="Nov 12, 2026" data-time="8:15 AM" data-short="28d" title="Nov 12, 2026 at 8:15 AM">Nov 12, 2026</time></li>
+							
+								<li class="node-extra-user"><a href="/members/malneb.202405/" class="username " dir="auto" data-user-id="202405" data-xf-init="member-tooltip">Malneb</a></li>
+							
+						</ul>
+					</div>
+				
+			</div>
+		</div>
+	</div>
+
+	<div class="node node--id148 node--depth2 node--forum node--unread">
+		<div class="node-body">
+			<span class="node-icon" aria-hidden="true">
+				<i class="fa--xf fal fa-comments "></i>
+			</span>
+			<div class="node-main js-nodeMain">
+
+				<h3 class="node-title">
+					<a href="/forums/pc-custom-builds-and-overclocking.148/" data-xf-init="element-tooltip" data-shortcut="node-description">PC Custom Builds and Overclocking</a>
+
+        <span class="sv-user-activity--viewer-count">(258 Viewers)</span>
+
+				</h3>
+				
+					<div class="node-description node-description--tooltip js-nodeDescTooltip">PC building, modding, overclocking, benchmarking & cooling discussion.</div>
+
+				<div class="node-meta">
+					
+						<div class="node-statsMeta">
+							<dl class="pairs pairs--inline">
+								<dt>Threads</dt>
+								<dd>1.1K</dd>
+							</dl>
+							<dl class="pairs pairs--inline">
+								<dt>Messages</dt>
+								<dd>47K</dd>
+							</dl>
+						</div>
+
+				</div>
+
+			</div>
+
+				<div class="node-stats">
+					<dl class="pairs pairs--rows">
+						<dt>Threads</dt>
+						<dd>1.1K</dd>
+					</dl>
+					<dl class="pairs pairs--rows">
+						<dt>Messages</dt>
+						<dd>47K</dd>
+					</dl>
+				</div>
+
+			<div class="node-extra">
+				
+					<div class="node-extra-icon">
+						
+							<a href="/members/bree.79364/" class="avatar avatar--xs" data-user-id="79364" data-xf-init="member-tooltip">
+			<img src="/data/avatars/s/79/79364.jpg?1792572893" srcset="/data/avatars/m/79/79364.jpg?1792572893 2x" alt="Bree" class="avatar-u79364-s" width="48" height="48" loading="lazy" /> 
+		</a>
+						
+					</div>
+					<div class="node-extra-row">
+						
+							<a href="/threads/advice-needed-on-an-asus-k52f-memory-increase-windows10-home-64bit.223836/post-2744193" class="node-extra-title" title="advice needed on an ASUS K52F memory increase, windows10 home, 64bit">advice needed on an ASUS K52F memory increase, windows10 home, 64bit</a>
+						
+					</div>
+					<div class="node-extra-row">
+						<ul class="listInline listInline--bullet">
+							<li><time  class="node-extra-date u-dt" dir="auto" datetime="2026-11-27T14:07:40-0500" data-timestamp="1795806460" data-date="Nov 27, 2026" data-time="2:07 PM" data-short="13d" title="Nov 27, 2026 at 2:07 PM">Nov 27, 2026</time></li>
+							
+								<li class="node-extra-user"><a href="/members/bree.79364/" class="username " dir="auto" data-user-id="79364" data-xf-init="member-tooltip">Bree</a></li>
+							
+						</ul>
+					</div>
+				
+			</div>
+		</div>
+	</div>
+
+	<div class="node node--id149 node--depth2 node--forum node--unread">
+		<div class="node-body">
+			<span class="node-icon" aria-hidden="true">
+				<i class="fa--xf fal fa-comments "></i>
+			</span>
+			<div class="node-main js-nodeMain">
+
+				<h3 class="node-title">
+					<a href="/forums/windows-insider.149/" data-xf-init="element-tooltip" data-shortcut="node-description">Windows Insider</a>
+
+        <span class="sv-user-activity--viewer-count">(60 Viewers)</span>
+
+				</h3>
+				
+					<div class="node-description node-description--tooltip js-nodeDescTooltip">Discuss Windows Insider builds.</div>
+
+				<div class="node-meta">
+					
+						<div class="node-statsMeta">
+							<dl class="pairs pairs--inline">
+								<dt>Threads</dt>
+								<dd>1.1K</dd>
+							</dl>
+							<dl class="pairs pairs--inline">
+								<dt>Messages</dt>
+								<dd>12.7K</dd>
+							</dl>
+						</div>
+
+				</div>
+
+			</div>
+
+				<div class="node-stats">
+					<dl class="pairs pairs--rows">
+						<dt>Threads</dt>
+						<dd>1.1K</dd>
+					</dl>
+					<dl class="pairs pairs--rows">
+						<dt>Messages</dt>
+						<dd>12.7K</dd>
+					</dl>
+				</div>
+
+			<div class="node-extra">
+				
+					<div class="node-extra-icon">
+						
+							<a href="/members/cereberus.45380/" class="avatar avatar--xs" data-user-id="45380" data-xf-init="member-tooltip">
+			<img src="/data/avatars/s/45/45380.jpg?1792572883"  alt="cereberus" class="avatar-u45380-s" width="48" height="48" loading="lazy" /> 
+		</a>
+						
+					</div>
+					<div class="node-extra-row">
+						
+							<a href="/threads/dark-theme-doesnt-properly-work-on-file-explorer.115434/post-2744949" class="node-extra-title" title="Dark Theme doesn&#039;t properly work on File Explorer">Dark Theme doesn&#039;t properly work on File Explorer</a>
+						
+					</div>
+					<div class="node-extra-row">
+						<ul class="listInline listInline--bullet">
+							<li><time  class="node-extra-date u-dt" dir="auto" datetime="2026-12-10T13:22:48-0500" data-timestamp="1796926968" data-date="Dec 10, 2026" data-time="1:22 PM" data-short="15h" title="Dec 10, 2026 at 1:22 PM">Yesterday at 1:22 PM</time></li>
+							
+								<li class="node-extra-user"><a href="/members/cereberus.45380/" class="username " dir="auto" data-user-id="45380" data-xf-init="member-tooltip">cereberus</a></li>
+							
+						</ul>
+					</div>
+				
+			</div>
+		</div>
+	</div>
+
+	<div class="node node--id119 node--depth2 node--forum node--unread">
+		<div class="node-body">
+			<span class="node-icon" aria-hidden="true">
+				<i class="fa--xf fal fa-comments "></i>
+			</span>
+			<div class="node-main js-nodeMain">
+
+				<h3 class="node-title">
+					<a href="/forums/chillout-room.119/" data-xf-init="element-tooltip" data-shortcut="node-description">Chillout Room</a>
+
+        <span class="sv-user-activity--viewer-count">(1,130 Viewers)</span>
+
+				</h3>
+				
+					<div class="node-description node-description--tooltip js-nodeDescTooltip">Off topic chat, fun and games</div>
+
+				<div class="node-meta">
+					
+						<div class="node-statsMeta">
+							<dl class="pairs pairs--inline">
+								<dt>Threads</dt>
+								<dd>2.1K</dd>
+							</dl>
+							<dl class="pairs pairs--inline">
+								<dt>Messages</dt>
+								<dd>889.2K</dd>
+							</dl>
+						</div>
+
+				</div>
+
+			</div>
+
+				<div class="node-stats">
+					<dl class="pairs pairs--rows">
+						<dt>Threads</dt>
+						<dd>2.1K</dd>
+					</dl>
+					<dl class="pairs pairs--rows">
+						<dt>Messages</dt>
+						<dd>889.2K</dd>
+					</dl>
+				</div>
+
+			<div class="node-extra">
+				
+					<div class="node-extra-icon">
+						
+							<a href="/members/a-guy.1302/" class="avatar avatar--xs" data-user-id="1302" data-xf-init="member-tooltip">
+			<img src="/data/avatars/s/1/1302.jpg?1792572853" srcset="/data/avatars/m/1/1302.jpg?1792572853 2x" alt="A Guy" class="avatar-u1302-s" width="48" height="48" loading="lazy" /> 
+		</a>
+						
+					</div>
+					<div class="node-extra-row">
+						
+							<a href="/threads/funny-picture-thread-17.209126/post-2744994" class="node-extra-title" title="Funny Picture Thread [17]">Funny Picture Thread [17]</a>
+						
+					</div>
+					<div class="node-extra-row">
+						<ul class="listInline listInline--bullet">
+							<li><time  class="node-extra-date u-dt" dir="auto" datetime="2026-12-11T03:25:36-0500" data-timestamp="1796977536" data-date="Dec 11, 2026" data-time="3:25 AM" data-short="1h" title="Dec 11, 2026 at 3:25 AM">Today at 3:25 AM</time></li>
+							
+								<li class="node-extra-user"><a href="/members/a-guy.1302/" class="username " dir="auto" data-user-id="1302" data-xf-init="member-tooltip">A Guy</a></li>
+							
+						</ul>
+					</div>
+				
+			</div>
+		</div>
+	</div>
+
+			</div>
+		</div>
+	</div>
+
+<div class="block" data-widget-section="onlineNow" data-widget-id="8" data-widget-key="forum_overview_members_online" data-widget-definition="members_online">
+	<div class="block-container">
+		<h3 class="block-minorHeader"><a href="/online/">Members online</a></h3>
+		<div class="block-body">
+			
+				<div class="block-row block-row--minor">
+
+					<ul class="listInline listInline--comma">
+						<li><a href="/members/royalsense11.225722/" class="username " dir="auto" data-user-id="225722" data-xf-init="member-tooltip">royalsense11</a></li><li><a href="/members/ben-myers.112366/" class="username " dir="auto" data-user-id="112366" data-xf-init="member-tooltip"><span class="username--style50">Ben Myers</span></a></li><li><a href="/members/vineet-garg.131709/" class="username " dir="auto" data-user-id="131709" data-xf-init="member-tooltip"><span class="username--style49">Vineet Garg</span></a></li><li><a href="/members/dortmunder.99238/" class="username " dir="auto" data-user-id="99238" data-xf-init="member-tooltip"><span class="username--style46">dortmunder</span></a></li><li><a href="/members/syntoh.165651/" class="username " dir="auto" data-user-id="165651" data-xf-init="member-tooltip"><span class="username--style46">syntoh</span></a></li><li><a href="/members/alderpath72.225647/" class="username " dir="auto" data-user-id="225647" data-xf-init="member-tooltip">alderpath72</a></li><li><a href="/members/gwaihir.137737/" class="username " dir="auto" data-user-id="137737" data-xf-init="member-tooltip"><span class="username--style46">Gwaihir</span></a></li><li><a href="/members/a-guy.1302/" class="username " dir="auto" data-user-id="1302" data-xf-init="member-tooltip"><span class="username--style51">A Guy</span></a></li><li><a href="/members/siw2.4803/" class="username " dir="auto" data-user-id="4803" data-xf-init="member-tooltip"><span class="username--style65">SIW2</span></a></li><li><a href="/members/zbook.99726/" class="username " dir="auto" data-user-id="99726" data-xf-init="member-tooltip"><span class="username--style67">zbook</span></a></li><li><a href="/members/stevexxxxx.224725/" class="username " dir="auto" data-user-id="224725" data-xf-init="member-tooltip">SteveXxXxX</a></li>
+					</ul>
+
+			</div>
+		</div>
+		<div class="block-footer">
+			<span class="block-footer-counter">Total:&nbsp;9,596 (members:&nbsp;11, guests:&nbsp;9,585)</span>
+		</div>
+	</div>
+</div>
+</div>
+
+				</div>
+
+					<div class="p-sidebarWrapper">
+						
+						<div class="p-body-sidebar">
+
+								<div class="block" data-widget-id="13" data-widget-key="newthread" data-widget-definition="new_threads">
+			<div class="block-container">
+				
+					<h3 class="block-minorHeader">
+						<a href="/whats-new/" rel="nofollow">Latest Support Threads</a>
+					</h3>
+					<ul class="block-body">
+						
+							<li class="block-row">
+								
+	<div class="contentRow">
+		<div class="contentRow-figure">
+
+<div class="efThreadThumbnail" id="ef-thread-thumbnail-223895">
+
+		<a href="/members/jeff-root.222642/" class="avatar avatar--xxs avatar--default avatar--default--dynamic" data-user-id="222642" data-xf-init="member-tooltip" style="background-color: #85a3e0; color: #24478f">
+			<span class="avatar-u222642-s" role="img" aria-label="Jeff Root">J</span> 
+		</a>
+
+</div>
+
+			</div>
+		<div class="contentRow-main contentRow-main--close">
+			<a href="/threads/how-to-remove-microsoft-edge-from-start-menu-alphabetical-list.223895/" >How to remove Microsoft Edge from Start Menu alphabetical list?</a>
+
+			<div class="contentRow-minor contentRow-minor--hideLinks">
+				<ul class="listInline listInline--bullet">
+					<li>Started by Jeff Root</li>
+					<li><time  class="u-dt" dir="auto" datetime="2026-12-11T04:15:32-0500" data-timestamp="1796980532" data-date="Dec 11, 2026" data-time="4:15 AM" data-short="55m" title="Dec 11, 2026 at 4:15 AM">55 minutes ago</time></li>
+					<li>Replies: 0</li>
+				</ul>
+			</div>
+			<div class="contentRow-minor contentRow-minor--hideLinks">
+				<a href="/forums/general-support.116/">General Support</a>
+			</div>
+		</div>
+	</div>
+
+							</li>
+						
+							<li class="block-row">
+								
+	<div class="contentRow">
+		<div class="contentRow-figure">
+
+<div class="efThreadThumbnail" id="ef-thread-thumbnail-223894">
+
+		<a href="/members/davidk.158030/" class="avatar avatar--xxs avatar--default avatar--default--dynamic" data-user-id="158030" data-xf-init="member-tooltip" style="background-color: #66cc66; color: #206020">
+			<span class="avatar-u158030-s" role="img" aria-label="Davidk">D</span> 
+		</a>
+
+</div>
+
+			</div>
+		<div class="contentRow-main contentRow-main--close">
+			<a href="/threads/windows-security-quick-scan-fails.223894/" >Windows security quick scan fails</a>
+
+			<div class="contentRow-minor contentRow-minor--hideLinks">
+				<ul class="listInline listInline--bullet">
+					<li>Started by Davidk</li>
+					<li><time  class="u-dt" dir="auto" datetime="2026-12-10T17:55:46-0500" data-timestamp="1796943346" data-date="Dec 10, 2026" data-time="5:55 PM" data-short="11h" title="Dec 10, 2026 at 5:55 PM">Yesterday at 5:55 PM</time></li>
+					<li>Replies: 5</li>
+				</ul>
+			</div>
+			<div class="contentRow-minor contentRow-minor--hideLinks">
+				<a href="/forums/antivirus-firewalls-and-system-security.135/">AntiVirus, Firewalls and System Security</a>
+			</div>
+		</div>
+	</div>
+
+							</li>
+						
+							<li class="block-row">
+								
+	<div class="contentRow">
+		<div class="contentRow-figure">
+
+<div class="efThreadThumbnail" id="ef-thread-thumbnail-223893">
+
+		<a href="/members/jeriatrix.69546/" class="avatar avatar--xxs avatar--default avatar--default--dynamic" data-user-id="69546" data-xf-init="member-tooltip" style="background-color: #336666; color: #88c3c3">
+			<span class="avatar-u69546-s" role="img" aria-label="jeriatrix">J</span> 
+		</a>
+
+</div>
+
+			</div>
+		<div class="contentRow-main contentRow-main--close">
+			<a href="/threads/javascript-and-proton.223893/" >Javascript and Proton</a>
+
+			<div class="contentRow-minor contentRow-minor--hideLinks">
+				<ul class="listInline listInline--bullet">
+					<li>Started by jeriatrix</li>
+					<li><time  class="u-dt" dir="auto" datetime="2026-12-10T16:53:33-0500" data-timestamp="1796939613" data-date="Dec 10, 2026" data-time="4:53 PM" data-short="12h" title="Dec 10, 2026 at 4:53 PM">Yesterday at 4:53 PM</time></li>
+					<li>Replies: 1</li>
+				</ul>
+			</div>
+			<div class="contentRow-minor contentRow-minor--hideLinks">
+				<a href="/forums/general-support.116/">General Support</a>
+			</div>
+		</div>
+	</div>
+
+							</li>
+						
+							<li class="block-row">
+								
+	<div class="contentRow">
+		<div class="contentRow-figure">
+
+<div class="efThreadThumbnail" id="ef-thread-thumbnail-223891">
+
+		<a href="/members/davy49.3210/" class="avatar avatar--xxs" data-user-id="3210" data-xf-init="member-tooltip">
+			<img src="/data/avatars/s/3/3210.jpg?1792572853"  alt="Davy49" class="avatar-u3210-s" width="48" height="48" loading="lazy" /> 
+		</a>
+
+</div>
+
+			</div>
+		<div class="contentRow-main contentRow-main--close">
+			<a href="/threads/windows-security-not-staying-activated.223891/" >Windows Security Not Staying Activated</a>
+
+			<div class="contentRow-minor contentRow-minor--hideLinks">
+				<ul class="listInline listInline--bullet">
+					<li>Started by Davy49</li>
+					<li><time  class="u-dt" dir="auto" datetime="2026-12-10T12:42:06-0500" data-timestamp="1796924526" data-date="Dec 10, 2026" data-time="12:42 PM" data-short="16h" title="Dec 10, 2026 at 12:42 PM">Yesterday at 12:42 PM</time></li>
+					<li>Replies: 1</li>
+				</ul>
+			</div>
+			<div class="contentRow-minor contentRow-minor--hideLinks">
+				<a href="/forums/antivirus-firewalls-and-system-security.135/">AntiVirus, Firewalls and System Security</a>
+			</div>
+		</div>
+	</div>
+
+							</li>
+						
+							<li class="block-row">
+								
+	<div class="contentRow">
+		<div class="contentRow-figure">
+
+<div class="efThreadThumbnail" id="ef-thread-thumbnail-223890">
+
+		<a href="/members/dortmunder.99238/" class="avatar avatar--xxs avatar--default avatar--default--dynamic" data-user-id="99238" data-xf-init="member-tooltip" style="background-color: #3366cc; color: #c2d1f0">
+			<span class="avatar-u99238-s" role="img" aria-label="dortmunder">D</span> 
+		</a>
+
+</div>
+
+			</div>
+		<div class="contentRow-main contentRow-main--close">
+			<a href="/threads/logging-in-to-sites-using-passkey.223890/" ><span class="label label--green" dir="auto">Solved</span><span class="label-append">&nbsp;</span>Logging in to sites using Passkey</a>
+
+			<div class="contentRow-minor contentRow-minor--hideLinks">
+				<ul class="listInline listInline--bullet">
+					<li>Started by dortmunder</li>
+					<li><time  class="u-dt" dir="auto" datetime="2026-12-10T05:00:35-0500" data-timestamp="1796896835" data-date="Dec 10, 2026" data-time="5:00 AM" data-short="1d" title="Dec 10, 2026 at 5:00 AM">Yesterday at 5:00 AM</time></li>
+					<li>Replies: 1</li>
+				</ul>
+			</div>
+			<div class="contentRow-minor contentRow-minor--hideLinks">
+				<a href="/forums/browsers-and-email.132/">Browsers and Email</a>
+			</div>
+		</div>
+	</div>
+
+							</li>
+						
+					</ul>
+				
+			</div>
+		</div>
+
+<div style="width:302px;padding-bottom:10px;text-align:center;height:265px;margin-bottom:15px;">
+
+<div data-fuse="post_hrec_1"></div>
+
+</div>
+
+		<div class="block"  data-widget-id="6" data-widget-key="forum_overview_featured_content" data-widget-definition="featured_content">
+			<div class="block-container">
+				<h3 class="block-minorHeader">
+					<a href="/featured/">Featured content</a>
+				</h3>
+
+				<ul class="block-body">
+					
+						<li class="block-row">
+
+		<div class="contentRow">
+
+					<div class="contentRow-figure">
+
+<div class="efThreadThumbnail" id="ef-thread-thumbnail-209112">
+
+		<div class="efThreadThumbnail-image">
+			
+				<a class="avatar avatar--xxs" href="/threads/enable-or-disable-get-latest-updates-soon-as-available-in-windows-10.209112/">
+					<img src="https://www.tenforums.com/data/attachments/267/267696-3f88e81ab5a612f37d34f9bb1d1e49ce.jpg?hash=mgEoUPWy18" alt="" loading="lazy" />
+				</a>
+			
+		</div>
+	
+</div>
+
+					</div>
+
+					<div class="contentRow-main contentRow-main--close">
+
+		<a href="/threads/enable-or-disable-get-latest-updates-soon-as-available-in-windows-10.209112/">Enable or Disable Get Latest Updates soon as available in Windows 10</a>
+
+								<div class="contentRow-minor contentRow-minor--hideLinks">
+									<ul class="listInline listInline--bullet">
+
+		<li>
+			<span class="username " dir="auto" data-user-id="2"><span class="username--staff username--admin">Brink</span></span>
+		</li>
+		<li><time  class="u-dt" dir="auto" datetime="2023-11-16T14:47:45-0500" data-timestamp="1700164065" data-date="Nov 16, 2023" data-time="2:47 PM" data-short="Nov &#039;23" title="Nov 16, 2023 at 2:47 PM">Nov 16, 2023</time></li>
+		<li><span data-xf-init="tooltip" title="Featured on Oct 22, 2026"><i class="fa--xf fal fa-award "></i></span></li>
+
+									</ul>
+								</div>
+
+		<div class="contentRow-minor contentRow-minor--hideLinks">
+			Replies: 6
+		</div>
+
+					</div>
+
+		</div>
+
+						</li>
+					
+						<li class="block-row">
+
+		<div class="contentRow">
+
+					<div class="contentRow-figure">
+
+<div class="efThreadThumbnail" id="ef-thread-thumbnail-2376">
+
+		<div class="efThreadThumbnail-image">
+			
+				<a class="avatar avatar--xxs" href="/threads/create-bootable-usb-flash-drive-to-install-windows-10.2376/">
+					<img src="https://www.tenforums.com/data/attachments/267/267689-db330c0a253389388f209b51fdd0b3cb.jpg?hash=BeNZ0v_-bT" alt="" loading="lazy" />
+				</a>
+			
+		</div>
+	
+</div>
+
+					</div>
+
+					<div class="contentRow-main contentRow-main--close">
+
+		<a href="/threads/create-bootable-usb-flash-drive-to-install-windows-10.2376/">Create Bootable USB Flash Drive to Install Windows 10</a>
+
+								<div class="contentRow-minor contentRow-minor--hideLinks">
+									<ul class="listInline listInline--bullet">
+
+		<li>
+			<span class="username " dir="auto" data-user-id="2"><span class="username--staff username--admin">Brink</span></span>
+		</li>
+		<li><time  class="u-dt" dir="auto" datetime="2014-10-09T23:23:18-0400" data-timestamp="1412911398" data-date="Oct 9, 2014" data-time="11:23 PM" data-short="Oct &#039;14" title="Oct 9, 2014 at 11:23 PM">Oct 9, 2014</time></li>
+		<li><span data-xf-init="tooltip" title="Featured on Oct 22, 2026"><i class="fa--xf fal fa-award "></i></span></li>
+
+									</ul>
+								</div>
+
+		<div class="contentRow-minor contentRow-minor--hideLinks">
+			Replies: 688
+		</div>
+
+					</div>
+
+		</div>
+
+						</li>
+					
+						<li class="block-row">
+
+		<div class="contentRow">
+
+					<div class="contentRow-figure">
+
+<div class="efThreadThumbnail" id="ef-thread-thumbnail-1950">
+
+		<div class="efThreadThumbnail-image">
+			
+				<a class="avatar avatar--xxs" href="/threads/clean-install-windows-10.1950/">
+					<img src="https://www.tenforums.com/data/attachments/267/267663-1bb5385b84db66d55647c8d1ae7fe576.jpg?hash=XepljTWPsl" alt="" loading="lazy" />
+				</a>
+			
+		</div>
+	
+</div>
+
+					</div>
+
+					<div class="contentRow-main contentRow-main--close">
+
+		<a href="/threads/clean-install-windows-10.1950/">Clean Install Windows 10</a>
+
+								<div class="contentRow-minor contentRow-minor--hideLinks">
+									<ul class="listInline listInline--bullet">
+
+		<li>
+			<span class="username " dir="auto" data-user-id="2"><span class="username--staff username--admin">Brink</span></span>
+		</li>
+		<li><time  class="u-dt" dir="auto" datetime="2014-10-01T13:04:33-0400" data-timestamp="1412183073" data-date="Oct 1, 2014" data-time="1:04 PM" data-short="Oct &#039;14" title="Oct 1, 2014 at 1:04 PM">Oct 1, 2014</time></li>
+		<li><span data-xf-init="tooltip" title="Featured on Oct 22, 2026"><i class="fa--xf fal fa-award "></i></span></li>
+
+									</ul>
+								</div>
+
+		<div class="contentRow-minor contentRow-minor--hideLinks">
+			Replies: 679
+		</div>
+
+					</div>
+
+		</div>
+
+						</li>
+					
+						<li class="block-row">
+
+		<div class="contentRow">
+
+					<div class="contentRow-figure">
+
+<div class="efThreadThumbnail" id="ef-thread-thumbnail-111783">
+
+		<div class="efThreadThumbnail-image">
+			
+				<a class="avatar avatar--xxs" href="/threads/share-files-and-folders-over-a-network-in-windows-10.111783/">
+					<img src="https://www.tenforums.com/data/attachments/267/267662-80f282b880b0fddd7e172b573d246b3e.jpg?hash=4kpJm8rQxm" alt="" loading="lazy" />
+				</a>
+			
+		</div>
+	
+</div>
+
+					</div>
+
+					<div class="contentRow-main contentRow-main--close">
+
+		<a href="/threads/share-files-and-folders-over-a-network-in-windows-10.111783/">Share Files and Folders Over a Network in Windows</a>
+
+								<div class="contentRow-minor contentRow-minor--hideLinks">
+									<ul class="listInline listInline--bullet">
+
+		<li>
+			<span class="username " dir="auto" data-user-id="2"><span class="username--staff username--admin">Brink</span></span>
+		</li>
+		<li><time  class="u-dt" dir="auto" datetime="2018-06-07T17:57:54-0400" data-timestamp="1528408674" data-date="Jun 7, 2018" data-time="5:57 PM" data-short="Jun &#039;18" title="Jun 7, 2018 at 5:57 PM">Jun 7, 2018</time></li>
+		<li><span data-xf-init="tooltip" title="Featured on Oct 22, 2026"><i class="fa--xf fal fa-award "></i></span></li>
+
+									</ul>
+								</div>
+
+		<div class="contentRow-minor contentRow-minor--hideLinks">
+			Replies: 171
+		</div>
+
+					</div>
+
+		</div>
+
+						</li>
+					
+						<li class="block-row">
+
+		<div class="contentRow">
+
+					<div class="contentRow-figure">
+
+<div class="efThreadThumbnail" id="ef-thread-thumbnail-9230">
+
+		<div class="efThreadThumbnail-image">
+			
+				<a class="avatar avatar--xxs" href="/threads/download-windows-10-iso-file.9230/">
+					<img src="https://www.tenforums.com/data/attachments/267/267661-070f76b57a1eb38523ce98aa264926a5.jpg?hash=4hdZaQ-dlj" alt="" loading="lazy" />
+				</a>
+			
+		</div>
+	
+</div>
+
+					</div>
+
+					<div class="contentRow-main contentRow-main--close">
+
+		<a href="/threads/download-windows-10-iso-file.9230/">Download Official Windows 10 ISO file from Microsoft</a>
+
+								<div class="contentRow-minor contentRow-minor--hideLinks">
+									<ul class="listInline listInline--bullet">
+
+		<li>
+			<span class="username " dir="auto" data-user-id="2"><span class="username--staff username--admin">Brink</span></span>
+		</li>
+		<li><time  class="u-dt" dir="auto" datetime="2015-07-29T00:42:28-0400" data-timestamp="1438144948" data-date="Jul 29, 2015" data-time="12:42 AM" data-short="Jul &#039;15" title="Jul 29, 2015 at 12:42 AM">Jul 29, 2015</time></li>
+		<li><span data-xf-init="tooltip" title="Featured on Oct 22, 2026"><i class="fa--xf fal fa-award "></i></span></li>
+
+									</ul>
+								</div>
+
+		<div class="contentRow-minor contentRow-minor--hideLinks">
+			Replies: 934
+		</div>
+
+					</div>
+
+		</div>
+
+						</li>
+					
+				</ul>
+			</div>
+		</div>
+
+<div class="block" data-widget-id="9" data-widget-key="forum_overview_forum_statistics" data-widget-definition="forum_statistics">
+	<div class="block-container">
+		<h3 class="block-minorHeader">Forum statistics</h3>
+		<div class="block-body block-row">
+			<dl class="pairs pairs--justified count--threads">
+				<dt>Threads</dt>
+				<dd>160,776</dd>
+			</dl>
+
+			<dl class="pairs pairs--justified count--messages">
+				<dt>Messages</dt>
+				<dd>2,490,356</dd>
+			</dl>
+
+			<dl class="pairs pairs--justified count--users">
+				<dt>Members</dt>
+				<dd>199,025</dd>
+			</dl>
+
+			<dl class="pairs pairs--justified">
+				<dt>Latest member</dt>
+				<dd><a href="/members/yahayaauwal1966.225720/" class="username " dir="auto" data-user-id="225720" data-xf-init="member-tooltip">yahayaauwal1966</a></dd>
+			</dl>
+		</div>
+	</div>
+</div>
+
+	<div class="block" data-widget-id="12" data-widget-key="newm" data-widget-definition="newest_members">
+		<div class="block-container">
+			<h3 class="block-minorHeader">Newest members</h3>
+			<div class="block-body block-row">
+				<ul class="listHeap">
+
+<li>
+							<a href="/members/royalsense11.225722/" class="avatar avatar--s avatar--default avatar--default--dynamic" data-user-id="225722" data-xf-init="member-tooltip" img="true" style="background-color: #9966cc; color: #402060">
+			<span class="avatar-u225722-s" role="img" aria-label="royalsense11">R</span> 
+		</a>
+						</li>	
+
+<li>
+							<a href="/members/yahayaauwal1966.225720/" class="avatar avatar--s avatar--default avatar--default--dynamic" data-user-id="225720" data-xf-init="member-tooltip" img="true" style="background-color: #cc9966; color: #603f20">
+			<span class="avatar-u225720-s" role="img" aria-label="yahayaauwal1966">Y</span> 
+		</a>
+						</li>	
+
+<li>
+							<a href="/members/nasho.225719/" class="avatar avatar--s avatar--default avatar--default--dynamic" data-user-id="225719" data-xf-init="member-tooltip" img="true" style="background-color: #a3e085; color: #478f24">
+			<span class="avatar-u225719-s" role="img" aria-label="nasho">N</span> 
+		</a>
+						</li>	
+
+<li>
+							<a href="/members/untouchable.225717/" class="avatar avatar--s avatar--default avatar--default--dynamic" data-user-id="225717" data-xf-init="member-tooltip" img="true" style="background-color: #33cc66; color: #0f3d1f">
+			<span class="avatar-u225717-s" role="img" aria-label="untouchable">U</span> 
+		</a>
+						</li>	
+
+<li>
+							<a href="/members/morbidmikey408.225708/" class="avatar avatar--s avatar--default avatar--default--dynamic" data-user-id="225708" data-xf-init="member-tooltip" img="true" style="background-color: #85a3e0; color: #24478f">
+			<span class="avatar-u225708-s" role="img" aria-label="morbidmikey408">M</span> 
+		</a>
+						</li>	
+
+<li>
+							<a href="/members/johnb7.225706/" class="avatar avatar--s avatar--default avatar--default--dynamic" data-user-id="225706" data-xf-init="member-tooltip" img="true" style="background-color: #999933; color: #131306">
+			<span class="avatar-u225706-s" role="img" aria-label="johnb7">J</span> 
+		</a>
+						</li>	
+
+<li>
+							<a href="/members/veselinfilipov.225705/" class="avatar avatar--s avatar--default avatar--default--dynamic" data-user-id="225705" data-xf-init="member-tooltip" img="true" style="background-color: #145252; color: #47d1d1">
+			<span class="avatar-u225705-s" role="img" aria-label="veselinfilipov">V</span> 
+		</a>
+						</li>	
+
+<li>
+							<a href="/members/bryn-kizito.225701/" class="avatar avatar--s avatar--default avatar--default--dynamic" data-user-id="225701" data-xf-init="member-tooltip" img="true" style="background-color: #cccc66; color: #606020">
+			<span class="avatar-u225701-s" role="img" aria-label="bryn kizito">B</span> 
+		</a>
+						</li>	
+
+<li>
+							<a href="/members/gvd.225700/" class="avatar avatar--s avatar--default avatar--default--dynamic" data-user-id="225700" data-xf-init="member-tooltip" img="true" style="background-color: #666699; color: #d1d1e0">
+			<span class="avatar-u225700-s" role="img" aria-label="GvD">G</span> 
+		</a>
+						</li>	
+
+<li>
+							<a href="/members/paul-cole.225698/" class="avatar avatar--s avatar--default avatar--default--dynamic" data-user-id="225698" data-xf-init="member-tooltip" img="true" style="background-color: #663366; color: #c388c3">
+			<span class="avatar-u225698-s" role="img" aria-label="paul cole">P</span> 
+		</a>
+						</li>	
+
+<li>
+							<a href="/members/nocticsluciscea.225697/" class="avatar avatar--s" data-user-id="225697" data-xf-init="member-tooltip" img="true">
+			<img src="/data/avatars/s/225/225697.jpg?1796711284" srcset="/data/avatars/m/225/225697.jpg?1796711284 2x" alt="nocticsluciscea" class="avatar-u225697-s" width="48" height="48" loading="lazy" /> 
+		</a>
+						</li>	
+
+<li>
+							<a href="/members/saliem.225693/" class="avatar avatar--s avatar--default avatar--default--dynamic" data-user-id="225693" data-xf-init="member-tooltip" img="true" style="background-color: #6633cc; color: #d1c2f0">
+			<span class="avatar-u225693-s" role="img" aria-label="saliem">S</span> 
+		</a>
+						</li>	
+
+				</ul>
+			</div>
+		</div>
+	</div>
+
+						</div>
+					</div>
+				
+			</div>
+
+		</div>
+	</div>
+</div> 
+<footer class="p-footer" id="footer">
+	<div class="p-footer--container footer-stretched">
+
+	<div class="p-footer-default">
+	<div class="p-footer-inner">
+		<div class="p-footer-row">	
+			
+					<div class="p-footer-row-main">
+						<ul class="p-footer-linkList">
+
+									<li class="p-linkList-changeStyle">
+
+												<a href="/misc/style-variation" rel="nofollow"
+													class="js-styleVariationsLink"
+													data-xf-init="tooltip" title="Style variation"
+													data-xf-click="menu" data-z-index-ref=".u-bottomFixer" role="button" aria-expanded="false" aria-haspopup="true">
+
+													<i class="fa--xf fal fa-adjust "></i>
+												</a>
+
+												<div class="menu" data-menu="menu" aria-hidden="true">
+													<div class="menu-content js-styleVariationsMenu">
+
+	<a href="/misc/style-variation?reset=1"
+		class="menu-linkRow is-selected"
+		rel="nofollow"
+		data-xf-click="style-variation" data-variation="">
+
+		<i class="fa--xf fal fa-adjust "></i>
+
+			System
+		
+	</a>
+
+	<a href="/misc/style-variation?variation=default"
+		class="menu-linkRow "
+		rel="nofollow"
+		data-xf-click="style-variation" data-variation="default">
+
+		<i class="fa--xf fal fa-sun "></i>
+
+			Light
+		
+	</a>
+
+	<a href="/misc/style-variation?variation=alternate"
+		class="menu-linkRow "
+		rel="nofollow"
+		data-xf-click="style-variation" data-variation="alternate">
+
+		<i class="fa--xf fal fa-moon "></i>
+
+			Dark
+		
+	</a>
+
+													</div>
+												</div>
+
+									</li>
+
+									<li class="p-linkList-changeWidth"><a class="pageWidthToggle  xb-toggle-default" role="button" tabindex="0" data-xf-click="toggle" data-target="html" data-active-class="xb-toggle-default" data-xf-init="toggle-storage" data-storage-type="cookie" data-storage-expiry="31556926" data-storage-key="_xb-width">
+										Change width
+										</a></li>
+
+									<li class="p-linkList-toggleSidebar"><a class="toggleSidebar" role="button" tabindex="0" data-xf-click="toggle toggle-storage" data-active-class="xb-sidebar-show" data-target="html" data-xf-init="toggle-storage" data-storage-type="cookie" data-storage-expiry="31556926" data-storage-key="sidebar_collapse">
+										Toggle sidebar
+										</a></li>
+
+						</ul>
+					</div>
+				
+				<div class="p-footer-row-opposite">
+					<ul class="p-footer-linkList">
+
+								<li><a href="/misc/contact" data-xf-click="overlay">Contact us</a></li>
+
+							<li><a href="/help/terms/">Terms and rules</a></li>
+
+							<li><a href="/help/privacy-policy/">Privacy policy</a></li>
+
+							<li><a href="/help/">Help</a></li>
+
+						<li><a href="/forums/-/index.rss" target="_blank" class="p-footer-rssLink" title="RSS"><span aria-hidden="true"><i class="fa--xf fal fa-rss "></i><span class="u-srOnly">RSS</span></span></a></li>
+					
+				</ul>
+			</div>
+		</div>
+		</div>
+	</div>
+
+			<div class="p-footer-custom">
+	<div class="p-footer-inner">
+
+		<div class="xb-footer--wrapper" data-layout="single">
+
+				<div class="xb-footer-block xb-footer-block-1">
+
+			<h3>Our Sites</h3>
+<ul class="footerList">
+<li><a href="https://www.vistax64.com/">Vista Forums</a></li>
+<li><a href="https://www.sevenforums.com/">Seven Forums</a></li>
+<li><a href="https://www.eightforums.com/">Eight Forums</a></li>
+<li><a href="https://www.elevenforum.com/">Eleven Forums</a></li>
+</ul>
+
+				</div>
+
+				<div class="xb-footer-block xb-footer-block-2">
+
+			<h3>Forum Links</h3>
+			<ul class="footerList">				
+
+						<li><a href="/misc/contact" data-xf-click="overlay">Contact us</a></li>
+
+					<li><a href="/help/terms/">Terms and rules</a></li>
+
+					<li><a href="/help/privacy-policy/">Privacy policy</a></li>
+
+					<li><a href="/help/">Help</a></li>
+
+				<li><a href="/forums/-/index.rss" target="_blank" class="p-footer-rssLink" title="RSS"><span aria-hidden="true"><i class="fa--xf fal fa-rss "></i><span class="u-srOnly">RSS</span></span></a></li>
+			</ul>
+
+				</div>
+
+				<div class="xb-footer-block xb-footer-block-3">
+
+			<h3>About Us</h3>
+<p>Windows 10 Forum is an independent web site and has not been authorized, sponsored, or otherwise approved by Microsoft Corporation. "Windows 10" and related materials are trademarks of Microsoft Corp.</p>
+<br />
+<br />
+<a href="https://www.designermedia.com/">© Designer Media Ltd</a>
+<a href="https://www.facebook.com/tenforum" target="_blank" rel="noopener" style="float:right;"><i class="fab fa-facebook-square fa-2x" title="facebook"></i></a>
+
+				</div>
+
+				<div class="xb-footer-block xb-footer-block-4">
+
+				</div>
+
+		</div>
+
+	</div>
+</div>
+
+		</div>
+	</footer>
+</div> 
+	
+</div> 
+
+<div class="u-bottomFixer js-bottomFixTarget">
+
+</div>
+
+<div class="u-navButtons js-navButtons">
+	<a href="javascript:" class="button button--scroll"><span class="button-text"><i class="fa--xf fal fa-arrow-left "></i><span class="u-srOnly">Back</span></span></a>
+</div>
+
+	<div class="u-scrollButtons js-scrollButtons" data-trigger-type="up">
+		<a href="#top" class="button button--scroll" data-xf-click="scroll-to"><span class="button-text"><i class="fa--xf fal fa-arrow-up "></i><span class="u-srOnly">Top</span></span></a>
+
+	</div>
+
+	<form style="display:none" hidden="hidden">
+		<input type="text" name="_xfClientLoadTime" value="" id="_xfClientLoadTime" title="_xfClientLoadTime" tabindex="-1" />
+	</form>
+
+		<script type="application/ld+json">
+		{
+			"@context": "https://schema.org",
+			"@type": "WebSite",
+			"url": "https://www.tenforums.com/",
+			"potentialAction": {
+				"@type": "SearchAction",
+				"target": {
+					"@type": "EntryPoint",
+					"urlTemplate": "https://www.tenforums.com/search/search?keywords={search_keywords}"
+				},
+				"query-input": "required name=search_keywords"
+			}
+		}
+		</script>
+
+</body>
+</html>
+

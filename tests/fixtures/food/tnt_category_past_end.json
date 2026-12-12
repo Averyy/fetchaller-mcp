@@ -1,0 +1,37 @@
+{
+ "errors": [
+  {
+   "message": "currentPage value 8 specified is greater than the number of pages available.",
+   "extensions": {
+    "category": "graphql-input"
+   }
+  }
+ ],
+ "data": {
+  "route": {
+   "type": "CATEGORY",
+   "relative_url": "product-categories/tt-snacks-drinks/tt-chips.html",
+   "redirect_code": 0
+  },
+  "products": {
+   "items": []
+  },
+  "categoryList": [
+   {
+    "id": 5015,
+    "name": "Chips",
+    "url_path": "product-categories/tt-snacks-drinks/tt-chips",
+    "url_suffix": ".html",
+    "children": [],
+    "products": {
+     "items": [],
+     "page_info": {
+      "total_pages": 8,
+      "current_page": null
+     },
+     "total_count": 260
+    }
+   }
+  ]
+ }
+}

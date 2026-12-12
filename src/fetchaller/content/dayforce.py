@@ -27,6 +27,8 @@ from urllib.parse import urlparse
 from bs4 import BeautifulSoup
 from markdownify import markdownify
 
+from ._bounded import bounded
+
 # ---------------------------------------------------------------------------
 # URL detection
 # ---------------------------------------------------------------------------
@@ -457,10 +459,12 @@ def render_dayforce_board(payload: dict, source_url: str | None = None) -> str:
             parts.append(
                 f"  - https://jobs.dayforcehcm.com/{culture or 'en-US'}/{namespace}/{board_code.upper()}/jobs/{jpid}"
             )
-        # Short snippet
-        desc = _strip_html(j.get("jobDescription") or "")
+        # Short snippet, on one line: descriptions mix plain-text newlines
+        # into their HTML ("WHO WE ARE\nEstablished ...").
+        desc = " ".join(_strip_html(j.get("jobDescription") or "").split())
         if desc:
-            snippet = desc[:240] + ("…" if len(desc) > 240 else "")
+            kept, marker = bounded(desc, 240)
+            snippet = kept + marker
             parts.append(f"  - {snippet}")
 
     return "\n".join(parts).rstrip() + "\n"

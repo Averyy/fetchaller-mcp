@@ -69,16 +69,21 @@ SELECTORS_LIST = [
 
 _JSONLD_MARKER = "__MOLEX_JSONLD__"
 
-# Compliance/environmental properties to skip (noisy, low-value)
-_SKIP_PROPERTIES = frozenset({
-    "Add1 Display Name", "Add1 Status",
-    "China Ro Hs Display Name", "China Ro Hs Status",
-    "Elv Display Name", "Elv Status",
-    "Hflh Display Name", "Hflh Status",
-    "Prop65 Display Name", "Prop65 Status",
-    "Reach Display Name", "Reach Status",
-    "Ro Hs Display Name", "Ro Hs Status",
-})
+# Compliance/environmental properties to skip (noisy, low-value). Molex spaces its property names out of a
+# camel-case key -- "Ro H S  Display  Name", "China  Ro H S  Status", two spaces between words -- so names are
+# compared with every space removed.
+_SKIP_PROPERTIES = frozenset(
+    name.replace(" ", "").lower()
+    for name in (
+        "Add1 Display Name", "Add1 Status",
+        "China RoHS Display Name", "China RoHS Status",
+        "Elv Display Name", "Elv Status",
+        "Hflh Display Name", "Hflh Status",
+        "Prop65 Display Name", "Prop65 Status",
+        "Reach Display Name", "Reach Status",
+        "RoHS Display Name", "RoHS Status",
+    )
+)
 
 
 def extract_molex_jsonld(soup: BeautifulSoup) -> None:
@@ -145,6 +150,18 @@ def extract_molex_jsonld(soup: BeautifulSoup) -> None:
                     currency = offer.get("priceCurrency", "")
                     if price:
                         lines.append(f"**Price:** {currency} {price}".strip())
+                    else:
+                        # Part pages price as an AggregateOffer: a low/high range and no `price`.
+                        low, high = offer.get("lowPrice"), offer.get("highPrice")
+                        if low is not None and high is not None and low != high:
+                            span = f"{low} to {high}"
+                        else:
+                            span = "" if low is None and high is None else str(low if low is not None else high)
+                        if span:
+                            count = offer.get("offerCount")
+                            suffix = f" ({count} offers)" if count else ""
+                            amount = " ".join(part for part in (str(currency or ""), span) if part)
+                            lines.append(f"**Price:** {amount}{suffix}")
                     avail = offer.get("availability", "")
                     if isinstance(avail, str) and avail:
                         avail_label = avail.rsplit("/", 1)[-1]
@@ -158,11 +175,11 @@ def extract_molex_jsonld(soup: BeautifulSoup) -> None:
             for spec in specs:
                 if not isinstance(spec, dict):
                     continue
-                spec_name = (spec.get("name") or "").strip()
-                spec_value = (spec.get("value") or "").strip()
+                spec_name = " ".join(str(spec.get("name") or "").split())
+                spec_value = str(spec.get("value") or "").strip()
                 if not spec_name or not spec_value:
                     continue
-                if spec_name in _SKIP_PROPERTIES:
+                if spec_name.replace(" ", "").lower() in _SKIP_PROPERTIES:
                     continue
                 spec_lines.append(f"- **{spec_name}:** {spec_value}")
 

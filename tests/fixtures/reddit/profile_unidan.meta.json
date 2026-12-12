@@ -1,0 +1,27 @@
+{
+ "captured": "2026-12-10",
+ "request": {
+  "method": "POST",
+  "url": "https://gql-fed.reddit.com/",
+  "json": {
+   "operationName": "UserProfile",
+   "variables": {
+    "includePremiumAvatarTreatment": false,
+    "name": "Unidan"
+   },
+   "extensions": {
+    "persistedQuery": {
+     "version": 1,
+     "sha256Hash": "a05c628c5469c6b107c85988a8b1d0b79a2e7b6150ebd3a449c67e226e975ddc"
+    }
+   }
+  }
+ },
+ "status": 200,
+ "headers": {
+  "content-type": "application/graphql-response+json"
+ },
+ "url": "https://gql-fed.reddit.com/",
+ "emulation": "reddit_app",
+ "body_file": "profile_unidan.json"
+}

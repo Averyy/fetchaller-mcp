@@ -1,0 +1,15 @@
+{
+ "captured": "2026-12-11",
+ "request": {
+  "method": "GET",
+  "url": "https://www.reddit.com/user/spez/gilded.json?limit=25",
+  "json": null
+ },
+ "status": 301,
+ "headers": {
+  "location": "https://www.reddit.com/user/spez/"
+ },
+ "url": "https://www.reddit.com/user/spez/gilded.json?limit=25",
+ "emulation": "reddit_app",
+ "body_file": "reddit_spez_gilded.txt"
+}

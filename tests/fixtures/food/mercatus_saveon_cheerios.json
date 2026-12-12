@@ -1,0 +1,127 @@
+{
+  "ui": {
+    "pdpModal": {
+      "pdpError": false
+    }
+  },
+  "product": {
+    "sku": "00065633132818",
+    "name": "General Mills - Cheerios Cereal",
+    "brand": "General Mills",
+    "ingredients": "WHOLE GRAIN OATS, CORN STARCH, SUGAR, SALT, TRISODIUM PHOSPHATE, CALCIUM CARBONATE, MONOGLYCERIDES, TOCOPHEROLS VITAMINS & MINERALS: IRON, NIACINAMIDE (VITAMIN B3), CALCIUM PANTOTHENATE (VITAMIN B5), PYRIDOXINE HYDROCHLORIDE (VITAMIN B6), FOLATE. CONTAINS OAT INGREDIENTS.",
+    "servingSize": {
+      "size": null,
+      "type": null,
+      "description": "per 1 cup "
+    },
+    "numberOfServings": 0,
+    "unitOfSize": {
+      "abbreviation": "g",
+      "label": "Gram",
+      "size": 350,
+      "type": "gram"
+    },
+    "nutritionProfiles": {
+      "nutrition": {
+        "vitamin C": {
+          "percentDailyValue": 0,
+          "size": null,
+          "traceAmount": false,
+          "unit": null,
+          "abbreviation": null
+        },
+        "saturated": {
+          "percentDailyValue": 2,
+          "size": 0.4,
+          "traceAmount": false,
+          "unit": "gram",
+          "abbreviation": "g"
+        },
+        "dietary fibre": {
+          "percentDailyValue": 12,
+          "size": 3,
+          "traceAmount": false,
+          "unit": "gram",
+          "abbreviation": "g"
+        },
+        "total Carbohydrate": {
+          "percentDailyValue": null,
+          "size": 20,
+          "traceAmount": false,
+          "unit": "gram",
+          "abbreviation": "g"
+        },
+        "sodium": {
+          "percentDailyValue": 7,
+          "size": 170,
+          "traceAmount": false,
+          "unit": "milligram",
+          "abbreviation": "mg"
+        },
+        "sugars": {
+          "percentDailyValue": null,
+          "size": 1,
+          "traceAmount": false,
+          "unit": "gram",
+          "abbreviation": "g"
+        },
+        "trans": {
+          "percentDailyValue": null,
+          "size": 0,
+          "traceAmount": false,
+          "unit": "gram",
+          "abbreviation": "g"
+        },
+        "vitamin A": {
+          "percentDailyValue": 0,
+          "size": null,
+          "traceAmount": false,
+          "unit": null,
+          "abbreviation": null
+        },
+        "calories": {
+          "percentDailyValue": null,
+          "size": 100,
+          "traceAmount": false,
+          "unit": "calorie",
+          "abbreviation": "cal"
+        },
+        "protein": {
+          "percentDailyValue": null,
+          "size": 4,
+          "traceAmount": false,
+          "unit": "gram",
+          "abbreviation": "g"
+        },
+        "iron": {
+          "percentDailyValue": 30,
+          "size": null,
+          "traceAmount": false,
+          "unit": null,
+          "abbreviation": null
+        },
+        "total Fat": {
+          "percentDailyValue": 3,
+          "size": 2,
+          "traceAmount": false,
+          "unit": "gram",
+          "abbreviation": "g"
+        },
+        "cholesterol": {
+          "percentDailyValue": null,
+          "size": 0,
+          "traceAmount": false,
+          "unit": "milligram",
+          "abbreviation": "mg"
+        },
+        "calcium": {
+          "percentDailyValue": 4,
+          "size": null,
+          "traceAmount": false,
+          "unit": null,
+          "abbreviation": null
+        }
+      }
+    }
+  }
+}

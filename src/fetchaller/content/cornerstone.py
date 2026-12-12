@@ -24,6 +24,7 @@ from bs4 import BeautifulSoup
 from markdownify import markdownify
 
 from ..security.ssrf import check_host
+from ._bounded import bounded
 
 # ---------------------------------------------------------------------------
 # URL detection
@@ -423,7 +424,8 @@ def render_cornerstone_board(payload: dict, source_url: str | None = None) -> st
             parts.append(f"  - {base}/requisition/{rid}")
         desc = _strip_html(j.get("externalDescription") or "")
         if desc:
-            snippet = desc[:240] + ("…" if len(desc) > 240 else "")
+            kept, marker = bounded(desc, 240)
+            snippet = kept + marker
             parts.append(f"  - {snippet}")
 
     return "\n".join(parts).rstrip() + "\n"

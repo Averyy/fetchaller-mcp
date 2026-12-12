@@ -301,7 +301,7 @@ async def search_marketplace(
 
     Args:
         query: Search keywords.
-        location: City name (e.g. "st catharines", "toronto, ON").
+        location: City name (e.g. "ottawa", "toronto, ON").
         platforms: Platforms to search (default: all three).
         category: Category alias (e.g. "cars", "electronics", "all").
         sort: Sort alias (e.g. "date", "price_asc", "price_desc", "relevance").

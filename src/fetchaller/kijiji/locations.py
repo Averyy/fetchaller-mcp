@@ -1,7 +1,7 @@
 """Kijiji location resolution.
 
-Maps city name strings to Kijiji location codes (e.g. ``l80016`` for
-St. Catharines).  Location data sourced from kijiji-scraper's ``locations.ts``.
+Maps city name strings to Kijiji location codes (e.g. ``l1700185`` for
+Ottawa).  Location data sourced from kijiji-scraper's ``locations.ts``.
 
 The Kijiji GraphQL API's ``placeSuggestions`` query requires authentication,
 so we use a static map with fuzzy matching instead.
@@ -293,10 +293,10 @@ def resolve_location(location_str: str) -> tuple[int, str] | None:
     """Resolve a location string to a Kijiji (location_id, display_name).
 
     Supports:
-    - Exact city names: "toronto", "St. Catharines"
+    - Exact city names: "toronto", "Ottawa"
     - City + province: "vancouver, BC", "ottawa, ontario"
     - Province names: "Ontario", "BC"
-    - Fuzzy matching: "st cathrines" → "St Catharines"
+    - Fuzzy matching: "otawa" → "Ottawa"
 
     Returns:
         (location_id, display_name) tuple, or None if no match found.

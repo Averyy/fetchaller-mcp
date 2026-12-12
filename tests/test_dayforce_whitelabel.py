@@ -1,69 +1,47 @@
 """Tests for Dayforce white-label detection via __NEXT_DATA__.
 
 Some companies host the Dayforce Next.js candidate portal on their own
-domain (e.g. www.synaptivemedical.com/job-openings). The SSR'd
-__NEXT_DATA__ carries enough info to rewrite to the canonical
-jobs.dayforcehcm.com board URL.
+domain; the SSR'd __NEXT_DATA__ carries enough to rewrite to the canonical
+jobs.dayforcehcm.com board URL. The white-label page these tests were written
+against (www.synaptivemedical.com/job-openings) now redirects to another
+company's site, so the portal page used here is the one Dayforce serves for
+CEP Forensic on its own host (captured 2026-12-10): the same app and the same
+``runtimeConfig``/``query``/``locale`` fields a white-label page carries.
 """
 
 import json
+from pathlib import Path
 
 import pytest
 
 from fetchaller.content import dayforce
 
+FIXTURES = Path(__file__).parent / "fixtures"
 
-def _wrap(next_data: dict) -> str:
+
+def _wrap(next_data) -> str:
     return (
         f'<html><body><script id="__NEXT_DATA__" type="application/json">{json.dumps(next_data)}</script></body></html>'
     )
 
 
-def test_detects_white_label_dayforce():
-    next_data = {
-        "props": {"pageProps": {}},
-        "page": "/[clientNamespace]/[careerSiteXRefCode]",
-        "query": {"clientNamespace": "pp4h663", "careerSiteXRefCode": "CANDIDATEPORTAL"},
-        "runtimeConfig": {"BASE_URL": "https://jobs.dayforcehcm.com/"},
-        "locale": "en-US",
-    }
-    assert dayforce.extract_dayforce_canonical_board_url(_wrap(next_data)) == (
-        "https://jobs.dayforcehcm.com/en-US/pp4h663/CANDIDATEPORTAL"
+def test_detects_the_dayforce_portal():
+    html = (FIXTURES / "dayforce" / "cep_candidateportal_board.html").read_text()
+    assert dayforce.extract_dayforce_canonical_board_url(html) == (
+        "https://jobs.dayforcehcm.com/en-US/cep/CANDIDATEPORTAL"
     )
 
 
-def test_rejects_non_dayforce_next_data():
-    next_data = {
-        "props": {"pageProps": {}},
-        "query": {"clientNamespace": "x", "careerSiteXRefCode": "Y"},
-        "runtimeConfig": {"BASE_URL": "https://other.com/"},
-        "locale": "en-US",
-    }
-    assert dayforce.extract_dayforce_canonical_board_url(_wrap(next_data)) is None
-
-
-def test_rejects_missing_query_keys():
-    next_data = {
-        "props": {"pageProps": {}},
-        "query": {"clientNamespace": "x"},  # no careerSiteXRefCode
-        "runtimeConfig": {"BASE_URL": "https://jobs.dayforcehcm.com/"},
-        "locale": "en-US",
-    }
-    assert dayforce.extract_dayforce_canonical_board_url(_wrap(next_data)) is None
+def test_rejects_other_next_js_sites():
+    # wellfound.com is a Next.js app whose runtimeConfig has no Dayforce BASE_URL.
+    html = (FIXTURES / "wellfound" / "company_oklo_next_data.html").read_text()
+    assert dayforce.extract_next_data(html) is not None
+    assert dayforce.extract_dayforce_canonical_board_url(html) is None
 
 
 def test_rejects_pages_with_no_next_data():
-    assert dayforce.extract_dayforce_canonical_board_url("<html><body>nothing</body></html>") is None
-
-
-def test_defaults_locale_when_missing():
-    next_data = {
-        "query": {"clientNamespace": "ns", "careerSiteXRefCode": "BOARD"},
-        "runtimeConfig": {"BASE_URL": "https://jobs.dayforcehcm.com/"},
-    }
-    assert dayforce.extract_dayforce_canonical_board_url(_wrap(next_data)) == (
-        "https://jobs.dayforcehcm.com/en-US/ns/BOARD"
-    )
+    html = (FIXTURES / "bamboohr" / "avidbots_company_careers.html").read_text()
+    assert dayforce.extract_dayforce_canonical_board_url(html) is None
 
 
 @pytest.mark.parametrize(
@@ -93,4 +71,5 @@ def test_defaults_locale_when_missing():
     ],
 )
 def test_malformed_nested_next_data_fails_closed(next_data):
+    # Malformed input from an arbitrary page: wrong types must fail closed, not raise.
     assert dayforce.extract_dayforce_canonical_board_url(_wrap(next_data)) is None

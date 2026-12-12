@@ -1,0 +1,16 @@
+{
+ "captured": "2026-12-11",
+ "request": {
+  "method": "GET",
+  "url": "http://www.amazon.com/dp/B09B8V1LZ3",
+  "json": null
+ },
+ "status": 301,
+ "headers": {
+  "content-type": "text/html",
+  "location": "https://www.amazon.com/dp/B09B8V1LZ3"
+ },
+ "url": "http://www.amazon.com/dp/B09B8V1LZ3",
+ "emulation": "Profile.Chrome154",
+ "body_file": "amazon_http_redirect.html"
+}

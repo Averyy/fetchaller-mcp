@@ -1,20 +1,20 @@
 """Transport and parsing for jobbank.gc.ca (federal Job Bank).
 
 **A location only filters when it carries the city's numeric id.** The obvious
-request — ``?locationstring=St.+Catharines%2C+ON`` — is answered with HTTP 200
-and the *entire national* result set. Measured: that URL returned **64,017**,
-and so did ``locationstring=Toronto%2C+ON`` and ``locationstring=nonsensexyz``
-and omitting the parameter altogether. The string is not validated, not
-honoured, and not complained about.
+request — ``?locationstring=<city>%2C+ON`` — is answered with HTTP 200 and the
+*entire national* result set. Measured: a mid-size Ontario city's URL returned
+**64,017**, and so did ``locationstring=Toronto%2C+ON`` and
+``locationstring=nonsensexyz`` and omitting the parameter altogether. The
+string is not validated, not honoured, and not complained about.
 
 That is the dangerous shape of failure: the page renders a normal, successful
 search under a heading naming the city, so anything reading it concludes "these
-are the St. Catharines jobs" and is wrong by two orders of magnitude.
+are that city's jobs" and is wrong by two orders of magnitude.
 
 The filter is ``locationparam`` (the page's own pagination spells the same value
 ``mid``), carrying the numeric ``city_id`` from Job Bank's Solr autocomplete.
-With it, St. Catharines returns 1,036 at the default 50km radius and Toronto
-8,630.
+With it, that mid-size city returned 1,036 at the default 50km radius and
+Toronto 8,630.
 
 Read those counts from ``id="results-count"`` and nowhere else — see
 ``_COUNT_RE``. Taking them from the page text instead returns a distance-facet
@@ -63,8 +63,9 @@ _session_lock = asyncio.Lock()
 #
 # Every parameter of a Job Bank search lives in the URL, so the server keeps no
 # per-session search state and overlapping requests cannot cross. Verified:
-# St. Catharines and Toronto searches run sequentially return 439 and 5,920, and
-# the same two under asyncio.gather return 439 and 5,920. gojobs needs a lock
+# a mid-size Ontario city's search and Toronto's, run sequentially, return 439
+# and 5,920, and the same two under asyncio.gather return 439 and 5,920. gojobs
+# needs a lock
 # because its WebForms exchange is a stateful conversation keyed to a cookie;
 # copying that here would serialise a board that is already slow, for nothing.
 
@@ -123,7 +124,7 @@ _PROVINCES = {
 
 
 def _split_place(value: str) -> tuple[str, str]:
-    """``"St. Catharines, ON"`` -> ``("St. Catharines", "ON")``."""
+    """``"Ottawa, ON"`` -> ``("Ottawa", "ON")``."""
     text = " ".join((value or "").split())
     if "," in text:
         city, _, prov = text.rpartition(",")
@@ -310,8 +311,8 @@ async def search_page(
     recognisable, never as the filter. See the module docstring.
 
     ``radius_km`` is the ``d`` parameter and is a real filter — measured from
-    St. Catharines: 10 km gives 152 postings, 25 km 424, the default 50 km
-    1,036 and 100 km 10,327.
+    a mid-size Ontario city: 10 km gave 152 postings, 25 km 424, the default
+    50 km 1,036 and 100 km 10,327.
     """
     params: dict[str, str] = {"searchstring": keywords or "", "sort": sort}
     if city_id:
@@ -325,14 +326,14 @@ async def search_page(
     return await _get(session, f"{SEARCH_URL}?{urllib.parse.urlencode(params)}")
 
 
-async def unfiltered_total(
+async def unfiltered_page(
     *, session, city_id: str, location_label: str = "", radius_km: int = 0
-) -> int:
-    """The board's count for this location with no keyword at all.
+) -> tuple[list[dict], int]:
+    """The board's first page and count for this location with no keyword at all.
 
     Used to catch a keyword the board dropped. ``searchstring`` filters for most
-    terms — measured within 25 km of St. Catharines, "driver" gives 11, "nurse"
-    6, "welder" 3 — but "assistant" returned 424, byte-identical to the
+    terms — measured within 25 km of a mid-size Ontario city, "driver" gives
+    11, "nurse" 6, "welder" 3 — but "assistant" returned 424, byte-identical to the
     unfiltered page down to the first five titles. There is no error and no
     marker; the query heading simply sits above the whole location slice.
     """
@@ -343,8 +344,40 @@ async def unfiltered_total(
         location_label=location_label,
         radius_km=radius_km,
     )
-    _, total = parse_search_page(body)
-    return total
+    return parse_search_page(body)
+
+
+def keyword_ignored(jobs: list[dict], total: int, plain_jobs: list[dict], plain_total: int) -> bool:
+    """Whether the board answered a keyword search with its unfiltered listing.
+
+    Equal counts settle it near a city: "assistant" within 25 km of Ottawa and
+    no keyword both counted 877, the same page (2026-12-10). The national
+    listing moves while the two reads run — "assistant" counted 61,969 and no
+    keyword 61,971 seconds later — so there the listing itself is the evidence:
+    the keyword's first page is the unfiltered first page, in the same order,
+    but for the postings that arrived in between.
+
+    That evidence holds only when arrivals explain the counts. A filter the
+    board honoured keeps the listing's order too, so overlap alone called a
+    keyword matching 24 of an area's 30 postings ignored. Arrivals land at the
+    head of the later page and push as many off the earlier one, so every
+    posting the counts gained must show there; and a listing does not move by
+    1% in the seconds between the reads.
+    """
+    if not total or not plain_total:
+        return False
+    if total == plain_total:
+        return True
+    first = [job["job_id"] for job in jobs[:PAGE_SIZE]]
+    plain = [job["job_id"] for job in plain_jobs[:PAGE_SIZE]]
+    shared = set(first) & set(plain)
+    if not first or not plain or len(shared) < 0.8 * min(len(first), len(plain)):
+        return False
+    moved = abs(plain_total - total)
+    shown_moving = max(len(plain), len(first)) - len(shared)
+    if moved > shown_moving or moved * 100 > plain_total:
+        return False
+    return [i for i in first if i in shared] == [i for i in plain if i in shared]
 
 
 async def search_all(

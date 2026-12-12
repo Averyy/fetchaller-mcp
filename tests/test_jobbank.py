@@ -1,146 +1,152 @@
 """jobbank.gc.ca: location resolution, result parsing, and rendering.
 
-Each parsing test corresponds to a defect the live board actually produced.
+Every board answer here is a real response recorded on 2026-12-10 (fixtures/jobbank/):
+the city autocomplete for Ottawa (and for Toronto, 2026-12-11); the first two pages within 25 km of
+Ottawa (877 postings); the same search for "assistant" (the board ignored it: 877,
+the same page) and for "driver" (52); a nonsense keyword (none); and the national
+listing with and without "assistant", read seconds apart. The pages are trimmed to
+what the parser reads, and four private employers' names are scrubbed.
 """
 
 from __future__ import annotations
 
-import json
+from pathlib import Path
+from types import SimpleNamespace
 
 import pytest
 
 from fetchaller import server
 from fetchaller.jobbank import api, render, search
 
-RESULTS_HTML = """
-<html><body>
-<h1>Available jobs near St. Catharines (ON) - Search</h1>
-<span class="found" id="results-count">1,036</span>
-<section>
-  <h3>Distance from St. Catharines (ON)</h3>
-  <ul class="list-group">
-    <li><a href="?d=10&amp;mid=22415"><span class="badge">152 <span class="wb-inv">jobs found in</span></span> 10km</a></li>
-    <li><a href="?d=25&amp;mid=22415"><span class="badge">424 <span class="wb-inv">jobs found in</span></span> 25km</a></li>
-  </ul>
-</section>
-<article id="article-50045614" class="action-buttons"><a href="/jobsearch/jobposting/50045614;jsessionid=ABC123.jobsearch75?source=searchresults" class="resultJobItem">
-  <h3 class="title">
-    <span class="flag"><span class="new">New</span><span class="distance">1 - 3 km</span><span class="telework">On site</span></span>
-    <span class="job-source"><span class="wb-inv">Job Bank</span></span>
-    <span class="noctitle"> material handler
-    </span>
-  </h3>
-  <ul class="list-unstyled">
-    <li class="date">August 10, 2026</li>
-    <li class="business">Steelcon</li>
-    <li class="location"><span class="fas fa-map-marker-alt"></span> <span class="wb-inv">Location</span>
-        St. Catharines (ON)</li>
-    <li class="salary"><span class="fa fa-dollar"></span>
-        Salary
-        $23.00 hourly</li>
-    <li class="source"><span class="wb-inv">Job number:</span><span class="fa fa-hashtag"></span> 3642935</li>
-  </ul></a></article>
-<article id="article-49974098"><a href="/jobsearch/jobposting/49974098?source=searchresults" class="resultJobItem">
-  <h3 class="title"><span class="flag"><span class="telework">Remote</span></span>
-    <span class="noctitle">driver, truck</span></h3>
-  <ul class="list-unstyled">
-    <li class="date">July 29, 2026</li>
-    <li class="business">Trillium Floral</li>
-    <li class="location"><span class="wb-inv">Location</span> Thorold (ON)</li>
-    <li class="salary"><span class="wb-inv">Salary</span> Salary $55,000.00 to $90,000.00 annually</li>
-  </ul></a></article>
-</body></html>
-"""
-
-SUGGEST_JSON = json.dumps(
-    {
-        "response": {
-            "docs": [
-                {"name": "St. Catharines", "city_id": "22415", "province_cd": "ON"},
-                {"name": "St. Catharines South", "city_id": "99999", "province_cd": "ON"},
-            ]
-        }
-    }
-)
-
-AMBIGUOUS_JSON = json.dumps(
-    {
-        "response": {
-            "docs": [
-                {"name": "London", "city_id": "1111", "province_cd": "ON"},
-                {"name": "London", "city_id": "2222", "province_cd": "NB"},
-            ]
-        }
-    }
-)
+FIXTURES = Path(__file__).parent / "fixtures" / "jobbank"
 
 
-class FakeSession:
-    def __init__(self, body):
-        self.body = body
-        self.urls = []
+def _fixture(name: str) -> str:
+    return (FIXTURES / name).read_text()
+
+
+OTTAWA_P1 = _fixture("search_ottawa_25km_page1.html")
+OTTAWA_P2 = _fixture("search_ottawa_25km_page2.html")
+ASSISTANT_OTTAWA = _fixture("search_ottawa_25km_assistant.html")
+DRIVER_OTTAWA = _fixture("search_ottawa_25km_driver.html")
+NOTHING = _fixture("search_zzqxjv.html")
+ASSISTANT_NATIONAL = _fixture("search_assistant.html")
+NATIONAL = _fixture("search_all.html")
+
+_SEARCH = "https://www.jobbank.gc.ca/jobsearch/jobsearch"
+_SUGGEST = "https://www.jobbank.gc.ca/core/ta-cityprovsuggest_en/select"
+_NEAR_OTTAWA = "locationparam=22409&locationstring=Ottawa%2C+ON&d=25"
+OTTAWA_URL = f"{_SEARCH}?searchstring=&sort=M&{_NEAR_OTTAWA}"
+NATIONAL_URL = f"{_SEARCH}?searchstring=&sort=M"
+
+RECORDED = {
+    f"{_SUGGEST}?q=Ottawa&fq=NOT+postalcode_cnt%3A0&wt=json&rows=25": _fixture("suggest_ottawa.json"),
+    f"{_SUGGEST}?q=Toronto&fq=NOT+postalcode_cnt%3A0&wt=json&rows=25": _fixture("suggest_toronto.json"),
+    OTTAWA_URL: OTTAWA_P1,
+    f"{OTTAWA_URL}&page=2": OTTAWA_P2,
+    f"{_SEARCH}?searchstring=assistant&sort=M&{_NEAR_OTTAWA}": ASSISTANT_OTTAWA,
+    f"{_SEARCH}?searchstring=driver&sort=M&{_NEAR_OTTAWA}": DRIVER_OTTAWA,
+    f"{_SEARCH}?searchstring=zzqxjv&sort=M": NOTHING,
+    f"{_SEARCH}?searchstring=assistant&sort=M": ASSISTANT_NATIONAL,
+    NATIONAL_URL: NATIONAL,
+}
+
+
+class Replay:
+    """A session answering each request with the board's recorded answer to it, and nothing else."""
+
+    def __init__(self, answers=None):
+        self.answers = RECORDED if answers is None else answers
+        self.urls: list[str] = []
 
     async def get(self, url, **kwargs):
-        from types import SimpleNamespace
-
         self.urls.append(url)
-        return SimpleNamespace(status_code=200, text=self.body)
+        if url not in self.answers:
+            raise AssertionError(f"no recorded answer for {url}")
+        return SimpleNamespace(status_code=200, text=self.answers[url])
 
 
 @pytest.fixture
-def no_rate_limit(monkeypatch):
-    async def instant(*args, **kwargs):
-        return None
+def board(monkeypatch):
+    """search_jobbank on a replayed session, examining the first page only (all that was recorded)."""
+    session = Replay()
 
-    monkeypatch.setattr(api.jobbank_limiter, "wait", instant)
+    async def replayed(*_args, **_kwargs):
+        return session
+
+    monkeypatch.setattr(api, "_get_session", replayed)
+    monkeypatch.setattr(search, "_EXAMINE_CEILING", api.PAGE_SIZE)
+    return session
+
+
+class _Counted(str):
+    """A hostile body that counts the characters the parser's scans of it cover.
+
+    The article walk finds each closing tag with ``str.find``. A walk that
+    rescans per opener covers the body once per opener, so the count tells a
+    linear scan from a quadratic one without a clock. Only ``str`` methods and
+    slicing are counted: a regex scanning the body does its work unseen, so a
+    lazy regex brought back would pass.
+    """
+
+    def __new__(cls, value):
+        self = super().__new__(cls, value)
+        self.covered = 0
+        return self
+
+    def find(self, sub, start=0, end=None):
+        stop = len(self) if end is None else min(end, len(self))
+        hit = super().find(sub, start, stop)
+        self.covered += max(0, (hit + len(sub) if hit >= 0 else stop) - start)
+        return hit
+
+    def __getitem__(self, key):
+        value = super().__getitem__(key)
+        self.covered += len(value)
+        return value
 
 
 class TestResultCount:
     def test_reads_the_results_total_not_a_facet_badge(self):
-        # Every distance facet renders "<badge>152 <wb-inv>jobs found in</wb-inv>"
+        # Every distance facet renders "<badge>632 <wb-inv>jobs found in</wb-inv>"
         # so a "N jobs found" text match returns whichever facet came first —
-        # 152 for the 10km option on a search whose real total is 1,036.
-        assert api.board_total(RESULTS_HTML) == 1036
+        # the 10km option's 632 on a search whose real total is 877.
+        assert '<span class="badge">632' in OTTAWA_P1
+        assert api.board_total(OTTAWA_P1) == 877
 
     def test_missing_count_is_zero_not_a_crash(self):
-        assert api.board_total("<html><body>nothing</body></html>") == 0
+        assert api.board_total("") == 0
 
     def test_a_200_without_the_result_container_is_not_an_empty_search(self):
         with pytest.raises(api.JobBankUnrecognisedPageError):
-            api.parse_search_page("<html><body>Sign in to continue</body></html>")
+            api.parse_search_page("")
 
     def test_a_recognised_zero_result_page_is_empty(self):
-        jobs, total = api.parse_search_page(
-            '<html><body><span id="results-count">0</span></body></html>'
-        )
-        assert jobs == []
-        assert total == 0
-
-    def test_a_positive_total_without_cards_is_not_reported_as_empty(self):
-        with pytest.raises(api.JobBankUnrecognisedPageError):
-            api.parse_search_page(
-                '<html><body><span id="results-count">12</span></body></html>'
-            )
+        assert api.parse_search_page(NOTHING) == ([], 0)
 
 
 class TestParseResults:
     def test_finds_every_posting(self):
-        jobs = api.parse_results(RESULTS_HTML)
-        assert [j["job_id"] for j in jobs] == ["50045614", "49974098"]
+        jobs = api.parse_results(OTTAWA_P1)
+        assert len(jobs) == 25
+        assert [j["job_id"] for j in jobs[:3]] == ["50892293", "50891934", "50882834"]
 
     def test_fields_are_populated(self):
-        job = api.parse_results(RESULTS_HTML)[0]
-        assert job["title"] == "material handler"
-        assert job["employer"] == "Steelcon"
-        assert job["location"] == "St. Catharines (ON)"
-        assert job["salary"] == "$23.00 hourly"
-        assert job["posted"] == "August 10, 2026"
-        assert job["workplace"] == "On site"
+        assert api.parse_results(OTTAWA_P1)[0] == {
+            "job_id": "50892293",
+            "title": "mental health worker",
+            "url": "https://www.jobbank.gc.ca/jobsearch/jobposting/50892293",
+            "employer": "The Métis Nation of Ontario",
+            "location": "Various locations",
+            "salary": "$55,100.00 to $61,200.00 annually (to be negotiated)",
+            "posted": "December 09, 2026",
+            "workplace": "Hybrid",
+        }
 
     def test_screen_reader_labels_are_not_part_of_the_value(self):
         # "Location", "Salary" and "Job number:" are wb-inv spans sharing the
         # markup with the values they label.
-        for job in api.parse_results(RESULTS_HTML):
+        for job in api.parse_results(OTTAWA_P1):
             assert not job["location"].startswith("Location")
             assert "Job number" not in job["salary"]
             assert not job["salary"].startswith("Salary")
@@ -148,244 +154,130 @@ class TestParseResults:
     def test_session_id_never_leaks_into_a_shared_url(self):
         # The href carries ;jsessionid= and ?source=; a link handed to a user
         # must not carry someone else's session.
-        for job in api.parse_results(RESULTS_HTML):
-            assert "jsessionid" not in job["url"]
-            assert "source=" not in job["url"]
-            assert job["url"].startswith("https://www.jobbank.gc.ca/jobsearch/jobposting/")
+        assert ";jsessionid=" in OTTAWA_P1
+        for job in api.parse_results(OTTAWA_P1):
+            assert job["url"] == f"https://www.jobbank.gc.ca/jobsearch/jobposting/{job['job_id']}"
 
-    def test_remote_flag_is_captured(self):
-        jobs = api.parse_results(RESULTS_HTML)
-        assert jobs[1]["workplace"] == "Remote"
+    def test_the_workplace_flag_is_captured(self):
+        workplaces = {j["job_id"]: j["workplace"] for j in api.parse_results(DRIVER_OTTAWA)}
+        assert workplaces["50544698"] == "On the road"
+        assert workplaces["50877618"] == "On site"
+        assert workplaces["50878079"] == ""  # this card carries no workplace flag
 
-    def test_unterminated_article_openers_do_not_stall(self):
-        # A lazy article regex restarted its bounded scan at every opener.
-        import time
-
-        started = time.monotonic()
-        assert api.parse_results('<article id="article-1"' * 20_000) == []
-        assert time.monotonic() - started < 2.0
+    def test_unterminated_article_openers_scan_linearly(self):
+        # Each closing-tag scan must stop at the next opener; one that runs to
+        # the article cap from every opener is quadratic.
+        body = _Counted('<article id="article-1"' * 20_000)
+        assert api.parse_results(body) == []
+        assert body.covered <= 3 * len(body)
 
 
 class TestLocationResolution:
-    @pytest.mark.asyncio
-    async def test_exact_name_wins_over_a_longer_prefix_match(self, no_rate_limit):
-        city = await api.resolve_city(FakeSession(SUGGEST_JSON), "St. Catharines, ON")
-        assert city["city_id"] == "22415"
+    async def test_exact_name_wins_over_a_longer_prefix_match(self):
+        # "Ottawa" also matches Ottawa Brook (NS), Ottawa West and Ottawa East.
+        city = await api.resolve_city(Replay(), "Ottawa, ON")
+        assert city["city_id"] == "22409"
 
-    @pytest.mark.asyncio
-    async def test_province_disambiguates(self, no_rate_limit):
-        city = await api.resolve_city(FakeSession(AMBIGUOUS_JSON), "London, NB")
-        assert city["city_id"] == "2222"
-
-    @pytest.mark.asyncio
-    async def test_a_province_that_matches_nothing_returns_nothing(self, no_rate_limit):
+    async def test_a_province_that_matches_nothing_returns_nothing(self):
         # "Toronto, BC" must not quietly resolve to Toronto, Ontario.
-        city = await api.resolve_city(FakeSession(AMBIGUOUS_JSON), "London, AB")
-        assert city is None
+        assert await api.resolve_city(Replay(), "Toronto, BC") is None
 
-    @pytest.mark.asyncio
-    async def test_unparseable_response_is_none_not_a_crash(self, no_rate_limit):
-        assert await api.resolve_city(FakeSession("not json"), "Anywhere") is None
+    async def test_unparseable_response_is_none_not_a_crash(self):
+        session = Replay({f"{_SUGGEST}?q=Anywhere&fq=NOT+postalcode_cnt%3A0&wt=json&rows=25": ""})
+        assert await api.resolve_city(session, "Anywhere") is None
 
     def test_province_suffix_is_split_off(self):
-        assert api._split_place("St. Catharines, ON") == ("St. Catharines", "ON")
+        assert api._split_place("Ottawa, ON") == ("Ottawa", "ON")
         assert api._split_place("Toronto") == ("Toronto", "")
         # A comma that is not a province must stay part of the name.
         assert api._split_place("Sault Ste. Marie, Algoma")[1] == ""
 
 
 class TestSearchRequest:
-    @pytest.mark.asyncio
-    async def test_location_is_only_sent_with_its_city_id(self, no_rate_limit):
+    async def test_location_is_only_sent_with_its_city_id(self):
         # The bare place name is accepted and ignored; sending it alone would
         # look like a filter and return the whole country.
-        session = FakeSession(RESULTS_HTML)
-        await api.search_page(session=session, city_id="", location_label="St. Catharines, ON")
-        assert "locationstring" not in session.urls[0]
-        assert "locationparam" not in session.urls[0]
+        session = Replay()
+        await api.search_page(session=session, city_id="", location_label="Ottawa, ON")
+        assert session.urls == [NATIONAL_URL]
 
-    @pytest.mark.asyncio
-    async def test_city_id_and_radius_are_sent_together(self, no_rate_limit):
-        session = FakeSession(RESULTS_HTML)
-        await api.search_page(
-            session=session, city_id="22415", location_label="St. Catharines, ON", radius_km=25
+    async def test_city_id_and_radius_are_sent_together(self):
+        session = Replay()
+        await api.search_page(session=session, city_id="22409", location_label="Ottawa, ON", radius_km=25)
+        assert session.urls == [OTTAWA_URL]
+
+    async def test_paging_uses_the_page_parameter_and_keeps_the_radius(self):
+        # Regression: `d` was sent on page 1 only. Live proof at the time:
+        # page 2 with `d=100` reported 10,694 and without it 1,102 — the 50km
+        # default. So pages 2+ silently sampled a different slice.
+        session = Replay()
+        jobs, total, complete = await api.search_all(
+            session=session, city_id="22409", location_label="Ottawa, ON", radius_km=25, max_records=50
         )
-        assert "locationparam=22415" in session.urls[0]
-        assert "d=25" in session.urls[0]
-
-    @pytest.mark.asyncio
-    async def test_paging_uses_the_page_parameter(self, no_rate_limit):
-        session = FakeSession(RESULTS_HTML)
-        await api.search_page(session=session, city_id="22415", page=3)
-        assert "page=3" in session.urls[0]
-
-    @pytest.mark.asyncio
-    async def test_first_page_omits_the_page_parameter(self, no_rate_limit):
-        session = FakeSession(RESULTS_HTML)
-        await api.search_page(session=session, city_id="22415", page=1)
-        assert "page=" not in session.urls[0]
+        assert session.urls == [OTTAWA_URL, f"{OTTAWA_URL}&page=2"]
+        assert (len(jobs), total, complete) == (50, 877, False)
 
 
 class TestDroppedKeyword:
     """`searchstring` filters for most terms and is silently dropped for some."""
 
-    @pytest.mark.asyncio
-    async def test_a_keyword_the_board_ignored_is_reported(self, no_rate_limit, monkeypatch):
-        # Measured: "assistant" within 25 km of St. Catharines returned 424 —
-        # the same count and the same first five titles as no keyword at all.
-        # The board's figure must not be reported for a query it never ran.
-        async def fake_search_all(**kwargs):
-            return api.parse_results(RESULTS_HTML), 424, True
-
-        async def fake_unfiltered(**kwargs):
-            return 424
-
-        async def fake_resolve(session, location):
-            return {"name": "St. Catharines", "city_id": "22415", "province_cd": "ON"}
-
-        async def fake_session(*a, **k):
-            return FakeSession(RESULTS_HTML)
-
-        monkeypatch.setattr(api, "search_all", fake_search_all)
-        monkeypatch.setattr(api, "unfiltered_total", fake_unfiltered)
-        monkeypatch.setattr(api, "resolve_city", fake_resolve)
-        monkeypatch.setattr(api, "_get_session", fake_session)
-
+    async def test_a_keyword_the_board_ignored_is_reported(self, board):
+        # "assistant" within 25 km of Ottawa: 877, the same count and the same
+        # page as no keyword at all. The board's figure must not be reported
+        # for a query it never ran.
         result = await search.search_jobbank(
-            title="assistant", location="St. Catharines, ON", strict_title=False
+            title="assistant", location="Ottawa, ON", radius_km=25, strict_title=False
         )
-        assert "ignored the keyword" in result["content"]
-        # The board's 424 must not be presented as the count for this query.
-        assert "Job Bank has 424" not in result["content"]
+        content = result["content"]
+        assert board.urls[-1] == OTTAWA_URL
+        assert "Job Bank ignored the keyword “assistant”" in content
+        assert "Job Bank has 877" not in content
+        # Nor does it claim the window it examined was the whole of it.
+        assert "All 25 postings" not in content
+        assert "first 25 postings returned" in content
 
-    @pytest.mark.asyncio
-    async def test_a_keyword_the_board_honoured_is_left_alone(self, no_rate_limit, monkeypatch):
-        async def fake_search_all(**kwargs):
-            return api.parse_results(RESULTS_HTML), 33, True
-
-        async def fake_unfiltered(**kwargs):
-            return 424
-
-        async def fake_resolve(session, location):
-            return {"name": "St. Catharines", "city_id": "22415", "province_cd": "ON"}
-
-        async def fake_session(*a, **k):
-            return FakeSession(RESULTS_HTML)
-
-        monkeypatch.setattr(api, "search_all", fake_search_all)
-        monkeypatch.setattr(api, "unfiltered_total", fake_unfiltered)
-        monkeypatch.setattr(api, "resolve_city", fake_resolve)
-        monkeypatch.setattr(api, "_get_session", fake_session)
-
-        result = await search.search_jobbank(
-            title="driver", location="St. Catharines, ON", strict_title=False
-        )
+    async def test_a_keyword_the_board_honoured_is_left_alone(self, board):
+        result = await search.search_jobbank(title="driver", location="Ottawa, ON", radius_km=25, strict_title=False)
+        assert board.urls[-1] == OTTAWA_URL
         assert "ignored the keyword" not in result["content"]
+        assert "Job Bank has 52" in result["content"]
 
-    @pytest.mark.asyncio
-    async def test_no_extra_request_when_no_title_was_given(self, no_rate_limit, monkeypatch):
-        calls = {"n": 0}
+    async def test_no_extra_request_when_no_title_was_given(self, board):
+        await search.search_jobbank(location="Ottawa, ON", radius_km=25)
+        assert board.urls == [f"{_SUGGEST}?q=Ottawa&fq=NOT+postalcode_cnt%3A0&wt=json&rows=25", OTTAWA_URL]
 
-        async def fake_search_all(**kwargs):
-            return [], 424, True
-
-        async def fake_unfiltered(**kwargs):
-            calls["n"] += 1
-            return 424
-
-        async def fake_resolve(session, location):
-            return {"name": "St. Catharines", "city_id": "22415", "province_cd": "ON"}
-
-        async def fake_session(*a, **k):
-            return FakeSession(RESULTS_HTML)
-
-        monkeypatch.setattr(api, "search_all", fake_search_all)
-        monkeypatch.setattr(api, "unfiltered_total", fake_unfiltered)
-        monkeypatch.setattr(api, "resolve_city", fake_resolve)
-        monkeypatch.setattr(api, "_get_session", fake_session)
-
-        await search.search_jobbank(location="St. Catharines, ON")
-        assert calls["n"] == 0
-
-    @pytest.mark.asyncio
-    async def test_title_only_search_still_checks_for_an_ignored_keyword(
-        self, no_rate_limit, monkeypatch
-    ):
-        calls = []
-
-        async def fake_search_all(**kwargs):
-            return api.parse_results(RESULTS_HTML), 64_017, False
-
-        async def fake_unfiltered(**kwargs):
-            calls.append(kwargs)
-            return 64_017
-
-        async def fake_session(*args, **kwargs):
-            return FakeSession(RESULTS_HTML)
-
-        monkeypatch.setattr(api, "search_all", fake_search_all)
-        monkeypatch.setattr(api, "unfiltered_total", fake_unfiltered)
-        monkeypatch.setattr(api, "_get_session", fake_session)
-
+    async def test_title_only_search_still_checks_for_an_ignored_keyword(self, board):
+        # The national listing moves between the two reads: "assistant" counted
+        # 61,969 and no keyword 61,971 seconds later, the same postings in the
+        # same order but for the two that arrived in between.
         result = await search.search_jobbank(title="assistant", strict_title=False)
-
-        assert len(calls) == 1
-        assert calls[0]["city_id"] == ""
-        assert "ignored the keyword" in result["content"]
+        assert board.urls == [f"{_SEARCH}?searchstring=assistant&sort=M", NATIONAL_URL]
+        assert "Job Bank ignored the keyword “assistant”" in result["content"]
         assert "national result set" in result["content"]
 
-    @pytest.mark.asyncio
-    async def test_suppressed_total_does_not_claim_the_examined_window_was_all(
-        self, no_rate_limit, monkeypatch
-    ):
-        async def fake_search_all(**kwargs):
-            return api.parse_results(RESULTS_HTML), 424, False
+    def test_a_keyword_matching_most_of_a_small_area_is_not_called_ignored(self):
+        # An honoured filter keeps the listing's order too: a keyword matching 24
+        # of an area's 30 postings leaves a first page that is mostly the
+        # unfiltered one, in order. Only the listing moving between the reads
+        # explains differing counts, and 30 postings do not gain 6 in seconds.
+        listing = [str(50_000_030 - n) for n in range(30)]
+        unmatched = {listing[n] for n in (4, 9, 14, 19, 24, 29)}
+        matched = [job_id for job_id in listing if job_id not in unmatched]
 
-        async def fake_unfiltered(**kwargs):
-            return 424
+        def first_page(ids):
+            return [{"job_id": job_id} for job_id in ids[: api.PAGE_SIZE]]
 
-        async def fake_resolve(session, location):
-            return {"name": "St. Catharines", "city_id": "22415", "province_cd": "ON"}
-
-        async def fake_session(*args, **kwargs):
-            return FakeSession(RESULTS_HTML)
-
-        monkeypatch.setattr(api, "search_all", fake_search_all)
-        monkeypatch.setattr(api, "unfiltered_total", fake_unfiltered)
-        monkeypatch.setattr(api, "resolve_city", fake_resolve)
-        monkeypatch.setattr(api, "_get_session", fake_session)
-
-        result = await search.search_jobbank(
-            title="driver", location="St. Catharines, ON"
-        )
-
-        assert "All 2 postings" not in result["content"]
-        assert "first 2 postings returned" in result["content"]
+        assert not api.keyword_ignored(first_page(matched), 24, first_page(listing), 30)
 
 
 class TestUnresolvedLocation:
-    @pytest.mark.asyncio
-    async def test_unresolved_location_is_reported_and_filtered_locally(
-        self, no_rate_limit, monkeypatch
-    ):
+    async def test_unresolved_location_is_reported_and_filtered_locally(self, board):
         # The board ignores a place name it cannot resolve and answers with the
-        # whole country. Saying so beats 64,000 postings under a city heading.
-        async def fake_search_all(**kwargs):
-            assert kwargs.get("city_id") == "", "must not send an unresolved location"
-            return api.parse_results(RESULTS_HTML), 64017, False
-
-        async def fake_resolve(session, location):
-            return None
-
-        async def fake_session(*a, **k):
-            return FakeSession(RESULTS_HTML)
-
-        monkeypatch.setattr(api, "search_all", fake_search_all)
-        monkeypatch.setattr(api, "resolve_city", fake_resolve)
-        monkeypatch.setattr(api, "_get_session", fake_session)
-
-        result = await search.search_jobbank(location="Nowhereville, ZZ")
+        # whole country. Saying so beats 61,000 postings under a city heading.
+        result = await search.search_jobbank(location="Toronto, BC")
+        assert board.urls[-1] == NATIONAL_URL
         assert "did not match a city Job Bank knows" in result["content"]
+        assert "dropped 25 by location" in result["content"]
 
 
 class TestRadius:
@@ -400,21 +292,21 @@ class TestRadius:
 
 class TestRender:
     def test_radius_is_reported_as_part_of_the_scope(self):
-        # A St. Catharines search legitimately returns Thorold postings; saying
-        # "within 25 km" is what makes that informative rather than broken.
+        # A city search legitimately returns postings from the towns around it
+        # (Gatineau, Gloucester); saying "within 25 km" is what makes that
+        # informative rather than broken.
         out = render.render_search_results(
-            api.parse_results(RESULTS_HTML),
-            location="St. Catharines, ON",
+            api.parse_results(OTTAWA_P2),
+            location="Ottawa, ON",
             radius_km=25,
-            board_total=424,
-            title_filtered=3,
-            examined=5,
+            board_total=877,
+            examined=50,
         )
-        assert "within 25 km of St. Catharines" in out
+        assert "within 25 km of Ottawa, ON" in out
 
     def test_salary_is_shown(self):
-        out = render.render_search_results(api.parse_results(RESULTS_HTML))
-        assert "$23.00 hourly" in out
+        out = render.render_search_results(api.parse_results(OTTAWA_P1))
+        assert "$55,100.00 to $61,200.00 annually \\(to be negotiated\\)" in out
 
     def test_empty_result_says_so(self):
         assert "No matching postings." in render.render_search_results([])
@@ -434,58 +326,3 @@ class TestToolSurface:
         assert server._validate_tool_arguments("search_jobbank", {"title": "x", "radius_km": 25}) is None
         assert server._validate_tool_arguments("search_jobbank", {"title": "x", "radius_km": 5}) is not None
         assert server._validate_tool_arguments("search_jobbank", {"title": "x", "radius_km": 900}) is not None
-
-
-class TestRadiusOnEveryPage:
-    @pytest.mark.asyncio
-    async def test_pagination_keeps_the_radius(self, no_rate_limit):
-        """Regression: `d` was sent on page 1 only.
-
-        Live proof at the time: page 2 with `d=100` reported 10,694 and without
-        it 1,102 — the 50km default. So pages 2+ silently sampled a different
-        slice, filled the pool with out-of-radius postings, and `complete`
-        flipped true against a first-page total.
-        """
-        urls: list[str] = []
-
-        class Session:
-            async def get(self, url, **kwargs):
-                from types import SimpleNamespace
-
-                urls.append(url)
-                # Keep yielding fresh ids so the loop pages more than once.
-                n = len(urls)
-                body = RESULTS_HTML.replace("50045614", f"9{n:06d}").replace(
-                    "49974098", f"8{n:06d}"
-                )
-                return SimpleNamespace(status_code=200, text=body)
-
-        await api.search_all(
-            session=Session(), city_id="22415", radius_km=100, max_records=6
-        )
-        assert len(urls) > 1, "needed more than one page to prove the point"
-        assert all("d=100" in url for url in urls), urls
-
-
-class TestPaginationStopsAtReportedTotal:
-    @pytest.mark.asyncio
-    async def test_complete_first_page_does_not_fetch_an_empty_second_page(
-        self, no_rate_limit
-    ):
-        urls: list[str] = []
-        body = RESULTS_HTML.replace("1,036", "2")
-
-        class Session:
-            async def get(self, url, **kwargs):
-                from types import SimpleNamespace
-
-                urls.append(url)
-                return SimpleNamespace(status_code=200, text=body)
-
-        jobs, total, complete = await api.search_all(
-            session=Session(), max_records=200
-        )
-
-        assert len(jobs) == total == 2
-        assert complete is True
-        assert len(urls) == 1

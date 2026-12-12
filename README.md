@@ -145,7 +145,7 @@ search "python asyncio tutorial" page=2
 |-----------|------|---------|-------------|
 | url | string | required | URL to fetch (http/https) |
 | maxTokens | number | 25000 | Max tokens to return |
-| timeout | number | 10 | Request timeout in seconds |
+| timeout | number | 10 | Request timeout in seconds. Pass 60 for a cold read of a grocery or retail site behind bot protection: a browser solve or a chain of paced calls there can take up to about 25 s. The grocery sites that need it are in the timeout rule of [`docs/food-sources.md`](docs/food-sources.md) |
 | raw | boolean | false | Return raw HTML instead of markdown |
 | method | string | `GET` | `GET` or `POST` |
 | headers | object | — | Extra request headers (max 32) |
@@ -409,8 +409,9 @@ price, specifications, ratings, and recent reviews via AliExpress's MTop API.
 If MTop is unavailable after a live search, an exact matching validated search
 listing can supply a clearly labeled, narrower title/price/rating snapshot.
 The optional timeout is an end-to-end budget from 1 to 180 seconds (default 180).
-Prices are in USD for the US unless `SHOPPING_COUNTRY`/`SHOPPING_CURRENCY` are
-set (e.g. `GB`/`GBP`: pound prices with UK VAT included).
+Prices and availability are for `SHOPPING_COUNTRY`/`SHOPPING_CURRENCY` (default
+`US`/`USD`; e.g. `GB`/`GBP` gives pound prices with UK VAT). An item AliExpress
+does not sell to that country is reported as such.
 
 ### `search_aliexpress(query, page?, sort?, min_price?, max_price?, timeout?)` - Search Products
 
@@ -423,8 +424,8 @@ set (e.g. `GB`/`GBP`: pound prices with UK VAT included).
 | max_price | number | — | Maximum price filter, in the currency the results are priced in |
 | timeout | integer | 180 | End-to-end budget in seconds (1–300) |
 
-Results are priced in the `SHOPPING_COUNTRY`/`SHOPPING_CURRENCY` locale when it
-is set, and otherwise in whatever the site picks for the server's IP. A
+Results are priced in the `SHOPPING_COUNTRY`/`SHOPPING_CURRENCY` locale
+(default `US`/`USD`), never in whatever the site picks for the server's IP. A
 first-order "welcome deal" price is labelled `(new-shopper price, £X off)`.
 AliExpress sometimes answers a price-sorted search with a price filter with "No
 search results" while still counting matches; that is reported as an error
@@ -435,8 +436,8 @@ result.
 
 Accepts a numeric product ID or full URL. Returns tiered pricing, MOQ, lead times, supplier info, and specifications.
 The optional timeout is an end-to-end budget from 1 to 300 seconds (default 180).
-Prices follow `SHOPPING_COUNTRY`/`SHOPPING_CURRENCY` when they are set. Search
-results (`search_alibaba`) do not: they stay in the currency Alibaba picks.
+Prices follow `SHOPPING_COUNTRY`/`SHOPPING_CURRENCY` (default `US`/`USD`).
+Search results (`search_alibaba`) do not: Alibaba gives them in USD only.
 
 ### `search_alibaba(query, page?, sort?, min_price?, max_price?, timeout?)` - Search B2B Products
 
@@ -458,7 +459,7 @@ Searches all three platforms concurrently with human-readable parameters and ret
 | Parameter | Type | Default | Description |
 |-----------|------|---------|-------------|
 | query | string | required | Search keywords |
-| location | string | required | City name (e.g. "toronto", "st catharines, ON", "seattle") |
+| location | string | required | City name (e.g. "toronto", "ottawa, ON", "seattle") |
 | platforms | string[] | all | Platforms to search: kijiji, craigslist, facebook |
 | category | string | "all" | all, cars, electronics, furniture, clothing, tools, free, bikes, phones, motorcycles, boats, rvs, auto_parts, sporting, toys, baby |
 | sort | string | "date" | date, price_asc, price_desc, relevance |
@@ -466,7 +467,7 @@ Searches all three platforms concurrently with human-readable parameters and ret
 | min_price | number | — | Minimum price in dollars |
 | max_price | number | — | Maximum price in dollars |
 
-Kijiji is Canada-only and automatically skipped for US locations. Location matching supports exact names, common aliases (e.g. "niagara" → Hamilton CL area), and fuzzy matching for typos.
+Kijiji is Canada-only and automatically skipped for US locations. Location matching supports exact names, common aliases (e.g. "gatineau" → Ottawa CL area), and fuzzy matching for typos.
 
 ## Real Estate Search
 
@@ -498,7 +499,7 @@ Call `fetch(url)` on any listing URL for the full description, every property de
 4. If bot challenge detected: solves automatically (see Bot Challenge Bypass below)
 5. Detects content type
 6. For HTML: removes junk elements (nav, footer, ads, cookie banners), applies site-specific cleanup (25+ sites including GitHub, Reddit, HN, Wikipedia, Medium, Stack Overflow, Amazon, eBay, AliExpress, Alibaba, DigiKey, Mouser, realtor.ca, wellfound.com, vacuumwars.com, The Home Depot (homedepot.com + homedepot.ca), plus Ashby/Greenhouse/Lever/Gem/Dayforce/Cornerstone/Workday/BambooHR/JazzHR/Work-at-a-Startup job boards with embed + white-label detection, and more), converts to markdown
-7. For JSON/XML/CSV/text: returns raw
+7. For JSON/XML/CSV/text: returns raw, except a sitemap (gzipped or not), which is listed as its URLs, paged with `#page=N` or `#start=N`
 8. For PDF: extracts text
 9. Truncates to token limit
 
@@ -584,6 +585,7 @@ reference version and archive checksum are the `CHROME_VERSION` and
 - **`mouser.py`** — All TLDs. CSS selectors, soup cleanup. Behind Akamai. HTML fallback without API key.
 - **`soylent.py`** — Shopify store cleanup, inventory extraction from `gsf_conversion_data`.
 - **`ti.py`** — Document viewer support for lazy-loaded datasheets.
+- **`sitemap.py`** — Sitemaps and sitemap indexes: gzip bodies inflated in a worker (100 MB cap), the document streamed and listed 500 rows a page fitted to `maxTokens`, paged by a `#page=N` or `#start=N` fragment on the URL.
 - **`ashby.py`** / **`greenhouse.py`** / **`lever.py`** / **`gem.py`** / **`dayforce.py`** / **`cornerstone.py`** / **`workday.py`** / **`bamboohr.py`** / **`jazzhr.py`** / **`teamtailor.py`** / **`workatastartup.py`** — Job-board platforms. All preserve the source's own field names, enum values, and section titles. Each posting and (where supported) board listing is dispatched to the platform's API/JSON shell before the generic HTML pipeline. Six embed/white-label detectors run during the HTML phase so company career pages like `synaptivemedical.com/job-openings` (white-label Dayforce), `skywatch.com/careers/` (Ashby `<script src="…/embed">`), `avidbots.com/company/careers/` (BambooHR `<div id="BambooHR">`), `earthdaily.com/job-openings` (JazzHR multi-tenant), and `careers.oatly.com/jobs` (Teamtailor on a custom domain) are upgraded to structured ATS output instead of returning empty SPA shells. See `docs/site-apis.md` for endpoints and detection details.
 
 ### Search
@@ -605,6 +607,7 @@ CSR sites where HTML scraping produces garbage are intercepted in `fetch_url()` 
 - **Ubiquiti / UniFi** (`src/fetchaller/ubiquiti/`) — `*.store.ui.com`, `techspecs.ui.com`, and `ui.com/qig/<slug>` installation guides. Store pages carry the price in their HTML but none of the technical specifications, which render client-side from `__NEXT_DATA__`; dispatch is by Next.js route, not URL shape. Guides are JS page assets of outlined vector art with no readable text, rebuilt into a PDF/PNG by `get_unifi_manual`.
 - **Costco** (`src/fetchaller/costco/`) — costco.com and costco.ca search and category pages from the catalogue search the sites themselves use (Google Retail Search behind `gdx-api.costco.com`), configured from each page's own published service config: prices, sale prices, promotions, delivery and warehouse stock for the site's default warehouse (named), ratings, item numbers, paging, sort, brand refinement, and the site's own keyword redirects ("tv" → TVs) followed and disclosed. costco.com's catalogue is behind Kasada, so its searches go through the browser solver, where the site's own page signs them: 3-9 s on macOS and 15-25 s in the Linux image, so pass `timeout=60` there (and don't set `TZ=UTC`; see `TZ`).
 - **The Home Depot** (`src/fetchaller/homedepot/`) — homedepot.com and homedepot.ca. homedepot.com's pages sit behind Akamai's sensor challenge, but their data comes from the site's own federation-gateway GraphQL, with wafer using the guarded browser on the caller’s page to recover an Akamai refusal: products (specs, per-store price and pickup stock, shipping), search and category listings (paging, sort, price range, refinements, keyword redirects followed and disclosed), reviews (pooled across variants, each sibling's review marked) and store pages. homedepot.ca is read from its Angular page state, its search API and its price service (sale was-prices live only there), in English and French.
+- **Grocery and food makers** (`src/fetchaller/food/`) — Canadian and US grocery stores and Canadian food makers, one module per site in `food/sites/`, which `fetch` asks before the HTML path. Product, category and search pages are read from each site's own data: UPC, ingredients and Nutrition Facts where the site publishes them, and every price with the store or region it is for. A fixed store is the site's own default or one in the chain's head-office city; a site that picks by the caller's location has its pick named in the output. Every site, its source, its default store and its traps: [`docs/food-sources.md`](docs/food-sources.md).
 - **Marketplace Search** (`src/fetchaller/marketplace/`) — Unified orchestrator searching Kijiji, Craigslist, and Facebook Marketplace concurrently. Human-readable params mapped to platform-specific values. Auto-skips Kijiji for non-Canadian locations.
 - **Dayforce HCM** (`src/fetchaller/content/dayforce.py`) — Posting detail from SSR'd `__NEXT_DATA__`. Board listing via CSRF-protected POST to `/api/geo/{namespace}/jobposting/search` (NextAuth `/api/auth/csrf` round-trip required). White-label deployments on company domains are detected via `__NEXT_DATA__.runtimeConfig.BASE_URL` and rewritten to the canonical `jobs.dayforcehcm.com` board URL.
 - **Cornerstone OnDemand** (`src/fetchaller/content/cornerstone.py`) — SPA shell carries a JWT in `csod.context`. Posting from `services/x/job-requisition/v2/requisitions/{reqid}/jobDetails`; board listing POSTed to `rec-job-search/external/jobs` on the regional cloud host (`us|eu|uk|au.api.csod.com`).
@@ -633,8 +636,14 @@ uv run python -m fetchaller.main --http
 # Production Compose also requires a public HTTPS origin. It binds the app
 # itself to 127.0.0.1:6000 for a host TLS reverse proxy.
 export MCP_SERVER_URL='https://mcp.example.com'
+# Optional: the country and currency international shops quote (default US/USD)
+export SHOPPING_COUNTRY='GB' SHOPPING_CURRENCY='GBP'
 docker compose up -d
 ```
+
+Compose reads these from the shell or from a `.env` file beside
+`docker-compose.yml`; on Unraid or another template, add them as container
+variables. See [Environment Variables](#environment-variables).
 
 Production traffic must terminate TLS before reaching the loopback-bound app.
 Configure the host reverse proxy to forward to `127.0.0.1:6000`. If the proxy
@@ -699,7 +708,7 @@ For Claude.ai web/mobile with cross-platform sync:
 | `DNS_DOH_FALLBACK` | `0` | Set to `1` to re-resolve against public DoH resolvers (1.1.1.1, 8.8.8.8) when the system resolver answers `0.0.0.0`/`::`. **Off by default:** that answer is usually a blocklist doing its job, and resolving past it overrides local DNS policy and discloses the hostname to a third party. Either way such hosts are reported as a DNS failure, not as a private-host block, so the resolver can be fixed instead. Fallback addresses still face the same private-range checks. |
 | `TRUSTED_PROXY_IPS` | — | Comma-separated addresses/CIDRs of reverse proxies whose rightmost `X-Forwarded-For` value is trusted |
 | `TZ` | `UTC` (container default) | Timezone of the challenge-solving browser. Set it to your server's public IP's zone (e.g. `America/Toronto`): some sites compare the browser's clock with the IP's location. With `TZ` unset on a UTC clock, wafer runs the browser on `Europe/London`, since a person's browser seldom reports UTC. A `TZ` naming UTC is kept, with a warning in the log; don't set one: costco.com's Kasada protection refused the site's own signed request from a browser on UTC, on a Canadian IP, and accepted it on `America/Toronto` and on `Europe/London`. |
-| `SHOPPING_COUNTRY`, `SHOPPING_CURRENCY` | — (each site picks from the egress IP) | Pin AliExpress (search and product details) and Alibaba product pages to a ship-to country (ISO 3166-1 alpha-2, e.g. `GB`) and currency (ISO 4217, e.g. `GBP`). Set both or neither. Without them those sites price by the server's IP, so a VPN exit in another country changes the currency and the VAT in every price; AliExpress product details default to `USD`/`US`. Alibaba search results are not affected. Amazon pages are always read in the marketplace's own currency (amazon.com in USD, amazon.co.uk in GBP), whatever these are set to. |
+| `SHOPPING_COUNTRY`, `SHOPPING_CURRENCY` | `US`, `USD` | Ship-to country (ISO 3166-1 alpha-2, e.g. `GB`) and currency (ISO 4217, e.g. `GBP`) for international shops that serve every country from one domain: AliExpress (search and product details) and Alibaba product pages. Set both; one alone, or a malformed value, falls back to `US`/`USD`. They are never taken from the server's IP, so a VPN exit cannot change the currency or VAT. AliExpress also answers whether an item is sold to that country. Shops with a domain per country are read in that domain's own currency whatever these say: Amazon (amazon.co.uk in GBP, amazon.com in USD) and DigiKey (digikey.co.uk in GBP, digikey.com in USD). Alibaba search results are always in USD. |
 | `MOUSER_API_KEY` | — | Mouser Search API key ([free registration](https://www.mouser.com/MyMouser/MouserSearchApplication.aspx)) |
 | `DIGIKEY_CLIENT_ID` | — | DigiKey API client ID ([free registration](https://developer.digikey.com)) |
 | `DIGIKEY_CLIENT_SECRET` | — | DigiKey API client secret |
@@ -762,6 +771,7 @@ fetchaller-mcp/
 │   ├── marketplace/         # Unified marketplace search orchestrator
 │   ├── ubiquiti/            # UniFi store/techspecs specs + installation guides
 │   ├── homedepot/           # homedepot.com gateway GraphQL + homedepot.ca page state
+│   ├── food/                # Grocery and food-maker sites read by fetch (one module per site in food/sites/)
 │   ├── digikey/             # DigiKey API client (OAuth2 + product/search)
 │   ├── cache/               # Response caching
 │   ├── queue/               # Reddit rate limiting

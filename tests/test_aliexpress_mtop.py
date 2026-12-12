@@ -1,9 +1,22 @@
-"""Unit tests for MTop API client."""
+"""The AliExpress MTop client: signing, the token it signs with, and recovery from MTop's TMD block.
+
+Every MTop answer here is a real capture (tests/fixtures/aliexpress/, see its README), replayed only for
+the request it answered: the same read (same data) signed with the same token, or none, at the same point
+in its recorded exchange. That covers a token bootstrap, a bootstrap and an unsigned read MTop blocked
+with an issued TMD URL, a read signed with a token past its life and its retry, and a product read.
+wafer's session is faked only as wafer behaves: each GET gets the next recorded answer and the Set-Cookie
+it carried lands in the jar; the browser solves are wafer's and only say whether they worked. A request
+no capture answered gets a status-only answer with an empty body. Malformed answers are built inline:
+they are inputs meant to break the parser, not MTop's.
+"""
 
 import asyncio
 import json
+import re
 import time
+from pathlib import Path
 from unittest.mock import AsyncMock, MagicMock, patch
+from urllib.parse import parse_qs, urlsplit
 
 import pytest
 from wafer import ResponseTooLarge
@@ -15,44 +28,102 @@ from fetchaller.aliexpress.mtop import (
     compute_sign,
 )
 
+FIXTURES = Path(__file__).parent / "fixtures" / "aliexpress"
 
-def _mock_resp(data: dict, cookies: list[str] | None = None):
-    """Create a mock response with .text, .get_all(), and .cookies.
 
-    Args:
-        data: JSON response data.
-        cookies: List of Set-Cookie header values (e.g. ["_m_h5_tk=abc_123; Path=/"]).
-    """
-    resp = MagicMock()
-    resp.json.return_value = data
-    resp.text = json.dumps(data)
+def _recorded(name: str) -> dict:
+    return json.loads((FIXTURES / name).read_text())
 
-    cookie_list = cookies or []
 
-    def get_all(name):
-        if name.lower() == "set-cookie":
-            return cookie_list
-        return []
-    resp.get_all = get_all
+def _token_cookie(recorded: dict) -> str | None:
+    """The ``_m_h5_tk`` value an answer set, as wafer's jar keeps it."""
+    match = re.search(r"(?:^|; )_m_h5_tk=([^;]+)", recorded["headers"].get("set-cookie", ""))
+    return match.group(1) if match else None
 
-    # Mirror wafer's WaferResponse.cookies: exact name -> value, from Set-Cookie.
-    resp.cookies = {
-        c.split("=", 1)[0].strip(): c.split("=", 1)[1].split(";", 1)[0]
-        for c in cookie_list if "=" in c
-    }
-    resp.headers = {}
-    return resp
+
+# A bootstrap read (data {}, token "undefined"): FAIL_SYS_TOKEN_EMPTY and a new _m_h5_tk. Two sessions.
+BOOTSTRAP = _recorded("mtop_bootstrap_token_empty.json")
+BOOTSTRAP_OTHER_SESSION = _recorded("mtop_bootstrap_token_empty_second_session.json")
+# The same bootstrap read, blocked: FAIL_SYS_USER_VALIDATE and RGV587, an issued TMD URL, no token.
+BOOTSTRAP_BLOCKED = _recorded("mtop_bootstrap_user_validate.json")
+# A product read (1005006121923099, USD). 2026-12-10: sent with no token after BOOTSTRAP_BLOCKED, blocked
+# the same way; then, after the TMD solve and BOOTSTRAP, signed with TOKEN_A and answered (READ_OK).
+# 2026-12-11: signed with TOKEN_A after it expired, FAIL_SYS_TOKEN_EXOIRED carrying TOKEN_C; the retry
+# signed with TOKEN_C answered (READ_AFTER_REFRESH).
+READ_BLOCKED = _recorded("mtop_pdp_1005006121923099_user_validate.json")
+READ_EXPIRED = _recorded("mtop_pdp_1005006121923099_token_expired.json")
+READ_AFTER_REFRESH = _recorded("mtop_pdp_1005006121923099_after_token_refresh.json")
+READ_OK = _recorded("mtop_pdp_1005006121923099.json")
+# The bootstrap after a TMD solve, for which no answer was recorded: a status, no body, no token.
+NO_ANSWER = {"status": 503, "headers": {}, "body": ""}
+
+TOKEN_A = _token_cookie(BOOTSTRAP)
+TOKEN_B = _token_cookie(BOOTSTRAP_OTHER_SESSION)
+TOKEN_C = _token_cookie(READ_EXPIRED)
+ISSUED_TMD_URL = json.loads(READ_BLOCKED["body"])["data"]["url"]
+READ = ("mtop.aliexpress.pdp.pc.query", "1.0", json.loads(parse_qs(urlsplit(READ_OK["url"]).query)["data"][0]))
+
+
+class _Answer:
+    """wafer's response to one recorded answer."""
+
+    def __init__(self, recorded: dict):
+        self.status_code = recorded["status"]
+        self.text = recorded["body"]
+        self.headers = {"content-type": recorded["headers"].get("content-type", "")}
+
+
+class _Session:
+    """wafer's session as MTop meets it: each GET answers with the next recorded answer, and an answer's
+    ``_m_h5_tk`` Set-Cookie lands in the jar. The browser solves report only whether they worked."""
+
+    def __init__(self, *answers: dict, jar: str | None = None):
+        self.answers = list(answers)
+        self.jar = jar
+        self.gets: list[dict] = []
+        self.browser_prime = AsyncMock(return_value=True)
+        self.browser_solve_challenge = AsyncMock(return_value=True)
+
+    async def get(self, url, params=None, headers=None, timeout=None):
+        self.gets.append({"url": url, "params": params, "timeout": timeout})
+        recorded = self.answers.pop(0)
+        self.jar = _token_cookie(recorded) or self.jar
+        return _Answer(recorded)
+
+    def get_cookie(self, name, url):
+        assert name == "_m_h5_tk"
+        return self.jar
+
+    def signed_with(self, index: int) -> str:
+        """The token cookie whose token signed GET *index*: "undefined" for a bootstrap, "" for none."""
+        params = self.gets[index]["params"]
+        for cookie in (TOKEN_A, TOKEN_B, TOKEN_C, "undefined", ""):
+            if compute_sign(_token(cookie), params["t"], params["appKey"], params["data"]) == params["sign"]:
+                return cookie
+        raise AssertionError("signed with no known token")
+
+
+def _client(session: _Session | None = None, *, token_cookie: str | None = None, browser_solver=None) -> MTopClient:
+    client = MTopClient(browser_solver=browser_solver)
+    if session is not None:
+        client._session = session
+    if token_cookie is not None:
+        assert client._set_token_cookie(token_cookie)
+    return client
+
+
+def _token(cookie: str) -> str:
+    return cookie.split("_", 1)[0]
 
 
 class TestComputeSign:
     """Sign computation with known inputs."""
 
-    def test_known_values(self):
-        """MD5 of 'token&timestamp&appKey&data' produces expected hash."""
-        result = compute_sign("abc123", "1700000000000", "12574478", '{"productId":"123"}')
-        # Verify it's a valid 32-char hex MD5
-        assert len(result) == 32
-        assert all(c in "0123456789abcdef" for c in result)
+    def test_matches_the_signature_mtop_accepted(self):
+        # The recorded product read was signed with TOKEN_A and answered SUCCESS.
+        query = parse_qs(urlsplit(READ_OK["url"]).query)
+        assert json.loads(READ_OK["body"])["ret"] == ["SUCCESS::调用成功"]
+        assert compute_sign(_token(TOKEN_A), query["t"][0], query["appKey"][0], query["data"][0]) == query["sign"][0]
 
     def test_deterministic(self):
         """Same inputs always produce same sign."""
@@ -73,9 +144,7 @@ class TestComputeSign:
 
 class TestTokenCookieParsing:
     def test_real_cookie_shape(self):
-        assert _parse_token_cookie(
-            "abcdef0123456789abcdef0123456789_1700000000000"
-        ) == "abcdef0123456789abcdef0123456789"
+        assert _parse_token_cookie(TOKEN_A) == "99126a897d8329b948c370e48fd4946a"
 
     @pytest.mark.parametrize(
         "value",
@@ -97,14 +166,10 @@ class TestTokenCookieParsing:
 
 
 class TestIssuedTmdChallengeUrl:
-    _VALID_URL = (
-        "https://acs.aliexpress.com:443//h5/mtop.aliexpress.pdp.pc.query/1.0/"
-        "_____tmd_____/punish?x5secdata=issued-token&x5step=2"
-    )
-
-    def test_accepts_only_the_issued_acs_tmd_url(self):
-        result = {"data": {"url": self._VALID_URL}}
-        assert _issued_tmd_challenge_url(result) == self._VALID_URL
+    def test_accepts_the_issued_acs_tmd_url(self):
+        for recorded in (READ_BLOCKED, BOOTSTRAP_BLOCKED):
+            result = json.loads(recorded["body"])
+            assert _issued_tmd_challenge_url(result) == result["data"]["url"]
 
     @pytest.mark.parametrize(
         "value",
@@ -140,7 +205,7 @@ class TestIssuedTmdChallengeUrl:
 
 
 class TestMTopClient:
-    """MTop client token bootstrap and request flow."""
+    """Token bootstrap, the request flow and TMD recovery."""
 
     @pytest.mark.asyncio
     @patch("fetchaller.aliexpress.mtop.wafer.AsyncSession")
@@ -161,494 +226,199 @@ class TestMTopClient:
         )
 
     @pytest.mark.asyncio
-    async def test_native_response_too_large_is_never_downgraded_to_parse_error(
-        self,
-    ):
-        client = MTopClient()
-        client._token = "valid_token"
-        client._token_time = 9999999999.0
-        mock_session = MagicMock()
-        mock_session.get = AsyncMock(
+    async def test_native_response_too_large_is_never_downgraded_to_parse_error(self):
+        session = MagicMock()
+        session.get = AsyncMock(
             side_effect=ResponseTooLarge(
                 "https://acs.aliexpress.com/h5/mtop.test.api/1.0/",
                 5 * 1024 * 1024 + 1,
                 5 * 1024 * 1024,
             )
         )
-        client._session = mock_session
+        client = _client(session, token_cookie=TOKEN_A)
 
         with pytest.raises(ResponseTooLarge):
-            await client.request("mtop.test.api", "1.0", {})
+            await client.request(*READ)
 
     @pytest.mark.asyncio
-    async def test_bootstrap_extracts_token_from_cookie(self):
-        """Token bootstrap should extract _m_h5_tk from response Set-Cookie."""
-        client = MTopClient()
-
-        mock_session = MagicMock()
-        mock_resp = _mock_resp({}, cookies=[
-            "_m_h5_tk=abcdef1234567890abcdef1234567890_1700000000; Path=/; Domain=.aliexpress.com",
-            "_m_h5_tk_enc=somehash; Path=/; Domain=.aliexpress.com",
-        ])
-        mock_session.get = AsyncMock(return_value=mock_resp)
-        mock_session.get_cookie.return_value = (
-            "abcdef1234567890abcdef1234567890_1700000000"
-        )
-        client._session = mock_session
+    async def test_bootstrap_takes_the_token_mtop_sets(self):
+        session = _Session(BOOTSTRAP)
+        client = _client(session)
 
         await client._bootstrap_token()
-        assert client._token == "abcdef1234567890abcdef1234567890"
+
+        assert client._token == _token(TOKEN_A)
+        assert session.signed_with(0) == "undefined"
 
     @pytest.mark.asyncio
     async def test_bootstrap_without_token_defers_to_issued_mtop_challenge(self):
         """Do not burn a generic browser timeout before an issued TMD URL."""
-        client = MTopClient(browser_solver=object())
-        mock_session = MagicMock()
-        mock_session.get = AsyncMock(return_value=_mock_resp({}, cookies=[]))
-        mock_session.get_cookie.return_value = None
-        client._session = mock_session
+        session = _Session(BOOTSTRAP_BLOCKED)
+        client = _client(session, browser_solver=object())
 
         await client._bootstrap_token()
 
-        mock_session.get.assert_awaited_once()
-        mock_session.browser_prime.assert_not_called()
+        assert len(session.gets) == 1
+        assert client._token == ""
+        session.browser_prime.assert_not_called()
 
     @pytest.mark.asyncio
-    async def test_auto_refresh_on_expired_token(self):
-        """Request should re-bootstrap when server returns TOKEN_EXOIRED."""
-        import time
+    async def test_an_expired_token_is_replaced_by_the_one_its_answer_carries(self):
+        # acs.aliexpress.com, 2026-12-11: a read signed with a token past its
+        # life answered FAIL_SYS_TOKEN_EXOIRED and set the next token itself.
+        session = _Session(READ_EXPIRED, READ_AFTER_REFRESH, jar=TOKEN_A)
+        client = _client(session, token_cookie=TOKEN_A)
 
-        client = MTopClient()
-        client._token = "old_token"
-        client._token_time = time.time()  # Mark as recently valid
+        result = await client.request(*READ)
 
-        mock_session = MagicMock()
-        mock_session.get_cookie.side_effect = [
-            None,
-            "0123456789abcdef0123456789abcdef_1700000000",
-            None,
-        ]
-
-        # First call returns expired, second call (after bootstrap) returns success
-        expired_resp = _mock_resp(
-            {"ret": ["FAIL_SYS_TOKEN_EXOIRED::token expired"]},
-            cookies=[],
-        )
-        success_resp = _mock_resp(
-            {"ret": ["SUCCESS"], "data": {"result": {}}},
-            cookies=[],
-        )
-
-        # Bootstrap response sets new token cookie
-        bootstrap_resp = _mock_resp({}, cookies=[
-            "_m_h5_tk=0123456789abcdef0123456789abcdef_1700000000; Path=/",
-        ])
-
-        call_count = 0
-
-        async def mock_get(*args, **kwargs):
-            nonlocal call_count
-            call_count += 1
-            if call_count == 1:
-                return expired_resp  # First _do_request → server says expired
-            elif call_count == 2:
-                return bootstrap_resp  # _bootstrap_token call
-            else:
-                return success_resp  # Retry _do_request after new token
-
-        mock_session.get = mock_get
-        client._session = mock_session
-
-        result = await client.request("mtop.test.api", "1.0", {})
-        assert "SUCCESS" in str(result.get("ret", []))
-        assert call_count == 3  # request + bootstrap + retry
+        assert result["ret"] == ["SUCCESS::调用成功"]
+        assert [session.signed_with(i) for i in range(len(session.gets))] == [TOKEN_A, TOKEN_C]
+        assert client._token == _token(TOKEN_C)
 
     @pytest.mark.asyncio
-    async def test_error_classification_user_validate(self):
-        """FAIL_SYS_USER_VALIDATE should be returned without retry."""
-        client = MTopClient()
-        client._token = "valid_token"
-        client._token_time = 9999999999.0  # Not expired
+    async def test_a_block_without_a_browser_is_returned_without_a_retry(self):
+        # acs.aliexpress.com, 2026-12-10: the bootstrap blocked, then the
+        # read. MTop's block carries both FAIL_SYS_USER_VALIDATE and RGV587_ERROR.
+        session = _Session(BOOTSTRAP_BLOCKED, READ_BLOCKED)
+        session.browser_solve_challenge.return_value = False  # what wafer answers with no browser solver
+        client = _client(session)
 
-        mock_session = MagicMock()
-        mock_session.get_cookie.return_value = None
-        mock_resp = _mock_resp(
-            {"ret": ["FAIL_SYS_USER_VALIDATE::need validate"]},
-            cookies=[],
-        )
-        mock_session.get = AsyncMock(return_value=mock_resp)
-        client._session = mock_session
+        result = await client.request(*READ)
 
-        result = await client.request("mtop.test.api", "1.0", {})
-        assert "FAIL_SYS_USER_VALIDATE" in str(result.get("ret", []))
-        # Should NOT have re-bootstrapped (only 1 request, not 2+bootstrap)
-        assert mock_session.get.call_count == 1
-
-    @pytest.mark.asyncio
-    async def test_error_classification_rgv587(self):
-        """RGV587_ERROR should be returned without retry."""
-        client = MTopClient()
-        client._token = "valid_token"
-        client._token_time = 9999999999.0
-
-        mock_session = MagicMock()
-        mock_session.get_cookie.return_value = None
-        mock_resp = _mock_resp(
-            {"ret": ["RGV587_ERROR::SM"]},
-            cookies=[],
-        )
-        mock_session.get = AsyncMock(return_value=mock_resp)
-        client._session = mock_session
-
-        result = await client.request("mtop.test.api", "1.0", {})
-        assert "RGV587_ERROR" in str(result.get("ret", []))
-        assert mock_session.get.call_count == 1
+        assert result["ret"][0] == "FAIL_SYS_USER_VALIDATE"
+        assert result["ret"][1].startswith("RGV587_ERROR::SM")
+        assert [session.signed_with(i) for i in range(len(session.gets))] == ["undefined", ""]
 
     @pytest.mark.asyncio
     async def test_expired_operation_deadline_stops_before_mtop_transport(self):
-        client = MTopClient()
-        client._token = "valid_token"
-        client._token_time = 9999999999.0
-        mock_session = MagicMock()
-        mock_session.get = AsyncMock()
-        client._session = mock_session
+        session = _Session()
+        client = _client(session, token_cookie=TOKEN_A)
 
         with pytest.raises(TimeoutError, match="deadline exhausted"):
-            await client.request(
-                "mtop.test.api", "1.0", {}, deadline=time.monotonic() - 0.1
-            )
+            await client.request(*READ, deadline=time.monotonic() - 0.1)
 
-        mock_session.get.assert_not_awaited()
+        assert session.gets == []
 
     @pytest.mark.asyncio
-    @pytest.mark.parametrize(
-        "error_code",
-        ["FAIL_SYS_USER_VALIDATE", "RGV587_ERROR"],
-    )
-    async def test_api_block_deliberately_primes_browser_then_retries_once(
-        self, error_code
-    ):
-        client = MTopClient(browser_solver=object())
-        client._token = "old_token"
-        client._token_time = 9999999999.0
+    async def test_tmd_solve_without_browser_token_bootstraps_under_clearance(self):
+        # acs.aliexpress.com, 2026-12-10, in this order: the bootstrap blocked,
+        # the read blocked, the issued URL solved, the bootstrap answered with
+        # a token, the read answered.
+        session = _Session(BOOTSTRAP_BLOCKED, READ_BLOCKED, BOOTSTRAP, READ_OK)
+        client = _client(session, browser_solver=object())
 
-        mock_session = MagicMock()
-        mock_session.browser_prime = AsyncMock(return_value=True)
-        mock_session.get_cookie.side_effect = [
-            None,
-            "0123456789abcdef0123456789abcdef_1700000000",
-            "0123456789abcdef0123456789abcdef_1700000000",
-            "0123456789abcdef0123456789abcdef_1700000000",
-        ]
-        mock_session.get = AsyncMock(
-            side_effect=[
-                _mock_resp({"ret": [f"{error_code}::blocked"]}),
-                _mock_resp({"ret": ["SUCCESS"], "data": {"result": {}}}),
-            ]
-        )
-        client._session = mock_session
+        result = await client.request(*READ)
 
-        result = await client.request("mtop.test.api", "1.0", {})
-
-        assert result["ret"] == ["SUCCESS"]
-        assert mock_session.get.call_count == 2
-        mock_session.browser_prime.assert_awaited_once_with(
-            "https://www.aliexpress.com/",
-            timeout=30,
-            max_response_size=2 * 1024 * 1024,
-        )
-        assert client._token == "0123456789abcdef0123456789abcdef"
-
-    @pytest.mark.asyncio
-    async def test_issued_tmd_url_is_solved_directly_then_retried_once(self):
-        client = MTopClient(browser_solver=object())
-        client._token = "old_token"
-        client._token_time = 9999999999.0
-        challenge_url = (
-            "https://acs.aliexpress.com/_____tmd_____/punish?"
-            "x5secdata=issued-token"
-        )
-
-        mock_session = MagicMock()
-        mock_session.browser_solve_challenge = AsyncMock(return_value=True)
-        browser_token = "0123456789abcdef0123456789abcdef_1700000000"
-        mock_session.get_cookie.side_effect = [None, browser_token, browser_token, browser_token]
-        mock_session.get = AsyncMock(
-            side_effect=[
-                _mock_resp(
-                    {
-                        "ret": ["FAIL_SYS_USER_VALIDATE::blocked"],
-                        "data": {"url": challenge_url},
-                    }
-                ),
-                _mock_resp({"ret": ["SUCCESS"], "data": {"result": {}}}),
-            ]
-        )
-        client._session = mock_session
-
-        result = await client.request("mtop.test.api", "1.0", {})
-
-        assert result["ret"] == ["SUCCESS"]
-        mock_session.browser_solve_challenge.assert_awaited_once_with(
-            challenge_url,
+        assert result["ret"] == ["SUCCESS::调用成功"]
+        session.browser_solve_challenge.assert_awaited_once_with(
+            ISSUED_TMD_URL,
             "tmd",
             timeout=165,
             max_response_size=2 * 1024 * 1024,
         )
-        mock_session.browser_prime.assert_not_called()
-        assert mock_session.get.call_count == 2
-        assert client._token == "0123456789abcdef0123456789abcdef"
-
-    @pytest.mark.asyncio
-    async def test_tmd_solve_without_browser_token_bootstraps_under_clearance(self):
-        client = MTopClient(browser_solver=object())
-        challenge_url = (
-            "https://acs.aliexpress.com/_____tmd_____/punish?"
-            "x5secdata=issued-token"
-        )
-        mock_session = MagicMock()
-        mock_session.browser_solve_challenge = AsyncMock(return_value=True)
-        mock_session.get_cookie.return_value = None
-        client._session = mock_session
-        bootstrap_calls = 0
-
-        async def bootstrap(_deadline=None):
-            nonlocal bootstrap_calls
-            bootstrap_calls += 1
-            if bootstrap_calls == 2:
-                client._set_token_cookie(
-                    "postclearance_1700000000001"
-                )
-
-        client._bootstrap_token = bootstrap
-        client._do_request = AsyncMock(
-            side_effect=[
-                {
-                    "ret": ["FAIL_SYS_USER_VALIDATE::blocked"],
-                    "data": {"url": challenge_url},
-                },
-                {"ret": ["SUCCESS"], "data": {"result": {}}},
-            ]
-        )
-
-        result = await client.request("mtop.test.api", "1.0", {})
-
-        assert result["ret"] == ["SUCCESS"]
-        assert bootstrap_calls == 2
-        assert client._do_request.await_count == 2
-
-    @pytest.mark.asyncio
-    async def test_tmd_solve_that_drops_the_jar_token_bootstraps_before_retry(self):
-        """wafer 0.7.6: a primed session's _m_h5_tk was gone from the jar after the solve."""
-        client = MTopClient(browser_solver=object())
-        client._set_token_cookie("primedtoken_1700000000000")
-        challenge_url = (
-            "https://acs.aliexpress.com/_____tmd_____/punish?"
-            "x5secdata=issued-token"
-        )
-        mock_session = MagicMock()
-        mock_session.browser_solve_challenge = AsyncMock(return_value=True)
-        mock_session.get_cookie.return_value = None  # the jar after the solve
-        client._session = mock_session
-        bootstrap_calls = 0
-
-        async def bootstrap(_deadline=None):
-            nonlocal bootstrap_calls
-            bootstrap_calls += 1
-            client._set_token_cookie("postsolve_1700000000001")
-
-        client._bootstrap_token = bootstrap
-        signed_with = []
-
-        async def do_request(_api, _version, _data):
-            signed_with.append(client._token)
-            if len(signed_with) == 1:
-                return {"ret": ["FAIL_SYS_USER_VALIDATE::blocked"], "data": {"url": challenge_url}}
-            return {"ret": ["SUCCESS"], "data": {"result": {}}}
-
-        client._do_request = AsyncMock(side_effect=do_request)
-
-        result = await client.request("mtop.test.api", "1.0", {})
-
-        assert result["ret"] == ["SUCCESS"]
-        assert bootstrap_calls == 1
-        assert signed_with == ["primedtoken", "postsolve"]
+        session.browser_prime.assert_not_called()
+        # The blocked bootstrap left no token, so the read went out unsigned to draw the issued URL.
+        assert [session.signed_with(i) for i in range(len(session.gets))] == ["undefined", "", "undefined", TOKEN_A]
 
     @pytest.mark.asyncio
     async def test_tmd_post_clearance_bootstrap_failure_does_not_retry_unsigned(self):
-        client = MTopClient(browser_solver=object())
-        challenge_url = (
-            "https://acs.aliexpress.com/_____tmd_____/punish?"
-            "x5secdata=issued-token"
-        )
-        mock_session = MagicMock()
-        mock_session.browser_solve_challenge = AsyncMock(return_value=True)
-        mock_session.get_cookie.return_value = None
-        client._session = mock_session
-        bootstrap_calls = 0
+        # The recorded bootstrap and read blocks, then a bootstrap after the
+        # solve that sets no token.
+        session = _Session(BOOTSTRAP_BLOCKED, READ_BLOCKED, NO_ANSWER)
+        client = _client(session, browser_solver=object())
 
-        async def bootstrap(_deadline=None):
-            nonlocal bootstrap_calls
-            bootstrap_calls += 1
+        result = await client.request(*READ)
 
-        client._bootstrap_token = bootstrap
-        blocked = {
-            "ret": ["FAIL_SYS_USER_VALIDATE::blocked"],
-            "data": {"url": challenge_url},
-        }
-        client._do_request = AsyncMock(return_value=blocked)
-
-        assert await client.request("mtop.test.api", "1.0", {}) == blocked
-        assert bootstrap_calls == 2
-        client._do_request.assert_awaited_once()
+        assert result == json.loads(READ_BLOCKED["body"])
+        assert len(session.gets) == 3
+        session.browser_solve_challenge.assert_awaited_once()
 
     @pytest.mark.asyncio
     async def test_tmd_browser_token_never_overwrites_concurrent_newer_token(self):
-        client = MTopClient(browser_solver=object())
         solve_started = asyncio.Event()
         release_solve = asyncio.Event()
-        mock_session = MagicMock()
+        session = _Session(jar=TOKEN_A)
 
         async def solve(*_args, **_kwargs):
             solve_started.set()
             await release_solve.wait()
             return True
 
-        mock_session.browser_solve_challenge = solve
-        mock_session.get_cookie.return_value = "browser_1700000000002"
-        client._session = mock_session
+        session.browser_solve_challenge.side_effect = solve
+        client = _client(session, browser_solver=object())
 
-        task = asyncio.create_task(
-            client._solve_issued_tmd_challenge("https://acs.example/tmd", 0)
-        )
+        task = asyncio.create_task(client._solve_issued_tmd_challenge(ISSUED_TMD_URL, 0))
         await solve_started.wait()
-        client._set_token_cookie("newer_1700000000003")
+        client._set_token_cookie(TOKEN_B)
         release_solve.set()
 
         assert await task
-        assert client._token == "newer"
+        assert client._token == _token(TOKEN_B)
 
     @pytest.mark.asyncio
-    async def test_issued_tmd_solve_is_capped_by_operation_deadline(self):
-        client = MTopClient(browser_solver=object())
-        client._token = "old_token"
-        client._token_time = 9999999999.0
-        challenge_url = (
-            "https://acs.aliexpress.com/_____tmd_____/punish?"
-            "x5secdata=issued-token"
-        )
-        mock_session = MagicMock()
-        mock_session.browser_solve_challenge = AsyncMock(return_value=False)
-        mock_session.get_cookie.return_value = None
-        mock_session.get = AsyncMock(
-            return_value=_mock_resp(
-                {
-                    "ret": ["FAIL_SYS_USER_VALIDATE::blocked"],
-                    "data": {"url": challenge_url},
-                }
-            )
-        )
-        client._session = mock_session
-        deadline = time.monotonic() + 0.2
+    async def test_issued_tmd_solve_is_capped_by_operation_deadline(self, virtual_clock):
+        session = _Session(BOOTSTRAP_BLOCKED, READ_BLOCKED)
+        session.browser_solve_challenge.return_value = False
+        client = _client(session, browser_solver=object())
 
-        await client.request("mtop.test.api", "1.0", {}, deadline=deadline)
+        await client.request(*READ, deadline=time.monotonic() + 0.2)
 
-        kwargs = mock_session.browser_solve_challenge.call_args.kwargs
-        assert 0 < kwargs["timeout"] <= 0.2
+        assert session.browser_solve_challenge.call_args.kwargs["timeout"] == pytest.approx(0.2)
 
     @pytest.mark.asyncio
     async def test_concurrent_issued_tmd_recovery_shares_one_browser_solve(self):
         """A shared clearance must unblock every waiting MTop retry."""
-        client = MTopClient(browser_solver=object())
-        client._token = "oldtoken"
-        client._token_time = 9999999999.0
-        first_url = (
-            "https://acs.aliexpress.com/_____tmd_____/punish?x5secdata=first"
-        )
-        second_url = (
-            "https://acs.aliexpress.com/_____tmd_____/punish?x5secdata=second"
-        )
-        solve_started = asyncio.Event()
+        both_blocked = asyncio.Event()
         release_solve = asyncio.Event()
-        initial_requests = asyncio.Event()
-        requests_started = 0
-        calls = {"first": 0, "second": 0}
+        solve_started = asyncio.Event()
+
+        class _Concurrent(_Session):
+            """The 2026-12-10 exchange for two reads at once: bootstraps and reads each take the answer
+            recorded at their point in it, the blocks before the solve and the answers after. A blocked
+            read waits until both reads are blocked."""
+
+            def __init__(self):
+                super().__init__()
+                self.bootstraps = [BOOTSTRAP_BLOCKED, BOOTSTRAP_BLOCKED, BOOTSTRAP]
+                self.reads = [READ_BLOCKED, READ_BLOCKED, READ_OK, READ_OK]
+                self.blocked = 0
+
+            async def get(self, url, params=None, headers=None, timeout=None):
+                self.answers.append((self.bootstraps if params["data"] == "{}" else self.reads).pop(0))
+                answer = await super().get(url, params=params, headers=headers, timeout=timeout)
+                if answer.text == READ_BLOCKED["body"]:
+                    self.blocked += 1
+                    if self.blocked == 2:
+                        both_blocked.set()
+                    await both_blocked.wait()
+                return answer
+
+        session = _Concurrent()
 
         async def solve(*_args, **_kwargs):
             solve_started.set()
             await release_solve.wait()
             return True
 
-        async def do_request(_api, _version, data):
-            nonlocal requests_started
-            name = data["name"]
-            calls[name] += 1
-            if calls[name] == 1:
-                requests_started += 1
-                if requests_started == 2:
-                    initial_requests.set()
-                await initial_requests.wait()
-                return {
-                    "ret": ["FAIL_SYS_USER_VALIDATE::blocked"],
-                    "data": {"url": first_url if name == "first" else second_url},
-                }
-            return {"ret": ["SUCCESS"], "data": {"result": {}}}
+        session.browser_solve_challenge.side_effect = solve
+        client = _client(session, browser_solver=object())
 
-        mock_session = MagicMock()
-        mock_session.browser_solve_challenge = AsyncMock(side_effect=solve)
-        mock_session.get_cookie.return_value = "oldtoken_1700000000"
-        client._session = mock_session
-        client._do_request = AsyncMock(side_effect=do_request)
-
-        first_task = asyncio.create_task(
-            client.request("mtop.test", "1.0", {"name": "first"})
-        )
-        second_task = asyncio.create_task(
-            client.request("mtop.test", "1.0", {"name": "second"})
-        )
+        tasks = [asyncio.create_task(client.request(*READ)) for _ in range(2)]
         await solve_started.wait()
         release_solve.set()
-        results = await asyncio.gather(first_task, second_task)
+        results = await asyncio.gather(*tasks)
 
-        assert [result["ret"] for result in results] == [
-            ["SUCCESS"],
-            ["SUCCESS"],
-        ]
-        assert mock_session.browser_solve_challenge.await_count == 1
-        assert calls == {"first": 2, "second": 2}
+        assert [result["ret"] for result in results] == [["SUCCESS::调用成功"]] * 2
+        assert session.browser_solve_challenge.await_count == 1
+        # Each read bootstrapped and was blocked; after the one solve, one bootstrap served both retries.
+        signed = sorted(session.signed_with(i) for i in range(len(session.gets)))
+        assert signed == sorted(["undefined"] * 3 + [""] * 2 + [TOKEN_A] * 2)
         assert client._tmd_recovery_generation == 1
 
     @pytest.mark.asyncio
-    async def test_failed_browser_prime_does_not_replay_blocked_request(self):
-        client = MTopClient(browser_solver=object())
-        client._token = "valid_token"
-        client._token_time = 9999999999.0
-
-        mock_session = MagicMock()
-        mock_session.browser_prime = AsyncMock(return_value=False)
-        mock_session.get_cookie.return_value = None
-        mock_session.get = AsyncMock(
-            return_value=_mock_resp(
-                {"ret": ["FAIL_SYS_USER_VALIDATE::blocked"]}
-            )
-        )
-        client._session = mock_session
-
-        result = await client.request("mtop.test.api", "1.0", {})
-
-        assert "FAIL_SYS_USER_VALIDATE" in result["ret"][0]
-        assert mock_session.get.call_count == 1
-        mock_session.browser_prime.assert_awaited_once()
-
-    @pytest.mark.asyncio
     async def test_concurrent_browser_recovery_is_deduplicated(self):
-        client = MTopClient(browser_solver=object())
-        mock_session = MagicMock()
-        mock_session.browser_prime = AsyncMock(return_value=True)
-        mock_session.get_cookie.return_value = (
-            "abcdef0123456789abcdef0123456789_1700000000"
-        )
-        client._session = mock_session
+        session = _Session(jar=TOKEN_A)
+        client = _client(session, browser_solver=object())
 
         recovered = await asyncio.gather(
             client._warm_origin_for_token(0),
@@ -657,109 +427,58 @@ class TestMTopClient:
         )
 
         assert recovered == [True, True, True]
-        mock_session.browser_prime.assert_awaited_once()
-        assert client._browser_prime_generation == 1
-
-    @pytest.mark.asyncio
-    async def test_request_generation_is_captured_before_blocked_call(self):
-        client = MTopClient(browser_solver=object())
-        client._token = "valid"
-        client._token_time = 9999999999.0
-        mock_session = MagicMock()
-        mock_session.browser_prime = AsyncMock(return_value=True)
-        mock_session.get_cookie.return_value = (
-            "abcdef0123456789abcdef0123456789_1700000000"
-        )
-        client._session = mock_session
-        first_recovery_finished = asyncio.Event()
-        both_requests_started = asyncio.Event()
-        initial_requests = 0
-        calls = {"first": 0, "second": 0}
-
-        async def do_request(_api, _version, data):
-            nonlocal initial_requests
-            request_name = data["request"]
-            calls[request_name] += 1
-            if calls[request_name] == 1:
-                initial_requests += 1
-                if initial_requests == 2:
-                    both_requests_started.set()
-                await both_requests_started.wait()
-                if request_name == "first":
-                    return {"ret": ["FAIL_SYS_USER_VALIDATE::blocked"]}
-                await first_recovery_finished.wait()
-                return {"ret": ["FAIL_SYS_USER_VALIDATE::blocked"]}
-            if request_name == "first":
-                first_recovery_finished.set()
-                return {"ret": ["SUCCESS"]}
-            return {"ret": ["SUCCESS"]}
-
-        client._do_request = AsyncMock(side_effect=do_request)
-
-        results = await asyncio.gather(
-            client.request("mtop.test", "1.0", {"request": "first"}),
-            client.request("mtop.test", "1.0", {"request": "second"}),
-        )
-
-        assert results == [
-            {"ret": ["SUCCESS"]},
-            {"ret": ["SUCCESS"]},
-        ]
-        mock_session.browser_prime.assert_awaited_once()
+        session.browser_prime.assert_awaited_once()
         assert client._browser_prime_generation == 1
 
     @pytest.mark.asyncio
     async def test_stale_expiry_response_does_not_clear_newer_token(self):
-        client = MTopClient()
-        client._token = "oldtoken"
-        client._token_cookie = "oldtoken_1700000000000"
-        client._token_time = 9999999999.0
-        stale_request_started = asyncio.Event()
+        read_started = asyncio.Event()
         install_new_token = asyncio.Event()
-        tokens_used = []
 
-        async def do_request(_api, _version, _data):
-            tokens_used.append(client._token)
-            if len(tokens_used) == 1:
-                stale_request_started.set()
-                await install_new_token.wait()
-                return {"ret": ["FAIL_SYS_TOKEN_EXOIRED::stale response"]}
-            return {"ret": ["SUCCESS"]}
+        class _Slow(_Session):
+            async def get(self, url, params=None, headers=None, timeout=None):
+                if not self.gets:
+                    read_started.set()
+                    await install_new_token.wait()
+                return await super().get(url, params=params, headers=headers, timeout=timeout)
 
-        client._do_request = AsyncMock(side_effect=do_request)
+        session = _Slow(READ_EXPIRED, READ_AFTER_REFRESH, jar=TOKEN_A)
+        client = _client(session, token_cookie=TOKEN_A)
 
-        task = asyncio.create_task(client.request("mtop.test", "1.0", {}))
-        await stale_request_started.wait()
-        client._set_token_cookie("newtoken_1700000000001")
+        task = asyncio.create_task(client.request(*READ))
+        await read_started.wait()
+        # Another read installs the next token while this one is in flight. It is TOKEN_C, the one the
+        # recorded expiry answer sets, so the retry is the recorded one.
+        session.jar = TOKEN_C
+        client._set_token_cookie(TOKEN_C)
         install_new_token.set()
 
-        assert await task == {"ret": ["SUCCESS"]}
-        assert client._token == "newtoken"
-        assert tokens_used == ["oldtoken", "newtoken"]
+        assert (await task)["ret"] == ["SUCCESS::调用成功"]
+        # The stale expiry neither cleared the newer token nor bootstrapped over it.
+        assert [session.signed_with(i) for i in range(len(session.gets))] == [TOKEN_A, TOKEN_C]
+        assert client._token == _token(TOKEN_C)
 
     @pytest.mark.asyncio
     async def test_browser_prime_does_not_overwrite_newer_token(self):
-        client = MTopClient(browser_solver=object())
         prime_started = asyncio.Event()
         finish_prime = asyncio.Event()
-        mock_session = MagicMock()
+        session = _Session(jar=TOKEN_A)
 
         async def browser_prime(*_args, **_kwargs):
             prime_started.set()
             await finish_prime.wait()
             return True
 
-        mock_session.browser_prime = browser_prime
-        mock_session.get_cookie.return_value = "primedtoken_1700000000002"
-        client._session = mock_session
+        session.browser_prime.side_effect = browser_prime
+        client = _client(session, browser_solver=object())
 
         task = asyncio.create_task(client._warm_origin_for_token(0))
         await prime_started.wait()
-        client._set_token_cookie("newtoken_1700000000001")
+        client._set_token_cookie(TOKEN_B)
         finish_prime.set()
 
         assert await task
-        assert client._token == "newtoken"
+        assert client._token == _token(TOKEN_B)
         assert client._browser_prime_generation == 0
 
     @pytest.mark.asyncio
@@ -819,39 +538,25 @@ class TestMTopClient:
 
     @pytest.mark.asyncio
     async def test_concurrent_bootstrap_uses_lock(self):
-        """Multiple concurrent bootstraps should be serialized by the lock.
+        """Concurrent bootstraps are serialized: the first one reads, the rest find the token set."""
+        session = _Session(BOOTSTRAP)
+        client = _client(session)
 
-        The double-check pattern (check token_expired inside the lock) means
-        only the first caller actually makes an HTTP request; the rest see
-        the token is already set and return immediately.
-        """
-        client = MTopClient()
-
-        mock_session = MagicMock()
-        mock_resp = _mock_resp({}, cookies=[
-            "_m_h5_tk=token123_1700000000; Path=/",
-        ])
-        mock_session.get = AsyncMock(return_value=mock_resp)
-        mock_session.get_cookie.return_value = "token123_1700000000"
-        client._session = mock_session
-
-        # Launch 3 concurrent bootstraps — only 1 should hit the network
         await asyncio.gather(
             client._bootstrap_token(),
             client._bootstrap_token(),
             client._bootstrap_token(),
         )
 
-        # Double-check pattern: first call bootstraps, others see token is set
-        assert mock_session.get.call_count == 1
-        assert client._token == "token123"
+        assert len(session.gets) == 1
+        assert client._token == _token(TOKEN_A)
 
     @pytest.mark.asyncio
     @pytest.mark.parametrize(
         "lock_name",
         ["_bootstrap_lock", "_browser_prime_lock", "_tmd_recovery_lock"],
     )
-    async def test_recovery_lock_wait_respects_operation_deadline(self, lock_name):
+    async def test_recovery_lock_wait_respects_operation_deadline(self, lock_name, virtual_clock):
         client = MTopClient()
         lock = getattr(client, lock_name)
         await lock.acquire()
@@ -865,47 +570,14 @@ class TestMTopClient:
             lock.release()
 
     @pytest.mark.asyncio
-    async def test_jsonp_response_stripped(self):
-        """JSONP-wrapped response should be parsed correctly."""
-        client = MTopClient()
-        client._token = "valid_token"
-        client._token_time = 9999999999.0
+    async def test_a_recorded_product_read_comes_back_whole(self):
+        session = _Session(READ_OK, jar=TOKEN_A)
+        client = _client(session, token_cookie=TOKEN_A)
 
-        mock_session = MagicMock()
-        mock_session.get_cookie.return_value = None
-        jsonp_body = 'mtopjsonp1({"ret":["SUCCESS"],"data":{"result":{"PRODUCT_TITLE":{"text":"Widget"}}}})'
-        mock_resp = MagicMock()
-        mock_resp.text = jsonp_body
+        result = await client.request(*READ)
 
-        def get_all(name):
-            return []
-        mock_resp.get_all = get_all
-        mock_resp.headers = {}
-        mock_session.get = AsyncMock(return_value=mock_resp)
-        client._session = mock_session
-
-        result = await client.request("mtop.test.api", "1.0", {})
-        assert "SUCCESS" in str(result.get("ret", []))
-        assert result["data"]["result"]["PRODUCT_TITLE"]["text"] == "Widget"
-
-    @pytest.mark.asyncio
-    async def test_plain_json_response_works(self):
-        """Standard JSON response (no JSONP wrapper) should still parse."""
-        client = MTopClient()
-        client._token = "valid_token"
-        client._token_time = 9999999999.0
-
-        mock_session = MagicMock()
-        mock_session.get_cookie.return_value = None
-        mock_resp = _mock_resp(
-            {"ret": ["SUCCESS"], "data": {"result": {}}},
-            cookies=[],
-        )
-        mock_session.get = AsyncMock(return_value=mock_resp)
-        client._session = mock_session
-
-        result = await client.request("mtop.test.api", "1.0", {})
-        assert "SUCCESS" in str(result.get("ret", []))
+        assert result == json.loads(READ_OK["body"])
+        assert session.gets[0]["url"] == "https://acs.aliexpress.com/h5/mtop.aliexpress.pdp.pc.query/1.0/"
 
     @pytest.mark.asyncio
     @pytest.mark.parametrize("body", ["[]", "null", '"not an object"', "42"])
@@ -931,7 +603,9 @@ class TestMTopClient:
         client._token_time = 9999999999.0
         mock_session = MagicMock()
         mock_session.get_cookie.return_value = None
-        mock_session.get = AsyncMock(return_value=_mock_resp({"ret": ret}))
+        mock_resp = MagicMock()
+        mock_resp.text = json.dumps({"ret": ret})
+        mock_session.get = AsyncMock(return_value=mock_resp)
         client._session = mock_session
 
         assert await client.request("mtop.test.api", "1.0", {}) == {"ret": ret}

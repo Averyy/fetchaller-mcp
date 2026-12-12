@@ -21,6 +21,7 @@ it is not known until then.
 from __future__ import annotations
 
 import json
+import re
 
 from bs4 import BeautifulSoup, Tag
 
@@ -42,6 +43,34 @@ _LOADING_CLASS_HINTS = ("spinner", "loader", "loading", "skeleton", "placeholder
 _LOADING_PLACEHOLDER_TAGS = frozenset(
     {"div", "section", "main", "aside", "article", "ul", "ol", "table", "tbody"}
 )
+
+# A server-rendered page also ships spinners for its own interactions, parked
+# out of view until used, and the hiding usually lives in a stylesheet this
+# module never reads. So the hiding utilities are read by their conventional
+# names: `hidden`, `hide`, `d-none`, `invisible`, and a short namespace before
+# `-hidden` (`is-hidden`, `u-hidden`, Amazon's `a-hidden`/`aok-hidden`; never
+# `overflow-hidden`). A breakpoint display class beside one (`hidden lg:block`,
+# `sui-hidden lg:sui-block`, `invisible @lg:visible`, `d-none d-md-flex`) shows
+# the element at some width, so that pair is visible.
+_HIDING_CLASSES = frozenset({"hidden", "hide", "d-none", "invisible"})
+_NAMESPACED_HIDING_CLASS = re.compile(r"[a-z]{1,4}-hidden")
+_BREAKPOINT_DISPLAY_CLASS = re.compile(
+    r"(?:@?(?:sm|md|lg|xl|2xl):(?:[a-z]{1,4}-)?|d-(?:sm|md|lg|xl|xxl)-)"
+    r"(?:block|flex|grid|inline|inline-block|inline-flex|inline-grid|table|contents|flow-root|visible)"
+)
+
+# Not every visible empty spinner stands where content goes. One inside a
+# control or inline content (a link, a button, a form label: an upload's
+# progress, a badge still counting) shows that control's state; one inside an
+# overlay that opens on demand (a modal, popover, popup, dialog or lightbox)
+# shows that overlay's; a page-load preloader covers the page until it loads.
+# None is a section the server left for JavaScript to fill. Overlays are named
+# by role, by `aria-modal`, or by these words in a tag, id or class.
+_INLINE_OR_CONTROL_TAGS = frozenset({"a", "button", "label", "summary", "select", "option", "span"})
+_OVERLAY_ROLES = frozenset({"dialog", "alertdialog"})
+_OVERLAY_WORDS = frozenset({"modal", "popover", "popup", "dialog", "lightbox", "preloader"})
+# Words in an identifier: `modalLoadingImg`, `userinfo_popup`, `a-popover-preload`.
+_IDENTIFIER_WORD = re.compile(r"[A-Z]?[a-z]+|[A-Z]+(?![a-z])|\d+")
 
 # Frameworks whose presence hints at client rendering. Presence alone is NOT a
 # verdict — plenty of Next.js pages are fully server-rendered — it only
@@ -105,32 +134,73 @@ def needs_dom_scan(html: str, extracted_text: str) -> bool:
     return any(hint in lowered for hint in _LOADING_CLASS_HINTS)
 
 
+def _hidden_by_class(classes: str) -> bool:
+    tokens = classes.split()
+    if not any(token in _HIDING_CLASSES or _NAMESPACED_HIDING_CLASS.fullmatch(token) for token in tokens):
+        return False
+    return not any(_BREAKPOINT_DISPLAY_CLASS.fullmatch(token) for token in tokens)
+
+
 def _is_hidden(element: Tag) -> bool:
-    """Cheap visibility check for the two ways a placeholder is usually parked.
+    """Whether the placeholder is out of view in the page as served.
 
     Walks up to the body, because hiding is inherited: a spinner inside a
-    closed dialog is not on the page, and the dialog is where the ``hidden``
-    or ``aria-hidden`` lives. PhotoSwipe is the worked example — every page
-    that embeds it ships ``div.pswp__preloader`` (an empty spinner) inside
-    ``div.pswp[aria-hidden=true]``, and checking only the spinner itself
-    flagged every RedFlagDeals thread as possibly client-rendered.
+    closed dialog is not on the page, and the dialog is where the hiding lives.
+    Reads the ``hidden`` and ``aria-hidden`` attributes, an inline style, HTML's
+    own hidden content (``<template>``, a closed ``<details>`` past its
+    ``<summary>``, a closed ``<dialog>``, a ``popover``) and the conventional
+    hiding classes. Checking only the spinner itself flagged every RedFlagDeals
+    thread (an empty preloader inside an ``aria-hidden`` image viewer); reading
+    only attributes and inline style flagged Amazon's product pages.
     """
     node: Tag | None = element
+    child: Tag | None = None
     while node is not None and node.name not in ("body", "html", "[document]"):
         if node.get("hidden") is not None or node.get("aria-hidden") == "true":
             return True
         style = str(node.get("style") or "").replace(" ", "").lower()
         if "display:none" in style or "visibility:hidden" in style:
             return True
+        if node.name == "template" or node.get("popover") is not None:
+            return True
+        if node.name == "dialog" and node.get("open") is None:
+            return True
+        if (
+            node.name == "details"
+            and node.get("open") is None
+            and (child is None or child.name != "summary")
+        ):
+            return True
+        if _hidden_by_class(_classes(node)):
+            return True
+        child, node = node, node.parent
+    return False
+
+
+def _in_control_or_overlay(element: Tag) -> bool:
+    """Whether the placeholder shows a control's or an overlay's state rather than a section's."""
+    node: Tag | None = element
+    while node is not None and node.name not in ("body", "html", "[document]"):
+        if node.name in _INLINE_OR_CONTROL_TAGS:
+            return True
+        if node.get("role") in _OVERLAY_ROLES or node.get("aria-modal") == "true":
+            return True
+        identifiers = f"{node.name} {node.get('id') or ''} {_class_text(node)}"
+        if any(word.lower() in _OVERLAY_WORDS for word in _IDENTIFIER_WORD.findall(identifiers)):
+            return True
         node = node.parent
     return False
 
 
-def _classes(element: Tag) -> str:
+def _class_text(element: Tag) -> str:
     value = element.get("class")
     if isinstance(value, list):
-        return " ".join(str(item) for item in value).lower()
-    return str(value or "").lower()
+        return " ".join(str(item) for item in value)
+    return str(value or "")
+
+
+def _classes(element: Tag) -> str:
+    return _class_text(element).lower()
 
 
 # Where a shell's description lives, best source first. `og:description` is
@@ -251,8 +321,9 @@ def collect_shell_evidence(html: str) -> tuple[tuple[str, ...], dict[str, object
             classes = _classes(element)
             if (
                 any(hint in classes for hint in _LOADING_CLASS_HINTS)
-                and not _is_hidden(element)
                 and not element.get_text(strip=True)
+                and not _is_hidden(element)
+                and not _in_control_or_overlay(element)
             ):
                 markers.append("loading-placeholder")
         if "mount-point" in markers and "loading-placeholder" in markers:

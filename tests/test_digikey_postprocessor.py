@@ -1,10 +1,23 @@
-"""Unit tests for DigiKey regex postprocessor.
+"""Tests for the DigiKey HTML path.
 
-Tests postprocess_digikey() in isolation to verify each pattern works correctly,
-and is_digikey() for URL detection.
+``fixtures/digikey/lm358p.html`` is the real LM358P product page, captured 2026-12-10 and trimmed of scripts,
+styles and SVG (its JSON-LD kept), the visitor's country scrubbed.
 """
 
-from fetchaller.content.digikey import is_digikey, postprocess_digikey
+from functools import cache
+from pathlib import Path
+
+from fetchaller.content.digikey import is_digikey
+from fetchaller.content.html import _html_to_markdown_sync
+
+FIXTURES = Path(__file__).parent / "fixtures" / "digikey"
+PRODUCT_URL = "https://www.digikey.com/en/products/detail/texas-instruments/LM358P/277042"
+
+
+@cache
+def _markdown() -> str:
+    out = _html_to_markdown_sync((FIXTURES / "lm358p.html").read_text(), url=PRODUCT_URL)
+    return out[0] if isinstance(out, tuple) else out
 
 
 class TestIsDigikey:
@@ -35,55 +48,21 @@ class TestIsDigikey:
         assert not is_digikey("https://notdigikey.com/page")
 
 
-class TestPostprocessDigikey:
-    """Regex postprocessor patterns."""
+class TestProductPage:
+    def test_site_header_and_footer_are_dropped(self):
+        """DigiKey's header (a ~900-line category mega-menu) and footer are ``data-testid`` header-test/footer-test."""
+        md = _markdown()
+        assert "[Automation & Control](/en/products/category/industrial-automation-and-controls/34)" not in md
+        assert "Request a Quote" not in md
+        assert "Thief River Falls" not in md
+        assert md.splitlines()[2] == "LM358P is out of stock and can be placed on backorder."
 
-    def test_removes_sign_in(self):
-        md = "Sign In\nCreate Account\nProduct info"
-        result = postprocess_digikey(md)
-        assert "Sign In" not in result
-        assert "Create Account" not in result
-        assert "Product info" in result
+    def test_add_to_cart_is_removed(self):
+        assert "Add to Cart" not in _markdown()
 
-    def test_removes_add_to_cart(self):
-        md = "Part details\nAdd to Cart\nAdd to Order\nMore info"
-        result = postprocess_digikey(md)
-        assert "Add to Cart" not in result
-        assert "Add to Order" not in result
-        assert "Part details" in result
-
-    def test_removes_compare_buttons(self):
-        md = "Part info\nCompare\nAdd to Compare\nSpecs"
-        result = postprocess_digikey(md)
-        assert "\nCompare\n" not in result
-        assert "Add to Compare" not in result
-        assert "Specs" in result
-
-    def test_removes_filter_buttons(self):
-        md = "Results\nApply Filters\nClear Filters\nParts list"
-        result = postprocess_digikey(md)
-        assert "Apply Filters" not in result
-        assert "Clear Filters" not in result
-        assert "Parts list" in result
-
-    def test_removes_contact_us(self):
-        md = "Part info\nContact Us\nRequest Quote\nMore"
-        result = postprocess_digikey(md)
-        assert "Contact Us" not in result
-        assert "Request Quote" not in result
-        assert "Part info" in result
-
-    def test_preserves_part_details(self):
-        md = (
-            "# STM32F103C8T6\n\n"
-            "ARM Cortex-M3 72MHz 64KB Flash\n\n"
-            "| Parameter | Value |\n"
-            "| --- | --- |\n"
-            "| Package | LQFP-48 |\n"
-            "| Price | $2.50 |"
-        )
-        result = postprocess_digikey(md)
-        assert "STM32F103C8T6" in result
-        assert "ARM Cortex-M3" in result
-        assert "LQFP-48" in result
-        assert "$2.50" in result
+    def test_part_details_are_kept(self):
+        md = _markdown()
+        assert "| DigiKey Part Number | 296-1395-5-ND |" in md
+        assert "| Description | IC OP AMP 2CH 8-PDIP |" in md
+        assert "| Number of Circuits  2 | Mounting Type  Through Hole |" in md
+        assert "| 1 | $0.33000 | $0.33 |" in md

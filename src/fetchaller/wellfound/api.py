@@ -114,6 +114,11 @@ async def fetch_html(url: str, browser_solver=None, timeout: float | None = None
     if timeout is not None and timeout > 0:
         kwargs["timeout"] = timedelta(seconds=timeout)
     r = await s.get(url, **kwargs)
+    # wellfound now sends its "Page not found - 404" shell with HTTP 404 (it
+    # was a 200 soft-404; seen 2026-12-10). Hand it back so the caller says
+    # what is wrong with the URL instead of a bare "HTTP 404".
+    if r.status_code == 404 and is_not_found_page(r.text or ""):
+        return r.text
     r.raise_for_status()
     return r.text
 
@@ -156,7 +161,8 @@ _NOT_FOUND_RE = re.compile(r"page not found", re.IGNORECASE)
 
 
 def is_not_found_page(html: str) -> bool:
-    """wellfound serves a 200 'Page not found - 404' shell for unresolvable URLs
+    """wellfound serves a 'Page not found - 404' shell (HTTP 200, and HTTP 404
+    since at least 2026-12-10) for unresolvable URLs
     (e.g. a bare ``/jobs/{id}`` with no slug, or an expired job). Detect it so we
     can return an actionable error instead of a generic 'no data' message."""
     m = _TITLE_RE.search(html)

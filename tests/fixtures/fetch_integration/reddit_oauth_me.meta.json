@@ -1,0 +1,15 @@
+{
+ "captured": "2026-12-11",
+ "request": {
+  "method": "GET",
+  "url": "https://oauth.reddit.com/api/v1/me",
+  "json": null
+ },
+ "status": 200,
+ "headers": {
+  "content-type": "application/json; charset=UTF-8"
+ },
+ "url": "https://oauth.reddit.com/api/v1/me",
+ "emulation": "reddit_app",
+ "body_file": "reddit_oauth_me.json"
+}

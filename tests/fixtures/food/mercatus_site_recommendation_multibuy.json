@@ -1,0 +1,159 @@
+{
+ "product": {
+  "sku": "00065633132818",
+  "recommendations": {
+   "productDictionary": {
+    "00062639359645": {
+     "attributes": {},
+     "available": true,
+     "brand": "Western Family",
+     "categories": [
+      {
+       "categoryId": "6cb5b6f9-c6e8-43d5-b245-1da5a64b4879",
+       "retailerId": "30372",
+       "category": "Grocery",
+       "categoryBreadcrumb": "Grocery"
+      },
+      {
+       "categoryId": "b5861aee-318c-4272-b0e2-263e92777025",
+       "retailerId": "30681",
+       "category": "Fruits & Vegetables",
+       "categoryBreadcrumb": "Grocery/Fruits & Vegetables"
+      },
+      {
+       "categoryId": "c7b8ed48-cb93-49f7-98f1-c4b1915bad86",
+       "retailerId": "30694",
+       "category": "Fresh Vegetables",
+       "categoryBreadcrumb": "Grocery/Fruits & Vegetables/Fresh Vegetables"
+      },
+      {
+       "categoryId": "6d4d5038-f1d6-4b94-9dce-0b1fa0be0d32",
+       "retailerId": "30704",
+       "category": "Fresh Herbs",
+       "categoryBreadcrumb": "Grocery/Fruits & Vegetables/Fresh Vegetables/Fresh Herbs"
+      }
+     ],
+     "category": "",
+     "defaultCategory": [
+      {
+       "categoryId": "6d4d5038-f1d6-4b94-9dce-0b1fa0be0d32",
+       "retailerId": "30704",
+       "category": "Fresh Herbs",
+       "categoryBreadcrumb": "Grocery/Fruits & Vegetables/Fresh Vegetables/Fresh Herbs"
+      }
+     ],
+     "description": "Fresh Basil compliments soups, stews, salads, pasta dishes, veggies, sauces & more! Wash before use.",
+     "image": {
+      "default": "https://images.cdn.saveonfoods.com/cell/00062639359645.jpg",
+      "cell": "https://images.cdn.saveonfoods.com/cell/00062639359645.jpg",
+      "details": "https://images.cdn.saveonfoods.com/detail/00062639359645.jpg",
+      "zoom": "https://images.cdn.saveonfoods.com/zoom/00062639359645.jpg",
+      "template": "https://images.cdn.saveonfoods.com/{size}/00062639359645.jpg"
+     },
+     "isDiscounted": false,
+     "isFavorite": false,
+     "isInCart": false,
+     "isOnList": false,
+     "isPastPurchased": false,
+     "isSponsored": false,
+     "lineItemPrice": "",
+     "metadata": {
+      "iterationCorrelationId": "c92559c4881945988bf697ff808de6b5",
+      "lastModification": "2026-12-08T09:21:12",
+      "correlationId": "3dde3075-432f-43d3-ad96-c9e905766560",
+      "messageType": "Mwg.Ecm.Search.Messages.Commands.Ecommerce.EcommerceUpdateCommand",
+      "messageId": "01000100-10ef-4ae2-db40-08df550c9a06"
+     },
+     "name": "Western Family - Fresh Sweet Basil",
+     "note": "",
+     "pointsBasedPromotions": [],
+     "price": "$2.69",
+     "priceLabel": "",
+     "promotions": [
+      {
+       "id": "1586842118",
+       "name": "$2.69 Each When You Buy 2 or More",
+       "description": "$2.69 Each When You Buy 2 or More",
+       "additionalInformation": null,
+       "startDate": "12/3/2026",
+       "startDateUtc": "2026-12-03T07:00:00Z",
+       "endDate": "12/9/2026",
+       "endDateUtc": "2026-12-10T06:59:59Z",
+       "limit": 0,
+       "threshold": 1,
+       "minimumQuantity": 2,
+       "pointsBased": false,
+       "imageUrl": null,
+       "limitPerSku": null,
+       "externalOffers": false,
+       "promotionType": "ProductPromotion",
+       "loyaltyBased": true,
+       "isMoneyOff": true
+      }
+     ],
+     "quantity": 0,
+     "recommendationContainerId": "PDP_Recommendation_Container",
+     "recommendationId": "f1ce6869-4bc8-49e9-b809-769caa164919",
+     "recommendationName": "SOF - Halla Reco - Product Detail Page (SOF, PSF, UF) ",
+     "sellBy": "Each",
+     "showCoupon": false,
+     "sku": "00062639359645",
+     "taxDetails": [],
+     "unitOfMeasure": {
+      "abbreviation": "g",
+      "type": "gram",
+      "label": "Gram",
+      "size": 100
+     },
+     "unitOfPrice": {
+      "abbreviation": "",
+      "type": "each",
+      "label": "Each",
+      "size": 1
+     },
+     "unitOfSize": {
+      "abbreviation": "g",
+      "type": "gram",
+      "label": "Gram",
+      "size": 20
+     },
+     "unitPrice": "$13.45/100g",
+     "wasPrice": "$2.99",
+     "wasUnitPrice": "$14.95/100g",
+     "weightIncrement": null,
+     "isConfigurable": false,
+     "options": [],
+     "shoppingRuleMessages": [],
+     "experimentVariantName": "",
+     "externalRequestUrl": "aHR0cHM6Ly9hcGkuaGFsbGEuaW8vdjIvcHJvZHVjdHM_a2V5PXlvdXItYXBpLWtleS1oZXJlJnN0cmF0ZWd5PXJlY29tbWVuZCZwcm9kdWN0SWQ9MDAwNjU2MzMxMzI4MTgmY2FydFByb2R1Y3RJZHM9MDAwNjU2MzMxMzI4MTgmc3RvcmVJZD0xOTgyJmxpbWl0PTI1JnBsYWNlbWVudD1QRFBfUmVjb21tZW5kYXRpb25fQ29udGFpbmVy",
+     "trackingId": "bd5c6df9-2ce3-31bb-9444-076b9a55564c",
+     "productId": "00062639359645",
+     "priceNumeric": 2.69,
+     "wholePrice": 2.99,
+     "wasPriceNumeric": 2.99,
+     "recommendationSourceId": "halla-recommendations-recommend",
+     "pricePerUnit": "$13.45/100g",
+     "hasLoyaltyDiscount": false,
+     "promotionInfo": [],
+     "totalNumberOfPromotions": 1,
+     "isValid": true,
+     "selection": [],
+     "wasWholePrice": 2.99,
+     "tprPrice": [],
+     "priceSource": "promotion",
+     "orders": []
+    }
+   }
+  }
+ },
+ "stores": {
+  "activeStoreDetails": {
+   "name": "Save-on-Foods",
+   "city": "Langley Twp",
+   "countyProvinceState": "British Columbia",
+   "retailerStoreId": "1982",
+   "timeZone": "America/Vancouver",
+   "currency": "CAD"
+  }
+ }
+}

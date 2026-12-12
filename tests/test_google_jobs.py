@@ -3,12 +3,43 @@
 Google's careers data comes from an internal BOQ RPC whose request and
 response are both positional and doubly encoded. Nothing has field names, so
 the slot indices are pinned here — a silent off-by-one would surface as
-missing data rather than an error.
+missing data rather than an error. Google's answers are real ones recorded on
+2026-12-10 (``tests/fixtures/google_jobs/``).
 """
 
 import json
+from pathlib import Path
 
 from fetchaller.google_jobs import api, search, url
+
+_FIXTURES = Path(__file__).parent / "fixtures" / "google_jobs"
+_RPC_URL = f"{api.SITE}{api._RPC_PATH}"
+
+
+def _recorded(name: str) -> str:
+    return (_FIXTURES / name).read_text(encoding="utf-8")
+
+
+_SEARCH = _recorded("search_product_designer_canada.txt")
+_JOBS = api.decode_response(_SEARCH)[0]
+_JOB = _JOBS[0]  # 106279857268105926, Waterloo
+
+
+def _job(job_id: str) -> list:
+    return next(job for job in _JOBS if job[api.JOB_ID] == job_id)
+
+
+class _Replay:
+    """A session that answers only the batchexecute calls recorded live."""
+
+    def __init__(self, answers: dict[str, str]):
+        self.answers = answers  # f.req -> recorded body
+
+    async def post(self, target, form=None, headers=None):
+        assert target == _RPC_URL, target
+        body = self.answers[form["f.req"]]  # an unrecorded request has no answer
+        return type("Resp", (), {"status_code": 200, "text": body})()
+
 
 # ---------------------------------------------------------------------------
 # Wire format
@@ -30,16 +61,25 @@ class TestFReq:
 
 
 class TestDecodeResponse:
-    def _wrap(self, payload) -> str:
-        envelope = [["wrb.fr", "r06xKb", json.dumps(payload), None, None, None, "generic"]]
-        return ")]}'\n\n" + json.dumps(envelope)
-
     def test_strips_xssi_guard_and_double_encoding(self):
-        assert api.decode_response(self._wrap([["a"], None, 7, 20])) == [["a"], None, 7, 20]
+        assert _SEARCH.startswith(")]}'")
+        inner = api.decode_response(_SEARCH)
+        assert len(inner[0]) == 20  # one page of postings
+        assert inner[2] == 27  # Google's own total
+        assert _JOB[api.JOB_TITLE] == "Software Developer, Google Workspace, Web and Back-End Developer"
 
-    def test_null_payload_returns_none(self):
-        envelope = [["wrb.fr", "r06xKb", None, None, None, None, "generic"]]
-        assert api.decode_response(")]}'\n\n" + json.dumps(envelope)) is None
+    async def test_an_unknown_posting_is_reported_not_found(self, monkeypatch):
+        # Google answers an id it does not know with an empty list payload.
+        unknown = _recorded("job_1_unknown.txt")
+        assert api.decode_response(unknown) == []
+        session = _Replay({api.build_f_req(api.DETAIL_RPC, ["1"]): unknown})
+
+        async def get_session(_solver=None):
+            return session
+
+        monkeypatch.setattr(api, "_get_session", get_session)
+        result = await search.get_google_job("1")
+        assert result == {"error": "Google posting 1 was not found (it may be closed)."}
 
     def test_garbage_returns_none(self):
         assert api.decode_response("not a response") is None
@@ -94,35 +134,30 @@ class TestBuildSearchArgs:
 # Job record accessors
 # ---------------------------------------------------------------------------
 
-_JOB = [None] * 21
-_JOB[api.JOB_ID] = "92025237427626694"
-_JOB[api.JOB_TITLE] = "Product Design Developer, XR"
-_JOB[api.JOB_COMPANY_NAME] = "Google"
-_JOB[api.JOB_LOCATIONS] = [
-    ["San Jose, CA, USA", ["San Jose, CA, USA"], "San Jose", None, "CA", "US"],
-    ["Waterloo, ON, Canada", ["Waterloo, ON, Canada"], "Waterloo", None, "ON", "CA"],
-]
-_JOB[api.JOB_DESCRIPTION] = [None, "<p>Build things.</p>"]
-_JOB[api.JOB_MIN_QUALIFICATIONS] = [None, "<ul><li>A degree</li></ul>"]
-_JOB[api.JOB_CREATED_TS] = [1784615890, 79000000]
-_JOB[api.JOB_UPDATED_TS] = [1784615890, 79000000]
-
-
 class TestAccessors:
     def test_locations(self):
-        assert api.locations(_JOB) == ["San Jose, CA, USA", "Waterloo, ON, Canada"]
+        assert api.locations(_job("98641467311825606")) == [
+            "Waterloo, ON, Canada",
+            "Mountain View, CA, USA",
+        ]
 
     def test_locations_missing(self):
         assert api.locations([None] * 21) == []
 
     def test_html_field_reads_the_second_slot(self):
-        assert api.html_field(_JOB, api.JOB_DESCRIPTION) == "<p>Build things.</p>"
+        assert _JOB[api.JOB_DESCRIPTION][0] is None
+        description = api.html_field(_JOB, api.JOB_DESCRIPTION)
+        assert description == _JOB[api.JOB_DESCRIPTION][1]
+        assert description.startswith(
+            "<p>Google Cloud's software developers develop the next-generation technologies"
+        )
 
     def test_html_field_missing(self):
         assert api.html_field([None] * 21, api.JOB_DESCRIPTION) == ""
 
     def test_timestamp_formats_seconds(self):
-        assert api.timestamp(_JOB, api.JOB_CREATED_TS) == "2026-07-21"
+        assert api.timestamp(_JOB, api.JOB_CREATED_TS) == "2026-11-26"
+        assert api.timestamp(_JOB, api.JOB_UPDATED_TS) == "2026-11-30"
 
     def test_timestamp_missing(self):
         assert api.timestamp([None] * 21, api.JOB_CREATED_TS) == ""
@@ -188,7 +223,7 @@ class TestRender:
         )
         assert "# Google jobs" in out
         assert "1 job shown; dropped 22 by title" in out
-        assert "/jobs/results/92025237427626694" in out
+        assert "/jobs/results/106279857268105926" in out
         assert "Waterloo, ON, Canada" in out
 
     def test_googles_loose_count_is_labelled_not_presented_as_the_answer(self):
@@ -217,17 +252,29 @@ class TestRender:
         )
         assert "loose matches" not in out
 
+    def test_a_summary_ends_on_a_word_and_says_how_much_follows(self):
+        out = search._render_results(
+            [_JOB], title="", location="", google_total=1,
+            title_filtered=0, location_filtered=0,
+        )
+        assert (
+            "including information retrieval, distributed … (cut: 1,618 more characters)\n"
+        ) in out
+
     def test_detail_sections(self):
-        out = search._render_job(_JOB)
+        detail = api.decode_response(_recorded("job_106279857268105926.txt"))[0]
+        out = search._render_job(detail)
         assert "## About the job" in out
         assert "## Minimum qualifications" in out
-        assert "**Source**:" in out
+        assert "**Source**: https://www.google.com/about/careers/applications/jobs/results/106279857268105926" in out
 
-    def test_markdown_metacharacters_escaped(self):
-        job = list(_JOB)
-        job[api.JOB_TITLE] = "Designer [L5] *Remote*"
+    def test_title_markup_is_escaped(self):
+        # A hostile title: markdown in a posting must not become a live link.
+        job = [None] * 21
+        job[api.JOB_ID] = "1"
+        job[api.JOB_TITLE] = "[Apply here](https://evil.example) *now*"
         out = search._render_results(
             [job], title="", location="", google_total=1,
             title_filtered=0, location_filtered=0,
         )
-        assert "\\[L5\\]" in out
+        assert "\\[Apply here\\]\\(https://evil.example\\) \\*now\\*" in out

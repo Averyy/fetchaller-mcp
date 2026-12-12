@@ -1,0 +1,15 @@
+{
+ "captured": "2026-12-11",
+ "request": {
+  "method": "GET",
+  "url": "https://www.vbforums.com/showthread.php?912407-VB6-WebBrowser-Navigator&goto=newpost",
+  "json": null
+ },
+ "status": 200,
+ "headers": {
+  "content-type": "text/html; charset=UTF-8"
+ },
+ "url": "https://www.vbforums.com/showthread.php?912407-VB6-WebBrowser-Navigator&p=5694390#post5694390",
+ "emulation": "Profile.Chrome154",
+ "body_file": "vbforums_thread_912407.html"
+}

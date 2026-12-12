@@ -1,0 +1,278 @@
+{
+ "data": {
+  "searchResultsPageByUrl": {
+   "pagination": {
+    "totalCount": 2064
+   },
+   "results": {
+    "mainListings": [
+     {
+      "id": "1739703830",
+      "title": "Motorcycle boots womens size 8",
+      "imageCount": 4,
+      "url": "https://www.kijiji.ca/v-women-shoes/ottawa/motorcycle-boots-womens-size-8/1739703830",
+      "activationDate": "2026-06-25T16:01:43.000Z",
+      "sortingDate": "2026-12-10T20:15:20.000Z",
+      "location": {
+       "name": "Ottawa",
+       "distance": null
+      },
+      "price": {
+       "type": "FIXED",
+       "amount": 4000,
+       "originalAmount": null
+      },
+      "posterInfo": {
+       "posterId": "1015934778",
+       "verified": true
+      },
+      "attributes": {
+       "all": [
+        {
+         "canonicalName": "condition",
+         "canonicalValues": [
+          "usedgood"
+         ]
+        },
+        {
+         "canonicalName": "payment",
+         "canonicalValues": [
+          "cashless",
+          "cashaccepted"
+         ]
+        },
+        {
+         "canonicalName": "fulfillment",
+         "canonicalValues": [
+          "curbside"
+         ]
+        },
+        {
+         "canonicalName": "forsaleby",
+         "canonicalValues": [
+          "ownr"
+         ]
+        },
+        {
+         "canonicalName": "size",
+         "canonicalValues": [
+          "8"
+         ]
+        }
+       ]
+      }
+     },
+     {
+      "id": "1742298431",
+      "title": "Mountain Bike diamond back medium size",
+      "imageCount": 6,
+      "url": "https://www.kijiji.ca/v-mountain-bike/ottawa/mountain-bike-diamond-back-medium-size/1742298431",
+      "activationDate": "2026-08-20T15:58:54.000Z",
+      "sortingDate": "2026-12-10T20:15:18.000Z",
+      "location": {
+       "name": "Ottawa",
+       "distance": null
+      },
+      "price": {
+       "type": "FIXED",
+       "amount": 12500,
+       "originalAmount": null
+      },
+      "posterInfo": {
+       "posterId": "1015934778",
+       "verified": true
+      },
+      "attributes": {
+       "all": [
+        {
+         "canonicalName": "framesize",
+         "canonicalValues": [
+          "m"
+         ]
+        },
+        {
+         "canonicalName": "condition",
+         "canonicalValues": [
+          "usedfair"
+         ]
+        },
+        {
+         "canonicalName": "payment",
+         "canonicalValues": [
+          "cashless",
+          "cashaccepted"
+         ]
+        },
+        {
+         "canonicalName": "forsaleby",
+         "canonicalValues": [
+          "ownr"
+         ]
+        }
+       ]
+      }
+     },
+     {
+      "id": "1747327191",
+      "title": "Kenda Kountach Elite 700x28 Road Bike Tires Pair for $50",
+      "imageCount": 2,
+      "url": "https://www.kijiji.ca/v-bike-frames-parts/ottawa/kenda-kountach-elite-700x28-road-bike-tires-pair-for-50/1747327191",
+      "activationDate": "2026-12-10T19:30:49.000Z",
+      "sortingDate": "2026-12-10T19:30:49.000Z",
+      "location": {
+       "name": "Ottawa",
+       "distance": null
+      },
+      "price": {
+       "type": "FIXED",
+       "amount": 5000,
+       "originalAmount": null
+      },
+      "posterInfo": {
+       "posterId": "63919953",
+       "verified": false
+      },
+      "attributes": {
+       "all": [
+        {
+         "canonicalName": "forsaleby",
+         "canonicalValues": [
+          "ownr"
+         ]
+        },
+        {
+         "canonicalName": "condition",
+         "canonicalValues": [
+          "new"
+         ]
+        }
+       ]
+      }
+     },
+     {
+      "id": "1744706886",
+      "title": "co-ed 21-speed  bike",
+      "imageCount": 8,
+      "url": "https://www.kijiji.ca/v-cruiser-commuter-hybrid/ottawa/co-ed-21-speed-bike/1744706886",
+      "activationDate": "2026-10-12T11:28:55.000Z",
+      "sortingDate": "2026-12-10T14:10:15.000Z",
+      "location": {
+       "name": "Ottawa",
+       "distance": null
+      },
+      "price": {
+       "type": "FIXED",
+       "amount": 17500,
+       "originalAmount": null
+      },
+      "posterInfo": {
+       "posterId": "70133977",
+       "verified": false
+      },
+      "attributes": {
+       "all": [
+        {
+         "canonicalName": "framesize",
+         "canonicalValues": [
+          "l"
+         ]
+        },
+        {
+         "canonicalName": "condition",
+         "canonicalValues": [
+          "usedlikenew"
+         ]
+        },
+        {
+         "canonicalName": "payment",
+         "canonicalValues": [
+          "cashless",
+          "cashaccepted"
+         ]
+        },
+        {
+         "canonicalName": "fulfillment",
+         "canonicalValues": [
+          "curbside"
+         ]
+        },
+        {
+         "canonicalName": "forsaleby",
+         "canonicalValues": [
+          "ownr"
+         ]
+        }
+       ]
+      }
+     },
+     {
+      "id": "1747296765",
+      "title": "Peloton Exercise Bike Screen - Huge Discount · Free Ship",
+      "imageCount": 4,
+      "url": "https://www.kijiji.ca/v-exercise-equipment/ottawa/peloton-exercise-bike-screen-huge-discount-free-ship/1747296765",
+      "activationDate": "2026-12-10T00:43:58.000Z",
+      "sortingDate": "2026-12-10T00:43:58.000Z",
+      "location": {
+       "name": "Ottawa",
+       "distance": null
+      },
+      "price": {
+       "type": "CONTACT"
+      },
+      "posterInfo": {
+       "posterId": "1008196855",
+       "verified": false
+      },
+      "attributes": {
+       "all": [
+        {
+         "canonicalName": "forsaleby",
+         "canonicalValues": [
+          "delr"
+         ]
+        },
+        {
+         "canonicalName": "condition",
+         "canonicalValues": [
+          "new"
+         ]
+        }
+       ]
+      }
+     },
+     {
+      "id": "1744084898",
+      "title": "Brand New Bike Accessories",
+      "imageCount": 6,
+      "url": "https://www.kijiji.ca/v-other-bike/ottawa/brand-new-bike-accessories/1744084898",
+      "activationDate": "2026-09-28T14:15:48.000Z",
+      "sortingDate": "2026-12-10T13:04:05.000Z",
+      "location": {
+       "name": "Ottawa",
+       "distance": null
+      },
+      "price": {
+       "type": "FIXED",
+       "amount": 300,
+       "originalAmount": null
+      },
+      "posterInfo": {
+       "posterId": "1044788026",
+       "verified": true
+      },
+      "attributes": {
+       "all": [
+        {
+         "canonicalName": "forsaleby",
+         "canonicalValues": [
+          "ownr"
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   }
+  }
+ }
+}

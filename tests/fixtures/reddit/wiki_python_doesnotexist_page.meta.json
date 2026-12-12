@@ -1,0 +1,15 @@
+{
+ "captured": "2026-12-11",
+ "request": {
+  "method": "GET",
+  "url": "https://www.reddit.com/r/Python/wiki/doesnotexist/",
+  "json": null
+ },
+ "status": 200,
+ "headers": {
+  "content-type": "text/html; charset=utf-8"
+ },
+ "url": "https://www.reddit.com/r/Python/wiki/doesnotexist/",
+ "emulation": "Profile.Chrome154",
+ "body_file": "wiki_python_doesnotexist_page.html"
+}

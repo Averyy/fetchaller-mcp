@@ -1,0 +1,753 @@
+{
+ "data": {
+  "searchResultsPageByUrl": {
+   "pagination": {
+    "totalCount": 3076
+   },
+   "results": {
+    "mainListings": [
+     {
+      "id": "1742972080",
+      "title": "2 Months Rent-Free - Studio Apartment | Steps to Elgin Street",
+      "imageCount": 7,
+      "url": "https://www.kijiji.ca/v-apartments-condos/ottawa/2-months-rent-free-studio-apartment-steps-to-elgin-street/1742972080",
+      "activationDate": "2026-09-03T23:12:56.000Z",
+      "sortingDate": "2026-12-10T21:31:47.000Z",
+      "location": {
+       "name": "Ottawa",
+       "distance": null
+      },
+      "price": {
+       "type": "FIXED",
+       "amount": 175500,
+       "originalAmount": null
+      },
+      "posterInfo": {
+       "posterId": "1020551030",
+       "verified": false
+      },
+      "attributes": {
+       "all": [
+        {
+         "canonicalName": "heat",
+         "canonicalValues": [
+          "1"
+         ]
+        },
+        {
+         "canonicalName": "hydro",
+         "canonicalValues": [
+          "0"
+         ]
+        },
+        {
+         "canonicalName": "yard",
+         "canonicalValues": [
+          "0"
+         ]
+        },
+        {
+         "canonicalName": "visualaids",
+         "canonicalValues": [
+          "0"
+         ]
+        },
+        {
+         "canonicalName": "barrierfreeentrancesandramps",
+         "canonicalValues": [
+          "0"
+         ]
+        },
+        {
+         "canonicalName": "numberparkingspots",
+         "canonicalValues": [
+          "0"
+         ]
+        },
+        {
+         "canonicalName": "balcony",
+         "canonicalValues": [
+          "1"
+         ]
+        },
+        {
+         "canonicalName": "laundryinbuilding",
+         "canonicalValues": [
+          "0"
+         ]
+        },
+        {
+         "canonicalName": "elevator",
+         "canonicalValues": [
+          "1"
+         ]
+        },
+        {
+         "canonicalName": "numberbathrooms",
+         "canonicalValues": [
+          "10"
+         ]
+        },
+        {
+         "canonicalName": "furnished",
+         "canonicalValues": [
+          "0"
+         ]
+        },
+        {
+         "canonicalName": "wheelchairaccessible",
+         "canonicalValues": [
+          "0"
+         ]
+        },
+        {
+         "canonicalName": "cabletv",
+         "canonicalValues": [
+          "0"
+         ]
+        },
+        {
+         "canonicalName": "numberbedrooms",
+         "canonicalValues": [
+          "0"
+         ]
+        },
+        {
+         "canonicalName": "accessiblewashroomsinsuite",
+         "canonicalValues": [
+          "0"
+         ]
+        },
+        {
+         "canonicalName": "bicycleparking",
+         "canonicalValues": [
+          "1"
+         ]
+        },
+        {
+         "canonicalName": "forrentbyhousing",
+         "canonicalValues": [
+          "reprofessional"
+         ]
+        },
+        {
+         "canonicalName": "concierge",
+         "canonicalValues": [
+          "0"
+         ]
+        },
+        {
+         "canonicalName": "braillelabels",
+         "canonicalValues": [
+          "0"
+         ]
+        },
+        {
+         "canonicalName": "unittype",
+         "canonicalValues": [
+          "apartment"
+         ]
+        },
+        {
+         "canonicalName": "fridgefreezer",
+         "canonicalValues": [
+          "1"
+         ]
+        },
+        {
+         "canonicalName": "dishwasher",
+         "canonicalValues": [
+          "1"
+         ]
+        },
+        {
+         "canonicalName": "pool",
+         "canonicalValues": [
+          "1"
+         ]
+        },
+        {
+         "canonicalName": "laundryinunit",
+         "canonicalValues": [
+          "1"
+         ]
+        },
+        {
+         "canonicalName": "petsallowed",
+         "canonicalValues": [
+          "1"
+         ]
+        },
+        {
+         "canonicalName": "areainfeet",
+         "canonicalValues": [
+          "0"
+         ]
+        },
+        {
+         "canonicalName": "water",
+         "canonicalValues": [
+          "1"
+         ]
+        },
+        {
+         "canonicalName": "audioprompts",
+         "canonicalValues": [
+          "0"
+         ]
+        },
+        {
+         "canonicalName": "airconditioning",
+         "canonicalValues": [
+          "1"
+         ]
+        },
+        {
+         "canonicalName": "twentyfourhoursecurity",
+         "canonicalValues": [
+          "0"
+         ]
+        },
+        {
+         "canonicalName": "smokingpermitted",
+         "canonicalValues": [
+          "0"
+         ]
+        },
+        {
+         "canonicalName": "agreementtype",
+         "canonicalValues": [
+          "one-year"
+         ]
+        },
+        {
+         "canonicalName": "storagelocker",
+         "canonicalValues": [
+          "1"
+         ]
+        },
+        {
+         "canonicalName": "gym",
+         "canonicalValues": [
+          "1"
+         ]
+        },
+        {
+         "canonicalName": "rentalsvirtualoptions",
+         "canonicalValues": [
+          "onlineapplication",
+          "virtualtour"
+         ]
+        },
+        {
+         "canonicalName": "internet",
+         "canonicalValues": [
+          "0"
+         ]
+        },
+        {
+         "canonicalName": "srpLogoUrl",
+         "canonicalValues": [
+          "https://media.kijiji.ca/api/v1/ca-prod-statics/images/9d/9d666409-3c3a-4b8c-ac7e-7014a7e2e62f?rule=kijijica-60-jpg"
+         ]
+        }
+       ]
+      }
+     },
+     {
+      "id": "1747332124",
+      "title": "Spacious 2 bedroom redecorated condo for rent",
+      "imageCount": 8,
+      "url": "https://www.kijiji.ca/v-apartments-condos/ottawa/spacious-2-bedroom-redecorated-condo-for-rent/1747332124",
+      "activationDate": "2026-12-10T21:09:55.000Z",
+      "sortingDate": "2026-12-10T21:15:40.000Z",
+      "location": {
+       "name": "Ottawa",
+       "distance": null
+      },
+      "price": {
+       "type": "FIXED",
+       "amount": 230000,
+       "originalAmount": null
+      },
+      "posterInfo": {
+       "posterId": "1018787512",
+       "verified": false
+      },
+      "attributes": {
+       "all": [
+        {
+         "canonicalName": "heat",
+         "canonicalValues": [
+          "0"
+         ]
+        },
+        {
+         "canonicalName": "dateavailable",
+         "canonicalValues": [
+          "2027-01-15T00:00:00Z"
+         ]
+        },
+        {
+         "canonicalName": "hydro",
+         "canonicalValues": [
+          "0"
+         ]
+        },
+        {
+         "canonicalName": "yard",
+         "canonicalValues": [
+          "0"
+         ]
+        },
+        {
+         "canonicalName": "visualaids",
+         "canonicalValues": [
+          "0"
+         ]
+        },
+        {
+         "canonicalName": "barrierfreeentrancesandramps",
+         "canonicalValues": [
+          "1"
+         ]
+        },
+        {
+         "canonicalName": "numberparkingspots",
+         "canonicalValues": [
+          "1"
+         ]
+        },
+        {
+         "canonicalName": "balcony",
+         "canonicalValues": [
+          "1"
+         ]
+        },
+        {
+         "canonicalName": "laundryinbuilding",
+         "canonicalValues": [
+          "1"
+         ]
+        },
+        {
+         "canonicalName": "elevator",
+         "canonicalValues": [
+          "1"
+         ]
+        },
+        {
+         "canonicalName": "numberbathrooms",
+         "canonicalValues": [
+          "15"
+         ]
+        },
+        {
+         "canonicalName": "furnished",
+         "canonicalValues": [
+          "0"
+         ]
+        },
+        {
+         "canonicalName": "wheelchairaccessible",
+         "canonicalValues": [
+          "1"
+         ]
+        },
+        {
+         "canonicalName": "cabletv",
+         "canonicalValues": [
+          "0"
+         ]
+        },
+        {
+         "canonicalName": "numberbedrooms",
+         "canonicalValues": [
+          "2"
+         ]
+        },
+        {
+         "canonicalName": "accessiblewashroomsinsuite",
+         "canonicalValues": [
+          "0"
+         ]
+        },
+        {
+         "canonicalName": "bicycleparking",
+         "canonicalValues": [
+          "1"
+         ]
+        },
+        {
+         "canonicalName": "forrentbyhousing",
+         "canonicalValues": [
+          "ownr"
+         ]
+        },
+        {
+         "canonicalName": "concierge",
+         "canonicalValues": [
+          "0"
+         ]
+        },
+        {
+         "canonicalName": "braillelabels",
+         "canonicalValues": [
+          "0"
+         ]
+        },
+        {
+         "canonicalName": "unittype",
+         "canonicalValues": [
+          "condo"
+         ]
+        },
+        {
+         "canonicalName": "termagreement",
+         "canonicalValues": [
+          "rentdeferral"
+         ]
+        },
+        {
+         "canonicalName": "fridgefreezer",
+         "canonicalValues": [
+          "1"
+         ]
+        },
+        {
+         "canonicalName": "dishwasher",
+         "canonicalValues": [
+          "0"
+         ]
+        },
+        {
+         "canonicalName": "pool",
+         "canonicalValues": [
+          "0"
+         ]
+        },
+        {
+         "canonicalName": "laundryinunit",
+         "canonicalValues": [
+          "0"
+         ]
+        },
+        {
+         "canonicalName": "petsallowed",
+         "canonicalValues": [
+          "0"
+         ]
+        },
+        {
+         "canonicalName": "areainfeet",
+         "canonicalValues": [
+          "1000"
+         ]
+        },
+        {
+         "canonicalName": "water",
+         "canonicalValues": [
+          "1"
+         ]
+        },
+        {
+         "canonicalName": "audioprompts",
+         "canonicalValues": [
+          "0"
+         ]
+        },
+        {
+         "canonicalName": "airconditioning",
+         "canonicalValues": [
+          "1"
+         ]
+        },
+        {
+         "canonicalName": "twentyfourhoursecurity",
+         "canonicalValues": [
+          "1"
+         ]
+        },
+        {
+         "canonicalName": "smokingpermitted",
+         "canonicalValues": [
+          "0"
+         ]
+        },
+        {
+         "canonicalName": "agreementtype",
+         "canonicalValues": [
+          "one-year"
+         ]
+        },
+        {
+         "canonicalName": "storagelocker",
+         "canonicalValues": [
+          "0"
+         ]
+        },
+        {
+         "canonicalName": "gym",
+         "canonicalValues": [
+          "0"
+         ]
+        },
+        {
+         "canonicalName": "internet",
+         "canonicalValues": [
+          "0"
+         ]
+        }
+       ]
+      }
+     },
+     {
+      "id": "1741198299",
+      "title": "1 Bedroom in Ottawa East for January or February",
+      "imageCount": 10,
+      "url": "https://www.kijiji.ca/v-apartments-condos/ottawa/1-bedroom-in-ottawa-east-for-january-or-february/1741198299",
+      "activationDate": "2026-07-27T23:07:10.000Z",
+      "sortingDate": "2026-12-10T20:34:20.000Z",
+      "location": {
+       "name": "Ottawa",
+       "distance": null
+      },
+      "price": {
+       "type": "CONTACT"
+      },
+      "posterInfo": {
+       "posterId": "1043326259",
+       "verified": false
+      },
+      "attributes": {
+       "all": [
+        {
+         "canonicalName": "heat",
+         "canonicalValues": [
+          "1"
+         ]
+        },
+        {
+         "canonicalName": "dateavailable",
+         "canonicalValues": [
+          "2027-01-01T00:00:00Z"
+         ]
+        },
+        {
+         "canonicalName": "hydro",
+         "canonicalValues": [
+          "0"
+         ]
+        },
+        {
+         "canonicalName": "yard",
+         "canonicalValues": [
+          "0"
+         ]
+        },
+        {
+         "canonicalName": "visualaids",
+         "canonicalValues": [
+          "0"
+         ]
+        },
+        {
+         "canonicalName": "barrierfreeentrancesandramps",
+         "canonicalValues": [
+          "0"
+         ]
+        },
+        {
+         "canonicalName": "numberparkingspots",
+         "canonicalValues": [
+          "0"
+         ]
+        },
+        {
+         "canonicalName": "balcony",
+         "canonicalValues": [
+          "1"
+         ]
+        },
+        {
+         "canonicalName": "laundryinbuilding",
+         "canonicalValues": [
+          "1"
+         ]
+        },
+        {
+         "canonicalName": "elevator",
+         "canonicalValues": [
+          "0"
+         ]
+        },
+        {
+         "canonicalName": "numberbathrooms",
+         "canonicalValues": [
+          "10"
+         ]
+        },
+        {
+         "canonicalName": "furnished",
+         "canonicalValues": [
+          "0"
+         ]
+        },
+        {
+         "canonicalName": "wheelchairaccessible",
+         "canonicalValues": [
+          "0"
+         ]
+        },
+        {
+         "canonicalName": "cabletv",
+         "canonicalValues": [
+          "0"
+         ]
+        },
+        {
+         "canonicalName": "numberbedrooms",
+         "canonicalValues": [
+          "1"
+         ]
+        },
+        {
+         "canonicalName": "accessiblewashroomsinsuite",
+         "canonicalValues": [
+          "0"
+         ]
+        },
+        {
+         "canonicalName": "bicycleparking",
+         "canonicalValues": [
+          "0"
+         ]
+        },
+        {
+         "canonicalName": "forrentbyhousing",
+         "canonicalValues": [
+          "reprofessional"
+         ]
+        },
+        {
+         "canonicalName": "concierge",
+         "canonicalValues": [
+          "0"
+         ]
+        },
+        {
+         "canonicalName": "braillelabels",
+         "canonicalValues": [
+          "0"
+         ]
+        },
+        {
+         "canonicalName": "unittype",
+         "canonicalValues": [
+          "apartment"
+         ]
+        },
+        {
+         "canonicalName": "fridgefreezer",
+         "canonicalValues": [
+          "0"
+         ]
+        },
+        {
+         "canonicalName": "dishwasher",
+         "canonicalValues": [
+          "0"
+         ]
+        },
+        {
+         "canonicalName": "pool",
+         "canonicalValues": [
+          "1"
+         ]
+        },
+        {
+         "canonicalName": "laundryinunit",
+         "canonicalValues": [
+          "0"
+         ]
+        },
+        {
+         "canonicalName": "petsallowed",
+         "canonicalValues": [
+          "1"
+         ]
+        },
+        {
+         "canonicalName": "areainfeet",
+         "canonicalValues": [
+          "650"
+         ]
+        },
+        {
+         "canonicalName": "water",
+         "canonicalValues": [
+          "1"
+         ]
+        },
+        {
+         "canonicalName": "audioprompts",
+         "canonicalValues": [
+          "0"
+         ]
+        },
+        {
+         "canonicalName": "airconditioning",
+         "canonicalValues": [
+          "0"
+         ]
+        },
+        {
+         "canonicalName": "twentyfourhoursecurity",
+         "canonicalValues": [
+          "1"
+         ]
+        },
+        {
+         "canonicalName": "smokingpermitted",
+         "canonicalValues": [
+          "0"
+         ]
+        },
+        {
+         "canonicalName": "agreementtype",
+         "canonicalValues": [
+          "one-year"
+         ]
+        },
+        {
+         "canonicalName": "storagelocker",
+         "canonicalValues": [
+          "0"
+         ]
+        },
+        {
+         "canonicalName": "gym",
+         "canonicalValues": [
+          "0"
+         ]
+        },
+        {
+         "canonicalName": "internet",
+         "canonicalValues": [
+          "0"
+         ]
+        },
+        {
+         "canonicalName": "srpLogoUrl",
+         "canonicalValues": [
+          "https://media.kijiji.ca/api/v1/ca-prod-statics/images/7c/7c4ac491-2376-4cf2-8785-57cc9343ec9d?rule=kijijica-60-jpg"
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   }
+  }
+ }
+}

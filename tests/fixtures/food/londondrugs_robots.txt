@@ -1,0 +1,8 @@
+User-Agent: *
+Disallow: /search*
+Disallow: /*tenant~
+Disallow: /*sort=
+Disallow: /*Price=
+Disallow: /*categoryId=
+
+Sitemap: https://www.londondrugs.com/sitemap.xml

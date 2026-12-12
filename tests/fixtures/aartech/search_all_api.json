@@ -1,0 +1,2254 @@
+{
+ "items": [
+  {
+   "shortDescription": "TRENDnet 24 Port Gigabit Switch with 2 x 10 Gig SFP+ Slots",
+   "onSaleEndDate": [],
+   "promotions": [],
+   "quantityBreaks": [],
+   "price": {
+    "amount": 256.99,
+    "amountText": "$256.99 CAD",
+    "listPrice": 256.99,
+    "listPriceText": "$256.99 CAD"
+   },
+   "isAddToCartVisible": true,
+   "minimumOrderQty": 1,
+   "url": "https://www.aartech.ca/teg-30262/trendnet-24-port-gigabit-switch-with-2x-10g-sfp-slots.html",
+   "partNumber": "TEG-30262",
+   "slug": "teg-30262",
+   "warehouseId": "00",
+   "productSelector": [],
+   "defaultCategory": {
+    "id": "Gigabit-Switch",
+    "name": "Gigabit Switches",
+    "description": "A Gigabit Etherent Switch provides 10/100/1000 Mbps speeds for high performance home networks and business network installations.&nbsp;&nbsp; Gigabit Ethernet switches are available with and without PoE powered ports.&nbsp; These switches are typically unmanaged or featuring basic web management, also known as Smart Switches.&nbsp; Some newer switches feature cloud and app based management for convenience, quality of service and network flexibility.&nbsp;&nbsp;&nbsp; Shop at Aartech Canada with confidence with pre sales suport and free post sale technical suport."
+   },
+   "manufacturer": {
+    "title": "TRENDnet",
+    "url": "https://www.aartech.ca/trendnet",
+    "id": 115
+   },
+   "default_uom": "EACH",
+   "is_quote_only": false,
+   "customFields": [],
+   "unitsOfMeasure": [
+    {
+     "isDefault": true,
+     "isQuoteOnly": false,
+     "listPrice": 256.99,
+     "listPriceText": "$256.99 CAD",
+     "price": 256.99,
+     "code": "EACH",
+     "priceText": "$256.99 CAD",
+     "packSize": 1
+    }
+   ],
+   "isPriceVisible": true,
+   "salesDept": 0,
+   "stock": {
+    "display": {
+     "icon": "fas fa-exclamation",
+     "label": "badge badge-warning",
+     "message": "Normally ships in 5-7 days",
+     "isSpecialOrder": false,
+     "extendedInfo": null,
+     "extendedInfoLabel": null,
+     "available": 0,
+     "backorderMessage": "Normally ships in 5-7 days",
+     "tooltipDescription": "This product is on backorder"
+    },
+    "uomStock": {
+     "00": {
+      "EACH": {
+       "available": 0
+      }
+     }
+    },
+    "isBackordered": true,
+    "available": 0,
+    "reorderPoint": 0,
+    "warehouseLevels": [
+     {
+      "warehouseId": "00",
+      "warehouseDesc": "Main Warehouse",
+      "display": {
+       "icon": "fas fa-exclamation",
+       "label": "badge badge-warning",
+       "message": "Normally ships in 5-7 days",
+       "isSpecialOrder": false,
+       "extendedInfo": null,
+       "extendedInfoLabel": null,
+       "available": 0,
+       "backorderMessage": "Normally ships in 5-7 days",
+       "tooltipDescription": "This product is on backorder"
+      }
+     }
+    ],
+    "onHand": 0,
+    "currentOrderQty": 0,
+    "isPickupStock": false
+   },
+   "isPackSizeValidationEnabled": false,
+   "statusImages": [],
+   "productTypeId": "N",
+   "isPurchasable": false,
+   "statusNames": []
+  },
+  {
+   "shortDescription": "TRENDnet Web Smart Managed Switch, 24 Gigabit, 4 x 10G SFP+ slots, HIVE, Rack",
+   "onSaleEndDate": [],
+   "promotions": [],
+   "quantityBreaks": [],
+   "price": {
+    "amount": 285.99,
+    "amountText": "$285.99 CAD",
+    "listPrice": 285.99,
+    "listPriceText": "$285.99 CAD"
+   },
+   "isAddToCartVisible": true,
+   "minimumOrderQty": 1,
+   "url": "https://www.aartech.ca/teg-30284/trendnet-24-port-gigabit-web-smart-with-4-x-10g-sfp-slots.html",
+   "partNumber": "TEG-30284",
+   "slug": "teg-30284",
+   "warehouseId": "00",
+   "productSelector": [],
+   "defaultCategory": {
+    "id": "ManagedSwitches",
+    "name": "Managed Network Switches",
+    "description": "<h2>Managed Network Switches</h2>\n\n<p>Managed network switches give you the control, visibility, and reliability needed for business, security, and commercial network deployments. Unlike unmanaged switches, managed switches let you configure VLANs, monitor traffic, prioritize critical applications with QoS, improve network security, and troubleshoot issues more efficiently. They are ideal for environments where performance, segmentation, and scalability matter.</p>\n\n<p>At Aartech Canada, our selection of managed network switches includes models for home labs, small offices, enterprise networks, surveillance systems, and industrial applications. Whether you need Gigabit, multi-gig, or PoE-managed switches, these solutions help you build a more secure, efficient, and adaptable network infrastructure.</p>\n"
+   },
+   "manufacturer": {
+    "title": "TRENDnet",
+    "url": "https://www.aartech.ca/trendnet",
+    "id": 115
+   },
+   "default_uom": "EACH",
+   "is_quote_only": false,
+   "customFields": [],
+   "unitsOfMeasure": [
+    {
+     "isDefault": true,
+     "isQuoteOnly": false,
+     "listPrice": 285.99,
+     "listPriceText": "$285.99 CAD",
+     "price": 285.99,
+     "code": "EACH",
+     "priceText": "$285.99 CAD",
+     "packSize": 1
+    }
+   ],
+   "isPriceVisible": true,
+   "salesDept": 0,
+   "stock": {
+    "display": {
+     "icon": "fas fa-check",
+     "label": "badge badge-success",
+     "message": "In Stock",
+     "isSpecialOrder": false,
+     "extendedInfo": null,
+     "extendedInfoLabel": null,
+     "available": 2,
+     "backorderMessage": "",
+     "tooltipDescription": "This product is available and in stock at our location"
+    },
+    "uomStock": {
+     "00": {
+      "EACH": {
+       "available": 2
+      }
+     }
+    },
+    "isBackordered": false,
+    "available": 2,
+    "reorderPoint": 2,
+    "warehouseLevels": [
+     {
+      "warehouseId": "00",
+      "warehouseDesc": "Main Warehouse",
+      "display": {
+       "icon": "fas fa-check",
+       "label": "badge badge-success",
+       "message": "In Stock",
+       "isSpecialOrder": false,
+       "extendedInfo": null,
+       "extendedInfoLabel": null,
+       "available": 2,
+       "backorderMessage": "",
+       "tooltipDescription": "This product is available and in stock at our location"
+      }
+     }
+    ],
+    "onHand": 2,
+    "currentOrderQty": 0,
+    "isPickupStock": false
+   },
+   "isPackSizeValidationEnabled": false,
+   "statusImages": [],
+   "productTypeId": "N",
+   "isPurchasable": true,
+   "statusNames": []
+  },
+  {
+   "shortDescription": "TRENDnet Web Smart Managed Switch with 48 x Gigabit Ports, 4 Gig/SFP, HIVE, Rack",
+   "onSaleEndDate": [],
+   "promotions": [],
+   "quantityBreaks": [],
+   "price": {
+    "amount": 442.99,
+    "amountText": "$442.99 CAD",
+    "listPrice": 442.99,
+    "listPriceText": "$442.99 CAD"
+   },
+   "isAddToCartVisible": true,
+   "minimumOrderQty": 1,
+   "url": "https://www.aartech.ca/teg-524ws/trendnet-52-port-gigabit-web-smart-switch.html",
+   "partNumber": "TEG-524WS",
+   "slug": "teg-524ws",
+   "warehouseId": "00",
+   "productSelector": [],
+   "defaultCategory": {
+    "id": "ManagedSwitches",
+    "name": "Managed Network Switches",
+    "description": "<h2>Managed Network Switches</h2>\n\n<p>Managed network switches give you the control, visibility, and reliability needed for business, security, and commercial network deployments. Unlike unmanaged switches, managed switches let you configure VLANs, monitor traffic, prioritize critical applications with QoS, improve network security, and troubleshoot issues more efficiently. They are ideal for environments where performance, segmentation, and scalability matter.</p>\n\n<p>At Aartech Canada, our selection of managed network switches includes models for home labs, small offices, enterprise networks, surveillance systems, and industrial applications. Whether you need Gigabit, multi-gig, or PoE-managed switches, these solutions help you build a more secure, efficient, and adaptable network infrastructure.</p>\n"
+   },
+   "manufacturer": {
+    "title": "TRENDnet",
+    "url": "https://www.aartech.ca/trendnet",
+    "id": 115
+   },
+   "default_uom": "EACH",
+   "is_quote_only": false,
+   "customFields": [],
+   "unitsOfMeasure": [
+    {
+     "isDefault": true,
+     "isQuoteOnly": false,
+     "listPrice": 442.99,
+     "listPriceText": "$442.99 CAD",
+     "price": 442.99,
+     "code": "EACH",
+     "priceText": "$442.99 CAD",
+     "packSize": 1
+    }
+   ],
+   "isPriceVisible": true,
+   "salesDept": 0,
+   "stock": {
+    "display": {
+     "icon": "fas fa-exclamation",
+     "label": "badge badge-warning",
+     "message": "Normally ships in 5-7 days",
+     "isSpecialOrder": false,
+     "extendedInfo": null,
+     "extendedInfoLabel": null,
+     "available": 0,
+     "backorderMessage": "Normally ships in 5-7 days",
+     "tooltipDescription": "This product is on backorder"
+    },
+    "uomStock": {
+     "00": {
+      "EACH": {
+       "available": 0
+      }
+     }
+    },
+    "isBackordered": true,
+    "available": 0,
+    "reorderPoint": 0,
+    "warehouseLevels": [
+     {
+      "warehouseId": "00",
+      "warehouseDesc": "Main Warehouse",
+      "display": {
+       "icon": "fas fa-exclamation",
+       "label": "badge badge-warning",
+       "message": "Normally ships in 5-7 days",
+       "isSpecialOrder": false,
+       "extendedInfo": null,
+       "extendedInfoLabel": null,
+       "available": 0,
+       "backorderMessage": "Normally ships in 5-7 days",
+       "tooltipDescription": "This product is on backorder"
+      }
+     }
+    ],
+    "onHand": 0,
+    "currentOrderQty": 0,
+    "isPickupStock": false
+   },
+   "isPackSizeValidationEnabled": false,
+   "statusImages": [],
+   "productTypeId": "N",
+   "isPurchasable": false,
+   "statusNames": []
+  },
+  {
+   "shortDescription": "TRENDnet Web Smart Managed Switch with 8 x 10G Ports, 4 x 10G SFP+ Slots",
+   "onSaleEndDate": [],
+   "promotions": [],
+   "quantityBreaks": [],
+   "price": {
+    "amount": 671.99,
+    "amountText": "$671.99 CAD",
+    "listPrice": 671.99,
+    "listPriceText": "$671.99 CAD"
+   },
+   "isAddToCartVisible": true,
+   "minimumOrderQty": 1,
+   "url": "https://www.aartech.ca/teg-7124ws/trendnet-12-port-10g-web-smart-switch.html",
+   "partNumber": "TEG-7124WS",
+   "slug": "teg-7124ws",
+   "warehouseId": "00",
+   "productSelector": [],
+   "defaultCategory": {
+    "id": "MULTIGIGSWITCH",
+    "name": "MultiGig 2.5G 10G Switches",
+    "description": "<h2>Multi Gig 2.5G and 10G Ethernet Switches</h2>\n\n<p>With more demanding networks and Internet speeds now exceeding 1 Gigabit, it&#39;s time to upgrade your network with multigig, 2.5G, and 10G network switches built for today&rsquo;s bandwidth-heavy environments. Whether you&#39;re expanding a business network, modernizing a home lab, or supporting high-performance devices like Wi-Fi 6/6E/7 access points, NAS systems, workstations, and media servers, these switches deliver the speed and capacity that standard Gigabit hardware cannot match.</p>\n\n<p>Multigig switches support faster Ethernet speeds over existing cabling in many deployments, making them a practical path to higher performance without a full infrastructure rebuild. Choose 2.5G switches for cost-effective speed upgrades, or move to 10G switching for demanding workloads such as large file transfers, virtualization, video production, surveillance backbones, and high-density wireless networks. Many models also offer advanced features such as VLANs, QoS, link aggregation, PoE/PoE+, SFP+ uplinks, and managed controls for better traffic visibility and network segmentation.</p>\n\n<p>From compact unmanaged models for simple plug-and-play expansion to fully managed enterprise-grade platforms, this category includes network switches designed to improve throughput, reduce bottlenecks, and support future growth. Browse multigig, 2.5G, and 10G switches to find the right balance of port count, management features, and performance for your network.</p>\n"
+   },
+   "manufacturer": {
+    "title": "TRENDnet",
+    "url": "https://www.aartech.ca/trendnet",
+    "id": 115
+   },
+   "default_uom": "EACH",
+   "is_quote_only": false,
+   "customFields": [],
+   "unitsOfMeasure": [
+    {
+     "isDefault": true,
+     "isQuoteOnly": false,
+     "listPrice": 671.99,
+     "listPriceText": "$671.99 CAD",
+     "price": 671.99,
+     "code": "EACH",
+     "priceText": "$671.99 CAD",
+     "packSize": 1
+    }
+   ],
+   "isPriceVisible": true,
+   "salesDept": 0,
+   "stock": {
+    "display": {
+     "icon": "fas fa-check",
+     "label": "badge badge-success",
+     "message": "In Stock",
+     "isSpecialOrder": false,
+     "extendedInfo": null,
+     "extendedInfoLabel": null,
+     "available": 1,
+     "backorderMessage": "",
+     "tooltipDescription": "This product is available and in stock at our location"
+    },
+    "uomStock": {
+     "00": {
+      "EACH": {
+       "available": 1
+      }
+     }
+    },
+    "isBackordered": false,
+    "available": 1,
+    "reorderPoint": 0,
+    "warehouseLevels": [
+     {
+      "warehouseId": "00",
+      "warehouseDesc": "Main Warehouse",
+      "display": {
+       "icon": "fas fa-check",
+       "label": "badge badge-success",
+       "message": "In Stock",
+       "isSpecialOrder": false,
+       "extendedInfo": null,
+       "extendedInfoLabel": null,
+       "available": 1,
+       "backorderMessage": "",
+       "tooltipDescription": "This product is available and in stock at our location"
+      }
+     }
+    ],
+    "onHand": 1,
+    "currentOrderQty": 0,
+    "isPickupStock": false
+   },
+   "isPackSizeValidationEnabled": false,
+   "statusImages": [],
+   "productTypeId": "N",
+   "isPurchasable": true,
+   "statusNames": []
+  },
+  {
+   "shortDescription": "TRENDnet 1000BASE-T RJ-45 Copper SFP Module",
+   "onSaleEndDate": [],
+   "promotions": [],
+   "quantityBreaks": [],
+   "price": {
+    "amount": 49.99,
+    "amountText": "$49.99 CAD",
+    "listPrice": 49.99,
+    "listPriceText": "$49.99 CAD"
+   },
+   "isAddToCartVisible": true,
+   "minimumOrderQty": 1,
+   "url": "https://www.aartech.ca/teg-mgbrj/trendnet-1000base-t-rj-45-copper-sfp-module.html",
+   "partNumber": "TEG-MGBRJ",
+   "slug": "teg-mgbrj",
+   "warehouseId": "00",
+   "productSelector": [],
+   "defaultCategory": {
+    "id": "FiberNetwork",
+    "name": "SFP and SFP+ Modules",
+    "description": "<h2>SFP and SFP+ Modules for Fiber and Copper</h2>\n\n<p>SFP and SFP+ modules are essential networking components that provide flexible, high-speed connectivity for switches, routers, firewalls, servers, and other compatible equipment. Designed for both fiber and copper networking applications, these compact transceivers make it easy to build, expand, or upgrade network infrastructure while matching the speed, distance, and media type required for each deployment.</p>\n\n<p>At Aartech Canada, you&rsquo;ll find SFP and SFP+ modules for a wide range of business, enterprise, industrial, and professional networking applications. Whether you need Gigabit SFP modules for standard fiber links or 10 Gigabit SFP+ modules for higher-bandwidth connections, these transceivers help deliver reliable performance for everything from short-range server room connections to longer-distance backbone and uplink deployments.</p>\n"
+   },
+   "manufacturer": {
+    "title": "TRENDnet",
+    "url": "https://www.aartech.ca/trendnet",
+    "id": 115
+   },
+   "default_uom": "EACH",
+   "is_quote_only": false,
+   "customFields": [],
+   "unitsOfMeasure": [
+    {
+     "isDefault": true,
+     "isQuoteOnly": false,
+     "listPrice": 49.99,
+     "listPriceText": "$49.99 CAD",
+     "price": 49.99,
+     "code": "EACH",
+     "priceText": "$49.99 CAD",
+     "packSize": 1
+    }
+   ],
+   "isPriceVisible": true,
+   "salesDept": 0,
+   "stock": {
+    "display": {
+     "icon": "fas fa-exclamation",
+     "label": "badge badge-warning",
+     "message": "Normally ships in 5-7 days",
+     "isSpecialOrder": false,
+     "extendedInfo": null,
+     "extendedInfoLabel": null,
+     "available": 0,
+     "backorderMessage": "Normally ships in 5-7 days",
+     "tooltipDescription": "This product is on backorder"
+    },
+    "uomStock": {
+     "00": {
+      "EACH": {
+       "available": 0
+      }
+     }
+    },
+    "isBackordered": true,
+    "available": 0,
+    "reorderPoint": 0,
+    "warehouseLevels": [
+     {
+      "warehouseId": "00",
+      "warehouseDesc": "Main Warehouse",
+      "display": {
+       "icon": "fas fa-exclamation",
+       "label": "badge badge-warning",
+       "message": "Normally ships in 5-7 days",
+       "isSpecialOrder": false,
+       "extendedInfo": null,
+       "extendedInfoLabel": null,
+       "available": 0,
+       "backorderMessage": "Normally ships in 5-7 days",
+       "tooltipDescription": "This product is on backorder"
+      }
+     }
+    ],
+    "onHand": 0,
+    "currentOrderQty": 0,
+    "isPickupStock": false
+   },
+   "isPackSizeValidationEnabled": false,
+   "statusImages": [],
+   "productTypeId": "N",
+   "isPurchasable": false,
+   "statusNames": []
+  },
+  {
+   "shortDescription": "TRENDnet 2-Pack 1000BASE-T RJ45 Copper SFP Module",
+   "onSaleEndDate": [],
+   "promotions": [],
+   "quantityBreaks": [],
+   "price": {
+    "amount": 92.99,
+    "amountText": "$92.99 CAD",
+    "listPrice": 92.99,
+    "listPriceText": "$92.99 CAD"
+   },
+   "isAddToCartVisible": true,
+   "minimumOrderQty": 1,
+   "url": "https://www.aartech.ca/teg-mgbrj-2",
+   "partNumber": "TEG-MGBRJ/2",
+   "slug": "teg-mgbrj-2",
+   "warehouseId": "00",
+   "productSelector": [],
+   "defaultCategory": {
+    "id": "FiberNetwork",
+    "name": "SFP and SFP+ Modules",
+    "description": "<h2>SFP and SFP+ Modules for Fiber and Copper</h2>\n\n<p>SFP and SFP+ modules are essential networking components that provide flexible, high-speed connectivity for switches, routers, firewalls, servers, and other compatible equipment. Designed for both fiber and copper networking applications, these compact transceivers make it easy to build, expand, or upgrade network infrastructure while matching the speed, distance, and media type required for each deployment.</p>\n\n<p>At Aartech Canada, you&rsquo;ll find SFP and SFP+ modules for a wide range of business, enterprise, industrial, and professional networking applications. Whether you need Gigabit SFP modules for standard fiber links or 10 Gigabit SFP+ modules for higher-bandwidth connections, these transceivers help deliver reliable performance for everything from short-range server room connections to longer-distance backbone and uplink deployments.</p>\n"
+   },
+   "manufacturer": {
+    "title": "TRENDnet",
+    "url": "https://www.aartech.ca/trendnet",
+    "id": 115
+   },
+   "default_uom": "EACH",
+   "is_quote_only": false,
+   "customFields": [],
+   "unitsOfMeasure": [
+    {
+     "isDefault": true,
+     "isQuoteOnly": false,
+     "listPrice": 92.99,
+     "listPriceText": "$92.99 CAD",
+     "price": 92.99,
+     "code": "EACH",
+     "priceText": "$92.99 CAD",
+     "packSize": 1
+    }
+   ],
+   "isPriceVisible": true,
+   "salesDept": 0,
+   "stock": {
+    "display": {
+     "icon": "fas fa-exclamation",
+     "label": "badge badge-warning",
+     "message": "Normally ships in 5-7 days",
+     "isSpecialOrder": false,
+     "extendedInfo": null,
+     "extendedInfoLabel": null,
+     "available": 0,
+     "backorderMessage": "Normally ships in 5-7 days",
+     "tooltipDescription": "This product is on backorder"
+    },
+    "uomStock": {
+     "00": {
+      "EACH": {
+       "available": 0
+      }
+     }
+    },
+    "isBackordered": true,
+    "available": 0,
+    "reorderPoint": 0,
+    "warehouseLevels": [
+     {
+      "warehouseId": "00",
+      "warehouseDesc": "Main Warehouse",
+      "display": {
+       "icon": "fas fa-exclamation",
+       "label": "badge badge-warning",
+       "message": "Normally ships in 5-7 days",
+       "isSpecialOrder": false,
+       "extendedInfo": null,
+       "extendedInfoLabel": null,
+       "available": 0,
+       "backorderMessage": "Normally ships in 5-7 days",
+       "tooltipDescription": "This product is on backorder"
+      }
+     }
+    ],
+    "onHand": 0,
+    "currentOrderQty": 0,
+    "isPickupStock": false
+   },
+   "isPackSizeValidationEnabled": false,
+   "statusImages": [],
+   "productTypeId": "N",
+   "isPurchasable": false,
+   "statusNames": []
+  },
+  {
+   "shortDescription": "TRENDnet Mini GBIC Single-mode LX (10KM) Module",
+   "onSaleEndDate": [],
+   "promotions": [],
+   "quantityBreaks": [],
+   "price": {
+    "amount": 30.99,
+    "amountText": "$30.99 CAD",
+    "listPrice": 30.99,
+    "listPriceText": "$30.99 CAD"
+   },
+   "isAddToCartVisible": true,
+   "minimumOrderQty": 1,
+   "url": "https://www.aartech.ca/teg-mgbs10/trendnet-mini-gbic-single-mode-lx-10km-module.html",
+   "partNumber": "TEG-MGBS10",
+   "slug": "teg-mgbs10",
+   "warehouseId": "00",
+   "productSelector": [],
+   "defaultCategory": {
+    "id": "FiberNetwork",
+    "name": "SFP and SFP+ Modules",
+    "description": "<h2>SFP and SFP+ Modules for Fiber and Copper</h2>\n\n<p>SFP and SFP+ modules are essential networking components that provide flexible, high-speed connectivity for switches, routers, firewalls, servers, and other compatible equipment. Designed for both fiber and copper networking applications, these compact transceivers make it easy to build, expand, or upgrade network infrastructure while matching the speed, distance, and media type required for each deployment.</p>\n\n<p>At Aartech Canada, you&rsquo;ll find SFP and SFP+ modules for a wide range of business, enterprise, industrial, and professional networking applications. Whether you need Gigabit SFP modules for standard fiber links or 10 Gigabit SFP+ modules for higher-bandwidth connections, these transceivers help deliver reliable performance for everything from short-range server room connections to longer-distance backbone and uplink deployments.</p>\n"
+   },
+   "manufacturer": {
+    "title": "TRENDnet",
+    "url": "https://www.aartech.ca/trendnet",
+    "id": 115
+   },
+   "default_uom": "EACH",
+   "is_quote_only": false,
+   "customFields": [],
+   "unitsOfMeasure": [
+    {
+     "isDefault": true,
+     "isQuoteOnly": false,
+     "listPrice": 30.99,
+     "listPriceText": "$30.99 CAD",
+     "price": 30.99,
+     "code": "EACH",
+     "priceText": "$30.99 CAD",
+     "packSize": 1
+    }
+   ],
+   "isPriceVisible": true,
+   "salesDept": 0,
+   "stock": {
+    "display": {
+     "icon": "fas fa-exclamation",
+     "label": "badge badge-warning",
+     "message": "Normally ships in 5-7 days",
+     "isSpecialOrder": false,
+     "extendedInfo": null,
+     "extendedInfoLabel": null,
+     "available": 0,
+     "backorderMessage": "Normally ships in 5-7 days",
+     "tooltipDescription": "This product is on backorder"
+    },
+    "uomStock": {
+     "00": {
+      "EACH": {
+       "available": 0
+      }
+     }
+    },
+    "isBackordered": true,
+    "available": 0,
+    "reorderPoint": 0,
+    "warehouseLevels": [
+     {
+      "warehouseId": "00",
+      "warehouseDesc": "Main Warehouse",
+      "display": {
+       "icon": "fas fa-exclamation",
+       "label": "badge badge-warning",
+       "message": "Normally ships in 5-7 days",
+       "isSpecialOrder": false,
+       "extendedInfo": null,
+       "extendedInfoLabel": null,
+       "available": 0,
+       "backorderMessage": "Normally ships in 5-7 days",
+       "tooltipDescription": "This product is on backorder"
+      }
+     }
+    ],
+    "onHand": 0,
+    "currentOrderQty": 0,
+    "isPickupStock": false
+   },
+   "isPackSizeValidationEnabled": false,
+   "statusImages": [],
+   "productTypeId": "N",
+   "isPurchasable": false,
+   "statusNames": []
+  },
+  {
+   "shortDescription": "TRENDNet 4 x TEG-MGBS10",
+   "onSaleEndDate": [],
+   "promotions": [],
+   "quantityBreaks": [],
+   "price": {
+    "amount": 119.99,
+    "amountText": "$119.99 CAD",
+    "listPrice": 119.99,
+    "listPriceText": "$119.99 CAD"
+   },
+   "isAddToCartVisible": true,
+   "minimumOrderQty": 1,
+   "url": "https://www.aartech.ca/teg-mgbs10-4/trendnet-4-x-teg-mgbs10.html",
+   "partNumber": "TEG-MGBS10/4",
+   "slug": "teg-mgbs10-4",
+   "warehouseId": "00",
+   "productSelector": [],
+   "defaultCategory": null,
+   "manufacturer": {
+    "title": "TRENDnet",
+    "url": "https://www.aartech.ca/trendnet",
+    "id": 115
+   },
+   "default_uom": "EACH",
+   "is_quote_only": false,
+   "customFields": [],
+   "unitsOfMeasure": [
+    {
+     "isDefault": true,
+     "isQuoteOnly": false,
+     "listPrice": 119.99,
+     "listPriceText": "$119.99 CAD",
+     "price": 119.99,
+     "code": "EACH",
+     "priceText": "$119.99 CAD",
+     "packSize": 1
+    }
+   ],
+   "isPriceVisible": true,
+   "salesDept": 0,
+   "stock": {
+    "display": {
+     "icon": "fas fa-exclamation",
+     "label": "badge badge-warning",
+     "message": "Normally ships in 5-7 days",
+     "isSpecialOrder": false,
+     "extendedInfo": null,
+     "extendedInfoLabel": null,
+     "available": 0,
+     "backorderMessage": "Normally ships in 5-7 days",
+     "tooltipDescription": "This product is on backorder"
+    },
+    "uomStock": {
+     "00": {
+      "EACH": {
+       "available": 0
+      }
+     }
+    },
+    "isBackordered": true,
+    "available": 0,
+    "reorderPoint": 0,
+    "warehouseLevels": [
+     {
+      "warehouseId": "00",
+      "warehouseDesc": "Main Warehouse",
+      "display": {
+       "icon": "fas fa-exclamation",
+       "label": "badge badge-warning",
+       "message": "Normally ships in 5-7 days",
+       "isSpecialOrder": false,
+       "extendedInfo": null,
+       "extendedInfoLabel": null,
+       "available": 0,
+       "backorderMessage": "Normally ships in 5-7 days",
+       "tooltipDescription": "This product is on backorder"
+      }
+     }
+    ],
+    "onHand": 0,
+    "currentOrderQty": 0,
+    "isPickupStock": false
+   },
+   "isPackSizeValidationEnabled": false,
+   "statusImages": [],
+   "productTypeId": "N",
+   "isPurchasable": false,
+   "statusNames": []
+  },
+  {
+   "shortDescription": "TRENDnet Mini-GBIC Dual Wavelength Single-Mode LC Module 1310(10KM)",
+   "onSaleEndDate": [],
+   "promotions": [],
+   "quantityBreaks": [],
+   "price": {
+    "amount": 42.99,
+    "amountText": "$42.99 CAD",
+    "listPrice": 42.99,
+    "listPriceText": "$42.99 CAD"
+   },
+   "isAddToCartVisible": true,
+   "minimumOrderQty": 1,
+   "url": "https://www.aartech.ca/teg-mgbs10d3/trendnet-mini-gbic-dual-wavelength-single-mode-lc-module-1310-10km.html",
+   "partNumber": "TEG-MGBS10D3",
+   "slug": "teg-mgbs10d3",
+   "warehouseId": "00",
+   "productSelector": [],
+   "defaultCategory": {
+    "id": "FiberNetwork",
+    "name": "SFP and SFP+ Modules",
+    "description": "<h2>SFP and SFP+ Modules for Fiber and Copper</h2>\n\n<p>SFP and SFP+ modules are essential networking components that provide flexible, high-speed connectivity for switches, routers, firewalls, servers, and other compatible equipment. Designed for both fiber and copper networking applications, these compact transceivers make it easy to build, expand, or upgrade network infrastructure while matching the speed, distance, and media type required for each deployment.</p>\n\n<p>At Aartech Canada, you&rsquo;ll find SFP and SFP+ modules for a wide range of business, enterprise, industrial, and professional networking applications. Whether you need Gigabit SFP modules for standard fiber links or 10 Gigabit SFP+ modules for higher-bandwidth connections, these transceivers help deliver reliable performance for everything from short-range server room connections to longer-distance backbone and uplink deployments.</p>\n"
+   },
+   "manufacturer": {
+    "title": "TRENDnet",
+    "url": "https://www.aartech.ca/trendnet",
+    "id": 115
+   },
+   "default_uom": "EACH",
+   "is_quote_only": false,
+   "customFields": [],
+   "unitsOfMeasure": [
+    {
+     "isDefault": true,
+     "isQuoteOnly": false,
+     "listPrice": 42.99,
+     "listPriceText": "$42.99 CAD",
+     "price": 42.99,
+     "code": "EACH",
+     "priceText": "$42.99 CAD",
+     "packSize": 1
+    }
+   ],
+   "isPriceVisible": true,
+   "salesDept": 0,
+   "stock": {
+    "display": {
+     "icon": "fas fa-exclamation",
+     "label": "badge badge-warning",
+     "message": "Normally ships in 5-7 days",
+     "isSpecialOrder": false,
+     "extendedInfo": null,
+     "extendedInfoLabel": null,
+     "available": 0,
+     "backorderMessage": "Normally ships in 5-7 days",
+     "tooltipDescription": "This product is on backorder"
+    },
+    "uomStock": {
+     "00": {
+      "EACH": {
+       "available": 0
+      }
+     }
+    },
+    "isBackordered": true,
+    "available": 0,
+    "reorderPoint": 0,
+    "warehouseLevels": [
+     {
+      "warehouseId": "00",
+      "warehouseDesc": "Main Warehouse",
+      "display": {
+       "icon": "fas fa-exclamation",
+       "label": "badge badge-warning",
+       "message": "Normally ships in 5-7 days",
+       "isSpecialOrder": false,
+       "extendedInfo": null,
+       "extendedInfoLabel": null,
+       "available": 0,
+       "backorderMessage": "Normally ships in 5-7 days",
+       "tooltipDescription": "This product is on backorder"
+      }
+     }
+    ],
+    "onHand": 0,
+    "currentOrderQty": 0,
+    "isPickupStock": false
+   },
+   "isPackSizeValidationEnabled": false,
+   "statusImages": [],
+   "productTypeId": "N",
+   "isPurchasable": false,
+   "statusNames": []
+  },
+  {
+   "shortDescription": "TRENDnet Mini-GBIC Dual Wavelength Single-Mode LC Module 1550(10KM)",
+   "onSaleEndDate": [],
+   "promotions": [],
+   "quantityBreaks": [],
+   "price": {
+    "amount": 56.99,
+    "amountText": "$56.99 CAD",
+    "listPrice": 56.99,
+    "listPriceText": "$56.99 CAD"
+   },
+   "isAddToCartVisible": true,
+   "minimumOrderQty": 1,
+   "url": "https://www.aartech.ca/teg-mgbs10d5/trendnet-mini-gbic-dual-wavelength-single-mode-lc-module-1550-10km.html",
+   "partNumber": "TEG-MGBS10D5",
+   "slug": "teg-mgbs10d5",
+   "warehouseId": "00",
+   "productSelector": [],
+   "defaultCategory": {
+    "id": "FiberNetwork",
+    "name": "SFP and SFP+ Modules",
+    "description": "<h2>SFP and SFP+ Modules for Fiber and Copper</h2>\n\n<p>SFP and SFP+ modules are essential networking components that provide flexible, high-speed connectivity for switches, routers, firewalls, servers, and other compatible equipment. Designed for both fiber and copper networking applications, these compact transceivers make it easy to build, expand, or upgrade network infrastructure while matching the speed, distance, and media type required for each deployment.</p>\n\n<p>At Aartech Canada, you&rsquo;ll find SFP and SFP+ modules for a wide range of business, enterprise, industrial, and professional networking applications. Whether you need Gigabit SFP modules for standard fiber links or 10 Gigabit SFP+ modules for higher-bandwidth connections, these transceivers help deliver reliable performance for everything from short-range server room connections to longer-distance backbone and uplink deployments.</p>\n"
+   },
+   "manufacturer": {
+    "title": "TRENDnet",
+    "url": "https://www.aartech.ca/trendnet",
+    "id": 115
+   },
+   "default_uom": "EACH",
+   "is_quote_only": false,
+   "customFields": [],
+   "unitsOfMeasure": [
+    {
+     "isDefault": true,
+     "isQuoteOnly": false,
+     "listPrice": 56.99,
+     "listPriceText": "$56.99 CAD",
+     "price": 56.99,
+     "code": "EACH",
+     "priceText": "$56.99 CAD",
+     "packSize": 1
+    }
+   ],
+   "isPriceVisible": true,
+   "salesDept": 0,
+   "stock": {
+    "display": {
+     "icon": "fas fa-exclamation",
+     "label": "badge badge-warning",
+     "message": "Normally ships in 5-7 days",
+     "isSpecialOrder": false,
+     "extendedInfo": null,
+     "extendedInfoLabel": null,
+     "available": 0,
+     "backorderMessage": "Normally ships in 5-7 days",
+     "tooltipDescription": "This product is on backorder"
+    },
+    "uomStock": {
+     "00": {
+      "EACH": {
+       "available": 0
+      }
+     }
+    },
+    "isBackordered": true,
+    "available": 0,
+    "reorderPoint": 0,
+    "warehouseLevels": [
+     {
+      "warehouseId": "00",
+      "warehouseDesc": "Main Warehouse",
+      "display": {
+       "icon": "fas fa-exclamation",
+       "label": "badge badge-warning",
+       "message": "Normally ships in 5-7 days",
+       "isSpecialOrder": false,
+       "extendedInfo": null,
+       "extendedInfoLabel": null,
+       "available": 0,
+       "backorderMessage": "Normally ships in 5-7 days",
+       "tooltipDescription": "This product is on backorder"
+      }
+     }
+    ],
+    "onHand": 0,
+    "currentOrderQty": 0,
+    "isPickupStock": false
+   },
+   "isPackSizeValidationEnabled": false,
+   "statusImages": [],
+   "productTypeId": "N",
+   "isPurchasable": false,
+   "statusNames": []
+  },
+  {
+   "shortDescription": "TRENDNet Mini-GBIC Single-Mode LC Module (20KM)",
+   "onSaleEndDate": [],
+   "promotions": [],
+   "quantityBreaks": [],
+   "price": {
+    "amount": 33.99,
+    "amountText": "$33.99 CAD",
+    "listPrice": 33.99,
+    "listPriceText": "$33.99 CAD"
+   },
+   "isAddToCartVisible": true,
+   "minimumOrderQty": 1,
+   "url": "https://www.aartech.ca/teg-mgbs20/trendnet-mini-gbic-single-mode-lc-module-10km.html",
+   "partNumber": "TEG-MGBS20",
+   "slug": "teg-mgbs20",
+   "warehouseId": "00",
+   "productSelector": [],
+   "defaultCategory": null,
+   "manufacturer": {
+    "title": "TRENDnet",
+    "url": "https://www.aartech.ca/trendnet",
+    "id": 115
+   },
+   "default_uom": "EACH",
+   "is_quote_only": false,
+   "customFields": [],
+   "unitsOfMeasure": [
+    {
+     "isDefault": true,
+     "isQuoteOnly": false,
+     "listPrice": 33.99,
+     "listPriceText": "$33.99 CAD",
+     "price": 33.99,
+     "code": "EACH",
+     "priceText": "$33.99 CAD",
+     "packSize": 1
+    }
+   ],
+   "isPriceVisible": true,
+   "salesDept": 0,
+   "stock": {
+    "display": {
+     "icon": "fas fa-exclamation",
+     "label": "badge badge-warning",
+     "message": "Normally ships in 5-7 days",
+     "isSpecialOrder": false,
+     "extendedInfo": null,
+     "extendedInfoLabel": null,
+     "available": 0,
+     "backorderMessage": "Normally ships in 5-7 days",
+     "tooltipDescription": "This product is on backorder"
+    },
+    "uomStock": {
+     "00": {
+      "EACH": {
+       "available": 0
+      }
+     }
+    },
+    "isBackordered": true,
+    "available": 0,
+    "reorderPoint": 0,
+    "warehouseLevels": [
+     {
+      "warehouseId": "00",
+      "warehouseDesc": "Main Warehouse",
+      "display": {
+       "icon": "fas fa-exclamation",
+       "label": "badge badge-warning",
+       "message": "Normally ships in 5-7 days",
+       "isSpecialOrder": false,
+       "extendedInfo": null,
+       "extendedInfoLabel": null,
+       "available": 0,
+       "backorderMessage": "Normally ships in 5-7 days",
+       "tooltipDescription": "This product is on backorder"
+      }
+     }
+    ],
+    "onHand": 0,
+    "currentOrderQty": 0,
+    "isPickupStock": false
+   },
+   "isPackSizeValidationEnabled": false,
+   "statusImages": [],
+   "productTypeId": "N",
+   "isPurchasable": false,
+   "statusNames": []
+  },
+  {
+   "shortDescription": "TRENDnet Mini-GBIC Dual Wavelength Single-Mode LC Module 1310(20KM)",
+   "onSaleEndDate": [],
+   "promotions": [],
+   "quantityBreaks": [],
+   "price": {
+    "amount": 46.99,
+    "amountText": "$46.99 CAD",
+    "listPrice": 46.99,
+    "listPriceText": "$46.99 CAD"
+   },
+   "isAddToCartVisible": true,
+   "minimumOrderQty": 1,
+   "url": "https://www.aartech.ca/teg-mgbs20d3/trendnet-mini-gbic-dual-wavelength-single-mode-lc-module-1310-20km.html",
+   "partNumber": "TEG-MGBS20D3",
+   "slug": "teg-mgbs20d3",
+   "warehouseId": "00",
+   "productSelector": [],
+   "defaultCategory": {
+    "id": "FiberNetwork",
+    "name": "SFP and SFP+ Modules",
+    "description": "<h2>SFP and SFP+ Modules for Fiber and Copper</h2>\n\n<p>SFP and SFP+ modules are essential networking components that provide flexible, high-speed connectivity for switches, routers, firewalls, servers, and other compatible equipment. Designed for both fiber and copper networking applications, these compact transceivers make it easy to build, expand, or upgrade network infrastructure while matching the speed, distance, and media type required for each deployment.</p>\n\n<p>At Aartech Canada, you&rsquo;ll find SFP and SFP+ modules for a wide range of business, enterprise, industrial, and professional networking applications. Whether you need Gigabit SFP modules for standard fiber links or 10 Gigabit SFP+ modules for higher-bandwidth connections, these transceivers help deliver reliable performance for everything from short-range server room connections to longer-distance backbone and uplink deployments.</p>\n"
+   },
+   "manufacturer": {
+    "title": "TRENDnet",
+    "url": "https://www.aartech.ca/trendnet",
+    "id": 115
+   },
+   "default_uom": "EACH",
+   "is_quote_only": false,
+   "customFields": [],
+   "unitsOfMeasure": [
+    {
+     "isDefault": true,
+     "isQuoteOnly": false,
+     "listPrice": 46.99,
+     "listPriceText": "$46.99 CAD",
+     "price": 46.99,
+     "code": "EACH",
+     "priceText": "$46.99 CAD",
+     "packSize": 1
+    }
+   ],
+   "isPriceVisible": true,
+   "salesDept": 0,
+   "stock": {
+    "display": {
+     "icon": "fas fa-exclamation",
+     "label": "badge badge-warning",
+     "message": "Normally ships in 5-7 days",
+     "isSpecialOrder": false,
+     "extendedInfo": null,
+     "extendedInfoLabel": null,
+     "available": 0,
+     "backorderMessage": "Normally ships in 5-7 days",
+     "tooltipDescription": "This product is on backorder"
+    },
+    "uomStock": {
+     "00": {
+      "EACH": {
+       "available": 0
+      }
+     }
+    },
+    "isBackordered": true,
+    "available": 0,
+    "reorderPoint": 0,
+    "warehouseLevels": [
+     {
+      "warehouseId": "00",
+      "warehouseDesc": "Main Warehouse",
+      "display": {
+       "icon": "fas fa-exclamation",
+       "label": "badge badge-warning",
+       "message": "Normally ships in 5-7 days",
+       "isSpecialOrder": false,
+       "extendedInfo": null,
+       "extendedInfoLabel": null,
+       "available": 0,
+       "backorderMessage": "Normally ships in 5-7 days",
+       "tooltipDescription": "This product is on backorder"
+      }
+     }
+    ],
+    "onHand": 0,
+    "currentOrderQty": 0,
+    "isPickupStock": false
+   },
+   "isPackSizeValidationEnabled": false,
+   "statusImages": [],
+   "productTypeId": "N",
+   "isPurchasable": false,
+   "statusNames": []
+  },
+  {
+   "shortDescription": "TRENDnet Mini-GBIC Dual Wavelength Single-Mode LC Module 1550(20KM)",
+   "onSaleEndDate": [],
+   "promotions": [],
+   "quantityBreaks": [],
+   "price": {
+    "amount": 60.99,
+    "amountText": "$60.99 CAD",
+    "listPrice": 60.99,
+    "listPriceText": "$60.99 CAD"
+   },
+   "isAddToCartVisible": true,
+   "minimumOrderQty": 1,
+   "url": "https://www.aartech.ca/teg-mgbs20d5/trendnet-mini-gbic-dual-wavelength-single-mode-lc-module-1550-20km.html",
+   "partNumber": "TEG-MGBS20D5",
+   "slug": "teg-mgbs20d5",
+   "warehouseId": "00",
+   "productSelector": [],
+   "defaultCategory": {
+    "id": "FiberNetwork",
+    "name": "SFP and SFP+ Modules",
+    "description": "<h2>SFP and SFP+ Modules for Fiber and Copper</h2>\n\n<p>SFP and SFP+ modules are essential networking components that provide flexible, high-speed connectivity for switches, routers, firewalls, servers, and other compatible equipment. Designed for both fiber and copper networking applications, these compact transceivers make it easy to build, expand, or upgrade network infrastructure while matching the speed, distance, and media type required for each deployment.</p>\n\n<p>At Aartech Canada, you&rsquo;ll find SFP and SFP+ modules for a wide range of business, enterprise, industrial, and professional networking applications. Whether you need Gigabit SFP modules for standard fiber links or 10 Gigabit SFP+ modules for higher-bandwidth connections, these transceivers help deliver reliable performance for everything from short-range server room connections to longer-distance backbone and uplink deployments.</p>\n"
+   },
+   "manufacturer": {
+    "title": "TRENDnet",
+    "url": "https://www.aartech.ca/trendnet",
+    "id": 115
+   },
+   "default_uom": "EACH",
+   "is_quote_only": false,
+   "customFields": [],
+   "unitsOfMeasure": [
+    {
+     "isDefault": true,
+     "isQuoteOnly": false,
+     "listPrice": 60.99,
+     "listPriceText": "$60.99 CAD",
+     "price": 60.99,
+     "code": "EACH",
+     "priceText": "$60.99 CAD",
+     "packSize": 1
+    }
+   ],
+   "isPriceVisible": true,
+   "salesDept": 0,
+   "stock": {
+    "display": {
+     "icon": "fas fa-exclamation",
+     "label": "badge badge-warning",
+     "message": "Normally ships in 5-7 days",
+     "isSpecialOrder": false,
+     "extendedInfo": null,
+     "extendedInfoLabel": null,
+     "available": 0,
+     "backorderMessage": "Normally ships in 5-7 days",
+     "tooltipDescription": "This product is on backorder"
+    },
+    "uomStock": {
+     "00": {
+      "EACH": {
+       "available": 0
+      }
+     }
+    },
+    "isBackordered": true,
+    "available": 0,
+    "reorderPoint": 0,
+    "warehouseLevels": [
+     {
+      "warehouseId": "00",
+      "warehouseDesc": "Main Warehouse",
+      "display": {
+       "icon": "fas fa-exclamation",
+       "label": "badge badge-warning",
+       "message": "Normally ships in 5-7 days",
+       "isSpecialOrder": false,
+       "extendedInfo": null,
+       "extendedInfoLabel": null,
+       "available": 0,
+       "backorderMessage": "Normally ships in 5-7 days",
+       "tooltipDescription": "This product is on backorder"
+      }
+     }
+    ],
+    "onHand": 0,
+    "currentOrderQty": 0,
+    "isPickupStock": false
+   },
+   "isPackSizeValidationEnabled": false,
+   "statusImages": [],
+   "productTypeId": "N",
+   "isPurchasable": false,
+   "statusNames": []
+  },
+  {
+   "shortDescription": "TRENDnet Mini GBIC Single-mode LX (40KM) Module",
+   "onSaleEndDate": [],
+   "promotions": [],
+   "quantityBreaks": [],
+   "price": {
+    "amount": 63.99,
+    "amountText": "$63.99 CAD",
+    "listPrice": 63.99,
+    "listPriceText": "$63.99 CAD"
+   },
+   "isAddToCartVisible": true,
+   "minimumOrderQty": 1,
+   "url": "https://www.aartech.ca/teg-mgbs40/trendnet-mini-gbic-single-mode-lx-40km-module.html",
+   "partNumber": "TEG-MGBS40",
+   "slug": "teg-mgbs40",
+   "warehouseId": "00",
+   "productSelector": [],
+   "defaultCategory": {
+    "id": "FiberNetwork",
+    "name": "SFP and SFP+ Modules",
+    "description": "<h2>SFP and SFP+ Modules for Fiber and Copper</h2>\n\n<p>SFP and SFP+ modules are essential networking components that provide flexible, high-speed connectivity for switches, routers, firewalls, servers, and other compatible equipment. Designed for both fiber and copper networking applications, these compact transceivers make it easy to build, expand, or upgrade network infrastructure while matching the speed, distance, and media type required for each deployment.</p>\n\n<p>At Aartech Canada, you&rsquo;ll find SFP and SFP+ modules for a wide range of business, enterprise, industrial, and professional networking applications. Whether you need Gigabit SFP modules for standard fiber links or 10 Gigabit SFP+ modules for higher-bandwidth connections, these transceivers help deliver reliable performance for everything from short-range server room connections to longer-distance backbone and uplink deployments.</p>\n"
+   },
+   "manufacturer": {
+    "title": "TRENDnet",
+    "url": "https://www.aartech.ca/trendnet",
+    "id": 115
+   },
+   "default_uom": "EACH",
+   "is_quote_only": false,
+   "customFields": [],
+   "unitsOfMeasure": [
+    {
+     "isDefault": true,
+     "isQuoteOnly": false,
+     "listPrice": 63.99,
+     "listPriceText": "$63.99 CAD",
+     "price": 63.99,
+     "code": "EACH",
+     "priceText": "$63.99 CAD",
+     "packSize": 1
+    }
+   ],
+   "isPriceVisible": true,
+   "salesDept": 0,
+   "stock": {
+    "display": {
+     "icon": "fas fa-exclamation",
+     "label": "badge badge-warning",
+     "message": "Normally ships in 5-7 days",
+     "isSpecialOrder": false,
+     "extendedInfo": null,
+     "extendedInfoLabel": null,
+     "available": 0,
+     "backorderMessage": "Normally ships in 5-7 days",
+     "tooltipDescription": "This product is on backorder"
+    },
+    "uomStock": {
+     "00": {
+      "EACH": {
+       "available": 0
+      }
+     }
+    },
+    "isBackordered": true,
+    "available": 0,
+    "reorderPoint": 0,
+    "warehouseLevels": [
+     {
+      "warehouseId": "00",
+      "warehouseDesc": "Main Warehouse",
+      "display": {
+       "icon": "fas fa-exclamation",
+       "label": "badge badge-warning",
+       "message": "Normally ships in 5-7 days",
+       "isSpecialOrder": false,
+       "extendedInfo": null,
+       "extendedInfoLabel": null,
+       "available": 0,
+       "backorderMessage": "Normally ships in 5-7 days",
+       "tooltipDescription": "This product is on backorder"
+      }
+     }
+    ],
+    "onHand": 0,
+    "currentOrderQty": 0,
+    "isPickupStock": false
+   },
+   "isPackSizeValidationEnabled": false,
+   "statusImages": [],
+   "productTypeId": "N",
+   "isPurchasable": false,
+   "statusNames": []
+  },
+  {
+   "shortDescription": "TRENDnet Mini-GBIC Dual Wavelength Single-Mode LC Module 1310(40KM)",
+   "onSaleEndDate": [],
+   "promotions": [],
+   "quantityBreaks": [],
+   "price": {
+    "amount": 106.99,
+    "amountText": "$106.99 CAD",
+    "listPrice": 106.99,
+    "listPriceText": "$106.99 CAD"
+   },
+   "isAddToCartVisible": true,
+   "minimumOrderQty": 1,
+   "url": "https://www.aartech.ca/teg-mgbs40d3/trendnet-mini-gbic-dual-wavelength-single-mode-lc-module-1310-40km.html",
+   "partNumber": "TEG-MGBS40D3",
+   "slug": "teg-mgbs40d3",
+   "warehouseId": "00",
+   "productSelector": [],
+   "defaultCategory": {
+    "id": "FiberNetwork",
+    "name": "SFP and SFP+ Modules",
+    "description": "<h2>SFP and SFP+ Modules for Fiber and Copper</h2>\n\n<p>SFP and SFP+ modules are essential networking components that provide flexible, high-speed connectivity for switches, routers, firewalls, servers, and other compatible equipment. Designed for both fiber and copper networking applications, these compact transceivers make it easy to build, expand, or upgrade network infrastructure while matching the speed, distance, and media type required for each deployment.</p>\n\n<p>At Aartech Canada, you&rsquo;ll find SFP and SFP+ modules for a wide range of business, enterprise, industrial, and professional networking applications. Whether you need Gigabit SFP modules for standard fiber links or 10 Gigabit SFP+ modules for higher-bandwidth connections, these transceivers help deliver reliable performance for everything from short-range server room connections to longer-distance backbone and uplink deployments.</p>\n"
+   },
+   "manufacturer": {
+    "title": "TRENDnet",
+    "url": "https://www.aartech.ca/trendnet",
+    "id": 115
+   },
+   "default_uom": "EACH",
+   "is_quote_only": false,
+   "customFields": [],
+   "unitsOfMeasure": [
+    {
+     "isDefault": true,
+     "isQuoteOnly": false,
+     "listPrice": 106.99,
+     "listPriceText": "$106.99 CAD",
+     "price": 106.99,
+     "code": "EACH",
+     "priceText": "$106.99 CAD",
+     "packSize": 1
+    }
+   ],
+   "isPriceVisible": true,
+   "salesDept": 0,
+   "stock": {
+    "display": {
+     "icon": "fas fa-exclamation",
+     "label": "badge badge-warning",
+     "message": "Normally ships in 5-7 days",
+     "isSpecialOrder": false,
+     "extendedInfo": null,
+     "extendedInfoLabel": null,
+     "available": 0,
+     "backorderMessage": "Normally ships in 5-7 days",
+     "tooltipDescription": "This product is on backorder"
+    },
+    "uomStock": {
+     "00": {
+      "EACH": {
+       "available": 0
+      }
+     }
+    },
+    "isBackordered": true,
+    "available": 0,
+    "reorderPoint": 0,
+    "warehouseLevels": [
+     {
+      "warehouseId": "00",
+      "warehouseDesc": "Main Warehouse",
+      "display": {
+       "icon": "fas fa-exclamation",
+       "label": "badge badge-warning",
+       "message": "Normally ships in 5-7 days",
+       "isSpecialOrder": false,
+       "extendedInfo": null,
+       "extendedInfoLabel": null,
+       "available": 0,
+       "backorderMessage": "Normally ships in 5-7 days",
+       "tooltipDescription": "This product is on backorder"
+      }
+     }
+    ],
+    "onHand": 0,
+    "currentOrderQty": 0,
+    "isPickupStock": false
+   },
+   "isPackSizeValidationEnabled": false,
+   "statusImages": [],
+   "productTypeId": "N",
+   "isPurchasable": false,
+   "statusNames": []
+  },
+  {
+   "shortDescription": "TRENDnet Mini-GBIC Dual Wavelength Single-Mode LC Module 1550(40KM)",
+   "onSaleEndDate": [],
+   "promotions": [],
+   "quantityBreaks": [],
+   "price": {
+    "amount": 132.99,
+    "amountText": "$132.99 CAD",
+    "listPrice": 132.99,
+    "listPriceText": "$132.99 CAD"
+   },
+   "isAddToCartVisible": true,
+   "minimumOrderQty": 1,
+   "url": "https://www.aartech.ca/teg-mgbs40d5/trendnet-mini-gbic-dual-wavelength-single-mode-lc-module-1550-40km.html",
+   "partNumber": "TEG-MGBS40D5",
+   "slug": "teg-mgbs40d5",
+   "warehouseId": "00",
+   "productSelector": [],
+   "defaultCategory": {
+    "id": "FiberNetwork",
+    "name": "SFP and SFP+ Modules",
+    "description": "<h2>SFP and SFP+ Modules for Fiber and Copper</h2>\n\n<p>SFP and SFP+ modules are essential networking components that provide flexible, high-speed connectivity for switches, routers, firewalls, servers, and other compatible equipment. Designed for both fiber and copper networking applications, these compact transceivers make it easy to build, expand, or upgrade network infrastructure while matching the speed, distance, and media type required for each deployment.</p>\n\n<p>At Aartech Canada, you&rsquo;ll find SFP and SFP+ modules for a wide range of business, enterprise, industrial, and professional networking applications. Whether you need Gigabit SFP modules for standard fiber links or 10 Gigabit SFP+ modules for higher-bandwidth connections, these transceivers help deliver reliable performance for everything from short-range server room connections to longer-distance backbone and uplink deployments.</p>\n"
+   },
+   "manufacturer": {
+    "title": "TRENDnet",
+    "url": "https://www.aartech.ca/trendnet",
+    "id": 115
+   },
+   "default_uom": "EACH",
+   "is_quote_only": false,
+   "customFields": [],
+   "unitsOfMeasure": [
+    {
+     "isDefault": true,
+     "isQuoteOnly": false,
+     "listPrice": 132.99,
+     "listPriceText": "$132.99 CAD",
+     "price": 132.99,
+     "code": "EACH",
+     "priceText": "$132.99 CAD",
+     "packSize": 1
+    }
+   ],
+   "isPriceVisible": true,
+   "salesDept": 0,
+   "stock": {
+    "display": {
+     "icon": "fas fa-exclamation",
+     "label": "badge badge-warning",
+     "message": "Normally ships in 5-7 days",
+     "isSpecialOrder": false,
+     "extendedInfo": null,
+     "extendedInfoLabel": null,
+     "available": 0,
+     "backorderMessage": "Normally ships in 5-7 days",
+     "tooltipDescription": "This product is on backorder"
+    },
+    "uomStock": {
+     "00": {
+      "EACH": {
+       "available": 0
+      }
+     }
+    },
+    "isBackordered": true,
+    "available": 0,
+    "reorderPoint": 0,
+    "warehouseLevels": [
+     {
+      "warehouseId": "00",
+      "warehouseDesc": "Main Warehouse",
+      "display": {
+       "icon": "fas fa-exclamation",
+       "label": "badge badge-warning",
+       "message": "Normally ships in 5-7 days",
+       "isSpecialOrder": false,
+       "extendedInfo": null,
+       "extendedInfoLabel": null,
+       "available": 0,
+       "backorderMessage": "Normally ships in 5-7 days",
+       "tooltipDescription": "This product is on backorder"
+      }
+     }
+    ],
+    "onHand": 0,
+    "currentOrderQty": 0,
+    "isPickupStock": false
+   },
+   "isPackSizeValidationEnabled": false,
+   "statusImages": [],
+   "productTypeId": "N",
+   "isPurchasable": false,
+   "statusNames": []
+  },
+  {
+   "shortDescription": "TRENDnet Mini GBIC Single-mode LX (70KM) Module",
+   "onSaleEndDate": [],
+   "promotions": [],
+   "quantityBreaks": [],
+   "price": {
+    "amount": 92.99,
+    "amountText": "$92.99 CAD",
+    "listPrice": 92.99,
+    "listPriceText": "$92.99 CAD"
+   },
+   "isAddToCartVisible": true,
+   "minimumOrderQty": 1,
+   "url": "https://www.aartech.ca/teg-mgbs80/trendnet-mini-gbic-single-mode-lx-70km-module.html",
+   "partNumber": "TEG-MGBS80",
+   "slug": "teg-mgbs80",
+   "warehouseId": "00",
+   "productSelector": [],
+   "defaultCategory": {
+    "id": "FiberNetwork",
+    "name": "SFP and SFP+ Modules",
+    "description": "<h2>SFP and SFP+ Modules for Fiber and Copper</h2>\n\n<p>SFP and SFP+ modules are essential networking components that provide flexible, high-speed connectivity for switches, routers, firewalls, servers, and other compatible equipment. Designed for both fiber and copper networking applications, these compact transceivers make it easy to build, expand, or upgrade network infrastructure while matching the speed, distance, and media type required for each deployment.</p>\n\n<p>At Aartech Canada, you&rsquo;ll find SFP and SFP+ modules for a wide range of business, enterprise, industrial, and professional networking applications. Whether you need Gigabit SFP modules for standard fiber links or 10 Gigabit SFP+ modules for higher-bandwidth connections, these transceivers help deliver reliable performance for everything from short-range server room connections to longer-distance backbone and uplink deployments.</p>\n"
+   },
+   "manufacturer": {
+    "title": "TRENDnet",
+    "url": "https://www.aartech.ca/trendnet",
+    "id": 115
+   },
+   "default_uom": "EACH",
+   "is_quote_only": false,
+   "customFields": [],
+   "unitsOfMeasure": [
+    {
+     "isDefault": true,
+     "isQuoteOnly": false,
+     "listPrice": 92.99,
+     "listPriceText": "$92.99 CAD",
+     "price": 92.99,
+     "code": "EACH",
+     "priceText": "$92.99 CAD",
+     "packSize": 1
+    }
+   ],
+   "isPriceVisible": true,
+   "salesDept": 0,
+   "stock": {
+    "display": {
+     "icon": "fas fa-exclamation",
+     "label": "badge badge-warning",
+     "message": "Normally ships in 5-7 days",
+     "isSpecialOrder": false,
+     "extendedInfo": null,
+     "extendedInfoLabel": null,
+     "available": 0,
+     "backorderMessage": "Normally ships in 5-7 days",
+     "tooltipDescription": "This product is on backorder"
+    },
+    "uomStock": {
+     "00": {
+      "EACH": {
+       "available": 0
+      }
+     }
+    },
+    "isBackordered": true,
+    "available": 0,
+    "reorderPoint": 0,
+    "warehouseLevels": [
+     {
+      "warehouseId": "00",
+      "warehouseDesc": "Main Warehouse",
+      "display": {
+       "icon": "fas fa-exclamation",
+       "label": "badge badge-warning",
+       "message": "Normally ships in 5-7 days",
+       "isSpecialOrder": false,
+       "extendedInfo": null,
+       "extendedInfoLabel": null,
+       "available": 0,
+       "backorderMessage": "Normally ships in 5-7 days",
+       "tooltipDescription": "This product is on backorder"
+      }
+     }
+    ],
+    "onHand": 0,
+    "currentOrderQty": 0,
+    "isPickupStock": false
+   },
+   "isPackSizeValidationEnabled": false,
+   "statusImages": [],
+   "productTypeId": "N",
+   "isPurchasable": false,
+   "statusNames": []
+  },
+  {
+   "shortDescription": "TRENDnet Mini GBIC Multi-mode SX Module",
+   "onSaleEndDate": [],
+   "promotions": [],
+   "quantityBreaks": [],
+   "price": {
+    "amount": 26.99,
+    "amountText": "$26.99 CAD",
+    "listPrice": 26.99,
+    "listPriceText": "$26.99 CAD"
+   },
+   "isAddToCartVisible": true,
+   "minimumOrderQty": 1,
+   "url": "https://www.aartech.ca/teg-mgbsx/trendnet-mini-gbic-multi-mode-sx-module.html",
+   "partNumber": "TEG-MGBSX",
+   "slug": "teg-mgbsx",
+   "warehouseId": "00",
+   "productSelector": [],
+   "defaultCategory": {
+    "id": "FiberNetwork",
+    "name": "SFP and SFP+ Modules",
+    "description": "<h2>SFP and SFP+ Modules for Fiber and Copper</h2>\n\n<p>SFP and SFP+ modules are essential networking components that provide flexible, high-speed connectivity for switches, routers, firewalls, servers, and other compatible equipment. Designed for both fiber and copper networking applications, these compact transceivers make it easy to build, expand, or upgrade network infrastructure while matching the speed, distance, and media type required for each deployment.</p>\n\n<p>At Aartech Canada, you&rsquo;ll find SFP and SFP+ modules for a wide range of business, enterprise, industrial, and professional networking applications. Whether you need Gigabit SFP modules for standard fiber links or 10 Gigabit SFP+ modules for higher-bandwidth connections, these transceivers help deliver reliable performance for everything from short-range server room connections to longer-distance backbone and uplink deployments.</p>\n"
+   },
+   "manufacturer": {
+    "title": "TRENDnet",
+    "url": "https://www.aartech.ca/trendnet",
+    "id": 115
+   },
+   "default_uom": "EACH",
+   "is_quote_only": false,
+   "customFields": [],
+   "unitsOfMeasure": [
+    {
+     "isDefault": true,
+     "isQuoteOnly": false,
+     "listPrice": 26.99,
+     "listPriceText": "$26.99 CAD",
+     "price": 26.99,
+     "code": "EACH",
+     "priceText": "$26.99 CAD",
+     "packSize": 1
+    }
+   ],
+   "isPriceVisible": true,
+   "salesDept": 0,
+   "stock": {
+    "display": {
+     "icon": "fas fa-exclamation",
+     "label": "badge badge-warning",
+     "message": "Normally ships in 5-7 days",
+     "isSpecialOrder": false,
+     "extendedInfo": null,
+     "extendedInfoLabel": null,
+     "available": 0,
+     "backorderMessage": "Normally ships in 5-7 days",
+     "tooltipDescription": "This product is on backorder"
+    },
+    "uomStock": {
+     "00": {
+      "EACH": {
+       "available": 0
+      }
+     }
+    },
+    "isBackordered": true,
+    "available": 0,
+    "reorderPoint": 0,
+    "warehouseLevels": [
+     {
+      "warehouseId": "00",
+      "warehouseDesc": "Main Warehouse",
+      "display": {
+       "icon": "fas fa-exclamation",
+       "label": "badge badge-warning",
+       "message": "Normally ships in 5-7 days",
+       "isSpecialOrder": false,
+       "extendedInfo": null,
+       "extendedInfoLabel": null,
+       "available": 0,
+       "backorderMessage": "Normally ships in 5-7 days",
+       "tooltipDescription": "This product is on backorder"
+      }
+     }
+    ],
+    "onHand": 0,
+    "currentOrderQty": 0,
+    "isPickupStock": false
+   },
+   "isPackSizeValidationEnabled": false,
+   "statusImages": [],
+   "productTypeId": "N",
+   "isPurchasable": false,
+   "statusNames": []
+  },
+  {
+   "shortDescription": "TRENDNet 4 x TEG-MGBSX",
+   "onSaleEndDate": [],
+   "promotions": [],
+   "quantityBreaks": [],
+   "price": {
+    "amount": 102.99,
+    "amountText": "$102.99 CAD",
+    "listPrice": 102.99,
+    "listPriceText": "$102.99 CAD"
+   },
+   "isAddToCartVisible": true,
+   "minimumOrderQty": 1,
+   "url": "https://www.aartech.ca/teg-mgbsx-4/trendnet-4-x-teg-mgbsx.html",
+   "partNumber": "TEG-MGBSX/4",
+   "slug": "teg-mgbsx-4",
+   "warehouseId": "00",
+   "productSelector": [],
+   "defaultCategory": null,
+   "manufacturer": {
+    "title": "TRENDnet",
+    "url": "https://www.aartech.ca/trendnet",
+    "id": 115
+   },
+   "default_uom": "EACH",
+   "is_quote_only": false,
+   "customFields": [],
+   "unitsOfMeasure": [
+    {
+     "isDefault": true,
+     "isQuoteOnly": false,
+     "listPrice": 102.99,
+     "listPriceText": "$102.99 CAD",
+     "price": 102.99,
+     "code": "EACH",
+     "priceText": "$102.99 CAD",
+     "packSize": 1
+    }
+   ],
+   "isPriceVisible": true,
+   "salesDept": 0,
+   "stock": {
+    "display": {
+     "icon": "fas fa-exclamation",
+     "label": "badge badge-warning",
+     "message": "Normally ships in 5-7 days",
+     "isSpecialOrder": false,
+     "extendedInfo": null,
+     "extendedInfoLabel": null,
+     "available": 0,
+     "backorderMessage": "Normally ships in 5-7 days",
+     "tooltipDescription": "This product is on backorder"
+    },
+    "uomStock": {
+     "00": {
+      "EACH": {
+       "available": 0
+      }
+     }
+    },
+    "isBackordered": true,
+    "available": 0,
+    "reorderPoint": 0,
+    "warehouseLevels": [
+     {
+      "warehouseId": "00",
+      "warehouseDesc": "Main Warehouse",
+      "display": {
+       "icon": "fas fa-exclamation",
+       "label": "badge badge-warning",
+       "message": "Normally ships in 5-7 days",
+       "isSpecialOrder": false,
+       "extendedInfo": null,
+       "extendedInfoLabel": null,
+       "available": 0,
+       "backorderMessage": "Normally ships in 5-7 days",
+       "tooltipDescription": "This product is on backorder"
+      }
+     }
+    ],
+    "onHand": 0,
+    "currentOrderQty": 0,
+    "isPickupStock": false
+   },
+   "isPackSizeValidationEnabled": false,
+   "statusImages": [],
+   "productTypeId": "N",
+   "isPurchasable": false,
+   "statusNames": []
+  },
+  {
+   "shortDescription": "TRENDnet 16 Port Gigabit GREENnet Rack Mount Switch",
+   "onSaleEndDate": [],
+   "promotions": [],
+   "quantityBreaks": [],
+   "price": {
+    "amount": 103.99,
+    "amountText": "$103.99 CAD",
+    "listPrice": 103.99,
+    "listPriceText": "$103.99 CAD"
+   },
+   "isAddToCartVisible": true,
+   "minimumOrderQty": 1,
+   "url": "https://www.aartech.ca/teg-s16g/trendnet-16-port-gigabit-greennet-switch-rack-mount.html",
+   "partNumber": "TEG-S16G",
+   "slug": "teg-s16g",
+   "warehouseId": "00",
+   "productSelector": [],
+   "defaultCategory": {
+    "id": "Gigabit-Switch",
+    "name": "Gigabit Switches",
+    "description": "A Gigabit Etherent Switch provides 10/100/1000 Mbps speeds for high performance home networks and business network installations.&nbsp;&nbsp; Gigabit Ethernet switches are available with and without PoE powered ports.&nbsp; These switches are typically unmanaged or featuring basic web management, also known as Smart Switches.&nbsp; Some newer switches feature cloud and app based management for convenience, quality of service and network flexibility.&nbsp;&nbsp;&nbsp; Shop at Aartech Canada with confidence with pre sales suport and free post sale technical suport."
+   },
+   "manufacturer": {
+    "title": "TRENDnet",
+    "url": "https://www.aartech.ca/trendnet",
+    "id": 115
+   },
+   "default_uom": "EACH",
+   "is_quote_only": false,
+   "customFields": [],
+   "unitsOfMeasure": [
+    {
+     "isDefault": true,
+     "isQuoteOnly": false,
+     "listPrice": 103.99,
+     "listPriceText": "$103.99 CAD",
+     "price": 103.99,
+     "code": "EACH",
+     "priceText": "$103.99 CAD",
+     "packSize": 1
+    }
+   ],
+   "isPriceVisible": true,
+   "salesDept": 0,
+   "stock": {
+    "display": {
+     "icon": "fas fa-check",
+     "label": "badge badge-success",
+     "message": "In Stock",
+     "isSpecialOrder": false,
+     "extendedInfo": null,
+     "extendedInfoLabel": null,
+     "available": 1,
+     "backorderMessage": "",
+     "tooltipDescription": "This product is available and in stock at our location"
+    },
+    "uomStock": {
+     "00": {
+      "EACH": {
+       "available": 1
+      }
+     }
+    },
+    "isBackordered": false,
+    "available": 1,
+    "reorderPoint": 0,
+    "warehouseLevels": [
+     {
+      "warehouseId": "00",
+      "warehouseDesc": "Main Warehouse",
+      "display": {
+       "icon": "fas fa-check",
+       "label": "badge badge-success",
+       "message": "In Stock",
+       "isSpecialOrder": false,
+       "extendedInfo": null,
+       "extendedInfoLabel": null,
+       "available": 1,
+       "backorderMessage": "",
+       "tooltipDescription": "This product is available and in stock at our location"
+      }
+     }
+    ],
+    "onHand": 1,
+    "currentOrderQty": 0,
+    "isPickupStock": false
+   },
+   "isPackSizeValidationEnabled": false,
+   "statusImages": [],
+   "productTypeId": "N",
+   "isPurchasable": true,
+   "statusNames": []
+  },
+  {
+   "shortDescription": "TRENDnet 16 Port Rack Mount Gigabit Switch",
+   "onSaleEndDate": [],
+   "promotions": [],
+   "quantityBreaks": [],
+   "price": {
+    "amount": 99.99,
+    "amountText": "$99.99 CAD",
+    "listPrice": 99.99,
+    "listPriceText": "$99.99 CAD"
+   },
+   "isAddToCartVisible": true,
+   "minimumOrderQty": 1,
+   "url": "https://www.aartech.ca/teg-s17/trendnet-16-port-gigabit-switch-rack-mount.html",
+   "partNumber": "TEG-S17",
+   "slug": "teg-s17",
+   "warehouseId": "00",
+   "productSelector": [],
+   "defaultCategory": {
+    "id": "Gigabit-Switch",
+    "name": "Gigabit Switches",
+    "description": "A Gigabit Etherent Switch provides 10/100/1000 Mbps speeds for high performance home networks and business network installations.&nbsp;&nbsp; Gigabit Ethernet switches are available with and without PoE powered ports.&nbsp; These switches are typically unmanaged or featuring basic web management, also known as Smart Switches.&nbsp; Some newer switches feature cloud and app based management for convenience, quality of service and network flexibility.&nbsp;&nbsp;&nbsp; Shop at Aartech Canada with confidence with pre sales suport and free post sale technical suport."
+   },
+   "manufacturer": {
+    "title": "TRENDnet",
+    "url": "https://www.aartech.ca/trendnet",
+    "id": 115
+   },
+   "default_uom": "EACH",
+   "is_quote_only": false,
+   "customFields": [],
+   "unitsOfMeasure": [
+    {
+     "isDefault": true,
+     "isQuoteOnly": false,
+     "listPrice": 99.99,
+     "listPriceText": "$99.99 CAD",
+     "price": 99.99,
+     "code": "EACH",
+     "priceText": "$99.99 CAD",
+     "packSize": 1
+    }
+   ],
+   "isPriceVisible": true,
+   "salesDept": 0,
+   "stock": {
+    "display": {
+     "icon": "fas fa-exclamation",
+     "label": "badge badge-warning",
+     "message": "Normally ships in 5-7 days",
+     "isSpecialOrder": false,
+     "extendedInfo": null,
+     "extendedInfoLabel": null,
+     "available": 0,
+     "backorderMessage": "Normally ships in 5-7 days",
+     "tooltipDescription": "This product is on backorder"
+    },
+    "uomStock": {
+     "00": {
+      "EACH": {
+       "available": 0
+      }
+     }
+    },
+    "isBackordered": true,
+    "available": 0,
+    "reorderPoint": 0,
+    "warehouseLevels": [
+     {
+      "warehouseId": "00",
+      "warehouseDesc": "Main Warehouse",
+      "display": {
+       "icon": "fas fa-exclamation",
+       "label": "badge badge-warning",
+       "message": "Normally ships in 5-7 days",
+       "isSpecialOrder": false,
+       "extendedInfo": null,
+       "extendedInfoLabel": null,
+       "available": 0,
+       "backorderMessage": "Normally ships in 5-7 days",
+       "tooltipDescription": "This product is on backorder"
+      }
+     }
+    ],
+    "onHand": 0,
+    "currentOrderQty": 0,
+    "isPickupStock": false
+   },
+   "isPackSizeValidationEnabled": false,
+   "statusImages": [],
+   "productTypeId": "N",
+   "isPurchasable": false,
+   "statusNames": []
+  },
+  {
+   "shortDescription": "TRENDnet 16 Port Gigabit Desktop Switch, Rack Brackets Included",
+   "onSaleEndDate": [],
+   "promotions": [],
+   "quantityBreaks": [],
+   "price": {
+    "amount": 92.99,
+    "amountText": "$92.99 CAD",
+    "listPrice": 92.99,
+    "listPriceText": "$92.99 CAD"
+   },
+   "isAddToCartVisible": true,
+   "minimumOrderQty": 1,
+   "url": "https://www.aartech.ca/teg-s17d/trendnet-16-port-gigabit-desktop-switch-rack-brackets-included.html",
+   "partNumber": "TEG-S17D",
+   "slug": "teg-s17d",
+   "warehouseId": "00",
+   "productSelector": [],
+   "defaultCategory": {
+    "id": "Gigabit-Switch",
+    "name": "Gigabit Switches",
+    "description": "A Gigabit Etherent Switch provides 10/100/1000 Mbps speeds for high performance home networks and business network installations.&nbsp;&nbsp; Gigabit Ethernet switches are available with and without PoE powered ports.&nbsp; These switches are typically unmanaged or featuring basic web management, also known as Smart Switches.&nbsp; Some newer switches feature cloud and app based management for convenience, quality of service and network flexibility.&nbsp;&nbsp;&nbsp; Shop at Aartech Canada with confidence with pre sales suport and free post sale technical suport."
+   },
+   "manufacturer": {
+    "title": "TRENDnet",
+    "url": "https://www.aartech.ca/trendnet",
+    "id": 115
+   },
+   "default_uom": "EACH",
+   "is_quote_only": false,
+   "customFields": [],
+   "unitsOfMeasure": [
+    {
+     "isDefault": true,
+     "isQuoteOnly": false,
+     "listPrice": 92.99,
+     "listPriceText": "$92.99 CAD",
+     "price": 92.99,
+     "code": "EACH",
+     "priceText": "$92.99 CAD",
+     "packSize": 1
+    }
+   ],
+   "isPriceVisible": true,
+   "salesDept": 0,
+   "stock": {
+    "display": {
+     "icon": "fas fa-check",
+     "label": "badge badge-success",
+     "message": "In Stock",
+     "isSpecialOrder": false,
+     "extendedInfo": null,
+     "extendedInfoLabel": null,
+     "available": 4,
+     "backorderMessage": "",
+     "tooltipDescription": "This product is available and in stock at our location"
+    },
+    "uomStock": {
+     "00": {
+      "EACH": {
+       "available": 4
+      }
+     }
+    },
+    "isBackordered": false,
+    "available": 4,
+    "reorderPoint": 2,
+    "warehouseLevels": [
+     {
+      "warehouseId": "00",
+      "warehouseDesc": "Main Warehouse",
+      "display": {
+       "icon": "fas fa-check",
+       "label": "badge badge-success",
+       "message": "In Stock",
+       "isSpecialOrder": false,
+       "extendedInfo": null,
+       "extendedInfoLabel": null,
+       "available": 4,
+       "backorderMessage": "",
+       "tooltipDescription": "This product is available and in stock at our location"
+      }
+     }
+    ],
+    "onHand": 4,
+    "currentOrderQty": 0,
+    "isPickupStock": false
+   },
+   "isPackSizeValidationEnabled": false,
+   "statusImages": [],
+   "productTypeId": "N",
+   "isPurchasable": true,
+   "statusNames": []
+  },
+  {
+   "shortDescription": "TRENDnet 24 Port Gigabit Desktop GREENnet Switch",
+   "onSaleEndDate": [],
+   "promotions": [],
+   "quantityBreaks": [],
+   "price": {
+    "amount": 106.99,
+    "amountText": "$106.99 CAD",
+    "listPrice": 106.99,
+    "listPriceText": "$106.99 CAD"
+   },
+   "isAddToCartVisible": true,
+   "minimumOrderQty": 1,
+   "url": "https://www.aartech.ca/teg-s24dg/trendnet-24-port-gigabit-greennet-switch-metal-desktop-w-internal-power.html",
+   "partNumber": "TEG-S24DG",
+   "slug": "teg-s24dg",
+   "warehouseId": "00",
+   "productSelector": [],
+   "defaultCategory": {
+    "id": "Gigabit-Switch",
+    "name": "Gigabit Switches",
+    "description": "A Gigabit Etherent Switch provides 10/100/1000 Mbps speeds for high performance home networks and business network installations.&nbsp;&nbsp; Gigabit Ethernet switches are available with and without PoE powered ports.&nbsp; These switches are typically unmanaged or featuring basic web management, also known as Smart Switches.&nbsp; Some newer switches feature cloud and app based management for convenience, quality of service and network flexibility.&nbsp;&nbsp;&nbsp; Shop at Aartech Canada with confidence with pre sales suport and free post sale technical suport."
+   },
+   "manufacturer": {
+    "title": "TRENDnet",
+    "url": "https://www.aartech.ca/trendnet",
+    "id": 115
+   },
+   "default_uom": "EACH",
+   "is_quote_only": false,
+   "customFields": [],
+   "unitsOfMeasure": [
+    {
+     "isDefault": true,
+     "isQuoteOnly": false,
+     "listPrice": 106.99,
+     "listPriceText": "$106.99 CAD",
+     "price": 106.99,
+     "code": "EACH",
+     "priceText": "$106.99 CAD",
+     "packSize": 1
+    }
+   ],
+   "isPriceVisible": true,
+   "salesDept": 0,
+   "stock": {
+    "display": {
+     "icon": "fas fa-check",
+     "label": "badge badge-success",
+     "message": "In Stock",
+     "isSpecialOrder": false,
+     "extendedInfo": null,
+     "extendedInfoLabel": null,
+     "available": 1,
+     "backorderMessage": "",
+     "tooltipDescription": "This product is available and in stock at our location"
+    },
+    "uomStock": {
+     "00": {
+      "EACH": {
+       "available": 1
+      }
+     }
+    },
+    "isBackordered": false,
+    "available": 1,
+    "reorderPoint": 1,
+    "warehouseLevels": [
+     {
+      "warehouseId": "00",
+      "warehouseDesc": "Main Warehouse",
+      "display": {
+       "icon": "fas fa-check",
+       "label": "badge badge-success",
+       "message": "In Stock",
+       "isSpecialOrder": false,
+       "extendedInfo": null,
+       "extendedInfoLabel": null,
+       "available": 1,
+       "backorderMessage": "",
+       "tooltipDescription": "This product is available and in stock at our location"
+      }
+     }
+    ],
+    "onHand": 1,
+    "currentOrderQty": 0,
+    "isPickupStock": false
+   },
+   "isPackSizeValidationEnabled": false,
+   "statusImages": [],
+   "productTypeId": "N",
+   "isPurchasable": true,
+   "statusNames": []
+  },
+  {
+   "shortDescription": "TRENDnet 24 Port Gigabit GREENnet Rack Mount Switch",
+   "onSaleEndDate": [],
+   "promotions": [],
+   "quantityBreaks": [],
+   "price": {
+    "amount": 135.99,
+    "amountText": "$135.99 CAD",
+    "listPrice": 135.99,
+    "listPriceText": "$135.99 CAD"
+   },
+   "isAddToCartVisible": true,
+   "minimumOrderQty": 1,
+   "url": "https://www.aartech.ca/teg-s24g/trendnet-24-port-gigabit-greennet-switch-rack-mount.html",
+   "partNumber": "TEG-S24G",
+   "slug": "teg-s24g",
+   "warehouseId": "00",
+   "productSelector": [],
+   "defaultCategory": {
+    "id": "Gigabit-Switch",
+    "name": "Gigabit Switches",
+    "description": "A Gigabit Etherent Switch provides 10/100/1000 Mbps speeds for high performance home networks and business network installations.&nbsp;&nbsp; Gigabit Ethernet switches are available with and without PoE powered ports.&nbsp; These switches are typically unmanaged or featuring basic web management, also known as Smart Switches.&nbsp; Some newer switches feature cloud and app based management for convenience, quality of service and network flexibility.&nbsp;&nbsp;&nbsp; Shop at Aartech Canada with confidence with pre sales suport and free post sale technical suport."
+   },
+   "manufacturer": {
+    "title": "TRENDnet",
+    "url": "https://www.aartech.ca/trendnet",
+    "id": 115
+   },
+   "default_uom": "EACH",
+   "is_quote_only": false,
+   "customFields": [],
+   "unitsOfMeasure": [
+    {
+     "isDefault": true,
+     "isQuoteOnly": false,
+     "listPrice": 135.99,
+     "listPriceText": "$135.99 CAD",
+     "price": 135.99,
+     "code": "EACH",
+     "priceText": "$135.99 CAD",
+     "packSize": 1
+    }
+   ],
+   "isPriceVisible": true,
+   "salesDept": 0,
+   "stock": {
+    "display": {
+     "icon": "fas fa-check",
+     "label": "badge badge-success",
+     "message": "In Stock",
+     "isSpecialOrder": false,
+     "extendedInfo": null,
+     "extendedInfoLabel": null,
+     "available": 2,
+     "backorderMessage": "",
+     "tooltipDescription": "This product is available and in stock at our location"
+    },
+    "uomStock": {
+     "00": {
+      "EACH": {
+       "available": 2
+      }
+     }
+    },
+    "isBackordered": false,
+    "available": 2,
+    "reorderPoint": 0,
+    "warehouseLevels": [
+     {
+      "warehouseId": "00",
+      "warehouseDesc": "Main Warehouse",
+      "display": {
+       "icon": "fas fa-check",
+       "label": "badge badge-success",
+       "message": "In Stock",
+       "isSpecialOrder": false,
+       "extendedInfo": null,
+       "extendedInfoLabel": null,
+       "available": 2,
+       "backorderMessage": "",
+       "tooltipDescription": "This product is available and in stock at our location"
+      }
+     }
+    ],
+    "onHand": 2,
+    "currentOrderQty": 0,
+    "isPickupStock": false
+   },
+   "isPackSizeValidationEnabled": false,
+   "statusImages": [],
+   "productTypeId": "N",
+   "isPurchasable": true,
+   "statusNames": []
+  }
+ ],
+ "totalHits": 3470,
+ "totalTime": 8,
+ "hasAggregations": true,
+ "resultDetails": {
+  "title": "Search Results"
+ }
+}

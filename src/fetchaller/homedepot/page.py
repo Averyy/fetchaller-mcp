@@ -126,7 +126,18 @@ async def _ca(target: CaTarget, url: str, timeout: float) -> str | None:
             destination = with_param(destination, "page", target.page)
         if target.sort:
             destination = with_param(destination, "sort", target.sort)
-        final_url, state = await ca.fetch_page_state(destination, timeout=timeout)
+        try:
+            final_url, state = await ca.fetch_page_state(destination, timeout=timeout)
+        except ca.CaReadError as exc:
+            # The search has already answered with results, so a target that
+            # cannot be read is not the end of the read: "drill" page 2 went to
+            # a Drills page that answered {"message":"OK"} with no page data
+            # (2026-12-10), and the search's own 40 products were thrown away.
+            note = (
+                f"homedepot.ca would send this search to {destination}, but that page could not be "
+                f"read ({exc}); showing the search results instead."
+            )
+            return render.render_ca_listing(data, url, title=title, is_search=True, note=note)
         found = ca.state_listing(state)
         if found is not None:
             plp, aem = found

@@ -1,0 +1,127 @@
+{
+  "ui": {
+    "pdpModal": {
+      "pdpError": false
+    }
+  },
+  "product": {
+    "sku": "00057700215425",
+    "name": "Maynards - Wine Gums",
+    "brand": "Maynards",
+    "ingredients": "GLUCOSE SYRUP, SUGAR, MODIFIED CORN STARCH, GELATIN, ACETIC ACID, CARNAUBA WAX, MINERAL OIL, NATURAL AND ARTIFICIAL FLAVOURS, COLOUR (WITH TARTRAZINE). CONTAINS NO WINE.",
+    "servingSize": {
+      "size": null,
+      "type": null,
+      "description": "Per 9 piec"
+    },
+    "numberOfServings": 0,
+    "unitOfSize": {
+      "abbreviation": "kg",
+      "label": "Kilogram",
+      "size": 1,
+      "type": "kilogram"
+    },
+    "nutritionProfiles": {
+      "nutrition": {
+        "vitamin C": {
+          "percentDailyValue": 0,
+          "size": null,
+          "traceAmount": false,
+          "unit": null,
+          "abbreviation": null
+        },
+        "saturated": {
+          "percentDailyValue": 0,
+          "size": 0,
+          "traceAmount": false,
+          "unit": "gram",
+          "abbreviation": "g"
+        },
+        "dietary fibre": {
+          "percentDailyValue": 0,
+          "size": 0,
+          "traceAmount": false,
+          "unit": "gram",
+          "abbreviation": "g"
+        },
+        "total Carbohydrate": {
+          "percentDailyValue": null,
+          "size": 32,
+          "traceAmount": false,
+          "unit": "gram",
+          "abbreviation": "g"
+        },
+        "sodium": {
+          "percentDailyValue": 1,
+          "size": 15,
+          "traceAmount": false,
+          "unit": "milligram",
+          "abbreviation": "mg"
+        },
+        "sugars": {
+          "percentDailyValue": null,
+          "size": 19,
+          "traceAmount": false,
+          "unit": "gram",
+          "abbreviation": "g"
+        },
+        "trans": {
+          "percentDailyValue": null,
+          "size": 0,
+          "traceAmount": false,
+          "unit": "gram",
+          "abbreviation": "g"
+        },
+        "vitamin A": {
+          "percentDailyValue": 0,
+          "size": null,
+          "traceAmount": false,
+          "unit": null,
+          "abbreviation": null
+        },
+        "calories": {
+          "percentDailyValue": null,
+          "size": 140,
+          "traceAmount": false,
+          "unit": "calorie",
+          "abbreviation": "cal"
+        },
+        "protein": {
+          "percentDailyValue": null,
+          "size": 3,
+          "traceAmount": false,
+          "unit": "gram",
+          "abbreviation": "g"
+        },
+        "iron": {
+          "percentDailyValue": 0,
+          "size": null,
+          "traceAmount": false,
+          "unit": null,
+          "abbreviation": null
+        },
+        "total Fat": {
+          "percentDailyValue": 0,
+          "size": 0,
+          "traceAmount": false,
+          "unit": "gram",
+          "abbreviation": "g"
+        },
+        "cholesterol": {
+          "percentDailyValue": null,
+          "size": 0,
+          "traceAmount": false,
+          "unit": "milligram",
+          "abbreviation": "mg"
+        },
+        "calcium": {
+          "percentDailyValue": 0,
+          "size": null,
+          "traceAmount": false,
+          "unit": null,
+          "abbreviation": null
+        }
+      }
+    }
+  }
+}

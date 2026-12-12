@@ -38,10 +38,10 @@ class TestCraigslistLocations:
         assert resolve_hostname("san francisco") == "sfbay.craigslist.org"
 
     def test_alias_mapping(self):
-        # St. Catharines maps to Hamilton CL area
-        assert resolve_hostname("st catharines") == "hamilton.craigslist.org"
-        assert resolve_hostname("niagara") == "hamilton.craigslist.org"
-        assert resolve_hostname("niagara falls") == "hamilton.craigslist.org"
+        # A city with no Craigslist site of its own maps to its nearest area
+        assert resolve_hostname("gatineau") == "ottawa.craigslist.org"
+        assert resolve_hostname("mississauga") == "toronto.craigslist.org"
+        assert resolve_hostname("brampton") == "toronto.craigslist.org"
         # SF aliases
         assert resolve_hostname("SF") == "sfbay.craigslist.org"
         assert resolve_hostname("bay area") == "sfbay.craigslist.org"
@@ -52,7 +52,7 @@ class TestCraigslistLocations:
 
     def test_normalization(self):
         # Dots, hyphens, case
-        assert resolve_hostname("St. Catharines") == "hamilton.craigslist.org"
+        assert resolve_hostname("Sault Ste. Marie") == "soo.craigslist.org"
         assert resolve_hostname("TORONTO") == "toronto.craigslist.org"
         assert resolve_hostname("  vancouver  ") == "vancouver.craigslist.org"
 
@@ -67,7 +67,7 @@ class TestCraigslistLocations:
     def test_is_canadian(self):
         assert is_canadian_location("toronto") is True
         assert is_canadian_location("vancouver") is True
-        assert is_canadian_location("st catharines") is True
+        assert is_canadian_location("ottawa") is True
         assert is_canadian_location("chicago") is False
         assert is_canadian_location("los angeles") is False
         assert is_canadian_location("seattle") is False
@@ -138,7 +138,7 @@ class TestKijijiLocationCrossCheck:
         assert resolve_location("toronto") is not None
         assert resolve_location("vancouver") is not None
         assert resolve_location("montreal") is not None
-        assert resolve_location("st catharines") is not None
+        assert resolve_location("ottawa") is not None
 
     def test_us_city_returns_none(self):
         # Kijiji is Canada-only — US cities should not resolve
@@ -156,6 +156,7 @@ class TestSearchMarketplace:
     async def test_deadline_does_not_wait_for_noncooperative_child(
         self,
         monkeypatch,
+        virtual_clock,
     ):
         release = asyncio.Event()
 

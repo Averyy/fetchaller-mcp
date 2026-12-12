@@ -1,0 +1,11 @@
+{
+ "status": 302,
+ "headers": {
+  "content-type": "text/html",
+  "content-length": "142",
+  "location": "https://docs.python.org/3/library/asyncio.html",
+  "date": "Thu, 10 Dec 2026 21:38:31 GMT",
+  "cache-control": "private, no-store"
+ },
+ "body": "<html>\n<head><title>302 Found</title></head>\n<body>\n<center><h1>302 Found</h1></center>\n<hr><center>openresty</center>\n</body>\n</html>\n"
+}

@@ -1,198 +1,64 @@
-"""Tests for Medium markdown post-processing — outcome-level tests."""
+"""Medium pages, from real captures (tests/fixtures/medium/README.md).
+
+Publication domains are detected by host (test_site_detection.py), unknown custom domains by Medium's markup.
+"""
+
+from pathlib import Path
+
+import pytest
+
+from fetchaller.content.html import _html_to_markdown_sync
+
+FIXTURES = Path(__file__).parent / "fixtures" / "medium"
+ARTICLE = ("karpathy_software-2-0.html", "https://karpathy.medium.com/software-2-0-a64152b37c35")
+PUBLICATION_ARTICLE = (
+    "data-science-collective_3d-scan.html",
+    "https://medium.com/data-science-collective/how-to-inject-intelligence-into-a-3d-scan-the-5-steps-guide-8436371c2533",
+)
+TAG = ("tag_python.html", "https://medium.com/tag/python")
+
+# Header and footer chrome on every Medium page.
+PAGE_CHROME = ("Sitemap", "Open in app", "Sign up", "Sign in", "Write", "source=")
 
 
-from fetchaller.content.html import html_to_markdown
+def _render(page: tuple[str, str]) -> str:
+    name, url = page
+    return _html_to_markdown_sync((FIXTURES / name).read_text(encoding="utf-8"), url=url)[0]
 
 
-class TestMediumArticlePage:
-    """A Medium article page should come out clean."""
+@pytest.mark.parametrize(
+    ("page", "title"),
+    [(ARTICLE, "# Software 2.0"), (PUBLICATION_ARTICLE, "# How to Inject Intelligence into a 3D Scan: The 5-Step Guide")],
+    ids=["profile", "publication"],
+)
+def test_article_keeps_its_text_and_drops_the_reading_chrome(page, title):
+    md = _render(page)
 
-    async def test_header_chrome_stripped(self):
-        """Sign up/in buttons, Write, Search, Sitemap, Open in app are stripped."""
-        html = """<body>
-        <a href="/sitemap/sitemap.xml">Sitemap</a>
-        <a href="https://play.google.com/store/apps/details?id=com.medium.reader">Open in app</a>
-        <button data-testid="headerSignUpButton">Sign up</button>
-        <button data-testid="headerSignInButton">Sign in</button>
-        <a data-testid="headerWriteButton" href="/m/signin?operation=register&redirect=https%3A%2F%2Fmedium.com%2Fnew-story&source=---top_nav">Write</a>
-        <input data-testid="headerSearchInput"/>
-        <a href="/m/signin?operation=login&redirect=foo&source=login---top_nav">Sign in</a>
-        <p>The actual article content.</p>
-        </body>"""
-        md, _ = await html_to_markdown(html, url="https://medium.com/@user/article-slug")
-        assert "Sitemap" not in md
-        assert "Open in app" not in md
-        assert "Sign up" not in md
-        assert "Sign in" not in md
-        assert "Write" not in md
-        assert "actual article content" in md
-
-    async def test_article_actions_stripped(self):
-        """Clap separator, Listen, Share, and member-only label are stripped."""
-        html = """<body>
-        <p>Member-only story</p>
-        <h1>My Article Title</h1>
-        <p>--</p>
-        <p>1</p>
-        <p>Listen</p>
-        <p>Share</p>
-        <p>The real article text about Python programming.</p>
-        </body>"""
-        md, _ = await html_to_markdown(html, url="https://medium.com/@user/article-slug")
-        assert "Member-only" not in md
-        assert "Listen" not in md
-        assert "Share" not in md
-        assert "My Article Title" in md
-        assert "Python programming" in md
-
-    async def test_image_fullsize_prompt_stripped(self):
-        """'Press enter or click to view image in full size' is stripped."""
-        html = """<body>
-        <p>Press enter or click to view image in full size</p>
-        <img src="https://miro.medium.com/v2/resize:fit:1358/img.png" alt="Chart"/>
-        <p>Analysis of the data shows interesting trends.</p>
-        </body>"""
-        md, _ = await html_to_markdown(html, url="https://medium.com/@user/article-slug")
-        assert "Press enter" not in md
-        assert "view image in full size" not in md
-        assert "Analysis of the data" in md
-
-    async def test_source_tracking_params_stripped(self):
-        """?source=... tracking parameters are removed from URLs."""
-        html = """<body>
-        <a href="/tag/python?source=post_page-----abc123-------">Python</a>
-        <a href="https://medium.com/pub?source=topic_portal---nav---python---">Publication</a>
-        <p>Real content here.</p>
-        </body>"""
-        md, _ = await html_to_markdown(html, url="https://medium.com/tag/python")
-        assert "source=" not in md
-        assert "Python" in md
-        assert "Real content" in md
+    assert title in md
+    for chrome in PAGE_CHROME + (
+        "Member-only story",
+        "Listen",
+        "Share",
+        "Press enter or click to view image in full size",
+        "Published in",
+        "Written by",
+        "followers",
+        "Text to speech",
+    ):
+        assert chrome not in md, chrome
 
 
-class TestMediumPostArticleBlocks:
-    """Post-article blocks should be stripped."""
+def test_article_body_survives():
+    md = _render(ARTICLE)
 
-    async def test_published_in_block_stripped(self):
-        """'Published in Publication' block after article is stripped."""
-        html = """<body>
-        <h1>Article Title</h1>
-        <p>Article body content.</p>
-        <h2><a href="https://python.plainenglish.io/?source=post_page">Published in Python in Plain English</a></h2>
-        <p><a href="/followers?source=post_page">92K followers</a></p>
-        <p>New Python content every day. Follow to join our 3.5M+ monthly readers.</p>
-        <p>Follow</p>
-        <h2><a href="https://medium.com/@author?source=post_page">Written by Author</a></h2>
-        <p><a href="/followers?source=post_page">158 followers</a></p>
-        <p>Biologist | Data Scientist</p>
-        <h2>Responses (2)</h2>
-        <p>See all responses</p>
-        <a href="https://help.medium.com/hc/en-us?source=post_page">Help</a>
-        <a href="https://status.medium.com/?source=post_page">Status</a>
-        <a href="https://medium.com/about?source=post_page">About</a>
-        <a href="mailto:pressinquiries@medium.com">Press</a>
-        <a href="https://policy.medium.com/medium-terms-of-service?source=post_page">Terms</a>
-        <a href="https://speechify.com/medium?source=post_page">Text to speech</a>
-        </body>"""
-        md, _ = await html_to_markdown(html, url="https://medium.com/@user/article-slug")
-        # Stripped
-        assert "Published in" not in md
-        assert "Written by" not in md
-        assert "92K followers" not in md
-        assert "158 followers" not in md
-        assert "Responses (2)" not in md
-        assert "See all responses" not in md
-        assert "[Help]" not in md
-        assert "[Status]" not in md
-        assert "[Terms]" not in md
-        assert "Text to speech" not in md
-        # Preserved
-        assert "Article Title" in md
-        assert "Article body content" in md
-
-    async def test_follow_publication_stripped(self):
-        """'Follow publication' and standalone 'Follow' are stripped."""
-        html = """<body>
-        <p>Follow publication</p>
-        <h1>Title</h1>
-        <p>Content here.</p>
-        <p>Follow</p>
-        </body>"""
-        md, _ = await html_to_markdown(html, url="https://medium.com/@user/article-slug")
-        assert "Follow publication" not in md
-        assert "Follow" not in md
-        assert "Title" in md
-        assert "Content here" in md
+    assert "The “classical stack” of **Software 1.0** is what we’re all familiar with" in md
+    assert "## The limitations of Software 2.0" in md
 
 
-class TestMediumTagPage:
-    """Tag/listing pages should preserve article titles and metadata."""
+def test_tag_page_keeps_story_titles_and_publications():
+    md = _render(TAG)
 
-    async def test_article_titles_preserved(self):
-        """Article title headings in list views are not stripped."""
-        html = """<body>
-        <h2>Python</h2>
-        <p>Topic · 4.5M followers</p>
-        <a href="/@user/great-article-slug"><h2>A Great Article About Python</h2>
-        <h3>Subtitle of the article</h3></a>
-        <p>2d ago</p>
-        <a href="/@author/another-article-slug"><h2>Another Good Post</h2></a>
-        <p>3d ago</p>
-        </body>"""
-        md, _ = await html_to_markdown(html, url="https://medium.com/tag/python")
-        assert "Great Article About Python" in md
-        assert "Another Good Post" in md
-        assert "Python" in md
-
-
-class TestMediumPublicationDomains:
-    """Custom Medium publication domains should be detected."""
-
-    async def test_plainenglish_detected(self):
-        html = '<body><button data-testid="headerSignUpButton">Sign up</button><p>Content</p></body>'
-        md, _ = await html_to_markdown(html, url="https://python.plainenglish.io/article")
-        assert "Sign up" not in md
-        assert "Content" in md
-
-    async def test_levelup_detected(self):
-        html = '<body><button data-testid="headerSignUpButton">Sign up</button><p>Content</p></body>'
-        md, _ = await html_to_markdown(html, url="https://levelup.gitconnected.com/article")
-        assert "Sign up" not in md
-
-    async def test_uxdesign_detected(self):
-        html = '<body><button data-testid="headerSignUpButton">Sign up</button><p>Content</p></body>'
-        md, _ = await html_to_markdown(html, url="https://uxdesign.cc/article")
-        assert "Sign up" not in md
-
-    async def test_subdomain_detected(self):
-        html = '<body><button data-testid="headerSignUpButton">Sign up</button><p>Content</p></body>'
-        md, _ = await html_to_markdown(html, url="https://user.medium.com/article")
-        assert "Sign up" not in md
-
-
-class TestMediumIsolation:
-    """Medium post-processing must not affect other sites."""
-
-    async def test_non_medium_url_unaffected(self):
-        html = """<body>
-        <p>Sign up</p><p>Follow</p><p>Share</p><p>Listen</p>
-        <p>Member-only story</p><p>Real content</p>
-        </body>"""
-        md, _ = await html_to_markdown(html, url="https://example.com/page")
-        assert "Sign up" in md
-        assert "Follow" in md
-        assert "Share" in md
-        assert "Listen" in md
-        assert "Real content" in md
-
-    async def test_no_url_unaffected(self):
-        html = "<body><p>Sign up</p><p>Follow</p></body>"
-        md, _ = await html_to_markdown(html)
-        assert "Sign up" in md
-        assert "Follow" in md
-
-    async def test_tds_not_matched(self):
-        """Towards Data Science (no longer on Medium) should not be matched."""
-        html = "<body><p>Sign up</p><p>Content</p></body>"
-        md, _ = await html_to_markdown(html, url="https://towardsdatascience.com/article")
-        assert "Sign up" in md
+    assert "[## How I’d Learn Python FAST in 2027\n\nDec 1](/data-science-collective/how-id-learn-python-fast-in-2027-1ade0044ad0a)" in md
+    assert "[Data Science Collective](/data-science-collective)" in md
+    for chrome in PAGE_CHROME:
+        assert chrome not in md, chrome

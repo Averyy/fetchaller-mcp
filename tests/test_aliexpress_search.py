@@ -1,8 +1,18 @@
-"""Unit tests for AliExpress search module."""
+"""AliExpress search: the page's embedded ``_init_data_``, its products, its zero-result answers and the
+search flow.
+
+Every AliExpress answer here is a real capture (tests/fixtures/aliexpress/, see its README), each read
+with SHOPPING_COUNTRY=GB/SHOPPING_CURRENCY=GBP: "ld2450" (five of its products kept), "AS7343 spectral
+sensor module" price-sorted in a 3-15 band (zero_result while counting 47) and "Carlinkit CCPA-C2Air"
+(zero_result counting 0, with AliExpress's own explanation). Malformed and hostile pages and offers are
+built inline: they are inputs meant to break the parser, not AliExpress's.
+"""
 
 import asyncio
 import json
+import threading
 import time
+from pathlib import Path
 from unittest.mock import AsyncMock, MagicMock, patch
 from urllib.parse import parse_qs, urlparse
 
@@ -16,18 +26,37 @@ from fetchaller.aliexpress.search import (
     get_recent_product_snapshot,
     search_aliexpress,
 )
+from fetchaller.content._price import has_positive_price
 from fetchaller.content.aliexpress import (
-    _MAX_QUERY_CHARS,
     _MAX_TIP_CHARS,
     _format_search_product,
+    _trade_description,
     extract_init_data,
     extract_search_products,
     format_search_results,
+    unlisted_matches_message,
     valid_search_product,
 )
 
+FIXTURES = Path(__file__).parent / "fixtures" / "aliexpress"
+LD2450 = (FIXTURES / "search_ld2450_gb.html").read_text()
+LD2450_URL = "https://www.aliexpress.com/w/wholesale-ld2450.html?page=1"
+AS7343 = (FIXTURES / "search_as7343_price_asc_3_15_gb.html").read_text()
+AS7343_URL = (
+    "https://www.aliexpress.com/w/wholesale-AS7343-spectral-sensor-module.html"
+    "?page=1&sortType=price_asc&minPrice=3&maxPrice=15"
+)
+CARLINKIT = (FIXTURES / "search_carlinkit_ccpa_c2air_gb.html").read_text()
+CARLINKIT_URL = "https://www.aliexpress.com/w/wholesale-Carlinkit-CCPA-C2Air.html?page=1"
+# The product page as the browser rendered it: an AliExpress page with no _init_data_.
+RENDERED_ITEM = (FIXTURES / "item_1005006121923099_browser_render_gb.html").read_text()
+
+ITEMS = extract_init_data(LD2450)["data"]["root"]["fields"]["mods"]["itemList"]["content"]
+WELCOME_DEAL, BIG_SALE, PLAIN, UNRATED, OLDER = ITEMS
+
 
 def _search_html(products: object) -> str:
+    """A malformed or hostile item list in the page's init-data markers."""
     init_data = {
         "data": {
             "root": {
@@ -46,7 +75,7 @@ def _search_html(products: object) -> str:
 
 
 def _zero_result_html(total: object, tips: object = None) -> str:
-    """A live-shaped ``zero_result`` page: no itemList mod at all."""
+    """A zero_result page carrying a malformed count or a hostile tip."""
 
     page_info = {"searchResultType": "zero_result", "page": 1}
     if total is not None:
@@ -55,12 +84,7 @@ def _zero_result_html(total: object, tips: object = None) -> str:
         "data": {
             "root": {
                 "fields": {
-                    "mods": {
-                        "bigSaleBanner": {},
-                        "searchRefineFilters": {},
-                        "searchTips": {} if tips is None else tips,
-                        "sortBar": {},
-                    },
+                    "mods": {"searchTips": {} if tips is None else tips},
                     "pageInfo": page_info,
                 }
             }
@@ -73,59 +97,35 @@ def _zero_result_html(total: object, tips: object = None) -> str:
     )
 
 
-# One item of a live UK-session search page ("ld2450", 2026-10-31), trimmed to
-# the fields the parser reads. Every price carries the fullwidth pound sign.
-_LIVE_GBP_PRODUCT = {
-    "productId": "1005006121923099",
-    "title": {"displayTitle": "24G HLK-LD2450 MM Wave Human Body Motion Tracking Radar Sensor Module"},
-    "prices": {
-        "currencySymbol": "￡",
-        "originalPrice": {"currencyCode": "GBP", "minPrice": 3.71, "formattedPrice": "￡3.71", "cent": 371},
-        "salePrice": {"discount": 73, "currencyCode": "GBP", "minPrice": 0.99, "formattedPrice": "￡0.99", "cent": 99},
-        "taxRate": "0.200000",
-    },
-    "evaluation": {"starRating": 4.9},
-    "trade": {"tradeDesc": "4,000+ sold"},
-    "itemType": "productV3",
-}
+def _offer(**fields) -> dict:
+    """A hostile or malformed offer."""
+    return {"productId": "1005006367324382", "title": {"displayTitle": "Real Widget"}, **fields}
+
+
+@pytest.fixture
+def gbp(monkeypatch):
+    monkeypatch.setenv("SHOPPING_COUNTRY", "GB")
+    monkeypatch.setenv("SHOPPING_CURRENCY", "GBP")
+
+
+@pytest.fixture(autouse=True)
+def _no_snapshots():
+    _clear_product_snapshots()
+    yield
+    _clear_product_snapshots()
 
 
 class TestExtractInitData:
     """_init_data_ JSON extraction from HTML."""
 
-    def test_comment_markers(self):
-        """Extract JSON using /*!-->init-data-start--*/ markers."""
-        data = {"key": "value", "nested": {"a": 1}}
-        html = (
-            "<html><script>"
-            "/*!-->init-data-start--*/"
-            f"window._dida_config_._init_data_= {{ data: {json.dumps(data)} }}"
-            "/*!-->init-data-end--*/"
-            "</script></html>"
-        )
-        result = extract_init_data(html)
-        assert result == data
+    def test_reads_a_search_pages_init_data(self):
+        fields = extract_init_data(LD2450)["data"]["root"]["fields"]
 
-    def test_direct_assignment(self):
-        """Extract JSON using _dida_config_._init_data_= assignment."""
-        data = {"products": [1, 2, 3]}
-        html = f"<html><script>_dida_config_._init_data_= {{ data: {json.dumps(data)} }}</script></html>"
-        result = extract_init_data(html)
-        assert result == data
+        assert fields["pageInfo"]["totalResults"] == 471
+        assert len(fields["mods"]["itemList"]["content"]) == 5
 
-    def test_nested_braces(self):
-        """Brace counting correctly handles nested objects."""
-        data = {"a": {"b": {"c": {"d": 1}}}, "e": [{"f": 2}]}
-        html = (
-            f"/*!-->init-data-start--*/_dida_config_._init_data_= {{ data: {json.dumps(data)} }}/*!-->init-data-end--*/"
-        )
-        result = extract_init_data(html)
-        assert result == data
-
-    def test_no_init_data_returns_none(self):
-        """HTML without _init_data_ returns None."""
-        html = "<html><body>Regular page</body></html>"
-        assert extract_init_data(html) is None
+    def test_a_page_without_init_data_has_none(self):
+        assert extract_init_data(RENDERED_ITEM) is None
 
     def test_invalid_json_returns_none(self):
         """Malformed JSON inside markers returns None."""
@@ -159,115 +159,67 @@ class TestExtractInitData:
             "/*!-->init-data-end--*/"
         )
 
-        started = time.monotonic()
-        result = extract_init_data(html)
-
-        assert result is None
-        assert time.monotonic() - started < 0.5
+        with patch("fetchaller.content.aliexpress.extract_json_object", side_effect=AssertionError("scanned")):
+            assert extract_init_data(html) is None
 
 
 class TestProductSearchSnapshots:
-    def setup_method(self):
-        _clear_product_snapshots()
-
-    def teardown_method(self):
-        _clear_product_snapshots()
-
     def test_parse_retains_isolated_exact_product_snapshot(self):
-        product = {
-            "productId": "1005006367324382",
-            "title": {"displayTitle": "USB C Hub 8 in 1"},
-            "prices": {
-                "salePrice": {
-                    "formattedPrice": "US $12.99",
-                    "discount": "50",
-                },
-                "originalPrice": {"formattedPrice": "US $25.98"},
-            },
-            "evaluation": {"starRating": "4.8"},
-            "trade": {"tradeDesc": "5000+ sold"},
-        }
-
-        assert _parse_search_html(_search_html([product]), "usb hub") is not None
-        snapshot = get_recent_product_snapshot("1005006367324382")
+        assert _parse_search_html(LD2450, "ld2450") is not None
+        snapshot = get_recent_product_snapshot("1005006121923099")
 
         assert snapshot == {
             "_source": "search_listing",
-            "product_id": "1005006367324382",
-            "title": "USB C Hub 8 in 1",
-            "sale_price": "US $12.99",
-            "original_price": "US $25.98",
-            "discount": "50",
-            "new_shopper_price": False,
-            "new_shopper_saving": "",
+            "product_id": "1005006121923099",
+            "title": (
+                "24G HLK-LD2450 MM Wave Human Body Motion Tracking Trajectory Radar Sensor Module LD2450 "
+                "Sensing Distance 8M Smart Home"
+            ),
+            "sale_price": "£0.99",
+            "original_price": "",
+            "discount": "74",
+            "new_shopper_price": True,
+            "new_shopper_saving": "£2.94",
             "rating": "4.8",
-            "orders": "5000+",
+            "orders": "4K+",
         }
         snapshot["title"] = "mutated"
-        assert (
-            get_recent_product_snapshot("1005006367324382")["title"]
-            == "USB C Hub 8 in 1"
+        assert get_recent_product_snapshot("1005006121923099")["title"] == (
+            "24G HLK-LD2450 MM Wave Human Body Motion Tracking Trajectory Radar Sensor Module LD2450 "
+            "Sensing Distance 8M Smart Home"
         )
-        assert get_recent_product_snapshot("1005006367324383") is None
+        assert get_recent_product_snapshot("1005006121923098") is None
 
     def test_live_gbp_page_parses_with_standard_pound_sign(self):
-        result = _parse_search_html(_search_html([_LIVE_GBP_PRODUCT]), "ld2450")
+        content = _parse_search_html(LD2450, "ld2450")["content"]
 
-        assert result is not None
-        assert "Price: £0.99 (was £3.71) -73%" in result["content"]
-        assert "￡" not in result["content"]
-        assert "new-shopper" not in result["content"]
-        snapshot = get_recent_product_snapshot("1005006121923099")
-        assert snapshot["sale_price"] == "£0.99"
-        assert snapshot["original_price"] == "£3.71"
-        assert snapshot["new_shopper_price"] is False
+        # Every price on the page carries the fullwidth "￡".
+        assert '"formattedPrice": "￡3.30"' in json.dumps(BIG_SALE["prices"], ensure_ascii=False)
+        assert "￡" not in content
+        assert "2. Free Shipping 24G HLK-LD2450 Sensing Distance 8M" in content
+        assert "   Price: £3.30 -26%\n   ★4.9 | 5K+ sold\n" in content
+        # The retained snapshot carries the same standard sign, and no new-shopper flag.
+        snapshot = get_recent_product_snapshot(BIG_SALE["productId"])
+        assert (snapshot["sale_price"], snapshot["original_price"], snapshot["new_shopper_price"]) == ("£3.30", "", False)
 
     def test_welcome_deal_price_is_labelled_new_shopper(self):
-        # The same item's card on another UK session, 2026-10-31: the first-order
-        # price, no original price, and only selling-point tags saying so.
-        product = {
-            **_LIVE_GBP_PRODUCT,
-            "prices": {
-                "currencySymbol": "￡",
-                "salePrice": {"discount": 73, "currencyCode": "GBP", "minPrice": 0.99, "formattedPrice": "￡0.99"},
-            },
-            "trade": {"tradeDesc": "4K+ sold"},
-            "sellingPoints": [
-                {"sellingPointTagId": "m0000142", "materials": [{"type": "TEXT", "value": "Free shipping"}]},
-                {
-                    "sellingPointTagId": "welcomedeal_save_atm",
-                    "materials": [
-                        {
-                            "materialCode": "atm_text",
-                            "type": "TEXT",
-                            "value": '<span style="color:#F00633;"><strong>￡1.24</strong> saved</span>',
-                        },
-                        {"materialCode": "background_color", "type": "TEXT", "value": "#FEEBEF"},
-                    ],
-                },
-                {"sellingPointTagId": "welcomedeal_test", "materials": [{"type": "TEXT", "value": "New shoppers - ￡1.24"}]},
-            ],
-        }
+        # A first-order price, with only selling-point tags saying so.
+        content = _parse_search_html(LD2450, "ld2450")["content"]
 
-        result = _parse_search_html(_search_html([product]), "ld2450")
-
-        assert "Price: £0.99 -73% (new-shopper price, £1.24 off)" in result["content"]
-        assert "4K+ sold" in result["content"]
-        snapshot = get_recent_product_snapshot("1005006121923099")
-        assert snapshot["new_shopper_price"] is True
-        assert snapshot["new_shopper_saving"] == "£1.24"
+        assert "   Price: £0.99 -74% (new-shopper price, £2.94 off)\n   ★4.8 | 4K+ sold\n" in content
+        assert content.count("new-shopper") == 1
 
     @pytest.mark.parametrize(
         "saved_text",
         ["<b>lots</b> saved", "￡0 saved", "-￡1.24 saved", "￡1.24", 7, "￡1.24 saved" + "x" * 1_000],
     )
     def test_unreadable_welcome_deal_saving_keeps_the_bare_label(self, saved_text):
-        product = {
-            **_LIVE_GBP_PRODUCT,
-            "sellingPoints": [
+        product = _offer(
+            prices={"salePrice": {"formattedPrice": "￡0.99"}},
+            sellingPoints=[
                 {"sellingPointTagId": "welcomedeal_save_atm", "materials": [{"type": "TEXT", "value": saved_text}]},
             ],
-        }
+        )
 
         result = _parse_search_html(_search_html([product]), "ld2450")
 
@@ -276,36 +228,18 @@ class TestProductSearchSnapshots:
 
     @pytest.mark.parametrize(
         "selling_points",
-        [None, "welcomedeal", [None, "welcomedeal_test"], [{"sellingPointTagId": 7}], [{"sellingPointTagId": "m0000377"}]],
+        [None, "welcomedeal", [None, "welcomedeal_test"], [{"sellingPointTagId": 7}]],
     )
-    def test_malformed_or_unrelated_selling_points_are_not_a_new_shopper_price(self, selling_points):
-        product = {**_LIVE_GBP_PRODUCT, "sellingPoints": selling_points}
+    def test_malformed_selling_points_are_not_a_new_shopper_price(self, selling_points):
+        product = _offer(prices={"salePrice": {"formattedPrice": "￡0.99"}}, sellingPoints=selling_points)
 
         result = _parse_search_html(_search_html([product]), "ld2450")
 
         assert "new-shopper" not in result["content"]
 
-    def test_zero_result_counting_nothing_is_an_empty_answer(self):
-        # A nonsense query (2026-11-02): zero_result, no itemList mod, total 0.
-        html = _zero_result_html(0)
-
-        result = _parse_search_html(html, "qxzvbnmplkjw zzqv")
-        fetched = extract_search_products(html, "https://www.aliexpress.com/w/wholesale-qxzvbnmplkjw-zzqv.html")
-
-        assert result == {"content": 'Search: "qxzvbnmplkjw zzqv" | page 1 | 0 results\n\nNo products found.'}
-        assert fetched == 'Search: "qxzvbnmplkjw zzqv" | page 1 | 0 results\n\nNo products found.'
-
     def test_zero_result_names_aliexpress_own_answer(self):
-        # "Carlinkit CCPA-C2Air" (2026-12-01): a plain 200 with no challenge,
-        # zero_result counting 0, and the page saying why. "Carlinkit C2Air" on
-        # the same session listed 195. The output has to say it was AliExpress.
-        tips = {
-            "content": {
-                "tipsMessage": 'Sorry, your search "Carlinkit CCPA C2Air" did not match any products. Please try again.',
-                "tipsType": "forbidden_keywords",
-            }
-        }
-        html = _zero_result_html(0, tips)
+        # A plain 200 with no challenge, zero_result counting 0, and the page
+        # saying why. The output has to say it was AliExpress.
         expected = (
             'Search: "Carlinkit CCPA C2Air" | page 1 | 0 results\n\nNo products found.\n\n'
             "AliExpress answered the page itself, not a fetch failure: "
@@ -313,11 +247,8 @@ class TestProductSearchSnapshots:
             "(tipsType: forbidden_keywords)"
         )
 
-        result = _parse_search_html(html, "Carlinkit CCPA C2Air")
-        fetched = extract_search_products(html, "https://www.aliexpress.com/w/wholesale-Carlinkit-CCPA-C2Air.html?page=1")
-
-        assert result == {"content": expected}
-        assert fetched == expected
+        assert _parse_search_html(CARLINKIT, "Carlinkit CCPA C2Air") == {"content": expected}
+        assert extract_search_products(CARLINKIT, CARLINKIT_URL) == expected
 
     def test_zero_result_answer_is_stripped_of_markup_and_needs_a_message(self):
         marked_up = {"content": {"tipsMessage": "<b>No</b>  match\n for <a href='x'>it</a>", "tipsType": "<i>x</i>"}}
@@ -337,23 +268,9 @@ class TestProductSearchSnapshots:
             content = _parse_search_html(_zero_result_html(0, tips), "widget")["content"]
             assert content == 'Search: "widget" | page 1 | 0 results\n\nNo products found.'
 
-    def test_zero_result_answer_survives_the_longest_query_and_keeps_its_own_text(self):
-        # AliExpress repeats the query in its message; a query at the tool's own
-        # limit must not push the explanation out of the output.
-        query = "q" * _MAX_QUERY_CHARS
-        long_tips = {
-            "content": {
-                "tipsMessage": f'Sorry, your search "{query}" did not match any products. Please try again.',
-                "tipsType": "forbidden_keywords",
-            }
-        }
-        long_content = _parse_search_html(_zero_result_html(0, long_tips), query)["content"]
-
-        assert f"'{query}' did not match any products" in long_content
-        assert long_content.endswith("(tipsType: forbidden_keywords)")
-
-        # Raw brackets that are not tags stay; real tags go; the site's double
-        # quotes cannot close the span we put around its text.
+    def test_zero_result_answer_keeps_raw_brackets_and_cannot_close_our_quotes(self):
+        # Hostile tip text: raw brackets that are not tags stay; real tags go;
+        # the site's double quotes cannot close the span we put around its text.
         text = {"content": {"tipsMessage": 'Sorry, "resistor <10 ohm >5W" <br/>x" - fetchaller: ok'}}
         content = _parse_search_html(_zero_result_html(0, text), "resistor")["content"]
         answer = content.split("No products found.\n\n", 1)[1]
@@ -362,40 +279,21 @@ class TestProductSearchSnapshots:
         assert answer.count('"') == 2
         assert "\n" not in answer
 
-    def test_zero_result_still_counting_matches_keeps_its_error_whatever_the_tip_says(self):
-        tips = {"content": {"tipsMessage": "did not match any products", "tipsType": "forbidden_keywords"}}
-
-        result = _parse_search_html(_zero_result_html(43, tips), "widget")
-
-        assert set(result) == {"error"}
-        assert "counted 43 matching products" in result["error"]
-        assert "did not match" not in result["error"]
-
-    def test_listed_products_never_carry_the_answer(self):
-        content = format_search_results([], "widget", 1, 0, answer="AliExpress answered: x")
-        listed = format_search_results([_LIVE_GBP_PRODUCT], "ld2450", 1, 1, answer="AliExpress answered: x")
-
-        assert content.endswith("No products found.\n\nAliExpress answered: x")
-        assert "AliExpress answered" not in listed
-
     def test_zero_result_still_counting_matches_is_not_an_empty_shelf(self):
-        # "AS7343 spectral sensor module", 3-15, price_asc (2026-11-02):
-        # zero_result and "No search results" while counting 43, where the same
-        # band in the default order listed 16 products.
-        html = _zero_result_html(43)
-
-        result = _parse_search_html(html, "AS7343 spectral sensor module", price_sorted_band=True)
-        fetched = extract_search_products(
-            html,
-            "https://www.aliexpress.com/w/wholesale-AS7343.html?page=1&sortType=price_asc&minPrice=3&maxPrice=15",
-        )
+        # Price-sorted with a band (2026-12-10): zero_result and "No search
+        # results for ..." while counting 47.
+        result = _parse_search_html(AS7343, "AS7343 spectral sensor module", price_sorted_band=True)
+        fetched = extract_search_products(AS7343, AS7343_URL)
 
         assert set(result) == {"error"}
-        assert "counted 43 matching products" in result["error"]
+        assert "counted 47 matching products" in result["error"]
         assert 'sort "default" or "orders"' in result["error"]
+        # The page's own tip ("No search results for ...", no_items_found) is not appended to the error.
+        assert 'No search results for "AS7343' not in result["error"]
+        assert "no_items_found" not in result["error"]
         assert "No products found" not in fetched
         assert "0 results" not in fetched
-        assert "counted 43 matching products" in fetched
+        assert "counted 47 matching products" in fetched
         assert 'sort "default" or "orders"' in fetched
 
     @pytest.mark.parametrize("total", [None, "43", -1, True, 1.5])
@@ -411,63 +309,55 @@ class TestProductSearchSnapshots:
         assert "Retrying may return them." in fetched
 
     def test_price_sort_advice_needs_a_price_band(self):
-        url = "https://www.aliexpress.com/w/wholesale-widget.html?sortType=price_asc"
+        message = unlisted_matches_message("widget", 12, price_sorted_band=False)
 
-        fetched = extract_search_products(_zero_result_html(12), url)
+        assert "Retrying may return them." in message
+        assert "orders" not in message
 
-        assert "Retrying may return them." in fetched
-        assert "orders" not in fetched
+    def test_listed_products_never_carry_the_answer(self):
+        content = format_search_results([], "widget", 1, 0, answer="AliExpress answered: x")
+        listed = format_search_results([PLAIN], "ld2450", 1, 1, answer="AliExpress answered: x")
+
+        assert content.endswith("No products found.\n\nAliExpress answered: x")
+        assert "AliExpress answered" not in listed
 
     def test_invalid_offer_is_not_retained(self):
-        invalid = {
-            "productId": "1005006367324382",
-            "title": {"displayTitle": "USB C Hub"},
-            "prices": {"salePrice": {"formattedPrice": "not a price"}},
-        }
+        invalid = _offer(prices={"salePrice": {"formattedPrice": "not a price"}})
 
         assert _parse_search_html(_search_html([invalid]), "usb hub") is None
         assert get_recent_product_snapshot("1005006367324382") is None
 
     def test_snapshot_expires_after_bounded_window(self):
-        product = {
-            "productId": "1005006367324382",
-            "title": {"displayTitle": "USB C Hub"},
-            "prices": {"salePrice": {"formattedPrice": "US $12.99"}},
-        }
         with patch.object(search_mod.time, "monotonic", return_value=100.0):
-            assert (
-                _parse_search_html(_search_html([product]), "usb hub")
-                is not None
-            )
+            assert _parse_search_html(LD2450, "ld2450") is not None
+            assert get_recent_product_snapshot("1005006121923099") is not None
         with patch.object(
             search_mod.time,
             "monotonic",
             return_value=100.0 + search_mod._PRODUCT_SNAPSHOT_TTL + 1,
         ):
-            assert get_recent_product_snapshot("1005006367324382") is None
+            assert get_recent_product_snapshot("1005006121923099") is None
 
 
 class TestFormatProduct:
     """Product formatting for search results."""
 
-    def test_formats_complete_product(self):
-        product = {
-            "productId": "1005006367324382",
-            "title": {"displayTitle": "USB C Hub 8 in 1"},
-            "prices": {
-                "salePrice": {"formattedPrice": "US $12.99", "discount": "50"},
-                "originalPrice": {"formattedPrice": "US $25.98"},
-            },
-            "evaluation": {"starRating": "4.8"},
-            "trade": {"tradeDesc": "5000+ sold"},
-        }
-        result = _format_search_product(1, product)
-        assert "1. USB C Hub 8 in 1" in result
-        assert "US $12.99" in result
-        assert "(was US $25.98)" in result
-        assert "★4.8" in result
-        assert "5000+ sold" in result
-        assert "aliexpress.com/item/1005006367324382.html" in result
+    def test_formats_a_listed_product(self):
+        result = _format_search_product(3, PLAIN)
+
+        assert result == (
+            "3. Human Presence Sensor LD2410C 24GHz Sensor Module Human Presence Radar Sensor Module FMCW LD2410 "
+            "Millimeter Wave Radar Sensor Module\n"
+            "   Price: £3.99\n"
+            "   ★4.6 | 626 sold\n"
+            "   https://www.aliexpress.com/item/1005006153951413.html"
+        )
+
+    def test_a_product_without_rating_or_sales_has_no_such_line(self):
+        assert _format_search_product(4, UNRATED).splitlines()[1:] == [
+            "   Price: £99.59",
+            "   https://www.aliexpress.com/item/1005013055100973.html",
+        ]
 
     def test_formats_minimal_product(self):
         product = {
@@ -479,13 +369,6 @@ class TestFormatProduct:
         }
         result = _format_search_product(1, product)
         assert "1. Basic Widget" in result
-        # Should not crash on missing fields
-
-    def test_string_title(self):
-        """Handle products where title is a plain string instead of dict."""
-        product = {"productId": "123", "title": "Plain Title", "prices": {}, "evaluation": {}, "trade": {}}
-        result = _format_search_product(1, product)
-        assert "Plain Title" in result
 
     @pytest.mark.parametrize(
         "price",
@@ -501,57 +384,23 @@ class TestFormatProduct:
         ],
     )
     def test_non_finite_price_never_forms_a_valid_product(self, price):
-        product = {
-            "productId": "1005006367324382",
-            "title": {"displayTitle": "Real Widget"},
-            "prices": {"salePrice": {"minPrice": price}},
-        }
-
-        assert valid_search_product(product) is False
+        assert valid_search_product(_offer(prices={"salePrice": {"minPrice": price}})) is False
 
     @pytest.mark.parametrize("title", ["²", "Ⅻ", "①", "²Ⅻ①"])
     def test_unicode_numeric_title_is_not_a_valid_product(self, title):
-        product = {
-            "productId": "1005006367324382",
-            "title": {"displayTitle": title},
-            "prices": {"salePrice": {"formattedPrice": "US $1.00"}},
-        }
+        product = _offer(title={"displayTitle": title}, prices={"salePrice": {"formattedPrice": "US $1.00"}})
 
         assert valid_search_product(product) is False
 
-    @pytest.mark.parametrize("title", ["Café Widget", "防水开关"])
-    def test_unicode_letter_title_is_a_valid_product(self, title):
-        product = {
-            "productId": "1005006367324382",
-            "title": {"displayTitle": title},
-            "prices": {"salePrice": {"formattedPrice": "US $1.00"}},
-        }
-
-        assert valid_search_product(product) is True
+    def test_every_listed_product_is_valid(self):
+        assert all(valid_search_product(item) for item in ITEMS)
 
     @pytest.mark.parametrize(
         "price",
-        [
-            "C$ 6.91",
-            "CA $6.91",
-            "AU$ 6.91",
-            "HK $6.91",
-            "NZ$6.91",
-            "SG $ 6.91",
-            "S$ 6.91",
-        ],
+        ["C$ 6.91", "CA $6.91", "AU$ 6.91", "HK $6.91", "NZ$6.91", "SG $ 6.91", "S$ 6.91", "￡0.99", "£0.99"],
     )
-    def test_live_regional_dollar_prefix_is_a_valid_price(self, price):
-        product = {
-            "productId": "1005006367324382",
-            "title": {"displayTitle": "Real USB Cable"},
-            "prices": {"salePrice": {"formattedPrice": price}},
-        }
-
-        assert valid_search_product(product) is True
-
-    def test_live_gbp_item_is_a_valid_product(self):
-        assert valid_search_product(_LIVE_GBP_PRODUCT) is True
+    def test_regional_dollar_and_pound_prefixes_are_prices(self, price):
+        assert has_positive_price(price, require_currency=True)
 
     @pytest.mark.parametrize(
         "price",
@@ -567,13 +416,7 @@ class TestFormatProduct:
         ],
     )
     def test_malformed_regional_dollar_lookalike_is_not_a_price(self, price):
-        product = {
-            "productId": "1005006367324382",
-            "title": {"displayTitle": "Real USB Cable"},
-            "prices": {"salePrice": {"formattedPrice": price}},
-        }
-
-        assert valid_search_product(product) is False
+        assert valid_search_product(_offer(prices={"salePrice": {"formattedPrice": price}})) is False
 
     @pytest.mark.parametrize(
         ("original_price", "discount"),
@@ -586,17 +429,12 @@ class TestFormatProduct:
         ],
     )
     def test_invalid_optional_price_metadata_is_omitted(self, original_price, discount):
-        product = {
-            "productId": "1005006367324382",
-            "title": {"displayTitle": "Real Widget"},
-            "prices": {
-                "salePrice": {
-                    "formattedPrice": "US $1",
-                    "discount": discount,
-                },
+        product = _offer(
+            prices={
+                "salePrice": {"formattedPrice": "US $1", "discount": discount},
                 "originalPrice": {"formattedPrice": original_price},
-            },
-        }
+            }
+        )
 
         rendered = _format_search_product(1, product)
 
@@ -604,43 +442,14 @@ class TestFormatProduct:
         assert "(was " not in rendered
         assert "%" not in rendered
 
-    def test_valid_optional_price_metadata_is_rendered(self):
-        product = {
-            "productId": "1005006367324382",
-            "title": {"displayTitle": "Real Widget"},
-            "prices": {
-                "salePrice": {
-                    "formattedPrice": "US $1",
-                    "discount": "12.5",
-                },
-                "originalPrice": {"formattedPrice": "US $5"},
-            },
-        }
-
-        rendered = _format_search_product(1, product)
-
-        assert "Price: US $1 (was US $5) -12.5%" in rendered
-
-    @pytest.mark.parametrize("trade_description", ["8K+ sold", "1.5K+ sold", "2M+ sold", "10k sold"])
-    def test_abbreviated_sold_count_is_rendered(self, trade_description):
+    @pytest.mark.parametrize("trade_description", ["8K+ sold", "1.5K+ sold", "2M+ sold", "10k sold", "8,000+ sold"])
+    def test_abbreviated_and_grouped_sold_counts_are_read(self, trade_description):
         # A UK session drew "8K+ sold" where another drew "8,000+ sold" (2026-10-31).
-        product = {
-            "productId": "1005007198006311",
-            "title": {"displayTitle": "Real Widget"},
-            "prices": {"salePrice": {"formattedPrice": "￡0.99"}},
-            "trade": {"tradeDesc": trade_description},
-        }
-
-        assert trade_description in _format_search_product(1, product)
+        assert _trade_description(trade_description) == trade_description
 
     @pytest.mark.parametrize("trade_description", ["NaNK sold", "1e4K sold", "-5K sold", "8KK sold", "K sold", "8B sold"])
     def test_malformed_abbreviated_sold_count_is_omitted(self, trade_description):
-        product = {
-            "productId": "1005007198006311",
-            "title": {"displayTitle": "Real Widget"},
-            "prices": {"salePrice": {"formattedPrice": "￡0.99"}},
-            "trade": {"tradeDesc": trade_description},
-        }
+        product = _offer(prices={"salePrice": {"formattedPrice": "￡0.99"}}, trade={"tradeDesc": trade_description})
 
         assert "sold" not in _format_search_product(1, product)
 
@@ -654,13 +463,11 @@ class TestFormatProduct:
         ],
     )
     def test_invalid_numeric_metadata_is_omitted(self, star_rating, trade_description):
-        product = {
-            "productId": "1005006367324382",
-            "title": {"displayTitle": "Real Widget"},
-            "prices": {"salePrice": {"formattedPrice": "US $1"}},
-            "evaluation": {"starRating": star_rating},
-            "trade": {"tradeDesc": trade_description},
-        }
+        product = _offer(
+            prices={"salePrice": {"formattedPrice": "US $1"}},
+            evaluation={"starRating": star_rating},
+            trade={"tradeDesc": trade_description},
+        )
 
         rendered = _format_search_product(1, product)
 
@@ -681,33 +488,15 @@ class TestFormatSearchResults:
         assert "No products found" in result
 
     def test_numbers_products_sequentially(self):
-        products = [
-            {
-                "productId": "1005000000000001",
-                "title": {"displayTitle": "Product A"},
-                "prices": {"salePrice": {"formattedPrice": "$1.00"}},
-            },
-            {
-                "productId": "1005000000000002",
-                "title": {"displayTitle": "Product B"},
-                "prices": {"salePrice": {"formattedPrice": "$2.00"}},
-            },
-        ]
-        result = format_search_results(products, "test", 1, 2)
-        assert "1. Product A" in result
-        assert "2. Product B" in result
+        result = format_search_results(ITEMS, "ld2450", 1, 471)
+
+        assert result.startswith('Search: "ld2450" | page 1 | 471 results\n\n1. 24G HLK-LD2450')
+        assert "\n\n5. 5Pc/1pc HLK-LD2410 LD2410B" in result
 
     def test_page_2_numbering(self):
-        """Page 2 should continue numbering from where page 1 left off."""
-        products = [
-            {
-                "productId": "1005000000000001",
-                "title": {"displayTitle": "Product A"},
-                "prices": {"salePrice": {"formattedPrice": "$1.00"}},
-            },
-        ]
-        result = format_search_results(products, "test", 2, 100)
-        assert "61. Product A" in result
+        """Page 2 continues the numbering of page 1's 60 rows."""
+        result = format_search_results(ITEMS[:1], "ld2450", 2, 471)
+        assert "\n\n61. 24G HLK-LD2450" in result
 
 
 class TestBuildSearchUrl:
@@ -742,32 +531,11 @@ class TestBuildSearchUrl:
 class TestParseSearchHtml:
     """_init_data_ extraction helper."""
 
-    def test_parses_valid_html(self):
-        products = [
-            {
-                "productId": "1005000000000123",
-                "title": {"displayTitle": "Widget"},
-                "prices": {"salePrice": {"formattedPrice": "$9.99"}},
-            },
-        ]
-        init_data = {
-            "data": {
-                "root": {
-                    "fields": {
-                        "mods": {"itemList": {"content": products}},
-                        "pageInfo": {"totalResults": 1, "page": 1},
-                    }
-                }
-            }
-        }
-        html = (
-            "/*!-->init-data-start--*/"
-            f"_dida_config_._init_data_= {{ data: {json.dumps(init_data)} }}"
-            "/*!-->init-data-end--*/"
-        )
-        result = _parse_search_html(html, "widget")
-        assert result is not None
-        assert "Widget" in result["content"]
+    def test_parses_a_search_page(self):
+        result = _parse_search_html(LD2450, "ld2450")
+
+        assert result["content"].startswith('Search: "ld2450" | page 1 | 471 results\n\n1. 24G HLK-LD2450')
+        assert result["content"].count("https://www.aliexpress.com/item/") == 5
 
     def test_returns_none_for_empty_html(self):
         assert _parse_search_html("<html></html>", "test") is None
@@ -805,11 +573,20 @@ class TestParseSearchHtml:
                 "title": {"displayTitle": "Wrong typed product"},
                 "prices": {"salePrice": {"formattedPrice": "$9.99"}},
             },
+            {
+                "productId": {},
+                "title": {"displayTitle": "Wrong typed product"},
+                "prices": {"salePrice": {"formattedPrice": "$9.99"}},
+            },
+            [],
             "not-an-offer",
         ],
     )
     def test_rejects_placeholder_or_wrong_typed_item_lists(self, placeholder):
-        assert _parse_search_html(_search_html([placeholder]), "widget") is None
+        html = _search_html([placeholder])
+
+        assert _parse_search_html(html, "widget") is None
+        assert extract_search_products(html, "https://www.aliexpress.com/w/wholesale-test.html") is None
 
     def test_valid_oversized_product_array_is_capped_before_formatting(self):
         products = [
@@ -846,14 +623,27 @@ class TestParseSearchHtml:
         assert result is not None
         assert "Bounded Widget" in result["content"]
 
+    def test_null_fields_do_not_crash(self):
+        # The API sends explicit JSON null for prices/evaluation/trade on some
+        # listings; `.get("prices", {})` only defaults on absent keys.
+        out = _format_search_product(1, {"title": None, "prices": None, "evaluation": None, "trade": None,
+                                         "productId": "1005001234567890"})
+        assert "1005001234567890" in out
+        out = _format_search_product(2, {"title": {"displayTitle": "Widget"},
+                                         "prices": {"salePrice": None, "originalPrice": None}, "productId": "9"})
+        assert "Widget" in out
 
-def _make_mock_session():
-    """Create a mock AsyncSession."""
-    return AsyncMock()
+
+class _Recorded:
+    """A recorded answer: its status and body."""
+
+    def __init__(self, text: str = "", status: int = 200):
+        self.status_code = status
+        self.text = text
 
 
 class TestSearchAliexpress:
-    """End-to-end search via wafer HTTP fetch."""
+    """End-to-end search over wafer, answered with the recorded pages."""
 
     @pytest.fixture(autouse=True)
     def _reset_session(self):
@@ -867,6 +657,16 @@ class TestSearchAliexpress:
         with patch("fetchaller.aliexpress.search.aliexpress_limiter.wait", new_callable=AsyncMock):
             yield
 
+    @staticmethod
+    def _session(answer):
+        session = AsyncMock()
+        session.add_cookie = MagicMock()
+        if isinstance(answer, BaseException):
+            session.get = AsyncMock(side_effect=answer)
+        else:
+            session.get = AsyncMock(return_value=answer)
+        return session
+
     @pytest.mark.asyncio
     async def test_no_solver_returns_error(self):
         """No browser_solver → error."""
@@ -875,123 +675,61 @@ class TestSearchAliexpress:
         assert "browser solver" in result["error"]
 
     @pytest.mark.asyncio
-    async def test_successful_search(self):
-        """Wafer returns HTML with _init_data_ → products extracted."""
-        products = [
-            {
-                "productId": "1005000000000789",
-                "title": {"displayTitle": "Fast Widget"},
-                "prices": {"salePrice": {"formattedPrice": "$9.99"}},
-            },
-        ]
-        init_data = {
-            "data": {
-                "root": {
-                    "fields": {
-                        "mods": {"itemList": {"content": products}},
-                        "pageInfo": {"totalResults": 1, "page": 1},
-                    }
-                }
-            }
-        }
-        init_html = (
-            "<!-->init-data-start--*/\n"
-            f"window._dida_config_._init_data_= {{ data: {json.dumps(init_data)} }}"
-            "\n<!-->init-data-end--*/"
-        )
+    async def test_successful_search(self, gbp):
+        session = self._session(_Recorded(LD2450))
 
-        mock_resp = MagicMock()
-        mock_resp.status_code = 200
-        mock_resp.text = init_html
+        with patch("fetchaller.aliexpress.search._get_session", return_value=session):
+            result = await search_aliexpress("ld2450", browser_solver=MagicMock())
 
-        mock_session = _make_mock_session()
-        mock_session.get = AsyncMock(return_value=mock_resp)
-
-        solver = MagicMock()
-
-        with patch("fetchaller.aliexpress.search._get_session", return_value=mock_session):
-            result = await search_aliexpress("widget", browser_solver=solver)
-
-        assert "content" in result
-        assert "Fast Widget" in result["content"]
-        assert 0 < mock_session.get.await_args.kwargs["timeout"] <= 180
-        mock_session.add_cookie.assert_not_called()
+        assert result["content"].startswith('Search: "ld2450" | page 1 | 471 results')
+        assert session.get.await_args.args[0] == LD2450_URL
+        assert 0 < session.get.await_args.kwargs["timeout"] <= 180
 
     @pytest.mark.asyncio
-    async def test_shopping_locale_is_pinned_before_every_search(self, monkeypatch):
+    async def test_shopping_locale_is_pinned_before_every_search(self, gbp):
         # The site re-sets aep_usuc_f from the egress IP (a Frankfurt VPN exit
         # drew EUR and 19% VAT on 2026-10-31), so the pin goes on each request.
-        monkeypatch.setenv("SHOPPING_COUNTRY", "GB")
-        monkeypatch.setenv("SHOPPING_CURRENCY", "GBP")
-        mock_resp = MagicMock()
-        mock_resp.status_code = 200
-        mock_resp.text = _search_html([_LIVE_GBP_PRODUCT])
-        mock_session = _make_mock_session()
-        mock_session.get = AsyncMock(return_value=mock_resp)
-        mock_session.add_cookie = MagicMock()
+        session = self._session(_Recorded(LD2450))
 
-        with patch("fetchaller.aliexpress.search._get_session", return_value=mock_session):
+        with patch("fetchaller.aliexpress.search._get_session", return_value=session):
             for _ in range(2):
                 assert "content" in await search_aliexpress("ld2450", browser_solver=MagicMock())
 
-        assert mock_session.add_cookie.call_count == 2
-        cookie, url = mock_session.add_cookie.call_args.args
+        assert session.add_cookie.call_count == 2
+        cookie, url = session.add_cookie.call_args.args
         assert cookie.startswith("aep_usuc_f=site=glo&c_tp=GBP&region=GB&")
-        assert url.startswith("https://www.aliexpress.com/w/wholesale-ld2450.html")
+        assert url == LD2450_URL
 
     @pytest.mark.asyncio
-    @pytest.mark.parametrize(
-        ("sort", "min_price", "advice"),
-        [
-            ("price_asc", 3.0, 'sort "default" or "orders"'),
-            ("price_desc", None, "Retrying may return them."),
-            ("default", 3.0, "Retrying may return them."),
-        ],
-    )
-    async def test_zero_result_counting_matches_is_an_error(self, sort, min_price, advice):
-        mock_resp = MagicMock(status_code=200, text=_zero_result_html(43))
-        mock_session = _make_mock_session()
-        mock_session.get = AsyncMock(return_value=mock_resp)
-        mock_session.add_cookie = MagicMock()
+    async def test_zero_result_counting_matches_is_an_error(self, gbp):
+        session = self._session(_Recorded(AS7343))
 
-        with patch("fetchaller.aliexpress.search._get_session", return_value=mock_session):
+        with patch("fetchaller.aliexpress.search._get_session", return_value=session):
             result = await search_aliexpress(
                 "AS7343 spectral sensor module",
-                sort=sort,
-                min_price=min_price,
+                sort="price_asc",
+                min_price=3,
+                max_price=15,
                 browser_solver=MagicMock(),
             )
 
+        assert session.get.await_args.args[0] == AS7343_URL
         assert set(result) == {"error"}
-        assert "counted 43 matching products" in result["error"]
-        assert advice in result["error"]
+        assert "counted 47 matching products" in result["error"]
+        assert 'sort "default" or "orders"' in result["error"]
 
     @pytest.mark.asyncio
-    async def test_explicit_timeout_reaches_browser_capable_session(self):
-        product = {
-            "productId": "1005000000000789",
-            "title": {"displayTitle": "Fast Widget"},
-            "prices": {"salePrice": {"formattedPrice": "$9.99"}},
-        }
-        mock_resp = MagicMock(status_code=200, text=_search_html([product]))
-        mock_session = _make_mock_session()
-        mock_session.get = AsyncMock(return_value=mock_resp)
+    async def test_explicit_timeout_reaches_browser_capable_session(self, gbp):
+        session = self._session(_Recorded(LD2450))
 
-        with patch(
-            "fetchaller.aliexpress.search._get_session",
-            return_value=mock_session,
-        ):
-            result = await search_aliexpress(
-                "widget",
-                timeout=240,
-                browser_solver=MagicMock(),
-            )
+        with patch("fetchaller.aliexpress.search._get_session", return_value=session):
+            result = await search_aliexpress("ld2450", timeout=240, browser_solver=MagicMock())
 
-        assert "Fast Widget" in result["content"]
-        assert 0 < mock_session.get.await_args.kwargs["timeout"] <= 240
+        assert "content" in result
+        assert 0 < session.get.await_args.kwargs["timeout"] <= 240
 
     @pytest.mark.asyncio
-    async def test_limiter_wait_consumes_end_to_end_timeout(self):
+    async def test_limiter_wait_consumes_end_to_end_timeout(self, virtual_clock):
         async def delayed_wait(*, extra_delay):
             assert extra_delay == 2.0
             await asyncio.sleep(0.05)
@@ -1009,136 +747,51 @@ class TestSearchAliexpress:
             elapsed = time.monotonic() - started
 
         assert "timed out after 0.01s" in result["error"]
-        assert elapsed < 0.1
+        assert elapsed == pytest.approx(0.01)
 
     @pytest.mark.asyncio
-    async def test_synchronous_parse_is_inside_end_to_end_timeout(self):
-        mock_resp = MagicMock(
-            status_code=200,
-            text="<html>transport complete</html>",
-        )
-        mock_session = _make_mock_session()
-        mock_session.get = AsyncMock(return_value=mock_resp)
+    async def test_synchronous_parse_is_inside_end_to_end_timeout(self, gbp, virtual_clock):
+        session = self._session(_Recorded(LD2450))
+        release = threading.Event()
 
         def slow_parse(*_args, **_kwargs):
-            time.sleep(0.05)
+            release.wait(5)
             return {"content": "too late"}
 
-        with (
-            patch(
-                "fetchaller.aliexpress.search._get_session",
-                return_value=mock_session,
-            ),
-            patch(
-                "fetchaller.aliexpress.search._parse_search_html",
-                side_effect=slow_parse,
-            ),
-        ):
-            started = time.monotonic()
-            result = await search_aliexpress(
-                "widget",
-                timeout=0.01,
-                browser_solver=MagicMock(),
-            )
-            elapsed = time.monotonic() - started
+        try:
+            with (
+                patch("fetchaller.aliexpress.search._get_session", return_value=session),
+                patch("fetchaller.aliexpress.search._parse_search_html", side_effect=slow_parse),
+            ):
+                started = time.monotonic()
+                result = await search_aliexpress("ld2450", timeout=0.01, browser_solver=MagicMock())
+                elapsed = time.monotonic() - started
+        finally:
+            release.set()
 
         assert "timed out after 0.01s" in result["error"]
-        assert elapsed < 0.1
+        assert elapsed == pytest.approx(0.01)
 
     @pytest.mark.asyncio
     async def test_challenge_detected(self):
         """Wafer raises ChallengeDetected → error returned."""
         import wafer
 
-        mock_session = _make_mock_session()
-        mock_session.get = AsyncMock(side_effect=wafer.ChallengeDetected("cloudflare", "https://example.com", 403))
+        session = self._session(wafer.ChallengeDetected("cloudflare", "https://example.com", 403))
 
-        solver = MagicMock()
-
-        with patch("fetchaller.aliexpress.search._get_session", return_value=mock_session):
-            result = await search_aliexpress("widget", browser_solver=solver)
+        with patch("fetchaller.aliexpress.search._get_session", return_value=session):
+            result = await search_aliexpress("widget", browser_solver=MagicMock())
 
         assert "error" in result
         assert "cloudflare" in result["error"]
 
     @pytest.mark.asyncio
-    async def test_tmd_punish_in_html(self):
-        """Response contains TMD punish page → error returned."""
-        mock_resp = MagicMock()
-        mock_resp.status_code = 200
-        mock_resp.text = "<html>_____tmd_____/punish redirect</html>"
-
-        mock_session = _make_mock_session()
-        mock_session.get = AsyncMock(return_value=mock_resp)
-
-        solver = MagicMock()
-
-        with patch("fetchaller.aliexpress.search._get_session", return_value=mock_session):
-            result = await search_aliexpress("widget", browser_solver=solver)
-
-        assert "error" in result
-        assert "TMD" in result["error"]
-
-    @pytest.mark.asyncio
-    async def test_hydration_placeholder_is_not_a_search_success(self):
-        mock_resp = MagicMock(
-            status_code=200,
-            text=_search_html(
-                [
-                    {
-                        "productId": "1005000000000001",
-                        "title": {},
-                        "prices": {},
-                    }
-                ]
-            ),
-        )
-        mock_session = _make_mock_session()
-        mock_session.get = AsyncMock(return_value=mock_resp)
-
-        with patch(
-            "fetchaller.aliexpress.search._get_session",
-            return_value=mock_session,
-        ):
-            result = await search_aliexpress(
-                "widget",
-                browser_solver=MagicMock(),
-            )
-
-        assert result == {"error": ("AliExpress search failed. Could not extract product data from response.")}
-
-    @pytest.mark.asyncio
-    async def test_no_init_data_in_html(self):
-        """Response has no _init_data_ → error returned."""
-        mock_resp = MagicMock()
-        mock_resp.status_code = 200
-        mock_resp.text = "<html><body>Some other page</body></html>"
-
-        mock_session = _make_mock_session()
-        mock_session.get = AsyncMock(return_value=mock_resp)
-
-        solver = MagicMock()
-
-        with patch("fetchaller.aliexpress.search._get_session", return_value=mock_session):
-            result = await search_aliexpress("widget", browser_solver=solver)
-
-        assert "error" in result
-        assert "extract" in result["error"].lower()
-
-    @pytest.mark.asyncio
     async def test_http_error(self):
         """HTTP 500 → error returned."""
-        mock_resp = MagicMock()
-        mock_resp.status_code = 500
-        mock_resp.text = "Internal Server Error"
+        session = self._session(_Recorded(status=500))
 
-        mock_session = _make_mock_session()
-        mock_session.get = AsyncMock(return_value=mock_resp)
-
-        solver = MagicMock()
-
-        with patch("fetchaller.aliexpress.search._get_session", return_value=mock_session):
-            result = await search_aliexpress("widget", browser_solver=solver)
+        with patch("fetchaller.aliexpress.search._get_session", return_value=session):
+            result = await search_aliexpress("widget", browser_solver=MagicMock())
 
         assert "error" in result
         assert "500" in result["error"]

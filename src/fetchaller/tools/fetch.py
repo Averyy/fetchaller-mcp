@@ -20,6 +20,7 @@ from ..aartech.api import is_aartech_catalogue_url as _is_aartech_catalogue
 from ..cache.response_cache import ResponseCache
 from ..config import Config, get_wafer_cache_dir
 from ..content import js_render
+from ..content import sitemap as _sitemap
 from ..content._isolated import IsolatedProcessingError, run_isolated
 from ..content.alibaba import (
     extract_product_id_from_url as extract_alibaba_product_id,
@@ -28,7 +29,8 @@ from ..content.alibaba import (
     is_alibaba_search_url,
 )
 from ..content.aliexpress import extract_product_id_from_url, is_aliexpress_search_url
-from ..content.amazon import is_amazon_store
+from ..content.amazon import collect_shell_evidence as _amazon_shell_evidence
+from ..content.amazon import is_amazon, is_amazon_store
 from ..content.ashby import (
     BOARD_MAX_RESPONSE_BYTES as ASHBY_BOARD_MAX_RESPONSE_BYTES,
 )
@@ -73,6 +75,7 @@ from ..content.dayforce import (
     render_dayforce_job,
 )
 from ..content.digikey import is_digikey as _is_digikey
+from ..content.ebay import sign_in_redirect_error as ebay_sign_in_redirect_error
 from ..content.facebook_marketplace import (
     extract_listing_id as _extract_fb_listing_id,
 )
@@ -142,6 +145,13 @@ from ..content.reddit import (
     canonicalize_reddit_links,
     route_reddit_url_with_sort,
     transform_reddit_url,
+)
+from ..content.sitemap import (
+    classify_inflated,
+    gunzip_worker,
+    is_gzip_candidate,
+    parse_sitemap_fragment,
+    render_sitemap_worker,
 )
 from ..content.soylent import is_soylent as _is_soylent
 from ..content.teamtailor import (
@@ -410,6 +420,22 @@ def default_content_type(body: str) -> str:
     except (ValueError, TypeError):
         return "text/plain; charset=utf-8"
     return "application/json"
+
+
+# Characters IDNA 2003 maps away and UTS 46 keeps: sharp s (and its capital),
+# final sigma and the two joiners. A host holding one is two different domains
+# (faß.de is fass.de to the resolver, xn--fa-hia.de to the transport).
+_IDNA_DEVIATIONS = frozenset("ßẞς‌‍")
+
+
+def _idn_ambiguity_error(host: str) -> str | None:
+    if _IDNA_DEVIATIONS.isdisjoint(host):
+        return None
+    return (
+        f"Invalid URL: the host '{host}' holds ß, ς or a zero-width joiner, which the two "
+        "IDN standards spell as different domains, so it is refused rather than risk "
+        "fetching the other one. Give the host in its xn-- form."
+    )
 
 
 def _canon_host(host: str) -> str:
@@ -1349,6 +1375,8 @@ async def _fetch_url_impl(
     # re-validated and pinned below (after URL transforms), which is what closes
     # the DNS-rebinding window; this is just a fast pre-check on the raw input.
     hostname = parsed.hostname or ""
+    if error := _idn_ambiguity_error(hostname):
+        return {"error": error}
     verdict = await check_host(hostname)
     if verdict.blocked:
         return {"error": verdict.message}
@@ -1756,6 +1784,35 @@ async def _fetch_url_impl(
                 _log(f"FETCH {url} -> Home Depot ({len(content)} chars, {time.monotonic() - start:.1f}s)")
                 return {"content": content, "content_type": "markdown", "url": url}
             return result
+
+    # Grocery sites (food/page.py registry). A handler returns None for pages it
+    # does not cover, which take the HTML path.
+    if structured:
+        try:
+            from ..food.page import get_grocery, is_grocery
+
+            grocery = is_grocery(url)
+        except Exception as exc:  # noqa: BLE001 - one broken site module must not fail every fetch
+            _log(f"FETCH grocery registry unavailable ({type(exc).__name__}: {exc}); using the HTML path")
+            grocery = False
+        if grocery:
+            _hit = _intercept_cache_get(url)
+            if _hit:
+                return _hit
+            # The handler's deadline is what is left of the caller's timeout, so its own named error
+            # arrives before fetch's bare "timed out".
+            left = max(float(timeout) - (time.monotonic() - start) - 0.5, 1.0)
+            result = await get_grocery(url, timeout=left, browser_solver=browser_solver)
+            if result is not None:
+                if "content" in result:
+                    _intercept_cache_set(url, result["content"], "markdown")
+                    content = truncate(result["content"], max_tokens)
+                    _log(
+                        f"FETCH {url} -> grocery:{result.get('site')} "
+                        f"({len(content)} chars, {time.monotonic() - start:.1f}s)"
+                    )
+                    return {"content": content, "content_type": "markdown", "url": url}
+                return {k: v for k, v in result.items() if k != "site"}
 
     # Costco search/category pages — client-rendered from Costco's catalogue
     # search, which is read directly. A keyword the site redirects to a
@@ -2399,6 +2456,10 @@ async def _fetch_url_impl(
     if is_forum_feed and structured:
         fetch_url_str = forum_result.url
 
+    # `#page=N` addresses one slice of a sitemap. The fragment is never sent to
+    # the server; stripping it here also keeps it out of the request and cache.
+    fetch_url_str, sitemap_page, sitemap_start = parse_sitemap_fragment(fetch_url_str)
+
     # Vacuum Wars: read the comparison tool from its own uncached host rather
     # than the WordPress page, which is a cached copy of the same dataset and
     # can lag it. Only the exact tool URLs move; see route_compare_url().
@@ -2411,7 +2472,8 @@ async def _fetch_url_impl(
     # Compute normalized URL once for cache operations
     # Gated on `structured`: the write path below keys off cache_key alone,
     # so a non-structured request must not have one to write under.
-    cache_key = normalize_url(fetch_url_str) if cache and structured else None
+    # A paged read bypasses the cache (keys drop fragments, so pages would conflate).
+    cache_key = normalize_url(fetch_url_str) if cache and structured and sitemap_page is None and sitemap_start is None else None
 
     # Check cache (structured mode only: raw and non-GET requests bypass it)
     if cache and structured and cache_key:
@@ -2531,6 +2593,8 @@ async def _fetch_url_impl(
             _ = target.port
         except (TypeError, ValueError):
             return "Invalid URL."
+        if error := _idn_ambiguity_error(target.hostname):
+            return error
         h = _canon_host(target.hostname)
         if not h:
             return "Invalid URL (no host to resolve)."
@@ -2758,10 +2822,12 @@ async def _fetch_url_impl(
                                 "different or non-JSON route."
                             )
                         }
+                if signed_out := ebay_sign_in_redirect_error(current_url, next_url):
+                    return {"error": signed_out}
                 # Validate + pin the redirect target BEFORE connecting to it.
                 err = await _validate_and_pin(next_url)
                 if err:
-                    return {"error": "Redirect to private/internal host is not allowed."}
+                    return {"error": f"Redirect to {next_url} refused. {err}"}
                 is_reddit = next_reddit.is_reddit
                 if is_reddit and structured:
                     redirected_route = route_reddit_url_with_sort(
@@ -2979,6 +3045,18 @@ async def _fetch_url_impl(
     # Rewriting the field rather than just the local keeps `result.text` and the
     # image summary reading from the same corrected type; `result.headers` still
     # carries what the server actually sent.
+    if is_gzip_candidate(result.content, mime, result.final_url) and result.status_code < 400:
+        # Gzip sitemaps arrive as application/x-gzip with no Content-Encoding.
+        try:
+            gz_status, gz_payload = await run_isolated(
+                gunzip_worker, result.content, _sitemap.MAX_DECOMPRESSED_BYTES, timeout=min(float(timeout), 60.0)
+            )
+        except IsolatedProcessingError:
+            return {"error": "Gzip decompression failed within its safety limits."}
+        if gz_status == "error":
+            return {"error": str(gz_payload)}
+        result.content, inner_mime = classify_inflated(gz_payload, result.final_url, mime)
+        result.content_type = content_type = mime = sniff_content_type(result.content, "") or inner_mime
     sniffed = sniff_content_type(result.content, mime)
     if sniffed:
         _log(f"FETCH {url} -> content-type {mime or '(none)'} sniffed as {sniffed}")
@@ -3067,6 +3145,23 @@ async def _fetch_url_impl(
                 "content_type": "xml",
                 "url": result.final_url,
             }
+        try:
+            sm_status, sm_payload = await run_isolated(
+                render_sitemap_worker,
+                result.content,
+                sitemap_page,
+                fetch_url_str,
+                _sitemap.SITEMAP_PAGE_SIZE,
+                sitemap_start,
+                max(0, max_tokens) * 4,
+                timeout=min(float(timeout), 60.0),
+            )
+        except IsolatedProcessingError:
+            return {"error": "Sitemap parsing failed within its safety limits."}
+        if sm_status == "error":
+            return {"error": str(sm_payload)}
+        if sm_status == "ok":
+            return {"content": truncate(str(sm_payload), max_tokens), "content_type": "markdown", "url": result.final_url}
         try:
             rendered_feed = await run_isolated(
                 parse_and_format_feed,
@@ -3497,12 +3592,17 @@ async def _fetch_url_impl(
         # needs_dom_scan) so ordinary pages never pay for a second parse.
         js_render_note = None
         if structured and js_render.needs_dom_scan(html, markdown):
+            scan_timeout = min(float(timeout), 20.0)
             try:
-                markers, shell_metadata = await run_isolated(
-                    js_render.collect_shell_evidence,
-                    html,
-                    timeout=min(float(timeout), 20.0),
-                )
+                if is_amazon(effective_url):
+                    # Read without its Amabot slots, as the page is rendered.
+                    markers, shell_metadata = await run_isolated(
+                        _amazon_shell_evidence, html, timeout=scan_timeout
+                    )
+                else:
+                    markers, shell_metadata = await run_isolated(
+                        js_render.collect_shell_evidence, html, timeout=scan_timeout
+                    )
             except IsolatedProcessingError:
                 markers, shell_metadata = (), {}
             js_render_note = js_render.describe(markers, len(html), markdown, shell_metadata)

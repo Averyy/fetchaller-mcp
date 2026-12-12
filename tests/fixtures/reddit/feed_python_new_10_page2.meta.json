@@ -1,0 +1,28 @@
+{
+ "captured": "2026-12-11",
+ "request": {
+  "method": "POST",
+  "url": "https://gql-fed.reddit.com/",
+  "json": {
+   "operationName": "SubredditFeedSdui",
+   "variables": {
+    "after": "dDNfMXloajJvcA==",
+    "sort": "NEW",
+    "subredditName": "Python"
+   },
+   "extensions": {
+    "persistedQuery": {
+     "version": 1,
+     "sha256Hash": "5d2b722d6b627e1cb624d02f03687f4048113b6409bbd4ae7b481c0fc38490ca"
+    }
+   }
+  }
+ },
+ "status": 200,
+ "headers": {
+  "content-type": "application/graphql-response+json"
+ },
+ "url": "https://gql-fed.reddit.com/",
+ "emulation": "reddit_app",
+ "body_file": "feed_python_new_10_page2.json"
+}

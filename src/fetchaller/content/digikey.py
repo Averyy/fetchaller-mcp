@@ -35,13 +35,17 @@ def is_digikey(url: str) -> bool:
 # ---------------------------------------------------------------------------
 
 SELECTORS_LIST = [
-    # Site header (logo, search, cart, sign in)
+    # Site header (logo, search, cart, sign in). On product pages (2026-12-10) it is
+    # `<div class="global-header-envelope" data-testid="header-test">`, holding a
+    # category mega-menu that runs to ~900 lines of markdown.
     "#header",
     "[data-testid='header']",
+    "[data-testid='header-test']",
     "header",
-    # Site footer
+    # Site footer (`data-testid="footer-test"` on product pages)
     "#footer",
     "[data-testid='footer']",
+    "[data-testid='footer-test']",
     # Top navigation bar
     "#topnav",
     "[class*='top-nav']",

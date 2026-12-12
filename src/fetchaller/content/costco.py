@@ -263,8 +263,9 @@ def postprocess_costco(markdown: str) -> str:
 
     # Clean up product gallery images:
     # 1. Strip "Enlarge Product Preview N" alt text
-    # 2. Remove query params from costco-static URLs (sizing/format cruft)
-    # 3. Deduplicate (Costco renders full-size + thumbnail for each image)
+    # 2. Remove query params from the image CDN's URLs (sizing/format cruft):
+    #    costco-static.com, and gdx-assets.costco.com since 2026-12
+    # 3. Deduplicate (Costco renders preview, thumbnail and zoom for each image)
     _seen_images: set[str] = set()
     def _clean_costco_image(m: re.Match) -> str:
         url_part = m.group(2)
@@ -282,7 +283,11 @@ def postprocess_costco(markdown: str) -> str:
         alt = re.sub(r"Enlarge\s+Product\s+Preview\s*\d*", "", alt, flags=re.I).strip()
         return f"\n![{alt}]({clean_url})"
 
-    markdown = re.sub(r"\n!\[([^\]]*)\]\(([^\)]*costco-static\.com[^\)]*)\)", _clean_costco_image, markdown)
+    markdown = re.sub(
+        r"\n!\[([^\]]*)\]\(([^\)]*(?:costco-static\.com|gdx-assets\.costco\.com)[^\)]*)\)",
+        _clean_costco_image,
+        markdown,
+    )
 
     # Remove "Shop" standalone line (mega-menu trigger)
     markdown = re.sub(r"(?:^|\n)Shop(?=\n)", "\n", markdown)

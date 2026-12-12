@@ -1,0 +1,9 @@
+{
+ "request": "GET https://www.campbellsoup.ca/product/campbells-chunky-split-pea-with-ham/",
+ "recorded": "2026-12-09",
+ "status": 301,
+ "headers": {
+  "location": "https://www.campbellsoup.ca/our-brands/soups-and-chilis/campbells-chunky/"
+ },
+ "body": ""
+}

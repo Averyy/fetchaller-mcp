@@ -1,0 +1,7 @@
+{
+ "request": "GET https://www.danoneyogurt.ca/en/product/two-good/vanila/",
+ "recorded": "2026-12-09",
+ "status": 404,
+ "headers": {},
+ "body": "<title>Page not found - Danoneyogurt</title>"
+}

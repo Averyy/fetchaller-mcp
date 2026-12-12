@@ -1,0 +1,16 @@
+{
+ "captured": "2026-12-10",
+ "request": {
+  "method": "GET",
+  "url": "https://api.reddit.com/r/fetchallernosub9/hot.json?limit=250&raw_json=1",
+  "json": null
+ },
+ "status": 302,
+ "headers": {
+  "content-type": "text/plain; charset=UTF-8",
+  "location": "https://api.reddit.com/subreddits/search.json?q=fetchallernosub9"
+ },
+ "url": "https://api.reddit.com/r/fetchallernosub9/hot.json?limit=250&raw_json=1",
+ "emulation": "reddit_app",
+ "body_file": "subreddit_missing_redirect.txt"
+}

@@ -1,0 +1,626 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<!--[if IE 6]><html class="ie6" xmlns="http://www.w3.org/1999/xhtml"><![endif]-->
+<!--[if IE 7]><html class="lt-ie8 lt-ie9" xmlns="http://www.w3.org/1999/xhtml"><![endif]-->
+<!--[if IE 8]><html class="lt-ie9" xmlns="http://www.w3.org/1999/xhtml"><![endif]-->
+<!--[if gt IE 8]><!--><html xmlns="http://www.w3.org/1999/xhtml"><!--<![endif]-->
+<head>
+  <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=3.0, user-scalable=1" />
+  <meta name="referrer" content="origin" />
+  <meta name="HandheldFriendly" content="true" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Python asyncio documentation at DuckDuckGo</title>
+  <link title="DuckDuckGo (HTML)" type="application/opensearchdescription+xml" rel="search" href="//duckduckgo.com/opensearch_html_v2.xml" />
+  <link href="//duckduckgo.com/favicon.ico" rel="shortcut icon" />
+  <link rel="icon" href="//duckduckgo.com/favicon.ico" type="image/x-icon" />
+  <link id="icon60" rel="apple-touch-icon" href="//duckduckgo.com/assets/icons/meta/DDG-iOS-icon_60x60.png?v=2"/>
+  <link id="icon76" rel="apple-touch-icon" sizes="76x76" href="//duckduckgo.com/assets/icons/meta/DDG-iOS-icon_76x76.png?v=2"/>
+  <link id="icon120" rel="apple-touch-icon" sizes="120x120" href="//duckduckgo.com/assets/icons/meta/DDG-iOS-icon_120x120.png?v=2"/>
+  <link id="icon152" rel="apple-touch-icon" sizes="152x152" href="//duckduckgo.com/assets/icons/meta/DDG-iOS-icon_152x152.png?v=2"/>
+  <link rel="image_src" href="//duckduckgo.com/assets/icons/meta/DDG-icon_256x256.png">
+  <link rel="stylesheet" media="handheld, all" href="//duckduckgo.com/dist/h.40db1dfa329743dc7d0b.css" type="text/css"/>
+</head>
+
+<body class="body--html">
+  <a name="top" id="top"></a>
+
+  <form action="/html/" method="post">
+    <input type="text" name="state_hidden" id="state_hidden" />
+  </form>
+
+  <div>
+    <div class="site-wrapper-border"></div>
+
+    <div id="header" class="header cw header--html">
+      <a title="DuckDuckGo" href="/html/" class="header__logo-wrap"></a>
+
+      <form name="x" class="header__form" action="/html/" method="post">
+        <div class="search search--header">
+          <input name="q" autocomplete="off" class="search__input" id="search_form_input_homepage" type="text" value="Python asyncio documentation" />
+          <input name="b" id="search_button_homepage" class="search__button search__button--html" value="" title="Search" alt="Search" type="submit" />
+        </div>
+
+        
+        
+        
+        
+
+        <div class="frm__select">
+          <select name="kl">
+            
+              <option value="" >All Regions</option>
+            
+              <option value="ar-es" >Argentina</option>
+            
+              <option value="au-en" >Australia</option>
+            
+              <option value="at-de" >Austria</option>
+            
+              <option value="be-fr" >Belgium (fr)</option>
+            
+              <option value="be-nl" >Belgium (nl)</option>
+            
+              <option value="br-pt" >Brazil</option>
+            
+              <option value="bg-bg" >Bulgaria</option>
+            
+              <option value="ca-en" >Canada (en)</option>
+            
+              <option value="ca-fr" >Canada (fr)</option>
+            
+              <option value="ct-ca" >Catalonia</option>
+            
+              <option value="cl-es" >Chile</option>
+            
+              <option value="cn-zh" >China</option>
+            
+              <option value="co-es" >Colombia</option>
+            
+              <option value="hr-hr" >Croatia</option>
+            
+              <option value="cz-cs" >Czech Republic</option>
+            
+              <option value="dk-da" >Denmark</option>
+            
+              <option value="ee-et" >Estonia</option>
+            
+              <option value="fi-fi" >Finland</option>
+            
+              <option value="fr-fr" >France</option>
+            
+              <option value="de-de" >Germany</option>
+            
+              <option value="gr-el" >Greece</option>
+            
+              <option value="hk-tzh" >Hong Kong</option>
+            
+              <option value="hu-hu" >Hungary</option>
+            
+              <option value="is-is" >Iceland</option>
+            
+              <option value="in-en" >India (en)</option>
+            
+              <option value="id-en" >Indonesia (en)</option>
+            
+              <option value="ie-en" >Ireland</option>
+            
+              <option value="il-en" >Israel (en)</option>
+            
+              <option value="it-it" >Italy</option>
+            
+              <option value="jp-jp" >Japan</option>
+            
+              <option value="kr-kr" >Korea</option>
+            
+              <option value="lv-lv" >Latvia</option>
+            
+              <option value="lt-lt" >Lithuania</option>
+            
+              <option value="my-en" >Malaysia (en)</option>
+            
+              <option value="mx-es" >Mexico</option>
+            
+              <option value="nl-nl" >Netherlands</option>
+            
+              <option value="nz-en" >New Zealand</option>
+            
+              <option value="no-no" >Norway</option>
+            
+              <option value="pk-en" >Pakistan (en)</option>
+            
+              <option value="pe-es" >Peru</option>
+            
+              <option value="ph-en" >Philippines (en)</option>
+            
+              <option value="pl-pl" >Poland</option>
+            
+              <option value="pt-pt" >Portugal</option>
+            
+              <option value="ro-ro" >Romania</option>
+            
+              <option value="ru-ru" >Russia</option>
+            
+              <option value="xa-ar" >Saudi Arabia</option>
+            
+              <option value="sg-en" >Singapore</option>
+            
+              <option value="sk-sk" >Slovakia</option>
+            
+              <option value="sl-sl" >Slovenia</option>
+            
+              <option value="za-en" >South Africa</option>
+            
+              <option value="es-ca" >Spain (ca)</option>
+            
+              <option value="es-es" >Spain (es)</option>
+            
+              <option value="se-sv" >Sweden</option>
+            
+              <option value="ch-de" >Switzerland (de)</option>
+            
+              <option value="ch-fr" >Switzerland (fr)</option>
+            
+              <option value="tw-tzh" >Taiwan</option>
+            
+              <option value="th-en" >Thailand (en)</option>
+            
+              <option value="tr-tr" >Turkey</option>
+            
+              <option value="us-en" >US (English)</option>
+            
+              <option value="us-es" >US (Spanish)</option>
+            
+              <option value="ua-uk" >Ukraine</option>
+            
+              <option value="uk-en" >United Kingdom</option>
+            
+              <option value="vn-en" >Vietnam (en)</option>
+            
+          </select>
+        </div>
+
+        <div class="frm__select frm__select--last">
+          <select class="" name="df">
+            
+              <option value="" selected>Any Time</option>
+            
+              <option value="d" >Past Day</option>
+            
+              <option value="w" >Past Week</option>
+            
+              <option value="m" >Past Month</option>
+            
+              <option value="y" >Past Year</option>
+            
+          </select>
+        </div>
+      </form>
+    </div>
+
+    
+
+    
+      <!-- Web results are present -->
+      <div>
+        <div class="serp__results">
+          <div id="links" class="results">
+            
+
+            
+              
+                <div class="result results_links results_links_deep web-result ">
+                  <div class="links_main links_deep result__body"> <!-- This is the visible part -->
+                    
+                      <h2 class="result__title">
+                        <a rel="nofollow" class="result__a" href="//duckduckgo.com/l/?uddg=https%3A%2F%2Fdocs.python.org%2F3%2Flibrary%2Fasyncio.html&amp;rut=8e419b71cd9f4100d53a90854142a63c5ee180817d09dfb78dc472fe8d7cf095">asyncio — Asynchronous I/O — Python 3.15.3 documentation</a>
+                      </h2>
+
+                    
+
+                    
+                      <div class="result__extras">
+                        <div class="result__extras__url">
+                          <span class="result__icon">
+                            <a rel="nofollow" href="//duckduckgo.com/l/?uddg=https%3A%2F%2Fdocs.python.org%2F3%2Flibrary%2Fasyncio.html&amp;rut=8e419b71cd9f4100d53a90854142a63c5ee180817d09dfb78dc472fe8d7cf095">
+                              <img class="result__icon__img" width="16" height="16" alt="" src="//external-content.duckduckgo.com/ip3/docs.python.org.ico" name="i15" />
+                            </a>
+                          </span>
+                          <a class="result__url" href="//duckduckgo.com/l/?uddg=https%3A%2F%2Fdocs.python.org%2F3%2Flibrary%2Fasyncio.html&amp;rut=8e419b71cd9f4100d53a90854142a63c5ee180817d09dfb78dc472fe8d7cf095">
+                            docs.python.org/3/library/asyncio.html
+                          </a>
+                          
+                        </div>
+                      </div>
+                    
+
+                    
+                      
+                        <a class="result__snippet" href="//duckduckgo.com/l/?uddg=https%3A%2F%2Fdocs.python.org%2F3%2Flibrary%2Fasyncio.html&amp;rut=8e419b71cd9f4100d53a90854142a63c5ee180817d09dfb78dc472fe8d7cf095"><b>asyncio</b> is a library to write concurrent code using the async/await syntax. <b>asyncio</b> is used as a foundation for multiple <b>Python</b> asynchronous frameworks that provide high-performance network and web-servers, database connection libraries, distributed task queues, etc. <b>asyncio</b> is often a perfect fit for I/O-bound and high-level structured network code.</a>
+                      
+                    
+
+                    <div class="clear"></div>
+                  </div>
+                </div>
+              
+            
+              
+                <div class="result results_links results_links_deep web-result ">
+                  <div class="links_main links_deep result__body"> <!-- This is the visible part -->
+                    
+                      <h2 class="result__title">
+                        <a rel="nofollow" class="result__a" href="//duckduckgo.com/l/?uddg=https%3A%2F%2Fdocs.python.org%2F3%2Flibrary%2Fasyncio%2Ddev.html&amp;rut=bd6d90f187fe8ba09ecc1c4606a738b2d623779b7884b59a85491460dc111f98">Developing with asyncio — Python 3.15.3 documentation</a>
+                      </h2>
+
+                    
+
+                    
+                      <div class="result__extras">
+                        <div class="result__extras__url">
+                          <span class="result__icon">
+                            <a rel="nofollow" href="//duckduckgo.com/l/?uddg=https%3A%2F%2Fdocs.python.org%2F3%2Flibrary%2Fasyncio%2Ddev.html&amp;rut=bd6d90f187fe8ba09ecc1c4606a738b2d623779b7884b59a85491460dc111f98">
+                              <img class="result__icon__img" width="16" height="16" alt="" src="//external-content.duckduckgo.com/ip3/docs.python.org.ico" name="i15" />
+                            </a>
+                          </span>
+                          <a class="result__url" href="//duckduckgo.com/l/?uddg=https%3A%2F%2Fdocs.python.org%2F3%2Flibrary%2Fasyncio%2Ddev.html&amp;rut=bd6d90f187fe8ba09ecc1c4606a738b2d623779b7884b59a85491460dc111f98">
+                            docs.python.org/3/library/asyncio-dev.html
+                          </a>
+                          
+                        </div>
+                      </div>
+                    
+
+                    
+                      
+                        <a class="result__snippet" href="//duckduckgo.com/l/?uddg=https%3A%2F%2Fdocs.python.org%2F3%2Flibrary%2Fasyncio%2Ddev.html&amp;rut=bd6d90f187fe8ba09ecc1c4606a738b2d623779b7884b59a85491460dc111f98">Asynchronous programming is different from classic &quot;sequential&quot; programming. This page lists common mistakes and traps and explains how to avoid them. Debug Mode: By default <b>asyncio</b> runs in product...</a>
+                      
+                    
+
+                    <div class="clear"></div>
+                  </div>
+                </div>
+              
+            
+              
+                <div class="result results_links results_links_deep web-result ">
+                  <div class="links_main links_deep result__body"> <!-- This is the visible part -->
+                    
+                      <h2 class="result__title">
+                        <a rel="nofollow" class="result__a" href="//duckduckgo.com/l/?uddg=https%3A%2F%2Frealpython.com%2Fasync%2Dio%2Dpython%2F&amp;rut=c3dcadf47960945db5214e082372d2433c5b558459e2f52dd826a5aa795a40bf">Python&#x27;s asyncio: A Hands-On Walkthrough - Real Python</a>
+                      </h2>
+
+                    
+
+                    
+                      <div class="result__extras">
+                        <div class="result__extras__url">
+                          <span class="result__icon">
+                            <a rel="nofollow" href="//duckduckgo.com/l/?uddg=https%3A%2F%2Frealpython.com%2Fasync%2Dio%2Dpython%2F&amp;rut=c3dcadf47960945db5214e082372d2433c5b558459e2f52dd826a5aa795a40bf">
+                              <img class="result__icon__img" width="16" height="16" alt="" src="//external-content.duckduckgo.com/ip3/realpython.com.ico" name="i15" />
+                            </a>
+                          </span>
+                          <a class="result__url" href="//duckduckgo.com/l/?uddg=https%3A%2F%2Frealpython.com%2Fasync%2Dio%2Dpython%2F&amp;rut=c3dcadf47960945db5214e082372d2433c5b558459e2f52dd826a5aa795a40bf">
+                            realpython.com/async-io-python/
+                          </a>
+                          
+                        </div>
+                      </div>
+                    
+
+                    
+                      
+                        <a class="result__snippet" href="//duckduckgo.com/l/?uddg=https%3A%2F%2Frealpython.com%2Fasync%2Dio%2Dpython%2F&amp;rut=c3dcadf47960945db5214e082372d2433c5b558459e2f52dd826a5aa795a40bf">Explore how <b>Python</b> <b>asyncio</b> works and when to use it. Follow hands-on examples to build efficient programs with coroutines and awaitable tasks.</a>
+                      
+                    
+
+                    <div class="clear"></div>
+                  </div>
+                </div>
+              
+            
+              
+                <div class="result results_links results_links_deep web-result ">
+                  <div class="links_main links_deep result__body"> <!-- This is the visible part -->
+                    
+                      <h2 class="result__title">
+                        <a rel="nofollow" class="result__a" href="//duckduckgo.com/l/?uddg=https%3A%2F%2Fwww.geeksforgeeks.org%2Fpython%2Fasyncio%2Din%2Dpython%2F&amp;rut=8006e2b3b8caa3848f4c278fe7f4a53c316e239ceccc84399c42be76d7f1f07e">asyncio in Python - GeeksforGeeks</a>
+                      </h2>
+
+                    
+
+                    
+                      <div class="result__extras">
+                        <div class="result__extras__url">
+                          <span class="result__icon">
+                            <a rel="nofollow" href="//duckduckgo.com/l/?uddg=https%3A%2F%2Fwww.geeksforgeeks.org%2Fpython%2Fasyncio%2Din%2Dpython%2F&amp;rut=8006e2b3b8caa3848f4c278fe7f4a53c316e239ceccc84399c42be76d7f1f07e">
+                              <img class="result__icon__img" width="16" height="16" alt="" src="//external-content.duckduckgo.com/ip3/www.geeksforgeeks.org.ico" name="i15" />
+                            </a>
+                          </span>
+                          <a class="result__url" href="//duckduckgo.com/l/?uddg=https%3A%2F%2Fwww.geeksforgeeks.org%2Fpython%2Fasyncio%2Din%2Dpython%2F&amp;rut=8006e2b3b8caa3848f4c278fe7f4a53c316e239ceccc84399c42be76d7f1f07e">
+                            www.geeksforgeeks.org/python/asyncio-in-python/
+                          </a>
+                          
+                        </div>
+                      </div>
+                    
+
+                    
+                      
+                        <a class="result__snippet" href="//duckduckgo.com/l/?uddg=https%3A%2F%2Fwww.geeksforgeeks.org%2Fpython%2Fasyncio%2Din%2Dpython%2F&amp;rut=8006e2b3b8caa3848f4c278fe7f4a53c316e239ceccc84399c42be76d7f1f07e"><b>Asyncio</b> is used as a foundation for multiple <b>Python</b> asynchronous frameworks that provide high-performance network and web servers, database connection libraries, distributed task queues, etc Asynchronous Programming with <b>Asyncio</b> in <b>Python</b> In the example below, we&#x27;ll create a function and make it asynchronous using the async keyword.</a>
+                      
+                    
+
+                    <div class="clear"></div>
+                  </div>
+                </div>
+              
+            
+              
+                <div class="result results_links results_links_deep web-result ">
+                  <div class="links_main links_deep result__body"> <!-- This is the visible part -->
+                    
+                      <h2 class="result__title">
+                        <a rel="nofollow" class="result__a" href="//duckduckgo.com/l/?uddg=https%3A%2F%2Frealpython.com%2Fref%2Fstdlib%2Fasyncio%2F&amp;rut=36e8608b6ccf6554e862963c187f0f69233ec64879574175b68d3f7981858008">asyncio | Python Standard Library - Real Python</a>
+                      </h2>
+
+                    
+
+                    
+                      <div class="result__extras">
+                        <div class="result__extras__url">
+                          <span class="result__icon">
+                            <a rel="nofollow" href="//duckduckgo.com/l/?uddg=https%3A%2F%2Frealpython.com%2Fref%2Fstdlib%2Fasyncio%2F&amp;rut=36e8608b6ccf6554e862963c187f0f69233ec64879574175b68d3f7981858008">
+                              <img class="result__icon__img" width="16" height="16" alt="" src="//external-content.duckduckgo.com/ip3/realpython.com.ico" name="i15" />
+                            </a>
+                          </span>
+                          <a class="result__url" href="//duckduckgo.com/l/?uddg=https%3A%2F%2Frealpython.com%2Fref%2Fstdlib%2Fasyncio%2F&amp;rut=36e8608b6ccf6554e862963c187f0f69233ec64879574175b68d3f7981858008">
+                            realpython.com/ref/stdlib/asyncio/
+                          </a>
+                          
+                        </div>
+                      </div>
+                    
+
+                    
+                      
+                        <a class="result__snippet" href="//duckduckgo.com/l/?uddg=https%3A%2F%2Frealpython.com%2Fref%2Fstdlib%2Fasyncio%2F&amp;rut=36e8608b6ccf6554e862963c187f0f69233ec64879574175b68d3f7981858008">The <b>Python</b> <b>asyncio</b> module provides a framework for writing asynchronous programs using coroutines, event loops, and tasks. It allows you to write concurrent code using the async and await keywords, making it easier to manage I/O-bound tasks in your code.</a>
+                      
+                    
+
+                    <div class="clear"></div>
+                  </div>
+                </div>
+              
+            
+              
+                <div class="result results_links results_links_deep web-result ">
+                  <div class="links_main links_deep result__body"> <!-- This is the visible part -->
+                    
+                      <h2 class="result__title">
+                        <a rel="nofollow" class="result__a" href="//duckduckgo.com/l/?uddg=https%3A%2F%2Fwww.scribd.com%2Fdocument%2F539821874%2Fasyncio&amp;rut=4472e783deabe379b7eef7b8c37b89e8fe392cc7b5134c0ce6dab1f8b93f8d54">Official Python Asyncio Documentation</a>
+                      </h2>
+
+                    
+
+                    
+                      <div class="result__extras">
+                        <div class="result__extras__url">
+                          <span class="result__icon">
+                            <a rel="nofollow" href="//duckduckgo.com/l/?uddg=https%3A%2F%2Fwww.scribd.com%2Fdocument%2F539821874%2Fasyncio&amp;rut=4472e783deabe379b7eef7b8c37b89e8fe392cc7b5134c0ce6dab1f8b93f8d54">
+                              <img class="result__icon__img" width="16" height="16" alt="" src="//external-content.duckduckgo.com/ip3/www.scribd.com.ico" name="i15" />
+                            </a>
+                          </span>
+                          <a class="result__url" href="//duckduckgo.com/l/?uddg=https%3A%2F%2Fwww.scribd.com%2Fdocument%2F539821874%2Fasyncio&amp;rut=4472e783deabe379b7eef7b8c37b89e8fe392cc7b5134c0ce6dab1f8b93f8d54">
+                            www.scribd.com/document/539821874/asyncio
+                          </a>
+                          
+                        </div>
+                      </div>
+                    
+
+                    
+                      
+                        <a class="result__snippet" href="//duckduckgo.com/l/?uddg=https%3A%2F%2Fwww.scribd.com%2Fdocument%2F539821874%2Fasyncio&amp;rut=4472e783deabe379b7eef7b8c37b89e8fe392cc7b5134c0ce6dab1f8b93f8d54">This document is the <b>documentation</b> for the <b>asyncio</b> library in <b>Python</b>. It covers topics such as why to use <b>asyncio</b>, getting started, basic examples of <b>asyncio</b> code including a &quot;Hello World&quot; example, more advanced topics like TCP clients/servers and threading, and information for contributors on building the <b>documentation</b>. The <b>documentation</b> is written for <b>Python</b> 3.5 and higher to take advantage ...</a>
+                      
+                    
+
+                    <div class="clear"></div>
+                  </div>
+                </div>
+              
+            
+              
+                <div class="result results_links results_links_deep web-result ">
+                  <div class="links_main links_deep result__body"> <!-- This is the visible part -->
+                    
+                      <h2 class="result__title">
+                        <a rel="nofollow" class="result__a" href="//duckduckgo.com/l/?uddg=http%3A%2F%2Fdocs.aiohttp.org%2Fen%2Fstable%2Findex.html&amp;rut=995fa817b23682f1e70cef991af3bcf12277b913edb7d4f60280545325d4268f">Welcome to AIOHTTP — aiohttp 3.14.5 documentation</a>
+                      </h2>
+
+                    
+
+                    
+                      <div class="result__extras">
+                        <div class="result__extras__url">
+                          <span class="result__icon">
+                            <a rel="nofollow" href="//duckduckgo.com/l/?uddg=http%3A%2F%2Fdocs.aiohttp.org%2Fen%2Fstable%2Findex.html&amp;rut=995fa817b23682f1e70cef991af3bcf12277b913edb7d4f60280545325d4268f">
+                              <img class="result__icon__img" width="16" height="16" alt="" src="//external-content.duckduckgo.com/ip3/docs.aiohttp.org.ico" name="i15" />
+                            </a>
+                          </span>
+                          <a class="result__url" href="//duckduckgo.com/l/?uddg=http%3A%2F%2Fdocs.aiohttp.org%2Fen%2Fstable%2Findex.html&amp;rut=995fa817b23682f1e70cef991af3bcf12277b913edb7d4f60280545325d4268f">
+                            docs.aiohttp.org/en/stable/index.html
+                          </a>
+                          
+                        </div>
+                      </div>
+                    
+
+                    
+                      
+                        <a class="result__snippet" href="//duckduckgo.com/l/?uddg=http%3A%2F%2Fdocs.aiohttp.org%2Fen%2Fstable%2Findex.html&amp;rut=995fa817b23682f1e70cef991af3bcf12277b913edb7d4f60280545325d4268f">Welcome to AIOHTTP ¶ Asynchronous HTTP Client/Server for <b>asyncio</b> and <b>Python</b>. Current version is 3.14.5. Key Features ¶ Supports both Client and HTTP Server. Supports both Server WebSockets and Client WebSockets out-of-the-box without the Callback Hell. Web-server has Middlewares, Signals and pluggable routing. Client supports middleware for customizing request/response processing. Library ...</a>
+                      
+                    
+
+                    <div class="clear"></div>
+                  </div>
+                </div>
+              
+            
+              
+                <div class="result results_links results_links_deep web-result ">
+                  <div class="links_main links_deep result__body"> <!-- This is the visible part -->
+                    
+                      <h2 class="result__title">
+                        <a rel="nofollow" class="result__a" href="//duckduckgo.com/l/?uddg=https%3A%2F%2Fgithub.com%2Fasyncio%2Ddocs%2Fasyncio%2Ddoc&amp;rut=02eb897de962da9ea8b61b4a4ae485545892c221f2bf1919f066c1a78f41b937">GitHub - asyncio-docs/asyncio-doc: Asyncio documentation</a>
+                      </h2>
+
+                    
+
+                    
+                      <div class="result__extras">
+                        <div class="result__extras__url">
+                          <span class="result__icon">
+                            <a rel="nofollow" href="//duckduckgo.com/l/?uddg=https%3A%2F%2Fgithub.com%2Fasyncio%2Ddocs%2Fasyncio%2Ddoc&amp;rut=02eb897de962da9ea8b61b4a4ae485545892c221f2bf1919f066c1a78f41b937">
+                              <img class="result__icon__img" width="16" height="16" alt="" src="//external-content.duckduckgo.com/ip3/github.com.ico" name="i15" />
+                            </a>
+                          </span>
+                          <a class="result__url" href="//duckduckgo.com/l/?uddg=https%3A%2F%2Fgithub.com%2Fasyncio%2Ddocs%2Fasyncio%2Ddoc&amp;rut=02eb897de962da9ea8b61b4a4ae485545892c221f2bf1919f066c1a78f41b937">
+                            github.com/asyncio-docs/asyncio-doc
+                          </a>
+                          
+                        </div>
+                      </div>
+                    
+
+                    
+                      
+                        <a class="result__snippet" href="//duckduckgo.com/l/?uddg=https%3A%2F%2Fgithub.com%2Fasyncio%2Ddocs%2Fasyncio%2Ddoc&amp;rut=02eb897de962da9ea8b61b4a4ae485545892c221f2bf1919f066c1a78f41b937">Tutorials should use <b>Python</b> 3.5 async and await keywords rather than @<b>asyncio</b>.coroutine and yield from.</a>
+                      
+                    
+
+                    <div class="clear"></div>
+                  </div>
+                </div>
+              
+            
+              
+                <div class="result results_links results_links_deep web-result ">
+                  <div class="links_main links_deep result__body"> <!-- This is the visible part -->
+                    
+                      <h2 class="result__title">
+                        <a rel="nofollow" class="result__a" href="//duckduckgo.com/l/?uddg=https%3A%2F%2Fstackpractices.com%2Fguides%2Fcomplete%2Dguide%2Dpython%2Dasyncio%2F&amp;rut=9486007219c92b8eadd662a7a4560b4c12757b627cdf9de74e62221bb6d48dd9">Complete Guide to Python Asyncio | StackPractices</a>
+                      </h2>
+
+                    
+
+                    
+                      <div class="result__extras">
+                        <div class="result__extras__url">
+                          <span class="result__icon">
+                            <a rel="nofollow" href="//duckduckgo.com/l/?uddg=https%3A%2F%2Fstackpractices.com%2Fguides%2Fcomplete%2Dguide%2Dpython%2Dasyncio%2F&amp;rut=9486007219c92b8eadd662a7a4560b4c12757b627cdf9de74e62221bb6d48dd9">
+                              <img class="result__icon__img" width="16" height="16" alt="" src="//external-content.duckduckgo.com/ip3/stackpractices.com.ico" name="i15" />
+                            </a>
+                          </span>
+                          <a class="result__url" href="//duckduckgo.com/l/?uddg=https%3A%2F%2Fstackpractices.com%2Fguides%2Fcomplete%2Dguide%2Dpython%2Dasyncio%2F&amp;rut=9486007219c92b8eadd662a7a4560b4c12757b627cdf9de74e62221bb6d48dd9">
+                            stackpractices.com/guides/complete-guide-python-asyncio/
+                          </a>
+                          
+                        </div>
+                      </div>
+                    
+
+                    
+                      
+                        <a class="result__snippet" href="//duckduckgo.com/l/?uddg=https%3A%2F%2Fstackpractices.com%2Fguides%2Fcomplete%2Dguide%2Dpython%2Dasyncio%2F&amp;rut=9486007219c92b8eadd662a7a4560b4c12757b627cdf9de74e62221bb6d48dd9">Complete Guide to <b>Python</b> <b>Asyncio</b> Learn <b>asyncio</b> for real workloads: coroutines, tasks, event loops, cancellation, backpressure, HTTP clients, websockets, testing ...</a>
+                      
+                    
+
+                    <div class="clear"></div>
+                  </div>
+                </div>
+              
+            
+              
+                <div class="result results_links results_links_deep web-result ">
+                  <div class="links_main links_deep result__body"> <!-- This is the visible part -->
+                    
+                      <h2 class="result__title">
+                        <a rel="nofollow" class="result__a" href="//duckduckgo.com/l/?uddg=https%3A%2F%2Fwww.w3schools.com%2Fpython%2Fref_module_asyncio.asp&amp;rut=d721d0642d1684ecc7fba51c431603cec7d4c614f59923a6f1ae9f99b18e5cc4">Python asyncio Module - W3Schools</a>
+                      </h2>
+
+                    
+
+                    
+                      <div class="result__extras">
+                        <div class="result__extras__url">
+                          <span class="result__icon">
+                            <a rel="nofollow" href="//duckduckgo.com/l/?uddg=https%3A%2F%2Fwww.w3schools.com%2Fpython%2Fref_module_asyncio.asp&amp;rut=d721d0642d1684ecc7fba51c431603cec7d4c614f59923a6f1ae9f99b18e5cc4">
+                              <img class="result__icon__img" width="16" height="16" alt="" src="//external-content.duckduckgo.com/ip3/www.w3schools.com.ico" name="i15" />
+                            </a>
+                          </span>
+                          <a class="result__url" href="//duckduckgo.com/l/?uddg=https%3A%2F%2Fwww.w3schools.com%2Fpython%2Fref_module_asyncio.asp&amp;rut=d721d0642d1684ecc7fba51c431603cec7d4c614f59923a6f1ae9f99b18e5cc4">
+                            www.w3schools.com/python/ref_module_asyncio.asp
+                          </a>
+                          
+                        </div>
+                      </div>
+                    
+
+                    
+                      
+                        <a class="result__snippet" href="//duckduckgo.com/l/?uddg=https%3A%2F%2Fwww.w3schools.com%2Fpython%2Fref_module_asyncio.asp&amp;rut=d721d0642d1684ecc7fba51c431603cec7d4c614f59923a6f1ae9f99b18e5cc4">The <b>asyncio</b> module provides an event loop, tasks, and I/O primitives for concurrent code.</a>
+                      
+                    
+
+                    <div class="clear"></div>
+                  </div>
+                </div>
+              
+            
+
+            
+              
+              
+                <div class="nav-link">
+                  <form action="/html/" method="post">
+                    <input type="submit" class='btn btn--alt' value="Next" />
+                    <input type="hidden" name="q" value="Python asyncio documentation" />
+                    <input type="hidden" name="s" value="10" />
+                    <input type="hidden" name="nextParams" value="" />
+                    <input type="hidden" name="v" value="l" />
+                    <input type="hidden" name="o" value="json" />
+                    <input type="hidden" name="dc" value="11" />
+                    <input type="hidden" name="api" value="d.js" />
+                    <input type="hidden" name="vqd" value="4-217646696074831210665036691508689028023" />
+
+                    
+                    
+                    
+                      <input name="kl" value="wt-wt" type="hidden" />
+                    
+                    
+                    
+                    
+                  </form>
+                </div>
+              
+            
+
+            <div class="feedback-btn">
+              <a rel="nofollow" href="//duckduckgo.com/feedback.html" target="_new">Feedback</a>
+            </div>
+            <div class="clear"></div>
+          </div>
+        </div>
+      </div> <!-- links wrapper //-->
+    
+  </div>
+
+  <div id="bottom_spacing2"></div>
+
+  
+    <img src="//duckduckgo.com/t/sl_h"/>
+  
+</body>
+</html>

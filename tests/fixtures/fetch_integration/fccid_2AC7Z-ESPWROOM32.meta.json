@@ -1,0 +1,15 @@
+{
+ "captured": "2026-12-11",
+ "request": {
+  "method": "GET",
+  "url": "https://fccid.io/2AC7Z-ESPWROOM32",
+  "json": null
+ },
+ "status": 200,
+ "headers": {
+  "content-type": "text/html; charset=UTF-8"
+ },
+ "url": "https://fccid.io/2AC7Z-ESPWROOM32",
+ "emulation": "Profile.Chrome154",
+ "body_file": "fccid_2AC7Z-ESPWROOM32.html"
+}

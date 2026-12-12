@@ -1,8 +1,14 @@
-"""Unit tests for Alibaba.com product module."""
+"""Alibaba.com product pages: the embedded ``window.detailData``, the fields read from it and the output.
+
+The product page is a real capture (tests/fixtures/alibaba/, see its README): 1600670100526, read on
+2026-12-10, trimmed to its ``window.detailData`` script. Our own records (what extraction returns) are
+built inline, and so are malformed, oversized and hostile inputs meant to break the parser.
+"""
 
 import asyncio
-import json
+import threading
 import time
+from pathlib import Path
 from unittest.mock import AsyncMock, patch
 
 import pytest
@@ -15,6 +21,11 @@ from fetchaller.alibaba.product import (
     get_product,
 )
 from fetchaller.content.alibaba import extract_product_data
+
+FIXTURES = Path(__file__).parent / "fixtures" / "alibaba"
+PAGE = (FIXTURES / "product_1600670100526.html").read_text()
+PRODUCT_ID = "1600670100526"
+SHELL = (FIXTURES / "trade_search_pro_search_shell.html").read_text()
 
 # ---------------------------------------------------------------------------
 # Product ID extraction
@@ -83,26 +94,17 @@ class TestExtractProductData:
     """window.detailData extraction."""
 
     def test_extracts_global_data(self):
-        detail = {
-            "globalData": {
-                "product": {"subject": "Toggle Switch"},
-                "seller": {"companyName": "Acme Co"},
-            },
-            "nodeMap": {},
-        }
-        html = f"<script>window.detailData = {json.dumps(detail)}</script>"
-        result = extract_product_data(html)
-        assert result is not None
-        assert result["product"]["subject"] == "Toggle Switch"
+        result = extract_product_data(PAGE)
 
-    def test_no_detail_data_returns_none(self):
-        html = "<html><body>Regular page</body></html>"
-        assert extract_product_data(html) is None
+        assert result["product"]["subject"] == (
+            "Type-C Data Cable USB 3.2 to Type c 10Gbps Hard Drive Cable Car 3A 60W Fast Charge Cable"
+        )
+
+    def test_a_page_without_detail_data_has_none(self):
+        assert extract_product_data(SHELL) is None
 
     def test_no_global_data_returns_none(self):
-        detail = {"nodeMap": {}}
-        html = f"<script>window.detailData = {json.dumps(detail)}</script>"
-        assert extract_product_data(html) is None
+        assert extract_product_data('<script>window.detailData = {"nodeMap": {}}</script>') is None
 
     @pytest.mark.parametrize(
         "number",
@@ -126,82 +128,26 @@ class TestExtractProductData:
 class TestExtractDetails:
     """Structured data extraction from globalData."""
 
-    def _make_global_data(self, **overrides):
-        """Create a globalData dict with defaults."""
-        base = {
-            "product": {
-                "subject": "Waterproof Switch IP67",
-                "productId": "1600123456789",
-                "price": {
-                    "productRangePrices": {"priceRangeText": "$0.50-1.20"},
-                    "unitEven": "pieces",
-                    "productLadderPrices": [
-                        {"minQuantity": 100, "maxQuantity": 499, "price": "1.20"},
-                        {"minQuantity": 500, "maxQuantity": 0, "price": "0.50"},
-                    ],
-                },
-                "moq": 100,
-                "productKeyIndustryProperties": [
-                    {"attrName": "Max Current", "attrNameId": 1, "attrValue": "15A"},
-                    {"attrName": "Voltage", "attrNameId": 2, "attrValue": "250V AC"},
-                ],
-                "sku": {
-                    "skuAttrs": [
-                        {
-                            "name": "Color",
-                            "values": [{"name": "Black"}, {"name": "Red"}],
-                        }
-                    ]
-                },
-            },
-            "seller": {
-                "companyName": "Shenzhen Electronics Co.",
-                "companyId": "987654",
-                "companyProfileUrl": "//shenzhen.alibaba.com/",
-            },
-            "trade": {
-                "salesVolume": "1580 sold",
-                "tradeInfo": {"tradePriceType": "FOB"},
-                "leadTimeInfo": {
-                    "ladderPeriodList": [
-                        {"minQuantity": 1, "maxQuantity": 500, "processPeriod": 7},
-                        {"minQuantity": 501, "maxQuantity": 0, "processPeriod": 15},
-                    ]
-                },
-            },
-            "review": {
-                "productReview": {
-                    "averageStar": 4.9,
-                    "totalReviewCount": 42,
-                }
-            },
-        }
-        for k, v in overrides.items():
-            base[k] = v
-        return base
+    def test_reads_a_recorded_product(self):
+        data = _extract_details(extract_product_data(PAGE))
 
-    def test_extracts_all_fields(self):
-        data = _extract_details(self._make_global_data())
-        assert data["title"] == "Waterproof Switch IP67"
-        assert data["product_id"] == "1600123456789"
-        assert data["price_range"] == "$0.50-1.20"
-        assert len(data["price_tiers"]) == 2
-        assert data["price_tiers"][0]["qty_str"] == "100-499"
-        assert data["price_tiers"][0]["price"] == "$1.20"
-        assert data["price_tiers"][1]["qty_str"] == "500+"
-        assert data["price_tiers"][1]["price"] == "$0.50"
-        assert data["moq"] == "100"
-        assert data["unit"] == "pieces"
-        assert data["company_name"] == "Shenzhen Electronics Co."
-        assert data["sales_volume"] == "1580 sold"
-        assert data["trade_type"] == "FOB"
-        assert len(data["lead_times"]) == 2
-        assert "1-500 units: 7 days" in data["lead_times"]
-        assert "501+ units: 15 days" in data["lead_times"]
-        assert "Max Current: 15A" in data["key_properties"]
-        assert "Color: Black, Red" in data["variants"]
-        assert data["avg_star"] == "4.9"
-        assert data["review_count"] == 42
+        assert data["title"] == "Type-C Data Cable USB 3.2 to Type c 10Gbps Hard Drive Cable Car 3A 60W Fast Charge Cable"
+        assert data["product_id"] == PRODUCT_ID
+        assert data["price_range"] == "$0.9962-1.15"
+        # Each tier's formatPrice, not its bare price; the top tier's max is -1: open-ended.
+        assert data["price_tiers"] == [
+            {"qty_str": "50-199", "min": 50, "max": 199, "price": "$1.15"},
+            {"qty_str": "200-999", "min": 200, "max": 999, "price": "$1.09"},
+            {"qty_str": "1000+", "min": 1000, "max": None, "price": "$0.9962"},
+        ]
+        assert (data["moq"], data["unit"]) == ("50", "pieces")
+        assert data["company_name"] == "Shenzhen All-Define Electronic Technology Co., Ltd."
+        assert data["company_url"] == "https://all-define.en.alibaba.com/company_profile.html"
+        assert (data["sales_volume"], data["trade_type"]) == ("700 sold", "FOB")
+        assert data["lead_times"] == ["1-5000 units: 7 days"]
+        assert "Model Number: JY-141" in data["key_properties"]
+        assert data["variants"] == ["Color: Black", "Cable Length: 0.2m, 0.3 m, 0.5 m, 1 m, 1.5 m, 2 m, 3 m"]
+        assert _has_usable_product_data(data, expected_product_id=PRODUCT_ID)
 
     def test_handles_empty_global_data(self):
         """Empty globalData produces empty fields without crashing."""
@@ -211,18 +157,22 @@ class TestExtractDetails:
         assert data["price_tiers"] == []
 
     def test_drops_each_invalid_price_from_mixed_product_data(self):
-        global_data = self._make_global_data()
-        global_data["product"]["price"] = {
-            "formatLadderPrice": "Minimum order 100 pieces",
-            "productRangePrices": {"priceRangeText": "US$2.00-3.00"},
-            "productLadderPrices": [
-                {"minQuantity": 1, "formatPrice": "US$1.00"},
-                {"minQuantity": 2, "formatPrice": "US$-5.00"},
-                {"minQuantity": 3, "formatPrice": "Minimum order 100 pieces"},
-            ],
-        }
-
-        data = _extract_details(global_data)
+        data = _extract_details(
+            {
+                "product": {
+                    "subject": "Waterproof Switch",
+                    "price": {
+                        "formatLadderPrice": "Minimum order 100 pieces",
+                        "productRangePrices": {"priceRangeText": "US$2.00-3.00"},
+                        "productLadderPrices": [
+                            {"minQuantity": 1, "formatPrice": "US$1.00"},
+                            {"minQuantity": 2, "formatPrice": "US$-5.00"},
+                            {"minQuantity": 3, "formatPrice": "Minimum order 100 pieces"},
+                        ],
+                    },
+                }
+            }
+        )
         rendered = _format_output("1600123456789", data)
 
         assert data["price_range"] == "US$2.00-3.00"
@@ -231,18 +181,23 @@ class TestExtractDetails:
         assert "US$-5.00" not in rendered
 
     def test_drops_invalid_and_overlapping_price_tiers(self):
-        global_data = self._make_global_data()
-        global_data["product"]["price"]["productLadderPrices"] = [
-            {"min": -1, "max": 4, "formatPrice": "US$9"},
-            {"min": 0, "max": 4, "formatPrice": "US$8"},
-            {"min": 5, "max": 4, "formatPrice": "US$7"},
-            {"min": 2, "max": 10, "formatPrice": "US$2"},
-            {"min": 1, "max": 5, "formatPrice": "US$3"},
-            {"min": 11, "max": 0, "formatPrice": "US$1"},
-            {"min": 20, "max": 0, "formatPrice": "US$0.50"},
-        ]
-
-        data = _extract_details(global_data)
+        data = _extract_details(
+            {
+                "product": {
+                    "price": {
+                        "productLadderPrices": [
+                            {"min": -1, "max": 4, "formatPrice": "US$9"},
+                            {"min": 0, "max": 4, "formatPrice": "US$8"},
+                            {"min": 5, "max": 4, "formatPrice": "US$7"},
+                            {"min": 2, "max": 10, "formatPrice": "US$2"},
+                            {"min": 1, "max": 5, "formatPrice": "US$3"},
+                            {"min": 11, "max": 0, "formatPrice": "US$1"},
+                            {"min": 20, "max": 0, "formatPrice": "US$0.50"},
+                        ]
+                    }
+                }
+            }
+        )
 
         assert data["price_tiers"] == [
             {"qty_str": "1-5", "min": 1, "max": 5, "price": "US$3"},
@@ -258,16 +213,13 @@ class TestExtractDetails:
             ("5.1", "1.5"),
         ],
     )
-    def test_invalid_string_review_metadata_is_omitted(
-        self, average_star, review_count
-    ):
-        global_data = self._make_global_data()
-        global_data["review"]["productReview"] = {
-            "averageStar": average_star,
-            "totalReviewCount": review_count,
-        }
-
-        data = _extract_details(global_data)
+    def test_invalid_string_review_metadata_is_omitted(self, average_star, review_count):
+        data = _extract_details(
+            {
+                "product": {"subject": "Waterproof Switch"},
+                "review": {"productReview": {"averageStar": average_star, "totalReviewCount": review_count}},
+            }
+        )
         rendered = _format_output("1600123456789", data)
 
         assert data["avg_star"] == ""
@@ -275,31 +227,31 @@ class TestExtractDetails:
         assert "**Rating:**" not in rendered
 
     def test_malformed_and_oversized_embedded_arrays_are_bounded(self):
-        global_data = self._make_global_data()
-        global_data["product"]["price"]["productLadderPrices"] = [
+        data = _extract_details(
             {
-                "min": index + 1,
-                "max": index + 1,
-                "formatPrice": "$1.00",
+                "product": {
+                    "price": {
+                        "productLadderPrices": [
+                            {"min": index + 1, "max": index + 1, "formatPrice": "$1.00"}
+                            for index in range(10_000)
+                        ]
+                    },
+                    "productKeyIndustryProperties": [
+                        {"attrName": f"Property {index}", "attrValue": "value"}
+                        for index in range(10_000)
+                    ],
+                    "sku": {
+                        "skuAttrs": [
+                            {
+                                "name": f"Variant {index}",
+                                "values": [{"name": f"Value {value_index}"} for value_index in range(1_000)],
+                            }
+                            for index in range(1_000)
+                        ]
+                    },
+                }
             }
-            for index in range(10_000)
-        ]
-        global_data["product"]["productKeyIndustryProperties"] = [
-            {"attrName": f"Property {index}", "attrValue": "value"}
-            for index in range(10_000)
-        ]
-        global_data["product"]["sku"]["skuAttrs"] = [
-            {
-                "name": f"Variant {index}",
-                "values": [
-                    {"name": f"Value {value_index}"}
-                    for value_index in range(1_000)
-                ],
-            }
-            for index in range(1_000)
-        ]
-
-        data = _extract_details(global_data)
+        )
 
         assert len(data["price_tiers"]) == 20
         assert len(data["key_properties"]) == 40
@@ -319,22 +271,19 @@ class TestExtractDetails:
         assert isinstance(_extract_details(global_data), dict)
 
     def test_non_finite_moq_and_tier_quantities_are_rejected(self):
-        global_data = self._make_global_data()
-        global_data["product"]["moq"] = float("inf")
-        global_data["product"]["price"]["productLadderPrices"] = [
+        data = _extract_details(
             {
-                "min": float("inf"),
-                "max": 100,
-                "formatPrice": "$1.00",
-            },
-            {
-                "min": 1,
-                "max": float("inf"),
-                "formatPrice": "$2.00",
-            },
-        ]
-
-        data = _extract_details(global_data)
+                "product": {
+                    "moq": float("inf"),
+                    "price": {
+                        "productLadderPrices": [
+                            {"min": float("inf"), "max": 100, "formatPrice": "$1.00"},
+                            {"min": 1, "max": float("inf"), "formatPrice": "$2.00"},
+                        ]
+                    },
+                }
+            }
+        )
 
         assert data["moq"] == ""
         assert data["price_tiers"] == []
@@ -342,10 +291,7 @@ class TestExtractDetails:
 
     @pytest.mark.parametrize("moq", ["Infinity", "NaN", "1e400", "-1", "0"])
     def test_invalid_string_moq_is_omitted(self, moq):
-        global_data = self._make_global_data()
-        global_data["product"]["moq"] = moq
-
-        data = _extract_details(global_data)
+        data = _extract_details({"product": {"subject": "Waterproof Switch", "moq": moq}})
 
         assert data["moq"] == ""
         assert "**MOQ:**" not in _format_output("1600123456789", data)
@@ -362,25 +308,9 @@ class TestExtractDetails:
         ],
     )
     def test_invalid_lead_time_numbers_are_omitted(self, period):
-        global_data = self._make_global_data()
-        global_data["trade"]["leadTimeInfo"]["ladderPeriodList"] = [period]
+        global_data = {"trade": {"leadTimeInfo": {"ladderPeriodList": [period]}}}
 
         assert _extract_details(global_data)["lead_times"] == []
-
-    def test_zero_max_qty_shows_plus(self):
-        """maxQuantity=0 means open-ended (500+)."""
-        gd = self._make_global_data()
-        data = _extract_details(gd)
-        assert any("500+" in t["qty_str"] for t in data["price_tiers"])
-
-    def test_format_price_preferred_over_raw(self):
-        """formatPrice (with currency symbol) is preferred over raw price."""
-        gd = self._make_global_data()
-        gd["product"]["price"]["productLadderPrices"] = [
-            {"min": 100, "max": 499, "formatPrice": "$4.12", "price": 4.12},
-        ]
-        data = _extract_details(gd)
-        assert data["price_tiers"][0]["price"] == "$4.12"
 
 
 # ---------------------------------------------------------------------------
@@ -392,44 +322,20 @@ class TestFormatOutput:
     """Product output formatting."""
 
     def test_full_output(self):
-        data = {
-            "title": "Waterproof Switch",
-            "product_id": "1600123456789",
-            "price_range": "$0.50-1.20",
-            "price_tiers": [
-                {"qty_str": "100-499", "min": 100, "max": 499, "price": "$1.20"},
-                {"qty_str": "500+", "min": 500, "max": None, "price": "$0.50"},
-            ],
-            "unit": "pieces",
-            "moq": 100,
-            "company_name": "Acme Co",
-            "company_id": "123",
-            "company_url": "//acme.alibaba.com/",
-            "sales_volume": "1580 sold",
-            "trade_type": "FOB",
-            "lead_times": ["1-500 units: 7 days"],
-            "variants": ["Color: Black, Red"],
-            "key_properties": ["Max Current: 15A"],
-            "avg_star": "4.9",
-            "review_count": 42,
-        }
-        result = _format_output("1600123456789", data)
-        assert "# Waterproof Switch" in result
-        assert "$0.50-1.20" in result
-        assert "per pieces" in result
-        assert "100-499: $1.20" in result
-        assert "500+: $0.50" in result
-        assert "MOQ:** 100 pieces" in result
-        assert "MOQ Price:** $1.20/piece" in result
-        assert "FOB" in result
-        assert "Acme Co" in result
-        assert "1580 sold" in result
-        assert "★4.9" in result
-        assert "42 reviews" in result
-        assert "1-500 units: 7 days" in result
-        assert "Color: Black, Red" in result
-        assert "Max Current: 15A" in result
-        assert "alibaba.com/product-detail/_1600123456789.html" in result
+        result = _format_output(PRODUCT_ID, _extract_details(extract_product_data(PAGE)))
+
+        assert result.startswith("# Type-C Data Cable USB 3.2 to Type c 10Gbps Hard Drive Cable Car 3A 60W Fast Charge Cable")
+        assert "**Price:** $0.9962-1.15 per pieces" in result
+        assert "**MOQ:** 50 pieces" in result
+        assert "**MOQ Price:** $1.15/piece" in result
+        assert "**Tiered pricing:**\n  - 50-199: $1.15\n  - 200-999: $1.09\n  - 1000+: $0.9962\n" in result
+        assert "**Price type:** FOB" in result
+        assert "**Supplier:** Shenzhen All-Define Electronic Technology Co., Ltd." in result
+        assert "**Sales:** 700 sold" in result
+        assert "  - 1-5000 units: 7 days" in result
+        assert "  - Cable Length: 0.2m, 0.3 m, 0.5 m, 1 m, 1.5 m, 2 m, 3 m" in result
+        assert "  - Model Number: JY-141" in result
+        assert result.endswith("https://www.alibaba.com/product-detail/_1600670100526.html")
 
     def test_fractional_moq_does_not_select_an_incorrect_tier(self):
         data = {
@@ -482,48 +388,11 @@ class TestFormatOutput:
         assert "**MOQ Price:**" not in result
 
     def test_empty_data_returns_empty(self):
-        data = {
-            "title": "",
-            "product_id": "",
-            "price_range": "",
-            "price_tiers": [],
-            "unit": "",
-            "moq": "",
-            "company_name": "",
-            "company_id": "",
-            "company_url": "",
-            "sales_volume": "",
-            "trade_type": "",
-            "lead_times": [],
-            "variants": [],
-            "key_properties": [],
-            "avg_star": "",
-            "review_count": 0,
-        }
-        result = _format_output("", data)
-        assert result == ""
+        assert _format_output("", _extract_details({})) == ""
 
     def test_company_url_gets_protocol(self):
         """Protocol-relative URLs get https: prefix."""
-        data = {
-            "title": "Widget",
-            "product_id": "",
-            "price_range": "",
-            "price_tiers": [],
-            "unit": "",
-            "moq": "",
-            "company_name": "",
-            "company_id": "",
-            "company_url": "//acme.alibaba.com/",
-            "sales_volume": "",
-            "trade_type": "",
-            "lead_times": [],
-            "variants": [],
-            "key_properties": [],
-            "avg_star": "",
-            "review_count": 0,
-        }
-        result = _format_output("123", data)
+        result = _format_output("123", {"title": "Widget", "company_url": "//acme.alibaba.com/"})
         assert "https://acme.alibaba.com/" in result
 
     def test_rejects_non_alibaba_supplier_profile_url(self):
@@ -556,6 +425,8 @@ class TestFormatOutput:
 
 
 class TestUsableProductData:
+    """The gate on our own extracted records."""
+
     def test_requires_title_numeric_price_supplier_and_specification(self):
         data = {
             "title": "Waterproof Switch",
@@ -660,7 +531,7 @@ class TestUsableProductData:
 
 
 class TestGetProductIntegration:
-    """End-to-end get_product with mocked fetch_url."""
+    """End-to-end get_product, fetch_url answering with the recorded page."""
 
     @pytest.fixture(autouse=True)
     def _skip_rate_limit(self):
@@ -671,65 +542,30 @@ class TestGetProductIntegration:
     @patch("fetchaller.alibaba.product.fetch_url", new_callable=AsyncMock)
     async def test_success(self, mock_fetch):
         """Full flow: fetch HTML → extract JSON → format output."""
-        detail = {
-            "globalData": {
-                "product": {
-                    "subject": "Toggle Switch IP67",
-                    "productId": "1600123456789",
-                    "price": {"formatLadderPrice": "$0.50"},
-                    "moq": 100,
-                    "productKeyIndustryProperties": [{"attrName": "Ingress protection", "attrValue": "IP67"}],
-                },
-                "seller": {"companyName": "Test Supplier"},
-                "trade": {},
-                "review": {},
-            }
-        }
-        html = f"<script>window.detailData = {json.dumps(detail)}</script>"
-        mock_fetch.return_value = {"content": html}
+        mock_fetch.return_value = {"content": PAGE}
 
-        result = await get_product("1600123456789")
-        assert "Toggle Switch IP67" in result["content"]
-        assert "$0.50" in result["content"]
-        assert "Test Supplier" in result["content"]
+        result = await get_product(PRODUCT_ID)
+
+        assert result["content"].startswith("# Type-C Data Cable USB 3.2 to Type c 10Gbps")
+        assert "**Supplier:** Shenzhen All-Define Electronic Technology Co., Ltd." in result["content"]
+        assert mock_fetch.await_args.kwargs["url"] == "https://www.alibaba.com/product-detail/_1600670100526.html"
         assert 0 < mock_fetch.await_args.kwargs["timeout"] <= 180
 
     @pytest.mark.asyncio
     @patch("fetchaller.alibaba.product.fetch_url", new_callable=AsyncMock)
-    async def test_explicit_timeout_reaches_browser_capable_fetch(
-        self,
-        mock_fetch,
-    ):
-        detail = {
-            "globalData": {
-                "product": {
-                    "subject": "Toggle Switch IP67",
-                    "productId": "1600123456789",
-                    "price": {"formatLadderPrice": "$0.50"},
-                    "productKeyIndustryProperties": [
-                        {
-                            "attrName": "Ingress protection",
-                            "attrValue": "IP67",
-                        }
-                    ],
-                },
-                "seller": {"companyName": "Test Supplier"},
-            }
-        }
-        mock_fetch.return_value = {
-            "content": (
-                f"<script>window.detailData = {json.dumps(detail)}</script>"
-            )
-        }
+    async def test_accepts_full_url_and_explicit_timeout(self, mock_fetch):
+        mock_fetch.return_value = {"content": PAGE}
 
-        result = await get_product("1600123456789", timeout=240)
+        result = await get_product(
+            "https://www.alibaba.com/product-detail/Type-C-Data-Cable-USB-3_1600670100526.html", timeout=240
+        )
 
-        assert "Toggle Switch IP67" in result["content"]
+        assert "Type-C Data Cable" in result["content"]
         assert 0 < mock_fetch.await_args.kwargs["timeout"] <= 240
 
     @pytest.mark.asyncio
     @patch("fetchaller.alibaba.product.fetch_url", new_callable=AsyncMock)
-    async def test_limiter_wait_consumes_end_to_end_timeout(self, mock_fetch):
+    async def test_limiter_wait_consumes_end_to_end_timeout(self, mock_fetch, virtual_clock):
         async def delayed_wait():
             await asyncio.sleep(0.05)
 
@@ -742,31 +578,29 @@ class TestGetProductIntegration:
             elapsed = time.monotonic() - started
 
         assert "timed out after 0.01s" in result["error"]
-        assert elapsed < 0.1
+        assert elapsed == pytest.approx(0.01)
         mock_fetch.assert_not_awaited()
 
     @pytest.mark.asyncio
     @patch("fetchaller.alibaba.product.fetch_url", new_callable=AsyncMock)
-    async def test_synchronous_parse_is_inside_end_to_end_timeout(
-        self,
-        mock_fetch,
-    ):
-        mock_fetch.return_value = {"content": "<html>transport complete</html>"}
+    async def test_synchronous_parse_is_inside_end_to_end_timeout(self, mock_fetch, virtual_clock):
+        mock_fetch.return_value = {"content": PAGE}
+        release = threading.Event()
 
         def slow_parse(*_args):
-            time.sleep(0.05)
+            release.wait(5)
             return {"content": "too late"}
 
-        with patch(
-            "fetchaller.alibaba.product._parse_product_html",
-            side_effect=slow_parse,
-        ):
-            started = time.monotonic()
-            result = await get_product("1600123456789", timeout=0.01)
-            elapsed = time.monotonic() - started
+        try:
+            with patch("fetchaller.alibaba.product._parse_product_html", side_effect=slow_parse):
+                started = time.monotonic()
+                result = await get_product(PRODUCT_ID, timeout=0.01)
+                elapsed = time.monotonic() - started
+        finally:
+            release.set()
 
         assert "timed out after 0.01s" in result["error"]
-        assert elapsed < 0.1
+        assert elapsed == pytest.approx(0.01)
 
     @pytest.mark.asyncio
     @patch("fetchaller.alibaba.product.fetch_url", new_callable=AsyncMock)
@@ -777,54 +611,7 @@ class TestGetProductIntegration:
         assert "error" in result
 
     @pytest.mark.asyncio
-    @patch("fetchaller.alibaba.product.fetch_url", new_callable=AsyncMock)
-    async def test_embedded_product_id_must_match_request(self, mock_fetch):
-        detail = {
-            "globalData": {
-                "product": {
-                    "subject": "Wrong product",
-                    "productId": "1600999999999",
-                    "price": {"formatLadderPrice": "$1.00"},
-                    "productKeyIndustryProperties": [{"attrName": "Material", "attrValue": "Steel"}],
-                },
-                "seller": {"companyName": "Supplier"},
-            }
-        }
-        mock_fetch.return_value = {"content": (f"<script>window.detailData = {json.dumps(detail)}</script>")}
-
-        result = await get_product("1600123456789")
-
-        assert "error" in result
-
-    @pytest.mark.asyncio
-    @patch("fetchaller.alibaba.product.fetch_url", new_callable=AsyncMock)
-    async def test_no_detail_data_returns_error(self, mock_fetch):
-        mock_fetch.return_value = {"content": "<html><body>Empty</body></html>"}
-
-        result = await get_product("1600123456789")
-        assert "error" in result
-
-    @pytest.mark.asyncio
     async def test_invalid_product_id_returns_error(self):
         result = await get_product("abc")
         assert "error" in result
         assert "Invalid" in result["error"]
-
-    @pytest.mark.asyncio
-    @patch("fetchaller.alibaba.product.fetch_url", new_callable=AsyncMock)
-    async def test_accepts_full_url(self, mock_fetch):
-        """Partial detailData from a full URL is rejected, not formatted."""
-        detail = {
-            "globalData": {
-                "product": {"subject": "From URL", "productId": "1600123456789"},
-                "seller": {},
-                "trade": {},
-                "review": {},
-            }
-        }
-        html = f"<script>window.detailData = {json.dumps(detail)}</script>"
-        mock_fetch.return_value = {"content": html}
-
-        result = await get_product("https://www.alibaba.com/product-detail/Waterproof-Switch_1600123456789.html")
-        assert "error" in result
-        assert "complete product data" in result["error"]

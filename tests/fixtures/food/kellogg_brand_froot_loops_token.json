@@ -1,0 +1,7 @@
+{
+ "request": "GET https://cdn.yextapis.com/v2/accounts/me/content/products?api_key=ebb4ac611dd26217320c751b4b519276&v=20250103&c_consumerBrandIDs=Froot%20Loops%C2%AE&c_locale=en_CA&c_webVisibility__neq=HIDDEN&$sortBy__asc=c_webOrder&limit=50&pageToken=NTA%3D",
+ "recorded": "2026-12-10",
+ "status": 200,
+ "headers": {},
+ "body": "{\"meta\":{\"uuid\":\"01a25e9e-5351-43f7-8113-700f5eb0b6fa\",\"errors\":[]},\"response\":{\"docs\":null,\"count\":8}}"
+}

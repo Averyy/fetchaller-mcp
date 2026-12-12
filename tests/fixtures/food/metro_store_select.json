@@ -1,0 +1,23 @@
+{
+ "www.metro.ca": {
+  "request": "POST https://www.metro.ca/stores/my-store/131",
+  "request_body": "userConfirmation=true&lang=en",
+  "status": 200,
+  "body": "",
+  "captured": "2026-12-10"
+ },
+ "www.foodbasics.ca": {
+  "request": "POST https://www.foodbasics.ca/stores/my-store/100928",
+  "request_body": "userConfirmation=true&lang=en",
+  "status": 200,
+  "body": "",
+  "captured": "2026-12-10"
+ },
+ "www.superc.ca": {
+  "request": "POST https://www.superc.ca/stores/my-store/634",
+  "request_body": "userConfirmation=true&lang=en",
+  "status": 200,
+  "body": "",
+  "captured": "2026-12-10"
+ }
+}

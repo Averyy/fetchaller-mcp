@@ -13,6 +13,25 @@ from __future__ import annotations
 import asyncio
 import random
 import time
+import weakref
+
+
+class BackoffActive(RuntimeError):  # noqa: N818
+    """Raised by ``DomainRateLimiter.wait(fail_on_backoff=True)`` during a 429 hold."""
+
+    def __init__(self, remaining: float):
+        self.remaining = remaining
+        super().__init__(f"domain rate limiter backoff active ({remaining:.0f}s remaining)")
+
+
+# Every DomainRateLimiter, wherever it is built (here, or a site module's own): tests zero them all and read
+# their shipped intervals from here. Held weakly, so a limiter that is replaced leaves no trace.
+_LIMITERS: weakref.WeakSet[DomainRateLimiter] = weakref.WeakSet()
+
+
+def all_limiters() -> list[DomainRateLimiter]:
+    """Every limiter that exists now, those kept by modules other than this one included."""
+    return list(_LIMITERS)
 
 
 class DomainRateLimiter:
@@ -33,22 +52,49 @@ class DomainRateLimiter:
         self._min_interval = min_interval
         self._jitter_min, self._jitter_max = jitter
         self._backoff_until: float = 0.0
+        self._backoff_waiters: list[asyncio.Event] = []
+        _LIMITERS.add(self)
+
+    @property
+    def min_interval(self) -> float:
+        return self._min_interval
+
+    def seconds_until_slot(self) -> float:
+        """A lower bound (jitter and queued callers excluded) on how long ``wait`` will sleep."""
+        if self._last_time <= 0:
+            return 0.0
+        return max(0.0, self._last_time + self._min_interval - time.monotonic())
+
+    @property
+    def remaining_backoff(self) -> float:
+        return max(0.0, self._backoff_until - time.monotonic())
 
     def defer(self, seconds: float) -> None:
         """Prevent future callers from passing until a server-requested delay ends."""
 
+        now = time.monotonic()
         self._backoff_until = max(
             self._backoff_until,
-            time.monotonic() + max(0.0, seconds),
+            now + max(0.0, seconds),
         )
+        if self._backoff_until > now:
+            for event in self._backoff_waiters:
+                event.set()
 
-    async def wait(self, extra_delay: float = 0.0) -> None:
+    async def wait(self, extra_delay: float = 0.0, *, fail_on_backoff: bool = False) -> None:
         """Wait until it's safe to make a request.
 
         Args:
             extra_delay: Additional seconds on top of the base interval
                 for heavier operations (e.g., search pages).
+            fail_on_backoff: When True, raise ``BackoffActive`` immediately if
+                a server-requested backoff is active at entry or starts while
+                sleeping, instead of sleeping through the hold.
         """
+        if fail_on_backoff:
+            remaining = self._backoff_until - time.monotonic()
+            if remaining > 0:
+                raise BackoffActive(remaining)
         async with self._lock:
             spacing_target = 0.0
             if self._last_time > 0:
@@ -58,14 +104,32 @@ class DomainRateLimiter:
                     + extra_delay
                     + random.uniform(self._jitter_min, self._jitter_max)
                 )
-            while True:
-                now = time.monotonic()
-                target = max(spacing_target, self._backoff_until)
-                if target <= now:
-                    break
-                await asyncio.sleep(target - now)
-                # Recheck: another request can receive Retry-After and call
-                # defer() while this caller is already asleep.
+            if not fail_on_backoff:
+                while True:
+                    now = time.monotonic()
+                    target = max(spacing_target, self._backoff_until)
+                    if target <= now:
+                        break
+                    await asyncio.sleep(target - now)
+                    # Recheck: another request can receive Retry-After and call
+                    # defer() while this caller is already asleep.
+            else:
+                while True:
+                    now = time.monotonic()
+                    remaining = self._backoff_until - now
+                    if remaining > 0:
+                        raise BackoffActive(remaining)
+                    if spacing_target <= now:
+                        break
+                    wake = asyncio.Event()
+                    self._backoff_waiters.append(wake)
+                    try:
+                        try:
+                            await asyncio.wait_for(wake.wait(), timeout=spacing_target - now)
+                        except TimeoutError:
+                            pass
+                    finally:
+                        self._backoff_waiters.remove(wake)
             self._last_time = time.monotonic()
 
 
@@ -132,6 +196,73 @@ costco_limiter = DomainRateLimiter(min_interval=2.0, jitter=(0.3, 1.0))
 # block has been observed on either read; this is politeness, not evasion.
 homedepot_com_limiter = DomainRateLimiter(min_interval=1.0, jitter=(0.2, 0.6))
 homedepot_ca_limiter = DomainRateLimiter(min_interval=1.0, jitter=(0.2, 0.6))
+
+# Sobeys and IGA Algolia apps (acsyshf8au-dsn / l0apusih50-dsn.algolia.net):
+# barcode lookups and the banner sites' listing reads. One request per call, so
+# 2s (the pace of the other site clients) lets a walk through `fetch` proceed
+# within fetch's default timeout; live checks are paced by hand at 10s+.
+sobeys_algolia_limiter = DomainRateLimiter(min_interval=2.0, jitter=(0.2, 0.6))
+iga_algolia_limiter = DomainRateLimiter(min_interval=2.0, jitter=(0.2, 0.6))
+
+# Sobeys-platform banner sites (product pages are one GET each): one limiter per
+# host. Their Algolia calls use the limiters above.
+sobeys_site_limiter = DomainRateLimiter(min_interval=2.0, jitter=(0.2, 0.6))
+safeway_site_limiter = DomainRateLimiter(min_interval=2.0, jitter=(0.2, 0.6))
+thrifty_site_limiter = DomainRateLimiter(min_interval=2.0, jitter=(0.2, 0.6))
+freshco_site_limiter = DomainRateLimiter(min_interval=2.0, jitter=(0.2, 0.6))
+foodland_site_limiter = DomainRateLimiter(min_interval=2.0, jitter=(0.2, 0.6))
+iga_site_limiter = DomainRateLimiter(min_interval=2.0, jitter=(0.2, 0.6))
+
+# PC Express product search and details use the same API host across banners.
+pcexpress_limiter = DomainRateLimiter(min_interval=2.0, jitter=(0.2, 0.6))
+
+# Mercatus banner sites read through `fetch` (food/sites/mercatus.py): a product
+# page is one GET on the www host, a listing page one GET on the banner's
+# storefrontgateway host. One limiter per host at 2s so a walk fits fetch's
+# default timeout; live checks are paced by hand at 10s+.
+saveonfoods_site_limiter = DomainRateLimiter(min_interval=2.0, jitter=(0.2, 0.6))
+saveonfoods_gateway_limiter = DomainRateLimiter(min_interval=2.0, jitter=(0.2, 0.6))
+urbanfare_site_limiter = DomainRateLimiter(min_interval=2.0, jitter=(0.2, 0.6))
+urbanfare_gateway_limiter = DomainRateLimiter(min_interval=2.0, jitter=(0.2, 0.6))
+pricesmartfoods_site_limiter = DomainRateLimiter(min_interval=2.0, jitter=(0.2, 0.6))
+pricesmartfoods_gateway_limiter = DomainRateLimiter(min_interval=2.0, jitter=(0.2, 0.6))
+qualityfoods_site_limiter = DomainRateLimiter(min_interval=2.0, jitter=(0.2, 0.6))
+qualityfoods_gateway_limiter = DomainRateLimiter(min_interval=2.0, jitter=(0.2, 0.6))
+shoprite_site_limiter = DomainRateLimiter(min_interval=2.0, jitter=(0.2, 0.6))
+# One pacer per www host for the UPC reader (food/mercatus.py) and the site client, so neither can
+# outrun the other's pacing or ignore its 429 hold.
+saveonfoods_limiter = saveonfoods_site_limiter
+urbanfare_limiter = urbanfare_site_limiter
+pricesmartfoods_limiter = pricesmartfoods_site_limiter
+qualityfoods_limiter = qualityfoods_site_limiter
+shoprite_limiter = shoprite_site_limiter
+shoprite_gateway_limiter = DomainRateLimiter(min_interval=2.0, jitter=(0.2, 0.6))
+
+# BJ's Wholesale Club: www.bjs.com pages and api.bjs.com (behind Akamai, solver-cleared), and
+# Constructor (ac.cnstrc.com), the search/browse service the site's own pages call.
+bjs_site_limiter = DomainRateLimiter(min_interval=2.0, jitter=(0.2, 0.6))
+bjs_constructor_limiter = DomainRateLimiter(min_interval=2.0, jitter=(0.2, 0.6))
+
+# Kellogg's Canada smartLabel (cdn.yextapis.com), Kroger US family, and Ahold
+# Delhaize US banners: one limiter per host.
+yext_limiter = DomainRateLimiter(min_interval=2.0, jitter=(0.2, 0.6))  # wkkellogg.ca page reads walk several Yext calls
+kroger_limiter = DomainRateLimiter(min_interval=2.0, jitter=(0.2, 0.6))  # page reads walk several pages: a fetch must fit its timeout
+fredmeyer_limiter = DomainRateLimiter(min_interval=2.0, jitter=(0.2, 0.6))
+harristeeter_limiter = DomainRateLimiter(min_interval=2.0, jitter=(0.2, 0.6))
+ralphs_limiter = DomainRateLimiter(min_interval=2.0, jitter=(0.2, 0.6))
+kingsoopers_limiter = DomainRateLimiter(min_interval=2.0, jitter=(0.2, 0.6))
+# The Ahold banners are also read by `fetch` (product, search, category): 2s so a read
+# fits the default timeout once the DataDome cookies are warm; live checks use 10s+.
+stopandshop_limiter = DomainRateLimiter(min_interval=2.0, jitter=(0.2, 0.6))
+giantfood_limiter = DomainRateLimiter(min_interval=2.0, jitter=(0.2, 0.6))
+foodlion_limiter = DomainRateLimiter(min_interval=2.0, jitter=(0.2, 0.6))
+hannaford_limiter = DomainRateLimiter(min_interval=2.0, jitter=(0.2, 0.6))
+giantco_limiter = DomainRateLimiter(min_interval=2.0, jitter=(0.2, 0.6))
+
+# Voila (voila.ca): product, category and search reads are JSON from the site's
+# own /api/webproductpagews service, one GET each (3 MB for a 300-row page).
+# 2s so a walk through `fetch` fits the default timeout; live checks use 10s+.
+voila_limiter = DomainRateLimiter(min_interval=2.0, jitter=(0.2, 0.6))
 
 # Facebook: www.facebook.com/api/graphql/ (unauthenticated GraphQL)
 # IP reputation is a concern — conservative rate limiting.

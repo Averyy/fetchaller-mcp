@@ -19,6 +19,7 @@ from urllib.parse import (
 import wafer
 
 from ..config import Config
+from ..content._bounded import bounded
 from ..content.reddit import (
     COMMENT_STREAM_REFUSED,
     RedditRoute,
@@ -1719,7 +1720,8 @@ def _safe_wiki_page(page: str) -> bool:
 
 def _bounded_related_detail(detail: object) -> str:
     text = re.sub(r"\s+", " ", str(detail)).strip() or "unknown error"
-    return text if len(text) <= 300 else text[:297].rstrip() + "..."
+    kept, cut_marker = bounded(text, 300)
+    return kept + cut_marker
 
 
 def _add_related_notice(listing: dict, count: int, detail: object) -> None:

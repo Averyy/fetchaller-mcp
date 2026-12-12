@@ -1,0 +1,134 @@
+{
+  "code": "21216416_EA",
+  "articleNumber": "21216416",
+  "uom": "EA",
+  "gtin": "00065684116157",
+  "name": "1% Kefir, Plain",
+  "brand": "Liberte",
+  "packageSize": "1 l",
+  "ingredients": "Partly Skimmed Milk (milk, Vitamin D3), Bacterial Culture.",
+  "nutritionFacts": [
+    {
+      "topNutrition": [
+        {
+          "code": "servingSizeEN",
+          "valueInGram": "188 ml",
+          "valuePercent": null,
+          "subNutrients": null
+        },
+        {
+          "code": "houseHoldServingSize",
+          "valueInGram": "¾ cup",
+          "valuePercent": null,
+          "subNutrients": null
+        }
+      ],
+      "calories": {
+        "code": "calories",
+        "valueInGram": "80 cal",
+        "valuePercent": null,
+        "subNutrients": null
+      },
+      "totalFat": {
+        "code": "totalFat",
+        "valueInGram": "2.0 g",
+        "valuePercent": "3 %",
+        "subNutrients": [
+          {
+            "code": "saturatedFat",
+            "valueInGram": "1.0 g",
+            "valuePercent": null,
+            "subNutrients": null
+          },
+          {
+            "code": "transFat",
+            "valueInGram": "0.1 g",
+            "valuePercent": "3 %",
+            "subNutrients": null
+          },
+          {
+            "code": "saturatedTransFat",
+            "valueInGram": null,
+            "valuePercent": "6 %",
+            "subNutrients": null
+          }
+        ]
+      },
+      "totalCarbohydrate": {
+        "code": "totalCarbohydrate",
+        "valueInGram": "8 g",
+        "valuePercent": "0 %",
+        "subNutrients": [
+          {
+            "code": "sugar",
+            "valueInGram": "7 g",
+            "valuePercent": "7 %",
+            "subNutrients": null
+          },
+          {
+            "code": "dietaryFiber",
+            "valueInGram": "0 g",
+            "valuePercent": "0 %",
+            "subNutrients": null
+          }
+        ]
+      },
+      "protein": {
+        "code": "protein",
+        "valueInGram": "7 g",
+        "valuePercent": null,
+        "subNutrients": null
+      },
+      "potassium": {
+        "code": "potassium",
+        "valueInGram": "300 mg",
+        "valuePercent": "6 %",
+        "subNutrients": null
+      },
+      "microNutrition": [
+        {
+          "code": "vitaminA",
+          "valueInGram": null,
+          "valuePercent": "0 %",
+          "subNutrients": null
+        },
+        {
+          "code": "vitaminC",
+          "valueInGram": null,
+          "valuePercent": "0 %",
+          "subNutrients": null
+        },
+        {
+          "code": "calcium",
+          "valueInGram": "250 mg",
+          "valuePercent": "19 %",
+          "subNutrients": null
+        },
+        {
+          "code": "iron",
+          "valueInGram": "0.1 mg",
+          "valuePercent": "1 %",
+          "subNutrients": null
+        },
+        {
+          "code": "vitaminD",
+          "valueInGram": "1.5 µg",
+          "valuePercent": "7 %",
+          "subNutrients": null
+        }
+      ],
+      "cholesterol": {
+        "code": "cholesterol",
+        "valueInGram": "10 mg",
+        "valuePercent": null,
+        "subNutrients": null
+      },
+      "sodium": {
+        "code": "sodium",
+        "valueInGram": "100 mg",
+        "valuePercent": "4 %",
+        "subNutrients": null
+      }
+    }
+  ]
+}

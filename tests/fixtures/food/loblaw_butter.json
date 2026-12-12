@@ -1,0 +1,122 @@
+{
+  "code": "20325029_EA",
+  "articleNumber": "20325029",
+  "uom": "EA",
+  "gtin": "00060383681890",
+  "name": "Salted Butter",
+  "brand": "No Name",
+  "packageSize": "454 g",
+  "ingredients": "Pasteurized Cream (milk), Salt.",
+  "nutritionFacts": [
+    {
+      "topNutrition": [
+        {
+          "code": "servingSizeEN",
+          "valueInGram": "10 g",
+          "valuePercent": null,
+          "subNutrients": null
+        }
+      ],
+      "calories": {
+        "code": "calories",
+        "valueInGram": "70 cal",
+        "valuePercent": null,
+        "subNutrients": null
+      },
+      "totalFat": {
+        "code": "totalFat",
+        "valueInGram": "8 g",
+        "valuePercent": "11 %",
+        "subNutrients": [
+          {
+            "code": "saturatedFat",
+            "valueInGram": "6 g",
+            "valuePercent": null,
+            "subNutrients": null
+          },
+          {
+            "code": "transFat",
+            "valueInGram": "0.2 g",
+            "valuePercent": null,
+            "subNutrients": null
+          },
+          {
+            "code": "saturatedTransFat",
+            "valueInGram": "6.0 g",
+            "valuePercent": "31 %",
+            "subNutrients": null
+          }
+        ]
+      },
+      "totalCarbohydrate": {
+        "code": "totalCarbohydrate",
+        "valueInGram": "0 g",
+        "valuePercent": "0 %",
+        "subNutrients": [
+          {
+            "code": "sugar",
+            "valueInGram": "0 g",
+            "valuePercent": "0 %",
+            "subNutrients": null
+          },
+          {
+            "code": "dietaryFiber",
+            "valueInGram": "0 g",
+            "valuePercent": "0 %",
+            "subNutrients": null
+          }
+        ]
+      },
+      "protein": {
+        "code": "protein",
+        "valueInGram": "0.0 g",
+        "valuePercent": null,
+        "subNutrients": null
+      },
+      "potassium": {
+        "code": "potassium",
+        "valueInGram": "0 mg",
+        "valuePercent": "0 %",
+        "subNutrients": null
+      },
+      "microNutrition": [
+        {
+          "code": "vitaminA",
+          "valueInGram": null,
+          "valuePercent": "0 %",
+          "subNutrients": null
+        },
+        {
+          "code": "vitaminC",
+          "valueInGram": null,
+          "valuePercent": "0 %",
+          "subNutrients": null
+        },
+        {
+          "code": "calcium",
+          "valueInGram": "0 mg",
+          "valuePercent": "0 %",
+          "subNutrients": null
+        },
+        {
+          "code": "iron",
+          "valueInGram": "0 mg",
+          "valuePercent": "0 %",
+          "subNutrients": null
+        }
+      ],
+      "cholesterol": {
+        "code": "cholesterol",
+        "valueInGram": "20 mg",
+        "valuePercent": null,
+        "subNutrients": null
+      },
+      "sodium": {
+        "code": "sodium",
+        "valueInGram": "75 mg",
+        "valuePercent": "3 %",
+        "subNutrients": null
+      }
+    }
+  ]
+}

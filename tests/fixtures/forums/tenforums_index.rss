@@ -1,0 +1,429 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:slash="http://purl.org/rss/1.0/modules/slash/">
+  <channel>
+    <language>en-US</language>
+    <title>Windows 10 Forums</title>
+    <description>Windows 10 troubleshooting help and support forum, plus thousands of tutorials to help you fix, customize and get the most from Microsoft Windows 10.</description>
+    <pubDate>Fri, 11 Dec 2026 10:10:42 +0000</pubDate>
+    <lastBuildDate>Fri, 11 Dec 2026 10:10:42 +0000</lastBuildDate>
+    <generator>Windows 10 Forums</generator>
+    <link>https://www.tenforums.com/</link>
+    <atom:link rel="self" type="application/rss+xml" href="https://www.tenforums.com/forums/-/index.rss"/>
+    <item>
+      <title>How to remove Microsoft Edge from Start Menu alphabetical list?</title>
+      <pubDate>Fri, 11 Dec 2026 09:15:32 +0000</pubDate>
+      <link>https://www.tenforums.com/threads/how-to-remove-microsoft-edge-from-start-menu-alphabetical-list.223895/</link>
+      <guid isPermaLink="false">urn:xenforo:thread:223895</guid>
+      <author>invalid@example.com (Jeff Root)</author>
+      <category domain="https://www.tenforums.com/forums/general-support.116/"><![CDATA[General Support]]></category>
+      <dc:creator>Jeff Root</dc:creator>
+      <content:encoded><![CDATA[<div class="bbWrapper">I uninstalled or deleted or disabled Microsoft Edge a year or two ago, but the entry for it remains in the alphabetical list on the Start Menu, with no icon.  How can I remove it?</div>]]></content:encoded>
+      <slash:comments>0</slash:comments>
+    </item>
+    <item>
+      <title>Windows security quick scan fails</title>
+      <pubDate>Fri, 11 Dec 2026 09:15:24 +0000</pubDate>
+      <link>https://www.tenforums.com/threads/windows-security-quick-scan-fails.223894/</link>
+      <guid isPermaLink="false">urn:xenforo:thread:223894</guid>
+      <author>invalid@example.com (Davidk)</author>
+      <category domain="https://www.tenforums.com/forums/antivirus-firewalls-and-system-security.135/"><![CDATA[AntiVirus, Firewalls and System Security]]></category>
+      <dc:creator>Davidk</dc:creator>
+      <content:encoded><![CDATA[<div class="bbWrapper">The affected PC is a laptop, windows 10, patched and enrolled for ESU: has been getting the ESU updates for a year now.  Windows Defender is the only AV system and firewall on the PC.<br />
+For a few days, the PC had been giving notifications of out-of-date AV, click to update.  The sequence of failure occurred after the Dec ESU update, is as follows:<br />
+1.  When opened after start, the windows security page, virus and thread protection item opens with a summary of the last scan, in this case 4 Dec...<br />
+<br />
+<a href="https://www.tenforums.com/threads/windows-security-quick-scan-fails.223894/" class="link link--internal">Read more</a></div>]]></content:encoded>
+      <slash:comments>5</slash:comments>
+    </item>
+    <item>
+      <title>How to eliminate volume control sound?</title>
+      <pubDate>Fri, 11 Dec 2026 09:03:47 +0000</pubDate>
+      <link>https://www.tenforums.com/threads/how-to-eliminate-volume-control-sound.223226/</link>
+      <guid isPermaLink="false">urn:xenforo:thread:223226</guid>
+      <author>invalid@example.com (Jeff Root)</author>
+      <category domain="https://www.tenforums.com/forums/sound-audio.127/"><![CDATA[Sound & Audio]]></category>
+      <dc:creator>Jeff Root</dc:creator>
+      <content:encoded><![CDATA[<div class="bbWrapper">I have Windows 10 Pro 22H2 19045.4598, installed October 2024, not updated since then.<br />
+<br />
+In past versions of Windows, the volume control played a sound when adjusted to let me know what the sound level changed to. That is good. The user needs to know that. But it played a sound even when sound was already playing. That is bad. And Win 10 still does it, while playing an audio CD. That is ridiculous. Does Win 11 still do it? Is it possible to tweak Win 10 so that it only plays a sound when no...<br />
+<br />
+<a href="https://www.tenforums.com/threads/how-to-eliminate-volume-control-sound.223226/" class="link link--internal">Read more</a></div>]]></content:encoded>
+      <slash:comments>6</slash:comments>
+    </item>
+    <item>
+      <title>Win10XPE - Build Your Own Rescue Media [2]</title>
+      <pubDate>Fri, 11 Dec 2026 08:04:03 +0000</pubDate>
+      <link>https://www.tenforums.com/threads/win10xpe-build-your-own-rescue-media-2.182581/</link>
+      <guid isPermaLink="false">urn:xenforo:thread:182581</guid>
+      <author>invalid@example.com (Kyhi)</author>
+      <category domain="https://www.tenforums.com/forums/software-and-apps.129/"><![CDATA[Software and Apps]]></category>
+      <dc:creator>Kyhi</dc:creator>
+      <content:encoded><![CDATA[<div class="bbWrapper"><b>Win10XPE</b> will help you build a lightweight desktop Windows Preinstallation Environment (WinPE) for performing tasks or troubleshooting a Windows OS while it is Offline or for installing a Windows OS. It can be booted via USB drive, CD-ROM, or hard disk.<br />
+<br />
+<b>Uses of WinXPE</b>:<br />
+<br />
+•Set up your hard drive and prepare it for installing a Windows OS<br />
+<br />
+•Troubleshoot problems with the OS<br />
+<br />
+•Clone or Image a Windows system and later Restore it<br />
+<br />
+•Make changes to the Windows OS, when needed...<br />
+<br />
+<a href="https://www.tenforums.com/threads/win10xpe-build-your-own-rescue-media-2.182581/" class="link link--internal">Read more</a></div>]]></content:encoded>
+      <slash:comments>2747</slash:comments>
+    </item>
+    <item>
+      <title>Logging in to sites using Passkey</title>
+      <pubDate>Fri, 11 Dec 2026 07:04:13 +0000</pubDate>
+      <link>https://www.tenforums.com/threads/logging-in-to-sites-using-passkey.223890/</link>
+      <guid isPermaLink="false">urn:xenforo:thread:223890</guid>
+      <author>invalid@example.com (dortmunder)</author>
+      <category domain="https://www.tenforums.com/forums/browsers-and-email.132/"><![CDATA[Browsers and Email]]></category>
+      <dc:creator>dortmunder</dc:creator>
+      <content:encoded><![CDATA[<div class="bbWrapper">I have a Windows Hello PIN on my PC and have been reading about how it&#039;s more secure to log into sites using that PIN rather than a password.  So I&#039;ve been experimenting with Amazon.co.uk.  According to PCMag, I should be seeing this(see pic) but all I get is a grey-coloured prompt with no other option than to insert something into a USB slot.  Same story with Firefox and Edge.<br />
+What am I doing wrong or what&#039;s wrong with my setup? Many thanks. Winver21H2.<br />
+<br />
+UPDATE. Tried it out on ebay and it...<br />
+<br />
+<a href="https://www.tenforums.com/threads/logging-in-to-sites-using-passkey.223890/" class="link link--internal">Read more</a></div>]]></content:encoded>
+      <slash:comments>1</slash:comments>
+    </item>
+    <item>
+      <title>Latest Microsoft Edge released for Windows</title>
+      <pubDate>Fri, 11 Dec 2026 00:23:24 +0000</pubDate>
+      <link>https://www.tenforums.com/threads/latest-microsoft-edge-released-for-windows.148535/</link>
+      <guid isPermaLink="false">urn:xenforo:thread:148535</guid>
+      <author>invalid@example.com (Brink)</author>
+      <category domain="https://www.tenforums.com/forums/browsers-and-email.132/"><![CDATA[Browsers and Email]]></category>
+      <dc:creator>Brink</dc:creator>
+      <content:encoded><![CDATA[<div class="bbWrapper"><div style="text-align: center"><span style="font-size: 18px"><b>Latest Chromium based Microsoft Edge stable, Beta, Dev, and Canary builds released for Windows</b></span>&#8203;</div><br />
+<ul>
+<li data-xf-list-type="ul"><a href="https://support.microsoft.com/en-us/microsoft-edge" target="_blank" class="link link--external" rel="noopener">Microsoft Edge help &amp; learning</a></li>
+<li data-xf-list-type="ul"><a href="https://www.microsoft.com/en-us/edge/business/download?form=MA13FJ" target="_blank" class="link link--external" rel="noopener">Download and Deploy Microsoft Edge for Business</a></li>
+<li data-xf-list-type="ul"><a href="https://learn.microsoft.com/en-us/deployedge/microsoft-edge-channels" target="_blank" class="link link--external" rel="noopener">Microsoft Edge channel overview</a></li>
+<li data-xf-list-type="ul"><a href="https://learn.microsoft.com/en-us/DeployEdge/microsoft-edge-release-schedule" target="_blank" class="link link--external" rel="noopener">Microsoft Edge release schedule | Microsoft Docs</a></li>
+<li data-xf-list-type="ul"><a href="https://learn.microsoft.com/en-us/deployedge/microsoft-edge-supported-operating-systems" target="_blank" class="link link--external" rel="noopener">Microsoft Edge Supported Operating Systems</a></li>
+<li data-xf-list-type="ul"><a href="https://learn.microsoft.com/en-us/legal/microsoft-edge/privacy" target="_blank" class="link link--external" rel="noopener">Microsoft Edge Privacy Whitepaper</a></li>
+<li data-xf-list-type="ul"><a href="https://learn.microsoft.com/en-us/microsoft-edge/" target="_blank" class="link link--external" rel="noopener">Microsoft Edge documentation</a></li>
+<li data-xf-list-type="ul"><a href="https://learn.microsoft.com/en-us/DeployEdge/microsoft-edge-relnotes-security" target="_blank" class="link link--external" rel="noopener">Release notes for Microsoft...</a></li>
+</ul><br />
+<a href="https://www.tenforums.com/threads/latest-microsoft-edge-released-for-windows.148535/" class="link link--internal">Read more</a></div>]]></content:encoded>
+      <slash:comments>5452</slash:comments>
+    </item>
+    <item>
+      <title>Javascript and Proton</title>
+      <pubDate>Thu, 10 Dec 2026 23:25:17 +0000</pubDate>
+      <link>https://www.tenforums.com/threads/javascript-and-proton.223893/</link>
+      <guid isPermaLink="false">urn:xenforo:thread:223893</guid>
+      <author>invalid@example.com (jeriatrix)</author>
+      <category domain="https://www.tenforums.com/forums/general-support.116/"><![CDATA[General Support]]></category>
+      <dc:creator>jeriatrix</dc:creator>
+      <content:encoded><![CDATA[<div class="bbWrapper">I do not like Javascipt but I like Proton Mail. I cannot use one without the other.  How risky is Javascript ?</div>]]></content:encoded>
+      <slash:comments>1</slash:comments>
+    </item>
+    <item>
+      <title>KB5143583 Windows 10 Out-of-band ESU Update build 19045.7943 (22H2) - Dec. 10</title>
+      <pubDate>Thu, 10 Dec 2026 23:17:16 +0000</pubDate>
+      <link>https://www.tenforums.com/threads/kb5143583-windows-10-out-of-band-esu-update-build-19045-7943-22h2-dec-10.223892/</link>
+      <guid isPermaLink="false">urn:xenforo:thread:223892</guid>
+      <author>invalid@example.com (Brink)</author>
+      <category domain="https://www.tenforums.com/forums/windows-10-news.115/"><![CDATA[Windows 10 News]]></category>
+      <dc:creator>Brink</dc:creator>
+      <content:encoded><![CDATA[<div class="bbWrapper"><br /><div class="section">&nbsp;Microsoft Support: </div><br />
+<b>Important</b><br />
+Free support for Windows 10 Enterprise LTSC 2021 ends on January 12, 2027. To learn about continuing support, see <a href="https://techcommunity.microsoft.com/blog/windows-itpro-blog/plan-for-windows-10-enterprise-ltsc-2021-end-of-support/4539866" target="_blank" class="link link--external" rel="noopener">Plan for Windows 10 Enterprise LTSC 2021 end of support</a>.<br />
+<br />
+Commercial devices running Windows 10, version 22H2 require a Windows 10 Extended Security Updates (ESU) Year 2 license to continue receiving security updates. For more information, see <a href="https://learn.microsoft.com/windows/whats-new/extended-security-updates" target="_blank" class="link link--external" rel="noopener">Extended Security Updates (ESU) program for Windows 10</a>.<br />
+<h2 class="bbHeading"><a class="u-anchorTarget" name="-summary"></a><span style="color: rgb(226, 80, 65)">Summary</span>&#8203;<a class="hoverLink" href="#-summary" title="Permanent link"></a></h2>This...<br />
+<br />
+<a href="https://www.tenforums.com/threads/kb5143583-windows-10-out-of-band-esu-update-build-19045-7943-22h2-dec-10.223892/" class="link link--internal">Read more</a></div>]]></content:encoded>
+      <slash:comments>3</slash:comments>
+    </item>
+    <item>
+      <title>Latest Office and Microsoft 365 Updates for Windows</title>
+      <pubDate>Thu, 10 Dec 2026 22:04:10 +0000</pubDate>
+      <link>https://www.tenforums.com/threads/latest-office-and-microsoft-365-updates-for-windows.106223/</link>
+      <guid isPermaLink="false">urn:xenforo:thread:106223</guid>
+      <author>invalid@example.com (Brink)</author>
+      <category domain="https://www.tenforums.com/forums/microsoft-office-and-365.169/"><![CDATA[Microsoft Office and 365]]></category>
+      <dc:creator>Brink</dc:creator>
+      <content:encoded><![CDATA[<div class="bbWrapper"><p class="w2"><a href="https://www.elevenforum.com/t/office-2016-and-office-2019-have-reached-end-of-support.40888/" target="_blank" class="link link--external" rel="noopener">Office 2016 and Office 2019 have reached end of support | Windows 11 Forum</a><br />
+<br />
+<a href="https://www.elevenforum.com/t/office-ltsc-2021-end-of-support-on-october-13-2026.46145/" target="_blank" class="link link--external" rel="noopener">Office LTSC 2021 end of support on October 13, 2026 | Windows 11 Forum</a><br />
+<br />
+<a href="https://www.tenforums.com/windows-10-news/220379-windows-10-end-support-microsoft-365-apps.html" class="link link--internal">Windows 10 end of support and Microsoft 365 Apps</a><br />
+</p><br />
+<a href="https://support.microsoft.com/en-us/office/what-s-the-difference-between-microsoft-365-and-office-2024-ed447ebf-6060-46f9-9e90-a239bd27eb96" target="_blank" class="link link--external" rel="noopener">What&#039;s the difference between Microsoft 365 and Office 2024?</a><br />
+<br />
+<a href="https://support.microsoft.com/en-us/office/the-microsoft-365-app-transition-to-the-microsoft-365-copilot-app-22eac811-08d6-4df3-92dd-77f193e354a5" target="_blank" class="link link--external" rel="noopener">The Microsoft 365 app transition to the Microsoft 365 Copilot app</a><br />
+<br />
+<br />
+<br /><div class="section">&nbsp;Latest Office Microsoft 365 Insider Updates </div><br />
+<ul>
+<li data-xf-list-type="ul"><a href="https://insider.microsoft365.com/en-us/handbook#Get-the-latest-Insider-build" target="_blank" class="link link--external" rel="noopener">Get the latest Insider build | Office Insider</a></li>
+<li data-xf-list-type="ul"><a href="https://learn.microsoft.com/en-us/officeupdates/beta-channel" target="_blank" class="link link--external" rel="noopener">Release...</a></li>
+</ul><br />
+<a href="https://www.tenforums.com/threads/latest-office-and-microsoft-365-updates-for-windows.106223/" class="link link--internal">Read more</a></div>]]></content:encoded>
+      <slash:comments>1838</slash:comments>
+    </item>
+    <item>
+      <title>Virus and Threat Protection - multiple notifications</title>
+      <pubDate>Thu, 10 Dec 2026 21:31:01 +0000</pubDate>
+      <link>https://www.tenforums.com/threads/virus-and-threat-protection-multiple-notifications.223885/</link>
+      <guid isPermaLink="false">urn:xenforo:thread:223885</guid>
+      <author>invalid@example.com (Sidecar Bob)</author>
+      <category domain="https://www.tenforums.com/forums/antivirus-firewalls-and-system-security.135/"><![CDATA[AntiVirus, Firewalls and System Security]]></category>
+      <dc:creator>Sidecar Bob</dc:creator>
+      <content:encoded><![CDATA[<div class="bbWrapper">Every few minutes a new notification appears saying<br />
+Virus &amp; threat protection <br />
+Virus protection is out of date. Tap or click to update Microsoft Defender Antivirus<br />
+<br />
+When I click it Windows Security opens<br />
+Virus &amp; threat protection has a red icon and it says<br />
+Threat service has stopped. Restart it now<br />
+<br />
+I click the Restart Now button and after a few seconds the icon changes to green and it says No action needed <br />
+but almost faster than I can read that it changes back to the red icon and there is...<br />
+<br />
+<a href="https://www.tenforums.com/threads/virus-and-threat-protection-multiple-notifications.223885/" class="link link--internal">Read more</a></div>]]></content:encoded>
+      <slash:comments>7</slash:comments>
+    </item>
+    <item>
+      <title>Enable or Disable Windows Security in Windows 10</title>
+      <pubDate>Thu, 10 Dec 2026 21:19:43 +0000</pubDate>
+      <link>https://www.tenforums.com/threads/enable-or-disable-windows-security-in-windows-10.110230/</link>
+      <guid isPermaLink="false">urn:xenforo:thread:110230</guid>
+      <author>invalid@example.com (Brink)</author>
+      <category domain="https://www.tenforums.com/forums/Tutorials/"><![CDATA[Tutorials]]></category>
+      <dc:creator>Brink</dc:creator>
+      <content:encoded><![CDATA[<div class="bbWrapper"><span style="font-size: 18px"><b>How to Enable or Disable Windows Security in Windows 10</b></span><br />
+<br />
+<br />
+The <a href="https://docs.microsoft.com/en-us/windows/security/threat-protection/windows-defender-security-center/windows-defender-security-center" target="_blank" class="link link--external" rel="noopener"><b>Windows Security</b></a> app is a client interface on <b>Windows 10 <a href="https://www.tenforums.com/tutorials/32961-find-windows-10-version-number.html" class="link link--internal">version</a> 1703</b> and later that makes it is easier for you to view and control the security protections you choose and better understand the security features already protecting you on your Windows 10 device. <br />
+<br />
+Windows Security has seven areas that protect your device and let you specify how you want your device protected:<br />
+<ul>
+<li data-xf-list-type="ul">...</li>
+</ul><br />
+<a href="https://www.tenforums.com/threads/enable-or-disable-windows-security-in-windows-10.110230/" class="link link--internal">Read more</a></div>]]></content:encoded>
+      <slash:comments>26</slash:comments>
+    </item>
+    <item>
+      <title>Latest Google Chrome released for Windows</title>
+      <pubDate>Thu, 10 Dec 2026 20:32:38 +0000</pubDate>
+      <link>https://www.tenforums.com/threads/latest-google-chrome-released-for-windows.25037/</link>
+      <guid isPermaLink="false">urn:xenforo:thread:25037</guid>
+      <author>invalid@example.com (Brink)</author>
+      <category domain="https://www.tenforums.com/forums/browsers-and-email.132/"><![CDATA[Browsers and Email]]></category>
+      <dc:creator>Brink</dc:creator>
+      <content:encoded><![CDATA[<div class="bbWrapper"><div style="text-align: center"><span style="font-size: 18px"><b>Latest Google Chrome Released for Windows</b></span><br />
+<br />
+<a href="https://support.google.com/chrome/a/answer/7100626" target="_blank" class="link link--external" rel="noopener"><b>Chrome Browser system requirements</b></a><br />
+<a href="https://chromestatus.com/roadmap" target="_blank" class="link link--external" rel="noopener"><b>Chrome Platform Status - Roadmap</b></a><br />
+<br />
+<a href="https://www.tenforums.com/attachments/google_chrome-webp.359154/"
+		target="_blank"><img src="https://www.tenforums.com/data/attachments/208/208580-f137ad760a8d6810c7350c7db751dea9.jpg?hash=AIf_gQgcLr"
+		srcset="https://www.tenforums.com/data/attachments/208/2x/208580-f137ad760a8d6810c7350c7db751dea9.jpg?hash=AIf_gQgcLr 2x"
+		class="bbImage "
+		style=""
+		alt="Google_Chrome.png"
+		title="Google_Chrome.png"
+		width="250" height="250" loading="lazy" /></a>&#8203;</div><br />
+<p class="i2"><b><span style="color: #ff0000">Stable</span> Version:</b> 159.0.8154.58/.59<br />
+<b>Release Date:</b> December 08, 2026<br />
+<br />
+<b>Download:</b> <a href="https://www.chromium.org/getting-involved/chrome-release-channels/" target="_blank" class="link link--external" rel="noopener">Chrome Release Channels - The Chromium Projects</a><br />
+<b>Full (offline) Download Page:</b> <a href="https://support.google.com/chrome/answer/95346" target="_blank" class="link link--external" rel="noopener">Alternate (offline) Google Chrome installer (Windows) - Installer Help</a><br />
+<br />
+<b>Release Notes:</b> <a href="https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop_01009249016.html" target="_blank" class="link link--external" rel="noopener">Google...</a></p><br />
+<br />
+<a href="https://www.tenforums.com/threads/latest-google-chrome-released-for-windows.25037/" class="link link--internal">Read more</a></div>]]></content:encoded>
+      <slash:comments>4602</slash:comments>
+    </item>
+    <item>
+      <title>Trying to upgrade a W7 PC but it continually fails</title>
+      <pubDate>Thu, 10 Dec 2026 20:32:13 +0000</pubDate>
+      <link>https://www.tenforums.com/threads/trying-to-upgrade-a-w7-pc-but-it-continually-fails.223884/</link>
+      <guid isPermaLink="false">urn:xenforo:thread:223884</guid>
+      <author>invalid@example.com (Gwaihir)</author>
+      <category domain="https://www.tenforums.com/forums/installation-and-upgrade.117/"><![CDATA[Installation and Upgrade]]></category>
+      <dc:creator>Gwaihir</dc:creator>
+      <content:encoded><![CDATA[<div class="bbWrapper">I&#039;ve been trying to update a desktop PC running Windows 7 Professional SP1 to Windows 10 Professional using the Microsoft Media Creation Tool. I&#039;ve used this method successfully on another PC with a similar hardware spec but on this one the install keeps failing and reverting back to Windows 7.<br />
+<br />
+Prior to attempting the update I used Microsoft Easyfix51044.msi to add TLS 1.1 and TLS 1.2 to the default security protocols in Windows 7 SP1, as I had found that to be necessary on the other PC...<br />
+<br />
+<a href="https://www.tenforums.com/threads/trying-to-upgrade-a-w7-pc-but-it-continually-fails.223884/" class="link link--internal">Read more</a></div>]]></content:encoded>
+      <slash:comments>10</slash:comments>
+    </item>
+    <item>
+      <title>Windows Security Not Staying Activated</title>
+      <pubDate>Thu, 10 Dec 2026 19:49:08 +0000</pubDate>
+      <link>https://www.tenforums.com/threads/windows-security-not-staying-activated.223891/</link>
+      <guid isPermaLink="false">urn:xenforo:thread:223891</guid>
+      <author>invalid@example.com (Davy49)</author>
+      <category domain="https://www.tenforums.com/forums/antivirus-firewalls-and-system-security.135/"><![CDATA[AntiVirus, Firewalls and System Security]]></category>
+      <dc:creator>Davy49</dc:creator>
+      <content:encoded><![CDATA[<div class="bbWrapper">This is so frustrating not having the security icon showing the green color but instead showing a red (x) instead, my main issue is how to get rid of my issue <b>p<b>ermanently.</b></b></div>]]></content:encoded>
+      <slash:comments>1</slash:comments>
+    </item>
+    <item>
+      <title>KB5134642 Windows 10 ESU Update build 19045.7940 (22H2) - Dec. 8</title>
+      <pubDate>Thu, 10 Dec 2026 18:45:30 +0000</pubDate>
+      <link>https://www.tenforums.com/threads/kb5134642-windows-10-esu-update-build-19045-7940-22h2-dec-8.223879/</link>
+      <guid isPermaLink="false">urn:xenforo:thread:223879</guid>
+      <author>invalid@example.com (Brink)</author>
+      <category domain="https://www.tenforums.com/forums/windows-10-news.115/"><![CDATA[Windows 10 News]]></category>
+      <dc:creator>Brink</dc:creator>
+      <content:encoded><![CDATA[<div class="bbWrapper"><b><span style="font-size: 26px">UPDATE 12/10:</span></b><br />
+
+	
+
+	<div class="bbCodeBlock bbCodeBlock--unfurl    js-unfurl fauxBlockLink"
+		data-unfurl="true" data-result-id="421" data-result-token="1796983842:0e3bc645d9e550ad0083686a5517a4e205ee4ef226278456178ea55b1110debd" data-url="https://www.tenforums.com/threads/kb5143583-windows-10-out-of-band-esu-update-build-19045-7943-22h2-dec-10.223892/" data-host="www.tenforums.com" data-pending="false">
+		<div class="contentRow">
+			
+				<div class="contentRow-figure contentRow-figure--fixedSmall js-unfurl-figure">
+					
+						<img src="https://www.tenforums.com/attachments/windows10-webp.440173/" loading="lazy" alt="www.tenforums.com" class="bbCodeBlockUnfurl-image" data-onerror="hide-parent"/>
+					
+				</div>
+			
+			<div class="contentRow-main">
+				<h3 class="contentRow-header js-unfurl-title">
+					<a href="https://www.tenforums.com/threads/kb5143583-windows-10-out-of-band-esu-update-build-19045-7943-22h2-dec-10.223892/"
+						class="link link--internal fauxBlockLink-blockLink"
+						target=""
+						rel=""
+						data-proxy-href="">
+						Windows Update - KB5143583 Windows 10 Out-of-band ESU Update build 19045.7943 (22H2) - Dec. 10
+					</a>
+				</h3>
+
+				<div class="contentRow-snippet js-unfurl-desc">Microsoft Support:    Source: https://support.microsoft.com/en-us/servicing/os/windows-10/2026/12/kb5143583-windows-10-21h2-22h2-security-update   UUP Dump:  32-bit ISO download: x  64-bit ISO download: x  ARM64 ISO download: x...</div>
+
+				<div class="contentRow-minor contentRow-minor--hideLinks">
+					<span class="js-unfurl-favicon">
+						
+							<img src="https://www.tenforums.com/data/assets/logo/10-32.png" loading="lazy" alt="www.tenforums.com" class="bbCodeBlockUnfurl-icon"
+								data-onerror="hide-parent"/>
+						
+					</span>
+					www.tenforums.com
+				</div>
+			</div>
+		</div>
+	</div>
+<br />
+<br /><div class="section">&nbsp;Microsoft Support: </div><br />
+<b>Important</b><br />
+<br />
+Free support for Windows 10 Enterprise LTSC 2021 ends on January 12, 2027. To learn about continuing support, see <a href="https://techcommunity.microsoft.com/blog/windows-itpro-blog/plan-for-windows-10-enterprise-ltsc-2021-end-of-support/4539866" target="_blank" class="link link--external" rel="noopener">Plan for Windows 10 Enterprise LTSC 2021 end of support</a>.<br />
+<br />
+Commercial devices running Windows 10, version 22H2 require a Windows 10 Extended Security Updates (ESU) Year 2 license to...<br />
+<br />
+<a href="https://www.tenforums.com/threads/kb5134642-windows-10-esu-update-build-19045-7940-22h2-dec-8.223879/" class="link link--internal">Read more</a></div>]]></content:encoded>
+      <slash:comments>6</slash:comments>
+    </item>
+    <item>
+      <title>Dark Theme doesn't properly work on File Explorer</title>
+      <pubDate>Thu, 10 Dec 2026 18:22:48 +0000</pubDate>
+      <link>https://www.tenforums.com/threads/dark-theme-doesnt-properly-work-on-file-explorer.115434/</link>
+      <guid isPermaLink="false">urn:xenforo:thread:115434</guid>
+      <author>invalid@example.com (BlackScout)</author>
+      <category domain="https://www.tenforums.com/forums/windows-insider.149/"><![CDATA[Windows Insider]]></category>
+      <dc:creator>BlackScout</dc:creator>
+      <content:encoded><![CDATA[<div class="bbWrapper">For some reason, I enable the Dark Theme but only half of the File Explorer gets dark.<br />
+I have tried changing the system color, switching it on/off. Nothing seems to work. <br />
+Any ideas? <img class="smilie smilie--emoji" alt="🤔" src="https://cdn.jsdelivr.net/joypixels/assets/11.0/png/unicode/64/1f914.png" title="Thinking face    :thinking:" data-shortname=":thinking:" loading="lazy" width="64" height="64" /><br />
+<br />
+<img src="https://i.imgur.com/vQEhDK9.png" data-url="https://i.imgur.com/vQEhDK9.png" class="bbImage " loading="lazy"
+		 style="" width="" height="" /><br />
+<br />
+Build 17730.</div>]]></content:encoded>
+      <slash:comments>13</slash:comments>
+    </item>
+    <item>
+      <title>Center Windows 10 Taskbar Icons Just Like 11</title>
+      <pubDate>Thu, 10 Dec 2026 17:36:14 +0000</pubDate>
+      <link>https://www.tenforums.com/threads/center-windows-10-taskbar-icons-just-like-11.182613/</link>
+      <guid isPermaLink="false">urn:xenforo:thread:182613</guid>
+      <author>invalid@example.com (Lance1)</author>
+      <category domain="https://www.tenforums.com/forums/customization.133/"><![CDATA[Customization]]></category>
+      <dc:creator>Lance1</dc:creator>
+      <content:encoded><![CDATA[<div class="bbWrapper">Just a quick tip before I go to work! Enjoy.<br />
+<div style="text-align: center"><br />
+<div class="bbMediaWrapper" data-media-site-id="youtube" data-media-key="Kp1d6F5tJds">
+	<div class="bbMediaWrapper-inner">
+		<iframe src="https://www.youtube.com/embed/Kp1d6F5tJds?wmode=opaque"
+				loading="lazy"
+				width="560" height="315"
+				frameborder="0" allowfullscreen="true"></iframe>
+	</div>
+</div></div></div>]]></content:encoded>
+      <slash:comments>8</slash:comments>
+    </item>
+    <item>
+      <title>Help recover my D-drive messed up by MX Linux.</title>
+      <pubDate>Thu, 10 Dec 2026 08:04:25 +0000</pubDate>
+      <link>https://www.tenforums.com/threads/help-recover-my-d-drive-messed-up-by-mx-linux.223861/</link>
+      <guid isPermaLink="false">urn:xenforo:thread:223861</guid>
+      <author>invalid@example.com (Diano)</author>
+      <category domain="https://www.tenforums.com/forums/general-support.116/"><![CDATA[General Support]]></category>
+      <dc:creator>Diano</dc:creator>
+      <content:encoded><![CDATA[<div class="bbWrapper">The primary use of Windows 10 on my desktop machine was post-processing photographs<br />
+<br />
+For sharing photos on a website in other country, I installed MX Linux.<br />
+<br />
+MX Linux installer installed MX on the designated hard drive, and disabled the access to the D-drive (a SATA3 of 1.0TGB, containing my backups and rare photos.) It shows as an empty hard drive in disk management.<br />
+<br />
+Now, I have removed the designated hard drive and MX is removed from my PC.  Still, I can not access the D-drive.<br />
+<br />
+Please...<br />
+<br />
+<a href="https://www.tenforums.com/threads/help-recover-my-d-drive-messed-up-by-mx-linux.223861/" class="link link--internal">Read more</a></div>]]></content:encoded>
+      <slash:comments>56</slash:comments>
+    </item>
+    <item>
+      <title>Monitor turns black when using a Cable Matters KVM switch</title>
+      <pubDate>Wed, 09 Dec 2026 22:41:00 +0000</pubDate>
+      <link>https://www.tenforums.com/threads/monitor-turns-black-when-using-a-cable-matters-kvm-switch.223882/</link>
+      <guid isPermaLink="false">urn:xenforo:thread:223882</guid>
+      <author>invalid@example.com (davidhelp)</author>
+      <category domain="https://www.tenforums.com/forums/graphic-cards.126/"><![CDATA[Graphic Cards]]></category>
+      <dc:creator>davidhelp</dc:creator>
+      <content:encoded><![CDATA[<div class="bbWrapper">I use a Dell 32&quot; monitor and a gigabyte desktop pc with windows 10.<br />
+I use a Cable Matters KVM switch to switch to a HP desktop that also has Windows 10. The switch is labeled 1 and 2.<br />
+When I press 2 it switches to the HP pc and I see the desktop.<br />
+When I press 1 it switches back to the gigabyte pc but I see a black screen until I turn off then on the monitor.<br />
+<br />
+<b>Question</b>:  Why does this happens and how to see the desktop right away on the gigabyte pc without having to turn off and on the...<br />
+<br />
+<a href="https://www.tenforums.com/threads/monitor-turns-black-when-using-a-cable-matters-kvm-switch.223882/" class="link link--internal">Read more</a></div>]]></content:encoded>
+      <slash:comments>1</slash:comments>
+    </item>
+    <item>
+      <title>Removed MX Linux and lost desktop.</title>
+      <pubDate>Wed, 09 Dec 2026 15:54:59 +0000</pubDate>
+      <link>https://www.tenforums.com/threads/removed-mx-linux-and-lost-desktop.223867/</link>
+      <guid isPermaLink="false">urn:xenforo:thread:223867</guid>
+      <author>invalid@example.com (Diano)</author>
+      <category domain="https://www.tenforums.com/forums/general-support.116/"><![CDATA[General Support]]></category>
+      <dc:creator>Diano</dc:creator>
+      <content:encoded><![CDATA[<div class="bbWrapper">I removed MX Linux from my PC and lost my desktop at the same time.<br />
+<br />
+I remember, the desktop folder of my PC was located on the D-drive before MX Linux was installed.<br />
+<br />
+The D-dove was disabled when MX Linux was installed.<br />
+<br />
+The current situations:<br />
+1. Only the recycle bin is on desktop. But it is not functioning.<br />
+2. Nothing can be put on current desktop.<br />
+3. The taskbar is still at the bottom of the desktop, but nothing can be put on it. <br />
+4. A few icons on the taskbar are still working, such as...<br />
+<br />
+<a href="https://www.tenforums.com/threads/removed-mx-linux-and-lost-desktop.223867/" class="link link--internal">Read more</a></div>]]></content:encoded>
+      <slash:comments>7</slash:comments>
+    </item>
+  </channel>
+</rss>

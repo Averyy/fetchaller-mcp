@@ -1,0 +1,51 @@
+{
+ "count": 38,
+ "total": 38,
+ "items": [
+  {
+   "productId": "00016000231177",
+   "sku": "00016000231177",
+   "name": "General Mills Cheerios Strawberry Banana Sweetened Whole Grain Oat Cereal, 10.9 oz",
+   "description": "General Mills Cheerios Strawberry Banana Sweetened Whole Grain Oat Cereal, 10.9 oz",
+   "brand": "Cheerios",
+   "priceLabel": "",
+   "priceNumeric": 5.49,
+   "wholePrice": 5.49,
+   "price": "$5.49",
+   "pricePerUnit": "$0.49/oz",
+   "unitOfSize": {
+    "abbreviation": "oz",
+    "type": "ounce",
+    "label": "Ounce",
+    "size": 11.2
+   },
+   "unitOfMeasure": {
+    "abbreviation": "oz",
+    "type": "ounce",
+    "label": "Ounce",
+    "size": 1.0
+   },
+   "unitOfPrice": {
+    "abbreviation": "",
+    "type": "each",
+    "label": "Each",
+    "size": 1.0
+   },
+   "taxDetails": [],
+   "sellBy": "Each",
+   "hasLoyaltyDiscount": false,
+   "isFavorite": false,
+   "isPastPurchased": false,
+   "promotionInfo": [],
+   "promotions": [],
+   "pointsBasedPromotions": [],
+   "totalNumberOfPromotions": 0,
+   "available": true,
+   "isValid": true,
+   "selection": [],
+   "tprPrice": [],
+   "priceSource": "regular",
+   "isConfigurable": false
+  }
+ ]
+}

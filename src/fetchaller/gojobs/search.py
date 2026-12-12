@@ -42,10 +42,10 @@ def _location_is_open_to_anywhere(value: str) -> bool:
 def _norm_place(value: str) -> str:
     """Fold punctuation for exact matching.
 
-    Still an exact match, just not defeated by a full stop: the board spells the
-    city "St Catharines" and a caller naturally types "St. Catharines", so a
-    plain casefold comparison missed it and silently applied no board filter at
-    all. This is punctuation-insensitivity, not the fuzzy matching deliberately
+    Still an exact match, just not defeated by a full stop: the board spells
+    some city names without the full stop a caller naturally types ("St" for
+    "St."), so a plain casefold comparison missed them and silently applied no
+    board filter at all. This is punctuation-insensitivity, not the fuzzy matching deliberately
     rejected below.
     """
     return " ".join(re.sub(r"[,.\u2019']", "", (value or "").casefold()).split())
@@ -184,15 +184,15 @@ async def search_gojobs(
                 )
             if location and not board_wide and not cities and not regions:
                 # The board's vocabulary is 5 regions and its own city list;
-                # colloquial areas like "Niagara" are in neither. Without this
-                # the search silently degrades to a text match over the whole
-                # board — "Niagara" returned 1 posting where "St. Catharines"
-                # returns 7, quietly hiding the better fits.
+                # colloquial areas (a county, a tourist region) are in neither.
+                # Without this the search silently degrades to a text match over
+                # the whole board — a regional name returned 1 posting where the
+                # city inside it returned 7, quietly hiding the better fits.
                 notes.append(
                     f"“{location}” is not a city or region this board knows, so no "
                     "location filter was applied and the results below are only "
                     "those whose own location text mentions it. Try a specific city "
-                    "(e.g. “St. Catharines”, “Niagara Falls”) or one of its regions "
+                    "(e.g. “Ottawa”) or one of its regions "
                     "(North, Central, East, West, Toronto)."
                 )
             if board_wide:

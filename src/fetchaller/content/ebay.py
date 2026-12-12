@@ -30,6 +30,25 @@ def is_ebay(url: str) -> bool:
     return bool(_EBAY_HOST_RE.match(hostname))
 
 
+def sign_in_redirect_error(current_url: str, next_url: str) -> str | None:
+    """The error for an eBay page that redirects to eBay's sign-in page, or None.
+
+    eBay sends logged-out readers of sold and completed listings there. Asked
+    for on its own, that page draws eBay's captcha, so following it only ends
+    in a bot-protection error that hides the real answer.
+    """
+    if not is_ebay(current_url):
+        return None
+    host = (urlparse(next_url).hostname or "").lower()
+    if not _EBAY_HOST_RE.match(host.removeprefix("signin.")) or not host.startswith("signin."):
+        return None
+    return (
+        f"eBay redirected {current_url} to its sign-in page ({host}): it shows this "
+        "page only to signed-in accounts (sold and completed listings are among them), "
+        "and fetchaller reads eBay logged out."
+    )
+
+
 def is_ebay_search_url(url: str) -> bool:
     """Check if URL is an eBay search results page (/sch/)."""
     if not is_ebay(url):
@@ -318,6 +337,8 @@ _SHIPPING_KEYWORDS = (
     "livraison", "versand", "spedizione", "envío", "verzending",  # localized
     "lieferung", "fracht",  # German
 )
+# Whole words only: a "Freenove" case kit's title is not its shipping.
+_SHIPPING_RE = re.compile(r"\b(?:" + "|".join(_SHIPPING_KEYWORDS) + r")\b", re.I)
 
 # Title text patterns to skip (ads, promotions, non-listing cards)
 _SKIP_TITLES = frozenset({"shop on ebay", "results matching fewer words"})
@@ -383,8 +404,13 @@ def _extract_generic_results(items: list) -> list[str]:
                 title = title_el.get_text(strip=True)
                 break
         if not title:
-            # Fall back to the /itm/ link's own text
-            title = link_el.get_text(strip=True)
+            # Fall back to the text of a link to the item. The first one is not
+            # always it: eBay's 2026 cards (li.su-item-card) open with an image
+            # link that has no text, and the title is a later link to the item.
+            for item_link in item.find_all("a", href=lambda h: h and "/itm/" in h):
+                title = _ACCESSIBILITY_RE.sub("", item_link.get_text(strip=True)).strip()
+                if title:
+                    break
         # Strip accessibility noise (all eBay locales)
         title = _ACCESSIBILITY_RE.sub("", title).strip()
         # Strip "New Listing" / "Neues Angebot" etc. prefix
@@ -436,10 +462,18 @@ def _extract_generic_results(items: list) -> list[str]:
                 if not _is_leaf_element(el):
                     continue
                 text = el.get_text(strip=True)
-                lower = text.lower()
-                if any(kw in lower for kw in _SHIPPING_KEYWORDS) and len(text) < 80:
-                    shipping = text
-                    break
+                if text == title or len(text) >= 80 or not _SHIPPING_RE.search(text):
+                    continue
+                # The innermost match: a row of inline spans (2026 cards put
+                # "Buy It Now", "+$10.95 delivery", "Located in ..." side by
+                # side) reads as one run-together string at the row level.
+                if any(
+                    _SHIPPING_RE.search(child.get_text(strip=True))
+                    for child in el.find_all(["span", "div"])
+                ):
+                    continue
+                shipping = text
+                break
 
         # Build formatted line
         idx = len(results) + 1
@@ -699,8 +733,9 @@ _POSTPROCESS_PATTERNS: list[tuple[re.Pattern, str]] = [
     (re.compile(
         r"(?:^|\n)(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun), \w+ \d{1,2}, \d{4},?\s+\d{1,2}:\d{2}(?:\s*[AP]M)?(?=\n|$)"
     ), "\n"),
-    # Standalone "New" after sold block (sell prompt, not "New" condition)
-    (re.compile(r"(?:^|\n)New(?=\n\n)"), "\n"),
+    # Standalone "New" after sold block (sell prompt, not "New" condition).
+    # A live listing prints its condition the same way under "Condition".
+    (re.compile(r"(?<!Condition\n)(?:^|\n)New(?=\n\n)"), "\n"),
 
     # -----------------------------------------------------------------------
     # "More to explore" / "Shop Top Sellers" / "Related searches" sections
@@ -843,6 +878,29 @@ _SEARCH_MARKER_RE = re.compile(
 
 _EXCESSIVE_NEWLINES = re.compile(r"\n{3,}")
 
+_EMPTY_SECTION_LABEL_RE = re.compile(
+    r"(?:^|\n)(?:Payments|Postage):(?=\s*(?:\n#|\n[A-Z][^\n]{0,40}:\n|$))"
+)
+
+_SEARCH_ITEM_START_RE = re.compile(r"^\d+\. ")
+
+
+def _relayout_search_results(block: str) -> str:
+    """The extracted result list, laid out again after markdown conversion.
+
+    markdownify folds the marker's blank lines and indentation away, which ran
+    every result into the next. The header is the first line, each "N. title"
+    starts a result, and every other line belongs to the result above it.
+    """
+    lines = [line.strip() for line in block.splitlines() if line.strip()]
+    out = lines[:1]
+    for line in lines[1:]:
+        if _SEARCH_ITEM_START_RE.match(line):
+            out.extend(("", line))
+        else:
+            out.append(f"   {line}")
+    return "\n".join(out)
+
 
 def _dedup_reviews(markdown: str) -> str:
     """Fix eBay's review text duplication.
@@ -882,7 +940,7 @@ def postprocess_ebay(markdown: str) -> str:
     # and discard the noisy markdownified HTML
     sm = _SEARCH_MARKER_RE.search(markdown)
     if sm:
-        return sm.group(1).strip()
+        return _relayout_search_results(sm.group(1))
 
     # Strip "| eBay" suffix from title heading and standalone title line
     markdown = re.sub(r"^(# .+?)\s*\|\s*eBay\s*$", r"\1", markdown, count=1, flags=re.M)
@@ -951,9 +1009,10 @@ def postprocess_ebay(markdown: str) -> str:
             pos = heading_m.end() + pm.start()
             markdown = markdown[:pos] + "\n" + markdown[pos + pm.end() - pm.start():]
 
-    # Remove empty section headers left behind after content cleanup
-    markdown = re.sub(r"(?:^|\n)Payments:(?=\n\n)", "\n", markdown)
-    markdown = re.sub(r"(?:^|\n)Postage:(?=\n\n)", "\n", markdown)
+    # Remove empty section headers left behind after content cleanup: one whose
+    # next line is a heading, another label or nothing. A blank line follows
+    # every label, so that alone does not make it empty.
+    markdown = _EMPTY_SECTION_LABEL_RE.sub("\n", markdown)
 
     markdown = _EXCESSIVE_NEWLINES.sub("\n\n", markdown).strip()
 

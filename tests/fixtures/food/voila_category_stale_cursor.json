@@ -1,0 +1,8 @@
+{
+ "request": "GET https://voila.ca/api/webproductpagews/v6/product-pages?retailerCategoryId=WEB1100606&tag=web&tag=category-item&pageToken=a7ecc702-d3fa-46b7-a310-88fa52a94e62&maxProductsToDecorate=300&maxPageSize=300",
+ "at": "2026-12-10 08:25:30 EST",
+ "status": 401,
+ "location": null,
+ "request_body": null,
+ "body": "{\"moreInfo\":\"\",\"message\":\"Unauthorized\",\"httpStatus\":401,\"code\":\"CC-090\",\"timestamp\":\"2026-12-10T13:25:30.469208304Z\",\"args\":null}"
+}

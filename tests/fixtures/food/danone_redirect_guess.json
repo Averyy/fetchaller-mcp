@@ -1,0 +1,9 @@
+{
+ "request": "GET https://www.danoneyogurt.ca/en/product/two-good/vanil/",
+ "recorded": "2026-12-10",
+ "status": 301,
+ "headers": {
+  "location": "https://www.danoneyogurt.ca/en/product/two-good/vanilla/"
+ },
+ "body": ""
+}

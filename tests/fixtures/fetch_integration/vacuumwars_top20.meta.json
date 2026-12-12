@@ -1,0 +1,15 @@
+{
+ "captured": "2026-12-10",
+ "request": {
+  "method": "GET",
+  "url": "https://vacuumwars.com/vacuum-wars-best-robot-vacuums/",
+  "json": null
+ },
+ "status": 200,
+ "headers": {
+  "content-type": "text/html; charset=UTF-8"
+ },
+ "url": "https://vacuumwars.com/vacuum-wars-best-robot-vacuums/",
+ "emulation": null,
+ "body_file": "../vacuumwars/best_robot_vacuums.html"
+}

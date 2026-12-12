@@ -1,0 +1,9 @@
+{
+ "request": "GET https://www.tastyrewards.com/en-ca/brands/zzqxjv/products",
+ "recorded": "2026-12-09",
+ "status": 302,
+ "headers": {
+  "location": "/en-ca/system/404"
+ },
+ "body": ""
+}

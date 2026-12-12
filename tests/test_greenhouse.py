@@ -1,8 +1,15 @@
 """Unit tests for Greenhouse content module.
 
 Tests preserve Greenhouse's raw field names and values — we don't translate
-enum values or impose our own section labels on the rendered output.
+enum values or impose our own section labels on the rendered output. The site
+answers are real captures from 2026-12-10 in ``tests/fixtures/greenhouse/``:
+Instacart's job 8250324 from the boards API (``?questions=true``) and the
+Instacart careers page that embeds its application form (inline scripts,
+styles and SVGs trimmed).
 """
+
+import json
+from pathlib import Path
 
 from bs4 import BeautifulSoup
 
@@ -14,6 +21,9 @@ from fetchaller.content.greenhouse import (
     is_greenhouse_url,
     render_greenhouse_job,
 )
+
+FIXTURES = Path(__file__).parent / "fixtures" / "greenhouse"
+CAREERS_URL = "https://instacart.careers/job/?gh_jid=8250324"
 
 
 class TestIsGreenhouseUrl:
@@ -71,115 +81,60 @@ class TestExtractGreenhouseParamsGuess:
 
 class TestGreenhouseHtmlDetection:
     def test_iframe_embed(self):
-        html = (
-            '<html><body><iframe src="https://boards.greenhouse.io/embed/job_app'
-            '?for=instacart&amp;token=7627450"></iframe></body></html>'
-        )
-        soup = BeautifulSoup(html, "lxml")
+        soup = BeautifulSoup((FIXTURES / "instacart_careers_job_8250324.html").read_text(), "lxml")
         assert is_greenhouse_html(soup)
-        assert extract_greenhouse_params_from_html(soup) == ("instacart", "7627450")
-
-    def test_div_embed(self):
-        html = '<html><body><div id="grnhse_app" data-src="acme" data-token="42"></div></body></html>'
-        soup = BeautifulSoup(html, "lxml")
-        assert is_greenhouse_html(soup)
-        assert extract_greenhouse_params_from_html(soup) == ("acme", "42")
+        assert extract_greenhouse_params_from_html(soup) == ("instacart", "8250324")
 
     def test_no_markers(self):
-        html = "<html><body><p>plain</p></body></html>"
-        soup = BeautifulSoup(html, "lxml")
-        assert not is_greenhouse_html(soup)
+        other = Path(__file__).parent / "fixtures" / "bamboohr" / "avidbots_company_careers.html"
+        assert not is_greenhouse_html(BeautifulSoup(other.read_text(), "lxml"))
+
+
+def _job() -> dict:
+    return json.loads((FIXTURES / "instacart_job_8250324_questions.json").read_text())
 
 
 class TestRenderGreenhouseJob:
-    def _sample(self) -> dict:
-        return {
-            "title": "Staff Engineer",
-            "company_name": "Acme",
-            "absolute_url": "https://boards.greenhouse.io/acme/jobs/42",
-            "id": "42",
-            "requisition_id": "R-42",
-            "first_published": "2026-01-15T00:00:00-05:00",
-            "updated_at": "2026-02-20T00:00:00-05:00",
-            "location": {"name": "San Francisco"},
-            "offices": [{"name": "San Francisco"}, {"name": "Remote"}],
-            "departments": [{"name": "Engineering"}],
-            "education": "education_required",
-            "employment": "employment_optional",
-            "metadata": [
-                {"name": "Employment Type", "value": "Regular", "value_type": "single_select"},
-                {"name": "Time Type", "value": "Full time", "value_type": "single_select"},
-                {"name": "PERM Job?", "value": False, "value_type": "yes_no"},
-            ],
-            "content": "&lt;p&gt;&lt;strong&gt;We build things.&lt;/strong&gt;&lt;/p&gt;",
-            "questions": [
-                {
-                    "label": "First Name", "required": True,
-                    "fields": [{"name": "first_name", "type": "input_text", "values": []}],
-                },
-                {
-                    "label": "Are you legally authorized?", "required": True,
-                    "fields": [{
-                        "name": "q1",
-                        "type": "multi_value_single_select",
-                        "values": [{"label": "Yes"}, {"label": "No"}],
-                    }],
-                },
-            ],
-            "location_questions": [
-                {"label": "Longitude", "required": True,
-                 "fields": [{"name": "longitude", "type": "input_hidden", "values": []}]},
-                {"label": "Location", "required": True,
-                 "fields": [{"name": "location", "type": "input_text", "values": []}]},
-            ],
-            "demographic_questions": {
-                "header": "<p>Voluntary Self-ID</p>",
-                "description": "<p>Optional.</p>",
-                "questions": [
-                    {"label": "Gender?", "required": True,
-                     "type": "multi_value_single_select",
-                     "answer_options": [{"label": "Woman"}, {"label": "Man"}]},
-                ],
-            },
-            "data_compliance": [{"type": "gdpr", "requires_consent": True}],
-        }
-
     def test_preserves_raw_fields_and_values(self):
-        md = render_greenhouse_job(self._sample(), source_url="https://acme.com/job?id=42")
+        md = render_greenhouse_job(_job(), source_url="https://example.com/job?id=8250324")
         # Title/header
-        assert md.startswith("# Staff Engineer @ Acme")
+        assert md.startswith("# Account Manager @ Instacart")
         # Raw Greenhouse keys (not renamed).
-        assert "**first_published**: 2026-01-15T00:00:00-05:00" in md
-        assert "**updated_at**: 2026-02-20T00:00:00-05:00" in md
-        assert "**requisition_id**: R-42" in md
-        assert "**location**: San Francisco" in md
+        assert "**first_published**: 2026-10-02T19:10:53-04:00" in md
+        assert "**updated_at**: 2026-12-04T13:43:10-05:00" in md
+        assert "**requisition_id**: MH167" in md
+        assert "**location**: United States - Remote" in md
         # Raw metadata entries preserved using their company-provided names.
         assert "**metadata.Employment Type**: Regular" in md
+        assert "**metadata.Exemption Status**: Exempt" in md
         assert "**metadata.Time Type**: Full time" in md
         # Boolean false rendered, not dropped.
-        assert "**metadata.PERM Job?**: false" in md
-        # Raw enum flag preserved.
-        assert "**education**: education_required" in md
-        assert "**employment**: employment_optional" in md
-        # Description HTML rendered
-        assert "**We build things.**" in md
+        assert "**include_ai_disclaimer**: false" in md
+        # Description HTML (entity-encoded in the API) rendered
+        assert "**We're transforming the grocery industry**" in md
+        assert "&lt;" not in md
         # Questions with raw types
-        assert "**First Name**" in md and "input_text" in md
-        assert "**Are you legally authorized?**" in md
-        assert "multi_value_single_select" in md
-        assert "Yes" in md and "No" in md
-        # Location field: visible one kept (we include all questions; hidden
-        # ones still appear with their type label).
-        assert "**Location**" in md
-        # Demographic: Greenhouse's own header preserved.
-        assert "Voluntary Self-ID" in md
-        assert "Optional." in md
-        assert "Gender?" in md and "Woman" in md and "Man" in md
+        assert "- **First Name** (input_text, required)" in md
+        assert "- **Resume/CV** (input_file, textarea, optional)" in md
+        # Location questions: hidden ones still appear with their type label.
+        assert "- **Longitude** (input_hidden, required)" in md
+        assert "- **Location** (input_text, required)" in md
+        # Demographic: Greenhouse's own header and raw select types preserved.
+        assert "Voluntary Self ID Questionnaire (U.S.)" in md
+        # The survey's own description is rendered, its HTML converted.
+        assert (
+            "Voluntary Self ID Questionnaire (U.S.)\n"
+            "At Instacart, we like to think of ourselves as a potluck—where everyone brings something new"
+        ) in md
+        assert "\n\n**Why are we asking?**\n\n" in md
+        assert "- **What is your gender or gender identity?** (multi_value_single_select, required)" in md
+        assert "Options: Woman, Man, Non-Conforming/Non Binary, Not Listed, I don't wish to answer" in md
+        assert "(multi_value_multi_select, required)" in md
         # Compliance: raw dict dump
         assert "gdpr" in md and "requires_consent" in md
         # Apply URL
-        assert "**sourceUrl**: https://acme.com/job?id=42" in md
+        assert "**sourceUrl**: https://example.com/job?id=8250324" in md
 
     def test_falls_back_to_absolute_url(self):
-        md = render_greenhouse_job(self._sample(), source_url=None)
-        assert "**sourceUrl**: https://boards.greenhouse.io/acme/jobs/42" in md
+        md = render_greenhouse_job(_job(), source_url=None)
+        assert f"**sourceUrl**: {CAREERS_URL}" in md

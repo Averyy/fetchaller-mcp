@@ -24,7 +24,7 @@ with redirect_stdout(StringIO()):
 
 from ..config import Config
 from ._slots import SlotHandle
-from .html import _process_context, _worker_address_space_limit
+from .html import _ParserStart, _process_context, _worker_address_space_limit
 
 
 @dataclass
@@ -353,67 +353,9 @@ def _pdf_worker_from_pipe(
     _pdf_worker(send_connection, *task)
 
 
-def _close_and_stop_pdf_process(
-    process: multiprocessing.Process,
-    *connections: Connection,
-) -> None:
-    for connection in connections:
-        connection.close()
-    _stop_process(process)
-
-
-def _defer_pdf_process_cleanup(
-    process: multiprocessing.Process,
-    handle: SlotHandle,
-    *connections: Connection,
-) -> None:
-    """Reap after cancellation, then hand the parser slot back.
-
-    Without the handle the caller's ``finally`` released the slot while this
-    thread was still reaping, so a cancellation storm could run more children
-    than the cap allows.
-    """
-
-    def _close_stop_and_release() -> None:
-        try:
-            _close_and_stop_pdf_process(process, *connections)
-        finally:
-            handle.release_from_thread()
-
-    cleanup_thread = threading.Thread(
-        target=_close_stop_and_release,
-        name="fetchaller-pdf-parser-cleanup",
-        daemon=True,
-    )
-    handle.transfer()
-    try:
-        cleanup_thread.start()
-    except RuntimeError:
-        handle.untransfer()
-        _close_and_stop_pdf_process(process, *connections)
-
-
-def _start_pdf_process(
-    process: multiprocessing.Process,
-    connections: tuple[Connection, ...],
-    state: dict[str, bool],
-    state_lock: threading.Lock,
-) -> bool:
-    try:
-        process.start()
-    except BaseException:
-        _close_and_stop_pdf_process(process, *connections)
-        raise
-    cleanup = False
-    with state_lock:
-        state["started"] = True
-        if state["cancelled"] and not state["cleanup_claimed"]:
-            state["cleanup_claimed"] = True
-            cleanup = True
-    if cleanup:
-        _close_and_stop_pdf_process(process, *connections)
-        return False
-    return True
+def _start_pdf_process(start: _ParserStart) -> bool:
+    """Start a PDF parser on a worker thread (see ``_ParserStart``)."""
+    return start.run()
 
 
 def _stop_pdf_process_and_release(process, handle: SlotHandle) -> None:
@@ -451,35 +393,16 @@ async def _extract_pdf_in_process(
             error="PDF parsing failed because an isolated parser could not be started.",
         )
 
-    state = {
-        "started": False,
-        "cancelled": False,
-        "cleanup_claimed": False,
-    }
-    state_lock = threading.Lock()
-    connections = (
-        receive_connection,
-        send_connection,
-        task_receive_connection,
-        task_send_connection,
+    start = _ParserStart(
+        process,
+        (receive_connection, send_connection, task_receive_connection, task_send_connection),
+        handle,
+        "fetchaller-pdf-parser-cleanup",
     )
     try:
-        started = await asyncio.to_thread(
-            _start_pdf_process,
-            process,
-            connections,
-            state,
-            state_lock,
-        )
+        started = await asyncio.shield(asyncio.to_thread(_start_pdf_process, start))
     except asyncio.CancelledError:
-        cleanup = False
-        with state_lock:
-            state["cancelled"] = True
-            if state["started"] and not state["cleanup_claimed"]:
-                state["cleanup_claimed"] = True
-                cleanup = True
-        if cleanup:
-            _defer_pdf_process_cleanup(process, handle, *connections)
+        start.cancel()
         raise
     except (AssertionError, OSError, RuntimeError):
         send_connection.close()

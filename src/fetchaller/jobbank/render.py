@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from ..jobfilter import counts_line
+from ..jobfilter import bounded, counts_line
 
 _MARKDOWN_ESCAPE = str.maketrans({ch: "\\" + ch for ch in "\\`*_[]()#<>|"})
 _MAX_FIELD_CHARS = 300
@@ -12,7 +12,8 @@ _SUMMARY_FIELDS = ("employer", "location", "salary", "workplace", "posted")
 
 def _clean(value, limit: int = _MAX_FIELD_CHARS) -> str:
     text = " ".join(str(value or "").split())
-    return text[:limit].translate(_MARKDOWN_ESCAPE)
+    kept, marker = bounded(text, limit)
+    return kept.translate(_MARKDOWN_ESCAPE) + marker
 
 
 def render_search_results(
@@ -34,8 +35,8 @@ def render_search_results(
     lines = [f"# Job Bank{': ' + scope if scope else ''}", ""]
 
     # The radius is part of the answer, not a detail. Job Bank searches "near"
-    # a city, so a St. Catharines search legitimately returns Thorold and
-    # Hamilton postings; saying 50 km is the difference between that being
+    # a city, so a city search legitimately returns postings from the towns
+    # around it; saying 50 km is the difference between that being
     # informative and it looking like a broken location filter.
     board_scope = ""
     if location and scoped:

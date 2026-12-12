@@ -1,0 +1,843 @@
+<!doctype html>
+<html  >
+
+<body class="LTR Chrome ENCA ContentBody" >
+     
+
+
+
+    <form method="post" action="/en/Products/All/Almonds-Dry-Roasted-and-Unsalted-120" id="form">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+    
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="pageholder"> 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+     
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+     
+
+
+
+
+
+
+    
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ <div id="content-wrapper" class="content-wrapper row"> 
+ 
+    <script>
+    var category_id=416;
+	var curpage = "products";
+	var cursubpage = "product-detail";
+	var catword='crunch';
+    var prodid=41993;
+        //populateProductSlider
+</script>
+    
+     
+     
+
+
+
+	
+
+
+
+			
+
+			
+
+
+
+
+<script>
+
+// GLOBAL VARS //////////////////
+var provinceCode = "";
+var languageCode = "";
+var niceHTML = "";
+var updateDIV = document.getElementById('priceBox');
+var getItemNo = document.getElementById('itemNo').innerHTML;
+
+window.onload = function(){
+
+// -- PROVINCE DATA ---------------------------------------------------------------
+
+	var e = document.getElementById("provincefooterselect");
+
+	var tmpprov = e.options[e.selectedIndex].value;
+	var tmpprovArr = tmpprov.split('=');
+	var theprovince = tmpprovArr[1];
+
+
+
+
+
+	// CHECK IF FRENCH ////////////////////////////////////////////
+	if (/fr/.test(window.location.href)) {
+
+		languageCode = "FR";
+
+		if (theprovince == 1) { //  BC
+			provinceCode = "BC";
+			//alert ("FRE : BC Pricing");
+		}
+		else if (theprovince == 2) { // AB
+			provinceCode = "AB";
+			//alert ("FRE : AB Pricing");
+		} 
+		else if (theprovince == 3) { // SK
+			provinceCode = "SK";
+			//alert ("FRE : SK Pricing");
+		} 
+		else if (theprovince == 4) { // MB
+			provinceCode = "MB";
+			//alert ("FRE : MB Pricing");
+		} 
+		else if (theprovince == 5) { // ON
+			provinceCode = "ON";
+			//alert ("FRE : ON Pricing");
+		} 
+		else if (theprovince == 6) { // QC 
+			provinceCode = "QC";
+			//alert ("FRE : QC Pricing");
+		} 
+		else if (theprovince == 7) { // NB
+			provinceCode = "NB";
+			//alert ("FRE : NB Pricing");
+		} 
+		else if (theprovince == 8) { // NS
+			provinceCode = "NS";
+			//alert ("FRE : NS Pricing");
+		} 
+		else if (theprovince == 9) { // PE
+			provinceCode = "PE";
+			//alert ("FRE : PE Pricing");
+		} 
+		else if (theprovince == 10) { // NF
+			provinceCode = "NF";
+			//alert ("FRE : NF Pricing");
+		} 
+		else if (theprovince == 11) { // YUKON
+			provinceCode = "YK";
+			//alert ("FRE : YK Pricing XXX");
+		} 
+		else if (theprovince == 12) { // NORTH WEST TERRITORIES
+			provinceCode = "NW";
+			//alert ("FRE : NW Pricing XXX");
+		} 
+		else if (theprovince == 13) { // NUNAVUT
+			provinceCode = "NN";
+			//alert ("FRE : NN Pricing XXX");
+		} 
+		else {
+			provinceCode = "XX";
+			alert("ERRROR PROVINCE SELECT");
+		} // END IF
+
+	}
+	else {
+	// ELSE THEN ENGLISH //////////////////////////////////////////
+
+		languageCode = "EN";
+
+		if (theprovince == 1) { //  BC
+			provinceCode = "BC";
+			//alert ("ENG : BC Pricing");
+		}
+		else if (theprovince == 2) { // AB
+			provinceCode = "AB";
+			//alert ("ENG : AB Pricing");
+		} 
+		else if (theprovince == 3) { // SK
+			provinceCode = "SK";
+			//alert ("ENG : SK Pricing");
+		} 
+		else if (theprovince == 4) { // MB
+			provinceCode = "MB";
+			//alert ("ENG : MB Pricing");
+		} 
+		else if (theprovince == 5) { // ON
+			provinceCode = "ON";
+			//alert ("ENG : ON Pricing");
+		} 
+		else if (theprovince == 6) { // QC 
+			provinceCode = "QC";
+			//alert ("ENG : QC Pricing");
+		} 
+		else if (theprovince == 7) { // NB
+			provinceCode = "NB";
+			//alert ("ENG : NB Pricing");
+		} 
+		else if (theprovince == 8) { // NS
+			provinceCode = "NS";
+			//alert ("ENG : NS Pricing");
+		} 
+		else if (theprovince == 9) { // PE
+			provinceCode = "PE";
+			//alert ("ENG : PE Pricing");
+		} 
+		else if (theprovince == 10) { // NF
+			provinceCode = "NF";
+			//alert ("ENG : NF Pricing");
+		} 
+		else if (theprovince == 11) { // YUKON
+			provinceCode = "YK";
+			//alert ("ENG : YK Pricing XXX");
+		} 
+		else if (theprovince == 12) { // NORTH WEST TERRITORIES
+			provinceCode = "NW";
+			//alert ("ENG : NW Pricing XXX");
+		} 
+		else if (theprovince == 13) { // NUNAVUT
+			provinceCode = "NN";
+			//alert ("ENG : NN Pricing XXX");
+		} 
+		else {
+			provinceCode = "XX";
+			alert("ERRROR PROVINCE SELECT");
+		} // END IF
+
+
+	} // END IF
+
+
+
+// -- PRICE LOAD ---------------------------------------------------------------
+
+		var productPricing = TAFFY([
+			{itemNo:"000546",regLB:"2.09",reg100g:"0.46",saleLB:"1.79",sale100g:"0.40",prov:"NN"},
+			{itemNo:"000120",regLB:"13.95",reg100g:"3.08",saleLB:"11.95",sale100g:"2.64",prov:"NN"},
+			{itemNo:"002713",regLB:"3.39",reg100g:"0.75",saleLB:"2.79",sale100g:"0.62",prov:"NN"},
+
+			{itemNo:"000546",regLB:"4.07",reg100g:"0.66",saleLB:"3.79",sale100g:"0.50",prov:"YK"},
+			{itemNo:"000120",regLB:"12.95",reg100g:"4.58",saleLB:"10.95",sale100g:"2.64",prov:"YK"},
+			{itemNo:"002713",regLB:"5.39",reg100g:"0.94",saleLB:"3.79",sale100g:"0.72",prov:"YK"}
+		]);
+	
+
+		///cities.insert({name:"Portland",state:"OR"});
+		///document.write(cities({name:"Boston"}).first().name + "<BR>");
+
+		// TEST
+		//var getItemNo = document.getElementById('itemNo').innerHTML;
+		
+
+		// get price
+		var itemNo	 = productPricing({itemNo:getItemNo, prov:provinceCode}).first().itemNo;
+		var regLB 	 = productPricing({itemNo:getItemNo, prov:provinceCode}).first().regLB;
+		var reg100g  = productPricing({itemNo:getItemNo, prov:provinceCode}).first().reg100g;
+		var saleLB   = productPricing({itemNo:getItemNo, prov:provinceCode}).first().saleLB;
+		var sale100g = productPricing({itemNo:getItemNo, prov:provinceCode}).first().sale100g;
+		var prov	 = productPricing({itemNo:getItemNo, prov:provinceCode}).first().prov;
+
+
+		// TEST
+		// alert ("CHECKING: " + provinceCode + "\nitemNo: " + itemNo + "\nregLB: " + regLB + "\nreg100g: " + reg100g + "\nsaleLB: " + saleLB + "\nsale100g: " + sale100g + "\nprov: " + prov);
+
+
+		
+		niceHTML += "<div style='background-color: #EFEFEF; margin: 5px 5px 5px 5px;'>";
+		//niceHTML += "itemCode: " + itemNo + "<BR>\n";
+		niceHTML += "Regular Price: " + regLB + "/lb. (" + reg100g + "/100g)<BR>\n";
+		niceHTML += "<h3 style='color:red;'>Sale Price: " + saleLB + "/lb. (" + sale100g + "/100g)</h3>\n";
+		niceHTML += "<small>Princing for "+ prov +". Last updated 4/1/19 4:41pm </small>";
+		niceHTML += "</div>";
+
+		localStorage.setItem("provinceCode_key", provinceCode);
+		localStorage.setItem(getItemNo+"_key", niceHTML);
+		
+		if((provinceCode == "NN") || (provinceCode == "YK")) {	
+			//alert (updateDIV.innerHTML);
+			//updateDIV.innerHTML  = niceHTML;
+			//alert (updateDIV.innerHTML);
+			
+			
+
+			//document.getElementById("priceBox").style.visibility = "visible";
+			//document.getElementById('priceBox').innerHTML  = niceHTML;
+			//alert(document.getElementById('priceBox').innerHTML);
+			//document.getElementById('priceBox').innerHTML = "ZZZZZ";
+			//alert(document.getElementById('priceBox').innerHTML)
+			//alert(document.getElementById('priceBox').innerHTML);
+
+
+
+		}
+
+
+} // ON LOAD
+	
+	var checkProvinceCode = localStorage.getItem("provinceCode_key");
+
+	if((checkProvinceCode == "NN") || (checkProvinceCode  == "YK")) {
+		document.getElementById('priceBox').innerHTML = localStorage.getItem(getItemNo+"_key");
+	}
+	
+
+</script>
+
+
+
+
+
+			
+
+
+
+
+
+
+
+
+
+<script>
+
+    var bbtmpProdArray = [];
+    var bbProdKeyArray = new Array();
+    var bbp = null;
+
+    
+        
+	    bbProdKeyArray['41907']=0;
+    
+        bbp = new Object();
+
+        bbp.featured = "False";
+        bbp.newitem = "0";
+        bbp.upc = "120";
+        bbp.price = "";
+        bbp.id = "41993";
+        bbp.bbPLU = "000120";
+        bbp.n = "Almonds, Dry Roasted &amp; Unsalted";
+        bbp.ptype = "Almonds";
+        bbp.photo = "120_000120.png";
+        bbp.servingsize = "1/3 cup (50 g)";bbp.cal = "330";
+        bbp.fat = "27";
+        bbp.fatP = "36";
+        bbp.satFat = "2";
+        bbp.tranFat = "0";
+        bbp.totalFatP = "10";
+        bbp.chol = "0";
+        bbp.cholP = "0";
+        bbp.sodium = "0";
+        bbp.sodiumP = "0";
+        bbp.carbs = "12";
+        bbp.carbsP = "4";
+
+        
+
+        bbp.sugar_percent = "2";
+        bbp.potassium_percent = "10";
+        bbp.potassium = "350";
+        bbp.iron_amt = "2";
+        bbp.calcium_mg = "150";
+
+        bbp.fibre = "6";
+        bbp.fibreP = "21";
+        bbp.sugar = "2";
+        bbp.sugarA = "0";
+        bbp.protein = "10";
+        bbp.vitAP = "0";
+        bbp.vitCP = "0";
+        bbp.calciumP = "12";
+        bbp.ironP = "11";
+        bbp.ing = "Almonds, maltodextrin.";
+        bbp.dir = "";
+        bbp.algn = "Contains almond. May contain other tree nuts, milk, soy and sulphites.";
+        bbp.use = "";
+        bbp.store = "Prepared in Canada";
+        bbp.poi = "";
+        bbp.other = "";
+        bbp.keys = "|whole|dry roasted|snack|shelled|roasted||";
+        bbp.url = "/en/Products/All/Almonds-Dry-Roasted-and-Unsalted-120";
+
+        bbtmpProdArray.push(bbp);
+	    bbProdKeyArray['41993']=1;
+    
+        
+	    bbProdKeyArray['42453']=2;
+    
+        
+	    bbProdKeyArray['42219']=3;
+    
+        
+	    bbProdKeyArray['43699']=4;
+    
+        
+	    bbProdKeyArray['43395']=5;
+    
+        
+	    bbProdKeyArray['43399']=6;
+    
+        
+	    bbProdKeyArray['43387']=7;
+    
+        
+	    bbProdKeyArray['47314']=8;
+    
+        
+	    bbProdKeyArray['47404']=9;
+    
+        
+	    bbProdKeyArray['47506']=10;
+    
+        
+	    bbProdKeyArray['41327']=11;
+    
+        
+	    bbProdKeyArray['42387']=12;
+    
+        
+	    bbProdKeyArray['46643']=13;
+    
+        
+	    bbProdKeyArray['43359']=14;
+    
+        
+	    bbProdKeyArray['47854']=15;
+    
+        
+	    bbProdKeyArray['42435']=16;
+    
+        
+	    bbProdKeyArray['43407']=17;
+    
+        
+	    bbProdKeyArray['43839']=18;
+    
+        
+	    bbProdKeyArray['41457']=19;
+    
+        
+	    bbProdKeyArray['41645']=20;
+    
+        
+	    bbProdKeyArray['43417']=21;
+    
+        
+	    bbProdKeyArray['65741']=22;
+    
+        
+	    bbProdKeyArray['43883']=23;
+    
+        
+	    bbProdKeyArray['42351']=24;
+    
+        
+	    bbProdKeyArray['41955']=25;
+    
+        
+	    bbProdKeyArray['41275']=26;
+    
+        
+	    bbProdKeyArray['41789']=27;
+    
+        
+	    bbProdKeyArray['64935']=28;
+    
+        
+	    bbProdKeyArray['43361']=29;
+    
+        
+	    bbProdKeyArray['42553']=30;
+    
+        
+	    bbProdKeyArray['43675']=31;
+    
+        
+	    bbProdKeyArray['41419']=32;
+    
+        
+	    bbProdKeyArray['47003']=33;
+    
+        
+	    bbProdKeyArray['64845']=34;
+    
+        
+	    bbProdKeyArray['65705']=35;
+    
+        
+	    bbProdKeyArray['43483']=36;
+    
+        
+	    bbProdKeyArray['43471']=37;
+    
+        
+	    bbProdKeyArray['64993']=38;
+    
+        
+	    bbProdKeyArray['41487']=39;
+    
+        
+	    bbProdKeyArray['43371']=40;
+    
+        
+	    bbProdKeyArray['48220']=41;
+    
+        
+	    bbProdKeyArray['63793']=42;
+    
+        
+	    bbProdKeyArray['65745']=43;
+    
+        
+	    bbProdKeyArray['42379']=44;
+    
+        
+	    bbProdKeyArray['43697']=45;
+    
+        
+	    bbProdKeyArray['43381']=46;
+    
+        
+	    bbProdKeyArray['65735']=47;
+    
+        
+	    bbProdKeyArray['43373']=48;
+    
+        
+	    bbProdKeyArray['43365']=49;
+    
+        
+	    bbProdKeyArray['43367']=50;
+    
+        
+	    bbProdKeyArray['43375']=51;
+    
+        
+	    bbProdKeyArray['42293']=52;
+    
+        
+	    bbProdKeyArray['43043']=53;
+    
+        
+	    bbProdKeyArray['43377']=54;
+    
+        
+	    bbProdKeyArray['42411']=55;
+    
+        
+	    bbProdKeyArray['42271']=56;
+    
+        
+	    bbProdKeyArray['64849']=57;
+    
+        
+	    bbProdKeyArray['42489']=58;
+    
+        
+	    bbProdKeyArray['42493']=59;
+    
+        
+	    bbProdKeyArray['42475']=60;
+    
+        
+	    bbProdKeyArray['42509']=61;
+    
+        
+	    bbProdKeyArray['42491']=62;
+    
+        
+	    bbProdKeyArray['55527']=63;
+    
+        
+	    bbProdKeyArray['43355']=64;
+    
+        
+	    bbProdKeyArray['43357']=65;
+    
+        
+	    bbProdKeyArray['42201']=66;
+    
+        
+	    bbProdKeyArray['42229']=67;
+    
+        
+	    bbProdKeyArray['41537']=68;
+    
+        
+	    bbProdKeyArray['41573']=69;
+    
+</script> 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   </div><footer id="main-footer" class="main-footer">
+	<div class="row">
+		
+		<div id="col2" class="inline-section footer-column footer-col-2">
+			<div class="stacked-section toggle-parent location-section">
+
+				<div class="location-selector">
+					<select id="provincefooterselect" name="provincefooterselect" onchange="location.replace(this.options[this.selectedIndex].value)"  size="1" class="province-option">
+					
+								
+							
+								
+							
+								
+							
+								
+							
+								
+							
+								
+							
+								
+							
+								
+							
+								<option value="/en/products/all/almonds-dry-roasted-and-unsalted-120?prov=5"  selected>Ontario</option>
+							
+								
+							
+								
+							
+								
+							
+								
+							
+						</select>
+				</div>
+			</div>
+			
+		</div>
+		
+		
+		
+	</div>
+	
+</footer>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+
+
+
+ 
+ 
+ 
+ 
+
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+ 
+ 
+
+ 
+
+
+
+ 
+
+    
+    
+
+
+
+</form>
+</body>
+</html>

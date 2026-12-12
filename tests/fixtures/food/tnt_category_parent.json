@@ -1,0 +1,1120 @@
+{
+ "data": {
+  "route": {
+   "type": "CATEGORY",
+   "relative_url": "product-categories/tt-snacks-drinks.html",
+   "redirect_code": 0
+  },
+  "products": {
+   "items": []
+  },
+  "categoryList": [
+   {
+    "id": 4988,
+    "name": "Snacks & Drinks",
+    "url_path": "product-categories/tt-snacks-drinks",
+    "url_suffix": ".html",
+    "children": [
+     {
+      "id": 5012,
+      "name": "Cookies & Pastries",
+      "url_path": "product-categories/tt-snacks-drinks/tt-cookies-pastries",
+      "url_suffix": ".html"
+     },
+     {
+      "id": 5013,
+      "name": "Candies & Chocolates",
+      "url_path": "product-categories/tt-snacks-drinks/tt-candies-chocolates",
+      "url_suffix": ".html"
+     },
+     {
+      "id": 5014,
+      "name": "Jelly & Dried Fruit",
+      "url_path": "product-categories/tt-snacks-drinks/tt-jelly-dried-fruit",
+      "url_suffix": ".html"
+     },
+     {
+      "id": 5015,
+      "name": "Chips",
+      "url_path": "product-categories/tt-snacks-drinks/tt-chips",
+      "url_suffix": ".html"
+     },
+     {
+      "id": 5016,
+      "name": "Nuts",
+      "url_path": "product-categories/tt-snacks-drinks/tt-nuts",
+      "url_suffix": ".html"
+     },
+     {
+      "id": 5017,
+      "name": "Savory Snacks",
+      "url_path": "product-categories/tt-snacks-drinks/tt-savory-snacks",
+      "url_suffix": ".html"
+     },
+     {
+      "id": 5018,
+      "name": "Beverage",
+      "url_path": "product-categories/tt-snacks-drinks/tt-beverage",
+      "url_suffix": ".html"
+     },
+     {
+      "id": 5019,
+      "name": "Powdered & Brewed Drinks",
+      "url_path": "product-categories/tt-snacks-drinks/tt-powdered-brewed-drinks",
+      "url_suffix": ".html"
+     },
+     {
+      "id": 5020,
+      "name": "J&K",
+      "url_path": "product-categories/tt-snacks-drinks/tt-j-k",
+      "url_suffix": ".html"
+     }
+    ],
+    "products": {
+     "items": [
+      {
+       "sku": "53515901",
+       "name": "Luckin Coffee Coconut Flavoured Liquid Coffee Concentrate (32x18mL)",
+       "type_id": "simple",
+       "url_key": "53515901-luckin-coconut-esp-lqd-concentrate",
+       "url_suffix": ".html",
+       "stock_status": "IN_STOCK",
+       "size_label": "32x18mL",
+       "uom_type": 1,
+       "weight_uom": "",
+       "was_price": 0,
+       "show_price_average_weight": {
+        "isShowAverageWeight": 0,
+        "isShowPricePerLb": 0,
+        "isShowPricePerKg": 0
+       },
+       "price_range": {
+        "minimum_price": {
+         "final_price": {
+          "currency": "CAD",
+          "value": 19.99
+         }
+        }
+       },
+       "product_tags_v2": {
+        "auto_tags": [],
+        "event_tag": null
+       }
+      },
+      {
+       "sku": "52233001",
+       "name": "Gulile Corn Juice (300mL)",
+       "type_id": "simple",
+       "url_key": "52233001-gulile-corn-juice-300ml",
+       "url_suffix": ".html",
+       "stock_status": "IN_STOCK",
+       "size_label": "300mL",
+       "uom_type": 1,
+       "weight_uom": "",
+       "was_price": 0,
+       "show_price_average_weight": {
+        "isShowAverageWeight": 0,
+        "isShowPricePerLb": 0,
+        "isShowPricePerKg": 0
+       },
+       "price_range": {
+        "minimum_price": {
+         "final_price": {
+          "currency": "CAD",
+          "value": 2.19
+         }
+        }
+       },
+       "product_tags_v2": {
+        "auto_tags": [],
+        "event_tag": null
+       }
+      },
+      {
+       "sku": "53872001",
+       "name": "Bestore Sweet Spicy Duck Snack Bag (700g)",
+       "type_id": "simple",
+       "url_key": "53872001-bestore-sweet-spicy-duck-snack-bag",
+       "url_suffix": ".html",
+       "stock_status": "IN_STOCK",
+       "size_label": "700g",
+       "uom_type": 1,
+       "weight_uom": "",
+       "was_price": 17.99,
+       "show_price_average_weight": {
+        "isShowAverageWeight": 0,
+        "isShowPricePerLb": 0,
+        "isShowPricePerKg": 0
+       },
+       "price_range": {
+        "minimum_price": {
+         "final_price": {
+          "currency": "CAD",
+          "value": 15.87
+         }
+        }
+       },
+       "product_tags_v2": {
+        "auto_tags": [
+         {
+          "code": "discount",
+          "text": "-12%"
+         }
+        ],
+        "event_tag": null
+       }
+      },
+      {
+       "sku": "53592801",
+       "name": "Nestle Rich Matcha Chocolate KitKat (10pcs)",
+       "type_id": "simple",
+       "url_key": "53592801-nestle-rich-matcha-chocolate-kitkat",
+       "url_suffix": ".html",
+       "stock_status": "IN_STOCK",
+       "size_label": "10pcs",
+       "uom_type": 1,
+       "weight_uom": "",
+       "was_price": 5.59,
+       "show_price_average_weight": {
+        "isShowAverageWeight": 0,
+        "isShowPricePerLb": 0,
+        "isShowPricePerKg": 0
+       },
+       "price_range": {
+        "minimum_price": {
+         "final_price": {
+          "currency": "CAD",
+          "value": 3.97
+         }
+        }
+       },
+       "product_tags_v2": {
+        "auto_tags": [
+         {
+          "code": "discount",
+          "text": "-29%"
+         }
+        ],
+        "event_tag": null
+       }
+      },
+      {
+       "sku": "53590401",
+       "name": "Orihiro Hyuga Natsu Pink Konjac Jelly (240g)",
+       "type_id": "simple",
+       "url_key": "53590401-orihiro-hyuganatsu-pin-konjac-jelly",
+       "url_suffix": ".html",
+       "stock_status": "IN_STOCK",
+       "size_label": "240g",
+       "uom_type": 1,
+       "weight_uom": "",
+       "was_price": 0,
+       "show_price_average_weight": {
+        "isShowAverageWeight": 0,
+        "isShowPricePerLb": 0,
+        "isShowPricePerKg": 0
+       },
+       "price_range": {
+        "minimum_price": {
+         "final_price": {
+          "currency": "CAD",
+          "value": 4.29
+         }
+        }
+       },
+       "product_tags_v2": {
+        "auto_tags": [],
+        "event_tag": null
+       }
+      },
+      {
+       "sku": "54099001",
+       "name": "Ying Long Spicy Glutinous Rice Shreds (20x22g)",
+       "type_id": "simple",
+       "url_key": "54099001-ying-long-spicy-glutinous-rice-shreds",
+       "url_suffix": ".html",
+       "stock_status": "IN_STOCK",
+       "size_label": "20x22g",
+       "uom_type": 1,
+       "weight_uom": "",
+       "was_price": 0,
+       "show_price_average_weight": {
+        "isShowAverageWeight": 0,
+        "isShowPricePerLb": 0,
+        "isShowPricePerKg": 0
+       },
+       "price_range": {
+        "minimum_price": {
+         "final_price": {
+          "currency": "CAD",
+          "value": 7.99
+         }
+        }
+       },
+       "product_tags_v2": {
+        "auto_tags": [],
+        "event_tag": null
+       }
+      },
+      {
+       "sku": "52825501",
+       "name": "Koikeya Cheese Corn Chips (170g)  ",
+       "type_id": "simple",
+       "url_key": "52825501-koikeya-cheese-flavor-scone-large",
+       "url_suffix": ".html",
+       "stock_status": "IN_STOCK",
+       "size_label": "170g",
+       "uom_type": 1,
+       "weight_uom": "",
+       "was_price": 0,
+       "show_price_average_weight": {
+        "isShowAverageWeight": 0,
+        "isShowPricePerLb": 0,
+        "isShowPricePerKg": 0
+       },
+       "price_range": {
+        "minimum_price": {
+         "final_price": {
+          "currency": "CAD",
+          "value": 3.99
+         }
+        }
+       },
+       "product_tags_v2": {
+        "auto_tags": [],
+        "event_tag": null
+       }
+      },
+      {
+       "sku": "53916501",
+       "name": "Genki Forest Less Sugar White Peach Jasmine Tea (900mL)",
+       "type_id": "simple",
+       "url_key": "53916501-genki-forest-ls-vit-c-w-peach-jasm-tea",
+       "url_suffix": ".html",
+       "stock_status": "IN_STOCK",
+       "size_label": "900mL",
+       "uom_type": 1,
+       "weight_uom": "",
+       "was_price": 0,
+       "show_price_average_weight": {
+        "isShowAverageWeight": 0,
+        "isShowPricePerLb": 0,
+        "isShowPricePerKg": 0
+       },
+       "price_range": {
+        "minimum_price": {
+         "final_price": {
+          "currency": "CAD",
+          "value": 2.49
+         }
+        }
+       },
+       "product_tags_v2": {
+        "auto_tags": [],
+        "event_tag": null
+       }
+      },
+      {
+       "sku": "52917801",
+       "name": "Orihiro Mango & Peach Konjac Jelly (240g)",
+       "type_id": "simple",
+       "url_key": "52917801-orihiro-mango-peach-jelly",
+       "url_suffix": ".html",
+       "stock_status": "IN_STOCK",
+       "size_label": "240g",
+       "uom_type": 1,
+       "weight_uom": "",
+       "was_price": 0,
+       "show_price_average_weight": {
+        "isShowAverageWeight": 0,
+        "isShowPricePerLb": 0,
+        "isShowPricePerKg": 0
+       },
+       "price_range": {
+        "minimum_price": {
+         "final_price": {
+          "currency": "CAD",
+          "value": 4.29
+         }
+        }
+       },
+       "product_tags_v2": {
+        "auto_tags": [],
+        "event_tag": null
+       }
+      },
+      {
+       "sku": "52918601",
+       "name": "Bestore Spicy Marinated Duck Neck (300g)",
+       "type_id": "simple",
+       "url_key": "52918601-bestore-spicy-duck-neck",
+       "url_suffix": ".html",
+       "stock_status": "IN_STOCK",
+       "size_label": "300g",
+       "uom_type": 1,
+       "weight_uom": "",
+       "was_price": 7.99,
+       "show_price_average_weight": {
+        "isShowAverageWeight": 0,
+        "isShowPricePerLb": 0,
+        "isShowPricePerKg": 0
+       },
+       "price_range": {
+        "minimum_price": {
+         "final_price": {
+          "currency": "CAD",
+          "value": 6.97
+         }
+        }
+       },
+       "product_tags_v2": {
+        "auto_tags": [
+         {
+          "code": "discount",
+          "text": "-13%"
+         }
+        ],
+        "event_tag": null
+       }
+      },
+      {
+       "sku": "52842701",
+       "name": "Gemez Enaak Spicy flavour Noodle Snack (28gx24pcs)",
+       "type_id": "simple",
+       "url_key": "52842701-gemez-spicy-enaak-ndle-snack",
+       "url_suffix": ".html",
+       "stock_status": "IN_STOCK",
+       "size_label": "28gx24pc",
+       "uom_type": 1,
+       "weight_uom": "",
+       "was_price": 0,
+       "show_price_average_weight": {
+        "isShowAverageWeight": 0,
+        "isShowPricePerLb": 0,
+        "isShowPricePerKg": 0
+       },
+       "price_range": {
+        "minimum_price": {
+         "final_price": {
+          "currency": "CAD",
+          "value": 13.99
+         }
+        }
+       },
+       "product_tags_v2": {
+        "auto_tags": [],
+        "event_tag": null
+       }
+      },
+      {
+       "sku": "54013901",
+       "name": "Yan Jin Pu Zi Garlic Sesame Mowon Konjac Snack (20x18g)",
+       "type_id": "simple",
+       "url_key": "54013901-yanjinpuz-garlic-sesame-mowon-konjac-snk",
+       "url_suffix": ".html",
+       "stock_status": "IN_STOCK",
+       "size_label": "20x18g",
+       "uom_type": 1,
+       "weight_uom": "",
+       "was_price": 6.49,
+       "show_price_average_weight": {
+        "isShowAverageWeight": 0,
+        "isShowPricePerLb": 0,
+        "isShowPricePerKg": 0
+       },
+       "price_range": {
+        "minimum_price": {
+         "final_price": {
+          "currency": "CAD",
+          "value": 4.97
+         }
+        }
+       },
+       "product_tags_v2": {
+        "auto_tags": [
+         {
+          "code": "discount",
+          "text": "-24%"
+         }
+        ],
+        "event_tag": null
+       }
+      },
+      {
+       "sku": "53799201",
+       "name": "Want Want Kyoho Grape Gummy (70g)",
+       "type_id": "simple",
+       "url_key": "53799201-want-want-grape-soft-candy",
+       "url_suffix": ".html",
+       "stock_status": "IN_STOCK",
+       "size_label": "70g",
+       "uom_type": 1,
+       "weight_uom": "",
+       "was_price": 0,
+       "show_price_average_weight": {
+        "isShowAverageWeight": 0,
+        "isShowPricePerLb": 0,
+        "isShowPricePerKg": 0
+       },
+       "price_range": {
+        "minimum_price": {
+         "final_price": {
+          "currency": "CAD",
+          "value": 1.59
+         }
+        }
+       },
+       "product_tags_v2": {
+        "auto_tags": [],
+        "event_tag": null
+       }
+      },
+      {
+       "sku": "54008301",
+       "name": "Glico Matcha Mousse Filled Biscuit Sticks (126g)",
+       "type_id": "simple",
+       "url_key": "54008301-glico-matcha-mousse-filled-biscuit",
+       "url_suffix": ".html",
+       "stock_status": "IN_STOCK",
+       "size_label": "126g",
+       "uom_type": 1,
+       "weight_uom": "",
+       "was_price": 0,
+       "show_price_average_weight": {
+        "isShowAverageWeight": 0,
+        "isShowPricePerLb": 0,
+        "isShowPricePerKg": 0
+       },
+       "price_range": {
+        "minimum_price": {
+         "final_price": {
+          "currency": "CAD",
+          "value": 6.49
+         }
+        }
+       },
+       "product_tags_v2": {
+        "auto_tags": [],
+        "event_tag": null
+       }
+      },
+      {
+       "sku": "53615001",
+       "name": "Dong Peng Lemon Electrolytes Drink (555mL)",
+       "type_id": "simple",
+       "url_key": "53615001-dongpeng-lemon-electrolytes-drink",
+       "url_suffix": ".html",
+       "stock_status": "IN_STOCK",
+       "size_label": "555mL",
+       "uom_type": 1,
+       "weight_uom": "",
+       "was_price": 0,
+       "show_price_average_weight": {
+        "isShowAverageWeight": 0,
+        "isShowPricePerLb": 0,
+        "isShowPricePerKg": 0
+       },
+       "price_range": {
+        "minimum_price": {
+         "final_price": {
+          "currency": "CAD",
+          "value": 1.99
+         }
+        }
+       },
+       "product_tags_v2": {
+        "auto_tags": [],
+        "event_tag": null
+       }
+      },
+      {
+       "sku": "53916301",
+       "name": "Genki Forest Less Sugar Grapefruit Ice Green Tea (900mL)",
+       "type_id": "simple",
+       "url_key": "53916301-genki-forest-grapefruit-ice-green-tea",
+       "url_suffix": ".html",
+       "stock_status": "IN_STOCK",
+       "size_label": "900mL",
+       "uom_type": 1,
+       "weight_uom": "",
+       "was_price": 0,
+       "show_price_average_weight": {
+        "isShowAverageWeight": 0,
+        "isShowPricePerLb": 0,
+        "isShowPricePerKg": 0
+       },
+       "price_range": {
+        "minimum_price": {
+         "final_price": {
+          "currency": "CAD",
+          "value": 2.49
+         }
+        }
+       },
+       "product_tags_v2": {
+        "auto_tags": [],
+        "event_tag": null
+       }
+      },
+      {
+       "sku": "53962701",
+       "name": "Nestlé Iced Lemon Black Tea Multipack (6x250mL)",
+       "type_id": "simple",
+       "url_key": "53962701-nestle-ice-lemon-tea",
+       "url_suffix": ".html",
+       "stock_status": "IN_STOCK",
+       "size_label": "6x250mL",
+       "uom_type": 1,
+       "weight_uom": "",
+       "was_price": 0,
+       "show_price_average_weight": {
+        "isShowAverageWeight": 0,
+        "isShowPricePerLb": 0,
+        "isShowPricePerKg": 0
+       },
+       "price_range": {
+        "minimum_price": {
+         "final_price": {
+          "currency": "CAD",
+          "value": 4.99
+         }
+        }
+       },
+       "product_tags_v2": {
+        "auto_tags": [],
+        "event_tag": null
+       }
+      },
+      {
+       "sku": "54099101",
+       "name": "Ying Long Spicy Glutinous Rice Strips (20x22g)",
+       "type_id": "simple",
+       "url_key": "54099101-ying-long-spicy-glutinous-rice-strips",
+       "url_suffix": ".html",
+       "stock_status": "IN_STOCK",
+       "size_label": "20x22g",
+       "uom_type": 1,
+       "weight_uom": "",
+       "was_price": 0,
+       "show_price_average_weight": {
+        "isShowAverageWeight": 0,
+        "isShowPricePerLb": 0,
+        "isShowPricePerKg": 0
+       },
+       "price_range": {
+        "minimum_price": {
+         "final_price": {
+          "currency": "CAD",
+          "value": 7.99
+         }
+        }
+       },
+       "product_tags_v2": {
+        "auto_tags": [],
+        "event_tag": null
+       }
+      },
+      {
+       "sku": "53974201",
+       "name": "AC Spicy Chk Crispy Biscuit (225g)",
+       "type_id": "simple",
+       "url_key": "53974201-ac-spicy-chk-crispy-biscuit",
+       "url_suffix": ".html",
+       "stock_status": "IN_STOCK",
+       "size_label": "225g",
+       "uom_type": 1,
+       "weight_uom": "",
+       "was_price": 0,
+       "show_price_average_weight": {
+        "isShowAverageWeight": 0,
+        "isShowPricePerLb": 0,
+        "isShowPricePerKg": 0
+       },
+       "price_range": {
+        "minimum_price": {
+         "final_price": {
+          "currency": "CAD",
+          "value": 2.99
+         }
+        }
+       },
+       "product_tags_v2": {
+        "auto_tags": [],
+        "event_tag": null
+       }
+      },
+      {
+       "sku": "53800201",
+       "name": "Want Want Yangshan Honey Peach Gummy (70g)",
+       "type_id": "simple",
+       "url_key": "53800201-want-want-peach-soft-candy",
+       "url_suffix": ".html",
+       "stock_status": "IN_STOCK",
+       "size_label": "70g",
+       "uom_type": 1,
+       "weight_uom": "",
+       "was_price": 0,
+       "show_price_average_weight": {
+        "isShowAverageWeight": 0,
+        "isShowPricePerLb": 0,
+        "isShowPricePerKg": 0
+       },
+       "price_range": {
+        "minimum_price": {
+         "final_price": {
+          "currency": "CAD",
+          "value": 1.59
+         }
+        }
+       },
+       "product_tags_v2": {
+        "auto_tags": [],
+        "event_tag": null
+       }
+      },
+      {
+       "sku": "53958201",
+       "name": "Da Mo Wang Spicy Sliced Konjac Snack (20x18g)",
+       "type_id": "simple",
+       "url_key": "53958201-yjpz-spicy-sliced-konjac-snack",
+       "url_suffix": ".html",
+       "stock_status": "IN_STOCK",
+       "size_label": "20x18g",
+       "uom_type": 1,
+       "weight_uom": "",
+       "was_price": 0,
+       "show_price_average_weight": {
+        "isShowAverageWeight": 0,
+        "isShowPricePerLb": 0,
+        "isShowPricePerKg": 0
+       },
+       "price_range": {
+        "minimum_price": {
+         "final_price": {
+          "currency": "CAD",
+          "value": 5.99
+         }
+        }
+       },
+       "product_tags_v2": {
+        "auto_tags": [],
+        "event_tag": null
+       }
+      },
+      {
+       "sku": "54021001",
+       "name": "Want Want Black Truffle Egg Yolk Rice Cracker (56g)",
+       "type_id": "simple",
+       "url_key": "54021001-want-want-blk-truffle-egg-yolk-rice-crk",
+       "url_suffix": ".html",
+       "stock_status": "IN_STOCK",
+       "size_label": "56g",
+       "uom_type": 1,
+       "weight_uom": "",
+       "was_price": 0,
+       "show_price_average_weight": {
+        "isShowAverageWeight": 0,
+        "isShowPricePerLb": 0,
+        "isShowPricePerKg": 0
+       },
+       "price_range": {
+        "minimum_price": {
+         "final_price": {
+          "currency": "CAD",
+          "value": 2.29
+         }
+        }
+       },
+       "product_tags_v2": {
+        "auto_tags": [],
+        "event_tag": null
+       }
+      },
+      {
+       "sku": "54155701",
+       "name": "Youchen Chicken Meat Floss Taro Bread (371g)",
+       "type_id": "simple",
+       "url_key": "54155701-youchen-chicken-meat-floss-taro-bread",
+       "url_suffix": ".html",
+       "stock_status": "IN_STOCK",
+       "size_label": "371g",
+       "uom_type": 1,
+       "weight_uom": "",
+       "was_price": 0,
+       "show_price_average_weight": {
+        "isShowAverageWeight": 0,
+        "isShowPricePerLb": 0,
+        "isShowPricePerKg": 0
+       },
+       "price_range": {
+        "minimum_price": {
+         "final_price": {
+          "currency": "CAD",
+          "value": 7.49
+         }
+        }
+       },
+       "product_tags_v2": {
+        "auto_tags": [],
+        "event_tag": null
+       }
+      },
+      {
+       "sku": "53974401",
+       "name": "Bestore Sesame Konjac Beef Tripe (300g)",
+       "type_id": "simple",
+       "url_key": "53974401-bestore-sesame-konjac-beef-tripe",
+       "url_suffix": ".html",
+       "stock_status": "IN_STOCK",
+       "size_label": "300g",
+       "uom_type": 1,
+       "weight_uom": "",
+       "was_price": 0,
+       "show_price_average_weight": {
+        "isShowAverageWeight": 0,
+        "isShowPricePerLb": 0,
+        "isShowPricePerKg": 0
+       },
+       "price_range": {
+        "minimum_price": {
+         "final_price": {
+          "currency": "CAD",
+          "value": 6.99
+         }
+        }
+       },
+       "product_tags_v2": {
+        "auto_tags": [],
+        "event_tag": null
+       }
+      },
+      {
+       "sku": "53158301",
+       "name": "Regent Jalapeno Cheese Ring Cheese Ring (60g)",
+       "type_id": "simple",
+       "url_key": "53158301-regent-jalapeno-cheese-ring-cheese-ring",
+       "url_suffix": ".html",
+       "stock_status": "IN_STOCK",
+       "size_label": "60g",
+       "uom_type": 1,
+       "weight_uom": "",
+       "was_price": 0,
+       "show_price_average_weight": {
+        "isShowAverageWeight": 0,
+        "isShowPricePerLb": 0,
+        "isShowPricePerKg": 0
+       },
+       "price_range": {
+        "minimum_price": {
+         "final_price": {
+          "currency": "CAD",
+          "value": 1.49
+         }
+        }
+       },
+       "product_tags_v2": {
+        "auto_tags": [],
+        "event_tag": null
+       }
+      },
+      {
+       "sku": "53654601",
+       "name": "Tao Ti Supreme Osmanthus Tea (500mL)",
+       "type_id": "simple",
+       "url_key": "53654601-tao-ti-supreme-osmanthus-tea",
+       "url_suffix": ".html",
+       "stock_status": "IN_STOCK",
+       "size_label": "500mL",
+       "uom_type": 1,
+       "weight_uom": "",
+       "was_price": 0,
+       "show_price_average_weight": {
+        "isShowAverageWeight": 0,
+        "isShowPricePerLb": 0,
+        "isShowPricePerKg": 0
+       },
+       "price_range": {
+        "minimum_price": {
+         "final_price": {
+          "currency": "CAD",
+          "value": 2.49
+         }
+        }
+       },
+       "product_tags_v2": {
+        "auto_tags": [],
+        "event_tag": null
+       }
+      },
+      {
+       "sku": "78947401",
+       "name": "Golden Nest Honey Loquat Swallow Nest Beverage (240ml)",
+       "type_id": "simple",
+       "url_key": "78947401-golden-nest-honey-loquat-swallow-nest-be",
+       "url_suffix": ".html",
+       "stock_status": "IN_STOCK",
+       "size_label": "240ml",
+       "uom_type": 1,
+       "weight_uom": "",
+       "was_price": 0,
+       "show_price_average_weight": {
+        "isShowAverageWeight": 0,
+        "isShowPricePerLb": 0,
+        "isShowPricePerKg": 0
+       },
+       "price_range": {
+        "minimum_price": {
+         "final_price": {
+          "currency": "CAD",
+          "value": 6.49
+         }
+        }
+       },
+       "product_tags_v2": {
+        "auto_tags": [],
+        "event_tag": null
+       }
+      },
+      {
+       "sku": "53766801",
+       "name": "Haoxiangni Black Golden Jujube (150g)",
+       "type_id": "simple",
+       "url_key": "53766801-hxn-black-golden-jujube",
+       "url_suffix": ".html",
+       "stock_status": "IN_STOCK",
+       "size_label": "150g",
+       "uom_type": 1,
+       "weight_uom": "",
+       "was_price": 0,
+       "show_price_average_weight": {
+        "isShowAverageWeight": 0,
+        "isShowPricePerLb": 0,
+        "isShowPricePerKg": 0
+       },
+       "price_range": {
+        "minimum_price": {
+         "final_price": {
+          "currency": "CAD",
+          "value": 5.99
+         }
+        }
+       },
+       "product_tags_v2": {
+        "auto_tags": [],
+        "event_tag": null
+       }
+      },
+      {
+       "sku": "52612801",
+       "name": "Pepsi Raw Sugar Free Cola (500mL)",
+       "type_id": "simple",
+       "url_key": "52612801-pepsi-raw-sugarfree-coke",
+       "url_suffix": ".html",
+       "stock_status": "IN_STOCK",
+       "size_label": "500mL",
+       "uom_type": 1,
+       "weight_uom": "",
+       "was_price": 0,
+       "show_price_average_weight": {
+        "isShowAverageWeight": 0,
+        "isShowPricePerLb": 0,
+        "isShowPricePerKg": 0
+       },
+       "price_range": {
+        "minimum_price": {
+         "final_price": {
+          "currency": "CAD",
+          "value": 1.49
+         }
+        }
+       },
+       "product_tags_v2": {
+        "auto_tags": [],
+        "event_tag": null
+       }
+      },
+      {
+       "sku": "54099201",
+       "name": "Ying Long Spicy Glutinous Rice Sticks (20x22g)",
+       "type_id": "simple",
+       "url_key": "54099201-ying-long-spicy-glutinous-rice-sticks",
+       "url_suffix": ".html",
+       "stock_status": "IN_STOCK",
+       "size_label": "20x22g",
+       "uom_type": 1,
+       "weight_uom": "",
+       "was_price": 0,
+       "show_price_average_weight": {
+        "isShowAverageWeight": 0,
+        "isShowPricePerLb": 0,
+        "isShowPricePerKg": 0
+       },
+       "price_range": {
+        "minimum_price": {
+         "final_price": {
+          "currency": "CAD",
+          "value": 7.99
+         }
+        }
+       },
+       "product_tags_v2": {
+        "auto_tags": [],
+        "event_tag": null
+       }
+      },
+      {
+       "sku": "53962801",
+       "name": "Nestea Sakura Grape Green Tea Multipack (6x250mL)",
+       "type_id": "simple",
+       "url_key": "53962801-nestea-sakura-grape-green-tea",
+       "url_suffix": ".html",
+       "stock_status": "IN_STOCK",
+       "size_label": "6x250mL",
+       "uom_type": 1,
+       "weight_uom": "",
+       "was_price": 0,
+       "show_price_average_weight": {
+        "isShowAverageWeight": 0,
+        "isShowPricePerLb": 0,
+        "isShowPricePerKg": 0
+       },
+       "price_range": {
+        "minimum_price": {
+         "final_price": {
+          "currency": "CAD",
+          "value": 4.99
+         }
+        }
+       },
+       "product_tags_v2": {
+        "auto_tags": [],
+        "event_tag": null
+       }
+      },
+      {
+       "sku": "53828401",
+       "name": "Oreo Black Sesame Sugar-Free Thins (124g)",
+       "type_id": "simple",
+       "url_key": "53828401-oreo-black-sesame-sugar-free-thins",
+       "url_suffix": ".html",
+       "stock_status": "IN_STOCK",
+       "size_label": "124g",
+       "uom_type": 1,
+       "weight_uom": "",
+       "was_price": 0,
+       "show_price_average_weight": {
+        "isShowAverageWeight": 0,
+        "isShowPricePerLb": 0,
+        "isShowPricePerKg": 0
+       },
+       "price_range": {
+        "minimum_price": {
+         "final_price": {
+          "currency": "CAD",
+          "value": 4.49
+         }
+        }
+       },
+       "product_tags_v2": {
+        "auto_tags": [],
+        "event_tag": null
+       }
+      },
+      {
+       "sku": "53828301",
+       "name": "Oreo Dark Chocolate Sugar-Free Thins (124g)",
+       "type_id": "simple",
+       "url_key": "53828301-oreo-dark-chocolate-sugar-free-thins",
+       "url_suffix": ".html",
+       "stock_status": "IN_STOCK",
+       "size_label": "124g",
+       "uom_type": 1,
+       "weight_uom": "",
+       "was_price": 0,
+       "show_price_average_weight": {
+        "isShowAverageWeight": 0,
+        "isShowPricePerLb": 0,
+        "isShowPricePerKg": 0
+       },
+       "price_range": {
+        "minimum_price": {
+         "final_price": {
+          "currency": "CAD",
+          "value": 4.49
+         }
+        }
+       },
+       "product_tags_v2": {
+        "auto_tags": [],
+        "event_tag": null
+       }
+      },
+      {
+       "sku": "54000801",
+       "name": "Jing Zai Spicy Flavour Deep Sea Anchovies (58g)",
+       "type_id": "simple",
+       "url_key": "54000801-jingzai-spicy-flavor-deep-sea-anchovy",
+       "url_suffix": ".html",
+       "stock_status": "IN_STOCK",
+       "size_label": "58g",
+       "uom_type": 1,
+       "weight_uom": "",
+       "was_price": 0,
+       "show_price_average_weight": {
+        "isShowAverageWeight": 0,
+        "isShowPricePerLb": 0,
+        "isShowPricePerKg": 0
+       },
+       "price_range": {
+        "minimum_price": {
+         "final_price": {
+          "currency": "CAD",
+          "value": 2.29
+         }
+        }
+       },
+       "product_tags_v2": {
+        "auto_tags": [],
+        "event_tag": null
+       }
+      },
+      {
+       "sku": "54000701",
+       "name": "Jing Zai Marinated Flavour Deep Sea Anchovies (58g)",
+       "type_id": "simple",
+       "url_key": "54000701-jingzai-marinated-flv-deep-sea-anchovy",
+       "url_suffix": ".html",
+       "stock_status": "IN_STOCK",
+       "size_label": "58g",
+       "uom_type": 1,
+       "weight_uom": "",
+       "was_price": 0,
+       "show_price_average_weight": {
+        "isShowAverageWeight": 0,
+        "isShowPricePerLb": 0,
+        "isShowPricePerKg": 0
+       },
+       "price_range": {
+        "minimum_price": {
+         "final_price": {
+          "currency": "CAD",
+          "value": 2.29
+         }
+        }
+       },
+       "product_tags_v2": {
+        "auto_tags": [],
+        "event_tag": null
+       }
+      }
+     ],
+     "page_info": {
+      "total_pages": 65,
+      "current_page": 1
+     },
+     "total_count": 2272
+    }
+   }
+  ]
+ }
+}

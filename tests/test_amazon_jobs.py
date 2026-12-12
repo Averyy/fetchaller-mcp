@@ -2,10 +2,25 @@
 
 The pay-band tests matter most: Amazon publishes bands only where local law
 requires it, buried at the tail of ``preferred_qualifications``, and lifting
-them into a field is the main reason this client exists.
+them into a field is the main reason this client exists. Postings are real
+ones recorded on 2026-12-10 (``tests/fixtures/amazon_jobs/``).
 """
 
+import json
+from pathlib import Path
+
 from fetchaller.amazon_jobs import api, render, url
+
+_FIXTURES = Path(__file__).parent / "fixtures" / "amazon_jobs"
+
+
+def _postings(name: str) -> dict[str, dict]:
+    jobs = json.loads((_FIXTURES / name).read_text(encoding="utf-8"))["jobs"]
+    return {job["id_icims"]: job for job in jobs}
+
+
+_TORONTO = _postings("search_toronto.json")
+_HOURLY = _postings("search_hourly_usa.json")
 
 # ---------------------------------------------------------------------------
 # URL detection
@@ -58,40 +73,45 @@ class TestCategorySlug:
 # Pay bands
 # ---------------------------------------------------------------------------
 
-_PAY_TAIL = (
-    "<p>...only those interviewed will be advised as to hiring status.</p>"
-    "<br/><br/>CAN, ON, Toronto - 185,400.00 - 309,600.00 CAD annually"
-)
-
 
 class TestPayBands:
     def test_extracts_canadian_band(self):
-        job = {"preferred_qualifications": _PAY_TAIL}
-        assert render.extract_pay_bands(job) == ["Toronto, ON: 185,400-309,600 CAD annually"]
+        assert render.extract_pay_bands(_TORONTO["10618566"]) == [
+            "Toronto, ON: 68,400-114,300 CAD annually"
+        ]
 
-    def test_drops_trailing_cents(self):
-        job = {"preferred_qualifications": "CAN, BC, Vancouver - 114,800.00 - 191,800.00 CAD annually"}
-        assert render.extract_pay_bands(job) == ["Vancouver, BC: 114,800-191,800 CAD annually"]
+    def test_drops_trailing_cents_on_every_location(self):
+        assert render.extract_pay_bands(_TORONTO["10626065"]) == [
+            "Vancouver, BC: 126,000-210,400 CAD annually",
+            "Ottawa, ON: 126,000-210,400 CAD annually",
+            "Toronto, ON: 126,000-210,400 CAD annually",
+            "Montreal, QC: 126,000-210,400 CAD annually",
+        ]
 
-    def test_multiple_locations_deduplicated(self):
-        job = {
-            "preferred_qualifications": (
-                "CAN, ON, Toronto - 100,000.00 - 200,000.00 CAD annually "
-                "US, WA, Seattle - 151,300.00 - 261,500.00 USD annually "
-                "CAN, ON, Toronto - 100,000.00 - 200,000.00 CAD annually"
-            )
-        }
-        assert render.extract_pay_bands(job) == [
-            "Toronto, ON: 100,000-200,000 CAD annually",
-            "Seattle, WA: 151,300-261,500 USD annually",
+    def test_a_city_listed_in_two_spellings_is_one_band(self):
+        # Amazon lists "USA, MD, FREDERICK" and "USA, MD, Frederick" with the same
+        # band; read as two places, each city took two of the four Pay slots.
+        assert render.extract_pay_bands(_HOURLY["10536115"]) == [
+            "Frederick, MD: 32.88-57.50 USD hourly",
+            "Canton, MS: 29.61-51.73 USD hourly",
+            "Sparks, NV: 32.88-57.50 USD hourly",
+            "Columbus, OH: 32.88-57.50 USD hourly",
+            "Boardman, OR: 32.88-57.50 USD hourly",
+            "Hermiston, OR: 32.88-57.50 USD hourly",
+            "Wink, TX: 32.88-57.50 USD hourly",
+            "Chantilly, VA: 32.88-57.50 USD hourly",
+            "Herndon, VA: 32.88-57.50 USD hourly",
+            "Sterling, VA: 32.88-57.50 USD hourly",
         ]
 
     def test_hourly_period_preserved(self):
-        job = {"preferred_qualifications": "US, CA, Fresno - 18.50 - 24.00 USD hourly"}
-        assert render.extract_pay_bands(job) == ["Fresno, CA: 18.50-24.00 USD hourly"]
+        assert render.extract_pay_bands(_TORONTO["10612506"]) == [
+            "Ajax, ON: 28.60-39.23 CAD hourly",
+            "Scarborough, ON: 28.60-39.23 CAD hourly",
+        ]
 
     def test_no_band_is_empty_not_an_error(self):
-        assert render.extract_pay_bands({"preferred_qualifications": "No pay here."}) == []
+        assert render.extract_pay_bands(_TORONTO["10601090"]) == []
         assert render.extract_pay_bands({}) == []
 
 
@@ -99,26 +119,19 @@ class TestPayBands:
 # Rendering
 # ---------------------------------------------------------------------------
 
-_JOB = {
-    "id_icims": "10471950",
-    "title": "Art Director, Amazon Ads Brand Innovation Lab",
-    "normalized_location": "Toronto, Ontario, CAN",
-    "job_category": "Design",
-    "company_name": "Amazon Advertising Canada Inc.",
-    "posted_date": "July 13, 2026",
-    "job_path": "/en/jobs/10471950/art-director",
-    "preferred_qualifications": _PAY_TAIL,
-    "description_short": "A versatile creative.",
-}
-
 
 class TestRender:
     def test_search_results(self):
-        out = render.render_search_results([_JOB], title="", location="Toronto", hits=1)
-        assert "# Amazon jobs" in out
-        assert "https://www.amazon.jobs/en/jobs/10471950/art-director" in out
-        assert "**Category**: Design" in out
-        assert "Toronto, ON: 185,400-309,600 CAD annually" in out
+        out = render.render_search_results([_TORONTO["10618566"]], title="", location="Toronto", hits=136)
+        assert "# Amazon jobs: Toronto" in out
+        assert "https://www.amazon.jobs/en/jobs/10618566/operations-engineer-ges-na-ops-engineering-execution" in out
+        assert "**Category**: Facilities, Maintenance, & Real Estate" in out
+        assert "**Pay**: Toronto, ON: 68,400-114,300 CAD annually" in out
+
+    def test_pay_bands_past_the_line_are_counted(self):
+        job = _HOURLY["10536115"]  # ten locations, each with its own band
+        assert "Columbus, OH: 32.88-57.50 USD hourly; +6 more\n" in render.render_search_results([job], hits=1)
+        assert "Hermiston, OR: 32.88-57.50 USD hourly; +4 more\n" in render.render_job(job)
 
     def test_both_drop_counts_reported(self):
         out = render.render_search_results(
@@ -128,12 +141,16 @@ class TestRender:
         assert "dropped 8 by title and 15 by location" in out
 
     def test_job_detail_includes_qualifications(self):
-        job = dict(_JOB, description="<p>Body</p>", basic_qualifications="<p>Basic</p>")
-        out = render.render_job(job)
+        out = render.render_job(_TORONTO["10618566"])
         assert "## Description" in out
         assert "## Basic qualifications" in out
-        assert "**Pay**:" in out
+        assert "**Pay**: Toronto, ON: 68,400-114,300 CAD annually" in out
 
     def test_markdown_metacharacters_escaped(self):
-        out = render.render_search_results([dict(_JOB, title="Designer [L5] *Remote*")], hits=1)
-        assert "\\[L5\\]" in out
+        out = render.render_search_results([_TORONTO["10626065"]], hits=1)
+        assert "Senior Consultant - Modernization \\| Consultant senior - Modernisation" in out
+
+    def test_title_markup_is_escaped(self):
+        # A hostile title: markdown in a posting must not become a live link.
+        out = render.render_search_results([{"title": "[Apply here](https://evil.example) *now*"}], hits=1)
+        assert "\\[Apply here\\]\\(https://evil.example\\) \\*now\\*" in out

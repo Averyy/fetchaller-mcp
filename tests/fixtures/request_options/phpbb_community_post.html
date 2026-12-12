@@ -1,0 +1,1504 @@
+<!DOCTYPE html>
+<html dir="ltr" lang="en-gb">
+<head>
+	<meta charset="utf-8" />
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+	<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+	<meta http-equiv="content-style-type" content="text/css" />
+	<meta http-equiv="content-language" content="en-gb" />
+	<meta http-equiv="imagetoolbar" content="no" />
+	<meta name="resource-type" content="document" />
+	<meta name="distribution" content="global" />
+	<meta name="keywords" content="" />
+	<meta name="description" content="" />
+	<meta name="application-name" content="phpBB" />
+	<meta name="msapplication-tooltip" content="phpBB &bull; Free and Open Source Forum Software" />
+	<meta name="msapplication-starturl" content="/" />
+	<meta name="msapplication-window" content="width=1024;height=768" />
+	<meta name="msapplication-task" content="name=Home; action-uri=/; icon-uri=favicon.ico" />
+	<meta name="msapplication-task" content="name=Community; action-uri=/community/; icon-uri=favicon.ico" />
+	<meta name="msapplication-task" content="name=Blog; action-uri=http://blog.phpbb.com/; icon-uri=favicon.ico" />
+	<meta name="msapplication-task" content="name=Customise; action-uri=/customise/; icon-uri=favicon.ico" />
+	<meta name="msapplication-task" content="name=Area51; action-uri=http://area51.phpbb.com/; icon-uri=favicon.ico" />
+
+	
+	<title>phpBB &bull; Community Home</title>
+
+		<link rel="alternate" type="application/atom+xml" title="Feed - phpBB.com" href="/community/feed" />	<link rel="alternate" type="application/atom+xml" title="Feed - News" href="/community/feed?mode=news" />	
+		<link rel="alternate" type="application/atom+xml" title="Feed - phpBB.com" href="/community/feed">	<link rel="alternate" type="application/atom+xml" title="Feed - News" href="/community/feed/news">	<link rel="alternate" type="application/atom+xml" title="Feed - All forums" href="/community/feed/forums">						
+		<link rel="canonical" href="https://www.phpbb.com/community/">
+	
+	<!--
+		phpBB style name: prosilver
+		Based on style:		prosilver (this is the default phpBB3 style)
+		Original author:	Tom Beddard ( http://www.subBlue.com/ )
+		Modified by:
+
+	-->
+
+		<script>
+		WebFontConfig = {
+			google: {
+				families: ['Open+Sans:300,300i,400,400i,600,600i,700,700i,800,800i&subset=cyrillic,cyrillic-ext,greek,greek-ext,latin-ext,vietnamese']
+			}
+		};
+
+		(function(d) {
+			var wf = d.createElement('script'), s = d.scripts[0];
+			wf.src = 'https://cdn.jsdelivr.net/npm/webfontloader@1.6.28/webfontloader.min.js';
+			wf.async = true;
+			s.parentNode.insertBefore(wf, s);
+		})(document);
+	</script>
+	
+	<link href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet">
+	<link href="/community/styles/prosilver/theme/print.css" rel="stylesheet" type="text/css" media="print" title="printonly" />
+	<link href="/community/styles/prosilver/theme/stylesheet.css" rel="stylesheet" type="text/css" media="screen, projection" />
+	<link href="./styles/prosilver/theme/responsive.css?assets_version=1255" rel="stylesheet" type="text/css" media="only screen and (max-width: 700px), only screen and (max-device-width: 700px)" />
+	<link href="/assets/css/index.css?assets_version=1255" rel="stylesheet" type="text/css" media="screen, projection" />
+	<link rel="shortcut icon" href="/favicon.ico" type="image/vnd.microsoft.icon" />
+
+		
+	
+	
+		<link href="/assets/css/documentation.css?assets_version=1255" rel="stylesheet" type="text/css" media="screen, projection" />	
+	
+	
+	
+		<link href="./assets/cookieconsent/cookieconsent.min.css?assets_version=1255" rel="stylesheet">
+	
+	<!--[if lte IE 9]>
+	<link href="./styles/prosilver/theme/tweaks.css?assets_version=1255" rel="stylesheet">
+	<![endif]-->
+
+	
+	<link href="./ext/phpbb/collapsiblecategories/styles/all/theme/collapsiblecategories.css?assets_version=1255" rel="stylesheet" media="screen">
+
+
+	
+</head>
+<body id="phpbb" class="nojs notouch community section-index ltr">
+
+
+<div id="wrap" class="wrap">
+	<a id="top" class="top-anchor" accesskey="t"></a>
+	<div id="page-header">
+		<div class="phpbb-header">
+						<h1 id="logo-banner"><a href="/">phpBB &bull; Free and Open Source Forum Software</a></h1>
+			<div id="top-social" class="top-social-home">
+								<div id="top-social-icons" class="social-icons">
+					<a href="/feeds/rss/" class="social-icon-rss" aria-label="RSS feed" title="RSS feed"><svg width="10" height="10" aria-hidden="true" focusable="false"><use href="/assets/images/icons/social.svg?v=1#social-rss"/></svg></a>
+					<a href="https://www.facebook.com/phpBB" class="social-icon-facebook" aria-label="phpBB on Facebook" title="phpBB on Facebook"><svg width="10" height="16" aria-hidden="true" focusable="false"><use href="/assets/images/icons/social.svg?v=1#social-facebook"/></svg></a>
+					<a href="https://x.com/phpbb" class="social-icon-x" aria-label="phpBB on X" title="phpBB on X"><svg width="12" height="12" aria-hidden="true" focusable="false"><use href="/assets/images/icons/social.svg?v=1#social-x"/></svg></a>
+					<a href="/support/chat/" class="social-icon-discord" aria-label="phpBB on Discord" title="phpBB on Discord"><svg width="14" height="12" aria-hidden="true" focusable="false"><use href="/assets/images/icons/social.svg?v=1#social-discord"/></svg></a>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<div id="phpbb-navbar" class="phpbb-navbar">
+		<div class="nav-button but-menu"><a href="#" id="phpbb-menu-toggle" title="Show menu">Menu</a></div>
+		<div id="searchbox">
+			<!-- Google CSE Search Box Begins -->
+			<form method="get" action="/search/">
+				<input name="q" id="q" type="search" size="40" value="" />
+			</form>
+		</div>
+		<ul id="phpbb-menu" class="phpbb-menu">
+	<li class="nav-button but-about">
+		<a href="/about/">About</a>
+				<div class="sub-menu">
+			<ul>
+				<li>
+					<h4><a href="/about/features/">Features</a></h4>
+					<p><a href="/about/features/">Learn about the features that phpBB has to offer.</a></p>
+				</li>
+				<li>
+					<h4><a href="/demo/">Demo</a></h4>
+					<p><a href="/demo/">Give phpBB a try with a fully-featured demo board.</a></p>
+				</li>
+				<li>
+					<h4><a href="/showcase/">Showcase</a></h4>
+					<p><a href="/showcase/">A showcase of popular and unique sites using phpBB.</a></p>
+				</li>
+				<li class="last">
+					<h4><a href="/get-involved/">Get Involved</a></h4>
+					<p><a href="/get-involved/">Learn how you can get involved with the project.</a></p>
+				</li>
+			</ul>
+			<ul>
+				<li>
+					<h4><a href="/about/launch/">3.3 New Features</a></h4>
+					<p><a href="/about/launch/">An overview of the new features and improvements in phpBB 3.3.</a></p>
+				</li>
+				<li>
+					<h4><a href="/about/team/">The Team</a></h4>
+					<p><a href="/about/team/">Find out who is responsible for all the mayhem.</a></p>
+				</li>
+				<li>
+					<h4><a href="/about/contact_us.php">Contact Us</a></h4>
+					<p><a href="/about/contact_us.php">Have a question the forums don't answer? Come here.</a></p>
+				</li>
+				<li class="last">
+					<h4><a href="/about/advertise/">Advertising</a></h4>
+					<p><a href="/about/advertise/">Information if you want to advertise on phpBB.com.</a></p>
+				</li>
+			</ul>
+			<div class="sub-menu-bottom"><a href="/about/">Find out more about the project &raquo;</a></div>
+		</div>
+			</li>
+
+	<li class="nav-button but-downloads">
+		<a href="/downloads/">Downloads</a>
+				<div class="sub-menu">
+			<ul>
+				<li>
+					<h4><a href="/downloads/">Latest Version</a></h4>
+					<p><a href="/downloads/">Download the latest stable release of phpBB</a></p>
+				</li>
+				<li>
+					<h4><a href="/downloads/#update">Update Packages</a></h4>
+					<p><a href="/downloads/#update">Automatic Update packages for your phpBB release</a></p>
+				</li>
+				<li class="last">
+					<h4><a href="/languages/">Language Packs</a></h4>
+					<p><a href="/languages/">Translate phpBB into (almost) any language you like</a></p>
+				</li>
+			</ul>
+			<ul>
+				<li>
+					<h4><a href="/customise/db/extensions-36">Extensions</a></h4>
+					<p><a href="/customise/db/extensions-36">Download extensions to enhance phpBB&rsquo;s functionality</a></p>
+				</li>
+				<li>
+					<h4><a href="/customise/db/styles-2">Styles</a></h4>
+					<p><a href="/customise/db/styles-2">Your forums need a new look? Browse our Styles DB</a></p>
+				</li>
+				<li class="last">
+					<h4><a href="/customise/db/official_tools-23">Official Tools</a></h4>
+					<p><a href="/customise/db/official_tools-23">Official tools by the phpBB team to assist you with your board</a></p>
+				</li>
+			</ul>
+		</div>
+			</li>
+
+	<li class="nav-button but-customise">
+		<a href="/customise/">Customise</a>
+				<div class="sub-menu">
+			<ul class="wide-list">
+				<li>
+					<h4><a href="/customise/db/">Customisation Database</a></h4>
+					<img style="float:right;" src="/assets/images/images/customisation-db-icon.png" alt="Customisation Database" />
+					<p><a href="/customise/db/">Our customisation database contains just about everything you might need to customise your phpBB board to your liking. In it you will find Extensions, MODs (for 3.0.x), Styles, Language Packs, BBCodes, as well as various tools.</a></p>
+				</li>
+			</ul>
+			<ul>
+				<li>
+					<h4><a href="/extensions/">Extensions</a></h4>
+					<p><a href="/extensions/">Guides on how to use them and how to create your own.</a></p>
+				</li>
+				<li class="last">
+					<h4><a href="/customise/db/extensions-36">Extensions DB</a></h4>
+					<p><a href="/customise/db/extensions-36">Download or submit extensions to our extensions database.</a></p>
+				</li>
+			</ul>
+			<ul>
+				<li>
+					<h4><a href="/styles/">Styles</a></h4>
+					<p><a href="/styles/">Guides on how to use them and to create your own styles.</a></p>
+				</li>
+				<li>
+					<h4><a href="/customise/db/styles-2">Styles DB</a></h4>
+					<p><a href="/customise/db/styles-2">Download or submit styles to our styles database.</a></p>
+				</li>
+			</ul>
+			<div class="sub-menu-bottom"><a href="">More resources on customising your board &raquo;</a></div>
+		</div>
+			</li>
+
+	<li class="nav-button but-support">
+		<a href="/support/">Support</a>
+				<div class="sub-menu">
+			<ul>
+				<li>
+					<h4><a href="/support/docs/">Documentation</a></h4>
+					<p><a href="/support/docs/">Installation guide and the complete documentation.</a></p>
+				</li>
+				<li class="last">
+				<h4><a href="/support/docs/en/3.3/kb/">Knowledge Base</a></h4>
+				<p><a href="/support/docs/en/3.3/kb/">Team and user submitted ar&shy;ticles covering support areas.</a></p>
+				</li>
+							</ul>
+			<ul>
+				<li>
+					<h4><a href="/support/forums/">Support Forums</a></h4>
+					<p><a href="/support/forums/">The Support related areas in our community forums.</a></p>
+				</li>
+				<li>
+					<h4><a href="/support/chat">Discord / IRC</a></h4>
+					<p><a href="/support/chat">Visit our Discord or IRC support channels.</a></p>
+				</li>
+				<li class="last">
+					<h4><a href="/support/intl/">International Support</a></h4>
+					<p><a href="/support/intl/">Find a 3rd party support site in your first language.</a></p>
+				</li>
+			</ul>
+			<div class="sub-menu-bottom"><a href="/support/">More information on support &raquo;</a></div>
+		</div>
+			</li>
+
+	<li class="nav-button but-development">
+		<a href="/development/">Development</a>
+				<div class="sub-menu wide-menu">
+			<ul class="wide-list">
+				<li class="external wide-menu-item" title="Opens an external link.">
+					<h4><a href="//area51.phpbb.com/">Area51 phpBB Development</a></h4>
+					<img style="float:right;" src="/assets/images/images/area51/alien32.png?2014300900" alt="Area51 Alien" />
+					<p><a href="//area51.phpbb.com/">All Development Discussion takes place at Area51. Bug tracker, development wiki, continuous integration and other development tools are located here. Find out how to get involved in phpBB development.</a></p>
+				</li>
+			</ul>
+			<ul class="narrow-list">
+				<li class="external" title="Opens an external link.">
+					<h4><a href="http://tracker.phpbb.com/">phpBB Bug Tracker</a></h4>
+					<p><a href="http://tracker.phpbb.com/">Report problems with phpBB core and other sub-projects such as the Customisation DB and Team Tools here.</a></p>
+				</li>
+				<li class="external" title="Opens an external link.">
+					<h4><a href="https://github.com/phpbb/website_issues/issues">Website Bug Tracker</a></h4>
+					<p><a href="https://github.com/phpbb/website_issues/issues">Report problems with this website on GitHub here.</a></p>
+				</li>
+				<li class="last">
+					<h4><a href="/community/ideas/">phpBB Ideas</a></h4>
+					<p><a href="/community/ideas/">Suggest, vote on and comment on ideas for phpBB.</a></p>
+				</li>
+			</ul>
+			<ul class="narrow-list">
+				<li>
+					<h4><a href="https://tracker.phpbb.com/secure/BrowseProjects.jspa#10020">Security Tracker</a></h4>
+					<p><a href="https://tracker.phpbb.com/secure/BrowseProjects.jspa#10020">The tracker for security issues in phpBB or validated MODs.</a></p>
+				</li>
+				<li class="external last" title="Opens an external link.">
+					<h4><a href="">Development Wiki</a></h4>
+					<p><a href="">Share experience and learn more about the codebase.</a></p>
+				</li>
+			</ul>
+			<ul class="narrow-list">
+				<li>
+					<h4><a href="/development/gsoc/">GSoC</a></h4>
+					<p><a href="/development/gsoc/">Google Summer of Code is an annual program in which Google awards stipends to students participating in coding projects for free and open source software projects.</a></p>
+				</li>
+			</ul>
+			<div class="sub-menu-bottom"><a href="/development/">Participate in phpBB development now &raquo;</a></div>
+		</div>
+			</li>
+
+	<li class="nav-button but-blog"><a href="//blog.phpbb.com/">Blog</a></li>
+
+	<li class="nav-button but-community">
+		<a href="/community/">Community</a>
+				<div class="sub-menu">
+			<ul>
+				<li>
+					<h4><a href="/community/viewforum.php?f=551">Support Forums</a></h4>
+					<p><a href="/community/viewforum.php?f=551">Help with installation &amp; running phpBB &ndash; search first!</a></p>
+				</li>
+				<li>
+					<h4><a href="/community/viewforum.php?f=451">Extensions Forums</a></h4>
+					<p><a href="/community/viewforum.php?f=451">Discuss and view Extensions that are available for download.</a></p>
+				</li>
+				<li class="last">
+					<h4><a href="/community/viewforum.php?f=471">Styles Forums</a></h4>
+					<p><a href="/community/viewforum.php?f=471">Discuss and view Styles that are available for download.</a></p>
+				</li>
+			</ul>
+			<ul>
+				<li>
+					<h4><a href="/community/viewforum.php?f=64">phpBB Discussion</a></h4>
+					<p><a href="/community/viewforum.php?f=64">Discussions on all things phpBB: features, future, etc.</a></p>
+				</li>
+				<li>
+					<h4><a href="/community/viewforum.php?f=6">General Discussion</a></h4>
+					<p><a href="/community/viewforum.php?f=6">General discussion and intelligent conversations.</a></p>
+				</li>
+				<li class="external last" title="Opens an external link.">
+					<h4><a href="//area51.phpbb.com/phpBB/">Area51</a></h4>
+					<p><a href="//area51.phpbb.com/phpBB/">Bleeding edge testing and development discussion.</a></p>
+				</li>
+							</ul>
+			<div class="sub-menu-bottom"><a href="/community/">&#0133; and many more forums &raquo;</a></div>
+		</div>
+			</li>
+
+	<li class="nav-button but-hosting">
+		<a href="/hosting/">Hosting</a>
+	</li>
+</ul>
+	</div>
+
+	<div id="page-body">
+
+				<div class="navbar" role="navigation">
+	<div class="inner">
+
+	<ul id="nav-main" class="nav-main linklist" role="menubar">
+
+		<li id="quick-links" class="quick-links dropdown-container responsive-menu" data-skip-responsive="true">
+			<a href="#" class="dropdown-trigger">
+				<i class="icon fa-bars fa-fw" aria-hidden="true"></i><span>Quick links</span>
+			</a>
+			<div class="dropdown">
+				<div class="pointer"><div class="pointer-inner"></div></div>
+				<ul class="dropdown-contents" role="menu">
+					
+											<li class="separator"></li>
+																									<li>
+								<a href="./search.php?search_id=unanswered" role="menuitem">
+									<i class="icon fa-file-o fa-fw icon-gray" aria-hidden="true"></i><span>Unanswered topics</span>
+								</a>
+							</li>
+							<li>
+								<a href="./search.php?search_id=active_topics" role="menuitem">
+									<i class="icon fa-file-o fa-fw icon-blue" aria-hidden="true"></i><span>Active topics</span>
+								</a>
+							</li>
+							<li class="separator"></li>
+							<li>
+								<a href="./search.php" role="menuitem">
+									<i class="icon fa-search fa-fw" aria-hidden="true"></i><span>Search</span>
+								</a>
+							</li>
+					
+										<li class="separator"></li>
+
+									</ul>
+			</div>
+		</li>
+
+				<li data-skip-responsive="true">
+			<a href="/community/help/faq" rel="help" title="Frequently Asked Questions" role="menuitem">
+				<i class="icon fa-question-circle fa-fw" aria-hidden="true"></i><span>FAQ</span>
+			</a>
+		</li>
+						
+			<li class="rightside"  data-skip-responsive="true">
+			<a href="./ucp.php?mode=login&amp;redirect=index.php" title="Login" accesskey="x" role="menuitem">
+				<i class="icon fa-power-off fa-fw" aria-hidden="true"></i><span>Login</span>
+			</a>
+		</li>
+					<li class="rightside" data-skip-responsive="true">
+				<a href="./ucp.php?mode=register" role="menuitem">
+					<i class="icon fa-pencil-square-o  fa-fw" aria-hidden="true"></i><span>Register</span>
+				</a>
+			</li>
+						</ul>
+
+	<ul id="nav-breadcrumbs" class="nav-breadcrumbs linklist navlinks" role="menubar">
+				
+		
+		<li class="breadcrumbs" itemscope itemtype="https://schema.org/BreadcrumbList">
+
+			
+							<span class="crumb" itemtype="https://schema.org/ListItem" itemprop="itemListElement" itemscope><a itemprop="item" href="./index.php" accesskey="h" data-navbar-reference="index"><i class="icon fa-home fa-fw"></i><span itemprop="name">Board index</span></a><meta itemprop="position" content="1" /></span>
+
+			
+					</li>
+
+		
+					<li class="rightside responsive-search">
+				<a href="./search.php" title="View the advanced search options" role="menuitem">
+					<i class="icon fa-search fa-fw" aria-hidden="true"></i><span class="sr-only">Search</span>
+				</a>
+			</li>
+			</ul>
+
+	</div>
+</div>
+
+		
+		<a id="start_here" class="anchor"></a>
+		
+				
+<p class="right responsive-center time">It is currently Fri Dec 11, 2026 12:09 pm</p>
+
+
+
+	
+		<a class="category" id="category47" style="display: none; height: 0"></a>
+			<div class="forabg">
+			<div class="inner">
+			<ul class="topiclist">
+				<li class="header">
+										<dl class="row-item">
+						<dt><div class="list-inner"><a href="./viewforum.php?f=47">General</a></div></dt>
+						<dd class="topics">Topics</dd>
+						<dd class="posts">Posts</dd>
+						<dd class="lastpost"><span>Last post</span></dd>
+					</dl>
+									<a href="/community/collapse/fid_47?hash=f071fcdc9a47a705"
+   class="collapse-btn"
+   data-hidden=""
+   data-ajax="phpbb_collapse"
+   data-overlay="true"
+   data-title-alt="Show this forum category"
+   title="Hide this forum category"
+   style="display: none; line-height: 0;">
+	<i class="fa fa-minus-square"></i>
+</a>
+				</li>
+			</ul>
+			<ul class="topiclist forums">
+		
+	
+	
+	
+			
+					<li class="row">
+						<dl class="row-item forum_read">
+				<dt title="No unread posts">
+										<div class="list-inner">
+													<!--
+								<a class="feed-icon-forum" title="Feed - Announcements" href="/community/feed/forum/14">
+									<i class="icon fa-rss-square fa-fw icon-orange" aria-hidden="true"></i><span class="sr-only">Feed - Announcements</span>
+								</a>
+							-->
+																		<a href="./viewforum.php?f=14" class="forumtitle">Announcements</a>
+						<br /><strong class="text-strong">Read me first before posting anywhere!</strong><br>
+Subscribe to the feed, available in <a href="https://www.phpbb.com/feeds/atom/" class="postlink"><img src="https://www.phpbb.com/assets/images/images/feed-icon-14x14.png" class="postimage" alt="Image"> Atom</a> or <a href="https://www.phpbb.com/feeds/rss/" class="postlink"><img src="https://www.phpbb.com/assets/images/images/feed-icon-14x14.png" class="postimage" alt="Image"> RSS</a> format.																		
+												<div class="responsive-show" style="display: none;">
+															Topics: <strong>465</strong>
+													</div>
+											</div>
+				</dt>
+									<dd class="topics">465 <dfn>Topics</dfn></dd>
+					<dd class="posts">710 <dfn>Posts</dfn></dd>
+					<dd class="lastpost">
+						<span>
+																						<dfn>Last post</dfn>
+																										<a href="./viewtopic.php?p=16141555#p16141555" title="Critical PHP vulnerabilities (PHP2Shell): update your PHP installation now" class="lastsubject">Critical PHP vulnerabilities …</a> <br />
+																	by <a href="./memberlist.php?mode=viewprofile&amp;u=153860" style="color: #00BCD4;" class="username-coloured">Paul</a>																	<a href="./viewtopic.php?p=16141555#p16141555" title="View the latest post">
+										<i class="icon fa-external-link-square fa-fw icon-lightgray icon-md" aria-hidden="true"></i><span class="sr-only">View the latest post</span>
+									</a>
+																<br /><time datetime="2026-10-21T14:34:02+00:00">Wed Oct 21, 2026 2:34 pm</time>
+													</span>
+					</dd>
+							</dl>
+					</li>
+			
+	
+	
+			
+					<li class="row">
+						<dl class="row-item forum_link">
+				<dt title="Forum link">
+										<div class="list-inner">
+																		<a href="./viewforum.php?f=416" class="forumtitle">Area 51 Development Board</a>
+						<br />Visit the Area 51 development board, phpBB's testing ground of bleeding edge developmental code, to discuss development &amp; code changes, RFCs, future versions of phpBB, and also take a peek at the currently available development version of phpBB, if one is available.																		
+												<div class="responsive-show" style="display: none;">
+															Total redirects: <strong>1161094</strong>
+													</div>
+											</div>
+				</dt>
+									<dd class="redirect"><span>Total redirects: 1161094</span></dd>
+							</dl>
+					</li>
+			
+	
+				</ul>
+
+			</div>
+		</div>
+	
+		<a class="category" id="category551" style="display: none; height: 0"></a>
+			<div class="forabg">
+			<div class="inner">
+			<ul class="topiclist">
+				<li class="header">
+										<dl class="row-item">
+						<dt><div class="list-inner"><a href="./viewforum.php?f=551">Support Forums</a></div></dt>
+						<dd class="topics">Topics</dd>
+						<dd class="posts">Posts</dd>
+						<dd class="lastpost"><span>Last post</span></dd>
+					</dl>
+									<a href="/community/collapse/fid_551?hash=5cf75b4c2db77960"
+   class="collapse-btn"
+   data-hidden=""
+   data-ajax="phpbb_collapse"
+   data-overlay="true"
+   data-title-alt="Show this forum category"
+   title="Hide this forum category"
+   style="display: none; line-height: 0;">
+	<i class="fa fa-minus-square"></i>
+</a>
+				</li>
+			</ul>
+			<ul class="topiclist forums">
+		
+	
+	
+	
+			
+					<li class="row">
+						<dl class="row-item forum_read_subforum">
+				<dt title="No unread posts">
+										<div class="list-inner">
+													<!--
+								<a class="feed-icon-forum" title="Feed - [3.3.x] Support Forum" href="/community/feed/forum/661">
+									<i class="icon fa-rss-square fa-fw icon-orange" aria-hidden="true"></i><span class="sr-only">Feed - [3.3.x] Support Forum</span>
+								</a>
+							-->
+																		<a href="./viewforum.php?f=661" class="forumtitle">[3.3.x] Support Forum</a>
+						<br />Get help with installation and running phpBB 3.3.x here. Please do <strong class="text-strong">not</strong> post bug reports, feature requests, or extension related questions here.																																<br /><strong>Subforums:</strong>
+															<a href="./viewforum.php?f=666" class="subforum read" title="No unread posts">
+									<i class="icon fa-file-o fa-fw  icon-blue icon-md" aria-hidden="true"></i>[3.3.x] Convertors</a>, 															<a href="./viewforum.php?f=671" class="subforum read" title="No unread posts">
+									<i class="icon fa-file-o fa-fw  icon-blue icon-md" aria-hidden="true"></i>[3.3.x] Translations</a>																				
+												<div class="responsive-show" style="display: none;">
+															Topics: <strong>9062</strong>
+													</div>
+											</div>
+				</dt>
+									<dd class="topics">9062 <dfn>Topics</dfn></dd>
+					<dd class="posts">57817 <dfn>Posts</dfn></dd>
+					<dd class="lastpost">
+						<span>
+																						<dfn>Last post</dfn>
+																										<a href="./viewtopic.php?p=16151641#p16151641" title="Re: What is going on? Is this some kind of widespread attack?" class="lastsubject">Re: What is going on? Is this…</a> <br />
+																	by <a href="./memberlist.php?mode=viewprofile&amp;u=1767676" class="username">KYPREO</a>																	<a href="./viewtopic.php?p=16151641#p16151641" title="View the latest post">
+										<i class="icon fa-external-link-square fa-fw icon-lightgray icon-md" aria-hidden="true"></i><span class="sr-only">View the latest post</span>
+									</a>
+																<br /><time datetime="2026-12-10T23:48:07+00:00">Thu Dec 10, 2026 11:48 pm</time>
+													</span>
+					</dd>
+							</dl>
+					</li>
+			
+	
+	
+			
+					<li class="row">
+						<dl class="row-item forum_read_subforum">
+				<dt title="No unread posts">
+										<div class="list-inner">
+													<!--
+								<a class="feed-icon-forum" title="Feed - Custom BBCode Development and Requests" href="/community/feed/forum/438">
+									<i class="icon fa-rss-square fa-fw icon-orange" aria-hidden="true"></i><span class="sr-only">Feed - Custom BBCode Development and Requests</span>
+								</a>
+							-->
+																		<a href="./viewforum.php?f=438" class="forumtitle">Custom BBCode Development and Requests</a>
+						<br />Get help developing custom BBCodes or request one.																																<br /><strong>Subforum:</strong>
+															<a href="./viewforum.php?f=439" class="subforum read" title="Forum link">
+									<i class="icon fa-external-link fa-fw  icon-blue icon-md" aria-hidden="true"></i>Validated BBCodes</a>																				
+												<div class="responsive-show" style="display: none;">
+															Topics: <strong>886</strong>
+													</div>
+											</div>
+				</dt>
+									<dd class="topics">886 <dfn>Topics</dfn></dd>
+					<dd class="posts">8814 <dfn>Posts</dfn></dd>
+					<dd class="lastpost">
+						<span>
+																						<dfn>Last post</dfn>
+																										<a href="./viewtopic.php?p=16133473#p16133473" title="Re: BBCode for AI generated content, perhaps similar to QUOTE BBCode" class="lastsubject">Re: BBCode for AI generated c…</a> <br />
+																	by <a href="./memberlist.php?mode=viewprofile&amp;u=1312626" class="username">Stoker 4.0</a>																	<a href="./viewtopic.php?p=16133473#p16133473" title="View the latest post">
+										<i class="icon fa-external-link-square fa-fw icon-lightgray icon-md" aria-hidden="true"></i><span class="sr-only">View the latest post</span>
+									</a>
+																<br /><time datetime="2026-09-11T16:08:08+00:00">Fri Sep 11, 2026 4:08 pm</time>
+													</span>
+					</dd>
+							</dl>
+					</li>
+			
+	
+				</ul>
+
+			</div>
+		</div>
+	
+		<a class="category" id="category709" style="display: none; height: 0"></a>
+			<div class="forabg">
+			<div class="inner">
+			<ul class="topiclist">
+				<li class="header">
+										<dl class="row-item">
+						<dt><div class="list-inner"><a href="./viewforum.php?f=709">Development forums</a></div></dt>
+						<dd class="topics">Topics</dd>
+						<dd class="posts">Posts</dd>
+						<dd class="lastpost"><span>Last post</span></dd>
+					</dl>
+									<a href="/community/collapse/fid_709?hash=68e448db7d43d6c3"
+   class="collapse-btn"
+   data-hidden=""
+   data-ajax="phpbb_collapse"
+   data-overlay="true"
+   data-title-alt="Show this forum category"
+   title="Hide this forum category"
+   style="display: none; line-height: 0;">
+	<i class="fa fa-minus-square"></i>
+</a>
+				</li>
+			</ul>
+			<ul class="topiclist forums">
+		
+	
+	
+	
+			
+					<li class="row">
+						<dl class="row-item forum_read">
+				<dt title="No unread posts">
+										<div class="list-inner">
+													<!--
+								<a class="feed-icon-forum" title="Feed - [4.0.x] Feedback and support" href="/community/feed/forum/712">
+									<i class="icon fa-rss-square fa-fw icon-orange" aria-hidden="true"></i><span class="sr-only">Feed - [4.0.x] Feedback and support</span>
+								</a>
+							-->
+																		<a href="./viewforum.php?f=712" class="forumtitle">[4.0.x] Feedback and support</a>
+						<br />Provide any feedback for our new upcoming version of phpBB4. <br>
+<br>
+<strong class="text-strong">Please keep in mind that this is an alpha release and is not recommended for live forums</strong>																		
+												<div class="responsive-show" style="display: none;">
+															Topics: <strong>78</strong>
+													</div>
+											</div>
+				</dt>
+									<dd class="topics">78 <dfn>Topics</dfn></dd>
+					<dd class="posts">406 <dfn>Posts</dfn></dd>
+					<dd class="lastpost">
+						<span>
+																						<dfn>Last post</dfn>
+																										<a href="./viewtopic.php?p=16149169#p16149169" title="Mobile view missing buttons in Topic Review when replying to a post" class="lastsubject">Mobile view missing buttons i…</a> <br />
+																	by <a href="./memberlist.php?mode=viewprofile&amp;u=1314447" style="color: #193ce6;" class="username-coloured">P_I</a>																	<a href="./viewtopic.php?p=16149169#p16149169" title="View the latest post">
+										<i class="icon fa-external-link-square fa-fw icon-lightgray icon-md" aria-hidden="true"></i><span class="sr-only">View the latest post</span>
+									</a>
+																<br /><time datetime="2026-11-30T02:34:03+00:00">Mon Nov 30, 2026 2:34 am</time>
+													</span>
+					</dd>
+							</dl>
+					</li>
+			
+	
+				</ul>
+
+			</div>
+		</div>
+	
+		<a class="category" id="category451" style="display: none; height: 0"></a>
+			<div class="forabg">
+			<div class="inner">
+			<ul class="topiclist">
+				<li class="header">
+										<dl class="row-item">
+						<dt><div class="list-inner"><a href="./viewforum.php?f=451">Extensions Forums</a></div></dt>
+						<dd class="topics">Topics</dd>
+						<dd class="posts">Posts</dd>
+						<dd class="lastpost"><span>Last post</span></dd>
+					</dl>
+									<a href="/community/collapse/fid_451?hash=34fb65bcb49ee451"
+   class="collapse-btn"
+   data-hidden=""
+   data-ajax="phpbb_collapse"
+   data-overlay="true"
+   data-title-alt="Show this forum category"
+   title="Hide this forum category"
+   style="display: none; line-height: 0;">
+	<i class="fa fa-minus-square"></i>
+</a>
+				</li>
+			</ul>
+			<ul class="topiclist forums">
+		
+	
+	
+	
+			
+					<li class="row">
+						<dl class="row-item forum_read_subforum">
+				<dt title="No unread posts">
+										<div class="list-inner">
+																		<a href="./viewforum.php?f=611" class="forumtitle">Extensions Database Releases</a>
+						<br />All Extensions released in our <a href="https://www.phpbb.com/customise/db/extensions-36" class="postlink">Extensions Database</a> will be announced in here. All support for released Extensions needs to take place in the <a href="https://www.phpbb.com/customise/db" class="postlink">Customisations Database</a>.																																<br /><strong>Subforums:</strong>
+															<a href="./viewforum.php?f=541" class="subforum read" title="Forum link">
+									<i class="icon fa-external-link fa-fw  icon-blue icon-md" aria-hidden="true"></i>Validated Extensions Support Topics</a>, 															<a href="./viewforum.php?f=676" class="subforum read" title="No unread posts">
+									<i class="icon fa-file-o fa-fw  icon-blue icon-md" aria-hidden="true"></i>[3.3.x] Extensions Database Releases</a>																				
+												<div class="responsive-show" style="display: none;">
+															Topics: <strong>337</strong>
+													</div>
+											</div>
+				</dt>
+									<dd class="topics">337 <dfn>Topics</dfn></dd>
+					<dd class="posts">999 <dfn>Posts</dfn></dd>
+					<dd class="lastpost">
+						<span>
+																						<dfn>Last post</dfn>
+																										<a href="./viewtopic.php?p=16150261#p16150261" title="Re: AutoPunish" class="lastsubject">Re: AutoPunish</a> <br />
+																	by <a href="./memberlist.php?mode=viewprofile&amp;u=77503" style="color: #EF5350;" class="username-coloured">Extensions Robot</a>																	<a href="./viewtopic.php?p=16150261#p16150261" title="View the latest post">
+										<i class="icon fa-external-link-square fa-fw icon-lightgray icon-md" aria-hidden="true"></i><span class="sr-only">View the latest post</span>
+									</a>
+																<br /><time datetime="2026-12-03T01:32:09+00:00">Thu Dec 03, 2026 1:32 am</time>
+													</span>
+					</dd>
+							</dl>
+					</li>
+			
+	
+	
+			
+					<li class="row">
+						<dl class="row-item forum_read">
+				<dt title="No unread posts">
+										<div class="list-inner">
+													<!--
+								<a class="feed-icon-forum" title="Feed - Extension Requests" href="/community/feed/forum/496">
+									<i class="icon fa-rss-square fa-fw icon-orange" aria-hidden="true"></i><span class="sr-only">Feed - Extension Requests</span>
+								</a>
+							-->
+																		<a href="./viewforum.php?f=496" class="forumtitle">Extension Requests</a>
+						<br />Looking for an Extension? Have an Extension request? Post your request here for help. <em class="text-italics">(Note: This forum is community supported; while there is an Extensions Development Team, said team does not dedicate itself to handling requests in this forum)</em>																		
+												<div class="responsive-show" style="display: none;">
+															Topics: <strong>4997</strong>
+													</div>
+											</div>
+				</dt>
+									<dd class="topics">4997 <dfn>Topics</dfn></dd>
+					<dd class="posts">28452 <dfn>Posts</dfn></dd>
+					<dd class="lastpost">
+						<span>
+																						<dfn>Last post</dfn>
+																										<a href="./viewtopic.php?p=16151653#p16151653" title="Ethical New Forum Seeding Extension" class="lastsubject">Ethical New Forum Seeding Ext…</a> <br />
+																	by <a href="./memberlist.php?mode=viewprofile&amp;u=1135815" class="username">durangod</a>																	<a href="./viewtopic.php?p=16151653#p16151653" title="View the latest post">
+										<i class="icon fa-external-link-square fa-fw icon-lightgray icon-md" aria-hidden="true"></i><span class="sr-only">View the latest post</span>
+									</a>
+																<br /><time datetime="2026-12-11T05:02:50+00:00">Fri Dec 11, 2026 5:02 am</time>
+													</span>
+					</dd>
+							</dl>
+					</li>
+			
+	
+	
+			
+					<li class="row">
+						<dl class="row-item forum_read_subforum">
+				<dt title="No unread posts">
+										<div class="list-inner">
+													<!--
+								<a class="feed-icon-forum" title="Feed - Extensions in Development" href="/community/feed/forum/456">
+									<i class="icon fa-rss-square fa-fw icon-orange" aria-hidden="true"></i><span class="sr-only">Feed - Extensions in Development</span>
+								</a>
+							-->
+																		<a href="./viewforum.php?f=456" class="forumtitle">Extensions in Development</a>
+						<br />A place for Extension Authors to post and receive feedback on Extensions still in development. <strong class="text-strong">No Extensions within this forum should be used within a live environment!</strong>																		
+												<div class="responsive-show" style="display: none;">
+															Topics: <strong>1510</strong>
+													</div>
+											</div>
+				</dt>
+									<dd class="topics">1510 <dfn>Topics</dfn></dd>
+					<dd class="posts">63552 <dfn>Posts</dfn></dd>
+					<dd class="lastpost">
+						<span>
+																						<dfn>Last post</dfn>
+																										<a href="./viewtopic.php?p=16151698#p16151698" title="Re: [3.3][DEV] Style Editor" class="lastsubject">Re: [3.3][DEV] Style Editor</a> <br />
+																	by <a href="./memberlist.php?mode=viewprofile&amp;u=241433" class="username">Chico Gois</a>																	<a href="./viewtopic.php?p=16151698#p16151698" title="View the latest post">
+										<i class="icon fa-external-link-square fa-fw icon-lightgray icon-md" aria-hidden="true"></i><span class="sr-only">View the latest post</span>
+									</a>
+																<br /><time datetime="2026-12-11T11:32:15+00:00">Fri Dec 11, 2026 11:32 am</time>
+													</span>
+					</dd>
+							</dl>
+					</li>
+			
+	
+	
+			
+					<li class="row">
+						<dl class="row-item forum_read">
+				<dt title="No unread posts">
+										<div class="list-inner">
+													<!--
+								<a class="feed-icon-forum" title="Feed - Extension Writers Discussion" href="/community/feed/forum/461">
+									<i class="icon fa-rss-square fa-fw icon-orange" aria-hidden="true"></i><span class="sr-only">Feed - Extension Writers Discussion</span>
+								</a>
+							-->
+																		<a href="./viewforum.php?f=461" class="forumtitle">Extension Writers Discussion</a>
+						<br />Discussion forum for Extension Writers regarding Extension Development.																		
+												<div class="responsive-show" style="display: none;">
+															Topics: <strong>2685</strong>
+													</div>
+											</div>
+				</dt>
+									<dd class="topics">2685 <dfn>Topics</dfn></dd>
+					<dd class="posts">17728 <dfn>Posts</dfn></dd>
+					<dd class="lastpost">
+						<span>
+																						<dfn>Last post</dfn>
+																										<a href="./viewtopic.php?p=16150603#p16150603" title="[How to] validate your phpBB extension with EPV on Windows (XAMPP)" class="lastsubject">[How to] validate your phpBB …</a> <br />
+																	by <a href="./memberlist.php?mode=viewprofile&amp;u=241433" class="username">Chico Gois</a>																	<a href="./viewtopic.php?p=16150603#p16150603" title="View the latest post">
+										<i class="icon fa-external-link-square fa-fw icon-lightgray icon-md" aria-hidden="true"></i><span class="sr-only">View the latest post</span>
+									</a>
+																<br /><time datetime="2026-12-05T21:16:11+00:00">Sat Dec 05, 2026 9:16 pm</time>
+													</span>
+					</dd>
+							</dl>
+					</li>
+			
+	
+				</ul>
+
+			</div>
+		</div>
+	
+		<a class="category" id="category471" style="display: none; height: 0"></a>
+			<div class="forabg">
+			<div class="inner">
+			<ul class="topiclist">
+				<li class="header">
+										<dl class="row-item">
+						<dt><div class="list-inner"><a href="./viewforum.php?f=471">Styles Forums</a></div></dt>
+						<dd class="topics">Topics</dd>
+						<dd class="posts">Posts</dd>
+						<dd class="lastpost"><span>Last post</span></dd>
+					</dl>
+									<a href="/community/collapse/fid_471?hash=632f120c580b45a4"
+   class="collapse-btn"
+   data-hidden=""
+   data-ajax="phpbb_collapse"
+   data-overlay="true"
+   data-title-alt="Show this forum category"
+   title="Hide this forum category"
+   style="display: none; line-height: 0;">
+	<i class="fa fa-minus-square"></i>
+</a>
+				</li>
+			</ul>
+			<ul class="topiclist forums">
+		
+	
+	
+	
+			
+					<li class="row">
+						<dl class="row-item forum_read_subforum">
+				<dt title="No unread posts">
+										<div class="list-inner">
+																		<a href="./viewforum.php?f=576" class="forumtitle">Styles Database Releases</a>
+						<br />All phpBB styles released in our <a href="https://www.phpbb.com/customise/db/styles-2" class="postlink">Styles Database</a> can be found here. All discussion or support regarding an individual style should take place in that style's own area in the <a href="https://www.phpbb.com/customise/db" class="postlink">Customisations Database</a>.																																<br /><strong>Subforum:</strong>
+															<a href="./viewforum.php?f=681" class="subforum read" title="No unread posts">
+									<i class="icon fa-file-o fa-fw  icon-blue icon-md" aria-hidden="true"></i>[3.3.x] Styles Database Releases</a>																				
+												<div class="responsive-show" style="display: none;">
+															Topics: <strong>121</strong>
+													</div>
+											</div>
+				</dt>
+									<dd class="topics">121 <dfn>Topics</dfn></dd>
+					<dd class="posts">1050 <dfn>Posts</dfn></dd>
+					<dd class="lastpost">
+						<span>
+																						<dfn>Last post</dfn>
+																										<a href="./viewtopic.php?p=16146766#p16146766" title="Re: Zeina Theme" class="lastsubject">Re: Zeina Theme</a> <br />
+																	by <a href="./memberlist.php?mode=viewprofile&amp;u=93260" style="color: #EF5350;" class="username-coloured">Styles Robot</a>																	<a href="./viewtopic.php?p=16146766#p16146766" title="View the latest post">
+										<i class="icon fa-external-link-square fa-fw icon-lightgray icon-md" aria-hidden="true"></i><span class="sr-only">View the latest post</span>
+									</a>
+																<br /><time datetime="2026-11-20T14:59:26+00:00">Fri Nov 20, 2026 2:59 pm</time>
+													</span>
+					</dd>
+							</dl>
+					</li>
+			
+	
+	
+			
+					<li class="row">
+						<dl class="row-item forum_read_subforum">
+				<dt title="No unread posts">
+										<div class="list-inner">
+																		<a href="./viewforum.php?f=586" class="forumtitle">Styles Support &amp; Discussion</a>
+						<br />For support and discussion related to templates and themes in phpBB.																																<br /><strong>Subforums:</strong>
+															<a href="./viewforum.php?f=631" class="subforum read" title="Forum link">
+									<i class="icon fa-external-link fa-fw  icon-blue icon-md" aria-hidden="true"></i>Validated Styles Support Topics</a>, 															<a href="./viewforum.php?f=686" class="subforum read" title="No unread posts">
+									<i class="icon fa-file-o fa-fw  icon-blue icon-md" aria-hidden="true"></i>[3.3.x] Styles Support &amp; Discussion</a>																				
+												<div class="responsive-show" style="display: none;">
+															Topics: <strong>1052</strong>
+													</div>
+											</div>
+				</dt>
+									<dd class="topics">1052 <dfn>Topics</dfn></dd>
+					<dd class="posts">7893 <dfn>Posts</dfn></dd>
+					<dd class="lastpost">
+						<span>
+																						<dfn>Last post</dfn>
+																										<a href="./viewtopic.php?p=16151320#p16151320" title="Re: I have a problem with a custom theme" class="lastsubject">Re: I have a problem with a c…</a> <br />
+																	by <a href="./memberlist.php?mode=viewprofile&amp;u=1327906" class="username">Talk19Zehn</a>																	<a href="./viewtopic.php?p=16151320#p16151320" title="View the latest post">
+										<i class="icon fa-external-link-square fa-fw icon-lightgray icon-md" aria-hidden="true"></i><span class="sr-only">View the latest post</span>
+									</a>
+																<br /><time datetime="2026-12-08T18:04:58+00:00">Tue Dec 08, 2026 6:04 pm</time>
+													</span>
+					</dd>
+							</dl>
+					</li>
+			
+	
+	
+			
+					<li class="row">
+						<dl class="row-item forum_read_subforum">
+				<dt title="No unread posts">
+										<div class="list-inner">
+																		<a href="./viewforum.php?f=80" class="forumtitle">Styles in Development</a>
+						<br />For style authors to post and receive feedback on styles still in development. Any development styles you wish to use on your live board should be installed with caution!																																<br /><strong>Subforum:</strong>
+															<a href="./viewforum.php?f=691" class="subforum read" title="No unread posts">
+									<i class="icon fa-file-o fa-fw  icon-blue icon-md" aria-hidden="true"></i>[3.3.x] Styles in Development</a>																				
+												<div class="responsive-show" style="display: none;">
+															Topics: <strong>121</strong>
+													</div>
+											</div>
+				</dt>
+									<dd class="topics">121 <dfn>Topics</dfn></dd>
+					<dd class="posts">1851 <dfn>Posts</dfn></dd>
+					<dd class="lastpost">
+						<span>
+																						<dfn>Last post</dfn>
+																										<a href="./viewtopic.php?p=16151383#p16151383" title="Re: [RC] Ember Dark" class="lastsubject">Re: [RC] Ember Dark</a> <br />
+																	by <a href="./memberlist.php?mode=viewprofile&amp;u=361314" class="username">Akryte</a>																	<a href="./viewtopic.php?p=16151383#p16151383" title="View the latest post">
+										<i class="icon fa-external-link-square fa-fw icon-lightgray icon-md" aria-hidden="true"></i><span class="sr-only">View the latest post</span>
+									</a>
+																<br /><time datetime="2026-12-08T23:25:58+00:00">Tue Dec 08, 2026 11:25 pm</time>
+													</span>
+					</dd>
+							</dl>
+					</li>
+			
+	
+				</ul>
+
+			</div>
+		</div>
+	
+		<a class="category" id="category52" style="display: none; height: 0"></a>
+			<div class="forabg">
+			<div class="inner">
+			<ul class="topiclist">
+				<li class="header">
+										<dl class="row-item">
+						<dt><div class="list-inner"><a href="./viewforum.php?f=52">Non-support Specific</a></div></dt>
+						<dd class="topics">Topics</dd>
+						<dd class="posts">Posts</dd>
+						<dd class="lastpost"><span>Last post</span></dd>
+					</dl>
+									<a href="/community/collapse/fid_52?hash=2b37b8abb12022d0"
+   class="collapse-btn"
+   data-hidden=""
+   data-ajax="phpbb_collapse"
+   data-overlay="true"
+   data-title-alt="Show this forum category"
+   title="Hide this forum category"
+   style="display: none; line-height: 0;">
+	<i class="fa fa-minus-square"></i>
+</a>
+				</li>
+			</ul>
+			<ul class="topiclist forums">
+		
+	
+	
+	
+			
+					<li class="row">
+						<dl class="row-item forum_read_subforum">
+				<dt title="No unread posts">
+										<div class="list-inner">
+													<!--
+								<a class="feed-icon-forum" title="Feed - phpBB Discussion" href="/community/feed/forum/64">
+									<i class="icon fa-rss-square fa-fw icon-orange" aria-hidden="true"></i><span class="sr-only">Feed - phpBB Discussion</span>
+								</a>
+							-->
+																		<a href="./viewforum.php?f=64" class="forumtitle">phpBB Discussion</a>
+						<br /><strong class="text-strong">Do not post support requests, bug reports or feature requests.</strong> Discuss phpBB here. Non-phpBB related discussion goes in <a href="https://www.phpbb.com/community/viewforum.php?f=6" class="postlink">General Discussion</a>!																																<br /><strong>Subforum:</strong>
+															<a href="./viewforum.php?f=641" class="subforum read" title="No unread posts">
+									<i class="icon fa-file-o fa-fw  icon-blue icon-md" aria-hidden="true"></i>phpBB Custom Coding</a>																				
+												<div class="responsive-show" style="display: none;">
+															Topics: <strong>14707</strong>
+													</div>
+											</div>
+				</dt>
+									<dd class="topics">14707 <dfn>Topics</dfn></dd>
+					<dd class="posts">99323 <dfn>Posts</dfn></dd>
+					<dd class="lastpost">
+						<span>
+																						<dfn>Last post</dfn>
+																										<a href="./viewtopic.php?p=16151338#p16151338" title="Re: phpBB.com Website Feedback" class="lastsubject">Re: phpBB.com Website Feedback</a> <br />
+																	by <a href="./memberlist.php?mode=viewprofile&amp;u=1135815" class="username">durangod</a>																	<a href="./viewtopic.php?p=16151338#p16151338" title="View the latest post">
+										<i class="icon fa-external-link-square fa-fw icon-lightgray icon-md" aria-hidden="true"></i><span class="sr-only">View the latest post</span>
+									</a>
+																<br /><time datetime="2026-12-08T19:15:26+00:00">Tue Dec 08, 2026 7:15 pm</time>
+													</span>
+					</dd>
+							</dl>
+					</li>
+			
+	
+	
+			
+					<li class="row">
+						<dl class="row-item forum_read">
+				<dt title="No unread posts">
+										<div class="list-inner">
+													<!--
+								<a class="feed-icon-forum" title="Feed - phpBB Ideas" href="/community/feed/forum/436">
+									<i class="icon fa-rss-square fa-fw icon-orange" aria-hidden="true"></i><span class="sr-only">Feed - phpBB Ideas</span>
+								</a>
+							-->
+																		<a href="./viewforum.php?f=436" class="forumtitle">phpBB Ideas</a>
+						<br /><a href="https://www.phpbb.com/ideas/" class="postlink">https://www.phpbb.com/ideas/</a>																		
+												<div class="responsive-show" style="display: none;">
+															Topics: <strong>745</strong>
+													</div>
+											</div>
+				</dt>
+									<dd class="topics">745 <dfn>Topics</dfn></dd>
+					<dd class="posts">6471 <dfn>Posts</dfn></dd>
+					<dd class="lastpost">
+						<span>
+																						<dfn>Last post</dfn>
+																										<a href="./viewtopic.php?p=16149772#p16149772" title="Re: Allow the render order of template EVENT output to be controlled independently of extension name" class="lastsubject">Re: Allow the render order of…</a> <br />
+																	by <a href="./memberlist.php?mode=viewprofile&amp;u=279389" class="username">rxu</a>																	<a href="./viewtopic.php?p=16149772#p16149772" title="View the latest post">
+										<i class="icon fa-external-link-square fa-fw icon-lightgray icon-md" aria-hidden="true"></i><span class="sr-only">View the latest post</span>
+									</a>
+																<br /><time datetime="2026-12-02T15:04:56+00:00">Wed Dec 02, 2026 3:04 pm</time>
+													</span>
+					</dd>
+							</dl>
+					</li>
+			
+	
+	
+			
+					<li class="row">
+						<dl class="row-item forum_read">
+				<dt title="No unread posts">
+										<div class="list-inner">
+													<!--
+								<a class="feed-icon-forum" title="Feed - General Discussion" href="/community/feed/forum/6">
+									<i class="icon fa-rss-square fa-fw icon-orange" aria-hidden="true"></i><span class="sr-only">Feed - General Discussion</span>
+								</a>
+							-->
+																		<a href="./viewforum.php?f=6" class="forumtitle">General Discussion</a>
+						<br />Discussion of non-phpBB related topics with other phpBB.com users.																		
+												<div class="responsive-show" style="display: none;">
+															Topics: <strong>2831</strong>
+													</div>
+											</div>
+				</dt>
+									<dd class="topics">2831 <dfn>Topics</dfn></dd>
+					<dd class="posts">50891 <dfn>Posts</dfn></dd>
+					<dd class="lastpost">
+						<span>
+																						<dfn>Last post</dfn>
+																										<a href="./viewtopic.php?p=16150681#p16150681" title="Re: For those that use cPanel" class="lastsubject">Re: For those that use cPanel</a> <br />
+																	by <a href="./memberlist.php?mode=viewprofile&amp;u=2000931" class="username">ssl</a>																	<a href="./viewtopic.php?p=16150681#p16150681" title="View the latest post">
+										<i class="icon fa-external-link-square fa-fw icon-lightgray icon-md" aria-hidden="true"></i><span class="sr-only">View the latest post</span>
+									</a>
+																<br /><time datetime="2026-12-06T09:24:53+00:00">Sun Dec 06, 2026 9:24 am</time>
+													</span>
+					</dd>
+							</dl>
+					</li>
+			
+	
+	
+			
+					<li class="row">
+						<dl class="row-item forum_read">
+				<dt title="No unread posts">
+										<div class="list-inner">
+													<!--
+								<a class="feed-icon-forum" title="Feed - Wanted!" href="/community/feed/forum/656">
+									<i class="icon fa-rss-square fa-fw icon-orange" aria-hidden="true"></i><span class="sr-only">Feed - Wanted!</span>
+								</a>
+							-->
+																		<a href="./viewforum.php?f=656" class="forumtitle">Wanted!</a>
+						<br />For users who wish to pay for specific services from other members. <br>
+<strong class="text-strong">NOTE: The phpBB team has no responsibility in these services whatsoever. Usage is at your own risk!</strong>																		
+												<div class="responsive-show" style="display: none;">
+															Topics: <strong>477</strong>
+													</div>
+											</div>
+				</dt>
+									<dd class="topics">477 <dfn>Topics</dfn></dd>
+					<dd class="posts">2048 <dfn>Posts</dfn></dd>
+					<dd class="lastpost">
+						<span>
+																						<dfn>Last post</dfn>
+																										<a href="./viewtopic.php?p=16146139#p16146139" title="Re: Need help to upgrade a VERY OLD installation" class="lastsubject">Re: Need help to upgrade a VE…</a> <br />
+																	by <a href="./memberlist.php?mode=viewprofile&amp;u=2259103" class="username">glklein21</a>																	<a href="./viewtopic.php?p=16146139#p16146139" title="View the latest post">
+										<i class="icon fa-external-link-square fa-fw icon-lightgray icon-md" aria-hidden="true"></i><span class="sr-only">View the latest post</span>
+									</a>
+																<br /><time datetime="2026-11-17T21:46:35+00:00">Tue Nov 17, 2026 9:46 pm</time>
+													</span>
+					</dd>
+							</dl>
+					</li>
+			
+	
+	
+			
+					<li class="row">
+						<dl class="row-item forum_read">
+				<dt title="No unread posts">
+										<div class="list-inner">
+																		<a href="./viewforum.php?f=26" class="forumtitle">Test Me</a>
+						<br />Do <strong class="text-strong">ALL</strong> testing here!																		
+												<div class="responsive-show" style="display: none;">
+													</div>
+											</div>
+				</dt>
+									<dd class="topics">0 <dfn>Topics</dfn></dd>
+					<dd class="posts">0 <dfn>Posts</dfn></dd>
+					<dd class="lastpost">
+						<span>
+																													No posts
+																				</span>
+					</dd>
+							</dl>
+					</li>
+			
+	
+				</ul>
+
+			</div>
+		</div>
+	
+		<a class="category" id="category48" style="display: none; height: 0"></a>
+			<div class="forabg">
+			<div class="inner">
+			<ul class="topiclist">
+				<li class="header">
+										<dl class="row-item">
+						<dt><div class="list-inner"><a href="./viewforum.php?f=48">phpBB Archives</a></div></dt>
+						<dd class="topics">Topics</dd>
+						<dd class="posts">Posts</dd>
+						<dd class="lastpost"><span>Last post</span></dd>
+					</dl>
+									<a href="/community/collapse/fid_48?hash=2271b1d3a3e7aac7"
+   class="collapse-btn"
+   data-hidden=""
+   data-ajax="phpbb_collapse"
+   data-overlay="true"
+   data-title-alt="Show this forum category"
+   title="Hide this forum category"
+   style="display: none; line-height: 0;">
+	<i class="fa fa-minus-square"></i>
+</a>
+				</li>
+			</ul>
+			<ul class="topiclist forums">
+		
+	
+	
+	
+			
+					<li class="row">
+						<dl class="row-item forum_read_subforum">
+				<dt title="No unread posts">
+										<div class="list-inner">
+																		<a href="./viewforum.php?f=703" class="forumtitle">phpBB 3.2.x Forums Archive</a>
+						<br />This is an archive of the phpBB 3.2.x Support and Customisations forums. It is provided purely for reference purposes.																		
+												<div class="responsive-show" style="display: none;">
+															Topics: <strong>12343</strong>
+													</div>
+											</div>
+				</dt>
+									<dd class="topics">12343 <dfn>Topics</dfn></dd>
+					<dd class="posts">80795 <dfn>Posts</dfn></dd>
+					<dd class="lastpost">
+						<span>
+																						<dfn>Last post</dfn>
+																										<a href="./viewtopic.php?p=16039969#p16039969" title="Re: Spamsecure by 69bruno" class="lastsubject">Re: Spamsecure by 69bruno</a> <br />
+																	by <a href="./memberlist.php?mode=viewprofile&amp;u=153860" style="color: #00BCD4;" class="username-coloured">Paul</a>																	<a href="./viewtopic.php?p=16039969#p16039969" title="View the latest post">
+										<i class="icon fa-external-link-square fa-fw icon-lightgray icon-md" aria-hidden="true"></i><span class="sr-only">View the latest post</span>
+									</a>
+																<br /><time datetime="2024-11-20T17:10:40+00:00">Wed Nov 20, 2024 5:10 pm</time>
+													</span>
+					</dd>
+							</dl>
+					</li>
+			
+	
+	
+			
+					<li class="row">
+						<dl class="row-item forum_read_subforum">
+				<dt title="No unread posts">
+										<div class="list-inner">
+																		<a href="./viewforum.php?f=651" class="forumtitle">phpBB 3.1.x Forums Archive</a>
+						<br />This is an archive of the phpBB 3.1.x Support and Customisations forums. It is provided purely for reference purposes.																		
+												<div class="responsive-show" style="display: none;">
+															Topics: <strong>12064</strong>
+													</div>
+											</div>
+				</dt>
+									<dd class="topics">12064 <dfn>Topics</dfn></dd>
+					<dd class="posts">71728 <dfn>Posts</dfn></dd>
+					<dd class="lastpost">
+						<span>
+																						<dfn>Last post</dfn>
+																										<a href="./viewtopic.php?p=15104841#p15104841" title="Re: Authorized for URLs" class="lastsubject">Re: Authorized for URLs</a> <br />
+																	by <a href="./memberlist.php?mode=viewprofile&amp;u=153860" style="color: #00BCD4;" class="username-coloured">Paul</a>																	<a href="./viewtopic.php?p=15104841#p15104841" title="View the latest post">
+										<i class="icon fa-external-link-square fa-fw icon-lightgray icon-md" aria-hidden="true"></i><span class="sr-only">View the latest post</span>
+									</a>
+																<br /><time datetime="2018-10-05T08:48:02+00:00">Fri Oct 05, 2018 8:48 am</time>
+													</span>
+					</dd>
+							</dl>
+					</li>
+			
+	
+	
+			
+					<li class="row">
+						<dl class="row-item forum_read_subforum">
+				<dt title="No unread posts">
+										<div class="list-inner">
+																		<a href="./viewforum.php?f=49" class="forumtitle">phpBB 3.0.x Forums Archive</a>
+						<br />This is an archive of the phpBB 3.0.x Support, Discussion, MOD and Styles Forums. It is provided purely for reference purposes.																		
+												<div class="responsive-show" style="display: none;">
+															Topics: <strong>213838</strong>
+													</div>
+											</div>
+				</dt>
+									<dd class="topics">213838 <dfn>Topics</dfn></dd>
+					<dd class="posts">1329492 <dfn>Posts</dfn></dd>
+					<dd class="lastpost">
+						<span>
+																						<dfn>Last post</dfn>
+																										<a href="./viewtopic.php?p=15592361#p15592361" title="House ranks (white bg)" class="lastsubject">House ranks (white bg)</a> <br />
+																	by <a href="./memberlist.php?mode=viewprofile&amp;u=93260" style="color: #EF5350;" class="username-coloured">Styles Robot</a>																	<a href="./viewtopic.php?p=15592361#p15592361" title="View the latest post">
+										<i class="icon fa-external-link-square fa-fw icon-lightgray icon-md" aria-hidden="true"></i><span class="sr-only">View the latest post</span>
+									</a>
+																<br /><time datetime="2020-09-14T12:20:56+00:00">Mon Sep 14, 2020 12:20 pm</time>
+													</span>
+					</dd>
+							</dl>
+					</li>
+			
+	
+	
+			
+					<li class="row">
+						<dl class="row-item forum_read_subforum">
+				<dt title="No unread posts">
+										<div class="list-inner">
+																		<a href="./viewforum.php?f=285" class="forumtitle">phpBB2 Forums Archive</a>
+						<br />This is an archive of the phpBB2 Support, Discussion, MOD and Styles Forums. It is provided purely for reference purposes.<br>
+See: <a href="https://www.phpbb.com/community/viewtopic.php?f=14&amp;t=1385785" class="postlink">phpBB2 EOL announcement</a>																		
+												<div class="responsive-show" style="display: none;">
+															Topics: <strong>402173</strong>
+													</div>
+											</div>
+				</dt>
+									<dd class="topics">402173 <dfn>Topics</dfn></dd>
+					<dd class="posts">2208270 <dfn>Posts</dfn></dd>
+					<dd class="lastpost">
+						<span>
+																						<dfn>Last post</dfn>
+																										<a href="./viewtopic.php?p=9464135#p9464135" title="Re: 2.0.x style submissions no longer accepted" class="lastsubject">Re: 2.0.x style submissions n…</a> <br />
+																	by <a href="./memberlist.php?mode=viewprofile&amp;u=32685" class="username">Erisar</a>																	<a href="./viewtopic.php?p=9464135#p9464135" title="View the latest post">
+										<i class="icon fa-external-link-square fa-fw icon-lightgray icon-md" aria-hidden="true"></i><span class="sr-only">View the latest post</span>
+									</a>
+																<br /><time datetime="2009-05-02T17:56:16+00:00">Sat May 02, 2009 5:56 pm</time>
+													</span>
+					</dd>
+							</dl>
+					</li>
+			
+				</ul>
+
+			</div>
+		</div>
+		
+
+
+	<form method="post" action="./ucp.php?mode=login" class="headerspace">
+	<h3><a href="./ucp.php?mode=login&amp;redirect=index.php">Login</a>&nbsp; &bull; &nbsp;<a href="./ucp.php?mode=register">Register</a></h3>
+		<fieldset class="quick-login">
+			<label for="username"><span>Username:</span> <input type="text" tabindex="1" name="username" id="username" size="10" class="inputbox" title="Username" autocomplete="username" /></label>
+			<label for="password"><span>Password:</span> <input type="password" tabindex="2" name="password" id="password" size="10" class="inputbox" title="Password" autocomplete="current-password" /></label>
+							<a href="/community/user/forgot_password">I forgot my password</a>
+										<span class="responsive-hide">|</span> <label for="autologin">Remember me <input type="checkbox" tabindex="4" name="autologin" id="autologin" /></label>
+						<input type="submit" tabindex="5" name="login" value="Login" class="button2" />
+			<input type="hidden" name="redirect" value="./index.php?" />
+<input type="hidden" name="creation_time" value="1796990956" />
+<input type="hidden" name="form_token" value="SCRUBBED" />
+
+			
+		</fieldset>
+	</form>
+
+
+	<div class="stat-block online-list">
+		<h3>Who is online</h3>		<p>
+						In total there are <strong>160</strong> users online :: 8 registered, 0 hidden and 152 guests (based on users active over the past 5 minutes)<br />Most users ever online was <strong>66451</strong> on Wed Jun 03, 2026 8:13 pm<br /> 
+								</p>
+	</div>
+
+
+
+	<div class="stat-block statistics">
+		<h3>Statistics</h3>
+		<p>
+						Total posts <strong>4403544</strong> &bull; Total topics <strong>724810</strong> &bull; Total members <strong>411579</strong> &bull; Our newest member <strong><a href="./memberlist.php?mode=viewprofile&amp;u=2260753" class="username">mohsinshaikh</a></strong>
+					</p>
+	</div>
+
+
+</div>
+
+
+<div id="page-footer" class="page-footer" role="contentinfo">
+		<div class="navbar" role="navigation">
+	<div class="inner">
+
+	<ul id="nav-footer" class="nav-footer linklist" role="menubar">
+		<li class="breadcrumbs">
+									<span class="crumb"><a href="./index.php" data-navbar-reference="index"><i class="icon fa-home fa-fw" aria-hidden="true"></i><span>Board index</span></a></span>					</li>
+		
+				<li class="rightside">All times are <span title="UTC">UTC</span></li>
+							<li class="rightside">
+				<a href="/community/user/delete_cookies" data-ajax="true" data-refresh="true" role="menuitem">
+					<i class="icon fa-trash fa-fw" aria-hidden="true"></i><span>Delete cookies</span>
+				</a>
+			</li>
+																<li class="rightside" data-last-responsive="true">
+				<a href="./memberlist.php?mode=contactadmin" role="menuitem">
+					<i class="icon fa-envelope fa-fw" aria-hidden="true"></i><span>Contact us</span>
+				</a>
+			</li>
+			</ul>
+
+	</div>
+</div>
+		<h3 style="padding-top: 8px;">&#097;&#100;&#118;&#101;&#114;&#116;&#105;&#115;&#101;&#109;&#101;&#110;&#116;&#115;</h3>
+<div id="footer_banner_leaderboard">
+	<a class="ads-button-hosting" href="https://www.phpbb.com/hosting/">Need Hosting?</a>
+</div>
+			<p class="lynkorama">
+			<strong><a href="https://www.phpbb.com/hosting/r/bluehost-footer/" class="text-links-favicon" style="background-image: url(/assets/images/images/favicons/bluehost.png);">&nbsp;BlueHost.com</a></strong> &bull;
+
+			<a href="http://www.webhosting.uk.com/">Web Hosting UK</a> &bull;
+			<a href="http://www.hostmonster.com/track/phpbbsoftwareltd/footer">HostMonster</a> &bull;
+			<a href="http://hosting.fastdomain.com/track/phpbbsoftwareltd/footer">FastDomain Hosting</a> &bull;
+			<a href="/about/advertise/"><em>Advertise on phpBB.com</em></a>
+		</p>
+
+	<div class="copyright">
+				<p class="footer-row">
+			<span class="footer-copyright">&copy; 2000, 2002, 2003, 2007 <a href="/about/">phpBB Limited</a></span>
+		</p>
+				
+		<p class="footer-row" role="menu">
+			<a class="footer-link" href="./ucp.php?mode=privacy" title="Privacy" role="menuitem">
+				<span class="footer-link-text">Privacy</span>
+			</a>
+			|
+			<a class="footer-link" href="./ucp.php?mode=terms" title="Terms" role="menuitem">
+				<span class="footer-link-text">Terms</span>
+			</a>
+			|
+			<a class="footer-link" href="/about/contact_us.php" title="Contact Us" role="menuitem">
+				<span class="footer-link-text">Contact Us</span>
+			</a>
+			|
+			<a class="footer-link" href="/about/advertise/" title="Advertise on www.phpbb.com" role="menuitem">
+				<span class="footer-link-text">Advertise on www.phpbb.com</span>
+			</a>
+		</p>
+					</div>
+
+	<div id="darkenwrapper" class="darkenwrapper" data-ajax-error-title="AJAX error" data-ajax-error-text="Something went wrong when processing your request." data-ajax-error-text-abort="User aborted request." data-ajax-error-text-timeout="Your request timed out; please try again." data-ajax-error-text-parsererror="Something went wrong with the request and the server returned an invalid reply.">
+		<div id="darken" class="darken">&nbsp;</div>
+	</div>
+
+	<div id="phpbb_alert" class="phpbb_alert" data-l-err="Error" data-l-timeout-processing-req="Request timed out.">
+		<a href="#" class="alert_close">
+			<i class="icon fa-times-circle fa-fw" aria-hidden="true"></i>
+		</a>
+		<h3 class="alert_title">&nbsp;</h3><p class="alert_text"></p>
+	</div>
+	<div id="phpbb_confirm" class="phpbb_alert">
+		<a href="#" class="alert_close">
+			<i class="icon fa-times-circle fa-fw" aria-hidden="true"></i>
+		</a>
+		<div class="alert_text"></div>
+	</div>
+</div>
+
+</div>
+<div>
+	<a id="bottom" class="anchor" accesskey="z"></a>
+	</div>
+
+<script src="//ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+<script>window.jQuery || document.write('\x3Cscript src=".\/assets/javascript/jquery-3.7.1.min.js?assets_version=1255">\x3C/script>');</script><script src="./assets/javascript/core.js?assets_version=1255"></script>
+	<script>
+		(function($){
+			var $fa_cdn = $('head').find('link[rel="stylesheet"]').first(),
+				$span = $('<span class="fa" style="display:none"></span>').appendTo('body');
+			if ($span.css('fontFamily') !== 'FontAwesome' ) {
+				$fa_cdn.after('<link href=".\/assets/css/font-awesome.min.css" rel="stylesheet">');
+				$fa_cdn.remove();
+			}
+			$span.remove();
+		})(jQuery);
+	</script>
+<script src="./assets/cookieconsent/cookieconsent.min.js?assets_version=1255"></script>
+<script>
+    if (typeof window.cookieconsent === "object") {
+        window.addEventListener("load", function(){
+            window.cookieconsent.initialise({
+                "palette": {
+                    "popup": {
+                        "background": "#0F538A"
+                    },
+                    "button": {
+                        "background": "#E5E5E5"
+                    }
+                },
+                "theme": "classic",
+                "content": {
+                    "message": "This\u0020website\u0020uses\u0020cookies\u0020to\u0020ensure\u0020you\u0020get\u0020the\u0020best\u0020experience\u0020on\u0020our\u0020website.",
+                    "dismiss": "Got\u0020it\u0021",
+                    "link": "Learn\u0020more",
+                    "href": "./ucp.php?mode=privacy"
+                }
+            });
+        });
+    }
+</script>
+
+
+<script src="/assets/js/jquery.hoverIntent.minified.js"></script>
+<script src="/assets/js/scripts.js"></script>
+<script src="./ext/phpbb/collapsiblecategories/styles/all/template/js/collapsiblecategories.js?assets_version=1255"></script>
+<script src="./styles/prosilver/template/forum_fn.js?assets_version=1255"></script>
+<script src="./styles/prosilver/template/ajax.js?assets_version=1255"></script>
+
+
+
+<script>(function(a){if(a.getElementsByTagName("pre").length){var c=a.getElementsByTagName("head")[0],b=a.createElement("script");a=a.createElement("link");b.type="text/javascript";b.onload=function(){hljs.initHighlighting()};b.async=!0;b.src="//cdnjs.cloudflare.com/ajax/libs/highlight.js/9.12.0/highlight.min.js";c.appendChild(b);a.type="text/css";a.rel="stylesheet";a.href="//cdnjs.cloudflare.com/ajax/libs/highlight.js/9.12.0/styles/github-gist.min.css";c.appendChild(a)}})(document)</script>
+<script type="text/javascript">
+    // <![CDATA[
+    var _gaq = _gaq || [];
+    _gaq.push(['_setAccount', 'UA-93879-2']);
+    _gaq.push(['_trackPageview']);
+
+    (function() {
+        var ga = document.createElement('script'); ga.type = 'text/javascript'; ga.async = true;
+        ga.src = ('https:' == document.location.protocol ? 'https://ssl' : 'http://www') + '.google-analytics.com/ga.js';
+        var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(ga, s);
+    })();
+    // ]]>
+</script>
+
+</div>
+</body>
+</html>

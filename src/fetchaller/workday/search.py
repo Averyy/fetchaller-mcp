@@ -19,6 +19,7 @@ from ..content.workday import (
     search_workday_board,
 )
 from ..jobfilter import (
+    bounded,
     broadened_query,
     counts_line,
     filter_by_title,
@@ -37,7 +38,8 @@ _MARKDOWN_ESCAPE = str.maketrans({ch: "\\" + ch for ch in "\\`*_[]()#<>|"})
 
 def _clean(value, limit: int = 200) -> str:
     text = " ".join(str(value or "").split())
-    return text[:limit].translate(_MARKDOWN_ESCAPE)
+    kept, marker = bounded(text, limit)
+    return kept.translate(_MARKDOWN_ESCAPE) + marker
 
 
 # Workday's list API summarises a multi-location posting instead of listing
@@ -269,7 +271,10 @@ def _location_values(facets, limit: int = 14) -> str:
         return ""
     richest = max(candidates, key=lambda f: len(f["values"]))
     names = [_clean(v.get("descriptor")) for v in richest["values"][:limit]]
-    return ", ".join(n for n in names if n)
+    text = ", ".join(n for n in names if n)
+    if len(richest["values"]) > limit:
+        text += f", +{len(richest['values']) - limit} more"
+    return text
 
 
 async def search_workday_jobs(

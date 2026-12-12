@@ -6,7 +6,7 @@ import re
 
 from markdownify import markdownify
 
-from ..jobfilter import counts_line
+from ..jobfilter import bounded, counts_line
 
 _MARKDOWN_ESCAPE = str.maketrans({ch: "\\" + ch for ch in "\\`*_[]()#<>|"})
 _BLANK_LINE_COLLAPSE_RE = re.compile(r"\n{3,}")
@@ -18,7 +18,8 @@ def _clean(value, limit: int = _MAX_FIELD_CHARS) -> str:
         parts = [_clean(v, limit) for v in value]
         return " · ".join(p for p in parts if p)
     text = " ".join(str(value or "").split())
-    return text[:limit].translate(_MARKDOWN_ESCAPE)
+    kept, marker = bounded(text, limit)
+    return kept.translate(_MARKDOWN_ESCAPE) + marker
 
 
 def _locations(job: dict) -> str:
@@ -32,10 +33,12 @@ def _locations(job: dict) -> str:
 
 
 def _team(job: dict) -> str:
+    # Search results carry `team: {teamName}`; a posting page carries
+    # `teamNames: [...]` and no `team` at all.
     team = job.get("team")
     if isinstance(team, dict):
         return _clean(team.get("teamName") or team.get("name"))
-    return _clean(team)
+    return _clean(team or job.get("teamNames"))
 
 
 def job_url(job: dict, locale: str) -> str:
@@ -146,15 +149,17 @@ def render_job(job: dict, *, locale: str) -> str:
         lines.append(f"- **Req ID**: {req}")
     lines.append("")
 
-    for heading, key in (
-        ("Summary", "jobSummary"),
-        ("Description", "jobDescription"),
-        ("Minimum qualifications", "minimumQualifications"),
-        ("Preferred qualifications", "preferredQualifications"),
-        ("Education & experience", "educationExperience"),
-        ("Pay & benefits", "payAndBenefits"),
+    # A posting page names its body `description`; `jobDescription` is kept
+    # for any record that uses it.
+    for heading, keys in (
+        ("Summary", ("jobSummary",)),
+        ("Description", ("jobDescription", "description")),
+        ("Minimum qualifications", ("minimumQualifications",)),
+        ("Preferred qualifications", ("preferredQualifications",)),
+        ("Education & experience", ("educationExperience",)),
+        ("Pay & benefits", ("payAndBenefits",)),
     ):
-        raw = job.get(key)
+        raw = next((job.get(key) for key in keys if job.get(key)), None)
         if isinstance(raw, list):
             raw = "".join(str(x) for x in raw)
         body = _html_to_markdown(raw or "") if raw else ""

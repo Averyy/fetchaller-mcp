@@ -1,0 +1,15 @@
+{
+ "captured": "2026-12-11",
+ "request": {
+  "method": "GET",
+  "url": "https://www.reddit.com/premium/",
+  "json": null
+ },
+ "status": 200,
+ "headers": {
+  "content-type": "text/html; charset=utf-8"
+ },
+ "url": "https://www.reddit.com/premium/",
+ "emulation": "Profile.Chrome154",
+ "body_file": "reddit_premium.html"
+}

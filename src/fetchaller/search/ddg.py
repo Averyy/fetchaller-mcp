@@ -36,8 +36,14 @@ _PAGE_STATE_MAX = 64
 _NEXT_FORM_FIELDS = {"q", "s", "dc", "vqd"}
 _ENDPOINT = "https://html.duckduckgo.com/html/"
 _BLOCK_HEADERS = {"content-type", "content-length", "server", "cache-control", "location"}
-# DDG anomaly markup: see the captured-page source in TestDDGBlockDiagnostics.
+# DDG's bot check ("anomaly" page): see tests/fixtures/search/ddg_anomaly_202.html.
 _BLOCK_MARKERS = ("anomaly-modal", "challenge-form", "anomaly.js", "bots use duckduckgo too", "cc=botnet")
+
+
+def _block_markers(html: str) -> list[str]:
+    body_lower = html.lower()
+    return [marker for marker in _BLOCK_MARKERS if marker in body_lower]
+
 
 Pace = Callable[[], Awaitable[None]]
 
@@ -91,8 +97,7 @@ def _log_block_response(response, query: str) -> None:
         return sanitize_for_log(redact_secrets_for_log(value), max_length=limit)
 
     title = re.search(r"<title\b[^>]*>(.*?)</title\s*>", html, re.I | re.S)
-    body_lower = html.lower()
-    markers = ",".join(marker for marker in _BLOCK_MARKERS if marker in body_lower) or "none"
+    markers = ",".join(_block_markers(html)) or "none"
     headers = []
     for name, value in response.headers.items():
         name = name.lower()
@@ -264,7 +269,13 @@ async def _fetch_page(
             _backoff_until = time.monotonic() + duration
             _log(f"WARNING ddg HTTP {response.status_code}; backing off {duration:.0f}s")
             _log_block_response(response, query)
-            detail = " (DuckDuckGo served its homepage instead of results)" if response.status_code == 202 else ""
+            # The one 202 captured (2026-12-10) was DDG's bot check, not its homepage.
+            if _block_markers(response.text):
+                detail = " (DuckDuckGo served its bot check instead of results)"
+            elif response.status_code == 202:
+                detail = " (DuckDuckGo served its homepage instead of results)"
+            else:
+                detail = ""
             return (
                 [],
                 None,

@@ -69,7 +69,7 @@ def _norm(value: str) -> str:
 
 
 def _split_place(value: str) -> tuple[str, str]:
-    """``"St. Catharines, ON"`` -> ``("St. Catharines", "ontario")``."""
+    """``"Ottawa, ON"`` -> ``("Ottawa", "ontario")``."""
     text = " ".join((value or "").split())
     if "," in text:
         city, _, tail = text.rpartition(",")
@@ -83,7 +83,7 @@ def _split_place(value: str) -> tuple[str, str]:
 
 
 def _desc_parts(desc: str) -> tuple[str, str]:
-    """``"St. Catharines (Ontario)"`` -> ``("St. Catharines", "Ontario")``."""
+    """``"Ottawa (Ontario)"`` -> ``("Ottawa", "Ontario")``."""
     match = re.match(r"^(.*?)\s*\(([^)]*)\)\s*$", desc or "")
     if match:
         return match.group(1).strip(), match.group(2).strip()
@@ -223,7 +223,7 @@ async def search_gcjobs(
                 notes.append(
                     f"“{location}” is not a place GC Jobs knows, so no location filter "
                     "was applied and the results below are only those whose own "
-                    "location line mentions it. Try a city (“St. Catharines, ON”) or "
+                    "location line mentions it. Try a city (“Ottawa, ON”) or "
                     "a province (“Ontario”)."
                 )
 

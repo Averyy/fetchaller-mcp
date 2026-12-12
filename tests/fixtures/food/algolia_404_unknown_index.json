@@ -1,0 +1,8 @@
+{
+ "request": "POST https://acsyshf8au-dsn.algolia.net/1/indexes/*/queries?x-algolia-agent=Algolia%20for%20JavaScript%20(4.24.0)%3B%20Search%20(4.24.0)%3B%20instantsearch.js&x-algolia-api-key=fe555974f588b3e76ad0f1c548113b22&x-algolia-application-id=ACSYSHF8AU",
+ "at": "2026-12-10 08:18:32 EST",
+ "status": 404,
+ "location": null,
+ "request_body": "{\"requests\":[{\"indexName\":\"dxp_product_zz\",\"query\":\"cheerios\",\"hitsPerPage\":1}]}",
+ "body": "{\"status\":404,\"message\":\"Index dxp_product_zz does not exist\"}"
+}

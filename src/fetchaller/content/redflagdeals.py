@@ -82,6 +82,9 @@ SELECTORS_LIST = [
     ".category_filter_dropdown",
     ".change_view_dropdown",
     ".filter_bg_overlay",
+    # The listing's filter panel since 2026 (sort, date range, store), and its mobile copy (2026-12-10)
+    ".forum-filters",
+    ".forum-filters-mobile",
 
     # Thread listing metadata
     ".author_avatar",
@@ -93,6 +96,13 @@ SELECTORS_LIST = [
     ".thread_list_small_menu",
     ".thread_meta_small_replies",
     ".thread_pagination_forums",
+
+    # Thread page: the poster card's join year for narrow screens, beside the full date; both rendered as
+    # "Joined Mar 25, 20212021" (2026-12-10)
+    ".thread_op_joined_year",
+    # Thread page: the deal header's retailer, deal-alert link and category again, for narrow screens; both copies
+    # rendered, one after the other (2026-12-11)
+    ".thread_header_dealer_mobile",
 
     # Thread page: action buttons
     ".thread_navigation",

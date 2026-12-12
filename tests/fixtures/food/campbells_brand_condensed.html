@@ -1,0 +1,376 @@
+<!DOCTYPE html><html><head><title>Campbell&#039;s® Condensed Soups - Campbell Company of Canada</title></head><body><main id="main" class="site-main">
+		<div class="entry-content">
+			
+	<nav class="breadcrumbs" aria-label="Breadcrumbs trail">
+		<ul class="breadcrumbs__list">
+			<li class="breadcrumbs__item"><a href="https://www.campbellsoup.ca/">HOME</a></li><li class="breadcrumbs__item"><a href="https://www.campbellsoup.ca/our-brands/">OUR BRANDS</a></li><li class="breadcrumbs__item"><a href="https://www.campbellsoup.ca/our-brands/soups-and-chilis/">SOUPS AND CHILIS</a></li><li class="breadcrumbs__item"><a href="https://www.campbellsoup.ca/our-brands/soups-and-chilis/condensed-soups/">CAMPBELL&#8217;S® CONDENSED SOUPS</a></li>		</ul>
+	</nav>
+
+
+
+
+
+<div class="wp-block-wdsbs-tabbed-menu"><ul><li><a href="https://www.campbellsoup.ca/our-brands/soups-and-chilis/condensed-soups/"> Condensed Soup </a></li><li><a href="https://www.campbellsoup.ca/our-brands/soups-and-chilis/condensed-soups/reduced-sodium/"> Reduced Sodium </a></li><li><a href="https://www.campbellsoup.ca/our-brands/soups-and-chilis/condensed-soups/no-sugar-added/"> No Sugar Added </a></li><li><a href="https://www.campbellsoup.ca/our-brands/soups-and-chilis/condensed-soups/low-fat/"> Low Fat </a></li><li><a href="https://www.campbellsoup.ca/our-brands/soups-and-chilis/condensed-soups/vegetarian/"> Vegetarian </a></li><li><a href="https://www.campbellsoup.ca/our-brands/soups-and-chilis/condensed-soups/gluten-free/"> Gluten Free </a></li></ul></div>
+
+
+
+<figure class="wp-block-image size-full the-banner"><img fetchpriority="high" decoding="async" width="2560" height="985" src="https://www.campbellsoup.ca/wp-content/uploads/2025/08/banner-condensed-soups-grilled-cheese-scaled.jpg" alt="Photo of Campbell's Tomato Soup with Can" class="wp-image-42736" srcset="https://www.campbellsoup.ca/wp-content/uploads/2025/08/banner-condensed-soups-grilled-cheese-scaled.jpg 2560w, https://www.campbellsoup.ca/wp-content/uploads/2025/08/banner-condensed-soups-grilled-cheese-300x115.jpg 300w, https://www.campbellsoup.ca/wp-content/uploads/2025/08/banner-condensed-soups-grilled-cheese-1024x394.jpg 1024w, https://www.campbellsoup.ca/wp-content/uploads/2025/08/banner-condensed-soups-grilled-cheese-768x295.jpg 768w, https://www.campbellsoup.ca/wp-content/uploads/2025/08/banner-condensed-soups-grilled-cheese-1536x591.jpg 1536w, https://www.campbellsoup.ca/wp-content/uploads/2025/08/banner-condensed-soups-grilled-cheese-2048x788.jpg 2048w" sizes="(max-width: 2560px) 100vw, 2560px" /></figure>
+
+
+<div class="wp-block-section-title aligncenter">
+	
+			<h1 class="section-title"><em>Campbell’s<strong><sup>®</sup></strong></em> Condensed Soups</h1>
+			
+			<div class="section-body"><p><em>Campbell’s<strong>®</strong></em> Condensed soups come in a large assortment of great tasting varieties, are easy to prepare and can be enjoyed any time. It’s no wonder <em>Campbell’s<strong>®</strong> </em>Condensed soups have been a pantry staple in kitchens all across Canada for over 80 years. </p></div>
+			</div>
+
+
+	<div class="family-landing-container"  :class="{ 'layout-grid': gridLayout, 'layout-row': !gridLayout }">
+
+		<div class="family-landing__filter-bar">
+
+			<div class="wrapper-narrow">
+
+				<div class="family-landing__product-filter-toggle">
+	<button
+		class="family-landing__product-filter-toggle-heading"
+		@click="mobileFilterToggle"
+		aria-expanded="false">
+
+		<svg role="img" class="csc-icon csc-icon-filter" xmlns="http://www.w3.org/2000/svg" aria-label="Filter" xmlns:xlink="http://www.w3.org/1999/xlink"><use xlink:href="https://www.campbellsoup.ca/wp-content/themes/pfw-wp-campbell-soup-ca/dist/svg/svg.svg#filter" /></svg>
+		Select {{filteredTaxLabel}}
+
+		<svg role="presentation" class="csc-icon family-landing__arrow-indicator" xmlns="http://www.w3.org/2000/svg" aria-label="Toggle" xmlns:xlink="http://www.w3.org/1999/xlink"><use xlink:href="https://www.campbellsoup.ca/wp-content/themes/pfw-wp-campbell-soup-ca/dist/svg/svg.svg#chevron-down" /></svg>	</button>
+</div>
+				<div class="grid-layout-switcher">
+
+	<button
+		class="grid-layout-switcher__button-rows"
+		title="Switch to row layout"
+		:class="{ 'current-layout-option': !gridLayout }"
+		@click="toggleLayout">
+
+		<svg role="none" class="csc-icon grid-layout-switcher__icon" xmlns="http://www.w3.org/2000/svg"  xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true"><use xlink:href="https://www.campbellsoup.ca/wp-content/themes/pfw-wp-campbell-soup-ca/dist/svg/svg.svg#rows" /></svg>		<span class="screen-reader-text">
+			Switch to row layout		</span>
+	</button>
+
+	<button
+		class="grid-layout-switcher__button-grid"
+		title="Switch to grid layout"
+		:class="{ 'current-layout-option': gridLayout }"
+		@click="toggleLayout">
+
+		<svg role="none" class="csc-icon grid-layout-switcher__icon" xmlns="http://www.w3.org/2000/svg"  xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true"><use xlink:href="https://www.campbellsoup.ca/wp-content/themes/pfw-wp-campbell-soup-ca/dist/svg/svg.svg#grid" /></svg>		<span class="screen-reader-text">
+			Switch to grid layout		</span>
+	</button>
+
+</div>
+				<template>
+	<ul class="family-landing__product-filters">
+		<li class="family-landing__filter-item all-items"
+			:class="{ active: !isFiltered }">
+			<label>
+				<button
+					class="filter-toggle"
+					type="button"
+					:aria-pressed="isFiltered ? 'false' : 'true'"
+					@click="handleToggle"
+					>
+					All
+				</button>
+				<input
+					type="checkbox"
+					@change="resetFilters">
+			</label>
+		</li>
+		<li class="family-landing__filter-item"
+			:class="{ active: filterToggled(alt) }"
+			v-for="alt in defaultAlts">
+			<label>
+				<button
+					class="filter-toggle"
+					:aria-pressed="filterToggled(alt) ? 'true' : 'false'"
+					type="button"
+					@click="handleToggle"
+					v-html="alt">
+				</button>
+				<input
+					type="checkbox"
+					:value="alt"
+					@change="handleInput"
+					v-model="filteredAlts">
+			</label>
+		</li>
+	</ul>
+
+	<div class="family-landing__filter-scroll-helper mobile-only"
+		:class="{ active: isFiltered }">
+		Scroll for updated results	</div>
+
+</template>
+			</div>
+
+		</div>
+
+		<div
+			class="wrapper-narrow product-tile-container"
+			:class="{'-less-than-three': filteredProducts.length < 3}"
+			v-show="filteredProducts.length"
+			>
+			
+
+
+
+<div class="product-tile"
+	itemscope itemtype="http://schema.org/Product"
+	v-for="(product, index) in filteredProducts"
+	v-if="index < renderNow"
+	ref="productTile"
+	>
+
+	<a :href="product.link" class="product-tile__link" itemprop="url">
+
+		<div class="product-tile__image-column column">
+			<div class="product-tile__image-container">
+				<img
+					itemprop="image"
+					class="product-tile__image"
+					:src="product.featured_image"
+					alt="">
+			</div>
+
+
+			<template v-if="!gridLayout">
+				<ul
+				v-if="product['product-dietary-alternative'].length"
+				class="product-tile__dietary-alternatives">
+					<li
+						v-for="dietaryAlt in product['product-dietary-alternative']"
+						:class="dietaryAlt">
+
+						<svg role="img" class="csc-icon product-tile__product-attribute-icon" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" :aria-label="dietaryAlt.icon"><use :xlink:href="'https://www.campbellsoup.ca/wp-content/themes/pfw-wp-campbell-soup-ca/dist/svg/svg.svg#' + dietaryAlt.icon" /></svg>
+
+						<div class="screen-reader-text">Dietary Alternative: {{dietaryAlt.name}}</div>
+					</li>
+				</ul>
+			</template>
+
+		</div>
+
+		<template>
+			<div class="product-tile__info-column column">
+				<h2 class="product-tile__title">
+					<span itemprop="name" v-html=product.title></span>
+				</h2>
+
+				<template v-if="gridLayout">
+					<ul
+					v-if="product['product-dietary-alternative'].length"
+					class="product-tile__dietary-alternatives">
+						<li
+							v-for="dietaryAlt in product['product-dietary-alternative']"
+							:class="dietaryAlt.icon">
+
+							<svg role="img" class="csc-icon product-tile__product-attribute-icon" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" :aria-label="dietaryAlt.icon"><use :xlink:href="'https://www.campbellsoup.ca/wp-content/themes/pfw-wp-campbell-soup-ca/dist/svg/svg.svg#' + dietaryAlt.icon" /></svg>
+
+							<div class="screen-reader-text">Dietary Alternative: {{dietaryAlt.name}}</div>
+						</li>
+					</ul>
+				</template>
+
+				<div v-if="product['product-brand'].length" class="screen-reader-text">
+					<div itemprop="brand" itemscope itemtype="https://schema.org/Brand">
+						<meta itemprop="name" :content="product['product-brand'][0].name" />
+					</div>
+				</div>
+
+				<div
+					itemprop="description"
+					class="product-tile__description screen-reader-text"
+					v-html="product.description">
+				</div>
+
+			</div>
+		</template>
+	</a>
+</div>
+		</div>
+
+		<div class="product-tile__load-more-container" v-show="renderNow < products.length">
+			<button class="product-tile__load-more button -primary -nonplussed"
+				@click="loadMore">
+				Load More			</button>
+		</div>
+		<div aria-live="polite">
+			<div class="wrapper-narrow" v-show="!filteredProducts.length">
+				<div class="product-tile__no-products-found">
+					<p class="none-found-title">No Products Found</p>
+					<p>We did not find any products matching that filter. Please try adding or removing filters above.</p>
+				</div>
+			</div>
+		</div>
+
+	</div>
+	
+
+
+<hr class="wp-block-separator has-alpha-channel-opacity"/>
+
+
+
+<h2 class="wp-block-heading has-text-align-center learn-more">Explore <em>Soup Plus</em> Combinations</h2>
+
+
+
+<p class="has-text-align-center wp-block-paragraph">With Campbell’s, simply add a few ingredients to our delicious soups, and <a href="https://www.cookwithcampbells.ca/cook-eat-balance/" target="_blank" rel="noreferrer noopener">RESTORE YOUR COOK-EAT BALANCE</a>.</p>
+
+
+
+<div style="height:35px" aria-hidden="true" class="wp-block-spacer"></div>
+
+
+
+<div class="wp-block-csccanada-columns aligncenter columns is-gapless columns-3'">
+	
+<div class="csc-advanced-column column">
+	
+		<div class="csc-advanced-column__image">
+			<img decoding="async" src="https://www.campbellsoup.ca/wp-content/uploads/2025/01/1264-Cheese-Baked-Potato-Soup-1024x640.jpg" alt="1264 Cheese Baked Potato Soup 1024x640" />
+		</div>
+		
+	<div class="csc-advanced-column__content">
+		
+			<a class="csc-advanced-column__title-link" href="https://www.cookwithcampbells.ca/soup-plus/cheesy-baked-potato-soup/">
+				<h2 class="csc-advanced-column__title column-title1">Cheesy Baked Potato Soup</h2>
+			</a>
+				</div>
+
+	<div class="csc-advanced-column__body-content">
+		
+			<div class="column-body column-body1">
+				<p></p>
+			</div>
+				</div>
+
+	
+		<div class="csc-advanced-column__button-container">
+			<a href="https://www.cookwithcampbells.ca/soup-plus/cheesy-baked-potato-soup/" class="csc-advanced-column__button button -primary">
+				<span class="button-text1">
+					View Recipe					<span class="screen-reader-text">
+						about Cheesy Baked Potato Soup					</span>
+				</span>
+			</a>
+		</div>
+
+	
+
+</div>
+
+<div class="csc-advanced-column column">
+	
+		<div class="csc-advanced-column__image">
+			<img decoding="async" src="https://www.campbellsoup.ca/wp-content/uploads/2025/01/1252-Tomato-Pesto-Soup-with-White-Beans-1024x640.jpg" alt="1252 Tomato Pesto Soup With White Beans 1024x640" />
+		</div>
+		
+	<div class="csc-advanced-column__content">
+		
+			<a class="csc-advanced-column__title-link" href="https://www.cookwithcampbells.ca/soup-plus/tomato-pesto-soup-with-white-beans/">
+				<h2 class="csc-advanced-column__title column-title2">Tomato Pesto Soup with White Beans</h2>
+			</a>
+				</div>
+
+	<div class="csc-advanced-column__body-content">
+		
+			<div class="column-body column-body2">
+				<p></p>
+			</div>
+				</div>
+
+	
+		<div class="csc-advanced-column__button-container">
+			<a href="https://www.cookwithcampbells.ca/soup-plus/tomato-pesto-soup-with-white-beans/" class="csc-advanced-column__button button -primary">
+				<span class="button-text2">
+					View Recipe					<span class="screen-reader-text">
+						about Tomato Pesto Soup with White Beans					</span>
+				</span>
+			</a>
+		</div>
+
+	
+
+</div>
+
+<div class="csc-advanced-column column">
+	
+		<div class="csc-advanced-column__image">
+			<img decoding="async" src="https://www.campbellsoup.ca/wp-content/uploads/2025/01/1260-Creamy-Mushroom-Macaroni-Soup-1024x640.jpg" alt="1260 Creamy Mushroom Macaroni Soup 1024x640" />
+		</div>
+		
+	<div class="csc-advanced-column__content">
+		
+			<a class="csc-advanced-column__title-link" href="https://www.cookwithcampbells.ca/soup-plus/creamy-mushroom-macaroni-soup/">
+				<h2 class="csc-advanced-column__title column-title3">Creamy Mushroom Macaroni Soup</h2>
+			</a>
+				</div>
+
+	<div class="csc-advanced-column__body-content">
+		
+			<div class="column-body column-body3">
+				<p></p>
+			</div>
+				</div>
+
+	
+		<div class="csc-advanced-column__button-container">
+			<a href="https://www.cookwithcampbells.ca/soup-plus/creamy-mushroom-macaroni-soup/" class="csc-advanced-column__button button -primary">
+				<span class="button-text3">
+					View Recipe					<span class="screen-reader-text">
+						about Creamy Mushroom Macaroni Soup					</span>
+				</span>
+			</a>
+		</div>
+
+	
+
+</div>
+</div>
+
+
+
+<div style="height:35px" aria-hidden="true" class="wp-block-spacer"></div>
+
+
+<div class="wp-block-two-column-lead-in">
+	
+			<div class="wp-block-two-column-lead-in__image-column alignright sizethree_quarter" style="background-image: url(https://www.campbellsoup.ca/wp-content/uploads/2018/07/ASpot_Hero-2-1-3-1024x576.jpg);"></div>
+		
+			<div class="wp-block-two-column-lead-in__text-column wp-block-two-column-lead-in__text-column -background-red wp-block-two-column-lead-in__text-column -text-white sizethree_quarter">
+		
+				<div class="two-column-lead-in-column__title-content">
+					<h2 class="content-title">
+						Can&#8217;t find the product you need?
+					</h2>
+				</div>
+			
+				<div class="two-column-lead-in-column__text-content">
+					<div class="content-text">
+						<p><br /></p>
+					</div>
+				</div>
+			
+				<a href="https://campbellsoup.ca/all-products/" class="two-column-lead-in-column__button button -primary">
+					<span class="content-button-text">
+						Find it Here
+					</span>
+					<span class="screen-reader-text">about Can&#039;t find the product you need?</span>
+				</a>
+			</div></div>
+
+
+
+<div style="height:35px" aria-hidden="true" class="wp-block-spacer"></div>
+		</div>
+	</main><script id="frontend-js-before">
+const productTileData = {"products":[{"title":"<em>Campbell\u2019s<\/em><sup>\u00ae<\/sup> Condensed Chicken Soup with Fun Shapes Pasta (284 mL)\n","link":"https:\/\/www.campbellsoup.ca\/product\/campbells-condensed-kids-soup-disney-princess\/","featured_image":"https:\/\/www.campbellsoup.ca\/wp-content\/uploads\/2026\/08\/Condensed-Soup-Disney-Princess.png","product-brand":[{"id":273,"slug":"condensed-soups","name":"Campbell\u2019s\u00ae Condensed Soups"}],"product-dietary-alternative":[],"product-category":[{"id":335,"slug":"condensed-soups","name":"Condensed Soups"}],"product-main-ingredient":[{"id":291,"slug":"chicken","name":"Chicken"}],"description":"<p>Make mealtime magical with a bowl of <em>Campbell\u2019s<\/em><sup>\u00ae<\/sup> Condensed Kids Soup, Chicken Soup with Cool Shapes Pasta. This chicken soup is crafted with savoury chicken broth, tender chicken meat with no antibiotics, and themed pasta shapes. The result is a fun, kid-friendly alternative to traditional chicken noodle soup.<\/p>\n<ul>\n<li>Made with chicken meat raised without the use of antibiotics<\/li>\n<li>Kid appeal with fun unique pasta shapes<\/li>\n<li>35% less sodium than our regular condensed chicken noodle soup<\/li>\n<li>Non-BPA lining<\/li>\n<\/ul>\n"},{"title":"<em>Campbell\u2019s<\/em><sup>\u00ae<\/sup> Condensed Chicken Soup with Fun Shapes Pasta (284 mL)\n","link":"https:\/\/www.campbellsoup.ca\/product\/campbells-condensed-kids-soup-pokemon\/","featured_image":"https:\/\/www.campbellsoup.ca\/wp-content\/uploads\/2026\/08\/Condensed-Soup-Disney-Pokemon.png","product-brand":[{"id":273,"slug":"condensed-soups","name":"Campbell\u2019s\u00ae Condensed Soups"}],"product-dietary-alternative":[],"product-category":[{"id":335,"slug":"condensed-soups","name":"Condensed Soups"}],"product-main-ingredient":[{"id":291,"slug":"chicken","name":"Chicken"}],"description":"<p>Make mealtime magical with a bowl of <em>Campbell\u2019s<\/em><sup><em>\u00ae<\/em><\/sup> Condensed Kids Soup, Chicken Soup with Cool Shapes Pasta. This chicken soup is crafted with savoury chicken broth, tender chicken meat with no antibiotics, and themed pasta shapes. The result is a fun, kid-friendly alternative to traditional chicken noodle soup.<\/p>\n<ul>\n<li>Made with chicken meat raised without the use of antibiotics<\/li>\n<li>Kid appeal with fun unique pasta shapes<\/li>\n<li>35% less sodium than our regular condensed chicken noodle soup<\/li>\n<li>Non-BPA lining<\/li>\n<\/ul>\n"},{"title":"Campbell&#8217;s Condensed Garlic Parmesan with Herbs Soup (284 mL)\n","link":"https:\/\/www.campbellsoup.ca\/product\/campbells-condensed-garlic-parmesan-with-herbs-soup-284-ml\/","featured_image":"https:\/\/www.campbellsoup.ca\/wp-content\/uploads\/2026\/07\/Garlic-Parmesan-with-Herbs-Soup.png","product-brand":[{"id":273,"slug":"condensed-soups","name":"Campbell\u2019s\u00ae Condensed Soups"}],"product-dietary-alternative":[],"product-category":[{"id":335,"slug":"condensed-soups","name":"Condensed Soups"},{"id":239,"slug":"soups-chilis","name":"Soups &amp; Chilis"}],"product-main-ingredient":[],"description":"<p>Add bold, cheesy flavour to your favourite dishes with Campbell&#8217;s Condensed Garlic Parmesan with Herbs. This Italian-inspired soup is crafted with Parmesan cheese, garlic, basil and oregano to provide a deliciously smooth foundation to any recipe.<\/p>\n"},{"title":"Campbell&#8217;s Condensed Grilled Cheese and Tomato Soup (284 mL)\n","link":"https:\/\/www.campbellsoup.ca\/product\/campbells-condensed-grilled-cheese-and-tomato-soup-284-ml\/","featured_image":"https:\/\/www.campbellsoup.ca\/wp-content\/uploads\/2026\/07\/Campbells-Condensed-Grilled-Cheese-and-Tomato-Soup-284-mL.png","product-brand":[{"id":273,"slug":"condensed-soups","name":"Campbell\u2019s\u00ae Condensed Soups"}],"product-dietary-alternative":[],"product-category":[{"id":335,"slug":"condensed-soups","name":"Condensed Soups"},{"id":239,"slug":"soups-chilis","name":"Soups &amp; Chilis"}],"product-main-ingredient":[],"description":"<p>Campbell&#8217;s classic Tomato Soup infused with the toasty, cheesy flavours of a grilled cheese sandwich in the ultimate comfort bowl. This delicious soup is made with 4 tomatoes in every can and real cheese. Whether you prepare with water for a more robust tomato taste, or with milk for a delightfully cheesier flavour, each spoonful will remind you that these flavours are just better together.<\/p>\n"},{"title":"<i>Campbell&#8217;s<\/i><sup>\u00ae<\/sup> Condensed 40% Less Salt Cream Of Mushroom\n","link":"https:\/\/www.campbellsoup.ca\/product\/campbells-condensed-40-less-salt-cream-of-mushroom\/","featured_image":"https:\/\/www.campbellsoup.ca\/wp-content\/uploads\/2012\/07\/2024-Condensed-Less-Salt-Cream-of-Mushroom.png","product-brand":[{"id":273,"slug":"condensed-soups","name":"Campbell\u2019s\u00ae Condensed Soups"}],"product-dietary-alternative":[{"id":317,"slug":"reduced-sodium","name":"Reduced Sodium","icon":"low-sodium"}],"product-category":[{"id":335,"slug":"condensed-soups","name":"Condensed Soups"},{"id":237,"slug":"cooking","name":"Cooking"},{"id":239,"slug":"soups-chilis","name":"Soups &amp; Chilis"},{"id":327,"slug":"soups-for-recipes","name":"Soups for Recipes"}],"product-main-ingredient":[{"id":301,"slug":"mushroom","name":"Mushroom"}],"description":"<p>With 40% less salt than our regular condensed variety and the same great taste you love from our regular Cream of Mushroom soup,\u00a0 it is delicious on its own or perfect for cooking. Enjoy a bowl or use it to add extra flavour in a variety of delicious and easy to make recipes you can find at <a href=\"http:\/\/www.cookwithcampbells.ca\" target=\"_blank\" rel=\"noopener\">CookWithCampbells.ca<\/a><\/p>\n"},{"title":"<i>Campbell&#8217;s<\/i><sup>\u00ae<\/sup> Condensed 50% Less Salt Tomato\n","link":"https:\/\/www.campbellsoup.ca\/product\/campbells-condensed-50-less-salt-tomato\/","featured_image":"https:\/\/www.campbellsoup.ca\/wp-content\/uploads\/2012\/07\/2024-Condensed-Less-Salt-Tomato.png","product-brand":[{"id":273,"slug":"condensed-soups","name":"Campbell\u2019s\u00ae Condensed Soups"}],"product-dietary-alternative":[{"id":319,"slug":"low-fat","name":"Low Fat","icon":"low-fat"},{"id":317,"slug":"reduced-sodium","name":"Reduced Sodium","icon":"low-sodium"}],"product-category":[{"id":335,"slug":"condensed-soups","name":"Condensed Soups"},{"id":237,"slug":"cooking","name":"Cooking"},{"id":239,"slug":"soups-chilis","name":"Soups &amp; Chilis"},{"id":327,"slug":"soups-for-recipes","name":"Soups for Recipes"}],"product-main-ingredient":[{"id":297,"slug":"tomato","name":"Tomato"}],"description":"<p>Every can is packed with the bold tomato flavour you love without any artificial colours or flavours and with 50% less salt than our regular condensed tomato soup. Plus, every 250\u00a0mL bowl provides you with a full serving of vegetables. Our 50% Less Salt Tomato soup also makes the perfect substitution for our regular tomato soup in a wide assortment of family favourite recipes you can find at CookWithcampbells.ca<\/p>\n"},{"title":"<i>Campbell&#8217;s<\/i><sup>\u00ae<\/sup> Condensed Beef Broth\n","link":"https:\/\/www.campbellsoup.ca\/product\/campbells-condensed-beef-broth\/","featured_image":"https:\/\/www.campbellsoup.ca\/wp-content\/uploads\/2012\/07\/2024-Condensed-Beef-Broth.png","product-brand":[{"id":273,"slug":"condensed-soups","name":"Campbell\u2019s\u00ae Condensed Soups"}],"product-dietary-alternative":[],"product-category":[{"id":237,"slug":"cooking","name":"Cooking"},{"id":329,"slug":"stocks-broths","name":"Stocks &amp; Broths"}],"product-main-ingredient":[{"id":289,"slug":"beef","name":"Beef"}],"description":"<p><em>Campbell&#8217;s<\/em><sup>\u00ae<\/sup> Condensed Beef broth is made using only quality ingredients and seasoned to perfection for a rich, authentic flavour. That&#8217;s what makes it a pantry must-have for creating the enjoyable weeknight recipes you can find at CookWithCampbells.ca or as the base of your own homemade soup.<\/p>\n"},{"title":"<i>Campbell&#8217;s<\/i><sup>\u00ae<\/sup> Condensed Beef with Vegetables &amp; Barley\n","link":"https:\/\/www.campbellsoup.ca\/product\/campbells-condensed-beef-with-vegetables-barley\/","featured_image":"https:\/\/www.campbellsoup.ca\/wp-content\/uploads\/2012\/07\/2024-Condensed-Beef-with-Vegetables-Barley.png","product-brand":[{"id":273,"slug":"condensed-soups","name":"Campbell\u2019s\u00ae Condensed Soups"}],"product-dietary-alternative":[{"id":319,"slug":"low-fat","name":"Low Fat","icon":"low-fat"}],"product-category":[{"id":335,"slug":"condensed-soups","name":"Condensed Soups"},{"id":239,"slug":"soups-chilis","name":"Soups &amp; Chilis"}],"product-main-ingredient":[{"id":289,"slug":"beef","name":"Beef"},{"id":295,"slug":"vegetables","name":"Vegetables"}],"description":"<p>Over the years we couldn&#8217;t help but notice there are certain varieties of soups people rely on for warm and satisfying comfort day after day \u2013 soups like Beef with Vegetables and Barley It&#8217;s made without any artificial colours or flavours. Plus it has 80 calories per 250\u00a0mL bowl.<\/p>\n"},{"title":"<em>Campbell&#8217;s<\/em><sup>\u00ae<\/sup> Condensed Butter Chicken\n","link":"https:\/\/www.campbellsoup.ca\/product\/campbells-condensed-butter-chicken\/","featured_image":"https:\/\/www.campbellsoup.ca\/wp-content\/uploads\/2025\/08\/2024-Condensed-Butter-Chicken.png","product-brand":[{"id":273,"slug":"condensed-soups","name":"Campbell\u2019s\u00ae Condensed Soups"}],"product-dietary-alternative":[],"product-category":[{"id":335,"slug":"condensed-soups","name":"Condensed Soups"},{"id":237,"slug":"cooking","name":"Cooking"},{"id":239,"slug":"soups-chilis","name":"Soups &amp; Chilis"},{"id":327,"slug":"soups-for-recipes","name":"Soups for Recipes"}],"product-main-ingredient":[{"id":291,"slug":"chicken","name":"Chicken"}],"description":"<p>The convenience of takeout now available at home. Made with no artificial colours or flavours, there&#8217;s goodness inside every can of <em>Campbell&#8217;s<\/em><sup>\u00ae<\/sup> Condensed Butter Chicken Soup. A perfect cooking ingredient to add rich flavour to your weeknight dishes!<\/p>\n<ul>\n<li>No artificial colours or flavours<\/li>\n<li>Non-BPA lining<\/li>\n<li>Recipes at <a href=\"https:\/\/www.cookwithcampbells.ca\/\" target=\"_blank\" rel=\"noopener\">CookWithCampbells.ca<\/a><\/li>\n<\/ul>\n"},{"title":"<i>Campbell&#8217;s<\/i><sup>\u00ae<\/sup> Condensed Cheddar Cheese\n","link":"https:\/\/www.campbellsoup.ca\/product\/campbells-condensed-cheddar-cheese\/","featured_image":"https:\/\/www.campbellsoup.ca\/wp-content\/uploads\/2012\/07\/2024-Condensed-Cheddar-Cheese.png","product-brand":[{"id":273,"slug":"condensed-soups","name":"Campbell\u2019s\u00ae Condensed Soups"}],"product-dietary-alternative":[],"product-category":[{"id":335,"slug":"condensed-soups","name":"Condensed Soups"},{"id":237,"slug":"cooking","name":"Cooking"},{"id":239,"slug":"soups-chilis","name":"Soups &amp; Chilis"},{"id":327,"slug":"soups-for-recipes","name":"Soups for Recipes"}],"product-main-ingredient":[],"description":"<p><em>Campbell&#8217;s<\/em><sup>\u00ae<\/sup> Cheddar Cheese is an incredibly versatile soup. It&#8217;s easy to prepare and delicious all on its own in a bowl but it&#8217;s also a wonderfully cost effective way to add flavour when used as an ingredient in a variety of simple and satisfying recipes you can find at CookWithcampbells.ca<\/p>\n"},{"title":"<i>Campbell&#8217;s<\/i><sup>\u00ae<\/sup> Condensed Chicken Broth\n","link":"https:\/\/www.campbellsoup.ca\/product\/campbells-condensed-chicken-broth\/","featured_image":"https:\/\/www.campbellsoup.ca\/wp-content\/uploads\/2012\/07\/2024-Condensed-Chicken-Broth.png","product-brand":[{"id":273,"slug":"condensed-soups","name":"Campbell\u2019s\u00ae Condensed Soups"}],"product-dietary-alternative":[{"id":319,"slug":"low-fat","name":"Low Fat","icon":"low-fat"}],"product-category":[{"id":237,"slug":"cooking","name":"Cooking"},{"id":329,"slug":"stocks-broths","name":"Stocks &amp; Broths"}],"product-main-ingredient":[{"id":291,"slug":"chicken","name":"Chicken"}],"description":"<p><em>Campbell&#8217;s<\/em><sup>\u00ae<\/sup> Condensed Chicken broth is made using only quality ingredients. That&#8217;s what makes it a pantry favourite for incredibly enjoyable weeknight recipes you can find at CookWithCampbells.ca or as the base of your own homemade soup.<\/p>\n"},{"title":"<i>Campbell&#8217;s<\/i><sup>\u00ae<\/sup> Condensed Chicken Gumbo\n","link":"https:\/\/www.campbellsoup.ca\/product\/campbells-condensed-chicken-gumbo\/","featured_image":"https:\/\/www.campbellsoup.ca\/wp-content\/uploads\/2012\/07\/2024-Condensed-Chicken-Gumbo.png","product-brand":[{"id":273,"slug":"condensed-soups","name":"Campbell\u2019s\u00ae Condensed Soups"}],"product-dietary-alternative":[{"id":319,"slug":"low-fat","name":"Low Fat","icon":"low-fat"}],"product-category":[{"id":335,"slug":"condensed-soups","name":"Condensed Soups"},{"id":239,"slug":"soups-chilis","name":"Soups &amp; Chilis"}],"product-main-ingredient":[{"id":291,"slug":"chicken","name":"Chicken"}],"description":"<p>A flavourful low-fat and comforting soup, <em>Campbell&#8217;s<\/em><sup>\u00ae<\/sup> Chicken Gumbo soup has 50 calories per 250\u00a0mL bowl and contains pieces of lean chicken and no artificial colours or flavours. Plus, it now has 25% less sodium than our original recipe.<\/p>\n"},{"title":"<i>Campbell&#8217;s<\/i><sup>\u00ae<\/sup> Condensed Chicken Noodle\n","link":"https:\/\/www.campbellsoup.ca\/product\/campbells-condensed-chicken-noodle\/","featured_image":"https:\/\/www.campbellsoup.ca\/wp-content\/uploads\/2012\/07\/2024-Condensed-Chicken-Noodle.png","product-brand":[{"id":273,"slug":"condensed-soups","name":"Campbell\u2019s\u00ae Condensed Soups"}],"product-dietary-alternative":[],"product-category":[{"id":335,"slug":"condensed-soups","name":"Condensed Soups"},{"id":239,"slug":"soups-chilis","name":"Soups &amp; Chilis"}],"product-main-ingredient":[{"id":291,"slug":"chicken","name":"Chicken"}],"description":"<p><em>Campbell&#8217;s<\/em><sup>\u00ae<\/sup> Chicken Noodle soup has always been a Canadian classic. This soup starts with fresh noodles in every can. Prepared with fresh noodles and tender pieces of lean chicken simmered in a savoury chicken broth for the comforting soup you love. Plus, it contains no artificial colours or flavours and has 70 calories per 250\u00a0mL bowl.<\/p>\n"},{"title":"<i>Campbell&#8217;s<\/i><sup>\u00ae<\/sup> Condensed Chicken with Rice\n","link":"https:\/\/www.campbellsoup.ca\/product\/campbells-condensed-chicken-with-rice\/","featured_image":"https:\/\/www.campbellsoup.ca\/wp-content\/uploads\/2012\/07\/2024-Condensed-GF-Chicken-with-Rice.png","product-brand":[{"id":273,"slug":"condensed-soups","name":"Campbell\u2019s\u00ae Condensed Soups"}],"product-dietary-alternative":[{"id":315,"slug":"gluten-free","name":"Gluten-Free","icon":"gluten-free"},{"id":319,"slug":"low-fat","name":"Low Fat","icon":"low-fat"}],"product-category":[{"id":335,"slug":"condensed-soups","name":"Condensed Soups"},{"id":239,"slug":"soups-chilis","name":"Soups &amp; Chilis"}],"product-main-ingredient":[{"id":291,"slug":"chicken","name":"Chicken"}],"description":"<p><em>Campbell&#8217;s<\/em><sup>\u00ae<\/sup> Chicken with Rice soup is comforting and delicious any day of the week. Made with tender pieces of lean chicken, this soup contains no artificial colours or flavours and contains 80 calories per 250\u00a0mL bowl.<\/p>\n"},{"title":"<em>Campbell\u2019s<\/em><sup>\u00ae<\/sup> Condensed Spicy Tomato\n","link":"https:\/\/www.campbellsoup.ca\/product\/campbells-condensed-condensed-spicy-tomato\/","featured_image":"https:\/\/www.campbellsoup.ca\/wp-content\/uploads\/2025\/08\/2025-Condensed-Spicy-Tomato.png","product-brand":[{"id":273,"slug":"condensed-soups","name":"Campbell\u2019s\u00ae Condensed Soups"}],"product-dietary-alternative":[],"product-category":[{"id":335,"slug":"condensed-soups","name":"Condensed Soups"},{"id":237,"slug":"cooking","name":"Cooking"},{"id":239,"slug":"soups-chilis","name":"Soups &amp; Chilis"},{"id":327,"slug":"soups-for-recipes","name":"Soups for Recipes"}],"product-main-ingredient":[{"id":297,"slug":"tomato","name":"Tomato"}],"description":"<p><em>Campbell&#8217;s<\/em><sup>\u00ae<\/sup> Condensed Spicy Tomato Soup is a modern twist on a classic favourite. Made with 4 tomatoes and no artificial flavours, there\u2019s goodness inside every can of <em>Campbell&#8217;s<\/em><sup>\u00ae<\/sup> Condensed Spicy Tomato Soup. It\u2019s the perfect ingredient for a wide assortment of recipes and exceptional all on its own.<\/p>\n<ul>\n<li>4 tomatoes in every can<\/li>\n<li>2 full servings of vegetables in every 250 mL bowl<\/li>\n<li>No artificial colours or flavours<\/li>\n<li>Non-BPA lining<\/li>\n<\/ul>\n"},{"title":"<i>Campbell&#8217;s<\/i><sup>\u00ae<\/sup> Condensed Consomm\u00e9\n","link":"https:\/\/www.campbellsoup.ca\/product\/campbells-condensed-consomm\/","featured_image":"https:\/\/www.campbellsoup.ca\/wp-content\/uploads\/2012\/07\/2024-Condensed-Consomme.png","product-brand":[{"id":273,"slug":"condensed-soups","name":"Campbell\u2019s\u00ae Condensed Soups"}],"product-dietary-alternative":[{"id":319,"slug":"low-fat","name":"Low Fat","icon":"low-fat"}],"product-category":[{"id":237,"slug":"cooking","name":"Cooking"},{"id":329,"slug":"stocks-broths","name":"Stocks &amp; Broths"}],"product-main-ingredient":[{"id":289,"slug":"beef","name":"Beef"}],"description":"<p><em>Campbell&#8217;s<\/em><sup>\u00ae<\/sup> Condensed consomm\u00e9 is made using only quality ingredients and is perfect as a base for your own soups or as an ingredient for enjoyable weeknight recipes you can find at CookWithCampbells.ca.<\/p>\n"},{"title":"<i>Campbell\u2019s<\/i><sup>\u00ae<\/sup> Condensed Cream of Bacon Soup\n","link":"https:\/\/www.campbellsoup.ca\/product\/campbells-condensed-cream-of-bacon-soup\/","featured_image":"https:\/\/www.campbellsoup.ca\/wp-content\/uploads\/2016\/07\/2024-Condensed-Cream-of-Bacon.png","product-brand":[{"id":273,"slug":"condensed-soups","name":"Campbell\u2019s\u00ae Condensed Soups"}],"product-dietary-alternative":[],"product-category":[{"id":335,"slug":"condensed-soups","name":"Condensed Soups"},{"id":237,"slug":"cooking","name":"Cooking"},{"id":239,"slug":"soups-chilis","name":"Soups &amp; Chilis"},{"id":327,"slug":"soups-for-recipes","name":"Soups for Recipes"}],"product-main-ingredient":[{"id":449,"slug":"bacon","name":"Bacon"},{"id":510,"slug":"creamy","name":"Creamy"}],"description":"<p><em>Campbell\u2019s\u00ae\u00a0<\/em> Condensed Cream of Bacon soup is an incredibly versatile soup. It&#8217;s delicious when eaten on its own and also a great addition to help you make delicious weeknight recipes! Cream of Bacon Soup is made with real ingredients like real cream and real bacon, and with no artificial colours or flavours. Find out how to make the perfect dish at <a href=\"https:\/\/www.cookwithcampbells.ca\/\">CookWithCampbells.ca<\/a><\/p>\n"},{"title":"<i>Campbell&#8217;s<\/i><sup>\u00ae<\/sup> Condensed Cream of Broccoli &amp; Cheese\n","link":"https:\/\/www.campbellsoup.ca\/product\/campbells-condensed-cream-of-broccoli-cheese\/","featured_image":"https:\/\/www.campbellsoup.ca\/wp-content\/uploads\/2012\/07\/2024-Condensed-Cream-of-Broccoli-Cheese.png","product-brand":[{"id":273,"slug":"condensed-soups","name":"Campbell\u2019s\u00ae Condensed Soups"}],"product-dietary-alternative":[{"id":311,"slug":"no-sugar-added","name":"No Sugar Added","icon":"no-sugar-added"}],"product-category":[{"id":335,"slug":"condensed-soups","name":"Condensed Soups"},{"id":237,"slug":"cooking","name":"Cooking"},{"id":239,"slug":"soups-chilis","name":"Soups &amp; Chilis"},{"id":327,"slug":"soups-for-recipes","name":"Soups for Recipes"}],"product-main-ingredient":[{"id":510,"slug":"creamy","name":"Creamy"},{"id":295,"slug":"vegetables","name":"Vegetables"}],"description":"<p><em>Campbell&#8217;s<\/em><sup>\u00ae<\/sup> Cream of Broccoli &amp; Cheese is an incredibly versatile soup. It&#8217;s easy to prepare and delicious all on its own in a bowl but it&#8217;s also a wonderfully cost effective way to add flavour when used as an ingredient in a variety of simple and satisfying recipes you can find at CookWithCampbells.ca<\/p>\n"},{"title":"<i>Campbell&#8217;s<\/i><sup>\u00ae<\/sup> Condensed Cream of Celery\n","link":"https:\/\/www.campbellsoup.ca\/product\/campbells-condensed-cream-of-celery\/","featured_image":"https:\/\/www.campbellsoup.ca\/wp-content\/uploads\/2012\/07\/2024-Condensed-Cream-of-Celery.png","product-brand":[{"id":273,"slug":"condensed-soups","name":"Campbell\u2019s\u00ae Condensed Soups"}],"product-dietary-alternative":[],"product-category":[{"id":335,"slug":"condensed-soups","name":"Condensed Soups"},{"id":237,"slug":"cooking","name":"Cooking"},{"id":239,"slug":"soups-chilis","name":"Soups &amp; Chilis"},{"id":327,"slug":"soups-for-recipes","name":"Soups for Recipes"}],"product-main-ingredient":[{"id":510,"slug":"creamy","name":"Creamy"}],"description":"<p><em>Campbell&#8217;s<\/em><sup>\u00ae<\/sup> Cream of Celery is an incredibly versatile soup. It&#8217;s easy to prepare and delicious all on its own in a bowl but it&#8217;s also a wonderfully cost effective way to add flavour when used as an ingredient in a variety of simple and satisfying recipes you can find at CookWithCampbells.ca<\/p>\n"},{"title":"<i>Campbell&#8217;s<\/i><sup>\u00ae<\/sup> Condensed Cream of Chicken\n","link":"https:\/\/www.campbellsoup.ca\/product\/campbells-condensed-cream-of-chicken\/","featured_image":"https:\/\/www.campbellsoup.ca\/wp-content\/uploads\/2012\/07\/2024-Condensed-Cream-of-Chicken.png","product-brand":[{"id":273,"slug":"condensed-soups","name":"Campbell\u2019s\u00ae Condensed Soups"}],"product-dietary-alternative":[{"id":311,"slug":"no-sugar-added","name":"No Sugar Added","icon":"no-sugar-added"}],"product-category":[{"id":335,"slug":"condensed-soups","name":"Condensed Soups"},{"id":237,"slug":"cooking","name":"Cooking"},{"id":239,"slug":"soups-chilis","name":"Soups &amp; Chilis"},{"id":327,"slug":"soups-for-recipes","name":"Soups for Recipes"}],"product-main-ingredient":[{"id":291,"slug":"chicken","name":"Chicken"},{"id":510,"slug":"creamy","name":"Creamy"}],"description":"<p><em>Campbell&#8217;s<\/em><sup>\u00ae<\/sup> Cream of Chicken is an incredibly versatile soup. It&#8217;s easy to prepare and delicious all on its own in a bowl but it&#8217;s also a wonderfully cost effective way to add flavour when used as an ingredient in a variety of simple and satisfying recipes you can find at CookWithCampbells.ca<\/p>\n"},{"title":"<i>Campbell&#8217;s<\/i><sup>\u00ae<\/sup> Condensed Cream of Mushroom\n","link":"https:\/\/www.campbellsoup.ca\/product\/campbells-condensed-cream-of-mushroom\/","featured_image":"https:\/\/www.campbellsoup.ca\/wp-content\/uploads\/2012\/07\/2024-Condensed-Cream-of-Mushroom.png","product-brand":[{"id":273,"slug":"condensed-soups","name":"Campbell\u2019s\u00ae Condensed Soups"}],"product-dietary-alternative":[{"id":311,"slug":"no-sugar-added","name":"No Sugar Added","icon":"no-sugar-added"},{"id":305,"slug":"vegetarian","name":"Vegetarian","icon":"vegetarian"}],"product-category":[{"id":335,"slug":"condensed-soups","name":"Condensed Soups"},{"id":237,"slug":"cooking","name":"Cooking"},{"id":239,"slug":"soups-chilis","name":"Soups &amp; Chilis"},{"id":327,"slug":"soups-for-recipes","name":"Soups for Recipes"}],"product-main-ingredient":[{"id":301,"slug":"mushroom","name":"Mushroom"}],"description":"<p>Savour a bowl of rich, creamy comfort, and keep plenty on hand for an easy, satisfying weeknight meal recipe. When it comes to recipes, <em>Campbell\u2019s<\/em><sup>\u00ae<\/sup> classic Cream of Mushroom soup is a versatile favourite in kitchens across Canada.<\/p>\n"},{"title":"<i>Campbell&#8217;s<\/i><sup>\u00ae<\/sup> Condensed Cream of Mushroom &amp; Garlic\n","link":"https:\/\/www.campbellsoup.ca\/product\/campbells-condensed-cream-of-mushroom-garlic\/","featured_image":"https:\/\/www.campbellsoup.ca\/wp-content\/uploads\/2012\/07\/2024-Condensed-Cream-of-Mushroom-and-Garlic.png","product-brand":[{"id":273,"slug":"condensed-soups","name":"Campbell\u2019s\u00ae Condensed Soups"}],"product-dietary-alternative":[{"id":319,"slug":"low-fat","name":"Low Fat","icon":"low-fat"}],"product-category":[{"id":335,"slug":"condensed-soups","name":"Condensed Soups"},{"id":237,"slug":"cooking","name":"Cooking"},{"id":239,"slug":"soups-chilis","name":"Soups &amp; Chilis"},{"id":327,"slug":"soups-for-recipes","name":"Soups for Recipes"}],"product-main-ingredient":[{"id":510,"slug":"creamy","name":"Creamy"},{"id":301,"slug":"mushroom","name":"Mushroom"}],"description":"<p><em>Campbell&#8217;s<\/em><sup>\u00ae<\/sup> Cream of Mushroom &amp; Garlic is an incredibly versatile soup. It&#8217;s easy to prepare and delicious all on its own in a bowl but it&#8217;s also a wonderfully cost effective way to add flavour when used as an ingredient in a variety of simple and satisfying recipes you can find at CookWithcampbells.ca<\/p>\n"},{"title":"<i>Campbell&#8217;s<\/i><sup>\u00ae<\/sup> Condensed Homestyle Chicken Noodle\n","link":"https:\/\/www.campbellsoup.ca\/product\/campbells-condensed-homestyle-chicken-noodle\/","featured_image":"https:\/\/www.campbellsoup.ca\/wp-content\/uploads\/2012\/07\/2024-Condensed-Homestyle-Chicken-Noodle.png","product-brand":[{"id":273,"slug":"condensed-soups","name":"Campbell\u2019s\u00ae Condensed Soups"}],"product-dietary-alternative":[{"id":319,"slug":"low-fat","name":"Low Fat","icon":"low-fat"}],"product-category":[{"id":335,"slug":"condensed-soups","name":"Condensed Soups"},{"id":239,"slug":"soups-chilis","name":"Soups &amp; Chilis"}],"product-main-ingredient":[{"id":291,"slug":"chicken","name":"Chicken"}],"description":"<p><em>Campbell&#8217;s<\/em><sup>\u00ae<\/sup> Homestyle Chicken Noodle soup is made the way you would make it yourself, using only tender pieces of lean chicken, sliced carrots and no artificial colours or flavours. Plus, it contains 80 calories per 250\u00a0mL bowl.<\/p>\n"},{"title":"<i>Campbell&#8217;s<\/i><sup>\u00ae<\/sup> Condensed Homestyle Tomato\n","link":"https:\/\/www.campbellsoup.ca\/product\/campbells-condensed-homestyle-tomato\/","featured_image":"https:\/\/www.campbellsoup.ca\/wp-content\/uploads\/2012\/07\/2024-Condensed-Homestyle-Tomato.png","product-brand":[{"id":273,"slug":"condensed-soups","name":"Campbell\u2019s\u00ae Condensed Soups"}],"product-dietary-alternative":[{"id":319,"slug":"low-fat","name":"Low Fat","icon":"low-fat"}],"product-category":[{"id":335,"slug":"condensed-soups","name":"Condensed Soups"},{"id":239,"slug":"soups-chilis","name":"Soups &amp; Chilis"}],"product-main-ingredient":[{"id":297,"slug":"tomato","name":"Tomato"}],"description":"<p><em>Campbell&#8217;s<\/em><sup>\u00ae<\/sup> Homestyle Tomato soup is packed with over 4 whole tomatoes in every can to create the incredibly bold tomato flavour you love without any artificial colours or flavours. Plus, every 250\u00a0mL bowl offers 1 full serving of vegetables.<\/p>\n"},{"title":"<i>Campbell&#8217;s<\/i><sup>\u00ae<\/sup> Condensed Homestyle Vegetable\n","link":"https:\/\/www.campbellsoup.ca\/product\/campbells-condensed-homestyle-vegetable\/","featured_image":"https:\/\/www.campbellsoup.ca\/wp-content\/uploads\/2012\/07\/2024-Condensed-Homestyle-Vegetable.png","product-brand":[{"id":273,"slug":"condensed-soups","name":"Campbell\u2019s\u00ae Condensed Soups"}],"product-dietary-alternative":[{"id":319,"slug":"low-fat","name":"Low Fat","icon":"low-fat"}],"product-category":[{"id":335,"slug":"condensed-soups","name":"Condensed Soups"},{"id":239,"slug":"soups-chilis","name":"Soups &amp; Chilis"}],"product-main-ingredient":[{"id":295,"slug":"vegetables","name":"Vegetables"}],"description":"<p><em>Campbell&#8217;s<\/em><sup>\u00ae<\/sup> Homestyle Vegetable soup is prepared with fresh carrots, celery and potatoes and makes a satisfying and delicious lunchtime pairing with a sandwich or salad. It also provides 1 full serving of vegetables per 250\u00a0mL bowl without any artificial colours or flavours.<\/p>\n"},{"title":"<i>Campbell&#8217;s<\/i><sup>\u00ae<\/sup> Condensed Light Tomato\n","link":"https:\/\/www.campbellsoup.ca\/product\/campbells-condensed-light-tomato\/","featured_image":"https:\/\/www.campbellsoup.ca\/wp-content\/uploads\/2012\/07\/2024-Condensed-Light-Tomato.png","product-brand":[{"id":273,"slug":"condensed-soups","name":"Campbell\u2019s\u00ae Condensed Soups"}],"product-dietary-alternative":[{"id":319,"slug":"low-fat","name":"Low Fat","icon":"low-fat"}],"product-category":[{"id":335,"slug":"condensed-soups","name":"Condensed Soups"},{"id":237,"slug":"cooking","name":"Cooking"},{"id":239,"slug":"soups-chilis","name":"Soups &amp; Chilis"},{"id":327,"slug":"soups-for-recipes","name":"Soups for Recipes"}],"product-main-ingredient":[{"id":297,"slug":"tomato","name":"Tomato"}],"description":"<p><em>Campbell&#8217;s<\/em><sup>\u00ae<\/sup> Light soups were created with one thing in mind \u2013 great taste. Sure, they&#8217;re lighter in calories and are a great way to help manage weight, but they&#8217;re also full of flavour. Our Light Tomato soup has the rich, bold taste of tomatoes you&#8217;d expect from <em>Campbell&#8217;s<\/em><sup>\u00ae<\/sup> but with 25% fewer calories (80 calories per 250\u00a0mL bowl) than our regular condensed variety.<\/p>\n"},{"title":"<i>Campbell&#8217;s<\/i><sup>\u00ae<\/sup> Condensed Low Fat Cream Of Broccoli\n","link":"https:\/\/www.campbellsoup.ca\/product\/campbells-condensed-low-fat-cream-of-broccoli\/","featured_image":"https:\/\/www.campbellsoup.ca\/wp-content\/uploads\/2012\/07\/2024-Condensed-Low-Fat-Cream-of-Broccoli.png","product-brand":[{"id":273,"slug":"condensed-soups","name":"Campbell\u2019s\u00ae Condensed Soups"}],"product-dietary-alternative":[{"id":319,"slug":"low-fat","name":"Low Fat","icon":"low-fat"}],"product-category":[{"id":335,"slug":"condensed-soups","name":"Condensed Soups"},{"id":237,"slug":"cooking","name":"Cooking"},{"id":239,"slug":"soups-chilis","name":"Soups &amp; Chilis"},{"id":327,"slug":"soups-for-recipes","name":"Soups for Recipes"}],"product-main-ingredient":[{"id":510,"slug":"creamy","name":"Creamy"}],"description":"<p>With the great taste you expect from our regular cream soups, our low fat Cream of Broccoli (2\u00a0g per 250\u00a0mL bowl) is definitely not short on taste. That&#8217;s why you can enjoy a bowl any time of day or night or use it to add extra flavour in a variety of delicious and easy to make recipes you can find at CookWithcampbells.ca<\/p>\n"},{"title":"<i>Campbell&#8217;s<\/i><sup>\u00ae<\/sup> Condensed Low Fat Cream of Celery\n","link":"https:\/\/www.campbellsoup.ca\/product\/campbells-condensed-low-fat-cream-of-celery\/","featured_image":"https:\/\/www.campbellsoup.ca\/wp-content\/uploads\/2012\/07\/2024-Condensed-Low-Fat-Cream-of-Celery.png","product-brand":[{"id":273,"slug":"condensed-soups","name":"Campbell\u2019s\u00ae Condensed Soups"}],"product-dietary-alternative":[{"id":319,"slug":"low-fat","name":"Low Fat","icon":"low-fat"}],"product-category":[{"id":335,"slug":"condensed-soups","name":"Condensed Soups"},{"id":237,"slug":"cooking","name":"Cooking"},{"id":239,"slug":"soups-chilis","name":"Soups &amp; Chilis"},{"id":327,"slug":"soups-for-recipes","name":"Soups for Recipes"}],"product-main-ingredient":[{"id":510,"slug":"creamy","name":"Creamy"}],"description":"<p>With the great taste you expect from our regular cream soups, our low fat Cream of Celery (1.5\u00a0g per 250\u00a0mL bowl) is definitely not short on taste. That&#8217;s why you can enjoy a bowl any time of day or night or use it to add extra flavour in a variety of delicious and easy to make recipes you can find at CookWithcampbells.ca<\/p>\n"},{"title":"<i>Campbell&#8217;s<\/i><sup>\u00ae<\/sup> Condensed Low Fat Cream of Chicken\n","link":"https:\/\/www.campbellsoup.ca\/product\/campbells-condensed-low-fat-cream-of-chicken\/","featured_image":"https:\/\/www.campbellsoup.ca\/wp-content\/uploads\/2012\/07\/2024-Condensed-Low-Fat-Cream-of-Chicken.png","product-brand":[{"id":273,"slug":"condensed-soups","name":"Campbell\u2019s\u00ae Condensed Soups"}],"product-dietary-alternative":[{"id":319,"slug":"low-fat","name":"Low Fat","icon":"low-fat"}],"product-category":[{"id":335,"slug":"condensed-soups","name":"Condensed Soups"},{"id":237,"slug":"cooking","name":"Cooking"},{"id":239,"slug":"soups-chilis","name":"Soups &amp; Chilis"},{"id":327,"slug":"soups-for-recipes","name":"Soups for Recipes"}],"product-main-ingredient":[{"id":291,"slug":"chicken","name":"Chicken"},{"id":510,"slug":"creamy","name":"Creamy"}],"description":"<p>With the great taste you expect from our regular cream soups, our low fat Cream of Chicken (2\u00a0g per 250\u00a0mL bowl) is definitely not short on taste. That&#8217;s why you can enjoy a bowl any time of day or night or use it to add extra flavour in a variety of delicious and easy to make recipes you can find at CookWithcampbells.ca<\/p>\n"},{"title":"<i>Campbell&#8217;s<\/i><sup>\u00ae<\/sup> Condensed Low Fat Cream of Mushroom\n","link":"https:\/\/www.campbellsoup.ca\/product\/campbells-condensed-low-fat-cream-of-mushroom\/","featured_image":"https:\/\/www.campbellsoup.ca\/wp-content\/uploads\/2012\/07\/2024-Condensed-Low-Fat-Cream-of-Mushroom.png","product-brand":[{"id":273,"slug":"condensed-soups","name":"Campbell\u2019s\u00ae Condensed Soups"}],"product-dietary-alternative":[{"id":319,"slug":"low-fat","name":"Low Fat","icon":"low-fat"}],"product-category":[{"id":335,"slug":"condensed-soups","name":"Condensed Soups"},{"id":237,"slug":"cooking","name":"Cooking"},{"id":239,"slug":"soups-chilis","name":"Soups &amp; Chilis"},{"id":327,"slug":"soups-for-recipes","name":"Soups for Recipes"}],"product-main-ingredient":[{"id":510,"slug":"creamy","name":"Creamy"},{"id":301,"slug":"mushroom","name":"Mushroom"}],"description":"<p>With the great taste you expect from our our regular cream soups, our low fat Cream of Mushroom (2 g per 250 mL bowl) is definitely not short on taste. That&#8217;s why you can enjoy a bowl any time of day or night or use it to add extra flavour in a variety of delicious and easy to make recipes you can find at CookWithcampbells.ca<\/p>\n"},{"title":"<i>Campbell\u2019s\u00ae<\/i> Condensed No Salt Added Cream of Chicken Soup\n","link":"https:\/\/www.campbellsoup.ca\/product\/campbells-condensed-no-salt-added-cream-of-chicken-soup\/","featured_image":"https:\/\/www.campbellsoup.ca\/wp-content\/uploads\/2016\/07\/2024-Condensed-No-Salt-Cream-of-Chicken.png","product-brand":[{"id":273,"slug":"condensed-soups","name":"Campbell\u2019s\u00ae Condensed Soups"}],"product-dietary-alternative":[{"id":317,"slug":"reduced-sodium","name":"Reduced Sodium","icon":"low-sodium"}],"product-category":[{"id":335,"slug":"condensed-soups","name":"Condensed Soups"},{"id":237,"slug":"cooking","name":"Cooking"},{"id":239,"slug":"soups-chilis","name":"Soups &amp; Chilis"},{"id":327,"slug":"soups-for-recipes","name":"Soups for Recipes"}],"product-main-ingredient":[{"id":291,"slug":"chicken","name":"Chicken"},{"id":510,"slug":"creamy","name":"Creamy"}],"description":"<p><em>Campbell\u2019s<\/em><sup>\u00ae<\/sup> Condensed No Salt Added Cream of Chicken Soup is a great ingredient to help you make delicious weeknight recipes! This version of a pantry staple contains no added salt, allowing you to make choices for your family. Made with real ingredients like real lean chicken and real cream, and with no artificial colours or flavours. Find out how to make the perfect dish at <a href=\"http:\/\/www.CookWithCampbells.ca\">CookWithCampbells.ca<\/a><\/p>\n"},{"title":"<i>Campbell\u2019s\u00ae<\/i> Condensed No Salt Added Cream of Mushroom Soup\n","link":"https:\/\/www.campbellsoup.ca\/product\/campbells-condensed-no-salt-added-cream-of-mushroom-soup\/","featured_image":"https:\/\/www.campbellsoup.ca\/wp-content\/uploads\/2016\/07\/2024-Condensed-No-Salt-Cream-of-Mushroom.png","product-brand":[{"id":273,"slug":"condensed-soups","name":"Campbell\u2019s\u00ae Condensed Soups"}],"product-dietary-alternative":[{"id":317,"slug":"reduced-sodium","name":"Reduced Sodium","icon":"low-sodium"}],"product-category":[{"id":335,"slug":"condensed-soups","name":"Condensed Soups"},{"id":237,"slug":"cooking","name":"Cooking"},{"id":239,"slug":"soups-chilis","name":"Soups &amp; Chilis"},{"id":327,"slug":"soups-for-recipes","name":"Soups for Recipes"}],"product-main-ingredient":[{"id":510,"slug":"creamy","name":"Creamy"},{"id":301,"slug":"mushroom","name":"Mushroom"}],"description":"<p><em>Campbell\u2019s\u00ae<\/em> Condensed No Salt Added Cream of Mushroom soup is a great addition to help you make delicious weeknight recipes! This version of a pantry staple contains no added salt, allowing you to make choices for your family. Made with real ingredients like real mushrooms and real cream, and with no artificial colours or flavours. Find out how to make the perfect dish at <a href=\"http:\/\/www.CookWithCampbells.ca\">CookWithCampbells.ca<\/a><\/p>\n"},{"title":"<i>Campbell&#8217;s<\/i><sup>\u00ae<\/sup> Condensed Onion\n","link":"https:\/\/www.campbellsoup.ca\/product\/campbells-condensed-onion\/","featured_image":"https:\/\/www.campbellsoup.ca\/wp-content\/uploads\/2012\/07\/2024-Condensed-Onion.png","product-brand":[{"id":273,"slug":"condensed-soups","name":"Campbell\u2019s\u00ae Condensed Soups"}],"product-dietary-alternative":[],"product-category":[{"id":335,"slug":"condensed-soups","name":"Condensed Soups"},{"id":239,"slug":"soups-chilis","name":"Soups &amp; Chilis"}],"product-main-ingredient":[{"id":295,"slug":"vegetables","name":"Vegetables"}],"description":"<p><em>Campbell&#8217;s<\/em><sup>\u00ae<\/sup> Onion soup is low fat and uses fresh onions simmered in beef broth with no artificial colours or flavours. Plus it has 25% less sodium than before.<\/p>\n"},{"title":"<em>Campbell\u2019s<\/em><sup>\u00ae<\/sup> Condensed Spicy Chicken Noodle\n","link":"https:\/\/www.campbellsoup.ca\/product\/campbells-condensed-spicy-chicken-noodle\/","featured_image":"https:\/\/www.campbellsoup.ca\/wp-content\/uploads\/2025\/08\/2025-Condensed-Spicy-Chicken-Noodle.png","product-brand":[{"id":273,"slug":"condensed-soups","name":"Campbell\u2019s\u00ae Condensed Soups"}],"product-dietary-alternative":[],"product-category":[{"id":335,"slug":"condensed-soups","name":"Condensed Soups"},{"id":237,"slug":"cooking","name":"Cooking"},{"id":239,"slug":"soups-chilis","name":"Soups &amp; Chilis"},{"id":327,"slug":"soups-for-recipes","name":"Soups for Recipes"}],"product-main-ingredient":[{"id":291,"slug":"chicken","name":"Chicken"},{"id":293,"slug":"noodles","name":"Noodles"}],"description":"<p><em>Campbell&#8217;s<\/em><sup>\u00ae<\/sup> Condensed Spicy Chicken Noodle Soup is a modern twist on a classic favourite. Join Campbell\u2019s in the kitchen by customizing our soup with fresh herbs or croutons, or pair it with crackers, salad, or a sandwich. Made with high-quality ingredients and a medium level of spice, this canned soup makes for the perfect addition to your weeknight meals. This trusted staple is the start to a great meal. M\u2019m! M\u2019m! Good!<sup>\u00ae<\/sup><\/p>\n<ul>\n<li>CUSTOMIZABLE SOUP: Just add water to this easily customizable chicken noodle soup to savour delicious flavour<\/li>\n<li>HIGH-QUALITY INGREDIENTS: This chicken noodle soup is the start of a great meal, crafted with seasoned chicken broth, noodles, and seasoned chicken<\/li>\n<li>WARMS YOU INSIDE &amp; OUT: Warm up from playing outside when you pull out a can of Campbell\u2019s Chicken Noodle Soup from the pantry. This family-favourite brings spoonfuls of joy to wintertime<\/li>\n<\/ul>\n"},{"title":"<i>Campbell&#8217;s<\/i><sup>\u00ae<\/sup> Condensed Tomato\n","link":"https:\/\/www.campbellsoup.ca\/product\/campbells-condensed-tomato\/","featured_image":"https:\/\/www.campbellsoup.ca\/wp-content\/uploads\/2012\/07\/2024-Condensed-Tomato.png","product-brand":[{"id":273,"slug":"condensed-soups","name":"Campbell\u2019s\u00ae Condensed Soups"}],"product-dietary-alternative":[{"id":319,"slug":"low-fat","name":"Low Fat","icon":"low-fat"}],"product-category":[{"id":335,"slug":"condensed-soups","name":"Condensed Soups"},{"id":237,"slug":"cooking","name":"Cooking"},{"id":239,"slug":"soups-chilis","name":"Soups &amp; Chilis"},{"id":327,"slug":"soups-for-recipes","name":"Soups for Recipes"}],"product-main-ingredient":[{"id":297,"slug":"tomato","name":"Tomato"}],"description":"<p>There&#8217;s no <em>Campbell&#8217;s<\/em><sup>\u00ae<\/sup> soup more iconic than the classic tomato. Every 250\u00a0mL bowl offers 2 full servings of vegetables which shouldn&#8217;t come as a surprise since every can is packed with 4 tomatoes for the bold tomato flavour you love without any artificial colours or flavours. It&#8217;s the perfect ingredient for a wide assortment of family favourite recipes and exceptional all on its own.<\/p>\n"},{"title":"<i>Campbell&#8217;s<\/i><sup>\u00ae<\/sup> Condensed Tomato Rice\n","link":"https:\/\/www.campbellsoup.ca\/product\/campbells-condensed-tomato-rice\/","featured_image":"https:\/\/www.campbellsoup.ca\/wp-content\/uploads\/2012\/07\/2024-Condensed-Tomato-Rice.png","product-brand":[{"id":273,"slug":"condensed-soups","name":"Campbell\u2019s\u00ae Condensed Soups"}],"product-dietary-alternative":[{"id":319,"slug":"low-fat","name":"Low Fat","icon":"low-fat"},{"id":305,"slug":"vegetarian","name":"Vegetarian","icon":"vegetarian"}],"product-category":[{"id":335,"slug":"condensed-soups","name":"Condensed Soups"},{"id":239,"slug":"soups-chilis","name":"Soups &amp; Chilis"}],"product-main-ingredient":[{"id":297,"slug":"tomato","name":"Tomato"}],"description":"<p>Every can of <em>Campbell&#8217;s<sup>\u00ae<\/sup><\/em> Tomato Rice soup uses long grain rice and is packed with tomatoes for the bold tomato flavour you love without any artificial colours or flavours. Plus, every 250\u00a0mL bowl offers 1 full serving of vegetables.<\/p>\n"},{"title":"<i>Campbell&#8217;s<\/i><sup>\u00ae<\/sup> Condensed Tomato with Basil and Oregano\n","link":"https:\/\/www.campbellsoup.ca\/product\/campbells-condensed-tomato-with-basil-and-oregano\/","featured_image":"https:\/\/www.campbellsoup.ca\/wp-content\/uploads\/2012\/07\/2024-Condensed-GF-Tomato-Basil-Oregano.png","product-brand":[{"id":273,"slug":"condensed-soups","name":"Campbell\u2019s\u00ae Condensed Soups"}],"product-dietary-alternative":[{"id":315,"slug":"gluten-free","name":"Gluten-Free","icon":"gluten-free"},{"id":319,"slug":"low-fat","name":"Low Fat","icon":"low-fat"}],"product-category":[{"id":335,"slug":"condensed-soups","name":"Condensed Soups"},{"id":237,"slug":"cooking","name":"Cooking"},{"id":239,"slug":"soups-chilis","name":"Soups &amp; Chilis"},{"id":327,"slug":"soups-for-recipes","name":"Soups for Recipes"}],"product-main-ingredient":[{"id":297,"slug":"tomato","name":"Tomato"}],"description":"<p>Every can of <em>Campbell&#8217;s<\/em><sup>\u00ae<\/sup> Tomato with Basil &amp; Oregano soup is packed with the bold tomato flavour you love without any artificial colours or flavours. Seasoned with basil and just a hint of oregano it&#8217;s delicious at any time of day or night and the perfect ingredient in a variety of family favourite recipes you can find at CookWithcampbells.ca<\/p>\n"},{"title":"<i>Campbell&#8217;s<\/i><sup>\u00ae<\/sup> Condensed Vegetable\n","link":"https:\/\/www.campbellsoup.ca\/product\/campbells-condensed-vegetable\/","featured_image":"https:\/\/www.campbellsoup.ca\/wp-content\/uploads\/2012\/07\/2024-Condensed-Vegetable.png","product-brand":[{"id":273,"slug":"condensed-soups","name":"Campbell\u2019s\u00ae Condensed Soups"}],"product-dietary-alternative":[],"product-category":[{"id":335,"slug":"condensed-soups","name":"Condensed Soups"},{"id":239,"slug":"soups-chilis","name":"Soups &amp; Chilis"}],"product-main-ingredient":[{"id":295,"slug":"vegetables","name":"Vegetables"}],"description":"<p><em>Campbell&#8217;s<\/em><sup>\u00ae<\/sup> Vegetable soup makes a satisfying and delicious lunchtime pairing with a sandwich or salad. It also provides 1 full serving of vegetables per 250 mL bowl without any artificial colours or flavours.<\/p>\n"},{"title":"<i>Campbell&#8217;s<\/i><sup>\u00ae<\/sup> Condensed Vegetable Beef\n","link":"https:\/\/www.campbellsoup.ca\/product\/campbells-condensed-vegetable-beef\/","featured_image":"https:\/\/www.campbellsoup.ca\/wp-content\/uploads\/2012\/07\/2024-Condensed-Vegetable-Beef.png","product-brand":[{"id":273,"slug":"condensed-soups","name":"Campbell\u2019s\u00ae Condensed Soups"}],"product-dietary-alternative":[],"product-category":[{"id":335,"slug":"condensed-soups","name":"Condensed Soups"},{"id":239,"slug":"soups-chilis","name":"Soups &amp; Chilis"}],"product-main-ingredient":[{"id":289,"slug":"beef","name":"Beef"},{"id":295,"slug":"vegetables","name":"Vegetables"}],"description":"<p>Over the years we couldn&#8217;t help but notice there are certain varieties of soups people rely on for warm and satisfying comfort day after day \u2013 soups like Vegetable Beef \u2013 prepared with seasoned beef and fresh potatoes and carrots. Prepared without any artificial colours or flavours, this soup is low in fat and perfect at any time.<\/p>\n"},{"title":"<i>Campbell&#8217;s<\/i><sup>\u00ae<\/sup> Condensed Vegetarian Vegetable\n","link":"https:\/\/www.campbellsoup.ca\/product\/campbells-condensed-vegetarian-vegetable\/","featured_image":"https:\/\/www.campbellsoup.ca\/wp-content\/uploads\/2012\/07\/2024-Condensed-Vegetarian-Vegetable.png","product-brand":[{"id":273,"slug":"condensed-soups","name":"Campbell\u2019s\u00ae Condensed Soups"}],"product-dietary-alternative":[{"id":305,"slug":"vegetarian","name":"Vegetarian","icon":"vegetarian"}],"product-category":[{"id":335,"slug":"condensed-soups","name":"Condensed Soups"},{"id":239,"slug":"soups-chilis","name":"Soups &amp; Chilis"}],"product-main-ingredient":[{"id":295,"slug":"vegetables","name":"Vegetables"}],"description":"<p><em>Campbell&#8217;s<\/em><sup>\u00ae<\/sup> Vegetarian Vegetable soup is fat-free and prepared with fresh carrots, fresh potatoes and peas, providing 1 full serving of vegetables per 250\u00a0mL bowl without any artificial colours or flavours.<\/p>\n"},{"title":"<em>Campbell&#8217;s<\/em><sup>\u00ae<\/sup> Condensed Yellow Thai Curry\n","link":"https:\/\/www.campbellsoup.ca\/product\/campbells-condensed-yellow-thai-curry\/","featured_image":"https:\/\/www.campbellsoup.ca\/wp-content\/uploads\/2025\/08\/2025-Condensed-Yellow-Thai-Curry.png","product-brand":[{"id":273,"slug":"condensed-soups","name":"Campbell\u2019s\u00ae Condensed Soups"}],"product-dietary-alternative":[],"product-category":[{"id":335,"slug":"condensed-soups","name":"Condensed Soups"},{"id":237,"slug":"cooking","name":"Cooking"},{"id":239,"slug":"soups-chilis","name":"Soups &amp; Chilis"}],"product-main-ingredient":[],"description":"<p>0The convenience of takeout now available at home. Made with no artificial colours or flavours, there&#8217;s goodness inside every can of <em>Campbell&#8217;s<\/em><sup>\u00ae<\/sup> Condensed Yellow Thai Curry Soup. A perfect cooking ingredient to add rich flavour to your weeknight dishes!<\/p>\n<ul>\n<li>No artificial colours or flavours<\/li>\n<li>Non-BPA lining<\/li>\n<li>Recipes at <a href=\"https:\/\/www.cookwithcampbells.ca\/\" target=\"_blank\" rel=\"noopener\">CookWithCampbells.ca<\/a><\/li>\n<\/ul>\n"}],"filteredTerms":{"315":"Gluten-Free","309":"Halal","313":"Kosher","321":"Light","319":"Low Fat","999":"No Artifical Colours","323":"No Salt Added","311":"No Sugar Added","325":"Organic","317":"Reduced Sodium","305":"Vegetarian"},"filteredTax":"product-dietary-alternative","filteredTaxLabel":"Dietary Alternatives"};
+//# sourceURL=frontend-js-before
+</script></body></html>

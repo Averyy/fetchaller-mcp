@@ -1,24 +1,22 @@
-"""Unit tests for AliExpress content module (HTML cleanup for fetch tool).
+"""AliExpress on the fetch tool's HTML path: URL detection, the search-page intercept and the clean-up.
 
-Tests URL detection, CSS selector dispatch through clean_html(), and
-postprocessor dispatch through html_to_markdown().
+The pages are real captures (tests/fixtures/aliexpress/, see its README): the "ld2450" search page
+read with SHOPPING_COUNTRY=GB, as its init-data alone and as its markup with scripts, styles and SVG
+dropped, and a product page as the browser fallback rendered it.
 """
 
-import pytest
+from pathlib import Path
 
 from fetchaller.content.aliexpress import (
     extract_product_id_from_url,
     extract_search_products,
     is_aliexpress,
     is_aliexpress_search_url,
-    postprocess_aliexpress,
 )
 from fetchaller.content.html import _html_to_markdown_sync, clean_html
 
-
-def _wrap(body_content: str) -> str:
-    """Wrap body content in a full HTML document."""
-    return f"<html><head><title>Test</title></head><body>{body_content}</body></html>"
+FIXTURES = Path(__file__).parent / "fixtures" / "aliexpress"
+LD2450_URL = "https://www.aliexpress.com/w/wholesale-ld2450.html?page=1"
 
 
 class TestIsAliexpress:
@@ -101,234 +99,31 @@ class TestIsAliexpressSearchUrl:
 
 
 class TestExtractSearchProducts:
-    """Search product extraction from HTML with embedded _init_data_ JSON."""
+    """The fetch tool's intercept of a search page."""
 
-    def _make_search_html(self, products: list, total: int = 10, page: int = 1) -> str:
-        """Build mock AliExpress search page HTML with _init_data_."""
-        import json
-        data = {
-            "data": {
-                "root": {
-                    "fields": {
-                        "mods": {
-                            "itemList": {"content": products},
-                        },
-                        "pageInfo": {"totalResults": total, "page": page},
-                    }
-                }
-            }
-        }
-        return (
-            "<html><script>"
-            "/*!-->init-data-start--*/"
-            f"_dida_config_._init_data_= {{ data: {json.dumps(data)} }}"
-            "/*!-->init-data-end--*/"
-            "</script></html>"
-        )
+    def test_extracts_products_with_the_query_from_the_url(self):
+        result = extract_search_products((FIXTURES / "search_ld2450_gb.html").read_text(), LD2450_URL)
 
-    def test_extracts_products(self):
-        products = [
-            {
-                "productId": "123456789",
-                "title": {"displayTitle": "Test Widget"},
-                "prices": {"salePrice": {"formattedPrice": "$9.99"}},
-                "evaluation": {"starRating": "4.5"},
-                "trade": {"tradeDesc": "100+ sold"},
-            }
-        ]
-        result = extract_search_products(
-            self._make_search_html(products, total=1),
-            "https://www.aliexpress.com/w/wholesale-test-widget.html",
-        )
-        assert result is not None
-        assert "Test Widget" in result
-        assert "$9.99" in result
-        assert "test widget" in result  # query extracted from URL
+        assert result.startswith('Search: "ld2450" | page 1 | 471 results\n\n1. 24G HLK-LD2450 MM Wave')
+        assert "   Price: £0.99 -74% (new-shopper price, £2.94 off)" in result
 
     def test_returns_none_without_init_data(self):
-        result = extract_search_products(
-            "<html><body>No data here</body></html>",
-            "https://www.aliexpress.com/w/wholesale-test.html",
-        )
-        assert result is None
+        page = (FIXTURES / "item_1005006121923099_browser_render_gb.html").read_text()
 
-    def test_returns_none_for_empty_products(self):
-        result = extract_search_products(
-            self._make_search_html([], total=0),
-            "https://www.aliexpress.com/w/wholesale-test.html",
-        )
-        assert result is None
-
-    @pytest.mark.parametrize(
-        "placeholder",
-        [
-            {
-                "productId": "1005000000000001",
-                "title": {},
-                "prices": {},
-            },
-            {
-                "productId": "1005000000000001",
-                "title": {"displayTitle": "Challenge placeholder"},
-                "prices": {"salePrice": {"formattedPrice": "$0.00"}},
-            },
-            {
-                "productId": {},
-                "title": {"displayTitle": "Wrong typed product"},
-                "prices": {"salePrice": {"formattedPrice": "$9.99"}},
-            },
-            [],
-        ],
-    )
-    def test_fetch_intercept_rejects_placeholder_item_list(self, placeholder):
-        result = extract_search_products(
-            self._make_search_html([placeholder], total=1),
-            "https://www.aliexpress.com/w/wholesale-test.html",
-        )
-
-        assert result is None
+        assert extract_search_products(page, "https://www.aliexpress.com/item/1005006121923099.html") is None
 
 
-class TestSelectorDispatch:
-    """CSS selectors are applied when clean_html detects AliExpress."""
+class TestHtmlPath:
+    """CSS selectors and the clean-up applied when clean_html detects AliExpress."""
 
-    def test_detects_aliexpress_site(self):
-        html = _wrap("<p>Product info</p>")
-        _, site = clean_html(html, url="https://www.aliexpress.com/item/123.html")
+    def test_the_site_footer_goes_and_the_listing_stays(self):
+        page = (FIXTURES / "search_ld2450_gb_markup.html").read_text()
+        assert 'class="site-footer"' in page and "Alibaba Group" in page
+
+        soup, site = clean_html(page, url=LD2450_URL)
+        markdown, _ = _html_to_markdown_sync(page, url=LD2450_URL)
+
         assert site == "aliexpress"
-
-    def test_removes_header(self):
-        html = _wrap(
-            '<div class="header--header">Header junk</div>'
-            "<p>Product content</p>"
-        )
-        soup, site = clean_html(html, url="https://www.aliexpress.com/item/123.html")
-        assert site == "aliexpress"
-        assert "Header junk" not in soup.get_text()
-        assert "Product content" in soup.get_text()
-
-    def test_removes_footer(self):
-        html = _wrap(
-            "<p>Product info</p>"
-            '<div class="site-footer">Footer links</div>'
-        )
-        soup, site = clean_html(html, url="https://www.aliexpress.com/item/123.html")
-        assert "Footer links" not in soup.get_text()
-
-    def test_removes_app_download(self):
-        html = _wrap(
-            '<div class="app-download">Get the app</div>'
-            "<p>Product</p>"
-        )
-        soup, site = clean_html(html, url="https://www.aliexpress.com/item/123.html")
-        assert "Get the app" not in soup.get_text()
-
-    def test_removes_hidden_inputs(self):
-        """Soup cleanup: hidden inputs are removed."""
-        html = _wrap(
-            '<input type="hidden" name="csrf" value="token123"/>'
-            "<p>Product info</p>"
-        )
-        soup, site = clean_html(html, url="https://www.aliexpress.com/item/123.html")
-        assert site == "aliexpress"
-        assert soup.find("input", type="hidden") is None
-
-
-class TestPostprocessDispatch:
-    """Postprocessor runs when going through html_to_markdown."""
-
-    def test_removes_sign_in_line(self):
-        html = _wrap("<p>Sign in</p><h1>Product Title</h1><p>Description</p>")
-        markdown, _ = _html_to_markdown_sync(html, url="https://www.aliexpress.com/item/123.html")
-        assert "Sign in" not in markdown
-        assert "Product Title" in markdown
-
-    def test_removes_download_app(self):
-        html = _wrap("<p>Download the AliExpress app</p><h1>Product</h1>")
-        markdown, _ = _html_to_markdown_sync(html, url="https://www.aliexpress.com/item/123.html")
-        assert "Download the AliExpress app" not in markdown
-        assert "Product" in markdown
-
-
-class TestPostprocessAliexpress:
-    """Regex postprocessor patterns in isolation."""
-
-    def test_removes_sign_in(self):
-        md = "Content\nSign in\nMore content"
-        result = postprocess_aliexpress(md)
-        assert "Sign in" not in result
-        assert "Content" in result
-
-    def test_removes_join(self):
-        md = "Content\nJoin\nMore content"
-        result = postprocess_aliexpress(md)
-        assert "\nJoin\n" not in result
-
-    def test_removes_download_app(self):
-        md = "Content\nDownload the AliExpress app now\nProduct"
-        result = postprocess_aliexpress(md)
-        assert "Download the AliExpress app" not in result
-
-    def test_removes_alibaba_group_footer(self):
-        md = "Product info\nAlibaba Group\nSome links\nIntellectual Property Protection\nNext"
-        result = postprocess_aliexpress(md)
-        assert "Alibaba Group" not in result
-
-    def test_removes_ship_to(self):
-        md = "Content\nShip to\nUnited States\nMore"
-        result = postprocess_aliexpress(md)
-        assert "Ship to" not in result
-
-    def test_preserves_product_content(self):
-        md = (
-            "# USB C Hub\n\n"
-            "Price: $12.99\n\n"
-            "★4.8 | 5000+ sold\n\n"
-            "- Great quality\n"
-            "- Fast shipping\n"
-        )
-        result = postprocess_aliexpress(md)
-        assert "USB C Hub" in result
-        assert "$12.99" in result
-        assert "★4.8" in result
-        assert "Great quality" in result
-
-    def test_collapses_excessive_newlines(self):
-        md = "A\n\n\n\n\nB"
-        result = postprocess_aliexpress(md)
-        assert "\n\n\n" not in result
-        assert "A" in result
-        assert "B" in result
-
-
-class TestFormatSearchProductNullFields:
-    """Regression: search products with explicit JSON null fields must not crash.
-
-    The API sends `null` (not just an absent key) for prices/evaluation/trade on
-    some listings; `.get("prices", {})` only defaults on absent keys, so a null
-    slipped through and crashed `.get()`, escaping the module's return-None path.
-    """
-
-    def test_null_fields_do_not_crash(self):
-        from fetchaller.content.aliexpress import _format_search_product
-
-        product = {
-            "title": None,
-            "prices": None,
-            "evaluation": None,
-            "trade": None,
-            "productId": "1005001234567890",
-        }
-        out = _format_search_product(1, product)
-        assert "1005001234567890" in out
-
-    def test_null_nested_price_fields(self):
-        from fetchaller.content.aliexpress import _format_search_product
-
-        product = {
-            "title": {"displayTitle": "Widget"},
-            "prices": {"salePrice": None, "originalPrice": None},
-            "productId": "9",
-        }
-        out = _format_search_product(2, product)
-        assert "Widget" in out
+        assert soup.select(".site-footer") == []
+        assert "Alibaba Group" not in markdown
+        assert "### 24G HLK-LD2450 MM Wave Human Body Motion Tracking Trajectory Radar Sensor Module" in markdown

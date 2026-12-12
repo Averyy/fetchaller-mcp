@@ -84,9 +84,10 @@ def _save_cached_keys() -> None:
 
 _keys_loaded = False
 
-# Regex to extract API key from Costco page HTML
-# Matches both escaped JSON (\"apikey\",\"value\":\"UUID\") and plain JSON ("apikey","value":"UUID")
-_API_KEY_RE = re.compile(r'[\\"]apikey[\\"][\s,]*[\\"]value[\\"][\s:]*[\\"]([0-9a-f\-]{36})[\\"]')
+# The API key in a Costco page's settings. The page ships it inside React Server
+# Component strings, quotes escaped: \"key\":\"apikey\",\"value\":\"UUID\"
+# (costco.ca, 2026-12-10). Plain JSON quoting is matched too.
+_API_KEY_RE = re.compile(r'apikey\\?"\s*,\s*\\?"value\\?"\s*:\s*\\?"([0-9a-f\-]{36})\\?"')
 
 _LOCALE_MAP: dict[str, str] = {
     "com": "en-US",

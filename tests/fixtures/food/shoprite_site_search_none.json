@@ -1,0 +1,25 @@
+{
+ "_links": {
+  "self": {
+   "href": "https://storefrontgateway.shoprite.com/api/stores/3000/search",
+   "method": "GET",
+   "rel": "SearchProduct/SearchProductsQueryRoute"
+  }
+ },
+ "count": 0,
+ "isRestrictedExtended": null,
+ "items": [],
+ "pagination": {
+  "_links": {
+   "current": {
+    "href": "/api/stores/3000/search?q=zzqxkwv&take=3&skip=0&sort=relevance",
+    "method": "GET",
+    "queryPart": "q=zzqxkwv&take=3&skip=0&sort=relevance",
+    "rel": "self"
+   }
+  }
+ },
+ "suggestions": null,
+ "took": 158,
+ "total": 0
+}

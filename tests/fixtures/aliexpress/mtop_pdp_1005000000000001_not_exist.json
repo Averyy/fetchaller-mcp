@@ -1,0 +1,8 @@
+{
+ "url": "https://acs.aliexpress.com/h5/mtop.aliexpress.pdp.pc.query/1.0/?jsv=2.5.1&appKey=12574478&t=1796940483695&sign=6e55928687bd003bc7603e838e1e2df6&api=mtop.aliexpress.pdp.pc.query&v=1.0&timeout=5000&type=originaljson&dataType=json&data=%7B%22productId%22%3A%221005000000000001%22%2C%22_lang%22%3A%22en_US%22%2C%22_currency%22%3A%22USD%22%2C%22country%22%3A%22US%22%2C%22clientType%22%3A%22pc%22%7D",
+ "status": 200,
+ "headers": {
+  "content-type": "application/json;charset=UTF-8"
+ },
+ "body": "{\"api\": \"mtop.aliexpress.pdp.pc.query\", \"data\": {\"result\": {\"GLOBAL_DATA\": {\"globalData\": {\"errorCode\": \"SITEM_NOT_EXIST\"}}}}, \"ret\": [\"SUCCESS::调用成功\"], \"traceId\": \"2101c69517969404837746419e0ede\", \"v\": \"1.0\"}"
+}

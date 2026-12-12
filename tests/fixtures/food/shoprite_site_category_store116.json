@@ -1,0 +1,302 @@
+{
+ "categoryName": "Granola",
+ "categoryRetailerId": null,
+ "count": 6,
+ "total": 91,
+ "items": [
+  {
+   "productId": "00602652251023",
+   "sku": "00602652251023",
+   "name": "Kind Healthy Grains Peanut Butter Clusters Granola, 17 oz",
+   "description": "Kind Healthy Grains Peanut Butter Clusters Granola, 17 oz",
+   "brand": "Kind",
+   "priceLabel": "",
+   "priceNumeric": 7.99,
+   "wholePrice": 7.99,
+   "price": "$7.99",
+   "pricePerUnit": "$0.47/oz",
+   "unitOfSize": {
+    "abbreviation": "oz",
+    "type": "ounce",
+    "label": "Ounce",
+    "size": 17.0
+   },
+   "unitOfMeasure": {
+    "abbreviation": "oz",
+    "type": "ounce",
+    "label": "Ounce",
+    "size": 1.0
+   },
+   "unitOfPrice": {
+    "abbreviation": "",
+    "type": "each",
+    "label": "Each",
+    "size": 1.0
+   },
+   "taxDetails": [],
+   "sellBy": "Each",
+   "hasLoyaltyDiscount": false,
+   "isFavorite": false,
+   "isPastPurchased": false,
+   "promotionInfo": [],
+   "promotions": [],
+   "pointsBasedPromotions": [],
+   "totalNumberOfPromotions": 0,
+   "available": true,
+   "isValid": true,
+   "selection": [],
+   "tprPrice": [],
+   "priceSource": "regular",
+   "isConfigurable": false
+  },
+  {
+   "productId": "00855140002175",
+   "sku": "00855140002175",
+   "name": "Purely Elizabeth Organic Recipe No. 01 Original Ancient Grain Granola, 12 oz",
+   "description": "Purely Elizabeth Organic Recipe No. 01 Original Ancient Grain Granola, 12 oz",
+   "brand": "Purely Elizabeth",
+   "priceLabel": "",
+   "priceNumeric": 6.99,
+   "wholePrice": 6.99,
+   "price": "$6.99",
+   "pricePerUnit": "$0.56/oz",
+   "unitOfSize": {
+    "abbreviation": "oz",
+    "type": "ounce",
+    "label": "Ounce",
+    "size": 12.5
+   },
+   "unitOfMeasure": {
+    "abbreviation": "oz",
+    "type": "ounce",
+    "label": "Ounce",
+    "size": 1.0
+   },
+   "unitOfPrice": {
+    "abbreviation": "",
+    "type": "each",
+    "label": "Each",
+    "size": 1.0
+   },
+   "taxDetails": [],
+   "sellBy": "Each",
+   "hasLoyaltyDiscount": false,
+   "isFavorite": false,
+   "isPastPurchased": false,
+   "promotionInfo": [],
+   "promotions": [],
+   "pointsBasedPromotions": [],
+   "totalNumberOfPromotions": 0,
+   "available": true,
+   "isValid": true,
+   "selection": [],
+   "tprPrice": [],
+   "priceSource": "regular",
+   "isConfigurable": false
+  },
+  {
+   "productId": "00675625358067",
+   "sku": "00675625358067",
+   "name": "One Degree Organic Foods Gluten Free Sprouted Vanilla Chia Granola, 11 oz",
+   "description": "One Degree Organic Foods Gluten Free Sprouted Vanilla Chia Granola, 11 oz",
+   "brand": "One Degree Organic Foods",
+   "priceLabel": "",
+   "priceNumeric": 5.99,
+   "wholePrice": 5.99,
+   "price": "$5.99",
+   "pricePerUnit": "$0.54/oz",
+   "unitOfSize": {
+    "abbreviation": "oz",
+    "type": "ounce",
+    "label": "Ounce",
+    "size": 11.0
+   },
+   "unitOfMeasure": {
+    "abbreviation": "oz",
+    "type": "ounce",
+    "label": "Ounce",
+    "size": 1.0
+   },
+   "unitOfPrice": {
+    "abbreviation": "",
+    "type": "each",
+    "label": "Each",
+    "size": 1.0
+   },
+   "taxDetails": [],
+   "sellBy": "Each",
+   "hasLoyaltyDiscount": false,
+   "isFavorite": false,
+   "isPastPurchased": false,
+   "promotionInfo": [],
+   "promotions": [],
+   "pointsBasedPromotions": [],
+   "totalNumberOfPromotions": 0,
+   "available": true,
+   "isValid": true,
+   "selection": [],
+   "tprPrice": [],
+   "priceSource": "regular",
+   "isConfigurable": false
+  },
+  {
+   "productId": "00030000572429",
+   "sku": "00030000572429",
+   "name": "Quaker Simply Granola Oats Honey & Almonds 24.1 Oz",
+   "description": "Quaker Simply Granola Oats Honey & Almonds 24.1 Oz",
+   "brand": "Quaker",
+   "priceLabel": "",
+   "priceNumeric": 5.99,
+   "wholePrice": 5.99,
+   "price": "$5.99",
+   "pricePerUnit": "$0.25/oz",
+   "unitOfSize": {
+    "abbreviation": "oz",
+    "type": "ounce",
+    "label": "Ounce",
+    "size": 24.1
+   },
+   "unitOfMeasure": {
+    "abbreviation": "oz",
+    "type": "ounce",
+    "label": "Ounce",
+    "size": 1.0
+   },
+   "unitOfPrice": {
+    "abbreviation": "",
+    "type": "each",
+    "label": "Each",
+    "size": 1.0
+   },
+   "taxDetails": [],
+   "sellBy": "Each",
+   "hasLoyaltyDiscount": false,
+   "isFavorite": false,
+   "isPastPurchased": false,
+   "promotionInfo": [],
+   "promotions": [],
+   "pointsBasedPromotions": [],
+   "totalNumberOfPromotions": 0,
+   "available": true,
+   "isValid": true,
+   "selection": [],
+   "tprPrice": [],
+   "priceSource": "regular",
+   "isConfigurable": false
+  },
+  {
+   "productId": "00016000437791",
+   "sku": "00016000437791",
+   "name": "Nature Valley Protein Oats & Honey Granola, 11 oz",
+   "description": "Nature Valley Protein Oats & Honey Granola, 11 oz",
+   "brand": "Nature Valley",
+   "priceLabel": "locked-in price | Limit 4",
+   "priceNumeric": 4.49,
+   "wholePrice": 4.49,
+   "price": "$4.49",
+   "wasPriceNumeric": 5.69,
+   "wasPrice": "$5.69",
+   "pricePerUnit": "$0.41/oz",
+   "unitOfSize": {
+    "abbreviation": "oz",
+    "type": "ounce",
+    "label": "Ounce",
+    "size": 11.0
+   },
+   "unitOfMeasure": {
+    "abbreviation": "oz",
+    "type": "ounce",
+    "label": "Ounce",
+    "size": 1.0
+   },
+   "unitOfPrice": {
+    "abbreviation": "",
+    "type": "each",
+    "label": "Each",
+    "size": 1.0
+   },
+   "taxDetails": [],
+   "sellBy": "Each",
+   "hasLoyaltyDiscount": false,
+   "isFavorite": false,
+   "isPastPurchased": false,
+   "promotionInfo": [],
+   "promotions": [],
+   "pointsBasedPromotions": [],
+   "totalNumberOfPromotions": 0,
+   "available": true,
+   "isValid": true,
+   "selection": [],
+   "wasWholePrice": 5.69,
+   "tprPrice": [
+    {
+     "markdown": 4.49,
+     "label": "locked-in price | Limit 4",
+     "effectiveFrom": "2026-12-06T05:00:00Z",
+     "effectiveUntil": "2026-12-13T00:00:00Z",
+     "wholePrice": 4.49,
+     "active": true
+    }
+   ],
+   "priceSource": "tpr",
+   "isConfigurable": false
+  },
+  {
+   "productId": "00602652171864",
+   "sku": "00602652171864",
+   "name": "Kind Healthy Grains Oats & Honey with Toasted Coconut Granola, 11 oz",
+   "description": "Kind Healthy Grains Oats & Honey with Toasted Coconut Granola, 11 oz",
+   "brand": "Kind",
+   "priceLabel": "On Sale!",
+   "priceNumeric": 5.49,
+   "wholePrice": 5.49,
+   "price": "$5.49",
+   "wasPriceNumeric": 6.29,
+   "wasPrice": "$6.29",
+   "pricePerUnit": "$0.50/oz",
+   "unitOfSize": {
+    "abbreviation": "oz",
+    "type": "ounce",
+    "label": "Ounce",
+    "size": 11.0
+   },
+   "unitOfMeasure": {
+    "abbreviation": "oz",
+    "type": "ounce",
+    "label": "Ounce",
+    "size": 1.0
+   },
+   "unitOfPrice": {
+    "abbreviation": "",
+    "type": "each",
+    "label": "Each",
+    "size": 1.0
+   },
+   "taxDetails": [],
+   "sellBy": "Each",
+   "hasLoyaltyDiscount": false,
+   "isFavorite": false,
+   "isPastPurchased": false,
+   "promotionInfo": [],
+   "promotions": [],
+   "pointsBasedPromotions": [],
+   "totalNumberOfPromotions": 0,
+   "available": true,
+   "isValid": true,
+   "selection": [],
+   "wasWholePrice": 6.29,
+   "tprPrice": [
+    {
+     "markdown": 5.49,
+     "label": "On Sale!",
+     "effectiveFrom": "2026-12-06T05:00:00Z",
+     "effectiveUntil": "2026-12-13T00:00:00Z",
+     "wholePrice": 5.49,
+     "active": true
+    }
+   ],
+   "priceSource": "tpr",
+   "isConfigurable": false
+  }
+ ]
+}

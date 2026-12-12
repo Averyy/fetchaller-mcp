@@ -1,0 +1,127 @@
+{
+  "ui": {
+    "pdpModal": {
+      "pdpError": false
+    }
+  },
+  "product": {
+    "sku": "00020466000000",
+    "name": "Bake Shop - Banana Nut Muffins - 4 Pack",
+    "brand": "Bake Shop",
+    "ingredients": "BLEACHED ENRICHED FLOUR (WHEAT FLOUR, NIACIN, REDUCED IRON, THIAMINE MONONITRATE, RIBOFLAVIN, FOLIC ACID), SUGAR, SOYBEAN OIL, WHOLE EGGS, WATER, BANANA PUREE, WALNUTS, MODIFIED FOOD STARCH (CORN). CONTAINS 2% OR LESS OF EACH OF THE FOLLOWING: SALT, EMULSIFIER (PROPYLENE GLYCOL MONO- AND DIESTERS OF FATS AND FATTY ACIDS, DISTILLED MONOGLYCERIDES, SODIUM STEAROYL LACTYLATE), NONFAT DRY MILK,SODIUM ALUMINIUM PHOSPHATE, SODIUM BICARBONATE, NATURAL AND ARTIFICIAL FLAVOR (MILK), SODIUM CASEINATE (MILK), XANTHAN GUM, EGG WHITES, SOY FLOUR.",
+    "servingSize": {
+      "size": null,
+      "type": null,
+      "description": "Per 3.5 OZ (100 G)"
+    },
+    "numberOfServings": 0,
+    "unitOfSize": {
+      "abbreviation": "",
+      "label": "Each",
+      "size": 4,
+      "type": "each"
+    },
+    "nutritionProfiles": {
+      "nutrition": {
+        "vitamin C": {
+          "percentDailyValue": 8,
+          "size": null,
+          "traceAmount": false,
+          "unit": null,
+          "abbreviation": null
+        },
+        "saturated": {
+          "percentDailyValue": 18,
+          "size": 3.5,
+          "traceAmount": false,
+          "unit": "gram",
+          "abbreviation": "g"
+        },
+        "dietary fibre": {
+          "percentDailyValue": 4,
+          "size": 1,
+          "traceAmount": false,
+          "unit": "gram",
+          "abbreviation": "g"
+        },
+        "total Carbohydrate": {
+          "percentDailyValue": null,
+          "size": 42,
+          "traceAmount": false,
+          "unit": "gram",
+          "abbreviation": "g"
+        },
+        "sodium": {
+          "percentDailyValue": 12,
+          "size": 290,
+          "traceAmount": false,
+          "unit": "milligram",
+          "abbreviation": "mg"
+        },
+        "sugars": {
+          "percentDailyValue": null,
+          "size": 22,
+          "traceAmount": false,
+          "unit": "gram",
+          "abbreviation": "g"
+        },
+        "trans": {
+          "percentDailyValue": null,
+          "size": 0.5,
+          "traceAmount": false,
+          "unit": "gram",
+          "abbreviation": "g"
+        },
+        "vitamin A": {
+          "percentDailyValue": 2,
+          "size": null,
+          "traceAmount": false,
+          "unit": null,
+          "abbreviation": null
+        },
+        "calories": {
+          "percentDailyValue": null,
+          "size": 360,
+          "traceAmount": false,
+          "unit": "calorie",
+          "abbreviation": "cal"
+        },
+        "protein": {
+          "percentDailyValue": null,
+          "size": 5,
+          "traceAmount": false,
+          "unit": "gram",
+          "abbreviation": "g"
+        },
+        "iron": {
+          "percentDailyValue": 10,
+          "size": null,
+          "traceAmount": false,
+          "unit": null,
+          "abbreviation": null
+        },
+        "total Fat": {
+          "percentDailyValue": 29,
+          "size": 19,
+          "traceAmount": false,
+          "unit": "gram",
+          "abbreviation": "g"
+        },
+        "cholesterol": {
+          "percentDailyValue": null,
+          "size": 55,
+          "traceAmount": false,
+          "unit": "milligram",
+          "abbreviation": "mg"
+        },
+        "calcium": {
+          "percentDailyValue": 2,
+          "size": null,
+          "traceAmount": false,
+          "unit": null,
+          "abbreviation": null
+        }
+      }
+    }
+  }
+}

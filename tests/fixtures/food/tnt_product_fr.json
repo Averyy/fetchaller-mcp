@@ -1,0 +1,126 @@
+{
+ "data": {
+  "route": {
+   "type": "PRODUCT",
+   "relative_url": "52233001-gulile-corn-juice-300ml.html",
+   "redirect_code": 0
+  },
+  "products": {
+   "items": [
+    {
+     "id": 41708,
+     "sku": "52233001",
+     "name": "Jus de maïs Gulile (300mL)",
+     "type_id": "simple",
+     "url_key": "52233001-gulile-corn-juice-300ml",
+     "url_suffix": ".html",
+     "stock_status": "IN_STOCK",
+     "size_label": "300ml",
+     "uom_type": 1,
+     "weight_uom": "",
+     "was_price": 0,
+     "promotion_date": "",
+     "use_after_sale_price": false,
+     "is_pre_order_product": 0,
+     "availability_schedule_text": null,
+     "show_price_average_weight": {
+      "isShowAverageWeight": 0,
+      "isShowPricePerLb": 0,
+      "isShowPricePerKg": 0
+     },
+     "price_range": {
+      "minimum_price": {
+       "final_price": {
+        "currency": "CAD",
+        "value": 2.19
+       }
+      }
+     },
+     "price_notice": {
+      "fee": null,
+      "tax": null
+     },
+     "more_infomation": [
+      {
+       "code": "size_label",
+       "label": "taille",
+       "value": "300ml"
+      }
+     ],
+     "new_description": {
+      "html": "",
+      "list": []
+     },
+     "description": {
+      "html": ""
+     },
+     "short_description": {
+      "html": ""
+     },
+     "product_description": null,
+     "media_gallery_entries": [
+      {
+       "file": "/5/2/5223300101776962404.jpg",
+       "media_type": "image",
+       "disabled": false
+      },
+      {
+       "file": "/5/2/5223300111776962404.jpg",
+       "media_type": "image",
+       "disabled": false
+      },
+      {
+       "file": "/5/2/5223300121776962404.jpg",
+       "media_type": "image",
+       "disabled": false
+      },
+      {
+       "file": "/5/2/5223300131776962404.jpg",
+       "media_type": "image",
+       "disabled": false
+      },
+      {
+       "file": "/5/2/5223300141776962405.jpg",
+       "media_type": "image",
+       "disabled": false
+      },
+      {
+       "file": "/5/2/5223300151776962405.jpg",
+       "media_type": "image",
+       "disabled": false
+      }
+     ],
+     "breadcrumbs": [
+      {
+       "label": "catégories de produits",
+       "url": "product-categories.html"
+      },
+      {
+       "label": "Collations & \nboissons",
+       "url": "product-categories/tt-snacks-drinks.html"
+      },
+      {
+       "label": "Boissons",
+       "url": "product-categories/tt-snacks-drinks/tt-beverage.html"
+      },
+      {
+       "label": "Jus de maïs Gulile (300mL)",
+       "url": null
+      }
+     ],
+     "review_count": 0,
+     "review": {
+      "review_avg_score": 0,
+      "review_total_rating": 0,
+      "review_total_vote": 0
+     },
+     "product_tags_v2": {
+      "auto_tags": [],
+      "event_tag": null
+     }
+    }
+   ]
+  },
+  "categoryList": []
+ }
+}

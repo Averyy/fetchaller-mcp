@@ -1,0 +1,122 @@
+{
+ "data": {
+  "route": {
+   "type": "CATEGORY",
+   "relative_url": "product-categories/tt-snacks-drinks/tt-chips.html",
+   "redirect_code": 0
+  },
+  "products": {
+   "items": []
+  },
+  "categoryList": [
+   {
+    "id": 5015,
+    "name": "Chips",
+    "url_path": "product-categories/tt-snacks-drinks/tt-chips",
+    "url_suffix": ".html",
+    "children": [],
+    "products": {
+     "items": [
+      {
+       "sku": "78933001",
+       "name": "Hai Tai Honey Butter Chip (60g)",
+       "type_id": "simple",
+       "url_key": "78933001-haitai-honey-butter-chip",
+       "url_suffix": ".html",
+       "stock_status": "IN_STOCK",
+       "size_label": "60g",
+       "uom_type": 1,
+       "weight_uom": "",
+       "was_price": 0,
+       "show_price_average_weight": {
+        "isShowAverageWeight": 0,
+        "isShowPricePerLb": 0,
+        "isShowPricePerKg": 0
+       },
+       "price_range": {
+        "minimum_price": {
+         "final_price": {
+          "currency": "CAD",
+          "value": 1.75
+         }
+        }
+       },
+       "product_tags_v2": {
+        "auto_tags": [],
+        "event_tag": null
+       }
+      },
+      {
+       "sku": "62032401",
+       "name": "Nongshim Shrimp Flavoureded Crackers Big Pack (400g)",
+       "type_id": "simple",
+       "url_key": "62032401-nong-shim-shrimp-cracker",
+       "url_suffix": ".html",
+       "stock_status": "IN_STOCK",
+       "size_label": "400g",
+       "uom_type": 1,
+       "weight_uom": "",
+       "was_price": 7.99,
+       "show_price_average_weight": {
+        "isShowAverageWeight": 0,
+        "isShowPricePerLb": 0,
+        "isShowPricePerKg": 0
+       },
+       "price_range": {
+        "minimum_price": {
+         "final_price": {
+          "currency": "CAD",
+          "value": 5.97
+         }
+        }
+       },
+       "product_tags_v2": {
+        "auto_tags": [
+         {
+          "code": "discount",
+          "text": "-26%"
+         }
+        ],
+        "event_tag": null
+       }
+      },
+      {
+       "sku": "52842601",
+       "name": "Gemez Enaak Chicken flavour Noodle Snack (30gx24pcs)",
+       "type_id": "simple",
+       "url_key": "52842601-gemez-chicken-enaak-ndle-snack",
+       "url_suffix": ".html",
+       "stock_status": "IN_STOCK",
+       "size_label": "30gx24pc",
+       "uom_type": 1,
+       "weight_uom": "",
+       "was_price": 0,
+       "show_price_average_weight": {
+        "isShowAverageWeight": 0,
+        "isShowPricePerLb": 0,
+        "isShowPricePerKg": 0
+       },
+       "price_range": {
+        "minimum_price": {
+         "final_price": {
+          "currency": "CAD",
+          "value": 13.99
+         }
+        }
+       },
+       "product_tags_v2": {
+        "auto_tags": [],
+        "event_tag": null
+       }
+      }
+     ],
+     "page_info": {
+      "total_pages": 8,
+      "current_page": 1
+     },
+     "total_count": 255
+    }
+   }
+  ]
+ }
+}

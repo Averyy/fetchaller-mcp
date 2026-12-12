@@ -1,11 +1,46 @@
-"""URL detection, filter mapping, and rendering unit tests for realtor.ca."""
+"""realtor.ca: URL detection, filter mapping, and rendering of recorded answers.
 
+Every site answer here is a real capture: api2 searches and two Riverview Park listings in Ottawa (2026-12-10, one
+of them also read through the French ``/immobilier/`` route) and one Vancouver listing (2026-12-11), trimmed, with
+agents' names, profile ids and slugs, review-site keys, telephone numbers, photos and websites scrubbed.
+"""
+
+import json
+from pathlib import Path
 from unittest.mock import AsyncMock, patch
 
 import pytest
 from bs4 import BeautifulSoup
 
 from fetchaller.realtor import api, render
+
+FIXTURES = Path(__file__).parent / "fixtures" / "realtor"
+
+SALE_URL = "https://www.realtor.ca/real-estate/30587687/1490-chomley-crescent-ottawa-3602-riverview-park"
+SALE_FR_URL = "https://www.realtor.ca/immobilier/30587687/1490-chomley-crescent-ottawa"
+RENT_URL = "https://www.realtor.ca/real-estate/30587689/1487-caverley-street-ottawa-3602-riverview-park"
+VANCOUVER_URL = "https://www.realtor.ca/real-estate/30588330/714-221-union-street-vancouver"
+
+
+def _json(name: str) -> dict:
+    return json.loads((FIXTURES / name).read_text())
+
+
+def _html(name: str) -> str:
+    return (FIXTURES / name).read_text()
+
+
+def _sale() -> dict:
+    return api.parse_listing_html(_html("listing_30587687_sale_en.html"), SALE_URL)
+
+
+def _sale_fr() -> dict:
+    return api.parse_listing_html(_html("listing_30587687_sale_fr.html"), SALE_FR_URL)
+
+
+def _rent() -> dict:
+    return api.parse_listing_html(_html("listing_30587689_rent_en.html"), RENT_URL)
+
 
 # ---------------------------------------------------------------------------
 # URL detection
@@ -107,216 +142,144 @@ class TestMapKwargs:
 
 
 # ---------------------------------------------------------------------------
-# Rendering
+# Search results (api2 AsyncPropertySearch_Post)
 # ---------------------------------------------------------------------------
-
-_SAMPLE_RESULT = {
-    "Id": "123",
-    "MlsNumber": "X111",
-    "Property": {
-        "Price": "$649,900",
-        "Type": "Single Family",
-        "Address": {"AddressText": "1 MAIN ST|Ottawa, Ontario K1A0A1"},
-        "ParkingType": "Attached Garage",
-    },
-    "Building": {"Bedrooms": "3", "BathroomTotal": "2", "Type": "House", "SizeInterior": "120 m2"},
-    "Land": {"SizeTotal": "40 x 100 FT"},
-    "Individual": [{"Name": "Jane Agent", "Organization": {"Name": "ACME REALTY"}}],
-    "RelativeDetailsURL": "/real-estate/123/1-main-st-ottawa",
-    "TimeOnRealtor": "2 hours ago",
-}
-
-_SAMPLE_DATA = {
-    "Paging": {"TotalRecords": 4655, "CurrentPage": 1, "TotalPages": 50, "RecordsShowing": 600},
-    "Pins": [{"count": 5}, {"count": 1}],
-    "Results": [_SAMPLE_RESULT],
-}
 
 
 class TestRenderSearch:
-    def test_basic(self):
+    def test_sale_search(self):
         out = render.render_search_results(
-            _SAMPLE_DATA, location="Ottawa, ON", transaction="sale",
+            _json("search_ottawa_sale_3bed.json"), location="Ottawa, ON, Canada", transaction="sale",
             filters_desc="3+ bed", page=1,
         )
-        assert "4,655 listings for sale" in out
-        assert "Ottawa, ON" in out
-        assert "3+ bed" in out
-        assert "$649,900" in out
-        assert "1 MAIN ST, Ottawa, Ontario K1A0A1" in out
+        assert out.startswith("**2,170 listings for sale** in Ottawa, ON, Canada · 3+ bed")
+        assert "1. **$924,900** — 1490 CHOMLEY CRESCENT, Ottawa, Ontario K1G0V7" in out
         assert "3 bed · 2 bath" in out
-        assert "ACME REALTY" in out
-        assert "https://www.realtor.ca/real-estate/123/1-main-st-ottawa" in out
-        # 600-record cap note appears when TotalRecords exceeds it
-        assert "600" in out
+        assert "MLS X14250338" in out
+        assert "Agent 46 / AVENUE NORTH REALTY INC." in out
+        assert f"   {SALE_URL}" in out
+        # api2 serves 600 of the 2,170, and the reader is told so.
+        assert "realtor.ca returns at most 600 of these" in out
 
-    def test_rent_verb(self):
-        out = render.render_search_results(_SAMPLE_DATA, location="Toronto", transaction="rent")
-        assert "for rent" in out
+    def test_rent_search_shows_the_rent(self):
+        """api2 puts a rental's price in ``LeaseRent``; ``Price`` is absent on every rental row."""
+        out = render.render_search_results(
+            _json("search_ottawa_rent.json"), location="Ottawa, ON, Canada", transaction="rent",
+        )
+        assert out.startswith("**1,560 listings for rent**")
+        assert "1. **$3,500/Monthly** — 1487 CAVERLEY STREET, Ottawa, Ontario K1G0X9" in out
 
     def test_empty(self):
         out = render.render_search_results(
-            {"Paging": {"TotalRecords": 0}, "Results": []}, location="Nowhere",
+            _json("search_ottawa_rent_from_90000.json"), location="Ottawa, ON, Canada", transaction="rent",
+            filters_desc="from $90,000/mo",
         )
-        assert "No listings" in out
-
-
-class TestRenderListing:
-    def test_detail(self):
-        parsed = {
-            "url": "https://www.realtor.ca/real-estate/123/1-main-st",
-            "id": "123",
-            "price": "$649,900",
-            "address": "1 MAIN ST Ottawa",
-            "beds": "3 Beds",
-            "baths": "2 Baths",
-            "description": "Lovely home.",
-            "location_description": "Cross Streets: Main & 1st.",
-            "details": [("Property Type", "Single Family"), ("Annual Property Taxes", "$5,000")],
-            "rooms": [("Main level Living room", "4.6 m x 4.3 m"), ("Kitchen", "3.7 m x 2.9 m")],
-            "mls": "X111",
-            "agent": "Jane Agent",
-            "brokerage": "ACME REALTY Brokerage",
-            "coords": (45.4, -75.7),
-        }
-        out = render.render_listing_detail(parsed, similar=[_SAMPLE_RESULT])
-        assert out.startswith("# 1 MAIN ST Ottawa")
-        assert "$649,900" in out
-        assert "MLS X111" in out
-        assert "Listed by Jane Agent / ACME REALTY Brokerage" in out
-        assert "## Description" in out
-        assert "Lovely home." in out
-        assert "## Property Details" in out
-        assert "**Property Type:** Single Family" in out
-        assert "## Rooms" in out
-        assert "**Main level Living room** — 4.6 m x 4.3 m" in out
-        assert "## Location" in out
-        assert "Cross Streets: Main & 1st." in out
-        assert "## Similar Listings Nearby" in out
-        assert "ACME REALTY" in out
-
-
-_LISTING_HTML = """
-<html><body>
-<div id="listingPriceValue">$500,000</div>
-<div id="listingAddress">1 Main St, Ottawa</div>
-<div id="galleryBeds">3 Beds</div>
-<div id="galleryBaths">2 Baths</div>
-<div id="propertyDescriptionCon">Nice home.</div>
-<div class="propertyDetailsSectionContentLabel">Property Type</div>
-<div class="propertyDetailsSectionContentValue">House</div>
-<div class="listingDetailsRoomDetailsCon RoomLevel9">Main level Living room
-  <div class="listingDetailsRoomDetails_DimensionsCon">
-    <div class="listingDetailsRoomDetails_Dimensions Metric">4.6 m x 4.3 m</div>
-    <div class="listingDetailsRoomDetails_Dimensions Imperial">15 ft x 14 ft</div>
-  </div>
-</div>
-<div class="listingDetailsRoomDetailsCon RoomLevel9">Kitchen
-  <div class="listingDetailsRoomDetails_DimensionsCon">
-    <div class="listingDetailsRoomDetails_Dimensions Metric">3.7 m x 2.9 m</div>
-  </div>
-</div>
-<div id="LocationDescription">Location Description Cross Streets: Main.</div>
-<div class="realtorCardName">Jane Agent</div>
-<div id="OfficeCard-123">ACME REALTY Brokerage 1 Office St, Ottawa</div>
-<div id="listingMLSNumberCon">MLS ® Number: X999999</div>
-<a href="https://www.google.com/maps/dir/?api=1&destination=45.42%2c-75.70">dir</a>
-</body></html>
-"""
-
-
-class TestExtractAgent:
-    """Brokerage parsing must work for EN and FR (Quebec /immobilier/) pages."""
-
-    def _agent(self, office_html: str):
-        soup = BeautifulSoup(
-            f"<div class='realtorCardName'>Jane Agent</div>{office_html}", "lxml"
+        assert out == (
+            "**0 listings for rent** in Ottawa, ON, Canada · from $90,000/mo\n\nNo listings matched these criteria."
         )
-        return api._extract_agent(soup)
 
-    def test_english_brokerage(self):
-        a, b = self._agent(
-            "<div id='OfficeCard-1'>ACME REALTY Brokerage #5-1 Main St Ottawa 613-555-1234</div>"
-        )
-        assert a == "Jane Agent"
-        assert b == "ACME REALTY Brokerage"
 
-    def test_french_brokerage(self):
-        # The bug: splitting only on EN 'Brokerage' left FR brokerages full of address junk.
-        _, b = self._agent(
-            "<div id='OfficeCard-1'>ROYAL LEPAGE Bureau de courtage #107-250 CENTRUM BLVD OTTAWA 613-830-3350</div>"
-        )
-        assert b == "ROYAL LEPAGE Bureau de courtage"
-
-    def test_fallback_trims_address_when_no_keyword(self):
-        _, b = self._agent(
-            "<div id='OfficeCard-1'>SOME REALTY INC 123 Main St Ottawa 613-555-1234</div>"
-        )
-        assert b == "SOME REALTY INC"
+# ---------------------------------------------------------------------------
+# Listing pages (SSR HTML)
+# ---------------------------------------------------------------------------
 
 
 class TestParseListing:
-    def test_parse_all_fields(self):
-        p = api.parse_listing_html(_LISTING_HTML, "https://www.realtor.ca/real-estate/123/1-main-st")
-        assert p["price"] == "$500,000"
-        assert p["price_value"] == 500000
-        assert p["address"] == "1 Main St, Ottawa"
+    def test_sale_listing(self):
+        p = _sale()
         assert p["transaction"] == "sale"
-        assert p["beds"] == "3 Beds"
-        assert p["description"] == "Nice home."
-        assert ("Property Type", "House") in p["details"]
-        assert p["rooms"] == [
-            ("Main level Living room", "4.6 m x 4.3 m"),
-            ("Kitchen", "3.7 m x 2.9 m"),
+        assert p["price"] == "$924,900"
+        assert p["price_value"] == 924900
+        assert p["address"] == "1490 CHOMLEY CRESCENT Ottawa, Ontario K1G0V7"
+        assert (p["beds"], p["baths"]) == ("3 Beds", "2 Baths")
+        assert p["description"].startswith("Welcome to the highly desirable neighbourhood of Riverview Park!")
+        assert ("Annual Property Taxes", "$6,373.44 (CAD)") in p["details"]
+        assert p["location_description"] == "Cross Streets: Coronation & Chomley. ** Directions: Coronation to Chomley."
+        assert p["mls"] == "X14250338"
+        assert p["coords"] == (45.4094091, -75.6462661)
+
+    def test_rental_listing_and_its_rooms(self):
+        p = _rent()
+        assert p["transaction"] == "rent"
+        assert p["price"] == "$3,500/Monthly"
+        assert p["price_value"] == 3500
+        assert p["rooms"][:2] == [
+            ("Main level Bedroom", "3.523 m x 3.381 m"),
+            ("Bedroom 2", "3.321 m x 2.586 m"),
         ]
-        assert p["location_description"] == "Cross Streets: Main."
-        assert p["agent"] == "Jane Agent"
-        assert p["brokerage"] == "ACME REALTY Brokerage"
-        assert p["mls"] == "X999999"
-        assert p["coords"] == (45.42, -75.70)
+        assert p["location_description"] == "Coronation Avenue and Weyburn Street"
 
-    @pytest.mark.parametrize(
-        "signal",
-        [
-            '<script>window.listing={"TransactionTypeId":"3"}</script>',
-            "<div>For Rent</div>",
-            '<div id="listingPriceValue">$2,450 / month</div>',
-        ],
-    )
-    def test_rental_transaction_is_inferred_from_ssr(self, signal):
-        html = _LISTING_HTML.replace(
-            '<div id="listingPriceValue">$500,000</div>',
-            signal
-            if "listingPriceValue" in signal
-            else '<div id="listingPriceValue">$2,450</div>' + signal,
-        )
+    def test_french_price_keeps_its_thousands(self):
+        """The French page writes the price as ``924 900 $``, grouped with a no-break space."""
+        p = _sale_fr()
+        assert p["price"] == "924\xa0900 $"
+        assert p["price_value"] == 924900
 
-        parsed = api.parse_listing_html(
-            html,
-            "https://www.realtor.ca/real-estate/123/1-main-st",
-        )
-
-        assert parsed["transaction"] == "rent"
+    def test_french_mls_number_is_read(self):
+        """The French page labels it ``Numéro MLS® :``, which an English-only pattern never matches."""
+        assert _sale_fr()["mls"] == "X14250338"
 
     @pytest.mark.asyncio
     async def test_rental_similar_listings_use_rent_price_filters(self):
-        parsed = {
-            "id": "123",
-            "coords": (45.42, -75.70),
-            "price_value": 2000,
-            "transaction": "rent",
-        }
+        similar = _json("similar_30587689_rent.json")
         with patch(
-            "fetchaller.realtor.api.property_search",
-            new_callable=AsyncMock,
-            return_value={"Results": [_SAMPLE_RESULT]},
+            "fetchaller.realtor.api.property_search", new_callable=AsyncMock, return_value=similar,
         ) as search:
-            await api.get_similar_listings(parsed)
+            found = await api.get_similar_listings(_rent())
 
         kwargs = search.await_args.kwargs
         assert kwargs["transaction"] == "rent"
-        assert kwargs["min_price"] == 1200
-        assert kwargs["max_price"] == 3000
+        assert (kwargs["min_price"], kwargs["max_price"]) == (2100, 5250)
+        # api2 returns the listing itself among its neighbours; it is never its own "similar listing".
+        assert similar["Results"][0]["Id"] == "30587689"
+        assert [r["Id"] for r in found] == [r["Id"] for r in similar["Results"][1:7]]
+
+
+class TestExtractAgent:
+    """The office card is ``<name> <Brokerage|Bureau de courtage> <address> <phone>``, or no keyword at all."""
+
+    def _agent(self, name: str):
+        return api._extract_agent(BeautifulSoup(_html(name), "lxml"))
+
+    def test_english_brokerage(self):
+        assert self._agent("listing_30587687_sale_en.html") == ("Agent 46", "AVENUE NORTH REALTY INC. Brokerage")
+
+    def test_french_brokerage(self):
+        # Splitting only on EN 'Brokerage' left FR brokerages full of address junk.
+        _, brokerage = self._agent("listing_30587687_sale_fr.html")
+        assert brokerage == "AVENUE NORTH REALTY INC. Bureau de courtage"
+
+    def test_fallback_trims_address_when_no_keyword(self):
+        """British Columbia cards name no designation: the street address starts at ``#310 - 638``."""
+        _, brokerage = self._agent("listing_30588330_sale_vancouver.html")
+        assert brokerage == "Coldwell Banker Prestige Realty"
+
+
+class TestRenderListing:
+    @pytest.mark.asyncio
+    async def test_detail(self):
+        parsed = _rent()
+        with patch(
+            "fetchaller.realtor.api.property_search", new_callable=AsyncMock,
+            return_value=_json("similar_30587689_rent.json"),
+        ):
+            similar = await api.get_similar_listings(parsed)
+        out = render.render_listing_detail(parsed, similar=similar)
+
+        assert out.startswith("# 1487 CAVERLEY STREET Ottawa, Ontario K1G0X9\n\n**$3,500/Monthly** · 3 Beds · 1 Bath")
+        assert "_MLS X14250394 · Listed by Agent 60 / SUTTON GROUP - OTTAWA REALTY Brokerage_" in out
+        assert "## Description\n\nBeautifully Updated Single-Family Home for Rent" in out
+        # The key facts lead the details, in their fixed order.
+        assert "## Property Details\n\n- **Property Type:** Single Family\n- **Building Type:** House\n- **Title:**" in out
+        assert "## Rooms\n\n- **Main level Bedroom** — 3.523 m x 3.381 m" in out
+        assert "## Location\n\nCoronation Avenue and Weyburn Street" in out
+        assert (
+            "## Similar Listings Nearby\n\n"
+            "1. **$2,100/Monthly** — 206 - 316 SAVARD AVENUE, Ottawa, Ontario K1L7S2\n"
+            "   2 bed · 1 bath · Apartment · 74.3218 m2\n"
+        ) in out
+        assert "   Agent 67 / EXP REALTY\n" in out
+        assert out.endswith(RENT_URL)
 
 
 class TestWaferErrorTyped:

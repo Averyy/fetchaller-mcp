@@ -1,0 +1,1425 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" dir="ltr" lang="en" id="vbulletin_html">
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<meta id="e_vb_meta_bburl" name="vb_meta_bburl" content="https://www.vbforums.com" />
+
+<base href="https://www.vbforums.com/" /><!--[if IE]></base><![endif]-->
+<meta name="generator" content="vBulletin 4.2.5" />
+
+	<link rel="Shortcut Icon" href="https://www.vbforums.com/favicon.ico" type="image/x-icon" />
+
+
+
+
+
+
+
+
+
+<link rel="preload" href="https://cmp.inmobi.com/choice/vPn77x7pBG57Y/www.vbforums.com/choice.js?tag_version=V3" as="script" />
+
+
+
+
+
+
+	<link rel="alternate" type="application/rss+xml" title="VBForums RSS Feed" href="https://www.vbforums.com/external.php?type=RSS2" />
+	
+		<link rel="alternate" type="application/rss+xml" title="VBForums - CodeBank - Visual Basic 6 and earlier - RSS Feed" href="https://www.vbforums.com/external.php?type=RSS2&amp;forumids=43" />
+	
+
+
+
+	<link rel="stylesheet" type="text/css" href="css.php?styleid=13&amp;langid=1&amp;d=1633468704&amp;td=ltr&amp;sheet=bbcode.css,editor.css,popupmenu.css,reset-fonts.css,vbulletin.css,vbulletin-chrome.css,vbulletin-formcontrols.css," />
+
+	<!--[if lt IE 8]>
+	<link rel="stylesheet" type="text/css" href="css.php?styleid=13&amp;langid=1&amp;d=1633468704&amp;td=ltr&amp;sheet=popupmenu-ie.css,vbulletin-ie.css,vbulletin-chrome-ie.css,vbulletin-formcontrols-ie.css,editor-ie.css" />
+	<![endif]-->
+
+
+
+
+
+
+
+<link rel="preload" href="https://securepubads.g.doubleclick.net/tag/js/gpt.js" as="script">
+
+<meta NAME="DCSext.tax" content="product development programming languages visual basic,product development,product development components libraries .net,product development programming languages c cplusplus visualcplusplus" />
+<meta NAME="DCSext.qse_b2b_tax" content="product development programming languages visual basic,product development,product development components libraries .net,product development programming languages c cplusplus visualcplusplus" />
+
+
+	<meta name="keywords" content="project, webview2, navigate, webbrowser, vb6, vbwebview2impl.tlb, runtime, webview2loader.dll, cwebview2.cls, files, needed, source, drop, webbrowser.ctl, microsoft, cwebview2callback.cls, windows, exe, external, folder, make, stop, small, usercontrol, wrapper, cwebview2, wqwetos, edge, postdata, underscore, full, readme, release, notes, zip, https://github.com/lewis-miller/vb6-webbrowser-webview2, bugs, toolbox, form, big, add, wqweto, browse, references, vladimir, vissoultchev, works, present, navigatewithwebresourcerequest, tweak" />
+	<meta name="description" content="Put together a drop-in VB6 WebBrowser UserControl backed by Edge WebView2 using wqweto's cWebView2 wrapper. It follows the old ieframe.dll WebBrowser interface (Navigate, Navigate2, GoBack, GoForward, Refresh, ExecWB, BeforeNavigate2, DocumentComplete, etc.) plus a bunch of extra WebView2 helpers like JS calls, screenshots, PDF export, cookies, and dark mode. No OCX to compile or register -- just drop the source files straight into a project. 
+ 
+196841 
+ 
+Files needed in your project: 
+-" />
+
+	<title> [VB6] WebBrowser Navigator-VBForums</title>
+	<link rel="canonical" href="showthread.php?912407-VB6-WebBrowser-Navigator" />
+	
+	
+	
+	
+	
+	
+	
+	
+	
+		
+	
+
+	
+		<link rel="stylesheet" type="text/css" href="css.php?styleid=13&amp;langid=1&amp;d=1633468704&amp;td=ltr&amp;sheet=toolsmenu.css,postlist.css,showthread.css,postbit.css,options.css,attachment.css,poll.css,lightbox.css" />
+	
+	<!--[if lt IE 8]><link rel="stylesheet" type="text/css" href="css.php?styleid=13&amp;langid=1&amp;d=1633468704&amp;td=ltr&amp;sheet=toolsmenu-ie.css,postlist-ie.css,showthread-ie.css,postbit-ie.css,poll-ie.css" /><![endif]-->
+<link rel="stylesheet" type="text/css" href="css.php?styleid=13&amp;langid=1&amp;d=1633468704&amp;td=ltr&amp;sheet=additional.css" />
+
+</head>
+
+<body onload="if (document.body.scrollIntoView &amp;&amp; fetch_object('currentPost') &amp;&amp; (window.location.href.indexOf('#') == -1 || window.location.href.indexOf('#post') &gt; -1)) { fetch_object('currentPost').scrollIntoView(true); }">
+
+
+
+
+
+
+
+
+<div class="above_body"> 
+<div id="header" class="floatcontainer doc_header">
+
+<table style="clear:both;color: #0D5692;
+    font: 10pt verdana,geneva,lucida,'lucida grande',arial,helvetica,sans-serif;" width="100%" cellspacing="0" cellpadding="0" border="0" align="center">
+  <tr>
+    <td align="center">
+
+
+     </div>
+    </td>
+  </tr>
+</table>
+
+
+	<div id="toplinks" class="toplinks">
+		
+			<ul class="nouser">
+			
+				<li><a href="register.php" rel="nofollow">Register</a></li>
+			
+				<li><a rel="help" href="faq.php">Help</a></li>
+				<li>
+			
+			<form id="navbar_loginform" action="login.php?do=login" method="post" onsubmit="md5hash(vb_login_password, vb_login_md5password, vb_login_md5password_utf, 0)">
+				<fieldset id="logindetails" class="logindetails">
+					<div>
+						<div>
+					<input type="text" class="textbox default-value" name="vb_login_username" id="navbar_username" size="10" accesskey="u" tabindex="101" value="User Name" />
+					<input type="password" class="textbox" tabindex="102" name="vb_login_password" id="navbar_password" size="10" />
+					<input type="text" class="textbox default-value" tabindex="102" name="vb_login_password_hint" id="navbar_password_hint" size="10" value="Password" style="display:none;" />
+					<input type="submit" class="loginbutton" tabindex="104" value="Log in" title="Enter your username and password in the boxes provided to login, or click the 'register' button to create a profile for yourself." accesskey="s" />
+						</div>
+					</div>
+				</fieldset>
+				<div id="remember" class="remember">
+					<label for="cb_cookieuser_navbar"><input type="checkbox" name="cookieuser" value="1" id="cb_cookieuser_navbar" class="cb_cookieuser_navbar" accesskey="c" tabindex="103" /> Remember Me?</label>
+				</div>
+
+				<input type="hidden" name="s" value="" />
+				<input type="hidden" name="securitytoken" value="guest" />
+				<input type="hidden" name="do" value="login" />
+				<input type="hidden" name="vb_login_md5password" />
+				<input type="hidden" name="vb_login_md5password_utf" />
+			</form>
+			
+				</li>
+				
+			</ul>
+		
+	</div>
+
+<div style="width: 250px; float: right; margin-right: 25px; margin-top: 5px;">
+
+</div>
+
+
+<div style="width: 290px; float: right; margin-right: 25px; margin-top: 5px;">
+	
+  
+<gcse:search></gcse:search>
+</div>
+
+
+	<div style="width: 176px; float: left; margin-right: 25px; margin-top: 0px;"><a name="top" href="index.php" class="logo-image"><img src="/images/misc/logo.gif" alt="VBForums - Visual Basic and VB .NET Discussions and More!" /></a></div>
+
+	<div class="ad_global_header">
+		 
+		 
+	</div>
+	<hr />
+</div>
+<div id="navbar" class="navbar">
+	<ul id="navtabs" class="navtabs floatcontainer">
+		
+		
+	
+		<li class="selected" id="vbtab_forum">
+			<a class="navtab" href="forum.php">Forum</a>
+		</li>
+		
+		
+			<ul class="floatcontainer">
+				
+					
+						
+							<li id="vbflink_newposts"><a href="search.php?do=getnew&amp;contenttype=vBForum_Post">New Posts</a></li>
+						
+					
+				
+					
+						
+							<li id="vbflink_faq"><a href="faq.php">FAQ</a></li>
+						
+					
+				
+					
+						
+							<li id="vbflink_calendar"><a href="calendar.php">Calendar</a></li>
+						
+					
+				
+					
+						<li class="popupmenu" id="vbmenu_actions">
+							<a href="javascript://" class="popupctrl">Forum Actions</a>
+							<ul class="popupbody popuphover">
+								
+									<li id="vbalink_mfr"><a href="forumdisplay.php?do=markread&amp;markreadhash=guest">Mark Forums Read</a></li>
+								
+							</ul>
+						</li>
+					
+				
+					
+						<li class="popupmenu" id="vbmenu_qlinks">
+							<a href="javascript://" class="popupctrl">Quick Links</a>
+							<ul class="popupbody popuphover">
+								
+									<li id="vbqlink_posts"><a href="search.php?do=getdaily&amp;contenttype=vBForum_Post">Today's Posts</a></li>
+								
+									<li id="vbqlink_leaders"><a href="showgroups.php">View Site Leaders</a></li>
+								
+							</ul>
+						</li>
+					
+				
+			</ul>
+		
+
+	
+		<li  id="vbtab_whatsnew">
+			<a class="navtab" href="activity.php">What's New?</a>
+		</li>
+		
+		
+
+		
+<div id="showAdvertiserDisclosure"><a href="#footerDisclaimerText">Advertiser Disclosure</a></div>
+
+	</ul>
+	
+		<div id="globalsearch" class="globalsearch">
+			<form action="search.php?do=process" method="post" id="navbar_search" class="navbar_search">
+				
+				<input type="hidden" name="securitytoken" value="guest" />
+				<input type="hidden" name="do" value="process" />
+				<span class="textboxcontainer"><span><input type="text" value="" name="query" class="textbox" tabindex="99"/></span></span>
+				<span class="buttoncontainer"><span><input type="image" class="searchbutton" src="/images/buttons/search.png" name="submit" onclick="document.getElementById('navbar_search').submit;" tabindex="100"/></span></span>
+			</form>
+			<ul class="navbar_advanced_search">
+				<li><a href="search.php" accesskey="4">Advanced Search</a></li>
+				
+			</ul>
+		</div>
+	
+</div>
+</div>
+
+<div class="body_wrapper">
+
+<table width="100%" cellspacing="0" cellpadding="0" border="0" style="background-color:#FFFFFF" id="main">
+  <tr>
+    <td valign="top" style="min-width:600px;">
+
+<div id="breadcrumb" class="breadcrumb">
+	<ul class="floatcontainer">
+		<li class="navbithome"><a href="index.php" accesskey="1"><img src="/images/misc/navbit-home.png" alt="Home" /></a></li>
+		
+	<li class="navbit"><a href="index.php">VBForums</a></li>
+
+	<li class="navbit"><a href="forumdisplay.php?36-VBForums-CodeBank">VBForums CodeBank</a></li>
+
+	<li class="navbit"><a href="forumdisplay.php?43-CodeBank-Visual-Basic-6-and-earlier">CodeBank - Visual Basic 6 and earlier</a></li>
+
+		
+	<li class="navbit lastnavbit"><span> [VB6] WebBrowser Navigator</span></li>
+
+	</ul>
+	<hr />
+</div>
+
+
+ 
+
+
+	<form action="profile.php?do=dismissnotice" method="post" id="notices" class="notices">
+		<input type="hidden" name="do" value="dismissnotice" />
+		<input type="hidden" name="s" value="" />
+		<input type="hidden" name="securitytoken" value="guest" />
+		<input type="hidden" id="dismiss_notice_hidden" name="dismiss_noticeid" value="" />
+		<input type="hidden" name="url" value="" />
+		<ol>
+			<li class="restore" id="navbar_notice_1">
+	
+	If this is your first visit, be sure to
+		check out the <a href="faq.php" target="_blank"><b>FAQ</b></a> by clicking the
+		link above. You may have to <a href="register.php" target="_blank"><b>register</b></a>
+		before you can post: click the register link above to proceed. To start viewing messages,
+		select the forum that you want to visit from the selection below.
+</li>
+		</ol>
+	</form>
+
+
+
+
+
+	<div id="above_postlist" class="above_postlist">
+		
+		<div id="pagination_top" class="pagination_top">
+		
+			<div id="postpagestats_above" class="postpagestats">
+				Results 1 to 2 of 2
+			</div>
+		</div>
+	</div>
+	<div id="pagetitle" class="pagetitle">
+		<h1 style="float:left;">
+			Thread: <span class="threadtitle"><a href="showthread.php?912407-VB6-WebBrowser-Navigator" title="Reload this Page">[VB6] WebBrowser Navigator</a></span>
+		</h1>
+		
+
+
+
+
+<div class="social_networks" style="position: absolute;margin-top: -1px;display:none;">  
+<a class="facebook" href="https://www.facebook.com/sharer.php?u=https://www.vbforums.com%2Fshowthread.php%3F912407%26p%3D%23post&send=true&layout=box_count&width=450&show_faces=false&action=like&colorscheme=light&font&height=90" onclick="javascript:window.open(this.href, '', 'menubar=no,toolbar=no,resizable=yes,scrollbars=yes,width=600,height=600');return false;" style=" padding: 10px 18px; border-radius: 50%;background-image: url('/hqb2b/img/social-share/facebook.png');background-repeat: no-repeat;background-position:center;background-color: #000;margin-left: 5px;"></a>
+  
+<a class="twitter" href="https://twitter.com/share?text=[VB6] WebBrowser Navigator&url=https://www.vbforums.com%2Fshowthread.php%3F912407%26p%3D%23post&source=webclient" onclick="javascript:window.open(this.href, '', 'menubar=no,toolbar=no,resizable=yes,scrollbars=yes,width=600,height=600');return false;" style="padding: 10px 18px; border-radius: 50%;background-image:url('/hqb2b/img/social-share/tw.png');background-repeat: no-repeat;background-position:center;background-color: #000;margin-left: 5px;"></a>
+  
+<a class="linkedin" href="http://www.linkedin.com/shareArticle?mini=true&url=https://www.vbforums.com%2Fshowthread.php%3F912407%26p%3D%23post&title=[VB6] WebBrowser Navigator&summary=&source=VBForums" onclick="javascript:window.open(this.href, '', 'menubar=no,toolbar=no,resizable=yes,scrollbars=yes,width=1010,height=600');return false;" style="padding: 10px 18px; border-radius: 50%;background-image: url('/hqb2b/img/social-share/linkedin.png');background-repeat: no-repeat;background-position:center;background-color: #000;margin-left: 5px;"></a>
+</div>
+<a class="share_arrow" href="javascript:showicons();" style="position: absolute;margin-top: -12px;margin-left: 15px;"><img src="/hqb2b/img/social-share/share-icon.png" alt="share-icon"/></a>
+
+
+
+
+	</div>
+	<div id="thread_controls" class="thread_controls toolsmenu" style="margin-top:18px;">
+		<div>
+		<ul id="postlist_popups" class="postlist_popups popupgroup">
+			
+			
+			<li class="popupmenu" id="threadtools">
+				<h6><a class="popupctrl" href="javascript://">Thread Tools</a></h6>
+				<ul class="popupbody popuphover">
+					<li><a href="printthread.php?t=912407&amp;pp=40&amp;page=1" accesskey="3" rel="nofollow">Show Printable Version</a></li>
+					
+					<li>
+						
+					</li>
+					
+					
+					
+					
+					
+				</ul>
+			</li>
+
+			
+
+			
+
+			
+
+			
+				<li class="popupmenu" id="displaymodes">
+					<h6><a class="popupctrl" href="javascript://">Display</a></h6>
+					<ul class="popupbody popuphover">
+						<li><label>Linear Mode</label></li>
+						<li><a href="showthread.php?912407-VB6-WebBrowser-Navigator&amp;mode=hybrid"> Switch to Hybrid Mode</a></li>
+						<li><a href="showthread.php?912407-VB6-WebBrowser-Navigator&amp;p=5694379&amp;mode=threaded#post5694379"> Switch to Threaded Mode</a></li>
+					</ul>
+				</li>
+			
+
+			
+			</ul>
+		</div>
+	</div>
+
+<div id="postlist" class="postlist restrain">
+	
+
+	
+
+	
+		<ol id="posts" class="posts" start="1">
+			
+<li class="postbitlegacy postbitim postcontainer old" id="post_5694379">
+
+
+	<div class="posthead">
+			<span class="postdate old">
+				
+					<span class="date">Dec 8th, 2026,&nbsp;<span class="time">01:50 PM</span></span>
+				
+			</span>
+			<span class="nodecontrols">
+				
+					<a name="post5694379" href="showthread.php?912407-VB6-WebBrowser-Navigator&amp;p=5694379&amp;viewfull=1#post5694379" class="postcounter">#1</a><a id="postcount5694379" name="1"></a>
+				
+				
+				
+			</span>
+	</div>
+	<div class="postdetails">
+		<div class="userinfo">
+			<div class="username_container">
+			
+				<div class="popupmenu memberaction">
+	<a class="username offline popupctrl" href="member.php?113436-vbLewis" title="vbLewis is offline"><strong>vbLewis</strong></a>
+	<ul class="popupbody popuphover memberaction_body">
+		<li class="left">
+			<a href="member.php?113436-vbLewis" class="siteicon_profile">
+				View Profile
+			</a>
+		</li>
+		
+		<li class="right">
+			<a href="search.php?do=finduser&amp;userid=113436&amp;contenttype=vBForum_Post&amp;showposts=1" class="siteicon_forum" rel="nofollow">
+				View Forum Posts
+			</a>
+		</li>
+		
+		
+		
+		
+		
+		
+		
+		
+
+		
+
+		
+		
+	</ul>
+</div>
+				<img class="inlineimg onlinestatus" src="/images/statusicon/user-offline.png" alt="vbLewis is offline" border="0" />
+
+			
+			</div>
+
+<p /><div class="smallfont"><b>Thread Starter</b></div>
+
+			<span class="usertitle">
+				Addicted Member
+			</span>
+ 
+			
+			
+			
+				<span class="postbit_reputation" id="repdisplay_5694379_113436" title="vbLewis has a spectacular aura about (150+)">
+					
+						<img class="repimg" src="/images/reputation/reputation_pos.png" alt="" />
+					
+						<img class="repimg" src="/images/reputation/reputation_pos.png" alt="" />
+					
+				</span>
+			
+			
+			<a class="postuseravatar" href="member.php?113436-vbLewis" title="vbLewis is offline">
+				<img src="image.php?u=113436&amp;dateline=1794858420" alt="vbLewis's Avatar" title="vbLewis's Avatar" />
+			</a>
+			 
+			
+				<hr />
+				<dl class="userinfo_extra">
+					<dt>Join Date</dt> <dd>Feb 2009</dd>
+					<dt>Location</dt> <dd>Ohio, USA</dd>
+					
+					<dt>Posts</dt> <dd>134</dd>	
+					
+				</dl>
+				
+
+
+				
+				<div class="imlinks">
+					    
+				</div>
+			
+		</div>
+		<div class="postbody">
+			<div class="postrow has_after_content">
+				
+				
+				<h2 class="title icon">
+					[VB6] WebBrowser Navigator
+				</h2>
+				
+
+
+						
+							
+							
+						
+						
+				<div class="content">
+					<div id="post_message_5694379">
+						<blockquote class="postcontent restore ">
+							Put together a drop-in VB6 WebBrowser UserControl backed by Edge WebView2 using wqweto's cWebView2 wrapper. It follows the old ieframe.dll WebBrowser interface (Navigate, Navigate2, GoBack, GoForward, Refresh, ExecWB, BeforeNavigate2, DocumentComplete, etc.) plus a bunch of extra WebView2 helpers like JS calls, screenshots, PDF export, cookies, and dark mode. No OCX to compile or register -- just drop the source files straight into a project.<br />
+<br />
+<img src="https://www.vbforums.com/attachment.php?attachmentid=196841&amp;d=1796755791" border="0" alt="Name:  screenshot.jpg
+Views: 96
+Size:  24.1 KB"  /><br />
+<br />
+Files needed in your project:<br />
+- WebBrowser.ctl / WebBrowser.ctx - the UserControl<br />
+- cWebView2.cls / cWebView2Callback.cls - wqweto's VB6 WebView2 wrapper<br />
+- VBWebView2Impl.tlb - compile-time typelib (not needed at runtime)<br />
+- WebView2Loader.dll - Microsoft's loader DLL (keep next to your EXE or in an External\ folder)<br />
+<br />
+There is also a small demo project in the \test folder (TestBrowser.vbp) to try it out.<br />
+<br />
+Requirements:<br />
+- Microsoft Edge WebView2 Runtime (already on Windows 11, free download from Microsoft for older Windows)<br />
+<br />
+How to use:<br />
+1. Open your Std-EXE project in VB6<br />
+2. Go to Project -&gt; References, browse to VBWebView2Impl.tlb<br />
+3. Add cWebView2Callback.cls, cWebView2.cls, and WebBrowser.ctl to the project<br />
+4. Drop WebBrowser onto a form from the toolbox<br />
+5. Make sure WebView2Loader.dll is next to your EXE (or in \External)<br />
+<br />
+A few notes:<br />
+- Stop_ has an underscore since Stop is a reserved word in VB6<br />
+- Calling Navigate while the control is still starting up will queue it and navigate as soon as WebView2 finishes loading<br />
+- cWebView2.cls has a small tweak in NavigateWithWebResourceRequest so PostData works from Navigate<br />
+- If Initialize fails, check wb.LastError and make sure WebView2Loader.dll and the WebView2 Runtime are present<br />
+- This is version 1.0 so it might be buggy. please report any bugs! Thanks!<br />
+<br />
+Full source, README, and release zip:<br />
+<a rel="nofollow" href="https://github.com/Lewis-Miller/VB6-WebBrowser-WebView2" target="_blank" rel="nofollow">https://github.com/Lewis-Miller/VB6-WebBrowser-WebView2</a><br />
+<br />
+Big thanks to wqweto (Vladimir Vissoultchev) for cWebView2 and VBWebView2Impl.tlb.<br />
+<br />
+<a href="https://www.vbforums.com/attachment.php?attachmentid=196840&amp;d=1796755611"  title="Name:  VB6-WebBrowser-v1.0.zip
+Views: 28
+Size:  63.2 KB">VB6-WebBrowser-v1.0.zip</a>
+						</blockquote>
+					</div>
+
+					
+				</div>
+			</div>
+			
+			<div class="after_content">
+				
+				
+				<blockquote class="postcontent lastedited">
+					
+						Last edited by vbLewis; Dec 8th, 2026 at <span class="time">02:42 PM</span>.
+					
+					
+				</blockquote>
+				
+				
+				
+				
+					
+				
+				
+					<blockquote class="signature restore"><div class="signaturecontainer"><a rel="nofollow" href="https://github.com/Lewis-Miller/vb6-json-fast" target="_blank" rel="nofollow"><b><font color="#C0392B">{JSonFast &amp; JSonWrite (300+ MB/s)}</font></b></a> | <a rel="nofollow" href="https://github.com/Lewis-Miller/VBCCR-Upgraded" target="_blank" rel="nofollow"><b><font color="#0E7C7B">{VBCCR-Upgraded}</font></b></a> | <a rel="nofollow" href="https://github.com/Lewis-Miller/VB6-WebBrowser-WebView2" target="_blank" rel="nofollow"><b><font color="#1A73E8">{WebBrowser (WebView2)}</font></b></a> | <a rel="nofollow" href="https://github.com/Lewis-Miller/VB6-Frx-Browser" target="_blank" rel="nofollow"><b><font color="#7B2CBF">{FRX Browser}</font></b></a> | <a rel="nofollow" href="https://github.com/Lewis-Miller/VBWebsocket" target="_blank" rel="nofollow"><b><font color="#D35400">{VB6 Websocket UserControl}</font></b></a> | <a rel="nofollow" href="https://github.com/Lewis-Miller/vbMD" target="_blank" rel="nofollow"><b><font color="#2E7D32">{vbMD-Markdown Viewer}</font></b></a> | <a rel="nofollow" href="https://github.com/Lewis-Miller/Puzzle-Generator" target="_blank" rel="nofollow"><b><font color="#AD1457">{Puzzle Constructor}</font></b></a> | <a rel="nofollow" href="https://github.com/Lewis-Miller" target="_blank" rel="nofollow"><b><font color="#0066CC">{GitHub}</font></b></a></div></blockquote>
+				
+				
+			</div>
+			
+			<div class="cleardiv"></div>
+		</div>
+	</div>
+		<div class="postfoot">
+			
+			<div class="textcontrols floatcontainer">
+				<span class="postcontrols">
+					<img style="display:none" id="progress_5694379" src="/images/misc/progress.gif" alt="" />
+					
+					
+					
+						<a id="qrwq_5694379" class="newreply" href="newreply.php?do=newreply&amp;p=5694379" rel="nofollow" title="Reply With Quote"><img id="quoteimg_5694379" src="clear.gif" alt="Reply With Quote" />  Reply With Quote</a> 
+					
+					
+					
+				</span>
+				<span class="postlinking">
+
+  
+<a class="facebook" href="https://www.facebook.com/sharer.php?u=https://www.vbforums.com%2Fshowthread.php%3F912407%26p%3D5694379%23post5694379&send=true&layout=box_count&width=450&show_faces=false&action=like&colorscheme=light&font&height=90" onclick="javascript:window.open(this.href, '', 'menubar=no,toolbar=no,resizable=yes,scrollbars=yes,width=600,height=600');return false;" style="padding: 18px; border-radius: 50%;background-image: url('/hqb2b/img/social-share/facebook.png'); background-color: #000;background-repeat:no-repeat; background-position:center;margin-left: 5px;"></a>
+  
+<a class="twitter" href="https://twitter.com/share?text=[VB6] WebBrowser Navigator&url=https://www.vbforums.com%2Fshowthread.php%3F912407%26p%3D5694379%23post5694379&source=webclient" onclick="javascript:window.open(this.href, '', 'menubar=no,toolbar=no,resizable=yes,scrollbars=yes,width=600,height=600');return false;" style="padding: 18px; border-radius: 50%;background-image: url('/hqb2b/img/social-share/tw.png'); background-color: #000;background-repeat:no-repeat; background-position:center;margin-left: 5px;"></a>
+  
+<a class="linkedin" href="https://www.linkedin.com/shareArticle?mini=true&url=https://www.vbforums.com%2Fshowthread.php%3F912407%26p%3D5694379%23post5694379&title=[VB6] WebBrowser Navigator&summary=&source=VBForums" onclick="javascript:window.open(this.href, '', 'menubar=no,toolbar=no,resizable=yes,scrollbars=yes,width=1010,height=600');return false;" style="padding: 18px; border-radius: 50%;background-image: url('/hqb2b/img/social-share/linkedin.png'); background-color: #000;background-repeat:no-repeat; background-position:center;margin-left: 5px;"></a>
+
+
+					
+						
+					
+
+					
+					
+					
+					
+
+					
+					
+
+					
+					
+					
+					
+					
+				</span>
+			
+			</div>
+		</div>
+	<hr />
+</li>
+
+<li class="postbitlegacy postbitim postcontainer old" id="post_5694390">
+
+
+	<div class="posthead">
+			<span class="postdate old">
+				
+					<span class="date">Dec 9th, 2026,&nbsp;<span class="time">08:32 AM</span></span>
+				
+			</span>
+			<span class="nodecontrols">
+				
+					<a name="post5694390" href="showthread.php?912407-VB6-WebBrowser-Navigator&amp;p=5694390&amp;viewfull=1#post5694390" class="postcounter">#2</a><a id="postcount5694390" name="2"></a>
+				
+				
+				
+			</span>
+	</div>
+	<div class="postdetails">
+		<div class="userinfo">
+			<div class="username_container">
+			
+				<div class="popupmenu memberaction">
+	<a class="username offline popupctrl" href="member.php?271261-yokesee" title="yokesee is offline"><strong>yokesee</strong></a>
+	<ul class="popupbody popuphover memberaction_body">
+		<li class="left">
+			<a href="member.php?271261-yokesee" class="siteicon_profile">
+				View Profile
+			</a>
+		</li>
+		
+		<li class="right">
+			<a href="search.php?do=finduser&amp;userid=271261&amp;contenttype=vBForum_Post&amp;showposts=1" class="siteicon_forum" rel="nofollow">
+				View Forum Posts
+			</a>
+		</li>
+		
+		
+		
+		
+		
+		
+		
+		
+
+		
+
+		
+		
+	</ul>
+</div>
+				<img class="inlineimg onlinestatus" src="/images/statusicon/user-offline.png" alt="yokesee is offline" border="0" />
+
+			
+			</div>
+
+
+
+			<span class="usertitle">
+				Fanatic Member
+			</span>
+ 
+			
+			
+			
+				<span class="postbit_reputation" id="repdisplay_5694390_271261" title="yokesee has a spectacular aura about (100+)">
+					
+						<img class="repimg" src="/images/reputation/reputation_pos.png" alt="" />
+					
+						<img class="repimg" src="/images/reputation/reputation_pos.png" alt="" />
+					
+				</span>
+			
+			 
+			
+				<hr />
+				<dl class="userinfo_extra">
+					<dt>Join Date</dt> <dd>Jun 2016</dd>
+					<dt>Location</dt> <dd>España</dd>
+					
+					<dt>Posts</dt> <dd>653</dd>	
+					
+				</dl>
+				
+
+
+				
+				<div class="imlinks">
+					    
+				</div>
+			
+		</div>
+		<div class="postbody">
+			<div class="postrow">
+				
+				
+				<h2 class="title icon">
+					Re: [VB6] WebBrowser Navigator
+				</h2>
+				
+
+
+						
+						
+							
+						
+				<div class="content">
+					<div id="post_message_5694390">
+						<blockquote class="postcontent restore ">
+							good job work fine<img src="images/smilies/smile.gif" border="0" alt="" title="Smilie" class="inlineimg" />
+						</blockquote>
+					</div>
+
+					
+				</div>
+			</div>
+			
+			<div class="cleardiv"></div>
+		</div>
+	</div>
+		<div class="postfoot">
+			
+			<div class="textcontrols floatcontainer">
+				<span class="postcontrols">
+					<img style="display:none" id="progress_5694390" src="/images/misc/progress.gif" alt="" />
+					
+					
+					
+						<a id="qrwq_5694390" class="newreply" href="newreply.php?do=newreply&amp;p=5694390" rel="nofollow" title="Reply With Quote"><img id="quoteimg_5694390" src="clear.gif" alt="Reply With Quote" />  Reply With Quote</a> 
+					
+					
+					
+				</span>
+				<span class="postlinking">
+
+  
+<a class="facebook" href="https://www.facebook.com/sharer.php?u=https://www.vbforums.com%2Fshowthread.php%3F912407%26p%3D5694390%23post5694390&send=true&layout=box_count&width=450&show_faces=false&action=like&colorscheme=light&font&height=90" onclick="javascript:window.open(this.href, '', 'menubar=no,toolbar=no,resizable=yes,scrollbars=yes,width=600,height=600');return false;" style="padding: 18px; border-radius: 50%;background-image: url('/hqb2b/img/social-share/facebook.png'); background-color: #000;background-repeat:no-repeat; background-position:center;margin-left: 5px;"></a>
+  
+<a class="twitter" href="https://twitter.com/share?text=[VB6] WebBrowser Navigator&url=https://www.vbforums.com%2Fshowthread.php%3F912407%26p%3D5694390%23post5694390&source=webclient" onclick="javascript:window.open(this.href, '', 'menubar=no,toolbar=no,resizable=yes,scrollbars=yes,width=600,height=600');return false;" style="padding: 18px; border-radius: 50%;background-image: url('/hqb2b/img/social-share/tw.png'); background-color: #000;background-repeat:no-repeat; background-position:center;margin-left: 5px;"></a>
+  
+<a class="linkedin" href="https://www.linkedin.com/shareArticle?mini=true&url=https://www.vbforums.com%2Fshowthread.php%3F912407%26p%3D5694390%23post5694390&title=[VB6] WebBrowser Navigator&summary=&source=VBForums" onclick="javascript:window.open(this.href, '', 'menubar=no,toolbar=no,resizable=yes,scrollbars=yes,width=1010,height=600');return false;" style="padding: 18px; border-radius: 50%;background-image: url('/hqb2b/img/social-share/linkedin.png'); background-color: #000;background-repeat:no-repeat; background-position:center;margin-left: 5px;"></a>
+
+
+					
+						
+					
+
+					
+					
+					
+					
+
+					
+					
+
+					
+					
+					
+					
+					
+				</span>
+			
+			</div>
+		</div>
+	<hr />
+</li>
+
+		</ol>
+		<div class="separator"></div>
+		<div class="postlistfoot">
+			
+		</div>
+
+	
+
+</div>
+
+<div id="below_postlist" class="noinlinemod below_postlist">
+	
+	<div id="pagination_bottom" class="pagination_bottom">
+	
+		<div class="clear"></div>
+<div class="navpopupmenu popupmenu nohovermenu" id="showthread_navpopup">
+	
+		<span class="shade">Quick Navigation</span>
+		<a href="showthread.php?912407-VB6-WebBrowser-Navigator" class="popupctrl"><span class="ctrlcontainer">CodeBank - Visual Basic 6 and earlier</span></a>
+		<a href="showthread.php?912407-VB6-WebBrowser-Navigator&amp;p=5694390#top" class="textcontrol" onclick="document.location.hash='top';return false;">Top</a>
+	
+	<ul class="navpopupbody popupbody popuphover">
+		
+		<li class="optionlabel">Site Areas</li>
+		<li><a href="usercp.php">Settings</a></li>
+		<li><a href="private.php">Private Messages</a></li>
+		<li><a href="subscription.php">Subscriptions</a></li>
+		<li><a href="online.php">Who's Online</a></li>
+		<li><a href="search.php">Search Forums</a></li>
+		<li><a href="index.php">Forums Home</a></li>
+		
+			<li class="optionlabel">Forums</li>
+			
+		
+			
+				<li><a href="forumdisplay.php?21-Visual-Basic">Visual Basic</a>
+					<ol class="d1">
+						
+		
+			
+				<li><a href="forumdisplay.php?25-Visual-Basic-NET">Visual Basic .NET</a>
+					<ol class="d2">
+						
+		
+			
+				<li><a href="forumdisplay.php?90-CodeBank-VB-net">CodeBank - VB.net</a></li>
+			
+		
+			
+					</ol>
+				</li>
+			
+		
+			
+				<li><a href="forumdisplay.php?1-Visual-Basic-6-and-Earlier">Visual Basic 6 and Earlier</a>
+					<ol class="d2">
+						
+		
+			
+				<li><a href="forumdisplay.php?91-CodeBank-Visual-Basic-6-and-earlier">CodeBank - Visual Basic 6 and earlier</a></li>
+			
+		
+			
+					</ol>
+				</li>
+			
+		
+			
+				<li><a href="forumdisplay.php?108-TwinBASIC">TwinBASIC</a>
+					<ol class="d2">
+						
+		
+			
+				<li><a href="forumdisplay.php?109-CodeBank-TwinBASIC">CodeBank - TwinBASIC</a></li>
+			
+		
+			
+					</ol>
+				</li>
+			
+		
+			
+				<li><a href="forumdisplay.php?95-Universal-Windows-Platform-and-Modern-Windows-Experience">Universal Windows Platform and Modern Windows Experience</a></li>
+			
+		
+			
+				<li><a href="forumdisplay.php?107-Xamarin">Xamarin</a></li>
+			
+		
+			
+				<li><a href="forumdisplay.php?70-Mobile-Development">Mobile Development</a></li>
+			
+		
+			
+				<li><a href="forumdisplay.php?4-ASP-VB-Script">ASP, VB Script</a></li>
+			
+		
+			
+				<li><a href="forumdisplay.php?37-Office-Development">Office Development</a></li>
+			
+		
+			
+				<li><a href="forumdisplay.php?3-Database-Development">Database Development</a></li>
+			
+		
+			
+				<li><a href="forumdisplay.php?33-Reporting">Reporting</a></li>
+			
+		
+			
+				<li><a href="forumdisplay.php?8-API">API</a></li>
+			
+		
+			
+				<li><a href="forumdisplay.php?2-Games-and-Graphics-Programming">Games and Graphics Programming</a>
+					<ol class="d2">
+						
+		
+			
+				<li><a href="forumdisplay.php?63-Game-Demos">Game Demos</a></li>
+			
+		
+			
+					</ol>
+				</li>
+			
+		
+			
+				<li><a href="forumdisplay.php?19-COM-and-ActiveX">COM and ActiveX</a></li>
+			
+		
+			
+				<li><a href="forumdisplay.php?64-Network-Programming">Network Programming</a></li>
+			
+		
+			
+				<li><a href="forumdisplay.php?73-Visual-Basic-FAQs">Visual Basic FAQs</a></li>
+			
+		
+			
+					</ol>
+				</li>
+			
+		
+			
+				<li><a href="forumdisplay.php?28-NET-and-More">.NET and More</a>
+					<ol class="d1">
+						
+		
+			
+				<li><a href="forumdisplay.php?31-ASP-NET-And-ASP-NET-Core">ASP.NET And ASP.NET Core</a></li>
+			
+		
+			
+				<li><a href="forumdisplay.php?49-Visual-Basic-NET">Visual Basic .NET</a></li>
+			
+		
+			
+				<li><a href="forumdisplay.php?93-MVC-Net">MVC .Net</a></li>
+			
+		
+			
+				<li><a href="forumdisplay.php?30-C">C#</a></li>
+			
+		
+			
+				<li><a href="forumdisplay.php?105-Microsoft-Azure-and-Cloud-Dev">Microsoft Azure and Cloud Dev</a></li>
+			
+		
+			
+				<li><a href="forumdisplay.php?86-WPF-WCF-WF">WPF, WCF, WF</a></li>
+			
+		
+			
+				<li><a href="forumdisplay.php?40-NET-Architecture-and-Design">.NET Architecture and Design</a></li>
+			
+		
+			
+				<li><a href="forumdisplay.php?88-Silverlight">Silverlight</a></li>
+			
+		
+			
+					</ol>
+				</li>
+			
+		
+			
+				<li><a href="forumdisplay.php?22-General">General</a>
+					<ol class="d1">
+						
+		
+			
+				<li><a href="forumdisplay.php?41-General-Developer-Forum">General Developer Forum</a></li>
+			
+		
+			
+				<li><a href="forumdisplay.php?97-IoT-IoE-and-Maker-Forum">IoT, IoE, and Maker Forum</a></li>
+			
+		
+			
+				<li><a href="forumdisplay.php?77-Testers-and-Testing">Testers and Testing</a></li>
+			
+		
+			
+				<li><a href="forumdisplay.php?92-Application-Testing">Application Testing</a></li>
+			
+		
+			
+				<li><a href="forumdisplay.php?72-Application-Deployment">Application Deployment</a></li>
+			
+		
+			
+				<li><a href="forumdisplay.php?81-Linux-Development">Linux Development</a></li>
+			
+		
+			
+				<li><a href="forumdisplay.php?32-General-PC">General PC</a></li>
+			
+		
+			
+				<li><a href="forumdisplay.php?67-VBForums-Coding-Contests">VBForums Coding Contests</a>
+					<ol class="d2">
+						
+		
+			
+				<li><a href="forumdisplay.php?68-Contest-Entries">Contest Entries</a></li>
+			
+		
+			
+					</ol>
+				</li>
+			
+		
+			
+				<li><a href="forumdisplay.php?51-Code-It-Better">Code It Better</a></li>
+			
+		
+			
+				<li><a href="forumdisplay.php?20-Maths-Forum">Maths Forum</a></li>
+			
+		
+			
+					</ol>
+				</li>
+			
+		
+			
+				<li><a href="forumdisplay.php?23-Other-Languages">Other Languages</a>
+					<ol class="d1">
+						
+		
+			
+				<li><a href="forumdisplay.php?16-Other-BASIC">Other BASIC</a></li>
+			
+		
+			
+				<li><a href="forumdisplay.php?9-C-and-C">C and C++</a></li>
+			
+		
+			
+				<li><a href="forumdisplay.php?10-Java">Java</a></li>
+			
+		
+			
+				<li><a href="forumdisplay.php?27-PHP">PHP</a></li>
+			
+		
+			
+				<li><a href="forumdisplay.php?11-XML-HTML-Javascript-Web-and-CSS">XML, HTML, Javascript, Web and CSS</a></li>
+			
+		
+			
+				<li><a href="forumdisplay.php?94-jQuery">jQuery</a></li>
+			
+		
+			
+				<li><a href="forumdisplay.php?17-Assembly">Assembly</a></li>
+			
+		
+			
+				<li><a href="forumdisplay.php?74-Other-Programming-Languages">Other Programming Languages</a></li>
+			
+		
+			
+					</ol>
+				</li>
+			
+		
+			
+				<li><a href="forumdisplay.php?36-VBForums-CodeBank">VBForums CodeBank</a>
+					<ol class="d1">
+						
+		
+			
+				<li><a href="forumdisplay.php?46-CodeBank-Visual-Basic-NET">CodeBank - Visual Basic .NET</a></li>
+			
+		
+			
+				<li><a href="forumdisplay.php?43-CodeBank-Visual-Basic-6-and-earlier">CodeBank - Visual Basic 6 and earlier</a></li>
+			
+		
+			
+				<li><a href="forumdisplay.php?65-CodeBank-ASP-ASP-NET-Blazor-MVC-Web-API">CodeBank - ASP / ASP.NET / Blazor / MVC / Web API</a></li>
+			
+		
+			
+				<li><a href="forumdisplay.php?44-CodeBank-C">CodeBank - C#</a></li>
+			
+		
+			
+				<li><a href="forumdisplay.php?47-CodeBank-C">CodeBank - C++</a></li>
+			
+		
+			
+				<li><a href="forumdisplay.php?66-CodeBank-Java-J">CodeBank - Java / J#</a></li>
+			
+		
+			
+				<li><a href="forumdisplay.php?82-CodeBank-PHP">CodeBank - PHP</a></li>
+			
+		
+			
+				<li><a href="forumdisplay.php?76-Codebank-Game-Programming">Codebank - Game Programming</a></li>
+			
+		
+			
+				<li><a href="forumdisplay.php?103-CodeBank-JavaScript">CodeBank - JavaScript</a></li>
+			
+		
+			
+				<li><a href="forumdisplay.php?101-Codebank-Cascading-Style-Sheets-(CSS)">Codebank - Cascading Style Sheets (CSS)</a></li>
+			
+		
+			
+				<li><a href="forumdisplay.php?48-CodeBank-Other">CodeBank - Other</a></li>
+			
+		
+			
+					</ol>
+				</li>
+			
+		
+			
+				<li><a href="forumdisplay.php?55-VBForums-UtilityBank">VBForums UtilityBank</a>
+					<ol class="d1">
+						
+		
+			
+				<li><a href="forumdisplay.php?57-UtilityBank-Utilities">UtilityBank - Utilities</a></li>
+			
+		
+			
+				<li><a href="forumdisplay.php?58-UtilityBank-IDE-Add-Ins">UtilityBank - IDE Add-Ins</a></li>
+			
+		
+			
+				<li><a href="forumdisplay.php?59-UtilityBank-Components">UtilityBank - Components</a></li>
+			
+		
+			
+				<li><a href="forumdisplay.php?61-UtilityBank-Tutorials">UtilityBank - Tutorials</a></li>
+			
+		
+			
+				<li><a href="forumdisplay.php?60-UtilityBank-Other">UtilityBank - Other</a></li>
+			
+		
+			
+					</ol>
+				</li>
+			
+		
+			
+				<li><a href="forumdisplay.php?24-Projects">Projects</a>
+					<ol class="d1">
+						
+		
+			
+				<li><a href="forumdisplay.php?13-Project-Requests">Project Requests</a></li>
+			
+		
+			
+				<li><a href="forumdisplay.php?15-Project-Communication-Area">Project Communication Area</a></li>
+			
+		
+			
+					</ol>
+				</li>
+			
+		
+			
+				<li><a href="forumdisplay.php?52-Jobs">Jobs</a>
+					<ol class="d1">
+						
+		
+			
+				<li><a href="forumdisplay.php?84-Just-VB-Jobs">Just VB Jobs</a></li>
+			
+		
+			
+				<li><a href="forumdisplay.php?53-Open-Positions-(Jobs)">Open Positions (Jobs)</a></li>
+			
+		
+			
+				<li><a href="forumdisplay.php?54-Looking-for-Work">Looking for Work</a></li>
+			
+		
+			
+					</ol>
+				</li>
+			
+		
+			
+				<li><a href="forumdisplay.php?89-Community">Community</a>
+					<ol class="d1">
+						
+		
+			
+				<li><a href="forumdisplay.php?6-Forum-Feedback">Forum Feedback</a></li>
+			
+		
+			
+				<li><a href="forumdisplay.php?7-General-Discussion-Chit-Chat">General Discussion / Chit Chat</a>
+					<ol class="d2">
+						
+		
+			
+				<li><a href="forumdisplay.php?38-World-Events">World Events</a></li>
+			
+		
+			
+					</ol>
+				</li>
+			
+		
+			
+				<li><a href="forumdisplay.php?39-Forum-Test-Area">Forum Test Area</a></li>
+			
+		
+			
+					</ol>
+				</li>
+			
+		
+		
+	</ul>
+</div>
+<div class="clear"></div>
+	</div>
+</div>
+
+
+
+
+
+
+
+
+	
+	<div class="navlinks">
+		
+			<strong>&laquo;</strong>
+			<a href="showthread.php?912407-VB6-WebBrowser-Navigator&amp;goto=nextoldest" rel="nofollow">Previous Thread</a>
+			|
+			<a href="showthread.php?912407-VB6-WebBrowser-Navigator&amp;goto=nextnewest" rel="nofollow">Next Thread</a>
+			<strong>&raquo;</strong>
+		
+	</div>
+	
+
+<div id="breadcrumb_two" class="breadcrumb" style="margin-bottom:10px">
+	<ul class="floatcontainer">
+		<li class="navbithome"><a href="index.php" ><img src="/images/misc/navbit-home.png" alt="Home" /></a></li>
+
+		
+	<li class="navbit"><a href="index.php">VBForums</a></li>
+
+	<li class="navbit"><a href="forumdisplay.php?36-VBForums-CodeBank">VBForums CodeBank</a></li>
+
+	<li class="navbit"><a href="forumdisplay.php?43-CodeBank-Visual-Basic-6-and-earlier">CodeBank - Visual Basic 6 and earlier</a></li>
+
+		
+	<li class="navbit lastnavbit"><span> [VB6] WebBrowser Navigator</span></li>
+
+	</ul>
+	<hr />
+</div>
+ <div id="thread_info" class="thread_info block">
+	
+	
+	
+	
+	
+	
+	<div class="options_block_container">
+		
+		<div class="options_block">
+			<h4 class="collapse blockhead options_correct">
+				<a class="collapse" id="collapse_posting_rules" href="showthread.php?912407-VB6-WebBrowser-Navigator&amp;p=5694390#top"><img src="/images/buttons/collapse_40b.png" alt="" /></a>
+				Posting Permissions
+			</h4>
+			<div id="posting_rules" class="thread_info_block blockbody formcontrols floatcontainer options_correct">
+				
+<div id="forumrules" class="info_subblock">
+
+	<ul class="youcandoblock">
+		<li>You <strong>may not</strong> post new threads</li>
+		<li>You <strong>may not</strong> post replies</li>
+		<li>You <strong>may not</strong> post attachments</li>
+		<li>You <strong>may not</strong> edit your posts</li>
+		<li>&nbsp;</li>
+	</ul>
+	<div class="bbcodeblock">
+		<ul>
+			<li><a href="misc.php?do=bbcode" target="_blank">BB code</a> is <strong>On</strong></li>
+			<li><a href="misc.php?do=showsmilies" target="_blank">Smilies</a> are <strong>On</strong></li>
+			<li><a href="misc.php?do=bbcode#imgcode" target="_blank">[IMG]</a> code is <strong>On</strong></li>
+			<li><a href="misc.php?do=bbcode#videocode" target="_blank">[VIDEO]</a> code is <strong>On</strong></li>
+			<li>HTML code is <strong>Off</strong></li>
+		</ul>
+	</div>
+	<p class="rules_link"><a href="misc.php?do=showrules" target="_blank">Forum Rules</a></p>
+
+</div>
+
+			</div>
+		</div>
+	</div>
+</div>
+
+
+
+
+
+
+	
+
+
+
+
+	
+
+<div style="clear: left">
+  
+   
+</div>
+
+<div id="footer" class="floatcontainer footer">
+
+	<form action="index.php" method="get" id="footer_select" class="footer_select">
+
+		
+		
+		
+	</form>
+
+	<ul id="footer_links" class="footer_links">
+		<li><a href="/cdn-cgi/l/email-protection#4136242325243701352422292f2e2d2e26382025372822246f222e2c" rel="nofollow" accesskey="9">Contact Us</a></li>
+		<li><a href="https://www.vbforums.com">VB Forums</a></li>
+		
+		
+		
+		
+		
+		
+		<li><a href="showthread.php?912407-VB6-WebBrowser-Navigator&amp;p=5694390#top" onclick="document.location.hash='top'; return false;">Top</a></li>
+	</ul>
+	
+	
+	
+	
+	
+        
+</div>
+
+    </td>
+    <td valign="top" style="padding-left:10px;width:300px;">
+
+<br />
+
+
+<br />
+
+
+<br />
+<span class="clickhere" onclick="this.parentNode.style.display='none';" onmouseover="this.style.color='red'" onmouseout="this.style.color='black'" style="display: block; color: black;cursor: pointer;">
+Click Here to Expand Forum to Full Width</span>
+<br />
+<br />
+
+<br />
+
+    </td>
+  </tr>
+</table>
+
+</div> 
+
+<div class="below_body" style="-moz-border-radius: 5px 5px 5px 5px;background: none repeat scroll 0 0 #FFFFFF;padding: 10px 20px;margin-top:10px;">
+<center>
+
+</center>
+
+
+<div id="brand-footer">
+   <div>
+        <img id="commonfooterlogo" src="" alt="Site Logo" border="0" />
+    </div>
+    <div id="commonfooterpropertytext"></div>
+    <div id="footerlinks">
+        <a rel="nofollow" href="https://www.vbforums.com/announcement.php?f=7&a=107/">Terms and Conditions</a> | 
+        <a rel="nofollow" href="https://technologyadvice.com/about-us/" target="_blank">About Us</a> | 
+        <a rel="nofollow" href="https://www.vbforums.com/announcement.php?f=7&a=106/">Privacy Notice</a> | 
+	<a rel="nofollow" id="commonfootercontactuslink" href="https://technologyadvice.com/contact-us/">Contact Us</a> | 
+        <a rel="nofollow" id="commonadvertiselink" href="https://solutions.technologyadvice.com/digital-advertising-solutions/?utm_source=vbforums&utm_medium=portfolio_footer&utm_campaign=advertise_contact-us" target="_blank">Advertise</a> |
+	<a rel="nofollow" id="commonsitemaplink" href="/sitemap.html" target="_blank">Sitemap</a><span id="commonsitemapSeparater">|</span>
+        <a rel="nofollow" href="https://technologyadvice.com/privacy-policy/ccpa-opt-out-form" target="_blank">California - Do Not Sell My Info</a> 
+    </div>
+    <div id="commonfootercopyright"></div>
+    <div id="footerDisclaimerText">
+        <p>
+            <strong>Advertiser Disclosure:</strong>
+            Some of the products that appear on this site are from companies from which TechnologyAdvice receives compensation. This compensation may impact how and where products appear on this site including, for example, the order in which they appear. TechnologyAdvice does not include all companies or all types of products available in the marketplace.
+        </p>
+    </div>
+</div>
+
+<div id="bottom-footer-fixed-slot">
+    
+    <span class="ta-close-button" onclick="closeStickyBottomFooter()" title="close">
+        
+    </span>
+    <div id="sticky-bottom" data-gpt-unit="stickyBottom" data-gpt-slot="sticky-bottom" style="width: auto; height: auto; text-align:center; background-color: #ffffff; margin-right: auto; margin-left: auto;"></div>
+</div>
+
+<div id="footer_time" class="shade footer_time">All times are GMT -5. The time now is <span class="time">07:11 AM</span>.</div>
+
+<div id="footer_morecopyright" class="shade footer_morecopyright">
+	
+	
+	
+	
+	
+</div>
+ 
+
+
+</div>
+</body>
+</html>

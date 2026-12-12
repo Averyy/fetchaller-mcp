@@ -1,0 +1,961 @@
+{
+ "results": [
+  {
+   "hits": [
+    {
+     "storageInstructions": "2 GC - 5 GC",
+     "priceQuantity": "1",
+     "moistureContentRoundedOffPercentage": null,
+     "productOfCanada": false,
+     "catchWeightMax": "",
+     "slugTranslation": "silk-boisson-de-soya-sans-produits-laitiers-non-sucrée-1.89-l",
+     "persoOffer": [
+      {
+       "posOfferID": "51813301800",
+       "promotionNumber": 248075,
+       "startDate": 1796256000,
+       "endDate": 1796860799
+      },
+      {
+       "posOfferID": "51813301796",
+       "promotionNumber": 248067,
+       "startDate": 1796256000,
+       "endDate": 1796860799
+      },
+      {
+       "posOfferID": "51813301808",
+       "promotionNumber": 248105,
+       "startDate": 1796256000,
+       "endDate": 1796860799
+      },
+      {
+       "posOfferID": "51813301804",
+       "promotionNumber": 248092,
+       "startDate": 1796256000,
+       "endDate": 1796860799
+      },
+      {
+       "posOfferID": "51823301796",
+       "promotionNumber": 2038172,
+       "startDate": 1796860800,
+       "endDate": 1797465599
+      },
+      {
+       "posOfferID": "51823301804",
+       "promotionNumber": 2038174,
+       "startDate": 1796860800,
+       "endDate": 1797465599
+      },
+      {
+       "posOfferID": "51823301808",
+       "promotionNumber": 2038175,
+       "startDate": 1796860800,
+       "endDate": 1797465599
+      },
+      {
+       "posOfferID": "51823301800",
+       "promotionNumber": 2038173,
+       "startDate": 1796860800,
+       "endDate": 1797465599
+      }
+     ],
+     "inStock": true,
+     "pageSlug": "silk-dairy-free-soy-beverage-original-unsweetened-1.89-l",
+     "name": "Silk Dairy-Free Soy Beverage Original Unsweetened 1.89 L",
+     "price": 6.99,
+     "discount": 0,
+     "hierarchicalCategories": {
+      "lvl0": [
+       "Plant Based"
+      ],
+      "lvl1": [
+       "Plant Based > Non-Dairy Milk & Cream"
+      ],
+      "lvl2": []
+     },
+     "discountType": "",
+     "allergens": {
+      "alcohol": false,
+      "nutFree": false,
+      "peanutFree": false,
+      "mustardFree": false,
+      "glutenFree": true,
+      "vegan": true,
+      "kosher": true,
+      "shellfishFree": false,
+      "oatFree": false,
+      "sulphitesFree": false,
+      "eggFree": false,
+      "sesameFree": false,
+      "lactoseFree": true,
+      "vegetarian": false,
+      "milkFree": true,
+      "halal": false,
+      "tobacco": false,
+      "wheatFree": false,
+      "soyaFree": false,
+      "organic": false
+     },
+     "monounsaturatedPublishNutritional": null,
+     "isMassOffers": false,
+     "countryOfOrigin": "",
+     "milkFatContentRoundedOffPercentage": null,
+     "itemPackCount": null,
+     "milkFatContentPercentageConcat": "",
+     "gtin": null,
+     "activePromotion": false,
+     "storeId": "0320",
+     "numberOfItemsInPack": 1,
+     "objectID": "184388_EA_0320",
+     "upc": "025293000735",
+     "weight": "2.061 KG",
+     "uom": "EA",
+     "nutritionalInformation": {
+      "sugarRoundedOffValue": 1,
+      "calciumValuePercentage": 23,
+      "proteinRoundedOffValue": 8,
+      "saturatedAndTransFatValuePercentage": 3,
+      "fatRoundedOffValue": 4.5,
+      "vitaminAValuePercentage": 11,
+      "sobeysMayContain": "",
+      "sugarAlcoholRoundedOffValue": 0,
+      "omega6PublishNutritional": 2.5,
+      "ingredients": [
+       "Organic soy base (filtered water, organic soybeans), Vitamin and mineral blend (calcium carbonate, zinc gluconate, vitamin A palmitate, vitamin D2, riboflavin (B2), vitamin B12), Gellan gum, Sea salt, Natural flavour, Sodium bicarbonate. Contains: Soy"
+      ],
+      "omega3PublishNutritional": 0.3,
+      "caloriesRoundedOffValue": 90,
+      "saturatedAndTransFatRoundedOffValue": 0.5,
+      "servingSize": "1 cup (250 mL)",
+      "proteinValuePercentage": null,
+      "fibreValuePercentage": 7,
+      "sodiumValuePercentage": 4,
+      "polyunsaturatedPublishNutritional": 2.5,
+      "potassiumValuePercentage": 10,
+      "potassiumRoundedOffValue": 350,
+      "carbohydratesRoundedOffValue": 4,
+      "servingUOM": "mL",
+      "calciumRoundedOffValue": 300,
+      "vitaminCValuePercentage": 0,
+      "fibreRoundedOffValue": 2,
+      "sugarValuePercentage": 1,
+      "transFatRoundedOffValue": 0,
+      "fatValuePercentage": 6,
+      "ironRoundedOffValue": 1,
+      "metricServingSizeRoundedOffValue": null,
+      "cholesterolRoundedOffValue": 0,
+      "householdMeasureQuantity": 1,
+      "saturatedFatRoundedOffValue": 0.5,
+      "saturatedFatValuePercentage": null,
+      "householdUOM": "cup",
+      "carbohydratesValuePercentage": null,
+      "ironValuePercentage": 6,
+      "sodiumRoundedOffValue": 90,
+      "cholesterolValuePercentage": null
+     },
+     "keywords": [],
+     "scaleLabelFixedWeightConcat": null,
+     "updatedAt": 1796822490,
+     "isVisible": true,
+     "channel": "Voila",
+     "articleNumber": "184388",
+     "scenePlusPoints": 0,
+     "durableLifeCustomerShelfLife": null,
+     "inventoryLevel": 0,
+     "scaleLabelFixedWeight": null,
+     "itemAmountUnit": "ML",
+     "itemAmountValue": "1890",
+     "description": "Try Silk Original Unsweetened Soy Beverage anywhere you enjoy dairy milk—over your cereal, in your coffee or simply by itself. It has absolutely no added sugar, plus it is a good source of wholesome, nutritionally-complete soy protein and has as much calcium as dairy milk.",
+     "createdAt": 1796687544,
+     "categories": [
+      "Plant Based",
+      "Non-Dairy Milk & Cream"
+     ],
+     "brand": "Silk",
+     "seasonedRequired": "false",
+     "moistureContentPercentageConcat": null,
+     "linkeditem": false,
+     "scaleLabelFixedWeightUOM": null,
+     "catchWeightMin": "",
+     "taxes": [
+      {
+       "salesOrganization": "8000",
+       "provinceCode": "NL",
+       "unitOfMeasure": "EA",
+       "taxCode1": "N",
+       "taxCode2": "N",
+       "taxCode3": "N",
+       "taxCode4": "N",
+       "taxConditional": "N",
+       "taxQualifying": "N",
+       "sweetBakedGoods": "N",
+       "ospTaxType": "Z",
+       "ospAdditionalFlag": null,
+       "validFrom": "2020-01-01",
+       "validTo": "9999-12-31"
+      }
+     ]
+    },
+    {
+     "brand": "Tropicana",
+     "seasonedRequired": "false",
+     "allergens": {
+      "alcohol": false,
+      "nutFree": false,
+      "peanutFree": false,
+      "mustardFree": false,
+      "glutenFree": false,
+      "vegan": false,
+      "kosher": false,
+      "shellfishFree": false,
+      "oatFree": false,
+      "sulphitesFree": false,
+      "eggFree": false,
+      "sesameFree": false,
+      "lactoseFree": false,
+      "vegetarian": false,
+      "milkFree": false,
+      "halal": false,
+      "tobacco": false,
+      "wheatFree": false,
+      "soyaFree": false,
+      "organic": false
+     },
+     "durableLifeCustomerShelfLife": null,
+     "isMassOffers": false,
+     "scaleLabelFixedWeightConcat": null,
+     "inStock": true,
+     "categories": [
+      "Drinks",
+      "Fruit & Vegetable Juice",
+      "Orange Juice"
+     ],
+     "pageSlug": "tropicana-pure-premium-orange-juice-no-pulp-2.63-l",
+     "moistureContentPercentageConcat": null,
+     "slugTranslation": "tropicana-pure-premium-jus-d-orange-sans-pulpe-2.63-l",
+     "taxes": [
+      {
+       "salesOrganization": "8000",
+       "provinceCode": "NL",
+       "unitOfMeasure": "EA",
+       "taxCode1": "N",
+       "taxCode2": "N",
+       "taxCode3": "N",
+       "taxCode4": "N",
+       "taxConditional": "N",
+       "taxQualifying": "N",
+       "sweetBakedGoods": "N",
+       "ospTaxType": "Z",
+       "ospAdditionalFlag": null,
+       "validFrom": "2020-01-01",
+       "validTo": "9999-12-31"
+      }
+     ],
+     "linkedItems": [
+      {
+       "unitOfMeasure": "EA",
+       "provinceCode": "NL",
+       "linkTypeCode": "D",
+       "universalProductCode": "91980",
+       "articleNumber": "1416263",
+       "regionCode": "s4",
+       "price": "0.08"
+      },
+      {
+       "unitOfMeasure": "EA",
+       "provinceCode": "NL",
+       "linkTypeCode": "D",
+       "universalProductCode": "81774",
+       "articleNumber": "1416268",
+       "regionCode": "s4",
+       "price": "0.08"
+      }
+     ],
+     "gtin": null,
+     "isVisible": true,
+     "storeId": "0320",
+     "inventoryLevel": 0,
+     "scaleLabelFixedWeight": null,
+     "productOfCanada": false,
+     "itemAmountValue": "2630",
+     "keywords": [],
+     "itemPackCount": null,
+     "upc": "048500018354",
+     "monounsaturatedPublishNutritional": null,
+     "persoOffer": [],
+     "objectID": "181993_EA_0320",
+     "hierarchicalCategories": {
+      "lvl0": [
+       "Drinks"
+      ],
+      "lvl1": [
+       "Drinks > Fruit & Vegetable Juice"
+      ],
+      "lvl2": [
+       "Drinks > Fruit & Vegetable Juice > Orange Juice"
+      ]
+     },
+     "milkFatContentRoundedOffPercentage": null,
+     "moistureContentRoundedOffPercentage": null,
+     "weight": "3 KG",
+     "activePromotion": false,
+     "itemAmountUnit": "ML",
+     "numberOfItemsInPack": 1,
+     "description": "Tropicana 100% Pure & Natural Orange Juice - No Pulp is made with 100% pure orange juice and no added sugar. A 250 ml serving provides your body with a full day’s supply of Vitamin C, all the potassium you’d find in a medium sized banana, and an excellent source of folate. This 2.63 L bottle is perfect for on the go.",
+     "uom": "EA",
+     "updatedAt": 1796687566,
+     "scaleLabelFixedWeightUOM": null,
+     "linkeditem": false,
+     "discount": 0,
+     "articleNumber": "181993",
+     "price": 11.99,
+     "milkFatContentPercentageConcat": "",
+     "countryOfOrigin": "",
+     "storageInstructions": "2 GC - 5 GC",
+     "priceQuantity": "1",
+     "nutritionalInformation": {
+      "sugarRoundedOffValue": 23,
+      "calciumValuePercentage": 2,
+      "proteinRoundedOffValue": 2,
+      "saturatedAndTransFatValuePercentage": 0,
+      "fatRoundedOffValue": 0,
+      "vitaminAValuePercentage": 0,
+      "sobeysMayContain": "",
+      "sugarAlcoholRoundedOffValue": 0,
+      "omega6PublishNutritional": 0,
+      "ingredients": [
+       ""
+      ],
+      "omega3PublishNutritional": 0,
+      "caloriesRoundedOffValue": 120,
+      "saturatedAndTransFatRoundedOffValue": 0,
+      "servingSize": "1 cup (250 mL)",
+      "proteinValuePercentage": null,
+      "fibreValuePercentage": 0,
+      "sodiumValuePercentage": 0,
+      "polyunsaturatedPublishNutritional": null,
+      "potassiumValuePercentage": 13,
+      "potassiumRoundedOffValue": 450,
+      "carbohydratesRoundedOffValue": 27,
+      "servingUOM": "mL",
+      "calciumRoundedOffValue": 30,
+      "vitaminCValuePercentage": 100,
+      "fibreRoundedOffValue": 0,
+      "sugarValuePercentage": 23,
+      "transFatRoundedOffValue": 0,
+      "fatValuePercentage": 0,
+      "ironRoundedOffValue": 0.2,
+      "metricServingSizeRoundedOffValue": null,
+      "cholesterolRoundedOffValue": 0,
+      "householdMeasureQuantity": 1,
+      "saturatedFatRoundedOffValue": 0,
+      "saturatedFatValuePercentage": null,
+      "householdUOM": "cup",
+      "carbohydratesValuePercentage": null,
+      "ironValuePercentage": 1,
+      "sodiumRoundedOffValue": 0,
+      "cholesterolValuePercentage": null
+     },
+     "discountType": "",
+     "name": "Tropicana Pure Premium Orange Juice No Pulp 2.63 L",
+     "catchWeightMax": "",
+     "catchWeightMin": "",
+     "channel": "Voila",
+     "createdAt": 1796687566,
+     "scenePlusPoints": 0
+    },
+    {
+     "articleNumber": "211053",
+     "milkFatContentPercentageConcat": "",
+     "pageSlug": "trident-sugar-free-gum-tropical-twist-14-pieces-ea",
+     "weight": "0.035 KG",
+     "activePromotion": false,
+     "name": "Trident Sugar Free Gum Tropical Twist 14 Pieces ea",
+     "upc": "073390055929,057700225653",
+     "discount": 0,
+     "nutritionalInformation": {
+      "sugarRoundedOffValue": 0,
+      "calciumValuePercentage": 0,
+      "proteinRoundedOffValue": 0,
+      "saturatedAndTransFatValuePercentage": 0,
+      "fatRoundedOffValue": 0,
+      "vitaminAValuePercentage": 0,
+      "sobeysMayContain": "",
+      "sugarAlcoholRoundedOffValue": 3,
+      "omega6PublishNutritional": 0,
+      "ingredients": [
+       "Sorbitol, Gum Base, Xylitol, Glycerin, Mannitol, Aspartame (18.8 Mg), Citric Acid, Malic Acid, Acetylated Monoglycerides, Acesulfame-Potassium (6.7 Mg), Soy Lecithin, Sucralose (3.8 Mg), Talc, Natural And Artificial Flavour, Colour (With Tartrazine). \nContains: Soy. \nAspartame Contains Phenylalanine."
+      ],
+      "omega3PublishNutritional": 0,
+      "caloriesRoundedOffValue": 5,
+      "saturatedAndTransFatRoundedOffValue": 0,
+      "servingSize": "2 pieces (3.8 g)",
+      "proteinValuePercentage": null,
+      "fibreValuePercentage": 0,
+      "sodiumValuePercentage": 0,
+      "polyunsaturatedPublishNutritional": null,
+      "potassiumValuePercentage": 0,
+      "potassiumRoundedOffValue": 0,
+      "carbohydratesRoundedOffValue": 3,
+      "servingUOM": "g",
+      "calciumRoundedOffValue": 0,
+      "vitaminCValuePercentage": 0,
+      "fibreRoundedOffValue": 0,
+      "sugarValuePercentage": 0,
+      "transFatRoundedOffValue": 0,
+      "fatValuePercentage": 0,
+      "ironRoundedOffValue": 0,
+      "metricServingSizeRoundedOffValue": null,
+      "cholesterolRoundedOffValue": 0,
+      "householdMeasureQuantity": 2,
+      "saturatedFatRoundedOffValue": 0,
+      "saturatedFatValuePercentage": null,
+      "householdUOM": "pieces",
+      "carbohydratesValuePercentage": null,
+      "ironValuePercentage": 0,
+      "sodiumRoundedOffValue": 0,
+      "cholesterolValuePercentage": null
+     },
+     "discountType": "",
+     "categories": [
+      "Snacks & Candy",
+      "Candy & Chocolate",
+      "Gum"
+     ],
+     "scaleLabelFixedWeightUOM": null,
+     "linkeditem": false,
+     "catchWeightMax": "",
+     "keywords": [],
+     "moistureContentRoundedOffPercentage": null,
+     "seasonedRequired": "false",
+     "storeId": "0320",
+     "allergens": {
+      "alcohol": false,
+      "nutFree": false,
+      "peanutFree": false,
+      "mustardFree": false,
+      "glutenFree": false,
+      "vegan": false,
+      "kosher": false,
+      "shellfishFree": false,
+      "oatFree": false,
+      "sulphitesFree": false,
+      "eggFree": false,
+      "sesameFree": false,
+      "lactoseFree": false,
+      "vegetarian": false,
+      "milkFree": false,
+      "halal": false,
+      "tobacco": false,
+      "wheatFree": false,
+      "soyaFree": false,
+      "organic": false
+     },
+     "monounsaturatedPublishNutritional": null,
+     "durableLifeCustomerShelfLife": null,
+     "isMassOffers": false,
+     "uom": "EA",
+     "itemPackCount": null,
+     "countryOfOrigin": "",
+     "productOfCanada": false,
+     "slugTranslation": "trident-gommes-à-mâcher-au-tourbillon-tropical-14-un",
+     "objectID": "211053_EA_0320",
+     "isVisible": true,
+     "scaleLabelFixedWeight": null,
+     "taxes": [
+      {
+       "salesOrganization": "8000",
+       "provinceCode": "NL",
+       "unitOfMeasure": "EA",
+       "taxCode1": "Y",
+       "taxCode2": "N",
+       "taxCode3": "N",
+       "taxCode4": "N",
+       "taxConditional": "N",
+       "taxQualifying": "N",
+       "sweetBakedGoods": "N",
+       "ospTaxType": "HST",
+       "ospAdditionalFlag": null,
+       "validFrom": "2026-02-01",
+       "validTo": "9999-12-31"
+      }
+     ],
+     "persoOffer": [],
+     "scaleLabelFixedWeightConcat": null,
+     "price": 2.49,
+     "milkFatContentRoundedOffPercentage": null,
+     "updatedAt": 1796810534,
+     "moistureContentPercentageConcat": null,
+     "numberOfItemsInPack": 1,
+     "storageInstructions": "13 GC - 28 GC",
+     "channel": "Voila",
+     "priceQuantity": "1",
+     "scenePlusPoints": 0,
+     "inStock": true,
+     "gtin": null,
+     "itemAmountUnit": "EA",
+     "catchWeightMin": "",
+     "description": "",
+     "brand": "Trident",
+     "inventoryLevel": 0,
+     "itemAmountValue": "1",
+     "hierarchicalCategories": {
+      "lvl0": [
+       "Snacks & Candy"
+      ],
+      "lvl1": [
+       "Snacks & Candy > Candy & Chocolate"
+      ],
+      "lvl2": [
+       "Snacks & Candy > Candy & Chocolate > Gum"
+      ]
+     },
+     "createdAt": 1796766825
+    },
+    {
+     "allergens": {
+      "alcohol": false,
+      "nutFree": false,
+      "peanutFree": false,
+      "mustardFree": false,
+      "glutenFree": false,
+      "vegan": false,
+      "kosher": false,
+      "shellfishFree": false,
+      "oatFree": false,
+      "sulphitesFree": false,
+      "eggFree": false,
+      "sesameFree": false,
+      "lactoseFree": false,
+      "vegetarian": false,
+      "milkFree": false,
+      "halal": false,
+      "tobacco": false,
+      "wheatFree": false,
+      "soyaFree": false,
+      "organic": false
+     },
+     "name": "Quaker Granola Bars Yogurt Vanilla 5 x 35 g",
+     "itemAmountUnit": "G",
+     "numberOfItemsInPack": 5,
+     "scaleLabelFixedWeightUOM": null,
+     "durableLifeCustomerShelfLife": null,
+     "productOfCanada": false,
+     "persoOffer": [
+      {
+       "posOfferID": "51813587254",
+       "promotionNumber": 2017180,
+       "startDate": 1796256000,
+       "endDate": 1796860799
+      },
+      {
+       "posOfferID": "51813300136",
+       "promotionNumber": 246266,
+       "startDate": 1796256000,
+       "endDate": 1796860799
+      },
+      {
+       "posOfferID": "51813300140",
+       "promotionNumber": 246291,
+       "startDate": 1796256000,
+       "endDate": 1796860799
+      },
+      {
+       "posOfferID": "51813587256",
+       "promotionNumber": 2017182,
+       "startDate": 1796256000,
+       "endDate": 1796860799
+      },
+      {
+       "posOfferID": "51813300144",
+       "promotionNumber": 246337,
+       "startDate": 1796256000,
+       "endDate": 1796860799
+      },
+      {
+       "posOfferID": "51813300132",
+       "promotionNumber": 246246,
+       "startDate": 1796256000,
+       "endDate": 1796860799
+      },
+      {
+       "posOfferID": "51813587255",
+       "promotionNumber": 2017181,
+       "startDate": 1796256000,
+       "endDate": 1796860799
+      },
+      {
+       "posOfferID": "51813587253",
+       "promotionNumber": 2017179,
+       "startDate": 1796256000,
+       "endDate": 1796860799
+      },
+      {
+       "posOfferID": "51823587254",
+       "promotionNumber": 4665223,
+       "startDate": 1796860800,
+       "endDate": 1797465599
+      },
+      {
+       "posOfferID": "51823300132",
+       "promotionNumber": 2038040,
+       "startDate": 1796860800,
+       "endDate": 1797465599
+      },
+      {
+       "posOfferID": "51823587253",
+       "promotionNumber": 4665222,
+       "startDate": 1796860800,
+       "endDate": 1797465599
+      },
+      {
+       "posOfferID": "51823300136",
+       "promotionNumber": 2038041,
+       "startDate": 1796860800,
+       "endDate": 1797465599
+      },
+      {
+       "posOfferID": "51823587255",
+       "promotionNumber": 4665224,
+       "startDate": 1796860800,
+       "endDate": 1797465599
+      },
+      {
+       "posOfferID": "51823300144",
+       "promotionNumber": 2038043,
+       "startDate": 1796860800,
+       "endDate": 1797465599
+      },
+      {
+       "posOfferID": "51823300140",
+       "promotionNumber": 2038042,
+       "startDate": 1796860800,
+       "endDate": 1797465599
+      },
+      {
+       "posOfferID": "51823587256",
+       "promotionNumber": 4665225,
+       "startDate": 1796860800,
+       "endDate": 1797465599
+      }
+     ],
+     "objectID": "410475_EA_0320",
+     "activePromotion": false,
+     "moistureContentPercentageConcat": null,
+     "isMassOffers": false,
+     "countryOfOrigin": "Canada",
+     "catchWeightMax": "",
+     "slugTranslation": "quaker-nature-barres-tendres-au-yogourt-à-la-vanille-175-g",
+     "taxes": [
+      {
+       "salesOrganization": "8000",
+       "provinceCode": "NL",
+       "unitOfMeasure": "EA",
+       "taxCode1": "Y",
+       "taxCode2": "N",
+       "taxCode3": "N",
+       "taxCode4": "N",
+       "taxConditional": "N",
+       "taxQualifying": "N",
+       "sweetBakedGoods": "N",
+       "ospTaxType": "HST",
+       "ospAdditionalFlag": null,
+       "validFrom": "2025-02-15",
+       "validTo": "9999-12-31"
+      }
+     ],
+     "itemPackCount": null,
+     "categories": [
+      "Snacks & Candy",
+      "Energy, Granola & Cereal Bars",
+      "Granola Bars"
+     ],
+     "seasonedRequired": "false",
+     "inventoryLevel": 0,
+     "storageInstructions": "2 GC - 28 GC",
+     "hierarchicalCategories": {
+      "lvl0": [
+       "Snacks & Candy"
+      ],
+      "lvl1": [
+       "Snacks & Candy > Energy, Granola & Cereal Bars"
+      ],
+      "lvl2": [
+       "Snacks & Candy > Energy, Granola & Cereal Bars > Granola Bars"
+      ]
+     },
+     "inStock": true,
+     "weight": "0.193 KG",
+     "isVisible": true,
+     "catchWeightMin": "",
+     "keywords": [],
+     "channel": "Voila",
+     "discount": 0,
+     "brand": "Quaker",
+     "updatedAt": 1796830286,
+     "scaleLabelFixedWeight": null,
+     "itemAmountValue": "35",
+     "createdAt": 1795989219,
+     "uom": "EA",
+     "nutritionalInformation": {
+      "sugarRoundedOffValue": 11,
+      "calciumValuePercentage": 10,
+      "proteinRoundedOffValue": 2,
+      "saturatedAndTransFatValuePercentage": 13,
+      "fatRoundedOffValue": 4.5,
+      "vitaminAValuePercentage": 0,
+      "sobeysMayContain": "",
+      "sugarAlcoholRoundedOffValue": 0,
+      "omega6PublishNutritional": 0,
+      "ingredients": [
+       "Granola (Whole Grain Rolled Oats, Rolled Whole Wheat, Brown Sugar, Vegetable Oil, Invert Sugar, Dried Coconut, Honey Blend, Baking Soda, Natural Flavour, Modified Milk Ingredients), Yogurt Coating (Sugar, Modified Palm Kernel And Modified Palm Oil, Modified Milk Ingredients, Yogurt Powder, Soy Lecithin, Natural Flavour, Colour, Citric Acid, Salt), Whole Grain Brown Rice Crisps (Whole Grain Brown Rice Flour, Sugar, Barley Malt, Salt, Mixed Tocopherols), Glucose, Invert Sugar, Brown Sugar, Glycerin, Shortening (Canola Oil, Modified Palm And Palm Kernel Oils), Modified Milk Ingredients, Glucose Solids, Sorbitol, Salt, Soy Lecithin, Bht (Preservative), Citric Acid, Water, Natural Flavour.  . Contains Oat, Wheat, Milk, Soy, And Barley Ingredients. May Contain Peanuts And Tree Nuts."
+      ],
+      "omega3PublishNutritional": 0,
+      "caloriesRoundedOffValue": 150,
+      "saturatedAndTransFatRoundedOffValue": 2.5,
+      "servingSize": "35 g",
+      "proteinValuePercentage": null,
+      "fibreValuePercentage": 4,
+      "sodiumValuePercentage": 5,
+      "polyunsaturatedPublishNutritional": null,
+      "potassiumValuePercentage": 3,
+      "potassiumRoundedOffValue": 100,
+      "carbohydratesRoundedOffValue": 25,
+      "servingUOM": "g",
+      "calciumRoundedOffValue": 125,
+      "vitaminCValuePercentage": 0,
+      "fibreRoundedOffValue": 1,
+      "sugarValuePercentage": 11,
+      "transFatRoundedOffValue": 0,
+      "fatValuePercentage": 6,
+      "ironRoundedOffValue": 0.5,
+      "metricServingSizeRoundedOffValue": null,
+      "cholesterolRoundedOffValue": 0,
+      "householdMeasureQuantity": null,
+      "saturatedFatRoundedOffValue": 2.5,
+      "saturatedFatValuePercentage": null,
+      "householdUOM": "",
+      "carbohydratesValuePercentage": null,
+      "ironValuePercentage": 3,
+      "sodiumRoundedOffValue": 110,
+      "cholesterolValuePercentage": null
+     },
+     "milkFatContentRoundedOffPercentage": null,
+     "scenePlusPoints": 0,
+     "gtin": null,
+     "upc": "055577107447",
+     "storeId": "0320",
+     "scaleLabelFixedWeightConcat": null,
+     "priceQuantity": "1",
+     "articleNumber": "410475",
+     "price": 4.79,
+     "discountType": "",
+     "monounsaturatedPublishNutritional": null,
+     "linkeditem": false,
+     "description": "Few things go as good together as yogurt and granola. And when you taste our Vanilla Yogurt granola bars for the first time, you'll agree - the smooth, creamy texture of vanilla yogurt combined with 100% whole grain Quaker Oats creates one tasty snack. Contains 10% of your daily recommended calcium.",
+     "moistureContentRoundedOffPercentage": null,
+     "milkFatContentPercentageConcat": "",
+     "pageSlug": "quaker-granola-bars-yogurt-vanilla-5-x-35-g"
+    },
+    {
+     "milkFatContentRoundedOffPercentage": null,
+     "itemPackCount": null,
+     "scenePlusPoints": 0,
+     "inStock": true,
+     "milkFatContentPercentageConcat": "",
+     "weight": "0.187 KG",
+     "articleNumber": "210677",
+     "price": 7.79,
+     "brand": "Nestlé",
+     "seasonedRequired": "false",
+     "scaleLabelFixedWeightUOM": null,
+     "isVisible": true,
+     "moistureContentPercentageConcat": null,
+     "name": "Nestlé Big Turk Minis Chocolate 180 g",
+     "channel": "Voila",
+     "priceQuantity": "1",
+     "pageSlug": "nestlé-big-turk-minis-chocolate-180-g",
+     "upc": "059800295574",
+     "countryOfOrigin": "",
+     "inventoryLevel": 0,
+     "scaleLabelFixedWeight": null,
+     "description": "Surprise your taste buds with Nestlé Big Turk Minis (180g). Each bite-size piece is a delicious combo of Turkish delight, a chewy fragrant jelly centre, coated in a thin milk-chocolate shell. Made with natural flavours, no artificial colours and 100% sustainably sourced cocoa. Originally introduced in 1974 under the Smiles N’ Chuckles label, Big Turk has been a classic favourite ever since.",
+     "nutritionalInformation": {
+      "sugarRoundedOffValue": 24,
+      "calciumValuePercentage": null,
+      "proteinRoundedOffValue": 1,
+      "saturatedAndTransFatValuePercentage": 10,
+      "fatRoundedOffValue": 3,
+      "vitaminAValuePercentage": 0,
+      "sobeysMayContain": "",
+      "sugarAlcoholRoundedOffValue": 0,
+      "omega6PublishNutritional": 0,
+      "ingredients": [
+       "Sugars (Sugar, Glucose), Modified Corn Starch, Cocoa Butter, Milk Ingredients, Unsweetened Chocolate, Black Carrot Concentrate, Soy Lecithin, Natural Flavour, Citric Acid, Salt.\nMay Contain Peanuts, Tree Nuts And Eggs."
+      ],
+      "omega3PublishNutritional": null,
+      "caloriesRoundedOffValue": 170,
+      "saturatedAndTransFatRoundedOffValue": 2,
+      "servingSize": "42 g",
+      "proteinValuePercentage": null,
+      "fibreValuePercentage": 0,
+      "sodiumValuePercentage": 1,
+      "polyunsaturatedPublishNutritional": null,
+      "potassiumValuePercentage": 0,
+      "potassiumRoundedOffValue": 0,
+      "carbohydratesRoundedOffValue": 34,
+      "servingUOM": "g",
+      "calciumRoundedOffValue": null,
+      "vitaminCValuePercentage": 0,
+      "fibreRoundedOffValue": 0,
+      "sugarValuePercentage": 24,
+      "transFatRoundedOffValue": 0,
+      "fatValuePercentage": 4,
+      "ironRoundedOffValue": null,
+      "metricServingSizeRoundedOffValue": null,
+      "cholesterolRoundedOffValue": 0,
+      "householdMeasureQuantity": null,
+      "saturatedFatRoundedOffValue": 2,
+      "saturatedFatValuePercentage": null,
+      "householdUOM": "",
+      "carbohydratesValuePercentage": null,
+      "ironValuePercentage": null,
+      "sodiumRoundedOffValue": 10,
+      "cholesterolValuePercentage": null
+     },
+     "categories": [
+      "Snacks & Candy",
+      "Candy & Chocolate",
+      "Individual Chocolates"
+     ],
+     "monounsaturatedPublishNutritional": null,
+     "linkeditem": false,
+     "durableLifeCustomerShelfLife": null,
+     "isMassOffers": false,
+     "discount": 0,
+     "moistureContentRoundedOffPercentage": null,
+     "discountType": "",
+     "itemAmountUnit": "G",
+     "productOfCanada": false,
+     "itemAmountValue": "180",
+     "slugTranslation": "nestlé-big-turk-bouchées-chocolatées-180-g",
+     "numberOfItemsInPack": 1,
+     "createdAt": 1795638787,
+     "allergens": {
+      "alcohol": false,
+      "nutFree": false,
+      "peanutFree": false,
+      "mustardFree": false,
+      "glutenFree": false,
+      "vegan": false,
+      "kosher": false,
+      "shellfishFree": false,
+      "oatFree": false,
+      "sulphitesFree": false,
+      "eggFree": false,
+      "sesameFree": false,
+      "lactoseFree": false,
+      "vegetarian": false,
+      "milkFree": false,
+      "halal": false,
+      "tobacco": false,
+      "wheatFree": false,
+      "soyaFree": false,
+      "organic": false
+     },
+     "catchWeightMax": "",
+     "scaleLabelFixedWeightConcat": null,
+     "uom": "EA",
+     "storeId": "0320",
+     "catchWeightMin": "",
+     "taxes": [
+      {
+       "salesOrganization": "8000",
+       "provinceCode": "NL",
+       "unitOfMeasure": "EA",
+       "taxCode1": "Y",
+       "taxCode2": "N",
+       "taxCode3": "N",
+       "taxCode4": "N",
+       "taxConditional": "N",
+       "taxQualifying": "N",
+       "sweetBakedGoods": "N",
+       "ospTaxType": "HST",
+       "ospAdditionalFlag": null,
+       "validFrom": "2025-02-15",
+       "validTo": "9999-12-31"
+      }
+     ],
+     "objectID": "210677_EA_0320",
+     "storageInstructions": "2 GC - 28 GC",
+     "updatedAt": 1796875022,
+     "gtin": null,
+     "activePromotion": false,
+     "persoOffer": [
+      {
+       "posOfferID": "51813295624",
+       "promotionNumber": 242692,
+       "startDate": 1796256000,
+       "endDate": 1796860799
+      },
+      {
+       "posOfferID": "51813295628",
+       "promotionNumber": 242695,
+       "startDate": 1796256000,
+       "endDate": 1796860799
+      },
+      {
+       "posOfferID": "51813295620",
+       "promotionNumber": 242689,
+       "startDate": 1796256000,
+       "endDate": 1796860799
+      },
+      {
+       "posOfferID": "51813295632",
+       "promotionNumber": 242700,
+       "startDate": 1796256000,
+       "endDate": 1796860799
+      },
+      {
+       "posOfferID": "51823295632",
+       "promotionNumber": 2037625,
+       "startDate": 1796860800,
+       "endDate": 1797465599
+      },
+      {
+       "posOfferID": "51823295620",
+       "promotionNumber": 2037622,
+       "startDate": 1796860800,
+       "endDate": 1797465599
+      },
+      {
+       "posOfferID": "51823295624",
+       "promotionNumber": 2037623,
+       "startDate": 1796860800,
+       "endDate": 1797465599
+      },
+      {
+       "posOfferID": "51823295628",
+       "promotionNumber": 2037624,
+       "startDate": 1796860800,
+       "endDate": 1797465599
+      }
+     ],
+     "keywords": [],
+     "hierarchicalCategories": {
+      "lvl0": [
+       "Snacks & Candy"
+      ],
+      "lvl1": [
+       "Snacks & Candy > Candy & Chocolate"
+      ],
+      "lvl2": [
+       "Snacks & Candy > Candy & Chocolate > Individual Chocolates",
+       "Snacks & Candy > Candy & Chocolate > Candy & Chocolate"
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

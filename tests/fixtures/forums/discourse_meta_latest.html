@@ -1,0 +1,1899 @@
+<!DOCTYPE html>
+<html lang="en" class="text-size-normal anon">
+  <head>
+    <meta charset="utf-8">
+    <title>Discourse Meta</title>
+    <meta name="description" content="Learn about and discuss Discourse, the next-generation open-source forum software.">
+    <meta name="discourse_theme_id" content="331">
+    <meta name="discourse_current_homepage" content="custom">
+
+    <meta name="generator" content="Discourse 2026.12.0-latest - https://github.com/discourse/discourse version 034a5f3ce1650509d1622faa98fd56e41267a666">
+<link rel="icon" type="image/png" href="https://global.discourse-cdn.com/meta/optimized/3X/b/3/b33be9538df3547fcf9d1a51a4637d77392ac6f9_2_32x32.png">
+<link rel="apple-touch-icon" type="image/png" href="https://global.discourse-cdn.com/meta/optimized/4X/b/1/2/b12885a6f292ceffc222608846855f25a272835b_2_180x180.jpeg">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#fff">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1a1a1a">
+
+<meta name="color-scheme" content="light dark">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, viewport-fit=cover">
+<link rel="canonical" href="https://meta.discourse.org/latest" />
+
+<meta name="discourse-track-view-session-id" content="CxH8xLUilNdCUgL1bonQLU2vdHFK8htr">
+  <link rel="search" type="application/opensearchdescription+xml" href="https://meta.discourse.org/opensearch.xml" title="Discourse Meta Search">
+
+      <meta name="fragment" content="!">
+
+      <link
+        rel="modulepreload"
+        href="https://global.discourse-cdn.com/meta/assets/br/plugins/automation_main.DxDsAO-e8tg7or9.digested.js"
+        nonce="ZSWfPxLMI4xkZjF9pT8ToxwSL"
+        data-official="true" data-preinstalled="true" data-plugin-name="automation"
+      >
+      <link
+        rel="modulepreload"
+        href="https://global.discourse-cdn.com/meta/assets/br/plugins/boards_main.4fR2L5-7vqe1yh7.digested.js"
+        nonce="ZSWfPxLMI4xkZjF9pT8ToxwSL"
+        data-official="true" data-preinstalled="true" data-plugin-name="boards"
+      >
+      <link
+        rel="modulepreload"
+        href="https://global.discourse-cdn.com/meta/assets/br/plugins/chat_main.PzpS_Y-iwuwv8qs.digested.js"
+        nonce="ZSWfPxLMI4xkZjF9pT8ToxwSL"
+        data-official="true" data-preinstalled="true" data-plugin-name="chat"
+      >
+      <link
+        rel="modulepreload"
+        href="https://global.discourse-cdn.com/meta/assets/br/plugins/checklist_main.aVUtSt-l66prmpd.digested.js"
+        nonce="ZSWfPxLMI4xkZjF9pT8ToxwSL"
+        data-official="true" data-preinstalled="true" data-plugin-name="checklist"
+      >
+      <link
+        rel="modulepreload"
+        href="https://global.discourse-cdn.com/meta/assets/br/plugins/discourse-ai_main.qQZHsV-1m2q7ghw.digested.js"
+        nonce="ZSWfPxLMI4xkZjF9pT8ToxwSL"
+        data-official="true" data-preinstalled="true" data-plugin-name="discourse-ai"
+      >
+      <link
+        rel="modulepreload"
+        href="https://global.discourse-cdn.com/meta/assets/br/plugins/discourse-assign_main.GLCUJj-9kszsz1q.digested.js"
+        nonce="ZSWfPxLMI4xkZjF9pT8ToxwSL"
+        data-official="true" data-preinstalled="true" data-plugin-name="discourse-assign"
+      >
+      <link
+        rel="modulepreload"
+        href="https://global.discourse-cdn.com/meta/assets/br/plugins/discourse-cakeday_main.BP8Wyw-azule1ik.digested.js"
+        nonce="ZSWfPxLMI4xkZjF9pT8ToxwSL"
+        data-official="true" data-preinstalled="true" data-plugin-name="discourse-cakeday"
+      >
+      <link
+        rel="modulepreload"
+        href="https://global.discourse-cdn.com/meta/assets/br/plugins/discourse-chat-integration_main.BTajIK-4q2vdyw1.digested.js"
+        nonce="ZSWfPxLMI4xkZjF9pT8ToxwSL"
+        data-official="true" data-preinstalled="true" data-plugin-name="discourse-chat-integration"
+      >
+      <link
+        rel="modulepreload"
+        href="https://global.discourse-cdn.com/meta/assets/br/plugins/discourse-customer-flair-plugin_main.CurrNz-84bwjqgx.digested.js"
+        nonce="ZSWfPxLMI4xkZjF9pT8ToxwSL"
+        data-official="false" data-preinstalled="false" data-plugin-name="discourse-customer-flair-plugin"
+      >
+      <link
+        rel="modulepreload"
+        href="https://global.discourse-cdn.com/meta/assets/br/plugins/discourse-data-explorer_main.Cf7qVA-s254zspg.digested.js"
+        nonce="ZSWfPxLMI4xkZjF9pT8ToxwSL"
+        data-official="true" data-preinstalled="true" data-plugin-name="discourse-data-explorer"
+      >
+      <link
+        rel="modulepreload"
+        href="https://global.discourse-cdn.com/meta/assets/br/plugins/discourse-deprecation-collector_main.Bz1iE3-95tlfio5.digested.js"
+        nonce="ZSWfPxLMI4xkZjF9pT8ToxwSL"
+        data-official="false" data-preinstalled="false" data-plugin-name="discourse-deprecation-collector"
+      >
+      <link
+        rel="modulepreload"
+        href="https://global.discourse-cdn.com/meta/assets/br/plugins/discourse-details_main.CMoDcL-cb5vlmty.digested.js"
+        nonce="ZSWfPxLMI4xkZjF9pT8ToxwSL"
+        data-official="true" data-preinstalled="true" data-plugin-name="discourse-details"
+      >
+      <link
+        rel="modulepreload"
+        href="https://global.discourse-cdn.com/meta/assets/br/plugins/discourse-events_main.To2-Gm-dbsfv89t.digested.js"
+        nonce="ZSWfPxLMI4xkZjF9pT8ToxwSL"
+        data-official="true" data-preinstalled="true" data-plugin-name="discourse-events"
+      >
+      <link
+        rel="modulepreload"
+        href="https://global.discourse-cdn.com/meta/assets/br/plugins/discourse-gamification_main.5d4QmR-fe0yuej7.digested.js"
+        nonce="ZSWfPxLMI4xkZjF9pT8ToxwSL"
+        data-official="true" data-preinstalled="true" data-plugin-name="discourse-gamification"
+      >
+      <link
+        rel="modulepreload"
+        href="https://global.discourse-cdn.com/meta/assets/br/plugins/discourse-github_main.DkPy2_-8smd4iv3.digested.js"
+        nonce="ZSWfPxLMI4xkZjF9pT8ToxwSL"
+        data-official="true" data-preinstalled="true" data-plugin-name="discourse-github"
+      >
+      <link
+        rel="modulepreload"
+        href="https://global.discourse-cdn.com/meta/assets/br/plugins/discourse-hubspot_main.B11A7g-4e0h3g3y.digested.js"
+        nonce="ZSWfPxLMI4xkZjF9pT8ToxwSL"
+        data-official="false" data-preinstalled="false" data-plugin-name="discourse-hubspot"
+      >
+      <link
+        rel="modulepreload"
+        href="https://global.discourse-cdn.com/meta/assets/br/plugins/discourse-lazy-videos_main.DQYpDg-jfid9szp.digested.js"
+        nonce="ZSWfPxLMI4xkZjF9pT8ToxwSL"
+        data-official="true" data-preinstalled="true" data-plugin-name="discourse-lazy-videos"
+      >
+      <link
+        rel="modulepreload"
+        href="https://global.discourse-cdn.com/meta/assets/br/plugins/discourse-local-dates_main.CLNxSB-ocfoczye.digested.js"
+        nonce="ZSWfPxLMI4xkZjF9pT8ToxwSL"
+        data-official="true" data-preinstalled="true" data-plugin-name="discourse-local-dates"
+      >
+      <link
+        rel="modulepreload"
+        href="https://global.discourse-cdn.com/meta/assets/br/plugins/discourse-math_main.Bk_YLJ-e2p44qjm.digested.js"
+        nonce="ZSWfPxLMI4xkZjF9pT8ToxwSL"
+        data-official="true" data-preinstalled="true" data-plugin-name="discourse-math"
+      >
+      <link
+        rel="modulepreload"
+        href="https://global.discourse-cdn.com/meta/assets/br/plugins/discourse-new-features-feeds_main.BPPSJD-cld65nf7.digested.js"
+        nonce="ZSWfPxLMI4xkZjF9pT8ToxwSL"
+        data-official="false" data-preinstalled="false" data-plugin-name="discourse-new-features-feeds"
+      >
+      <link
+        rel="modulepreload"
+        href="https://global.discourse-cdn.com/meta/assets/br/plugins/discourse-personalized-feed_main.CdlAOm-4o74b99x.digested.js"
+        nonce="ZSWfPxLMI4xkZjF9pT8ToxwSL"
+        data-official="false" data-preinstalled="false" data-plugin-name="discourse-personalized-feed"
+      >
+      <link
+        rel="modulepreload"
+        href="https://global.discourse-cdn.com/meta/assets/br/plugins/discourse-presence_main.DQNMe9-n71mqn91.digested.js"
+        nonce="ZSWfPxLMI4xkZjF9pT8ToxwSL"
+        data-official="true" data-preinstalled="true" data-plugin-name="discourse-presence"
+      >
+      <link
+        rel="modulepreload"
+        href="https://global.discourse-cdn.com/meta/assets/br/plugins/discourse-reactions_main.D3f8Jl-rnxu3w56.digested.js"
+        nonce="ZSWfPxLMI4xkZjF9pT8ToxwSL"
+        data-official="true" data-preinstalled="true" data-plugin-name="discourse-reactions"
+      >
+      <link
+        rel="modulepreload"
+        href="https://global.discourse-cdn.com/meta/assets/br/plugins/discourse-rewind_main.GZ57eo-o3vpqtea.digested.js"
+        nonce="ZSWfPxLMI4xkZjF9pT8ToxwSL"
+        data-official="true" data-preinstalled="true" data-plugin-name="discourse-rewind"
+      >
+      <link
+        rel="modulepreload"
+        href="https://global.discourse-cdn.com/meta/assets/br/plugins/discourse-salesforce_main.Cods2y-mj98bvuz.digested.js"
+        nonce="ZSWfPxLMI4xkZjF9pT8ToxwSL"
+        data-official="true" data-preinstalled="false" data-plugin-name="discourse-salesforce"
+      >
+      <link
+        rel="modulepreload"
+        href="https://global.discourse-cdn.com/meta/assets/br/plugins/discourse-saved-searches_main.CC_hA2-a36sr35y.digested.js"
+        nonce="ZSWfPxLMI4xkZjF9pT8ToxwSL"
+        data-official="true" data-preinstalled="false" data-plugin-name="discourse-saved-searches"
+      >
+      <link
+        rel="modulepreload"
+        href="https://global.discourse-cdn.com/meta/assets/br/plugins/discourse-solved_main.Cvf2f_-ddyi22n5.digested.js"
+        nonce="ZSWfPxLMI4xkZjF9pT8ToxwSL"
+        data-official="true" data-preinstalled="true" data-plugin-name="discourse-solved"
+      >
+      <link
+        rel="modulepreload"
+        href="https://global.discourse-cdn.com/meta/assets/br/plugins/discourse-suggested-edits_main.ChEGew-gpyvuxh5.digested.js"
+        nonce="ZSWfPxLMI4xkZjF9pT8ToxwSL"
+        data-official="false" data-preinstalled="false" data-plugin-name="discourse-suggested-edits"
+      >
+      <link
+        rel="modulepreload"
+        href="https://global.discourse-cdn.com/meta/assets/br/plugins/discourse-templates_main.1f7sJr-cbntqhxy.digested.js"
+        nonce="ZSWfPxLMI4xkZjF9pT8ToxwSL"
+        data-official="true" data-preinstalled="true" data-plugin-name="discourse-templates"
+      >
+      <link
+        rel="modulepreload"
+        href="https://global.discourse-cdn.com/meta/assets/br/plugins/discourse-theme-install-button_main.QvEMKc-j9gdzlfj.digested.js"
+        nonce="ZSWfPxLMI4xkZjF9pT8ToxwSL"
+        data-official="false" data-preinstalled="false" data-plugin-name="discourse-theme-install-button"
+      >
+      <link
+        rel="modulepreload"
+        href="https://global.discourse-cdn.com/meta/assets/br/plugins/discourse-topic-voting_main.DDRbYz-cpz4nb3j.digested.js"
+        nonce="ZSWfPxLMI4xkZjF9pT8ToxwSL"
+        data-official="true" data-preinstalled="true" data-plugin-name="discourse-topic-voting"
+      >
+      <link
+        rel="modulepreload"
+        href="https://global.discourse-cdn.com/meta/assets/br/plugins/discourse-user-notes_main.BRLDh5-asntut3b.digested.js"
+        nonce="ZSWfPxLMI4xkZjF9pT8ToxwSL"
+        data-official="true" data-preinstalled="true" data-plugin-name="discourse-user-notes"
+      >
+      <link
+        rel="modulepreload"
+        href="https://global.discourse-cdn.com/meta/assets/br/plugins/discourse-workflows_main.CqisPi-qob26yr6.digested.js"
+        nonce="ZSWfPxLMI4xkZjF9pT8ToxwSL"
+        data-official="false" data-preinstalled="true" data-plugin-name="discourse-workflows"
+      >
+      <link
+        rel="modulepreload"
+        href="https://global.discourse-cdn.com/meta/assets/br/plugins/discourse-yearly-review_main.e0Qvzt-gglsekpu.digested.js"
+        nonce="ZSWfPxLMI4xkZjF9pT8ToxwSL"
+        data-official="true" data-preinstalled="false" data-plugin-name="discourse-yearly-review"
+      >
+      <link
+        rel="modulepreload"
+        href="https://global.discourse-cdn.com/meta/assets/br/plugins/documentation_main.CKgJem-8bs50f0w.digested.js"
+        nonce="ZSWfPxLMI4xkZjF9pT8ToxwSL"
+        data-official="true" data-preinstalled="true" data-plugin-name="documentation"
+      >
+      <link
+        rel="modulepreload"
+        href="https://global.discourse-cdn.com/meta/assets/br/plugins/footnote_main.B0b_wL-17fx4zvs.digested.js"
+        nonce="ZSWfPxLMI4xkZjF9pT8ToxwSL"
+        data-official="true" data-preinstalled="true" data-plugin-name="footnote"
+      >
+
+      <link
+        rel="modulepreload"
+        href="https://global.discourse-cdn.com/meta/assets/br/plugins/hosted-site_main.BQh8gg-8n1d31b4.digested.js"
+        nonce="ZSWfPxLMI4xkZjF9pT8ToxwSL"
+        data-official="false" data-preinstalled="false" data-plugin-name="hosted-site"
+      >
+      <link
+        rel="modulepreload"
+        href="https://global.discourse-cdn.com/meta/assets/br/plugins/live_main.CcEQRa-pr94dkt2.digested.js"
+        nonce="ZSWfPxLMI4xkZjF9pT8ToxwSL"
+        data-official="false" data-preinstalled="true" data-plugin-name="live"
+      >
+      <link
+        rel="modulepreload"
+        href="https://global.discourse-cdn.com/meta/assets/br/plugins/poll_main.0I7nyF-dr034r7d.digested.js"
+        nonce="ZSWfPxLMI4xkZjF9pT8ToxwSL"
+        data-official="true" data-preinstalled="true" data-plugin-name="poll"
+      >
+      <link
+        rel="modulepreload"
+        href="https://global.discourse-cdn.com/meta/assets/br/plugins/spoiler-alert_main.DZUY4D-8ymj7949.digested.js"
+        nonce="ZSWfPxLMI4xkZjF9pT8ToxwSL"
+        data-official="true" data-preinstalled="true" data-plugin-name="spoiler-alert"
+      >
+
+    <link
+      rel="modulepreload"
+      href="https://global.discourse-cdn.com/meta/assets/br/plugins/automation_chunk.B05OvtFu-e8tg7or9.digested.js"
+      nonce="ZSWfPxLMI4xkZjF9pT8ToxwSL"
+    >
+    <link
+      rel="modulepreload"
+      href="https://global.discourse-cdn.com/meta/assets/br/plugins/boards_chunk.UELpcUsl-7vqe1yh7.digested.js"
+      nonce="ZSWfPxLMI4xkZjF9pT8ToxwSL"
+    >
+    <link
+      rel="modulepreload"
+      href="https://global.discourse-cdn.com/meta/assets/br/plugins/chat_chunk.CzOAkQ-1-iwuwv8qs.digested.js"
+      nonce="ZSWfPxLMI4xkZjF9pT8ToxwSL"
+    >
+    <link
+      rel="modulepreload"
+      href="https://global.discourse-cdn.com/meta/assets/br/plugins/chat_chunk.BXT3xzbj-iwuwv8qs.digested.js"
+      nonce="ZSWfPxLMI4xkZjF9pT8ToxwSL"
+    >
+    <link
+      rel="modulepreload"
+      href="https://global.discourse-cdn.com/meta/assets/br/plugins/chat_chunk.DNR35Wxy-iwuwv8qs.digested.js"
+      nonce="ZSWfPxLMI4xkZjF9pT8ToxwSL"
+    >
+    <link
+      rel="modulepreload"
+      href="https://global.discourse-cdn.com/meta/assets/br/plugins/discourse-ai_chunk.IS12usaU-1m2q7ghw.digested.js"
+      nonce="ZSWfPxLMI4xkZjF9pT8ToxwSL"
+    >
+    <link
+      rel="modulepreload"
+      href="https://global.discourse-cdn.com/meta/assets/br/plugins/discourse-data-explorer_chunk.CLWbeV8D-s254zspg.digested.js"
+      nonce="ZSWfPxLMI4xkZjF9pT8ToxwSL"
+    >
+    <link
+      rel="modulepreload"
+      href="https://global.discourse-cdn.com/meta/assets/br/plugins/discourse-gamification_chunk.DAVeE1VO-fe0yuej7.digested.js"
+      nonce="ZSWfPxLMI4xkZjF9pT8ToxwSL"
+    >
+    <link
+      rel="modulepreload"
+      href="https://global.discourse-cdn.com/meta/assets/br/plugins/discourse-hubspot_chunk.YsImqOdX-4e0h3g3y.digested.js"
+      nonce="ZSWfPxLMI4xkZjF9pT8ToxwSL"
+    >
+    <link
+      rel="modulepreload"
+      href="https://global.discourse-cdn.com/meta/assets/br/plugins/discourse-new-features-feeds_chunk.DWwRfoGA-cld65nf7.digested.js"
+      nonce="ZSWfPxLMI4xkZjF9pT8ToxwSL"
+    >
+    <link
+      rel="modulepreload"
+      href="https://global.discourse-cdn.com/meta/assets/br/plugins/discourse-salesforce_chunk.CcmWPROS-mj98bvuz.digested.js"
+      nonce="ZSWfPxLMI4xkZjF9pT8ToxwSL"
+    >
+    <link
+      rel="modulepreload"
+      href="https://global.discourse-cdn.com/meta/assets/br/plugins/discourse-solved_chunk.DsWerPYw-ddyi22n5.digested.js"
+      nonce="ZSWfPxLMI4xkZjF9pT8ToxwSL"
+    >
+    <link
+      rel="modulepreload"
+      href="https://global.discourse-cdn.com/meta/assets/br/plugins/discourse-user-notes_chunk.Bp0Ztnil-asntut3b.digested.js"
+      nonce="ZSWfPxLMI4xkZjF9pT8ToxwSL"
+    >
+    <link
+      rel="modulepreload"
+      href="https://global.discourse-cdn.com/meta/assets/br/plugins/hosted-site_chunk.-IN_DlMP-8n1d31b4.digested.js"
+      nonce="ZSWfPxLMI4xkZjF9pT8ToxwSL"
+    >
+    <link
+      rel="modulepreload"
+      href="https://global.discourse-cdn.com/meta/assets/br/plugins/live_chunk.CEKKO-Qz-pr94dkt2.digested.js"
+      nonce="ZSWfPxLMI4xkZjF9pT8ToxwSL"
+    >
+
+    <link rel="preload" href="https://global.discourse-cdn.com/meta/assets/br/browser-update-91688f13.js" as="script" nonce="ZSWfPxLMI4xkZjF9pT8ToxwSL">
+
+    <link rel="modulepreload" href="https://global.discourse-cdn.com/meta/assets/br/discourse-dzx2m4bs.digested.js" nonce="ZSWfPxLMI4xkZjF9pT8ToxwSL">
+
+<link rel="modulepreload" href="https://global.discourse-cdn.com/meta/assets/br/chunk-kfw24a1s.digested.js" nonce="ZSWfPxLMI4xkZjF9pT8ToxwSL">
+
+<link rel="modulepreload" href="https://global.discourse-cdn.com/meta/assets/br/chunk-bvw0pxne.digested.js" nonce="ZSWfPxLMI4xkZjF9pT8ToxwSL">
+
+<link rel="modulepreload" href="https://global.discourse-cdn.com/meta/assets/br/chunk-lxzycjbg.digested.js" nonce="ZSWfPxLMI4xkZjF9pT8ToxwSL">
+
+<link rel="modulepreload" href="https://global.discourse-cdn.com/meta/assets/br/chunk-kq0u1cap.digested.js" nonce="ZSWfPxLMI4xkZjF9pT8ToxwSL">
+
+<link rel="modulepreload" href="https://global.discourse-cdn.com/meta/assets/br/chunk-nqq9v65e.digested.js" nonce="ZSWfPxLMI4xkZjF9pT8ToxwSL">
+
+<link rel="modulepreload" href="https://global.discourse-cdn.com/meta/assets/br/chunk-bgzg6pn1.digested.js" nonce="ZSWfPxLMI4xkZjF9pT8ToxwSL">
+
+<link rel="modulepreload" href="https://global.discourse-cdn.com/meta/assets/br/chunk-jgsgw01a.digested.js" nonce="ZSWfPxLMI4xkZjF9pT8ToxwSL">
+
+<link rel="modulepreload" href="https://global.discourse-cdn.com/meta/assets/br/chunk-mtkoxgr6.digested.js" nonce="ZSWfPxLMI4xkZjF9pT8ToxwSL">
+
+<link rel="modulepreload" href="https://global.discourse-cdn.com/meta/assets/br/chunk-l4a8y5ko.digested.js" nonce="ZSWfPxLMI4xkZjF9pT8ToxwSL">
+
+<link rel="modulepreload" href="https://global.discourse-cdn.com/meta/assets/br/chunk-duke86vv.digested.js" nonce="ZSWfPxLMI4xkZjF9pT8ToxwSL">
+
+<link rel="modulepreload" href="https://global.discourse-cdn.com/meta/assets/br/chunk-jb0sxrk5.digested.js" nonce="ZSWfPxLMI4xkZjF9pT8ToxwSL">
+
+<link rel="modulepreload" href="https://global.discourse-cdn.com/meta/assets/br/chunk-0nk97b1p.digested.js" nonce="ZSWfPxLMI4xkZjF9pT8ToxwSL">
+
+<link rel="modulepreload" href="https://global.discourse-cdn.com/meta/assets/br/chunk-ijoyl76d.digested.js" nonce="ZSWfPxLMI4xkZjF9pT8ToxwSL">
+
+<link rel="modulepreload" href="https://global.discourse-cdn.com/meta/assets/br/chunk-etnbx1o5.digested.js" nonce="ZSWfPxLMI4xkZjF9pT8ToxwSL">
+
+<link rel="modulepreload" href="https://global.discourse-cdn.com/meta/assets/br/chunk-d9q8eoxe.digested.js" nonce="ZSWfPxLMI4xkZjF9pT8ToxwSL">
+
+<link rel="modulepreload" href="https://global.discourse-cdn.com/meta/assets/br/chunk-ik70yum9.digested.js" nonce="ZSWfPxLMI4xkZjF9pT8ToxwSL">
+
+<link rel="modulepreload" href="https://global.discourse-cdn.com/meta/assets/br/chunk-kgognca9.digested.js" nonce="ZSWfPxLMI4xkZjF9pT8ToxwSL">
+
+<link rel="modulepreload" href="https://global.discourse-cdn.com/meta/assets/br/chunk-gc64aevx.digested.js" nonce="ZSWfPxLMI4xkZjF9pT8ToxwSL">
+
+<link rel="modulepreload" href="https://global.discourse-cdn.com/meta/assets/br/chunk-juqoksaw.digested.js" nonce="ZSWfPxLMI4xkZjF9pT8ToxwSL">
+
+<link rel="modulepreload" href="https://global.discourse-cdn.com/meta/assets/br/chunk-om3mkjt0.digested.js" nonce="ZSWfPxLMI4xkZjF9pT8ToxwSL">
+
+<link rel="modulepreload" href="https://global.discourse-cdn.com/meta/assets/br/chunk-b5vj22vb.digested.js" nonce="ZSWfPxLMI4xkZjF9pT8ToxwSL">
+
+<link rel="modulepreload" href="https://global.discourse-cdn.com/meta/assets/br/chunk-cdscvt3h.digested.js" nonce="ZSWfPxLMI4xkZjF9pT8ToxwSL">
+
+<link rel="modulepreload" href="https://global.discourse-cdn.com/meta/assets/br/chunk-blhg1o24.digested.js" nonce="ZSWfPxLMI4xkZjF9pT8ToxwSL">
+
+<link rel="modulepreload" href="https://global.discourse-cdn.com/meta/assets/br/chunk-doex3icv.digested.js" nonce="ZSWfPxLMI4xkZjF9pT8ToxwSL">
+
+        <link rel="modulepreload" href="https://sea3.discourse-cdn.com/meta/theme-javascripts/94df000a93c214da27f869802b18b4ee2d06f3a0.js?__ws=meta.discourse.org" data-theme-id="331" nonce="ZSWfPxLMI4xkZjF9pT8ToxwSL">
+        <link rel="modulepreload" href="https://sea3.discourse-cdn.com/meta/theme-javascripts/59000d18a8fb8241f481a8fc03ed92caeb15561a.js?__ws=meta.discourse.org" data-theme-id="129" nonce="ZSWfPxLMI4xkZjF9pT8ToxwSL">
+        <link rel="modulepreload" href="https://sea3.discourse-cdn.com/meta/theme-javascripts/34a9409c656f28234b1ab34e007dddc5e57114e3.js?__ws=meta.discourse.org" data-theme-id="138" nonce="ZSWfPxLMI4xkZjF9pT8ToxwSL">
+        <link rel="modulepreload" href="https://sea3.discourse-cdn.com/meta/theme-javascripts/4bfff510c80a431ab0008d7b37f9b5cbe00e8329.js?__ws=meta.discourse.org" data-theme-id="155" nonce="ZSWfPxLMI4xkZjF9pT8ToxwSL">
+        <link rel="modulepreload" href="https://sea3.discourse-cdn.com/meta/theme-javascripts/8e5b61694c71baf12fee0c0a14771e3d572fafab.js?__ws=meta.discourse.org" data-theme-id="165" nonce="ZSWfPxLMI4xkZjF9pT8ToxwSL">
+        <link rel="modulepreload" href="https://sea3.discourse-cdn.com/meta/theme-javascripts/6982a808573d85cea686b9595f138a79bf5d1865.js?__ws=meta.discourse.org" data-theme-id="171" nonce="ZSWfPxLMI4xkZjF9pT8ToxwSL">
+        <link rel="modulepreload" href="https://sea3.discourse-cdn.com/meta/theme-javascripts/d67afeebfef3931b06d41d63d81e3d61702fc1d1.js?__ws=meta.discourse.org" data-theme-id="180" nonce="ZSWfPxLMI4xkZjF9pT8ToxwSL">
+        <link rel="modulepreload" href="https://sea3.discourse-cdn.com/meta/theme-javascripts/29e26abd1831826b7c1b351a98bd16c62d14cff8.js?__ws=meta.discourse.org" data-theme-id="184" nonce="ZSWfPxLMI4xkZjF9pT8ToxwSL">
+        <link rel="modulepreload" href="https://sea3.discourse-cdn.com/meta/theme-javascripts/154136e13167ead8ffb6cbc7baa798a27951005b.js?__ws=meta.discourse.org" data-theme-id="186" nonce="ZSWfPxLMI4xkZjF9pT8ToxwSL">
+        <link rel="modulepreload" href="https://sea3.discourse-cdn.com/meta/theme-javascripts/3a634718995216b250621717e5329ece4709ee6e.js?__ws=meta.discourse.org" data-theme-id="202" nonce="ZSWfPxLMI4xkZjF9pT8ToxwSL">
+        <link rel="modulepreload" href="https://sea3.discourse-cdn.com/meta/theme-javascripts/10942af0d5e25cdc6b7d5ac8d143eb455dabe224.js?__ws=meta.discourse.org" data-theme-id="208" nonce="ZSWfPxLMI4xkZjF9pT8ToxwSL">
+        <link rel="modulepreload" href="https://sea3.discourse-cdn.com/meta/theme-javascripts/3336e23e2de358143dc9ec221d9d10288f5b0d34.js?__ws=meta.discourse.org" data-theme-id="222" nonce="ZSWfPxLMI4xkZjF9pT8ToxwSL">
+        <link rel="modulepreload" href="https://sea3.discourse-cdn.com/meta/theme-javascripts/d7375aa417e3c7715758832cd26cb3ecb1cc37e5.js?__ws=meta.discourse.org" data-theme-id="230" nonce="ZSWfPxLMI4xkZjF9pT8ToxwSL">
+        <link rel="modulepreload" href="https://sea3.discourse-cdn.com/meta/theme-javascripts/2896653c675d81829e4e96c2d35fe540946c7b37.js?__ws=meta.discourse.org" data-theme-id="231" nonce="ZSWfPxLMI4xkZjF9pT8ToxwSL">
+        <link rel="modulepreload" href="https://sea3.discourse-cdn.com/meta/theme-javascripts/0f658f9331f337c117d3d3ce09bd135603712def.js?__ws=meta.discourse.org" data-theme-id="236" nonce="ZSWfPxLMI4xkZjF9pT8ToxwSL">
+        <link rel="modulepreload" href="https://sea3.discourse-cdn.com/meta/theme-javascripts/66f07e8279c87368494720ccd1e44455a784fb8d.js?__ws=meta.discourse.org" data-theme-id="264" nonce="ZSWfPxLMI4xkZjF9pT8ToxwSL">
+        <link rel="modulepreload" href="https://sea3.discourse-cdn.com/meta/theme-javascripts/27edd4735e1f0e79b4107b6c72672073e76bea27.js?__ws=meta.discourse.org" data-theme-id="266" nonce="ZSWfPxLMI4xkZjF9pT8ToxwSL">
+        <link rel="modulepreload" href="https://sea3.discourse-cdn.com/meta/theme-javascripts/8262bdd072105600d2e3b2aea5596583b6f06f02.js?__ws=meta.discourse.org" data-theme-id="279" nonce="ZSWfPxLMI4xkZjF9pT8ToxwSL">
+        <link rel="modulepreload" href="https://sea3.discourse-cdn.com/meta/theme-javascripts/de1ec1bfd61df3b6624b588fd96db2bcc62676d1.js?__ws=meta.discourse.org" data-theme-id="309" nonce="ZSWfPxLMI4xkZjF9pT8ToxwSL">
+        <link rel="modulepreload" href="https://sea3.discourse-cdn.com/meta/theme-javascripts/3c6b7a3e76a7fcaa9436e1a4986915016e55e901.js?__ws=meta.discourse.org" data-theme-id="333" nonce="ZSWfPxLMI4xkZjF9pT8ToxwSL">
+        <link rel="modulepreload" href="https://sea3.discourse-cdn.com/meta/theme-javascripts/755d60f76284fd7d9c1b0d55339eef3636abd022.js?__ws=meta.discourse.org" data-theme-id="334" nonce="ZSWfPxLMI4xkZjF9pT8ToxwSL">
+        <link rel="modulepreload" href="https://sea3.discourse-cdn.com/meta/theme-javascripts/7120f656cb602be0ca598b6050428c9a50fa8ffb.js?__ws=meta.discourse.org" data-theme-id="367" nonce="ZSWfPxLMI4xkZjF9pT8ToxwSL">
+        <link rel="modulepreload" href="https://sea3.discourse-cdn.com/meta/theme-javascripts/887b26d72e42fe2f32b909aee1630ca02441d7be.js?__ws=meta.discourse.org" data-theme-id="404" nonce="ZSWfPxLMI4xkZjF9pT8ToxwSL">
+        <link rel="modulepreload" href="https://sea3.discourse-cdn.com/meta/theme-javascripts/669bef8781f01d0a77681cbfd72cc40a21fdef1d.js?__ws=meta.discourse.org" data-theme-id="409" nonce="ZSWfPxLMI4xkZjF9pT8ToxwSL">
+        <link rel="modulepreload" href="https://sea3.discourse-cdn.com/meta/theme-javascripts/dd12f772c3cf97f2120f42284117970216e35d8a.js?__ws=meta.discourse.org" data-theme-id="412" nonce="ZSWfPxLMI4xkZjF9pT8ToxwSL">
+        <link rel="modulepreload" href="https://sea3.discourse-cdn.com/meta/theme-javascripts/c5cf4120caf72d6742533ea070c3ff701bc00368.js?__ws=meta.discourse.org" data-theme-id="421" nonce="ZSWfPxLMI4xkZjF9pT8ToxwSL">
+        <link rel="modulepreload" href="https://sea3.discourse-cdn.com/meta/theme-javascripts/42cc6e1fe070af6588882f6a17c6e2bc6e359cef.js?__ws=meta.discourse.org" data-theme-id="425" nonce="ZSWfPxLMI4xkZjF9pT8ToxwSL">
+        <link rel="modulepreload" href="https://sea3.discourse-cdn.com/meta/theme-javascripts/c12c3dbd12aa4b88612e03d730072b65dbb5ddef.js?__ws=meta.discourse.org" data-theme-id="427" nonce="ZSWfPxLMI4xkZjF9pT8ToxwSL">
+        <link rel="modulepreload" href="https://sea3.discourse-cdn.com/meta/theme-javascripts/ef0e295ba580126b487e41e6befa916abe961349.js?__ws=meta.discourse.org" data-theme-id="428" nonce="ZSWfPxLMI4xkZjF9pT8ToxwSL">
+        <link rel="modulepreload" href="https://sea3.discourse-cdn.com/meta/theme-javascripts/db8f390624548b3c7cae1840e0a14f77b03359b3.js?__ws=meta.discourse.org" data-theme-id="431" nonce="ZSWfPxLMI4xkZjF9pT8ToxwSL">
+        <link rel="modulepreload" href="https://sea3.discourse-cdn.com/meta/theme-javascripts/5c4fbc53ef16c2806e55a727373fd8cb8ee35d8b.js?__ws=meta.discourse.org" data-theme-id="440" nonce="ZSWfPxLMI4xkZjF9pT8ToxwSL">
+        <link rel="modulepreload" href="https://sea3.discourse-cdn.com/meta/theme-javascripts/a2243e9040a2c68757d0dcb9b79b39768a1e166b.js?__ws=meta.discourse.org" data-theme-id="441" nonce="ZSWfPxLMI4xkZjF9pT8ToxwSL">
+      <meta http-equiv="origin-trial" content="Avxkn9pqiyK+1F1LLCIuXTFKanihzkcBp9P63oOYbFG3xZdBX56KG7ffcvWPy2R1QrcGCtLSXEEx+BEz8m95+AwAAABTeyJvcmlnaW4iOiJodHRwczovL21ldGEuZGlzY291cnNlLm9yZzo0NDMiLCJmZWF0dXJlIjoiQmFkZ2luZyIsImV4cGlyeSI6MTU1NjIyNDYwM30=">
+
+<meta name="ahrefs-site-verification" content="07293e630779edf08a6b9b4d1e302e1a182ba6e2861118d7a92b66ea08fb11b0">
+
+    <link id="manifest-link" rel="manifest" href=/manifest.webmanifest crossorigin="use-credentials">
+
+        <link rel="next" href="/latest?no_definitions=true&amp;page=1">
+    <link rel="alternate" type="application/rss+xml" title="Latest posts" href="https://meta.discourse.org/posts.rss" />
+      <link rel="alternate" type="application/rss+xml" title="Latest topics" href="https://meta.discourse.org/latest.rss" />
+    <meta property="og:site_name" content="Discourse Meta" />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:image" content="https://global.discourse-cdn.com/meta/original/4X/c/8/9/c899fb03a18cb86f3e071e2c8bc20a09fd9975d0.jpeg" />
+<meta property="og:image" content="https://global.discourse-cdn.com/meta/original/4X/c/8/9/c899fb03a18cb86f3e071e2c8bc20a09fd9975d0.jpeg" />
+<meta property="og:url" content="https://meta.discourse.org/latest" />
+<meta name="twitter:url" content="https://meta.discourse.org/latest" />
+<meta property="og:title" content="Discourse Meta" />
+<meta name="twitter:title" content="Discourse Meta" />
+<meta property="og:description" content="Learn about and discuss Discourse, the next-generation open-source forum software." />
+<meta name="twitter:description" content="Learn about and discuss Discourse, the next-generation open-source forum software." />
+
+    <link rel="alternate" type="text/markdown" href="https://meta.discourse.org/latest.md">
+
+    <meta id="data-discourse-setup" data-cdn="https://sea3.discourse-cdn.com/meta" data-base-url="https://meta.discourse.org" data-base-uri="" data-environment="production" data-letter-avatar-version="6_449c533f586939b6e5f246632a46421f" data-service-worker-url="service-worker.js" data-default-locale="en" data-asset-version="a0fb7962093cb97861e68a93aebe098e" data-disable-custom-css="false" data-highlight-js-path="/highlight-js/meta.discourse.org/d125c3422119592da271b68fa9500c957dd748c0.js" data-svg-sprite-path="/svg-sprite/meta.discourse.org/svg-331-f4297f0ec9bf9cf078e3b50ce5aeb2314ca4e31c.js" data-color-scheme-is-dark="false" data-user-color-scheme-id="-1" data-user-dark-scheme-id="-1" data-s3-cdn="https://global.discourse-cdn.com/meta" data-s3-base-url="//cdck-file-uploads-global.s3.dualstack.us-west-2.amazonaws.com/meta">
+
+    <meta name="discourse/config/environment" content="%7B%22modulePrefix%22%3A%22discourse%22%2C%22environment%22%3A%22production%22%2C%22rootURL%22%3A%22%22%2C%22locationType%22%3A%22history%22%2C%22EmberENV%22%3A%7B%22FEATURES%22%3A%7B%7D%2C%22EXTEND_PROTOTYPES%22%3Afalse%7D%2C%22APP%22%3A%7B%22name%22%3A%22discourse%22%2C%22version%22%3A%222026.12.0-latest%20034a5f3ce1650509d1622faa98fd56e41267a666%22%7D%7D" />
+  </head>
+
+  <body class="">
+      <section id="d-splash">
+
+  <div class="preloader-image" elementtiming="discourse-splash-visible">
+        <div class="splash-logo-container"><?xml version="1.0" encoding="UTF-8"?>
+
+</div>
+  </div>
+
+  <noscript>
+    
+  </noscript>
+</section>
+
+    <discourse-assets>
+      <discourse-assets-stylesheets>
+        <link href="https://sea3.discourse-cdn.com/meta/stylesheets/color_definitions_meta-light_144_331_9c6484299b6e92b79fe5151f6b8544f8c82fb84b.css?__ws=meta.discourse.org" media="(prefers-color-scheme: light)" rel="stylesheet" class="light-scheme" data-scheme-id="144"/><link href="https://sea3.discourse-cdn.com/meta/stylesheets/color_definitions_meta-dark_145_331_c2696c8dcd0aff5dabcf934d844e2168852c75ed.css?__ws=meta.discourse.org" media="(prefers-color-scheme: dark)" rel="stylesheet" class="dark-scheme" data-scheme-id="145"/>
+
+<link href="https://sea3.discourse-cdn.com/meta/stylesheets/common_1dfb13e99af92de49a603ee13edfbd421ced2f81.css?__ws=meta.discourse.org" media="all" rel="stylesheet" data-target="common"  />
+
+  <link href="https://sea3.discourse-cdn.com/meta/stylesheets/automation_1dfb13e99af92de49a603ee13edfbd421ced2f81.css?__ws=meta.discourse.org" media="all" rel="stylesheet" data-target="automation"  />
+  <link href="https://sea3.discourse-cdn.com/meta/stylesheets/boards_1dfb13e99af92de49a603ee13edfbd421ced2f81.css?__ws=meta.discourse.org" media="all" rel="stylesheet" data-target="boards"  />
+  <link href="https://sea3.discourse-cdn.com/meta/stylesheets/chat_1dfb13e99af92de49a603ee13edfbd421ced2f81.css?__ws=meta.discourse.org" media="all" rel="stylesheet" data-target="chat"  />
+  <link href="https://sea3.discourse-cdn.com/meta/stylesheets/checklist_1dfb13e99af92de49a603ee13edfbd421ced2f81.css?__ws=meta.discourse.org" media="all" rel="stylesheet" data-target="checklist"  />
+  <link href="https://sea3.discourse-cdn.com/meta/stylesheets/discourse-ai_1dfb13e99af92de49a603ee13edfbd421ced2f81.css?__ws=meta.discourse.org" media="all" rel="stylesheet" data-target="discourse-ai"  />
+  <link href="https://sea3.discourse-cdn.com/meta/stylesheets/discourse-assign_1dfb13e99af92de49a603ee13edfbd421ced2f81.css?__ws=meta.discourse.org" media="all" rel="stylesheet" data-target="discourse-assign"  />
+  <link href="https://sea3.discourse-cdn.com/meta/stylesheets/discourse-cakeday_1dfb13e99af92de49a603ee13edfbd421ced2f81.css?__ws=meta.discourse.org" media="all" rel="stylesheet" data-target="discourse-cakeday"  />
+  <link href="https://sea3.discourse-cdn.com/meta/stylesheets/discourse-chat-integration_1dfb13e99af92de49a603ee13edfbd421ced2f81.css?__ws=meta.discourse.org" media="all" rel="stylesheet" data-target="discourse-chat-integration"  />
+  <link href="https://sea3.discourse-cdn.com/meta/stylesheets/discourse-customer-flair-plugin_1dfb13e99af92de49a603ee13edfbd421ced2f81.css?__ws=meta.discourse.org" media="all" rel="stylesheet" data-target="discourse-customer-flair-plugin"  />
+  <link href="https://sea3.discourse-cdn.com/meta/stylesheets/discourse-data-explorer_1dfb13e99af92de49a603ee13edfbd421ced2f81.css?__ws=meta.discourse.org" media="all" rel="stylesheet" data-target="discourse-data-explorer"  />
+  <link href="https://sea3.discourse-cdn.com/meta/stylesheets/discourse-details_1dfb13e99af92de49a603ee13edfbd421ced2f81.css?__ws=meta.discourse.org" media="all" rel="stylesheet" data-target="discourse-details"  />
+  <link href="https://sea3.discourse-cdn.com/meta/stylesheets/discourse-events_1dfb13e99af92de49a603ee13edfbd421ced2f81.css?__ws=meta.discourse.org" media="all" rel="stylesheet" data-target="discourse-events"  />
+  <link href="https://sea3.discourse-cdn.com/meta/stylesheets/discourse-gamification_1dfb13e99af92de49a603ee13edfbd421ced2f81.css?__ws=meta.discourse.org" media="all" rel="stylesheet" data-target="discourse-gamification"  />
+  <link href="https://sea3.discourse-cdn.com/meta/stylesheets/discourse-github_1dfb13e99af92de49a603ee13edfbd421ced2f81.css?__ws=meta.discourse.org" media="all" rel="stylesheet" data-target="discourse-github"  />
+  <link href="https://sea3.discourse-cdn.com/meta/stylesheets/discourse-hubspot_1dfb13e99af92de49a603ee13edfbd421ced2f81.css?__ws=meta.discourse.org" media="all" rel="stylesheet" data-target="discourse-hubspot"  />
+  <link href="https://sea3.discourse-cdn.com/meta/stylesheets/discourse-lazy-videos_1dfb13e99af92de49a603ee13edfbd421ced2f81.css?__ws=meta.discourse.org" media="all" rel="stylesheet" data-target="discourse-lazy-videos"  />
+  <link href="https://sea3.discourse-cdn.com/meta/stylesheets/discourse-local-dates_1dfb13e99af92de49a603ee13edfbd421ced2f81.css?__ws=meta.discourse.org" media="all" rel="stylesheet" data-target="discourse-local-dates"  />
+  <link href="https://sea3.discourse-cdn.com/meta/stylesheets/discourse-math_1dfb13e99af92de49a603ee13edfbd421ced2f81.css?__ws=meta.discourse.org" media="all" rel="stylesheet" data-target="discourse-math"  />
+  <link href="https://sea3.discourse-cdn.com/meta/stylesheets/discourse-new-features-feeds_1dfb13e99af92de49a603ee13edfbd421ced2f81.css?__ws=meta.discourse.org" media="all" rel="stylesheet" data-target="discourse-new-features-feeds"  />
+  <link href="https://sea3.discourse-cdn.com/meta/stylesheets/discourse-personalized-feed_1dfb13e99af92de49a603ee13edfbd421ced2f81.css?__ws=meta.discourse.org" media="all" rel="stylesheet" data-target="discourse-personalized-feed"  />
+  <link href="https://sea3.discourse-cdn.com/meta/stylesheets/discourse-presence_1dfb13e99af92de49a603ee13edfbd421ced2f81.css?__ws=meta.discourse.org" media="all" rel="stylesheet" data-target="discourse-presence"  />
+  <link href="https://sea3.discourse-cdn.com/meta/stylesheets/discourse-reactions_1dfb13e99af92de49a603ee13edfbd421ced2f81.css?__ws=meta.discourse.org" media="all" rel="stylesheet" data-target="discourse-reactions"  />
+  <link href="https://sea3.discourse-cdn.com/meta/stylesheets/discourse-rewind_1dfb13e99af92de49a603ee13edfbd421ced2f81.css?__ws=meta.discourse.org" media="all" rel="stylesheet" data-target="discourse-rewind"  />
+  <link href="https://sea3.discourse-cdn.com/meta/stylesheets/discourse-salesforce_1dfb13e99af92de49a603ee13edfbd421ced2f81.css?__ws=meta.discourse.org" media="all" rel="stylesheet" data-target="discourse-salesforce"  />
+  <link href="https://sea3.discourse-cdn.com/meta/stylesheets/discourse-saved-searches_1dfb13e99af92de49a603ee13edfbd421ced2f81.css?__ws=meta.discourse.org" media="all" rel="stylesheet" data-target="discourse-saved-searches"  />
+  <link href="https://sea3.discourse-cdn.com/meta/stylesheets/discourse-solved_1dfb13e99af92de49a603ee13edfbd421ced2f81.css?__ws=meta.discourse.org" media="all" rel="stylesheet" data-target="discourse-solved"  />
+  <link href="https://sea3.discourse-cdn.com/meta/stylesheets/discourse-suggested-edits_1dfb13e99af92de49a603ee13edfbd421ced2f81.css?__ws=meta.discourse.org" media="all" rel="stylesheet" data-target="discourse-suggested-edits"  />
+  <link href="https://sea3.discourse-cdn.com/meta/stylesheets/discourse-templates_1dfb13e99af92de49a603ee13edfbd421ced2f81.css?__ws=meta.discourse.org" media="all" rel="stylesheet" data-target="discourse-templates"  />
+  <link href="https://sea3.discourse-cdn.com/meta/stylesheets/discourse-theme-install-button_1dfb13e99af92de49a603ee13edfbd421ced2f81.css?__ws=meta.discourse.org" media="all" rel="stylesheet" data-target="discourse-theme-install-button"  />
+  <link href="https://sea3.discourse-cdn.com/meta/stylesheets/discourse-topic-voting_1dfb13e99af92de49a603ee13edfbd421ced2f81.css?__ws=meta.discourse.org" media="all" rel="stylesheet" data-target="discourse-topic-voting"  />
+  <link href="https://sea3.discourse-cdn.com/meta/stylesheets/discourse-user-notes_1dfb13e99af92de49a603ee13edfbd421ced2f81.css?__ws=meta.discourse.org" media="all" rel="stylesheet" data-target="discourse-user-notes"  />
+  <link href="https://sea3.discourse-cdn.com/meta/stylesheets/discourse-workflows_1dfb13e99af92de49a603ee13edfbd421ced2f81.css?__ws=meta.discourse.org" media="all" rel="stylesheet" data-target="discourse-workflows"  />
+  <link href="https://sea3.discourse-cdn.com/meta/stylesheets/discourse-yearly-review_1dfb13e99af92de49a603ee13edfbd421ced2f81.css?__ws=meta.discourse.org" media="all" rel="stylesheet" data-target="discourse-yearly-review"  />
+  <link href="https://sea3.discourse-cdn.com/meta/stylesheets/documentation_1dfb13e99af92de49a603ee13edfbd421ced2f81.css?__ws=meta.discourse.org" media="all" rel="stylesheet" data-target="documentation"  />
+  <link href="https://sea3.discourse-cdn.com/meta/stylesheets/footnote_1dfb13e99af92de49a603ee13edfbd421ced2f81.css?__ws=meta.discourse.org" media="all" rel="stylesheet" data-target="footnote"  />
+  <link href="https://sea3.discourse-cdn.com/meta/stylesheets/hosted-site_1dfb13e99af92de49a603ee13edfbd421ced2f81.css?__ws=meta.discourse.org" media="all" rel="stylesheet" data-target="hosted-site"  />
+  <link href="https://sea3.discourse-cdn.com/meta/stylesheets/live_1dfb13e99af92de49a603ee13edfbd421ced2f81.css?__ws=meta.discourse.org" media="all" rel="stylesheet" data-target="live"  />
+  <link href="https://sea3.discourse-cdn.com/meta/stylesheets/poll_1dfb13e99af92de49a603ee13edfbd421ced2f81.css?__ws=meta.discourse.org" media="all" rel="stylesheet" data-target="poll"  />
+  <link href="https://sea3.discourse-cdn.com/meta/stylesheets/spoiler-alert_1dfb13e99af92de49a603ee13edfbd421ced2f81.css?__ws=meta.discourse.org" media="all" rel="stylesheet" data-target="spoiler-alert"  />
+  <link href="https://sea3.discourse-cdn.com/meta/stylesheets/chat_mobile_1dfb13e99af92de49a603ee13edfbd421ced2f81.css?__ws=meta.discourse.org" media="(width < 40rem)" rel="stylesheet" data-target="chat_mobile"  />
+  <link href="https://sea3.discourse-cdn.com/meta/stylesheets/discourse-ai_mobile_1dfb13e99af92de49a603ee13edfbd421ced2f81.css?__ws=meta.discourse.org" media="(width < 40rem)" rel="stylesheet" data-target="discourse-ai_mobile"  />
+  <link href="https://sea3.discourse-cdn.com/meta/stylesheets/discourse-assign_mobile_1dfb13e99af92de49a603ee13edfbd421ced2f81.css?__ws=meta.discourse.org" media="(width < 40rem)" rel="stylesheet" data-target="discourse-assign_mobile"  />
+  <link href="https://sea3.discourse-cdn.com/meta/stylesheets/discourse-customer-flair-plugin_mobile_1dfb13e99af92de49a603ee13edfbd421ced2f81.css?__ws=meta.discourse.org" media="(width < 40rem)" rel="stylesheet" data-target="discourse-customer-flair-plugin_mobile"  />
+  <link href="https://sea3.discourse-cdn.com/meta/stylesheets/discourse-events_mobile_1dfb13e99af92de49a603ee13edfbd421ced2f81.css?__ws=meta.discourse.org" media="(width < 40rem)" rel="stylesheet" data-target="discourse-events_mobile"  />
+  <link href="https://sea3.discourse-cdn.com/meta/stylesheets/discourse-gamification_mobile_1dfb13e99af92de49a603ee13edfbd421ced2f81.css?__ws=meta.discourse.org" media="(width < 40rem)" rel="stylesheet" data-target="discourse-gamification_mobile"  />
+  <link href="https://sea3.discourse-cdn.com/meta/stylesheets/discourse-reactions_mobile_1dfb13e99af92de49a603ee13edfbd421ced2f81.css?__ws=meta.discourse.org" media="(width < 40rem)" rel="stylesheet" data-target="discourse-reactions_mobile"  />
+  <link href="https://sea3.discourse-cdn.com/meta/stylesheets/discourse-rewind_mobile_1dfb13e99af92de49a603ee13edfbd421ced2f81.css?__ws=meta.discourse.org" media="(width < 40rem)" rel="stylesheet" data-target="discourse-rewind_mobile"  />
+  <link href="https://sea3.discourse-cdn.com/meta/stylesheets/chat_desktop_1dfb13e99af92de49a603ee13edfbd421ced2f81.css?__ws=meta.discourse.org" media="(width >= 40rem)" rel="stylesheet" data-target="chat_desktop"  />
+  <link href="https://sea3.discourse-cdn.com/meta/stylesheets/discourse-ai_desktop_1dfb13e99af92de49a603ee13edfbd421ced2f81.css?__ws=meta.discourse.org" media="(width >= 40rem)" rel="stylesheet" data-target="discourse-ai_desktop"  />
+  <link href="https://sea3.discourse-cdn.com/meta/stylesheets/discourse-events_desktop_1dfb13e99af92de49a603ee13edfbd421ced2f81.css?__ws=meta.discourse.org" media="(width >= 40rem)" rel="stylesheet" data-target="discourse-events_desktop"  />
+  <link href="https://sea3.discourse-cdn.com/meta/stylesheets/discourse-gamification_desktop_1dfb13e99af92de49a603ee13edfbd421ced2f81.css?__ws=meta.discourse.org" media="(width >= 40rem)" rel="stylesheet" data-target="discourse-gamification_desktop"  />
+  <link href="https://sea3.discourse-cdn.com/meta/stylesheets/discourse-reactions_desktop_1dfb13e99af92de49a603ee13edfbd421ced2f81.css?__ws=meta.discourse.org" media="(width >= 40rem)" rel="stylesheet" data-target="discourse-reactions_desktop"  />
+  <link href="https://sea3.discourse-cdn.com/meta/stylesheets/poll_desktop_1dfb13e99af92de49a603ee13edfbd421ced2f81.css?__ws=meta.discourse.org" media="(width >= 40rem)" rel="stylesheet" data-target="poll_desktop"  />
+
+  <link href="https://sea3.discourse-cdn.com/meta/stylesheets/common_theme_264_bb5d9c5799db5353653a618f3f32267b3571d557.css?__ws=meta.discourse.org" media="all" rel="stylesheet" data-target="common_theme" data-theme-id="264" data-theme-name="custom header links (icons)"/>
+<link href="https://sea3.discourse-cdn.com/meta/stylesheets/common_theme_409_a9c1faee7f06ea9a566051de49b87aad6fbc9036.css?__ws=meta.discourse.org" media="all" rel="stylesheet" data-target="common_theme" data-theme-id="409" data-theme-name="custom topic list ads"/>
+<link href="https://sea3.discourse-cdn.com/meta/stylesheets/common_theme_334_e0f5a343e83a21c34a931497d268b01243023fad.css?__ws=meta.discourse.org" media="all" rel="stylesheet" data-target="common_theme" data-theme-id="334" data-theme-name="design experiments"/>
+<link href="https://sea3.discourse-cdn.com/meta/stylesheets/common_theme_129_aab17acc5c9103ce949606506841152cbecc08dc.css?__ws=meta.discourse.org" media="all" rel="stylesheet" data-target="common_theme" data-theme-id="129" data-theme-name="discotoc"/>
+<link href="https://sea3.discourse-cdn.com/meta/stylesheets/common_theme_171_d26028d511dc88369b14bbe26f746cae1d9b62e8.css?__ws=meta.discourse.org" media="all" rel="stylesheet" data-target="common_theme" data-theme-id="171" data-theme-name="discourse icon"/>
+<link href="https://sea3.discourse-cdn.com/meta/stylesheets/common_theme_428_8d8d76e2aeff83dc6b5a8d2d337c80c1f0e7e3ac.css?__ws=meta.discourse.org" media="all" rel="stylesheet" data-target="common_theme" data-theme-id="428" data-theme-name="discourse lucide icons"/>
+<link href="https://sea3.discourse-cdn.com/meta/stylesheets/common_theme_425_597e9741ab6d49eacadf289c5718fed56ee98b2a.css?__ws=meta.discourse.org" media="all" rel="stylesheet" data-target="common_theme" data-theme-id="425" data-theme-name="discourse meta embed component"/>
+<link href="https://sea3.discourse-cdn.com/meta/stylesheets/common_theme_440_f128a92fd024f1840c339f3edf9af19f23da969f.css?__ws=meta.discourse.org" media="all" rel="stylesheet" data-target="common_theme" data-theme-id="440" data-theme-name="discourse pele"/>
+<link href="https://sea3.discourse-cdn.com/meta/stylesheets/common_theme_441_e9fe4e66a1a60e8e5fc3f11216e7bcd3d0c916c6.css?__ws=meta.discourse.org" media="all" rel="stylesheet" data-target="common_theme" data-theme-id="441" data-theme-name="discovery sidebar"/>
+<link href="https://sea3.discourse-cdn.com/meta/stylesheets/common_theme_222_448a250ffffc5d8ff4132866fa0a762a15be2536.css?__ws=meta.discourse.org" media="all" rel="stylesheet" data-target="common_theme" data-theme-id="222" data-theme-name="docs card filter"/>
+<link href="https://sea3.discourse-cdn.com/meta/stylesheets/common_theme_412_826f0c2e4cd61654e94006fb4603c607c9ddf06b.css?__ws=meta.discourse.org" media="all" rel="stylesheet" data-target="common_theme" data-theme-id="412" data-theme-name="ftee badges"/>
+<link href="https://sea3.discourse-cdn.com/meta/stylesheets/common_theme_180_73297a71d94dbba94760ac03aa7a0f72cc097e12.css?__ws=meta.discourse.org" media="all" rel="stylesheet" data-target="common_theme" data-theme-id="180" data-theme-name="placeholder forms"/>
+<link href="https://sea3.discourse-cdn.com/meta/stylesheets/common_theme_202_6e09dabde32c67c85e0fbb1b90b3e456adb4c2f6.css?__ws=meta.discourse.org" media="all" rel="stylesheet" data-target="common_theme" data-theme-id="202" data-theme-name="reply template"/>
+<link href="https://sea3.discourse-cdn.com/meta/stylesheets/common_theme_279_82fdd3ac36246a58695099c5c2c7334568d97cbd.css?__ws=meta.discourse.org" media="all" rel="stylesheet" data-target="common_theme" data-theme-id="279" data-theme-name="sidebar theme toggle"/>
+<link href="https://sea3.discourse-cdn.com/meta/stylesheets/common_theme_155_6b707355836a40821a7096fdc0f760c7599754d4.css?__ws=meta.discourse.org" media="all" rel="stylesheet" data-target="common_theme" data-theme-id="155" data-theme-name="tag icons"/>
+<link href="https://sea3.discourse-cdn.com/meta/stylesheets/common_theme_208_c857eed8a2828b86b6ca3b36285cfc787177d08d.css?__ws=meta.discourse.org" media="all" rel="stylesheet" data-target="common_theme" data-theme-id="208" data-theme-name="team pm likes"/>
+<link href="https://sea3.discourse-cdn.com/meta/stylesheets/common_theme_184_bea42ecc780a0613e0bdda8a6369efff30a62f95.css?__ws=meta.discourse.org" media="all" rel="stylesheet" data-target="common_theme" data-theme-id="184" data-theme-name="topic thumbnails"/>
+<link href="https://sea3.discourse-cdn.com/meta/stylesheets/common_theme_230_dbeba4fce51a63e6496581a2843ae91c0dd972c4.css?__ws=meta.discourse.org" media="all" rel="stylesheet" data-target="common_theme" data-theme-id="230" data-theme-name="unformatted code detector"/>
+<link href="https://sea3.discourse-cdn.com/meta/stylesheets/common_theme_236_a4f14dc888a8eee91944cbcd515c8c8c5f20d96b.css?__ws=meta.discourse.org" media="all" rel="stylesheet" data-target="common_theme" data-theme-id="236" data-theme-name="user card directory"/>
+<link href="https://sea3.discourse-cdn.com/meta/stylesheets/common_theme_309_6f2b5735855cb78592a7e8579f818ff9f4a7d867.css?__ws=meta.discourse.org" media="all" rel="stylesheet" data-target="common_theme" data-theme-id="309" data-theme-name="whisper warning"/>
+<link href="https://sea3.discourse-cdn.com/meta/stylesheets/common_theme_331_07194c670bb078701c4ace1ccb71da1bce77e30e.css?__ws=meta.discourse.org" media="all" rel="stylesheet" data-target="common_theme" data-theme-id="331" data-theme-name="meta branded"/>
+<link href="https://sea3.discourse-cdn.com/meta/stylesheets/common_theme_404_820003ffe3cf0a5bb2a023e64d11819faa2a91f6.css?__ws=meta.discourse.org" media="all" rel="stylesheet" data-target="common_theme" data-theme-id="404" data-theme-name="collapse ai triage whispers"/>
+<link href="https://sea3.discourse-cdn.com/meta/stylesheets/common_theme_194_622ca09fc3f2212953b50441957c97d172e0c8a7.css?__ws=meta.discourse.org" media="all" rel="stylesheet" data-target="common_theme" data-theme-id="194" data-theme-name="create-poll-first"/>
+<link href="https://sea3.discourse-cdn.com/meta/stylesheets/common_theme_379_43098a82a5feb1e71f9901bcf8671d3e5996b4a8.css?__ws=meta.discourse.org" media="all" rel="stylesheet" data-target="common_theme" data-theme-id="379" data-theme-name="developer guides noedit"/>
+<link href="https://sea3.discourse-cdn.com/meta/stylesheets/common_theme_437_f160d0f775c6da456a2db542c6308695778b8b16.css?__ws=meta.discourse.org" media="all" rel="stylesheet" data-target="common_theme" data-theme-id="437" data-theme-name="fix: ai usage tables"/>
+<link href="https://sea3.discourse-cdn.com/meta/stylesheets/common_theme_358_c8fbd6102e5ce561e86dde1b313018f8501f7d6a.css?__ws=meta.discourse.org" media="all" rel="stylesheet" data-target="common_theme" data-theme-id="358" data-theme-name="hide &#39;check doc&#39;"/>
+<link href="https://sea3.discourse-cdn.com/meta/stylesheets/common_theme_165_6f620c9d142e97851e31bcad6dd153903df3e4c2.css?__ws=meta.discourse.org" media="all" rel="stylesheet" data-target="common_theme" data-theme-id="165" data-theme-name="hide sidebar for anon - hidden whispers for non-staff"/>
+<link href="https://sea3.discourse-cdn.com/meta/stylesheets/common_theme_298_5a3a59e4ffa680dd2a62ecbfede15627cd7d6735.css?__ws=meta.discourse.org" media="all" rel="stylesheet" data-target="common_theme" data-theme-id="298" data-theme-name="logo avatar exception"/>
+<link href="https://sea3.discourse-cdn.com/meta/stylesheets/common_theme_421_6ecd6a84be083feedcd6eeb9f6bb843a35f64330.css?__ws=meta.discourse.org" media="all" rel="stylesheet" data-target="common_theme" data-theme-id="421" data-theme-name="meta branded hotfixes"/>
+<link href="https://sea3.discourse-cdn.com/meta/stylesheets/common_theme_436_720eca3f49351658a66d42b6f9078809d512f377.css?__ws=meta.discourse.org" media="all" rel="stylesheet" data-target="common_theme" data-theme-id="436" data-theme-name="meta branded livestream layout fix"/>
+<link href="https://sea3.discourse-cdn.com/meta/stylesheets/common_theme_418_d69f5bbcafe29bb7dab896bdc2d1e75d343fa101.css?__ws=meta.discourse.org" media="all" rel="stylesheet" data-target="common_theme" data-theme-id="418" data-theme-name="sales mutual action plan table styling"/>
+<link href="https://sea3.discourse-cdn.com/meta/stylesheets/common_theme_267_2f68f678f5be12eccaee97c4976979c71fe27e80.css?__ws=meta.discourse.org" media="all" rel="stylesheet" data-target="common_theme" data-theme-id="267" data-theme-name="tech advocate only group assign header button"/>
+<link href="https://sea3.discourse-cdn.com/meta/stylesheets/common_theme_434_7f329432b090550b020234a74e3d407ba35bbaf9.css?__ws=meta.discourse.org" media="all" rel="stylesheet" data-target="common_theme" data-theme-id="434" data-theme-name="tech advocate only whisper toggle re-positioning"/>
+<link href="https://sea3.discourse-cdn.com/meta/stylesheets/common_theme_355_7e6cd10a8c6221b7e8a96e32a34ee315b62fb463.css?__ws=meta.discourse.org" media="all" rel="stylesheet" data-target="common_theme" data-theme-id="355" data-theme-name="topic voting customisations"/>
+  <link href="https://sea3.discourse-cdn.com/meta/stylesheets/mobile_theme_180_0fb050b8ffa8b206d1c87375d2bb567fd33a8a90.css?__ws=meta.discourse.org" media="(width < 40rem)" rel="stylesheet" data-target="mobile_theme" data-theme-id="180" data-theme-name="placeholder forms"/>
+<link href="https://sea3.discourse-cdn.com/meta/stylesheets/mobile_theme_184_4c5dc36eafc10dc89625a0c4f3e1c905ae296071.css?__ws=meta.discourse.org" media="(width < 40rem)" rel="stylesheet" data-target="mobile_theme" data-theme-id="184" data-theme-name="topic thumbnails"/>
+  <link href="https://sea3.discourse-cdn.com/meta/stylesheets/desktop_theme_222_63d9d92189fafa271e8bceeee21defa133ee4e97.css?__ws=meta.discourse.org" media="(width >= 40rem)" rel="stylesheet" data-target="desktop_theme" data-theme-id="222" data-theme-name="docs card filter"/>
+<link href="https://sea3.discourse-cdn.com/meta/stylesheets/desktop_theme_427_d66e4bff7e9e7d4c77c6606e97aded1fb269cba1.css?__ws=meta.discourse.org" media="(width >= 40rem)" rel="stylesheet" data-target="desktop_theme" data-theme-id="427" data-theme-name="full width (center-main-outlet)"/>
+
+      </discourse-assets-stylesheets>
+      <discourse-assets-json>
+        
+      </discourse-assets-json>
+      <discourse-assets-icons></discourse-assets-icons>
+    </discourse-assets>
+
+    <noscript data-path="/latest">
+      
+        <header>
+  <a href="/">Discourse Meta</a>
+</header>
+
+        <div id="main-outlet" class="wrap" role="main">
+
+<div class="topic-list-container" itemscope itemtype='http://schema.org/ItemList'>
+  <meta itemprop='itemListOrder' content='http://schema.org/ItemListOrderDescending'>
+
+  <table class='topic-list'>
+
+    <thead>
+      <tr>
+        <th>Topic</th>
+        <th></th>
+        <th class="replies">Replies</th>
+        <th class="views">Views</th>
+        <th>Activity</th>
+      </tr>
+    </thead>
+
+    <tbody>
+        <tr class="topic-list-item">
+          <td class="main-link" itemprop='itemListElement' itemscope itemtype='http://schema.org/ListItem'>
+            <meta itemprop='position' content='1'>
+            <span class="link-top-line">
+              <a itemprop='url' href='https://meta.discourse.org/t/new-to-discourse-start-here/1' class='title raw-link raw-topic-link'>New to Discourse? Start here!</a>
+            </span>
+            <div class="link-bottom-line">
+                <a href='/c/news-and-events/announcements/67' class='badge-wrapper bullet'>
+                  <span class='badge-category-bg' style='background-color: #00AEEF'></span>
+                  <span class='badge-category clear-badge'>
+                    <span class='category-name'>Announcements</span>
+                  </span>
+                </a>
+                <div class="discourse-tags">
+                </div>
+            </div>
+              <p class='excerpt'>
+                :waving_hand: We’re so glad you’re here! This is our official community, where you can connect, ask questions, and share ideas about Discourse, a powerful platform for support, teamwork, and everything community. 
+You’ll&hellip;
+              </p>
+          </td>
+          <td class='posters'>
+              <a rel='nofollow' href="https://meta.discourse.org/u/Discourse" class="latest single">
+                <img width="25" height="25" src="/user_avatar/meta.discourse.org/discourse/25/580155_2.png" class="avatar" title='Discourse - Original Poster, Most Recent Poster' aria-label='Discourse - Original Poster, Most Recent Poster'>
+              </a>
+          </td>
+          <td class="replies">
+            <span class='posts' title='posts'>0</span>
+          </td>
+          <td class="views">
+            <span class='views' title='views'>122342</span>
+          </td>
+          <td>
+            February 1, 2013
+          </td>
+        </tr>
+        <tr class="topic-list-item">
+          <td class="main-link" itemprop='itemListElement' itemscope itemtype='http://schema.org/ListItem'>
+            <meta itemprop='position' content='2'>
+            <span class="link-top-line">
+              <a itemprop='url' href='https://meta.discourse.org/t/age-requirement-for-discourse/401602' class='title raw-link raw-topic-link'>Age requirement for Discourse</a>
+            </span>
+            <div class="link-bottom-line">
+                <a href='/c/community-building/65' class='badge-wrapper bullet'>
+                  <span class='badge-category-bg' style='background-color: #12A89D'></span>
+                  <span class='badge-category clear-badge'>
+                    <span class='category-name'>Community Building</span>
+                  </span>
+                </a>
+                <div class="discourse-tags">
+                </div>
+            </div>
+          </td>
+          <td class='posters'>
+              <a rel='nofollow' href="https://meta.discourse.org/u/ice.d" class="">
+                <img width="25" height="25" src="/user_avatar/meta.discourse.org/ice.d/25/509515_2.png" class="avatar" title='ice.d - Original Poster' aria-label='ice.d - Original Poster'>
+              </a>
+              <a rel='nofollow' href="https://meta.discourse.org/u/Heliosurge" class="">
+                <img width="25" height="25" src="/user_avatar/meta.discourse.org/heliosurge/25/571810_2.png" class="avatar" title='Heliosurge - Frequent Poster' aria-label='Heliosurge - Frequent Poster'>
+              </a>
+              <a rel='nofollow' href="https://meta.discourse.org/u/RGJ" class="">
+                <img width="25" height="25" src="/user_avatar/meta.discourse.org/rgj/25/523185_2.png" class="avatar" title='RGJ - Frequent Poster' aria-label='RGJ - Frequent Poster'>
+              </a>
+              <a rel='nofollow' href="https://meta.discourse.org/u/Moin" class="">
+                <img width="25" height="25" src="/user_avatar/meta.discourse.org/moin/25/554653_2.png" class="avatar" title='Moin - Recent Poster' aria-label='Moin - Recent Poster'>
+              </a>
+              <a rel='nofollow' href="https://meta.discourse.org/u/Ed_S" class="latest">
+                <img width="25" height="25" src="/user_avatar/meta.discourse.org/ed_s/25/134015_2.png" class="avatar" title='Ed_S - Most Recent Poster' aria-label='Ed_S - Most Recent Poster'>
+              </a>
+          </td>
+          <td class="replies">
+            <span class='posts' title='posts'>51</span>
+          </td>
+          <td class="views">
+            <span class='views' title='views'>1649</span>
+          </td>
+          <td>
+            December 10, 2026
+          </td>
+        </tr>
+        <tr class="topic-list-item">
+          <td class="main-link" itemprop='itemListElement' itemscope itemtype='http://schema.org/ListItem'>
+            <meta itemprop='position' content='3'>
+            <span class="link-top-line">
+              <a itemprop='url' href='https://meta.discourse.org/t/composer-popup-messages-guide/317734' class='title raw-link raw-topic-link'>Composer Popup Messages Guide</a>
+            </span>
+            <div class="link-bottom-line">
+                <a href='/c/documentation/site-management/53' class='badge-wrapper bullet'>
+                  <span class='badge-category-bg' style='background-color: #EE9B3F'></span>
+                  <span class='badge-category clear-badge'>
+                    <span class='category-name'>Site Management</span>
+                  </span>
+                </a>
+                <div class="discourse-tags">
+                    <a href='https://meta.discourse.org/tag/composer/22' class='discourse-tag'>composer</a>
+                    ,&nbsp;
+                    <a href='https://meta.discourse.org/tag/explanation/479' class='discourse-tag'>explanation</a>
+                    
+                </div>
+            </div>
+          </td>
+          <td class='posters'>
+              <a rel='nofollow' href="https://meta.discourse.org/u/Discourse" class="">
+                <img width="25" height="25" src="/user_avatar/meta.discourse.org/discourse/25/580155_2.png" class="avatar" title='Discourse - Original Poster' aria-label='Discourse - Original Poster'>
+              </a>
+              <a rel='nofollow' href="https://meta.discourse.org/u/one1" class="">
+                <img width="25" height="25" src="/user_avatar/meta.discourse.org/one1/25/493591_2.png" class="avatar" title='one1 - Frequent Poster' aria-label='one1 - Frequent Poster'>
+              </a>
+              <a rel='nofollow' href="https://meta.discourse.org/u/sam" class="">
+                <img width="25" height="25" src="/user_avatar/meta.discourse.org/sam/25/102149_2.png" class="avatar" title='sam - Frequent Poster' aria-label='sam - Frequent Poster'>
+              </a>
+              <a rel='nofollow' href="https://meta.discourse.org/u/pHneutre" class="">
+                <img width="25" height="25" src="/user_avatar/meta.discourse.org/phneutre/25/326831_2.png" class="avatar" title='pHneutre - Recent Poster' aria-label='pHneutre - Recent Poster'>
+              </a>
+              <a rel='nofollow' href="https://meta.discourse.org/u/Moin" class="latest">
+                <img width="25" height="25" src="/user_avatar/meta.discourse.org/moin/25/554653_2.png" class="avatar" title='Moin - Most Recent Poster' aria-label='Moin - Most Recent Poster'>
+              </a>
+          </td>
+          <td class="replies">
+            <span class='posts' title='posts'>10</span>
+          </td>
+          <td class="views">
+            <span class='views' title='views'>1271</span>
+          </td>
+          <td>
+            December 10, 2026
+          </td>
+        </tr>
+        <tr class="topic-list-item">
+          <td class="main-link" itemprop='itemListElement' itemscope itemtype='http://schema.org/ListItem'>
+            <meta itemprop='position' content='4'>
+            <span class="link-top-line">
+              <a itemprop='url' href='https://meta.discourse.org/t/bot-flair-removal/419585' class='title raw-link raw-topic-link'>Bot flair removal</a>
+            </span>
+            <div class="link-bottom-line">
+                <a href='/c/contribute/feature/2' class='badge-wrapper bullet'>
+                  <span class='badge-category-bg' style='background-color: #0088CC'></span>
+                  <span class='badge-category clear-badge'>
+                    <span class='category-name'>Feature</span>
+                  </span>
+                </a>
+                <div class="discourse-tags">
+                </div>
+            </div>
+          </td>
+          <td class='posters'>
+              <a rel='nofollow' href="https://meta.discourse.org/u/philh" class="">
+                <img width="25" height="25" src="/user_avatar/meta.discourse.org/philh/25/532740_2.png" class="avatar" title='philh - Original Poster' aria-label='philh - Original Poster'>
+              </a>
+              <a rel='nofollow' href="https://meta.discourse.org/u/sam" class="">
+                <img width="25" height="25" src="/user_avatar/meta.discourse.org/sam/25/102149_2.png" class="avatar" title='sam - Frequent Poster' aria-label='sam - Frequent Poster'>
+              </a>
+              <a rel='nofollow' href="https://meta.discourse.org/u/chapoi" class="">
+                <img width="25" height="25" src="/user_avatar/meta.discourse.org/chapoi/25/537252_2.png" class="avatar" title='chapoi - Frequent Poster' aria-label='chapoi - Frequent Poster'>
+              </a>
+              <a rel='nofollow' href="https://meta.discourse.org/u/awesomerobot" class="">
+                <img width="25" height="25" src="/user_avatar/meta.discourse.org/awesomerobot/25/142900_2.png" class="avatar" title='awesomerobot - Recent Poster' aria-label='awesomerobot - Recent Poster'>
+              </a>
+              <a rel='nofollow' href="https://meta.discourse.org/u/Moin" class="latest">
+                <img width="25" height="25" src="/user_avatar/meta.discourse.org/moin/25/554653_2.png" class="avatar" title='Moin - Most Recent Poster' aria-label='Moin - Most Recent Poster'>
+              </a>
+          </td>
+          <td class="replies">
+            <span class='posts' title='posts'>8</span>
+          </td>
+          <td class="views">
+            <span class='views' title='views'>108</span>
+          </td>
+          <td>
+            December 10, 2026
+          </td>
+        </tr>
+        <tr class="topic-list-item">
+          <td class="main-link" itemprop='itemListElement' itemscope itemtype='http://schema.org/ListItem'>
+            <meta itemprop='position' content='5'>
+            <span class="link-top-line">
+              <a itemprop='url' href='https://meta.discourse.org/t/zapier-auto-post-discourse-waits-to-download-the-image/419726' class='title raw-link raw-topic-link'>Zapier auto post - Discourse waits to download the image</a>
+            </span>
+            <div class="link-bottom-line">
+                <a href='/c/support/6' class='badge-wrapper bullet'>
+                  <span class='badge-category-bg' style='background-color: #CE96C9'></span>
+                  <span class='badge-category clear-badge'>
+                    <span class='category-name'>Product Support</span>
+                  </span>
+                </a>
+                <div class="discourse-tags">
+                    <a href='https://meta.discourse.org/tag/zapier/818' class='discourse-tag'>zapier</a>
+                    
+                </div>
+            </div>
+          </td>
+          <td class='posters'>
+              <a rel='nofollow' href="https://meta.discourse.org/u/Damian_Boon" class="latest single">
+                <img width="25" height="25" src="/user_avatar/meta.discourse.org/damian_boon/25/574032_2.png" class="avatar" title='Damian_Boon - Original Poster, Most Recent Poster' aria-label='Damian_Boon - Original Poster, Most Recent Poster'>
+              </a>
+          </td>
+          <td class="replies">
+            <span class='posts' title='posts'>0</span>
+          </td>
+          <td class="views">
+            <span class='views' title='views'>5</span>
+          </td>
+          <td>
+            December 10, 2026
+          </td>
+        </tr>
+        <tr class="topic-list-item">
+          <td class="main-link" itemprop='itemListElement' itemscope itemtype='http://schema.org/ListItem'>
+            <meta itemprop='position' content='6'>
+            <span class="link-top-line">
+              <a itemprop='url' href='https://meta.discourse.org/t/postalerter-best-practice-to-modify-the-except/419725' class='title raw-link raw-topic-link'>PostAlerter - Best practice to modify the except</a>
+            </span>
+            <div class="link-bottom-line">
+                <a href='/c/support/6' class='badge-wrapper bullet'>
+                  <span class='badge-category-bg' style='background-color: #CE96C9'></span>
+                  <span class='badge-category clear-badge'>
+                    <span class='category-name'>Product Support</span>
+                  </span>
+                </a>
+                <div class="discourse-tags">
+                </div>
+            </div>
+          </td>
+          <td class='posters'>
+              <a rel='nofollow' href="https://meta.discourse.org/u/Damian_Boon" class="latest single">
+                <img width="25" height="25" src="/user_avatar/meta.discourse.org/damian_boon/25/574032_2.png" class="avatar" title='Damian_Boon - Original Poster, Most Recent Poster' aria-label='Damian_Boon - Original Poster, Most Recent Poster'>
+              </a>
+          </td>
+          <td class="replies">
+            <span class='posts' title='posts'>0</span>
+          </td>
+          <td class="views">
+            <span class='views' title='views'>6</span>
+          </td>
+          <td>
+            December 10, 2026
+          </td>
+        </tr>
+        <tr class="topic-list-item">
+          <td class="main-link" itemprop='itemListElement' itemscope itemtype='http://schema.org/ListItem'>
+            <meta itemprop='position' content='7'>
+            <span class="link-top-line">
+              <a itemprop='url' href='https://meta.discourse.org/t/plugin-harislab-ai-moderation-real-time-ai-powered-content-moderation-for-discourse/419724' class='title raw-link raw-topic-link'>[Plugin] HarisLab AI Moderation - Real-Time AI-Powered Content Moderation for Discourse</a>
+            </span>
+            <div class="link-bottom-line">
+                <a href='/c/marketplace/14' class='badge-wrapper bullet'>
+                  <span class='badge-category-bg' style='background-color: #D9A22B'></span>
+                  <span class='badge-category clear-badge'>
+                    <span class='category-name'>Marketplace</span>
+                  </span>
+                </a>
+                <div class="discourse-tags">
+                    <a href='https://meta.discourse.org/tag/moderation/3' class='discourse-tag'>moderation</a>
+                    
+                </div>
+            </div>
+          </td>
+          <td class='posters'>
+              <a rel='nofollow' href="https://meta.discourse.org/u/Haris" class="latest single">
+                <img width="25" height="25" src="/user_avatar/meta.discourse.org/haris/25/542841_2.png" class="avatar" title='Haris - Original Poster, Most Recent Poster' aria-label='Haris - Original Poster, Most Recent Poster'>
+              </a>
+          </td>
+          <td class="replies">
+            <span class='posts' title='posts'>0</span>
+          </td>
+          <td class="views">
+            <span class='views' title='views'>7</span>
+          </td>
+          <td>
+            December 10, 2026
+          </td>
+        </tr>
+        <tr class="topic-list-item">
+          <td class="main-link" itemprop='itemListElement' itemscope itemtype='http://schema.org/ListItem'>
+            <meta itemprop='position' content='8'>
+            <span class="link-top-line">
+              <a itemprop='url' href='https://meta.discourse.org/t/configure-patreon-integration-with-discourse/62380' class='title raw-link raw-topic-link'>Configure Patreon integration with Discourse</a>
+            </span>
+            <div class="link-bottom-line">
+                <a href='/c/documentation/integrations/167' class='badge-wrapper bullet'>
+                  <span class='badge-category-bg' style='background-color: #EE9B3F'></span>
+                  <span class='badge-category clear-badge'>
+                    <span class='category-name'>Integrations</span>
+                  </span>
+                </a>
+                <div class="discourse-tags">
+                    <a href='https://meta.discourse.org/tag/patreon/234' class='discourse-tag'>patreon</a>
+                    ,&nbsp;
+                    <a href='https://meta.discourse.org/tag/how-to/478' class='discourse-tag'>how-to</a>
+                    ,&nbsp;
+                    <a href='https://meta.discourse.org/tag/platforms/816' class='discourse-tag'>platforms</a>
+                    
+                </div>
+            </div>
+          </td>
+          <td class='posters'>
+              <a rel='nofollow' href="https://meta.discourse.org/u/Discourse" class="">
+                <img width="25" height="25" src="/user_avatar/meta.discourse.org/discourse/25/580155_2.png" class="avatar" title='Discourse - Original Poster' aria-label='Discourse - Original Poster'>
+              </a>
+              <a rel='nofollow' href="https://meta.discourse.org/u/bartv" class="">
+                <img width="25" height="25" src="/user_avatar/meta.discourse.org/bartv/25/130052_2.png" class="avatar" title='bartv - Recent Poster' aria-label='bartv - Recent Poster'>
+              </a>
+              <a rel='nofollow' href="https://meta.discourse.org/u/dax" class="latest">
+                <img width="25" height="25" src="/user_avatar/meta.discourse.org/dax/25/244677_2.png" class="avatar" title='dax - Most Recent Poster' aria-label='dax - Most Recent Poster'>
+              </a>
+          </td>
+          <td class="replies">
+            <span class='posts' title='posts'>2</span>
+          </td>
+          <td class="views">
+            <span class='views' title='views'>25580</span>
+          </td>
+          <td>
+            December 10, 2026
+          </td>
+        </tr>
+        <tr class="topic-list-item">
+          <td class="main-link" itemprop='itemListElement' itemscope itemtype='http://schema.org/ListItem'>
+            <meta itemprop='position' content='9'>
+            <span class="link-top-line">
+              <a itemprop='url' href='https://meta.discourse.org/t/link-cleaner-plug-in/419656' class='title raw-link raw-topic-link'>Link Cleaner plug-in?</a>
+            </span>
+            <div class="link-bottom-line">
+                <a href='/c/contribute/feature/2' class='badge-wrapper bullet'>
+                  <span class='badge-category-bg' style='background-color: #0088CC'></span>
+                  <span class='badge-category clear-badge'>
+                    <span class='category-name'>Feature</span>
+                  </span>
+                </a>
+                <div class="discourse-tags">
+                </div>
+            </div>
+          </td>
+          <td class='posters'>
+              <a rel='nofollow' href="https://meta.discourse.org/u/happyhappy" class="">
+                <img width="25" height="25" src="https://avatars.discourse-cdn.com/v4/letter/h/58f4c7/25.png" class="avatar" title='happyhappy - Original Poster' aria-label='happyhappy - Original Poster'>
+              </a>
+              <a rel='nofollow' href="https://meta.discourse.org/u/putty" class="latest">
+                <img width="25" height="25" src="/user_avatar/meta.discourse.org/putty/25/370902_2.png" class="avatar" title='putty - Most Recent Poster' aria-label='putty - Most Recent Poster'>
+              </a>
+          </td>
+          <td class="replies">
+            <span class='posts' title='posts'>6</span>
+          </td>
+          <td class="views">
+            <span class='views' title='views'>39</span>
+          </td>
+          <td>
+            December 10, 2026
+          </td>
+        </tr>
+        <tr class="topic-list-item">
+          <td class="main-link" itemprop='itemListElement' itemscope itemtype='http://schema.org/ListItem'>
+            <meta itemprop='position' content='10'>
+            <span class="link-top-line">
+              <a itemprop='url' href='https://meta.discourse.org/t/handling-video-compatibility-in-forums/371540' class='title raw-link raw-topic-link'>Handling Video Compatibility in Forums</a>
+            </span>
+            <div class="link-bottom-line">
+                <a href='/c/contribute/feature/2' class='badge-wrapper bullet'>
+                  <span class='badge-category-bg' style='background-color: #0088CC'></span>
+                  <span class='badge-category clear-badge'>
+                    <span class='category-name'>Feature</span>
+                  </span>
+                </a>
+                <div class="discourse-tags">
+                    <a href='https://meta.discourse.org/tag/video/199' class='discourse-tag'>video</a>
+                    
+                </div>
+            </div>
+          </td>
+          <td class='posters'>
+              <a rel='nofollow' href="https://meta.discourse.org/u/merefield" class="">
+                <img width="25" height="25" src="/user_avatar/meta.discourse.org/merefield/25/176214_2.png" class="avatar" title='merefield - Original Poster' aria-label='merefield - Original Poster'>
+              </a>
+              <a rel='nofollow' href="https://meta.discourse.org/u/Falco" class="">
+                <img width="25" height="25" src="/user_avatar/meta.discourse.org/falco/25/179432_2.png" class="avatar" title='Falco - Frequent Poster' aria-label='Falco - Frequent Poster'>
+              </a>
+              <a rel='nofollow' href="https://meta.discourse.org/u/Richie" class="">
+                <img width="25" height="25" src="/user_avatar/meta.discourse.org/richie/25/115110_2.png" class="avatar" title='Richie - Frequent Poster' aria-label='Richie - Frequent Poster'>
+              </a>
+              <a rel='nofollow' href="https://meta.discourse.org/u/jrgong" class="">
+                <img width="25" height="25" src="https://avatars.discourse-cdn.com/v4/letter/j/c57346/25.png" class="avatar" title='jrgong - Recent Poster' aria-label='jrgong - Recent Poster'>
+              </a>
+              <a rel='nofollow' href="https://meta.discourse.org/u/Lou" class="latest">
+                <img width="25" height="25" src="/user_avatar/meta.discourse.org/lou/25/544605_2.png" class="avatar" title='Lou - Most Recent Poster' aria-label='Lou - Most Recent Poster'>
+              </a>
+          </td>
+          <td class="replies">
+            <span class='posts' title='posts'>7</span>
+          </td>
+          <td class="views">
+            <span class='views' title='views'>518</span>
+          </td>
+          <td>
+            December 10, 2026
+          </td>
+        </tr>
+        <tr class="topic-list-item">
+          <td class="main-link" itemprop='itemListElement' itemscope itemtype='http://schema.org/ListItem'>
+            <meta itemprop='position' content='11'>
+            <span class="link-top-line">
+              <a itemprop='url' href='https://meta.discourse.org/t/is-discourse-still-born-to-touch/419658' class='title raw-link raw-topic-link'>Is Discourse still &quot;born to touch&quot;?</a>
+            </span>
+            <div class="link-bottom-line">
+                <a href='/c/contribute/ux/9' class='badge-wrapper bullet'>
+                  <span class='badge-category-bg' style='background-color: #0088CC'></span>
+                  <span class='badge-category clear-badge'>
+                    <span class='category-name'>UX</span>
+                  </span>
+                </a>
+                <div class="discourse-tags">
+                    <a href='https://meta.discourse.org/tag/tablet/744' class='discourse-tag'>tablet</a>
+                    
+                </div>
+            </div>
+          </td>
+          <td class='posters'>
+              <a rel='nofollow' href="https://meta.discourse.org/u/Moin" class="">
+                <img width="25" height="25" src="/user_avatar/meta.discourse.org/moin/25/554653_2.png" class="avatar" title='Moin - Original Poster' aria-label='Moin - Original Poster'>
+              </a>
+              <a rel='nofollow' href="https://meta.discourse.org/u/sk-or-v1-contents" class="">
+                <img width="25" height="25" src="/user_avatar/meta.discourse.org/sk-or-v1-contents/25/547175_2.png" class="avatar" title='sk-or-v1-contents - Frequent Poster' aria-label='sk-or-v1-contents - Frequent Poster'>
+              </a>
+              <a rel='nofollow' href="https://meta.discourse.org/u/renato" class="">
+                <img width="25" height="25" src="/user_avatar/meta.discourse.org/renato/25/383632_2.png" class="avatar" title='renato - Frequent Poster' aria-label='renato - Frequent Poster'>
+              </a>
+              <a rel='nofollow' href="https://meta.discourse.org/u/awesomerobot" class="">
+                <img width="25" height="25" src="/user_avatar/meta.discourse.org/awesomerobot/25/142900_2.png" class="avatar" title='awesomerobot - Recent Poster' aria-label='awesomerobot - Recent Poster'>
+              </a>
+              <a rel='nofollow' href="https://meta.discourse.org/u/vfd_vd" class="latest">
+                <img width="25" height="25" src="/user_avatar/meta.discourse.org/vfd_vd/25/588007_2.png" class="avatar" title='vfd_vd - Most Recent Poster' aria-label='vfd_vd - Most Recent Poster'>
+              </a>
+          </td>
+          <td class="replies">
+            <span class='posts' title='posts'>6</span>
+          </td>
+          <td class="views">
+            <span class='views' title='views'>58</span>
+          </td>
+          <td>
+            December 10, 2026
+          </td>
+        </tr>
+        <tr class="topic-list-item">
+          <td class="main-link" itemprop='itemListElement' itemscope itemtype='http://schema.org/ListItem'>
+            <meta itemprop='position' content='12'>
+            <span class="link-top-line">
+              <a itemprop='url' href='https://meta.discourse.org/t/id/419428' class='title raw-link raw-topic-link'>Can the username in the User Center route be changed to the user ID?</a>
+            </span>
+            <div class="link-bottom-line">
+                <a href='/c/contribute/feature/2' class='badge-wrapper bullet'>
+                  <span class='badge-category-bg' style='background-color: #0088CC'></span>
+                  <span class='badge-category clear-badge'>
+                    <span class='category-name'>Feature</span>
+                  </span>
+                </a>
+                <div class="discourse-tags">
+                </div>
+            </div>
+          </td>
+          <td class='posters'>
+              <a rel='nofollow' href="https://meta.discourse.org/u/singi2016cn" class="">
+                <img width="25" height="25" src="/user_avatar/meta.discourse.org/singi2016cn/25/532755_2.png" class="avatar" title='singi2016cn - Original Poster' aria-label='singi2016cn - Original Poster'>
+              </a>
+              <a rel='nofollow' href="https://meta.discourse.org/u/awesomerobot" class="latest">
+                <img width="25" height="25" src="/user_avatar/meta.discourse.org/awesomerobot/25/142900_2.png" class="avatar" title='awesomerobot - Most Recent Poster' aria-label='awesomerobot - Most Recent Poster'>
+              </a>
+          </td>
+          <td class="replies">
+            <span class='posts' title='posts'>1</span>
+          </td>
+          <td class="views">
+            <span class='views' title='views'>45</span>
+          </td>
+          <td>
+            December 10, 2026
+          </td>
+        </tr>
+        <tr class="topic-list-item">
+          <td class="main-link" itemprop='itemListElement' itemscope itemtype='http://schema.org/ListItem'>
+            <meta itemprop='position' content='13'>
+            <span class="link-top-line">
+              <a itemprop='url' href='https://meta.discourse.org/t/using-zapier-on-user-accounts-to-post-make-it-last-seen-time/419557' class='title raw-link raw-topic-link'>Using Zapier on user accounts to post make it last seen time</a>
+            </span>
+            <div class="link-bottom-line">
+                <a href='/c/support/6' class='badge-wrapper bullet'>
+                  <span class='badge-category-bg' style='background-color: #CE96C9'></span>
+                  <span class='badge-category clear-badge'>
+                    <span class='category-name'>Product Support</span>
+                  </span>
+                </a>
+                <div class="discourse-tags">
+                    <a href='https://meta.discourse.org/tag/zapier/818' class='discourse-tag'>zapier</a>
+                    
+                </div>
+            </div>
+          </td>
+          <td class='posters'>
+              <a rel='nofollow' href="https://meta.discourse.org/u/Damian_Boon" class="latest">
+                <img width="25" height="25" src="/user_avatar/meta.discourse.org/damian_boon/25/574032_2.png" class="avatar" title='Damian_Boon - Original Poster, Most Recent Poster' aria-label='Damian_Boon - Original Poster, Most Recent Poster'>
+              </a>
+              <a rel='nofollow' href="https://meta.discourse.org/u/NateDhaliwal" class="">
+                <img width="25" height="25" src="/user_avatar/meta.discourse.org/natedhaliwal/25/313494_2.png" class="avatar" title='NateDhaliwal - Frequent Poster' aria-label='NateDhaliwal - Frequent Poster'>
+              </a>
+              <a rel='nofollow' href="https://meta.discourse.org/u/Moin" class="">
+                <img width="25" height="25" src="/user_avatar/meta.discourse.org/moin/25/554653_2.png" class="avatar" title='Moin - Recent Poster' aria-label='Moin - Recent Poster'>
+              </a>
+              <a rel='nofollow' href="https://meta.discourse.org/u/olivia" class="">
+                <img width="25" height="25" src="/user_avatar/meta.discourse.org/olivia/25/324299_2.png" class="avatar" title='olivia - Recent Poster' aria-label='olivia - Recent Poster'>
+              </a>
+          </td>
+          <td class="replies">
+            <span class='posts' title='posts'>4</span>
+          </td>
+          <td class="views">
+            <span class='views' title='views'>62</span>
+          </td>
+          <td>
+            December 10, 2026
+          </td>
+        </tr>
+        <tr class="topic-list-item">
+          <td class="main-link" itemprop='itemListElement' itemscope itemtype='http://schema.org/ListItem'>
+            <meta itemprop='position' content='14'>
+            <span class="link-top-line">
+              <a itemprop='url' href='https://meta.discourse.org/t/split-delete-all-posts-and-topics-allowed-groups-into-own-content-and-global-content-permissions/403671' class='title raw-link raw-topic-link'>Split “delete all posts and topics allowed groups” into own-content and global-content permissions</a>
+            </span>
+            <div class="link-bottom-line">
+                <a href='/c/contribute/feature/2' class='badge-wrapper bullet'>
+                  <span class='badge-category-bg' style='background-color: #0088CC'></span>
+                  <span class='badge-category clear-badge'>
+                    <span class='category-name'>Feature</span>
+                  </span>
+                </a>
+                <div class="discourse-tags">
+                    <a href='https://meta.discourse.org/tag/moderation/3' class='discourse-tag'>moderation</a>
+                    ,&nbsp;
+                    <a href='https://meta.discourse.org/tag/groups/9' class='discourse-tag'>groups</a>
+                    ,&nbsp;
+                    <a href='https://meta.discourse.org/tag/trust-levels/56' class='discourse-tag'>trust-levels</a>
+                    ,&nbsp;
+                    <a href='https://meta.discourse.org/tag/category-moderators/506' class='discourse-tag'>category-moderators</a>
+                    ,&nbsp;
+                    <a href='https://meta.discourse.org/tag/revisions/1152' class='discourse-tag'>revisions</a>
+                    
+                </div>
+            </div>
+          </td>
+          <td class='posters'>
+              <a rel='nofollow' href="https://meta.discourse.org/u/Ethsim2" class="latest single">
+                <img width="25" height="25" src="/user_avatar/meta.discourse.org/ethsim2/25/522255_2.png" class="avatar" title='Ethsim2 - Original Poster, Most Recent Poster' aria-label='Ethsim2 - Original Poster, Most Recent Poster'>
+              </a>
+          </td>
+          <td class="replies">
+            <span class='posts' title='posts'>4</span>
+          </td>
+          <td class="views">
+            <span class='views' title='views'>261</span>
+          </td>
+          <td>
+            December 10, 2026
+          </td>
+        </tr>
+        <tr class="topic-list-item">
+          <td class="main-link" itemprop='itemListElement' itemscope itemtype='http://schema.org/ListItem'>
+            <meta itemprop='position' content='15'>
+            <span class="link-top-line">
+              <a itemprop='url' href='https://meta.discourse.org/t/discourse-whos-online/52345' class='title raw-link raw-topic-link'>Discourse Who&#39;s Online</a>
+            </span>
+            <div class="link-bottom-line">
+                <a href='/c/customization/plugin/22' class='badge-wrapper bullet'>
+                  <span class='badge-category-bg' style='background-color: #8080FF'></span>
+                  <span class='badge-category clear-badge'>
+                    <span class='category-name'>Plugin</span>
+                  </span>
+                </a>
+                <div class="discourse-tags">
+                    <a href='https://meta.discourse.org/tag/official/83' class='discourse-tag'>official</a>
+                    ,&nbsp;
+                    <a href='https://meta.discourse.org/tag/whos-online/227' class='discourse-tag'>whos-online</a>
+                    
+                </div>
+            </div>
+          </td>
+          <td class='posters'>
+              <a rel='nofollow' href="https://meta.discourse.org/u/Discourse" class="">
+                <img width="25" height="25" src="/user_avatar/meta.discourse.org/discourse/25/580155_2.png" class="avatar" title='Discourse - Original Poster' aria-label='Discourse - Original Poster'>
+              </a>
+              <a rel='nofollow' href="https://meta.discourse.org/u/haydenjames" class="">
+                <img width="25" height="25" src="/user_avatar/meta.discourse.org/haydenjames/25/255678_2.png" class="avatar" title='haydenjames - Frequent Poster' aria-label='haydenjames - Frequent Poster'>
+              </a>
+              <a rel='nofollow' href="https://meta.discourse.org/u/Michael_Baker" class="">
+                <img width="25" height="25" src="/user_avatar/meta.discourse.org/michael_baker/25/361055_2.png" class="avatar" title='Michael_Baker - Frequent Poster' aria-label='Michael_Baker - Frequent Poster'>
+              </a>
+              <a rel='nofollow' href="https://meta.discourse.org/u/Dmitry_Krasnoperov" class="">
+                <img width="25" height="25" src="/user_avatar/meta.discourse.org/dmitry_krasnoperov/25/65079_2.png" class="avatar" title='Dmitry_Krasnoperov - Recent Poster' aria-label='Dmitry_Krasnoperov - Recent Poster'>
+              </a>
+              <a rel='nofollow' href="https://meta.discourse.org/u/HBP" class="latest">
+                <img width="25" height="25" src="/user_avatar/meta.discourse.org/hbp/25/576539_2.png" class="avatar" title='HBP - Most Recent Poster' aria-label='HBP - Most Recent Poster'>
+              </a>
+          </td>
+          <td class="replies">
+            <span class='posts' title='posts'>47</span>
+          </td>
+          <td class="views">
+            <span class='views' title='views'>55574</span>
+          </td>
+          <td>
+            December 10, 2026
+          </td>
+        </tr>
+        <tr class="topic-list-item">
+          <td class="main-link" itemprop='itemListElement' itemscope itemtype='http://schema.org/ListItem'>
+            <meta itemprop='position' content='16'>
+            <span class="link-top-line">
+              <a itemprop='url' href='https://meta.discourse.org/t/user-profile-redesign/419652' class='title raw-link raw-topic-link'>User Profile Redesign</a>
+            </span>
+            <div class="link-bottom-line">
+                <a href='/c/news-and-events/announcements/67' class='badge-wrapper bullet'>
+                  <span class='badge-category-bg' style='background-color: #00AEEF'></span>
+                  <span class='badge-category clear-badge'>
+                    <span class='category-name'>Announcements</span>
+                  </span>
+                </a>
+                <div class="discourse-tags">
+                    <a href='https://meta.discourse.org/tag/design-experiment/720' class='discourse-tag'>design-experiment</a>
+                    
+                </div>
+            </div>
+          </td>
+          <td class='posters'>
+              <a rel='nofollow' href="https://meta.discourse.org/u/chapoi" class="latest">
+                <img width="25" height="25" src="/user_avatar/meta.discourse.org/chapoi/25/537252_2.png" class="avatar" title='chapoi - Original Poster, Most Recent Poster' aria-label='chapoi - Original Poster, Most Recent Poster'>
+              </a>
+              <a rel='nofollow' href="https://meta.discourse.org/u/sk-or-v1-contents" class="">
+                <img width="25" height="25" src="/user_avatar/meta.discourse.org/sk-or-v1-contents/25/547175_2.png" class="avatar" title='sk-or-v1-contents - Frequent Poster' aria-label='sk-or-v1-contents - Frequent Poster'>
+              </a>
+              <a rel='nofollow' href="https://meta.discourse.org/u/putty" class="">
+                <img width="25" height="25" src="/user_avatar/meta.discourse.org/putty/25/370902_2.png" class="avatar" title='putty - Frequent Poster' aria-label='putty - Frequent Poster'>
+              </a>
+              <a rel='nofollow' href="https://meta.discourse.org/u/Moin" class="">
+                <img width="25" height="25" src="/user_avatar/meta.discourse.org/moin/25/554653_2.png" class="avatar" title='Moin - Recent Poster' aria-label='Moin - Recent Poster'>
+              </a>
+              <a rel='nofollow' href="https://meta.discourse.org/u/satonotdead" class="">
+                <img width="25" height="25" src="/user_avatar/meta.discourse.org/satonotdead/25/447830_2.png" class="avatar" title='satonotdead - Recent Poster' aria-label='satonotdead - Recent Poster'>
+              </a>
+          </td>
+          <td class="replies">
+            <span class='posts' title='posts'>12</span>
+          </td>
+          <td class="views">
+            <span class='views' title='views'>87</span>
+          </td>
+          <td>
+            December 10, 2026
+          </td>
+        </tr>
+        <tr class="topic-list-item">
+          <td class="main-link" itemprop='itemListElement' itemscope itemtype='http://schema.org/ListItem'>
+            <meta itemprop='position' content='17'>
+            <span class="link-top-line">
+              <a itemprop='url' href='https://meta.discourse.org/t/discourse-math/65770' class='title raw-link raw-topic-link'>Discourse Math</a>
+            </span>
+            <div class="link-bottom-line">
+                <a href='/c/customization/plugin/22' class='badge-wrapper bullet'>
+                  <span class='badge-category-bg' style='background-color: #8080FF'></span>
+                  <span class='badge-category clear-badge'>
+                    <span class='category-name'>Plugin</span>
+                  </span>
+                </a>
+                <div class="discourse-tags">
+                    <a href='https://meta.discourse.org/tag/official/83' class='discourse-tag'>official</a>
+                    ,&nbsp;
+                    <a href='https://meta.discourse.org/tag/math/265' class='discourse-tag'>math</a>
+                    ,&nbsp;
+                    <a href='https://meta.discourse.org/tag/included-in-core/517' class='discourse-tag'>included-in-core</a>
+                    
+                </div>
+            </div>
+          </td>
+          <td class='posters'>
+              <a rel='nofollow' href="https://meta.discourse.org/u/Discourse" class="">
+                <img width="25" height="25" src="/user_avatar/meta.discourse.org/discourse/25/580155_2.png" class="avatar" title='Discourse - Original Poster' aria-label='Discourse - Original Poster'>
+              </a>
+              <a rel='nofollow' href="https://meta.discourse.org/u/sam" class="">
+                <img width="25" height="25" src="/user_avatar/meta.discourse.org/sam/25/102149_2.png" class="avatar" title='sam - Frequent Poster' aria-label='sam - Frequent Poster'>
+              </a>
+              <a rel='nofollow' href="https://meta.discourse.org/u/xiasummer" class="">
+                <img width="25" height="25" src="/user_avatar/meta.discourse.org/xiasummer/25/82790_2.png" class="avatar" title='xiasummer - Frequent Poster' aria-label='xiasummer - Frequent Poster'>
+              </a>
+              <a rel='nofollow' href="https://meta.discourse.org/u/Frully" class="">
+                <img width="25" height="25" src="/user_avatar/meta.discourse.org/frully/25/235059_2.png" class="avatar" title='Frully - Recent Poster' aria-label='Frully - Recent Poster'>
+              </a>
+              <a rel='nofollow' href="https://meta.discourse.org/u/mcmcclur" class="latest">
+                <img width="25" height="25" src="/user_avatar/meta.discourse.org/mcmcclur/25/115456_2.png" class="avatar" title='mcmcclur - Most Recent Poster' aria-label='mcmcclur - Most Recent Poster'>
+              </a>
+          </td>
+          <td class="replies">
+            <span class='posts' title='posts'>11</span>
+          </td>
+          <td class="views">
+            <span class='views' title='views'>39190</span>
+          </td>
+          <td>
+            December 10, 2026
+          </td>
+        </tr>
+        <tr class="topic-list-item">
+          <td class="main-link" itemprop='itemListElement' itemscope itemtype='http://schema.org/ListItem'>
+            <meta itemprop='position' content='18'>
+            <span class="link-top-line">
+              <a itemprop='url' href='https://meta.discourse.org/t/what-to-do-with-inactive-users/385667' class='title raw-link raw-topic-link'>What to do with inactive users</a>
+            </span>
+            <div class="link-bottom-line">
+                <a href='/c/community-building/65' class='badge-wrapper bullet'>
+                  <span class='badge-category-bg' style='background-color: #12A89D'></span>
+                  <span class='badge-category clear-badge'>
+                    <span class='category-name'>Community Building</span>
+                  </span>
+                </a>
+                <div class="discourse-tags">
+                </div>
+            </div>
+          </td>
+          <td class='posters'>
+              <a rel='nofollow' href="https://meta.discourse.org/u/Andro" class="">
+                <img width="25" height="25" src="/user_avatar/meta.discourse.org/andro/25/173721_2.png" class="avatar" title='Andro - Original Poster' aria-label='Andro - Original Poster'>
+              </a>
+              <a rel='nofollow' href="https://meta.discourse.org/u/Rubi" class="">
+                <img width="25" height="25" src="https://avatars.discourse-cdn.com/v4/letter/r/7ea924/25.png" class="avatar" title='Rubi - Frequent Poster' aria-label='Rubi - Frequent Poster'>
+              </a>
+              <a rel='nofollow' href="https://meta.discourse.org/u/stephtara" class="">
+                <img width="25" height="25" src="/user_avatar/meta.discourse.org/stephtara/25/517827_2.png" class="avatar" title='stephtara - Frequent Poster' aria-label='stephtara - Frequent Poster'>
+              </a>
+              <a rel='nofollow' href="https://meta.discourse.org/u/JimPas" class="">
+                <img width="25" height="25" src="/user_avatar/meta.discourse.org/jimpas/25/148179_2.png" class="avatar" title='JimPas - Recent Poster' aria-label='JimPas - Recent Poster'>
+              </a>
+              <a rel='nofollow' href="https://meta.discourse.org/u/agemo" class="latest">
+                <img width="25" height="25" src="https://avatars.discourse-cdn.com/v4/letter/a/ac91a4/25.png" class="avatar" title='agemo - Most Recent Poster' aria-label='agemo - Most Recent Poster'>
+              </a>
+          </td>
+          <td class="replies">
+            <span class='posts' title='posts'>22</span>
+          </td>
+          <td class="views">
+            <span class='views' title='views'>1103</span>
+          </td>
+          <td>
+            December 10, 2026
+          </td>
+        </tr>
+        <tr class="topic-list-item">
+          <td class="main-link" itemprop='itemListElement' itemscope itemtype='http://schema.org/ListItem'>
+            <meta itemprop='position' content='19'>
+            <span class="link-top-line">
+              <a itemprop='url' href='https://meta.discourse.org/t/discourse-affiliate/101937' class='title raw-link raw-topic-link'>Discourse Affiliate</a>
+            </span>
+            <div class="link-bottom-line">
+                <a href='/c/customization/plugin/22' class='badge-wrapper bullet'>
+                  <span class='badge-category-bg' style='background-color: #8080FF'></span>
+                  <span class='badge-category clear-badge'>
+                    <span class='category-name'>Plugin</span>
+                  </span>
+                </a>
+                <div class="discourse-tags">
+                    <a href='https://meta.discourse.org/tag/official/83' class='discourse-tag'>official</a>
+                    ,&nbsp;
+                    <a href='https://meta.discourse.org/tag/affiliate/223' class='discourse-tag'>affiliate</a>
+                    ,&nbsp;
+                    <a href='https://meta.discourse.org/tag/included-in-core/517' class='discourse-tag'>included-in-core</a>
+                    
+                </div>
+            </div>
+          </td>
+          <td class='posters'>
+              <a rel='nofollow' href="https://meta.discourse.org/u/Discourse" class="">
+                <img width="25" height="25" src="/user_avatar/meta.discourse.org/discourse/25/580155_2.png" class="avatar" title='Discourse - Original Poster' aria-label='Discourse - Original Poster'>
+              </a>
+              <a rel='nofollow' href="https://meta.discourse.org/u/zuker" class="">
+                <img width="25" height="25" src="/user_avatar/meta.discourse.org/zuker/25/150026_2.png" class="avatar" title='zuker - Frequent Poster' aria-label='zuker - Frequent Poster'>
+              </a>
+              <a rel='nofollow' href="https://meta.discourse.org/u/AJ_Quick" class="">
+                <img width="25" height="25" src="/user_avatar/meta.discourse.org/aj_quick/25/569383_2.png" class="avatar" title='AJ_Quick - Frequent Poster' aria-label='AJ_Quick - Frequent Poster'>
+              </a>
+              <a rel='nofollow' href="https://meta.discourse.org/u/TroyTime" class="">
+                <img width="25" height="25" src="/user_avatar/meta.discourse.org/troytime/25/553220_2.png" class="avatar" title='TroyTime - Recent Poster' aria-label='TroyTime - Recent Poster'>
+              </a>
+              <a rel='nofollow' href="https://meta.discourse.org/u/Frully" class="latest">
+                <img width="25" height="25" src="/user_avatar/meta.discourse.org/frully/25/235059_2.png" class="avatar" title='Frully - Most Recent Poster' aria-label='Frully - Most Recent Poster'>
+              </a>
+          </td>
+          <td class="replies">
+            <span class='posts' title='posts'>13</span>
+          </td>
+          <td class="views">
+            <span class='views' title='views'>14224</span>
+          </td>
+          <td>
+            December 10, 2026
+          </td>
+        </tr>
+        <tr class="topic-list-item">
+          <td class="main-link" itemprop='itemListElement' itemscope itemtype='http://schema.org/ListItem'>
+            <meta itemprop='position' content='20'>
+            <span class="link-top-line">
+              <a itemprop='url' href='https://meta.discourse.org/t/bug/418843' class='title raw-link raw-topic-link'>Bug in the &#39;Date Picker&#39; input field when navigating to a post via pop-up</a>
+            </span>
+            <div class="link-bottom-line">
+                <a href='/c/contribute/ux/9' class='badge-wrapper bullet'>
+                  <span class='badge-category-bg' style='background-color: #0088CC'></span>
+                  <span class='badge-category clear-badge'>
+                    <span class='category-name'>UX</span>
+                  </span>
+                </a>
+                <div class="discourse-tags">
+                    <a href='https://meta.discourse.org/tag/mobile/35' class='discourse-tag'>mobile</a>
+                    ,&nbsp;
+                    <a href='https://meta.discourse.org/tag/ios/531' class='discourse-tag'>ios</a>
+                    
+                </div>
+            </div>
+          </td>
+          <td class='posters'>
+              <a rel='nofollow' href="https://meta.discourse.org/u/kmm1" class="">
+                <img width="25" height="25" src="https://avatars.discourse-cdn.com/v4/letter/k/6bbea6/25.png" class="avatar" title='kmm1 - Original Poster' aria-label='kmm1 - Original Poster'>
+              </a>
+              <a rel='nofollow' href="https://meta.discourse.org/u/chapoi" class="latest">
+                <img width="25" height="25" src="/user_avatar/meta.discourse.org/chapoi/25/537252_2.png" class="avatar" title='chapoi - Most Recent Poster' aria-label='chapoi - Most Recent Poster'>
+              </a>
+          </td>
+          <td class="replies">
+            <span class='posts' title='posts'>4</span>
+          </td>
+          <td class="views">
+            <span class='views' title='views'>102</span>
+          </td>
+          <td>
+            December 10, 2026
+          </td>
+        </tr>
+        <tr class="topic-list-item">
+          <td class="main-link" itemprop='itemListElement' itemscope itemtype='http://schema.org/ListItem'>
+            <meta itemprop='position' content='21'>
+            <span class="link-top-line">
+              <a itemprop='url' href='https://meta.discourse.org/t/category-calendar-include-events-from-level-3-subcategories-in-the-level-1-calendar/419554' class='title raw-link raw-topic-link'>Category calendar: include events from level 3 subcategories in the level 1 calendar</a>
+            </span>
+            <div class="link-bottom-line">
+                <a href='/c/support/6' class='badge-wrapper bullet'>
+                  <span class='badge-category-bg' style='background-color: #CE96C9'></span>
+                  <span class='badge-category clear-badge'>
+                    <span class='category-name'>Product Support</span>
+                  </span>
+                </a>
+                <div class="discourse-tags">
+                </div>
+            </div>
+          </td>
+          <td class='posters'>
+              <a rel='nofollow' href="https://meta.discourse.org/u/Tonja" class="latest">
+                <img width="25" height="25" src="/user_avatar/meta.discourse.org/tonja/25/566727_2.png" class="avatar" title='Tonja - Original Poster, Most Recent Poster' aria-label='Tonja - Original Poster, Most Recent Poster'>
+              </a>
+              <a rel='nofollow' href="https://meta.discourse.org/u/Ethsim2" class="">
+                <img width="25" height="25" src="/user_avatar/meta.discourse.org/ethsim2/25/522255_2.png" class="avatar" title='Ethsim2 - Recent Poster' aria-label='Ethsim2 - Recent Poster'>
+              </a>
+          </td>
+          <td class="replies">
+            <span class='posts' title='posts'>2</span>
+          </td>
+          <td class="views">
+            <span class='views' title='views'>52</span>
+          </td>
+          <td>
+            December 10, 2026
+          </td>
+        </tr>
+        <tr class="topic-list-item">
+          <td class="main-link" itemprop='itemListElement' itemscope itemtype='http://schema.org/ListItem'>
+            <meta itemprop='position' content='22'>
+            <span class="link-top-line">
+              <a itemprop='url' href='https://meta.discourse.org/t/default-editor-to-the-advanced-editor-and-dont-allow-the-compact-one/413703' class='title raw-link raw-topic-link'>Default editor to the advanced editor and don&#39;t allow the compact one</a>
+            </span>
+            <div class="link-bottom-line">
+                <a href='/c/contribute/feature/2' class='badge-wrapper bullet'>
+                  <span class='badge-category-bg' style='background-color: #0088CC'></span>
+                  <span class='badge-category clear-badge'>
+                    <span class='category-name'>Feature</span>
+                  </span>
+                </a>
+                <div class="discourse-tags">
+                    <a href='https://meta.discourse.org/tag/events/241' class='discourse-tag'>events</a>
+                    
+                </div>
+            </div>
+          </td>
+          <td class='posters'>
+              <a rel='nofollow' href="https://meta.discourse.org/u/manut" class="latest">
+                <img width="25" height="25" src="/user_avatar/meta.discourse.org/manut/25/485119_2.png" class="avatar" title='manut - Original Poster, Most Recent Poster' aria-label='manut - Original Poster, Most Recent Poster'>
+              </a>
+              <a rel='nofollow' href="https://meta.discourse.org/u/chapoi" class="">
+                <img width="25" height="25" src="/user_avatar/meta.discourse.org/chapoi/25/537252_2.png" class="avatar" title='chapoi - Recent Poster' aria-label='chapoi - Recent Poster'>
+              </a>
+              <a rel='nofollow' href="https://meta.discourse.org/u/martin" class="">
+                <img width="25" height="25" src="/user_avatar/meta.discourse.org/martin/25/491371_2.png" class="avatar" title='martin - Recent Poster' aria-label='martin - Recent Poster'>
+              </a>
+          </td>
+          <td class="replies">
+            <span class='posts' title='posts'>15</span>
+          </td>
+          <td class="views">
+            <span class='views' title='views'>508</span>
+          </td>
+          <td>
+            December 10, 2026
+          </td>
+        </tr>
+        <tr class="topic-list-item">
+          <td class="main-link" itemprop='itemListElement' itemscope itemtype='http://schema.org/ListItem'>
+            <meta itemprop='position' content='23'>
+            <span class="link-top-line">
+              <a itemprop='url' href='https://meta.discourse.org/t/how-can-i-redirect-the-about-page-to-an-external-url/419647' class='title raw-link raw-topic-link'>How can I redirect the /about page to an external URL?</a>
+            </span>
+            <div class="link-bottom-line">
+                <a href='/c/support/6' class='badge-wrapper bullet'>
+                  <span class='badge-category-bg' style='background-color: #CE96C9'></span>
+                  <span class='badge-category clear-badge'>
+                    <span class='category-name'>Product Support</span>
+                  </span>
+                </a>
+                <div class="discourse-tags">
+                </div>
+            </div>
+          </td>
+          <td class='posters'>
+              <a rel='nofollow' href="https://meta.discourse.org/u/Richie" class="latest">
+                <img width="25" height="25" src="/user_avatar/meta.discourse.org/richie/25/115110_2.png" class="avatar" title='Richie - Original Poster, Most Recent Poster' aria-label='Richie - Original Poster, Most Recent Poster'>
+              </a>
+              <a rel='nofollow' href="https://meta.discourse.org/u/Marti_M" class="">
+                <img width="25" height="25" src="/user_avatar/meta.discourse.org/marti_m/25/578997_2.png" class="avatar" title='Marti_M - Recent Poster' aria-label='Marti_M - Recent Poster'>
+              </a>
+              <a rel='nofollow' href="https://meta.discourse.org/u/NateDhaliwal" class="">
+                <img width="25" height="25" src="/user_avatar/meta.discourse.org/natedhaliwal/25/313494_2.png" class="avatar" title='NateDhaliwal - Recent Poster' aria-label='NateDhaliwal - Recent Poster'>
+              </a>
+          </td>
+          <td class="replies">
+            <span class='posts' title='posts'>3</span>
+          </td>
+          <td class="views">
+            <span class='views' title='views'>45</span>
+          </td>
+          <td>
+            December 10, 2026
+          </td>
+        </tr>
+        <tr class="topic-list-item">
+          <td class="main-link" itemprop='itemListElement' itemscope itemtype='http://schema.org/ListItem'>
+            <meta itemprop='position' content='24'>
+            <span class="link-top-line">
+              <a itemprop='url' href='https://meta.discourse.org/t/add-a-edit-profile-button-on-own-user-card-and-own-user-header/102787' class='title raw-link raw-topic-link'>Add a &quot;edit profile&quot; button on own user card and own user header</a>
+            </span>
+            <div class="link-bottom-line">
+                <a href='/c/contribute/feature/2' class='badge-wrapper bullet'>
+                  <span class='badge-category-bg' style='background-color: #0088CC'></span>
+                  <span class='badge-category clear-badge'>
+                    <span class='category-name'>Feature</span>
+                  </span>
+                </a>
+                <div class="discourse-tags">
+                    <a href='https://meta.discourse.org/tag/completed/493' class='discourse-tag'>completed</a>
+                    
+                </div>
+            </div>
+          </td>
+          <td class='posters'>
+              <a rel='nofollow' href="https://meta.discourse.org/u/jtbayly" class="">
+                <img width="25" height="25" src="/user_avatar/meta.discourse.org/jtbayly/25/119510_2.png" class="avatar" title='jtbayly - Original Poster' aria-label='jtbayly - Original Poster'>
+              </a>
+              <a rel='nofollow' href="https://meta.discourse.org/u/codinghorror" class="">
+                <img width="25" height="25" src="/user_avatar/meta.discourse.org/codinghorror/25/110067_2.png" class="avatar" title='codinghorror - Recent Poster' aria-label='codinghorror - Recent Poster'>
+              </a>
+              <a rel='nofollow' href="https://meta.discourse.org/u/chapoi" class="latest">
+                <img width="25" height="25" src="/user_avatar/meta.discourse.org/chapoi/25/537252_2.png" class="avatar" title='chapoi - Most Recent Poster' aria-label='chapoi - Most Recent Poster'>
+              </a>
+          </td>
+          <td class="replies">
+            <span class='posts' title='posts'>3</span>
+          </td>
+          <td class="views">
+            <span class='views' title='views'>1297</span>
+          </td>
+          <td>
+            December 10, 2026
+          </td>
+        </tr>
+        <tr class="topic-list-item">
+          <td class="main-link" itemprop='itemListElement' itemscope itemtype='http://schema.org/ListItem'>
+            <meta itemprop='position' content='25'>
+            <span class="link-top-line">
+              <a itemprop='url' href='https://meta.discourse.org/t/tufte-a-paper-and-e-reader-inspired-theme/419576' class='title raw-link raw-topic-link'>Tufte: A paper and e-reader inspired theme</a>
+            </span>
+            <div class="link-bottom-line">
+                <a href='/c/customization/theme/61' class='badge-wrapper bullet'>
+                  <span class='badge-category-bg' style='background-color: #8080FF'></span>
+                  <span class='badge-category clear-badge'>
+                    <span class='category-name'>Theme</span>
+                  </span>
+                </a>
+                <div class="discourse-tags">
+                </div>
+            </div>
+          </td>
+          <td class='posters'>
+              <a rel='nofollow' href="https://meta.discourse.org/u/jordan.vidrine" class="">
+                <img width="25" height="25" src="/user_avatar/meta.discourse.org/jordan.vidrine/25/515563_2.png" class="avatar" title='jordan.vidrine - Original Poster' aria-label='jordan.vidrine - Original Poster'>
+              </a>
+              <a rel='nofollow' href="https://meta.discourse.org/u/Moin" class="">
+                <img width="25" height="25" src="/user_avatar/meta.discourse.org/moin/25/554653_2.png" class="avatar" title='Moin - Recent Poster' aria-label='Moin - Recent Poster'>
+              </a>
+              <a rel='nofollow' href="https://meta.discourse.org/u/Jagster" class="latest">
+                <img width="25" height="25" src="/user_avatar/meta.discourse.org/jagster/25/192154_2.png" class="avatar" title='Jagster - Most Recent Poster' aria-label='Jagster - Most Recent Poster'>
+              </a>
+          </td>
+          <td class="replies">
+            <span class='posts' title='posts'>6</span>
+          </td>
+          <td class="views">
+            <span class='views' title='views'>87</span>
+          </td>
+          <td>
+            December 10, 2026
+          </td>
+        </tr>
+        <tr class="topic-list-item">
+          <td class="main-link" itemprop='itemListElement' itemscope itemtype='http://schema.org/ListItem'>
+            <meta itemprop='position' content='26'>
+            <span class="link-top-line">
+              <a itemprop='url' href='https://meta.discourse.org/t/undo-topic-splits-and-merges-for-admins/419644' class='title raw-link raw-topic-link'>Undo topic splits and merges for admins</a>
+            </span>
+            <div class="link-bottom-line">
+                <a href='/c/customization/plugin/22' class='badge-wrapper bullet'>
+                  <span class='badge-category-bg' style='background-color: #8080FF'></span>
+                  <span class='badge-category clear-badge'>
+                    <span class='category-name'>Plugin</span>
+                  </span>
+                </a>
+                <div class="discourse-tags">
+                </div>
+            </div>
+          </td>
+          <td class='posters'>
+              <a rel='nofollow' href="https://meta.discourse.org/u/physixfan" class="">
+                <img width="25" height="25" src="/user_avatar/meta.discourse.org/physixfan/25/184201_2.png" class="avatar" title='physixfan - Original Poster' aria-label='physixfan - Original Poster'>
+              </a>
+              <a rel='nofollow' href="https://meta.discourse.org/u/Moin" class="">
+                <img width="25" height="25" src="/user_avatar/meta.discourse.org/moin/25/554653_2.png" class="avatar" title='Moin - Frequent Poster' aria-label='Moin - Frequent Poster'>
+              </a>
+              <a rel='nofollow' href="https://meta.discourse.org/u/NateDhaliwal" class="">
+                <img width="25" height="25" src="/user_avatar/meta.discourse.org/natedhaliwal/25/313494_2.png" class="avatar" title='NateDhaliwal - Recent Poster' aria-label='NateDhaliwal - Recent Poster'>
+              </a>
+              <a rel='nofollow' href="https://meta.discourse.org/u/Rubi" class="latest">
+                <img width="25" height="25" src="https://avatars.discourse-cdn.com/v4/letter/r/7ea924/25.png" class="avatar" title='Rubi - Most Recent Poster' aria-label='Rubi - Most Recent Poster'>
+              </a>
+          </td>
+          <td class="replies">
+            <span class='posts' title='posts'>3</span>
+          </td>
+          <td class="views">
+            <span class='views' title='views'>33</span>
+          </td>
+          <td>
+            December 10, 2026
+          </td>
+        </tr>
+        <tr class="topic-list-item">
+          <td class="main-link" itemprop='itemListElement' itemscope itemtype='http://schema.org/ListItem'>
+            <meta itemprop='position' content='27'>
+            <span class="link-top-line">
+              <a itemprop='url' href='https://meta.discourse.org/t/rate-limit-triggered-by-rapid-week-navigation-in-upcoming-events-calendar/407737' class='title raw-link raw-topic-link'>Rate limit triggered by rapid week navigation in Upcoming Events calendar</a>
+            </span>
+            <div class="link-bottom-line">
+                <a href='/c/contribute/bug/1' class='badge-wrapper bullet'>
+                  <span class='badge-category-bg' style='background-color: #0088CC'></span>
+                  <span class='badge-category clear-badge'>
+                    <span class='category-name'>Bug</span>
+                  </span>
+                </a>
+                <div class="discourse-tags">
+                    <a href='https://meta.discourse.org/tag/events/241' class='discourse-tag'>events</a>
+                    
+                </div>
+            </div>
+          </td>
+          <td class='posters'>
+              <a rel='nofollow' href="https://meta.discourse.org/u/Ethsim2" class="latest">
+                <img width="25" height="25" src="/user_avatar/meta.discourse.org/ethsim2/25/522255_2.png" class="avatar" title='Ethsim2 - Original Poster, Most Recent Poster' aria-label='Ethsim2 - Original Poster, Most Recent Poster'>
+              </a>
+              <a rel='nofollow' href="https://meta.discourse.org/u/meta-bot" class="">
+                <img width="25" height="25" src="/user_avatar/meta.discourse.org/meta-bot/25/582912_2.png" class="avatar" title='meta-bot - Recent Poster' aria-label='meta-bot - Recent Poster'>
+              </a>
+              <a rel='nofollow' href="https://meta.discourse.org/u/sam" class="">
+                <img width="25" height="25" src="/user_avatar/meta.discourse.org/sam/25/102149_2.png" class="avatar" title='sam - Recent Poster' aria-label='sam - Recent Poster'>
+              </a>
+          </td>
+          <td class="replies">
+            <span class='posts' title='posts'>6</span>
+          </td>
+          <td class="views">
+            <span class='views' title='views'>164</span>
+          </td>
+          <td>
+            December 10, 2026
+          </td>
+        </tr>
+        <tr class="topic-list-item">
+          <td class="main-link" itemprop='itemListElement' itemscope itemtype='http://schema.org/ListItem'>
+            <meta itemprop='position' content='28'>
+            <span class="link-top-line">
+              <a itemprop='url' href='https://meta.discourse.org/t/using-the-question-icon-tooltip-in-highlights-boxes-on-dashboard-with-a-tablet/419494' class='title raw-link raw-topic-link'>Using the question icon tooltip in highlights boxes on dashboard with a tablet</a>
+            </span>
+            <div class="link-bottom-line">
+                <a href='/c/contribute/ux/9' class='badge-wrapper bullet'>
+                  <span class='badge-category-bg' style='background-color: #0088CC'></span>
+                  <span class='badge-category clear-badge'>
+                    <span class='category-name'>UX</span>
+                  </span>
+                </a>
+                <div class="discourse-tags">
+                    <a href='https://meta.discourse.org/tag/tablet/744' class='discourse-tag'>tablet</a>
+                    ,&nbsp;
+                    <a href='https://meta.discourse.org/tag/fixed/877' class='discourse-tag'>fixed</a>
+                    ,&nbsp;
+                    <a href='https://meta.discourse.org/tag/dashboard/1174' class='discourse-tag'>dashboard</a>
+                    
+                </div>
+            </div>
+          </td>
+          <td class='posters'>
+              <a rel='nofollow' href="https://meta.discourse.org/u/Moin" class="latest">
+                <img width="25" height="25" src="/user_avatar/meta.discourse.org/moin/25/554653_2.png" class="avatar" title='Moin - Original Poster, Most Recent Poster' aria-label='Moin - Original Poster, Most Recent Poster'>
+              </a>
+              <a rel='nofollow' href="https://meta.discourse.org/u/chapoi" class="">
+                <img width="25" height="25" src="/user_avatar/meta.discourse.org/chapoi/25/537252_2.png" class="avatar" title='chapoi - Recent Poster' aria-label='chapoi - Recent Poster'>
+              </a>
+          </td>
+          <td class="replies">
+            <span class='posts' title='posts'>2</span>
+          </td>
+          <td class="views">
+            <span class='views' title='views'>53</span>
+          </td>
+          <td>
+            December 10, 2026
+          </td>
+        </tr>
+        <tr class="topic-list-item">
+          <td class="main-link" itemprop='itemListElement' itemscope itemtype='http://schema.org/ListItem'>
+            <meta itemprop='position' content='29'>
+            <span class="link-top-line">
+              <a itemprop='url' href='https://meta.discourse.org/t/discourse-zoom/142711' class='title raw-link raw-topic-link'>Discourse Zoom</a>
+            </span>
+            <div class="link-bottom-line">
+                <a href='/c/customization/plugin/22' class='badge-wrapper bullet'>
+                  <span class='badge-category-bg' style='background-color: #8080FF'></span>
+                  <span class='badge-category clear-badge'>
+                    <span class='category-name'>Plugin</span>
+                  </span>
+                </a>
+                <div class="discourse-tags">
+                    <a href='https://meta.discourse.org/tag/official/83' class='discourse-tag'>official</a>
+                    ,&nbsp;
+                    <a href='https://meta.discourse.org/tag/zoom/610' class='discourse-tag'>zoom</a>
+                    
+                </div>
+            </div>
+          </td>
+          <td class='posters'>
+              <a rel='nofollow' href="https://meta.discourse.org/u/Discourse" class="">
+                <img width="25" height="25" src="/user_avatar/meta.discourse.org/discourse/25/580155_2.png" class="avatar" title='Discourse - Original Poster' aria-label='Discourse - Original Poster'>
+              </a>
+              <a rel='nofollow' href="https://meta.discourse.org/u/pmusaraj" class="">
+                <img width="25" height="25" src="/user_avatar/meta.discourse.org/pmusaraj/25/119489_2.png" class="avatar" title='pmusaraj - Frequent Poster' aria-label='pmusaraj - Frequent Poster'>
+              </a>
+              <a rel='nofollow' href="https://meta.discourse.org/u/davidkingham" class="">
+                <img width="25" height="25" src="/user_avatar/meta.discourse.org/davidkingham/25/119528_2.png" class="avatar" title='davidkingham - Frequent Poster' aria-label='davidkingham - Frequent Poster'>
+              </a>
+              <a rel='nofollow' href="https://meta.discourse.org/u/putty" class="">
+                <img width="25" height="25" src="/user_avatar/meta.discourse.org/putty/25/370902_2.png" class="avatar" title='putty - Recent Poster' aria-label='putty - Recent Poster'>
+              </a>
+              <a rel='nofollow' href="https://meta.discourse.org/u/Moin" class="latest">
+                <img width="25" height="25" src="/user_avatar/meta.discourse.org/moin/25/554653_2.png" class="avatar" title='Moin - Most Recent Poster' aria-label='Moin - Most Recent Poster'>
+              </a>
+          </td>
+          <td class="replies">
+            <span class='posts' title='posts'>28</span>
+          </td>
+          <td class="views">
+            <span class='views' title='views'>15283</span>
+          </td>
+          <td>
+            December 10, 2026
+          </td>
+        </tr>
+        <tr class="topic-list-item">
+          <td class="main-link" itemprop='itemListElement' itemscope itemtype='http://schema.org/ListItem'>
+            <meta itemprop='position' content='30'>
+            <span class="link-top-line">
+              <a itemprop='url' href='https://meta.discourse.org/t/cant-reach-group/419595' class='title raw-link raw-topic-link'>Can&#39;t reach group</a>
+            </span>
+            <div class="link-bottom-line">
+                <a href='/c/support/6' class='badge-wrapper bullet'>
+                  <span class='badge-category-bg' style='background-color: #CE96C9'></span>
+                  <span class='badge-category clear-badge'>
+                    <span class='category-name'>Product Support</span>
+                  </span>
+                </a>
+                <div class="discourse-tags">
+                    <a href='https://meta.discourse.org/tag/free-plan/1109' class='discourse-tag'>free-plan</a>
+                    
+                </div>
+            </div>
+          </td>
+          <td class='posters'>
+              <a rel='nofollow' href="https://meta.discourse.org/u/ICAN" class="">
+                <img width="25" height="25" src="https://avatars.discourse-cdn.com/v4/letter/i/dec6dc/25.png" class="avatar" title='ICAN - Original Poster' aria-label='ICAN - Original Poster'>
+              </a>
+              <a rel='nofollow' href="https://meta.discourse.org/u/southpaw" class="latest">
+                <img width="25" height="25" src="/user_avatar/meta.discourse.org/southpaw/25/79352_2.png" class="avatar" title='southpaw - Most Recent Poster, Accepted Answer' aria-label='southpaw - Most Recent Poster, Accepted Answer'>
+              </a>
+              <a rel='nofollow' href="https://meta.discourse.org/u/NateDhaliwal" class="">
+                <img width="25" height="25" src="/user_avatar/meta.discourse.org/natedhaliwal/25/313494_2.png" class="avatar" title='NateDhaliwal - Recent Poster' aria-label='NateDhaliwal - Recent Poster'>
+              </a>
+          </td>
+          <td class="replies">
+            <span class='posts' title='posts'>2</span>
+          </td>
+          <td class="views">
+            <span class='views' title='views'>55</span>
+          </td>
+          <td>
+            December 10, 2026
+          </td>
+        </tr>
+    </tbody>
+
+  </table>
+</div>
+
+  <div class="navigation" role='navigation' itemscope itemtype='http://schema.org/SiteNavigationElement'>
+      <span itemprop='name'><b><a href='/latest?no_definitions=true&amp;page=1' rel='next' itemprop='url'>next page →</a></b></span>
+  </div>
+
+        </div>
+
+        <footer class="container wrap">
+  <nav class='crawler-nav'>
+    <ul>
+      <li itemscope itemtype='http://schema.org/SiteNavigationElement'>
+        <span itemprop='name'>
+          <a href='/' itemprop="url">Home </a>
+        </span>
+      </li>
+      <li itemscope itemtype='http://schema.org/SiteNavigationElement'>
+        <span itemprop='name'>
+          <a href='/categories' itemprop="url">Categories </a>
+        </span>
+      </li>
+      
+      <li itemscope itemtype='http://schema.org/SiteNavigationElement'>
+        <span itemprop='name'>
+          <a href='/guidelines' itemprop="url">Guidelines </a>
+        </span>
+      </li>
+        <li itemscope itemtype='http://schema.org/SiteNavigationElement'>
+          <span itemprop='name'>
+            <a href='/tos' itemprop="url">Terms of Service </a>
+          </span>
+        </li>
+        <li itemscope itemtype='http://schema.org/SiteNavigationElement'>
+          <span itemprop='name'>
+            <a href='https://www.discourse.org/privacy' itemprop="url">Privacy Policy </a>
+          </span>
+        </li>
+    </ul>
+  </nav>
+  <p class='powered-by-link'>Powered by <a href="https://www.discourse.org">Discourse</a>, best viewed with JavaScript enabled</p>
+</footer>
+
+    </noscript>
+
+    <section id='main'>
+    </section>
+
+      <form id='hidden-login-form' method="post" action="/login" style="display: none;">
+        <input name="username" type="text"     id="signin_username">
+        <input name="password" type="password" id="signin_password">
+        <input name="redirect" type="hidden">
+        <input type="submit" id="signin-button" value="Log In">
+      </form>
+
+  </body>
+</html>

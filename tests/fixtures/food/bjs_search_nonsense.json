@@ -1,0 +1,281 @@
+{
+ "response": {
+  "result_sources": {
+   "embeddings_match": {
+    "count": 20
+   },
+   "token_match": {
+    "count": 0
+   }
+  },
+  "results": [
+   {
+    "data": {
+     "attr": {
+      "free_shipping": "Y",
+      "promotional_event": "Gifting 2026",
+      "showpricecartpostlogin": "N"
+     },
+     "avail_in_club": "Y",
+     "avail_online": "Y",
+     "availability_date": "2026-07-20",
+     "catentry_id": "3000000000006183754",
+     "catentry_id_parent": "3000000000006183753",
+     "description": "MONSTER JAM 1:64 4PK EXCLUSIVE BUNDLE",
+     "facets": [
+      {
+       "name": "avg_rating",
+       "values": [
+        5
+       ]
+      },
+      {
+       "name": "ebt_eligible",
+       "values": [
+        "N"
+       ]
+      },
+      {
+       "name": "max_price",
+       "values": [
+        24.99
+       ]
+      },
+      {
+       "name": "min_price",
+       "values": [
+        16.99
+       ]
+      },
+      {
+       "name": "weighted_item",
+       "values": [
+        "N"
+       ]
+      }
+     ],
+     "id": "355126",
+     "image_url": "https://bjs.scene7.com/is/image/bjs/355126",
+     "num_reviews": 5,
+     "out_of_stock": "N",
+     "part_number": 355126,
+     "url": "/product/monster-jam-street-treats-monster-trucks-4-pk/3000000000006183753/"
+    },
+    "is_slotted": false,
+    "matched_terms": [],
+    "value": "Monster Jam, Street Treats Monster Trucks, 4 pk."
+   },
+   {
+    "data": {
+     "attr": {
+      "free_shipping": "N",
+      "promotional_event": "Gifting 2026",
+      "showpricecartpostlogin": "N"
+     },
+     "avail_in_club": "Y",
+     "avail_online": "Y",
+     "availability_date": "2026-10-27",
+     "catentry_id": "3000000000006247772",
+     "catentry_id_parent": "3000000000006247771",
+     "description": "GIFT - FUNBOY HOTWHEELS AIRBED",
+     "facets": [
+      {
+       "name": "ebt_eligible",
+       "values": [
+        "N"
+       ]
+      },
+      {
+       "name": "max_price",
+       "values": [
+        69.99
+       ]
+      },
+      {
+       "name": "min_price",
+       "values": [
+        49.99
+       ]
+      },
+      {
+       "name": "weighted_item",
+       "values": [
+        "N"
+       ]
+      }
+     ],
+     "id": "356901",
+     "image_url": "https://bjs.scene7.com/is/image/bjs/356901",
+     "out_of_stock": "N",
+     "part_number": 356901,
+     "url": "/product/funboy-x-hot-wheels-kids-race-car-inflatable-air-bed-72-x-40/3000000000006247771/"
+    },
+    "is_slotted": false,
+    "matched_terms": [],
+    "value": "FUNBOY x Hot Wheels Kids Race Car Inflatable Air Bed, 72\" x 40\""
+   },
+   {
+    "data": {
+     "attr": {
+      "free_shipping": "Y",
+      "promotional_event": "Gifting 2026",
+      "showpricecartpostlogin": "N"
+     },
+     "avail_in_club": "Y",
+     "avail_online": "Y",
+     "availability_date": "2026-07-06",
+     "catentry_id": "3000000000006202254",
+     "catentry_id_parent": "3000000000006202253",
+     "description": "MBX MOUNTAIN ESCAPE PLAYSET",
+     "facets": [
+      {
+       "name": "avg_rating",
+       "values": [
+        5
+       ]
+      },
+      {
+       "name": "ebt_eligible",
+       "values": [
+        "N"
+       ]
+      },
+      {
+       "name": "max_price",
+       "values": [
+        39.99
+       ]
+      },
+      {
+       "name": "min_price",
+       "values": [
+        33.99
+       ]
+      },
+      {
+       "name": "weighted_item",
+       "values": [
+        "N"
+       ]
+      }
+     ],
+     "id": "355107",
+     "image_url": "https://bjs.scene7.com/is/image/bjs/355107__alt19",
+     "num_reviews": 1,
+     "out_of_stock": "N",
+     "part_number": 355107,
+     "url": "/product/matchbox-mbx-mountain-escape-playset/3000000000006202253/"
+    },
+    "is_slotted": false,
+    "matched_terms": [],
+    "value": "Matchbox Mbx Mountain Escape Playset"
+   },
+   {
+    "data": {
+     "attr": {
+      "free_shipping": "Y",
+      "promotional_event": "Gifting 2026",
+      "showpricecartpostlogin": "N"
+     },
+     "avail_in_club": "N",
+     "avail_online": "Y",
+     "availability_date": "2026-05-08",
+     "catentry_id": "3000000000006247808",
+     "catentry_id_parent": "3000000000006247807",
+     "description": "CAR- DRIVER DU950S SLIM-WIRED CARPLAY",
+     "facets": [
+      {
+       "name": "avg_rating",
+       "values": [
+        5
+       ]
+      },
+      {
+       "name": "ebt_eligible",
+       "values": [
+        "N"
+       ]
+      },
+      {
+       "name": "max_price",
+       "values": [
+        149.99
+       ]
+      },
+      {
+       "name": "min_price",
+       "values": [
+        149.99
+       ]
+      },
+      {
+       "name": "weighted_item",
+       "values": [
+        "N"
+       ]
+      }
+     ],
+     "id": "356931",
+     "image_url": "https://bjs.scene7.com/is/image/bjs/356931",
+     "num_reviews": 1,
+     "out_of_stock": "N",
+     "part_number": 356931,
+     "url": "/product/car-and-driver---intellidash-s-easy-mount-7-ips-touch-display/3000000000006247807/"
+    },
+    "is_slotted": false,
+    "matched_terms": [],
+    "value": "Car and Driver - Intellidash S Easy-mount 7\" IPS Touch Display"
+   },
+   {
+    "data": {
+     "attr": {
+      "free_shipping": "Y",
+      "promotional_event": "Gifting 2026",
+      "showpricecartpostlogin": "N"
+     },
+     "avail_in_club": "N",
+     "avail_online": "Y",
+     "availability_date": "2026-05-08",
+     "catentry_id": "3000000000006247804",
+     "catentry_id_parent": "3000000000006247803",
+     "description": "CAR-DRIVER DU321 10IN CARPLAY\"",
+     "facets": [
+      {
+       "name": "ebt_eligible",
+       "values": [
+        "N"
+       ]
+      },
+      {
+       "name": "max_price",
+       "values": [
+        179.99
+       ]
+      },
+      {
+       "name": "min_price",
+       "values": [
+        179.99
+       ]
+      },
+      {
+       "name": "weighted_item",
+       "values": [
+        "N"
+       ]
+      }
+     ],
+     "id": "356919",
+     "image_url": "https://bjs.scene7.com/is/image/bjs/356919",
+     "out_of_stock": "N",
+     "part_number": 356919,
+     "url": "/product/car-and-driver---intellidash-pro-x10-wireless-carplay-android-auto-10-touchscreen---plug--play/3000000000006247803/"
+    },
+    "is_slotted": false,
+    "matched_terms": [],
+    "value": "Car and Driver - Intellidash Pro X10 Wireless CarPlay Android Auto 10\" Touchscreen - Plug & Play"
+   }
+  ],
+  "total_num_results": 20
+ }
+}

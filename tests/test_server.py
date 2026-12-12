@@ -891,7 +891,7 @@ class TestGuardedBrowserLifecycle:
         assert gcjobs_api._department_cache is None
 
     @pytest.mark.asyncio
-    async def test_browser_cleanup_is_bounded_while_a_solver_is_busy(self):
+    async def test_browser_cleanup_is_bounded_while_a_solver_is_busy(self, virtual_clock):
         from fetchaller.server import close_browser_runtime_bounded
 
         started = threading.Event()
@@ -900,7 +900,7 @@ class TestGuardedBrowserLifecycle:
         class BusySolver:
             def close(self):
                 started.set()
-                release.wait(timeout=2)
+                release.wait(timeout=30)
 
         proxy = self.FakeProxy()
         proxy.start()
@@ -911,11 +911,13 @@ class TestGuardedBrowserLifecycle:
         )()
 
         started_at = time.monotonic()
-        await close_browser_runtime_bounded(holder, timeout=0.01)
-        elapsed = time.monotonic() - started_at
+        await close_browser_runtime_bounded(holder, timeout=5.0)
+        elapsed = time.monotonic() - started_at  # virtual seconds
+        closing = started.wait(timeout=5)  # the solver's close ran on its own thread
         release.set()
 
-        assert elapsed < 0.5
+        # The solver was still busy; shutdown waited out its own bound, no longer.
+        assert closing and elapsed == pytest.approx(5.0)
         assert proxy.closed
         assert holder._browser_solver is None
         assert holder._browser_proxy is None

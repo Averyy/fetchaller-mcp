@@ -1,0 +1,43 @@
+{
+ "captured": "2026-12-11",
+ "request": {
+  "method": "POST",
+  "url": "https://gql-fed.reddit.com/",
+  "json": {
+   "operationName": "SearchPosts",
+   "variables": {
+    "filters": [
+     {
+      "key": "time_range",
+      "value": "all"
+     },
+     {
+      "key": "subreddit_names",
+      "value": "python"
+     },
+     {
+      "key": "nsfw",
+      "value": "0"
+     }
+    ],
+    "pageSize": 1,
+    "productSurface": "android",
+    "query": "caller-a-private-query",
+    "sort": "NEW"
+   },
+   "extensions": {
+    "persistedQuery": {
+     "version": 1,
+     "sha256Hash": "615b36e7dfafab21d903a94d16cb5fd5404c36efa765fd4ab8cca2f8c42f7476"
+    }
+   }
+  }
+ },
+ "status": 200,
+ "headers": {
+  "content-type": "application/graphql-response+json"
+ },
+ "url": "https://gql-fed.reddit.com/",
+ "emulation": "reddit_app",
+ "body_file": "reddit_search_python_query.json"
+}

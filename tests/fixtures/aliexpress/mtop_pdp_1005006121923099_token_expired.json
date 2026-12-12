@@ -1,0 +1,9 @@
+{
+ "url": "https://acs.aliexpress.com/h5/mtop.aliexpress.pdp.pc.query/1.0/?jsv=2.5.1&appKey=12574478&t=1796984027928&sign=ff002f30ea56277820caa2a41017d6c5&api=mtop.aliexpress.pdp.pc.query&v=1.0&timeout=5000&type=originaljson&dataType=json&data=%7B%22productId%22%3A%221005006121923099%22%2C%22_lang%22%3A%22en_US%22%2C%22_currency%22%3A%22USD%22%2C%22country%22%3A%22US%22%2C%22clientType%22%3A%22pc%22%7D",
+ "status": 200,
+ "headers": {
+  "content-type": "application/json;charset=UTF-8",
+  "set-cookie": "_m_h5_tk=91a278770867de0c7fb96629ad49f9c0_1796985918131;Path=/;Domain=aliexpress.com;Max-Age=604800;SameSite=None;Secure; _m_h5_tk_enc=7f4e9ea50bdda3136974ff7e36bbcf5d;Path=/;Domain=aliexpress.com;Max-Age=604800;SameSite=None;Secure"
+ },
+ "body": "{\"api\":\"mtop.aliexpress.pdp.pc.query\",\"data\":{},\"ret\":[\"FAIL_SYS_TOKEN_EXOIRED::令牌过期\"],\"traceId\":\"2103128817969840281191745e0e9f\",\"v\":\"1.0\"}"
+}

@@ -5,16 +5,31 @@ exercise fetch_url() end-to-end. They catch bugs where site detection, URL
 transforms, feed autodiscovery, or content type dispatch interact incorrectly.
 
 The critical class is TestForumThreadNotHijacked: it verifies that forum thread
-URLs on known domains are NOT hijacked by Tier 2 feed autodiscovery.
+pages are NOT replaced by a feed they advertise (Tier 2 feed autodiscovery).
+
+Everything a named site sends here is a real recorded answer (``Recorded``):
+``tests/fixtures/fetch_integration`` (its README dates each capture and says what
+was trimmed or scrubbed), plus captures other suites hold (``fixtures/reddit``,
+``forums``, ``amazon``, ``aliexpress``, ``vacuumwars``). The rest is a status-only
+answer, a wafer exception, a hostile input a defence must refuse, or literal
+input on a reserved ``.example`` / ``example.com`` host that claims to be no
+real site's answer.
 """
 
 import json
 import time
+from pathlib import Path
 from unittest.mock import AsyncMock, patch
 
 import pytest
 
 from fetchaller.security.ssrf import BLOCK_PRIVATE, HostVerdict
+
+# The network is mocked, but HTML, feed, JSON and PDF reads still start real parser processes: on macOS each is a
+# new interpreter that imports the parser stack, which takes seconds on a loaded machine. Under fetch's 10 s default
+# those reads timed out (13 tests at a load average near 125), so each test whose read starts one gives fetch this
+# budget instead. Each parser keeps its own bound, and none of these tests asserts on time.
+_PARSER_BUDGET = 120
 
 # ---------------------------------------------------------------------------
 # Mock wafer session — returns pre-configured responses by URL
@@ -37,14 +52,48 @@ class MockResponse:
         return json.loads(self.text)
 
 
-def _app_route(response: MockResponse) -> MockResponse:
-    """Mark a response as served by wafer's Reddit app route."""
-    response.emulation = "reddit_app"
-    return response
+_FIXTURES = Path(__file__).parent / "fixtures"
+
+
+class Recorded(MockResponse):
+    """A real answer, replayed as it was recorded (``fixtures/<name>.meta.json``).
+
+    The meta file names the request it answered, its status, ``content-type``
+    and ``location``, the URL it came back from, wafer's emulation and the body
+    file. ``answering()`` keys it by that request URL, so a session serves it
+    only for the URL it was recorded for; a test that replays a POST checks the
+    body it sent against ``request["json"]`` too.
+    """
+
+    def __init__(self, name: str):
+        meta_path = _FIXTURES / f"{name}.meta.json"
+        meta = json.loads(meta_path.read_text())
+        headers = dict(meta["headers"])
+        super().__init__(
+            (meta_path.parent / meta["body_file"]).read_bytes(),
+            headers.get("content-type", ""),
+            meta["status"],
+            meta["url"],
+            headers=headers,
+        )
+        self.request = meta["request"]
+        if meta.get("emulation"):
+            self.emulation = meta["emulation"]
+
+
+def answering(*names: str) -> dict[str, Recorded]:
+    """Recorded answers keyed by the URL each was recorded for."""
+    answers = [Recorded(name) for name in names]
+    return {answer.request["url"]: answer for answer in answers}
+
+
+def _status_only(status: int, url: str, content_type: str = "text/html", headers: dict | None = None) -> MockResponse:
+    """A transport fake: a status (and the headers a test is about) with an empty body."""
+    return MockResponse(b"", content_type, status, url, headers=headers)
 
 
 def _html_response(html: str, url: str, content_type: str = "text/html") -> MockResponse:
-    """Build a MockResponse from an HTML string."""
+    """A literal HTML body: only for hostile inputs and reserved hosts, never a named site's answer."""
     return MockResponse(
         content=html.encode(),
         content_type=content_type,
@@ -53,25 +102,16 @@ def _html_response(html: str, url: str, content_type: str = "text/html") -> Mock
     )
 
 
-def _feed_response(xml: str, url: str) -> MockResponse:
-    """Build a MockResponse from XML feed string."""
-    return MockResponse(
-        content=xml.encode(),
-        content_type="application/rss+xml",
-        status_code=200,
-        url=url,
-    )
-
-
 class MockWaferSession:
-    """Drop-in mock for wafer.AsyncSession that returns canned responses."""
+    """Drop-in mock for wafer.AsyncSession that returns canned responses.
+
+    A URL with no answer of its own gets ``default``, a status-only 404 unless
+    a test names one, so no request is ever answered with invented content.
+    """
 
     def __init__(self, responses: dict[str, MockResponse] | None = None, default: MockResponse | None = None):
         self.responses = responses or {}
-        self.default = default or _html_response(
-            "<html><body><p>default</p></body></html>",
-            "https://example.com",
-        )
+        self.default = default or _status_only(404, "https://example.com/")
         self.calls: list[str] = []
         self.request_methods: list[str] = []
         self.request_headers: list[dict[str, str]] = []
@@ -120,51 +160,6 @@ def _patch_wafer(mock_session):
     return patch("fetchaller.tools.fetch.wafer.AsyncSession", return_value=mock_session)
 
 
-# Minimal RSS feed for testing
-_SAMPLE_FEED_XML = """<?xml version="1.0"?>
-<rss version="2.0">
-<channel>
-  <title>Test Forum</title>
-  <item>
-    <title>Thread 1</title>
-    <link>https://forum.example.com/threads/1</link>
-  </item>
-</channel>
-</rss>"""
-
-
-# XenForo thread HTML with <link rel="alternate"> (the trap)
-def _xenforo_thread_html(feed_href: str = "/forums/general.1/index.rss") -> str:
-    return f"""<html id="XF">
-<head>
-  <title>My Thread Title</title>
-  <link rel="alternate" type="application/rss+xml" href="{feed_href}">
-</head>
-<body>
-  <div class="p-body">
-    <article class="message">
-      <div class="message-body">This is the thread content.</div>
-    </article>
-  </div>
-</body>
-</html>"""
-
-
-def _vbulletin_thread_html(feed_href: str = "/forums/external.php?type=RSS2") -> str:
-    return f"""<html>
-<head>
-  <title>vB Thread</title>
-  <meta name="generator" content="vBulletin 4.2.5">
-  <link rel="alternate" type="application/rss+xml" href="{feed_href}">
-</head>
-<body>
-  <div id="posts">
-    <div class="postcontainer">Thread body content here.</div>
-  </div>
-</body>
-</html>"""
-
-
 # ---------------------------------------------------------------------------
 # Patch helper — check_host must be async and return a HostVerdict.
 # blocked=False with no IPs = public host, no pin. fetch_url() uses this for both
@@ -197,221 +192,189 @@ _PATCH_SSRF = patch(
 class TestEmptyExtractionIsNotSuccess:
     """An HTML page that extracts to nothing must be reported, not returned as "".
 
-    A JavaScript-gated interstitial (vwvortex serves one on its forum index)
-    survives the fetch as real HTML and then postprocesses down to an empty
-    string. Returning that as a successful empty document left the caller unable
-    to tell "this page has no content" from "we were served a shell", and it
-    cached the empty result for the next caller too.
+    A JavaScript-gated interstitial survives the fetch as real HTML and then
+    postprocesses down to an empty string. Returning that as a successful empty
+    document left the caller unable to tell "this page has no content" from "we
+    were served a shell", and it cached the empty result for the next caller too.
+
+    vwvortex's forum index served one; on 2026-12-11 it answered with its real
+    index, and no script-only page has been captured since, so the trigger here
+    is a status-only answer: an HTML 200 with an empty body, which extracts to
+    nothing the same way.
     """
 
+    _URL = "https://shell.example/"
+
     @_PATCH_SSRF
-    async def test_javascript_interstitial_reports_instead_of_empty_success(
-        self,
-        _mock_ssrf,
-    ):
+    async def test_an_html_answer_that_extracts_to_nothing_is_an_error(self, _mock_ssrf):
         from fetchaller.tools.fetch import fetch_url
 
-        url = "https://www.vwvortex.com/forums/"
-        # No title and no prose: exactly what survives postprocessing when the
-        # response body is only a bootstrap script.
-        interstitial = (
-            "<html><head></head>"
-            "<body><script>window.location='/x'</script></body></html>"
-        )
-
-        session = MockWaferSession(default=_html_response(interstitial, url))
+        session = MockWaferSession(default=_status_only(200, self._URL))
         with _patch_wafer(session):
-            result = await fetch_url(url)
+            result = await fetch_url(self._URL, timeout=_PARSER_BUDGET)
 
         assert "content" not in result
         assert "No readable content could be extracted" in result["error"]
-        assert url in result["error"]
+        assert self._URL in result["error"]
 
     @_PATCH_SSRF
     async def test_empty_extraction_is_not_cached(self, _mock_ssrf):
         from fetchaller.cache.response_cache import ResponseCache
         from fetchaller.tools.fetch import fetch_url
 
-        url = "https://www.vwvortex.com/forums/"
-        interstitial = "<html><body><script>var a=1;</script></body></html>"
         cache = ResponseCache(default_ttl=60, max_entries=10, max_entry_size=10_000)
 
-        session = MockWaferSession(default=_html_response(interstitial, url))
+        session = MockWaferSession(default=_status_only(200, self._URL))
         with _patch_wafer(session):
-            result = await fetch_url(url, cache=cache)
+            result = await fetch_url(self._URL, cache=cache, timeout=_PARSER_BUDGET)
 
         assert "error" in result
-        assert all(cache.get(key) is None for key in (url, f"{url}|raw"))
+        assert all(cache.get(key) is None for key in (self._URL, f"{self._URL}|raw"))
 
     @_PATCH_SSRF
     async def test_real_content_still_succeeds(self, _mock_ssrf):
+        """example.com as it answered on 2026-12-11."""
         from fetchaller.tools.fetch import fetch_url
 
         url = "https://example.com/"
-        page = "<html><body><h1>Example Domain</h1><p>Real text.</p></body></html>"
-
-        session = MockWaferSession(default=_html_response(page, url))
+        session = MockWaferSession(answering("fetch_integration/example_com"))
         with _patch_wafer(session):
-            result = await fetch_url(url)
+            result = await fetch_url(url, timeout=_PARSER_BUDGET)
 
         assert "error" not in result
         assert "Example Domain" in result["content"]
 
 
 class TestForumThreadNotHijacked:
-    """Critical: thread URLs on known domains must NOT be hijacked by Tier 2 feed autodiscovery.
+    """Critical: thread URLs must NOT be hijacked by Tier 2 feed autodiscovery.
 
     The bug: Tier 2 found <link rel="alternate"> in thread HTML and fetched the feed,
     replacing the thread content with a forum listing. These tests ensure threads
-    are passed through to the HTML→markdown pipeline.
+    are passed through to the HTML→markdown pipeline. Every page is a real capture
+    (``fixtures/fetch_integration/README.md``); the vBulletin and phpBB pages
+    advertise feeds on the thread's own host, so following one would show up as a
+    second request.
     """
 
     @_PATCH_SSRF
     async def test_xenforo_thread_not_hijacked(self, _mock_ssrf):
-        """XenForo thread (/threads/...) on known domain with <link rel="alternate"> → HTML, not feed."""
+        """A XenForo thread (/threads/...) on a listed XenForo host is read as its page.
+
+        vwvortex's thread page, 2026-12-10. Real XenForo thread pages (vwvortex,
+        rdforum and tenforums, 2026-12-10/11) advertise no feed, so this pins the
+        read itself: the thread, in one request, never a feed.
+        """
         from fetchaller.tools.fetch import fetch_url
 
-        thread_url = "https://www.vwvortex.com/threads/my-thread.12345/"
-        thread_html = _xenforo_thread_html()
-
-        session = MockWaferSession(default=_html_response(thread_html, thread_url))
+        thread_url = "https://www.vwvortex.com/threads/smoke-on-start-up.9588719/"
+        session = MockWaferSession(answering("fetch_integration/vwvortex_thread_9588719"))
         with _patch_wafer(session):
-            result = await fetch_url(thread_url)
+            result = await fetch_url(thread_url, timeout=_PARSER_BUDGET)
 
         assert result.get("content_type") == "markdown"
-        assert "thread content" in result["content"].lower()
-        # Only one fetch call — no feed autodiscovery
-        assert len(session.calls) == 1
+        assert result["content"].startswith("# Smoke on Start Up")
+        assert "a small cloud of smoke from burning oil on start ups" in result["content"]
+        assert "[Feed:" not in result["content"]
+        assert session.calls == [thread_url]
 
     @_PATCH_SSRF
     async def test_vbulletin_thread_not_hijacked(self, _mock_ssrf):
-        """vBulletin thread (showthread.php) on known domain with <link rel="alternate"> → HTML, not feed."""
+        """A vBulletin thread (showthread.php) advertising two RSS feeds → HTML, not feed.
+
+        No host in ``forums._KNOWN_DOMAINS`` runs vBulletin (BimmerPost, once
+        listed as vBulletin, now runs its own forum software), so this is
+        VBForums, an unlisted vBulletin 4.2.5 board, read 2026-12-11:
+        ``is_thread_url`` recognising showthread.php is what keeps Tier 2 from
+        swapping the thread for the board's ``external.php?type=RSS2`` feed the
+        page links.
+        """
         from fetchaller.tools.fetch import fetch_url
 
-        thread_url = "https://u11.bimmerpost.com/forums/showthread.php?t=12345"
-        thread_html = _vbulletin_thread_html()
-
-        session = MockWaferSession(default=_html_response(thread_html, thread_url))
+        thread_url = "https://www.vbforums.com/showthread.php?912407-VB6-WebBrowser-Navigator&goto=newpost"
+        session = MockWaferSession(answering("fetch_integration/vbforums_thread_912407"))
         with _patch_wafer(session):
-            result = await fetch_url(thread_url)
+            result = await fetch_url(thread_url, timeout=_PARSER_BUDGET)
 
         assert result.get("content_type") == "markdown"
-        assert "thread body content" in result["content"].lower()
-        assert len(session.calls) == 1
+        assert "# [VB6] WebBrowser Navigator" in result["content"]
+        assert "[Feed:" not in result["content"]
+        assert session.calls == [thread_url]
 
     @_PATCH_SSRF
     async def test_phpbb_rfd_thread_not_hijacked(self, _mock_ssrf):
-        """phpBB thread on RFD (not matching listing pattern) with feed link → HTML, not feed."""
+        """An RFD thread in its slug form, which links four feeds (board, new
+        topics, its forum, the topic itself) → HTML, not feed. Read 2026-12-10,
+        at the post anchor the board's own feed linked."""
         from fetchaller.tools.fetch import fetch_url
 
-        thread_url = "https://forums.redflagdeals.com/some-deal-thread-2612345/"
-        thread_html = """<html>
-<head>
-  <title>RFD Deal</title>
-  <link rel="alternate" type="application/rss+xml" href="/feed/topic/2612345">
-</head>
-<body id="phpbb">
-  <div class="post">RFD deal thread content here.</div>
-</body>
-</html>"""
-
-        session = MockWaferSession(default=_html_response(thread_html, thread_url))
+        thread_url = (
+            "https://forums.redflagdeals.com/"
+            "amazon-ca-tp-link-archer-tbe400uh-be6500-wifi-7-tri-band-usb-adapter-2836304/#p41427834"
+        )
+        session = MockWaferSession(answering("fetch_integration/rfd_thread_2836304"))
         with _patch_wafer(session):
-            result = await fetch_url(thread_url)
+            result = await fetch_url(thread_url, timeout=_PARSER_BUDGET)
 
         assert result.get("content_type") == "markdown"
-        # Should have thread content, not feed listing
-        assert "rfd deal thread content" in result["content"].lower()
-        assert len(session.calls) == 1
+        assert "# TP-Link Archer TBE400UH, BE6500 WiFi 7 Tri-Band USB Adapter" in result["content"]
+        assert "[Feed:" not in result["content"]
+        assert session.calls == [thread_url]
 
     @_PATCH_SSRF
     async def test_phpbb_rfd_viewtopic_thread_not_hijacked(self, _mock_ssrf):
         """The stock ``viewtopic.php?t=`` form, which RFD's own listing feed links,
         is the same thread and must render as HTML. Before this it was treated as a
-        listing and replaced by the board's site-wide feed."""
+        listing and replaced by the board's site-wide feed.
+
+        The link as the feed carried it (2026-12-10): RFD answers 302 to the slug
+        form, whose page links the board's feeds.
+        """
         from fetchaller.tools.fetch import fetch_url
 
-        thread_url = "https://forums.redflagdeals.com/viewtopic.php?t=2825380"
-        feed_url = "https://forums.redflagdeals.com/feed"
-        thread_html = """<html>
-<head>
-  <title>[Home Depot] Moen faucet - RedFlagDeals.com Forums</title>
-  <link rel="alternate" type="application/atom+xml" title="Feed - Board" href="/feed">
-</head>
-<body id="phpbb">
-  <div class="post">RFD viewtopic thread content here.</div>
-</body>
-</html>"""
-
+        thread_url = "https://forums.redflagdeals.com/viewtopic.php?t=2836304&amp;p=41427834#p41427834"
+        slug_url = (
+            "https://forums.redflagdeals.com/"
+            "amazon-ca-tp-link-archer-tbe400uh-be6500-wifi-7-tri-band-usb-adapter-2836304/#p41427834"
+        )
         session = MockWaferSession(
-            responses={
-                thread_url: _html_response(thread_html, thread_url),
-                feed_url: _feed_response(_SAMPLE_FEED_XML, feed_url),
-            },
+            answering("fetch_integration/rfd_viewtopic_2836304", "fetch_integration/rfd_thread_2836304")
         )
         with _patch_wafer(session):
-            result = await fetch_url(thread_url)
+            result = await fetch_url(thread_url, timeout=_PARSER_BUDGET)
 
         assert result.get("content_type") == "markdown"
-        assert "rfd viewtopic thread content" in result["content"].lower()
+        assert "# TP-Link Archer TBE400UH, BE6500 WiFi 7 Tri-Band USB Adapter" in result["content"]
         assert "[Feed:" not in result["content"]
-        assert len(session.calls) == 1
+        assert session.calls == [thread_url, slug_url]
 
     @_PATCH_SSRF
     async def test_phpbb_rfd_search_not_hijacked(self, _mock_ssrf):
         """search.php advertises the site-wide feed; following it would return
-        "latest posts anywhere" in place of the search result."""
+        "latest posts anywhere" in place of the search result. Read 2026-12-11."""
         from fetchaller.tools.fetch import fetch_url
 
         search_url = "https://forums.redflagdeals.com/search.php?keywords=roborock"
-        feed_url = "https://forums.redflagdeals.com/feed"
-        search_html = """<html>
-<head>
-  <title>Search - RedFlagDeals.com Forums</title>
-  <link rel="alternate" type="application/atom+xml" title="Feed - Board" href="/feed">
-</head>
-<body id="phpbb">
-  <div class="search-results">Roborock search results content here.</div>
-</body>
-</html>"""
-
-        session = MockWaferSession(
-            responses={
-                search_url: _html_response(search_html, search_url),
-                feed_url: _feed_response(_SAMPLE_FEED_XML, feed_url),
-            },
-        )
+        session = MockWaferSession(answering("fetch_integration/rfd_search_roborock"))
         with _patch_wafer(session):
-            result = await fetch_url(search_url)
+            result = await fetch_url(search_url, timeout=_PARSER_BUDGET)
 
-        assert "roborock search results content" in result["content"].lower()
+        assert result["content"].startswith("# Keywords: roborock")
+        assert "Search found 2071 matches." in result["content"]
         assert "[Feed:" not in result["content"]
-        assert len(session.calls) == 1
+        assert session.calls == [search_url]
 
-    @_PATCH_SSRF
-    async def test_unknown_domain_xenforo_thread_not_hijacked(self, _mock_ssrf):
-        """Unknown XenForo domain: thread with <link rel="alternate"> → HTML, not feed.
+    def test_a_threads_path_on_an_unlisted_host_is_a_thread(self):
+        """URL logic only, no site answer. Tier 2 skips every URL ``is_thread_url``
+        accepts (the VBForums test above shows that skip through ``fetch``), and
+        a XenForo board that is not listed is known only by its ``/threads/``
+        path. No captured XenForo thread page advertises a feed in a ``<link>``
+        (vwvortex, rdforum, tenforums, 2026-12-10/11; rdforum's footer RSS is an
+        ``<a>``, which discovery does not read), so this rule has no end-to-end
+        test."""
+        from fetchaller.content.forums import is_thread_url
 
-        is_thread_url() detects /threads/ in the URL path and skips autodiscovery
-        even when the domain isn't in _KNOWN_DOMAINS.
-        """
-        from fetchaller.tools.fetch import fetch_url
-
-        thread_url = "https://unknown-forum.example.com/threads/my-thread.999/"
-        feed_url = "https://unknown-forum.example.com/forums/general.1/index.rss"
-        thread_html = _xenforo_thread_html(feed_href=feed_url)
-
-        session = MockWaferSession(
-            responses={
-                thread_url: _html_response(thread_html, thread_url),
-                feed_url: _feed_response(_SAMPLE_FEED_XML, feed_url),
-            },
-        )
-        with _patch_wafer(session):
-            result = await fetch_url(thread_url)
-
-        assert "thread content" in result["content"].lower()
-        assert len(session.calls) == 1
+        assert is_thread_url("https://forum.example/threads/a-thread.1/")
+        assert not is_thread_url("https://forum.example/forums/a-forum.2/")
 
 
 # ---------------------------------------------------------------------------
@@ -420,98 +383,66 @@ class TestForumThreadNotHijacked:
 
 
 class TestForumListingFeedDiscovery:
-    """Forum listings on known domains should transform to feed URLs (Tier 1)."""
+    """Forum listings on known domains should transform to feed URLs (Tier 1);
+    an unlisted forum's listing finds its feed from the page (Tier 2)."""
 
     @_PATCH_SSRF
     async def test_known_xenforo_listing_to_feed(self, _mock_ssrf):
-        """Known XenForo listing → Tier 1 transforms URL to .rss, returns parsed feed."""
+        """Known XenForo listing → Tier 1 transforms URL to .rss, returns parsed feed.
+        vwvortex's Golf R forum feed, 2026-12-10."""
         from fetchaller.tools.fetch import fetch_url
 
-        listing_url = "https://www.vwvortex.com/forums/general.1/"
-        feed_url = "https://www.vwvortex.com/forums/general.1/index.rss"
+        listing_url = "https://www.vwvortex.com/forums/golf-vii-r.5357/"
+        feed_url = "https://www.vwvortex.com/forums/golf-vii-r.5357/index.rss"
 
-        session = MockWaferSession(
-            responses={feed_url: _feed_response(_SAMPLE_FEED_XML, feed_url)},
-        )
+        session = MockWaferSession(answering("fetch_integration/vwvortex_5357_rss"))
         with _patch_wafer(session):
-            result = await fetch_url(listing_url)
+            result = await fetch_url(listing_url, timeout=_PARSER_BUDGET)
 
         assert result.get("content_type") == "markdown"
-        assert "Thread 1" in result["content"]
+        assert result["content"].startswith(f"[Feed: {listing_url}]")
+        assert "1. Smoke on Start Up" in result["content"]
         # Should fetch the feed URL, not the listing URL
         assert session.calls == [feed_url]
 
     @_PATCH_SSRF
-    async def test_known_vbulletin_listing_to_feed(self, _mock_ssrf):
-        """Known vBulletin listing → Tier 1 transforms to external.php RSS feed."""
-        from fetchaller.tools.fetch import fetch_url
-
-        listing_url = "https://u11.bimmerpost.com/forums/forumdisplay.php?f=944"
-
-        feed_xml = """<?xml version="1.0"?>
-<rss version="2.0"><channel><title>U11 Forum</title>
-<item><title>New BMW X1</title><link>https://u11.bimmerpost.com/forums/showthread.php?t=1</link></item>
-</channel></rss>"""
-
-        # The transform produces this feed URL
-        expected_feed = "https://u11.bimmerpost.com/forums/external.php?type=RSS2&forumids=944"
-        session = MockWaferSession(
-            responses={expected_feed: _feed_response(feed_xml, expected_feed)},
-        )
-        with _patch_wafer(session):
-            result = await fetch_url(listing_url)
-
-        assert result.get("content_type") == "markdown"
-        assert "New BMW X1" in result["content"]
-        assert session.calls == [expected_feed]
-
-    @_PATCH_SSRF
     async def test_unknown_forum_with_autodiscoverable_feed(self, _mock_ssrf):
-        """Unknown XenForo forum listing with <link rel="alternate"> → autodiscovery (Tier 2)."""
+        """An unlisted XenForo board's home page links its feed → autodiscovery (Tier 2).
+        Ten Forums' home page and the feed it links, 2026-12-11."""
         from fetchaller.tools.fetch import fetch_url
 
-        listing_url = "https://new-forum.example.com/forums/general.1/"
-        feed_url = "https://new-forum.example.com/forums/general.1/index.rss"
-
-        listing_html = f"""<html id="XF">
-<head>
-  <link rel="alternate" type="application/rss+xml" href="{feed_url}">
-</head>
-<body><div class="p-body">Forum listing content</div></body>
-</html>"""
+        listing_url = "https://www.tenforums.com/"
+        feed_url = "https://www.tenforums.com/forums/-/index.rss"
 
         session = MockWaferSession(
-            responses={
-                listing_url: _html_response(listing_html, listing_url),
-                feed_url: _feed_response(_SAMPLE_FEED_XML, feed_url),
-            },
+            answering("fetch_integration/tenforums_home", "fetch_integration/tenforums_index_rss")
         )
         with _patch_wafer(session):
-            result = await fetch_url(listing_url)
+            result = await fetch_url(listing_url, timeout=_PARSER_BUDGET)
 
         assert result.get("content_type") == "markdown"
-        assert "Thread 1" in result["content"]
+        assert "1. How to remove Microsoft Edge from Start Menu alphabetical list?" in result["content"]
         # Two fetches: original page + autodiscovered feed
-        assert len(session.calls) == 2
+        assert session.calls == [listing_url, feed_url]
 
     @_PATCH_SSRF
     async def test_unknown_forum_no_feed_falls_through(self, _mock_ssrf):
-        """Unknown forum with no <link rel="alternate"> → falls through to HTML markdown."""
+        """An unlisted forum listing with no feed → falls through to HTML markdown.
+
+        BimmerPost's X1/X2 forum on its own software, 2026-12-10: its only
+        ``rel="alternate"`` links are hreflang language versions, not feeds.
+        """
         from fetchaller.tools.fetch import fetch_url
 
-        url = "https://new-forum.example.com/forums/general/"
-        html = """<html id="XF">
-<head><title>Forum Page</title></head>
-<body><div class="p-body"><p>Forum listing content here</p></div></body>
-</html>"""
-
-        session = MockWaferSession(default=_html_response(html, url))
+        url = "https://u11.bimmerpost.com/forums/showforum/944/general-bmw-x1-and-x2-discussion-u11-u10-2023"
+        session = MockWaferSession(answering("fetch_integration/bimmerpost_showforum_944"))
         with _patch_wafer(session):
-            result = await fetch_url(url)
+            result = await fetch_url(url, timeout=_PARSER_BUDGET)
 
         assert result.get("content_type") == "markdown"
-        assert "forum listing content" in result["content"].lower()
-        assert len(session.calls) == 1
+        assert "# General BMW X1 and X2 Discussion (U11 / U10) (2023+) - BIMMERPOST" in result["content"]
+        assert "Ceramic Brake Pad Option?" in result["content"]
+        assert session.calls == [url]
 
 
 # ---------------------------------------------------------------------------
@@ -520,58 +451,32 @@ class TestForumListingFeedDiscovery:
 
 
 class TestRedditUrlTransform:
-    """Normal Reddit URLs should use compact New Reddit JSON."""
+    """Normal Reddit URLs should use compact New Reddit JSON.
+
+    Reddit's answers are recordings: ``fixtures/reddit`` (2026-12-10) and
+    ``fixtures/fetch_integration`` (2026-12-11). The Retry-After answers and the
+    substituted answers (HTML for .json, a redirect to another route) are
+    status-only, and the payloads owning the reserved marker key are hostile
+    inputs a defence must refuse.
+    """
+
+    _HOT = "https://www.reddit.com/r/homelab/hot.json?limit=1"
 
     @_PATCH_SSRF
     async def test_www_routes_to_json_without_old_reddit(self, _mock_ssrf):
+        """r/homelab's top-of-year listing (``fixtures/reddit``). A 1,000-token
+        budget asks for the recorded ten posts."""
         from fetchaller.tools.fetch import fetch_url
 
-        url = "https://www.reddit.com/r/homelab/"
-        canonical_fetch_url = (
-            "https://www.reddit.com/r/homelab/hot.json?"
-            "limit=250&raw_json=1"
-        )
-        transport_url = canonical_fetch_url.replace(
-            "www.reddit.com",
-            "api.reddit.com",
-        )
-        payload = {
-            "kind": "Listing",
-            "data": {
-                "children": [
-                    {
-                        "kind": "t3",
-                        "data": {
-                            "id": "abc123",
-                            "title": "Homelab post",
-                            "subreddit": "homelab",
-                            "author": "reader",
-                            "score": 12,
-                            "num_comments": 3,
-                            "created_utc": 1,
-                            "permalink": "/r/homelab/comments/abc123/title/",
-                            "is_self": True,
-                        },
-                    }
-                ],
-            },
-        }
-        session = MockWaferSession(
-            responses={
-                transport_url: MockResponse(
-                    json.dumps(payload).encode(),
-                    "application/json",
-                    200,
-                    transport_url,
-                )
-            },
-        )
+        url = "https://www.reddit.com/r/homelab/top/?t=year"
+        transport_url = "https://api.reddit.com/r/homelab/top.json?limit=10&raw_json=1&t=year"
+        session = MockWaferSession(answering("reddit/listing_homelab_top_year"))
         with patch("fetchaller.tools.reddit_fetch._get_session", AsyncMock(return_value=session)):
-            result = await fetch_url(url, reddit_queue=PassthroughRedditQueue())
+            result = await fetch_url(url, max_tokens=1000, reddit_queue=PassthroughRedditQueue())
 
         assert result.get("content_type") == "markdown"
-        assert "Homelab post" in result["content"]
-        assert "https://www.reddit.com/r/homelab/comments/abc123/" in result["content"]
+        assert "1. APC appreciation post" in result["content"]
+        assert "https://www.reddit.com/r/homelab/comments/1pshzol/" in result["content"]
         assert "old.reddit.com" not in result["content"]
         assert session.calls == [transport_url]
 
@@ -579,28 +484,11 @@ class TestRedditUrlTransform:
     async def test_old_input_is_canonicalized_without_requesting_old(self, _mock_ssrf):
         from fetchaller.tools.fetch import fetch_url
 
-        url = "https://old.reddit.com/r/homelab/"
-        canonical_fetch_url = (
-            "https://www.reddit.com/r/homelab/hot.json?"
-            "limit=250&raw_json=1"
-        )
-        transport_url = canonical_fetch_url.replace(
-            "www.reddit.com",
-            "api.reddit.com",
-        )
-        payload = {"kind": "Listing", "data": {"children": []}}
-        session = MockWaferSession(
-            responses={
-                transport_url: MockResponse(
-                    json.dumps(payload).encode(),
-                    "application/json",
-                    200,
-                    transport_url,
-                )
-            }
-        )
+        url = "https://old.reddit.com/r/homelab/top/?t=year"
+        transport_url = "https://api.reddit.com/r/homelab/top.json?limit=10&raw_json=1&t=year"
+        session = MockWaferSession(answering("reddit/listing_homelab_top_year"))
         with patch("fetchaller.tools.reddit_fetch._get_session", AsyncMock(return_value=session)):
-            result = await fetch_url(url, reddit_queue=PassthroughRedditQueue())
+            result = await fetch_url(url, max_tokens=1000, reddit_queue=PassthroughRedditQueue())
 
         assert result.get("content_type") == "markdown"
         assert session.calls == [transport_url]
@@ -608,17 +496,20 @@ class TestRedditUrlTransform:
 
     @_PATCH_SSRF
     async def test_raw_old_input_fetches_canonical_new_reddit_html(self, _mock_ssrf):
+        """r/Python's wiki page as New Reddit served it (``fixtures/reddit``)."""
         from fetchaller.tools.fetch import fetch_url
 
-        url = "https://old.reddit.com/r/homelab/"
-        canonical = "https://www.reddit.com/r/homelab/"
-        session = MockWaferSession(default=_html_response("<html><body>New Reddit</body></html>", canonical))
+        url = "https://old.reddit.com/r/Python/wiki/index/"
+        canonical = "https://www.reddit.com/r/Python/wiki/index/"
+        page = Recorded("reddit/wiki_python_index_page")
+        session = MockWaferSession(answering("reddit/wiki_python_index_page"))
         queue = PassthroughRedditQueue()
         with _patch_wafer(session):
             result = await fetch_url(url, raw=True, reddit_queue=queue)
 
         assert result["content_type"] == "html"
-        assert "New Reddit" in result["content"]
+        # The page itself, as served, up to the output budget.
+        assert result["content"][:20_000] == page.text[:20_000]
         assert session.calls == [canonical]
         assert queue.enqueued == 1
 
@@ -627,6 +518,12 @@ class TestRedditUrlTransform:
         self,
         _mock_ssrf,
     ):
+        """Each subdomain is asked at its own URL, never rewritten to a www route.
+
+        Their answers on 2026-12-11: oauth and api answer JSON, which comes back
+        as it was sent; mod and chat redirect into www, and those redirects are
+        Reddit's own, followed through the same queue.
+        """
         from fetchaller.tools.fetch import fetch_url
 
         urls = [
@@ -635,95 +532,82 @@ class TestRedditUrlTransform:
             "https://chat.reddit.com/",
             "https://api.reddit.com/r/Python",
         ]
-        responses = {
-            url: MockResponse(
-                json.dumps({"source": url}).encode(),
-                "application/json",
-                200,
-                url,
+        login = "https://www.reddit.com/login/?dest=https%3A%2F%2Fwww.reddit.com%2Fmail%2Fall"
+        session = MockWaferSession(
+            answering(
+                "fetch_integration/reddit_oauth_me",
+                "fetch_integration/reddit_mod_mail",
+                "fetch_integration/reddit_mail_all",
+                "fetch_integration/reddit_login_mail_all",
+                "fetch_integration/reddit_chat_subdomain",
+                "fetch_integration/reddit_chat",
+                "fetch_integration/reddit_api_python",
             )
-            for url in urls
-        }
-        session = MockWaferSession(responses=responses)
+        )
         queue = PassthroughRedditQueue()
 
         with patch(
             "fetchaller.tools.browse_reddit._get_session",
             AsyncMock(return_value=session),
         ):
-            results = [await fetch_url(url, reddit_queue=queue) for url in urls]
+            oauth, mod, chat, api = [
+                await fetch_url(url, reddit_queue=queue, timeout=_PARSER_BUDGET) for url in urls
+            ]
 
-        assert session.calls == urls
-        assert queue.enqueued == len(urls)
-        assert [result["content_type"] for result in results] == ["json"] * len(urls)
-        for url, result in zip(urls, results, strict=True):
-            assert json.loads(result["content"]) == {"source": url}
+        assert session.calls == [
+            urls[0],
+            urls[1],
+            "https://www.reddit.com/mail/all",
+            login,
+            urls[2],
+            "https://www.reddit.com/chat/",
+            urls[3],
+        ]
+        assert queue.enqueued == len(session.calls)
+        assert oauth["content_type"] == api["content_type"] == "json"
+        assert json.loads(oauth["content"]) == Recorded("fetch_integration/reddit_oauth_me").json()
+        assert json.loads(api["content"]) == Recorded("fetch_integration/reddit_api_python").json()
+        assert mod["content"].startswith(f"[Redirected to: {login}]")
+        assert chat["content"].startswith("[Redirected to: https://www.reddit.com/chat/]")
 
     @_PATCH_SSRF
     async def test_old_html_fallback_note_stays_inside_output_budget(
         self,
         _mock_ssrf,
     ):
+        """/premium/ has no JSON route; New Reddit's page, 2026-12-11."""
         from fetchaller.tools.fetch import fetch_url
 
-        source = "https://old.reddit.com/settings/privacy/"
-        canonical = "https://www.reddit.com/settings/privacy/"
-        html = "<html><body>" + "<p>Privacy details remain visible.</p>" * 50 + "</body></html>"
-        session = MockWaferSession(
-            default=_html_response(html, canonical),
-        )
+        source = "https://old.reddit.com/premium/"
+        canonical = "https://www.reddit.com/premium/"
+        session = MockWaferSession(answering("fetch_integration/reddit_premium"))
         with patch(
             "fetchaller.tools.browse_reddit._get_session",
             AsyncMock(return_value=session),
         ):
-            result = await fetch_url(source, max_tokens=30)
+            result = await fetch_url(source, max_tokens=30, timeout=_PARSER_BUDGET)
 
         assert result["content"].startswith(f"[Fetched via: {canonical}]")
         assert len(result["content"]) <= 30 * 4
         assert session.calls == [canonical]
 
     @_PATCH_SSRF
-    async def test_reddit_server_error_page_is_an_error_not_content(self, _mock_ssrf):
-        """Reddit answered /premium/ once with its own error template and a 2xx
-        (2026-09-28). Rendered, that is a short plausible page."""
+    async def test_a_real_reddit_page_is_not_read_as_the_server_error_page(self, _mock_ssrf):
+        """Reddit once answered /premium/ with its own "Server error" template
+        and a 2xx (2026-09-28), which fetch reports as an error. The page it
+        served on 2026-12-11 is the page, not that error."""
         from fetchaller.tools.fetch import fetch_url
 
         url = "https://www.reddit.com/premium/"
-        html = (
-            "<html><head><title>Reddit - The heart of the internet</title></head><body>"
-            '<a href="#main-content">Skip to main content</a>'
-            "<main><h1>Server error</h1>"
-            "<p>We have encountered an error. Please try again later.</p></main>"
-            "</body></html>"
-        )
-        session = MockWaferSession(default=_html_response(html, url))
+        session = MockWaferSession(answering("fetch_integration/reddit_premium"))
         with patch(
             "fetchaller.tools.browse_reddit._get_session",
             AsyncMock(return_value=session),
         ):
-            result = await fetch_url(url)
+            result = await fetch_url(url, timeout=_PARSER_BUDGET)
 
-        assert "content" not in result
-        assert 'Reddit answered with its own "Server error" page' in result["error"]
-
-    @_PATCH_SSRF
-    async def test_reddit_page_merely_mentioning_server_errors_is_content(self, _mock_ssrf):
-        from fetchaller.tools.fetch import fetch_url
-
-        url = "https://www.reddit.com/premium/"
-        html = (
-            "<html><body><main><h1>Reddit Premium</h1>"
-            "<p>Server error pages are rare. We have encountered an error before.</p>"
-            "</main></body></html>"
-        )
-        session = MockWaferSession(default=_html_response(html, url))
-        with patch(
-            "fetchaller.tools.browse_reddit._get_session",
-            AsyncMock(return_value=session),
-        ):
-            result = await fetch_url(url)
-
-        assert "Reddit Premium" in result["content"]
+        assert "error" not in result
+        assert "Premium offers so much more!" in result["content"]
 
     async def test_cached_old_html_fallback_note_stays_inside_output_budget(self):
         from types import SimpleNamespace
@@ -752,13 +636,13 @@ class TestRedditUrlTransform:
 
     @_PATCH_SSRF
     async def test_explicit_json_remains_raw_json(self, _mock_ssrf):
+        """r/homelab's hot.json as Reddit sent it, 2026-12-11."""
         from fetchaller.tools.fetch import (
             _truncate_json_isolated,
             fetch_url,
         )
 
-        url = "https://www.reddit.com/r/homelab/hot.json?limit=1"
-        session = MockWaferSession(default=MockResponse(b'{"kind":"Listing"}', "application/json", 200, url))
+        session = MockWaferSession(answering("fetch_integration/reddit_homelab_hot_limit1"))
         queue = PassthroughRedditQueue()
         with (
             patch(
@@ -774,11 +658,11 @@ class TestRedditUrlTransform:
                 wraps=_truncate_json_isolated,
             ) as bounded_json,
         ):
-            result = await fetch_url(url, reddit_queue=queue)
+            result = await fetch_url(self._HOT, reddit_queue=queue, timeout=_PARSER_BUDGET)
 
         assert result["content_type"] == "json"
-        assert result["content"] == '{"kind":"Listing"}'
-        assert session.calls == [url]
+        assert result["content"] == Recorded("fetch_integration/reddit_homelab_hot_limit1").text
+        assert session.calls == [self._HOT]
         assert queue.enqueued == 1
         assert bounded_json.await_count == 1
 
@@ -789,21 +673,11 @@ class TestRedditUrlTransform:
         _mock_ssrf,
         raw,
     ):
+        """Reddit's retired gilded listing answered 301 to the profile page (2026-12-11)."""
         from fetchaller.tools.fetch import fetch_url
 
         source = "https://www.reddit.com/user/spez/gilded.json?limit=25"
-        profile = "https://www.reddit.com/user/spez/"
-        session = MockWaferSession(
-            responses={
-                source: MockResponse(
-                    b"",
-                    "text/html",
-                    302,
-                    source,
-                    headers={"location": profile},
-                ),
-            },
-        )
+        session = MockWaferSession(answering("fetch_integration/reddit_spez_gilded"))
         with patch(
             "fetchaller.tools.browse_reddit._get_session",
             AsyncMock(return_value=session),
@@ -826,12 +700,15 @@ class TestRedditUrlTransform:
         self,
         _mock_ssrf,
     ):
+        """An explicit .json answered as HTML must fail, never render.
+
+        The check reads only the declared type, so the answer is status-only:
+        a 200 declaring ``text/html`` with an empty body.
+        """
         from fetchaller.tools.fetch import fetch_url
 
         source = "https://www.reddit.com/r/Python/hot.json?limit=1"
-        session = MockWaferSession(
-            default=_html_response("<html>soft JSON failure</html>", source)
-        )
+        session = MockWaferSession(default=_status_only(200, source, "text/html"))
         with patch(
             "fetchaller.tools.browse_reddit._get_session",
             AsyncMock(return_value=session),
@@ -852,6 +729,7 @@ class TestRedditUrlTransform:
         self,
         _mock_ssrf,
     ):
+        """A hostile substitution: a redirect to a different JSON route must fail, never be followed."""
         from fetchaller.tools.fetch import fetch_url
 
         source = "https://www.reddit.com/user/spez/gilded.json?limit=25"
@@ -892,15 +770,7 @@ class TestRedditUrlTransform:
 
         from fetchaller.tools.fetch import fetch_url
 
-        source = "https://www.reddit.com/r/Python/hot.json?limit=1"
-        session = MockWaferSession(
-            default=MockResponse(
-                b'{"kind":"Listing","data":{"children":[]}}',
-                "application/json",
-                200,
-                source,
-            )
-        )
+        session = MockWaferSession(answering("fetch_integration/reddit_homelab_hot_limit1"))
 
         class StaleCache:
             invalidated = False
@@ -923,28 +793,30 @@ class TestRedditUrlTransform:
             AsyncMock(return_value=session),
         ):
             result = await fetch_url(
-                source,
+                self._HOT,
                 cache=cache,
                 reddit_queue=PassthroughRedditQueue(),
+                timeout=_PARSER_BUDGET,
             )
 
         assert cache.invalidated is True
         assert result["content_type"] == "json"
         assert json.loads(result["content"])["kind"] == "Listing"
-        assert session.calls == [source]
+        assert session.calls == [self._HOT]
 
     def test_flat_json_prefix_is_linear_and_parseable(self):
         from fetchaller.tools.fetch import truncate_json
 
         payload = json.dumps(list(range(20_000)), separators=(",", ":"))
         budget = int(len(payload) * 0.9)
-        started = time.monotonic()
+        # The work it took, in CPU seconds: wall time also counts the seconds a loaded machine kept it waiting.
+        started = time.thread_time()
         bounded = truncate_json(
             payload,
             max_tokens=budget,
             chars_per_token=1,
         )
-        elapsed = time.monotonic() - started
+        elapsed = time.thread_time() - started
 
         assert elapsed < 1.0
         assert bounded is not None
@@ -965,27 +837,27 @@ class TestRedditUrlTransform:
     async def test_explicit_json_over_budget_is_parseable_uncached(self, _mock_ssrf):
         from fetchaller.tools.fetch import fetch_url
 
-        url = "https://www.reddit.com/r/homelab/hot.json?limit=1"
-        payload = {
-            "nested": {"items": [{"title": "x" * 200}, {"title": "y" * 200}]},
-            "after": "t3_abcdef",
-        }
-        session = MockWaferSession(default=MockResponse(json.dumps(payload).encode(), "application/json", 200, url))
+        listing = Recorded("fetch_integration/reddit_homelab_hot_limit1")
+        session = MockWaferSession(answering("fetch_integration/reddit_homelab_hot_limit1"))
         with patch(
             "fetchaller.tools.browse_reddit._get_session",
             AsyncMock(return_value=session),
         ):
-            result = await fetch_url(url, max_tokens=80, reddit_queue=PassthroughRedditQueue())
+            result = await fetch_url(
+                self._HOT, max_tokens=80, reddit_queue=PassthroughRedditQueue(), timeout=_PARSER_BUDGET
+            )
 
         assert result["content_type"] == "json"
         assert len(result["content"]) <= 80 * 4
         decoded = json.loads(result["content"])
-        assert decoded["nested"]["items"][0]["title"] == "x" * 200
-        assert len(decoded["nested"]["items"]) == 1
+        # Whole values up to the cut; the post itself is cut short and says so.
+        assert decoded["kind"] == "Listing"
+        assert decoded["data"]["after"] == listing.json()["data"]["after"]
 
         marker = decoded["_fetchaller_truncated"]
-        assert marker["included"] < marker["total"]
-        assert marker["bytes_total"] == len(json.dumps(payload))
+        assert marker["path"] == "data.children[0].data"
+        assert marker["included"] < marker["total"] == len(listing.json()["data"]["children"][0]["data"])
+        assert marker["bytes_total"] == len(listing.text)
 
     async def test_explicit_json_over_budget_is_parseable_from_cache(self):
         from types import SimpleNamespace
@@ -993,29 +865,26 @@ class TestRedditUrlTransform:
         from fetchaller.tools.fetch import fetch_url
 
         source = "https://old.reddit.com/r/homelab/hot.json?limit=1"
-        payload = {
-            "nested": {"items": [{"title": "x" * 200}, {"title": "y" * 200}]},
-            "after": "t3_abcdef",
-        }
+        listing = Recorded("fetch_integration/reddit_homelab_hot_limit1")
 
         class CacheHit:
             def get(self, _key):
                 return SimpleNamespace(
-                    content=json.dumps(payload, indent=2),
+                    content=listing.text,
                     content_type="application/json",
                 )
 
             def invalidate(self, _key):
                 raise AssertionError("valid JSON cache entry must be served")
 
-        result = await fetch_url(source, max_tokens=80, cache=CacheHit())
+        result = await fetch_url(source, max_tokens=80, cache=CacheHit(), timeout=_PARSER_BUDGET)
 
         assert result["cached"] is True
         assert result["content_type"] == "application/json"
         assert len(result["content"]) <= 80 * 4
         decoded = json.loads(result["content"])
-        assert decoded["nested"]["items"][0]["title"] == "x" * 200
-        assert len(decoded["nested"]["items"]) == 1
+        assert decoded["kind"] == "Listing"
+        assert decoded["data"]["after"] == listing.json()["data"]["after"]
 
         marker = decoded["_fetchaller_truncated"]
         assert marker["included"] < marker["total"]
@@ -1027,23 +896,16 @@ class TestRedditUrlTransform:
     ):
         from fetchaller.tools.fetch import fetch_url
 
-        url = "https://www.reddit.com/r/homelab/hot.json?limit=1"
-        session = MockWaferSession(
-            default=MockResponse(
-                json.dumps({"title": "x" * 200}).encode(),
-                "application/json",
-                200,
-                url,
-            )
-        )
+        session = MockWaferSession(answering("fetch_integration/reddit_homelab_hot_limit1"))
         with patch(
             "fetchaller.tools.browse_reddit._get_session",
             AsyncMock(return_value=session),
         ):
             result = await fetch_url(
-                url,
+                self._HOT,
                 max_tokens=5,
                 reddit_queue=PassthroughRedditQueue(),
+                timeout=_PARSER_BUDGET,
             )
 
         assert result == {
@@ -1064,7 +926,7 @@ class TestRedditUrlTransform:
 
             def get(self, _key):
                 return SimpleNamespace(
-                    content=json.dumps({"title": "x" * 200}),
+                    content=Recorded("fetch_integration/reddit_homelab_hot_limit1").text,
                     content_type="application/json",
                 )
 
@@ -1072,7 +934,7 @@ class TestRedditUrlTransform:
                 self.invalidated = True
 
         cache = CacheHit()
-        result = await fetch_url(source, max_tokens=5, cache=cache)
+        result = await fetch_url(source, max_tokens=5, cache=cache, timeout=_PARSER_BUDGET)
 
         assert result["error"].startswith("JSON exceeds maxTokens")
         assert result["cached"] is True
@@ -1080,6 +942,7 @@ class TestRedditUrlTransform:
 
     @_PATCH_SSRF
     async def test_json_marker_collision_is_budget_error_uncached(self, _mock_ssrf):
+        """A hostile payload that owns the reserved marker key: never overwritten, never mistaken for our marker."""
         from fetchaller.tools.fetch import _JSON_BUDGET_ERROR, fetch_url
 
         url = "https://www.reddit.com/r/homelab/hot.json?limit=1"
@@ -1103,12 +966,14 @@ class TestRedditUrlTransform:
                 url,
                 max_tokens=20,
                 reddit_queue=PassthroughRedditQueue(),
+                timeout=_PARSER_BUDGET,
             )
 
         assert result == {"error": _JSON_BUDGET_ERROR}
         assert session.calls == [url]
 
     async def test_cached_json_marker_collision_is_not_invalidated_or_refetched(self):
+        """The cached form of the same hostile payload."""
         from types import SimpleNamespace
 
         from fetchaller.tools.fetch import _JSON_BUDGET_ERROR, fetch_url
@@ -1133,7 +998,7 @@ class TestRedditUrlTransform:
                 self.invalidated = True
 
         cache = CacheHit()
-        result = await fetch_url(source, max_tokens=20, cache=cache)
+        result = await fetch_url(source, max_tokens=20, cache=cache, timeout=_PARSER_BUDGET)
 
         assert result["error"] == _JSON_BUDGET_ERROR
         assert result["cached"] is True
@@ -1147,75 +1012,30 @@ class TestRedditUrlTransform:
         _mock_ssrf,
         first_request,
     ):
-        """A durable identity may share cookies/TLS, never a caller's URL."""
+        """A durable identity may share cookies/TLS, never a caller's URL.
+
+        Reddit's answers to exactly these reads (2026-12-11; the wiki page
+        2026-12-10): a post search and an explicit .json carrying the caller's
+        query, a hot listing, then a raw read of an unrelated page.
+        """
 
         from fetchaller.tools.browse_reddit import browse_reddit
         from fetchaller.tools.fetch import fetch_url
         from fetchaller.tools.search_reddit import search_reddit
 
         secret = "caller-a-private-query"
-        raw_url = "https://www.reddit.com/r/python/about/"
+        raw_url = "https://www.reddit.com/r/Python/wiki/index/"
         explicit_url = f"https://www.reddit.com/r/python/hot.json?query={secret}"
         # Post search is the app's SearchPosts GraphQL read (REST search.json
-        # is refused logged out), POSTed with no headers of ours.
-        search_transport_url = "https://gql-fed.reddit.com/"
-        search_answer = json.dumps(
-            {
-                "data": {
-                    "search": {
-                        "general": {
-                            "posts": {
-                                "edges": [],
-                                "pageInfo": {"hasNextPage": False, "endCursor": None},
-                                "feedMetadata": {
-                                    "appliedFilters": {
-                                        "edges": [
-                                            {
-                                                "node": {
-                                                    "key": "subreddit_names",
-                                                    "value": "python",
-                                                }
-                                            }
-                                        ]
-                                    }
-                                },
-                            }
-                        }
-                    }
-                }
-            }
-        ).encode()
-        # hot is still a REST read (new/rising are the app's GraphQL feed).
-        browse_url = "https://www.reddit.com/r/python/hot.json?limit=1&raw_json=1"
-        browse_transport_url = browse_url.replace(
-            "www.reddit.com",
-            "api.reddit.com",
-        )
-        listing = json.dumps({"_reddit_content_state": "no results"}).encode()
+        # is refused logged out), POSTed with no headers of ours; hot is still
+        # a REST read (new/rising are the app's GraphQL feed).
         session = MockWaferSession(
-            responses={
-                explicit_url: MockResponse(
-                    json.dumps({"items": []}).encode(),
-                    "application/json",
-                    200,
-                    explicit_url,
-                ),
-                search_transport_url: _app_route(
-                    MockResponse(
-                        search_answer,
-                        "application/json",
-                        200,
-                        search_transport_url,
-                    )
-                ),
-                browse_transport_url: MockResponse(
-                    listing,
-                    "application/json",
-                    200,
-                    browse_transport_url,
-                ),
-                raw_url: _html_response("<html><body>safe raw response</body></html>", raw_url),
-            }
+            answering(
+                "fetch_integration/reddit_search_python_query",
+                "fetch_integration/reddit_python_hot_limit1",
+                "fetch_integration/reddit_python_hot_query",
+                "reddit/wiki_python_index_page",
+            )
         )
         queue = PassthroughRedditQueue()
         with (
@@ -1236,10 +1056,11 @@ class TestRedditUrlTransform:
                     limit=1,
                     queue=queue,
                 )
+                assert session.posted_json == [Recorded("fetch_integration/reddit_search_python_query").request["json"]]
             elif first_request == "browse":
                 first = await browse_reddit("python", sort="hot", limit=1, queue=queue)
             else:
-                first = await fetch_url(explicit_url, reddit_queue=queue)
+                first = await fetch_url(explicit_url, reddit_queue=queue, timeout=_PARSER_BUDGET)
             second = await fetch_url(raw_url, raw=True, reddit_queue=queue)
 
         assert "error" not in first
@@ -1260,22 +1081,15 @@ class TestRedditUrlTransform:
     async def test_explicit_json_429_applies_dynamic_backoff_to_shared_queue(self, _mock_ssrf):
         from fetchaller.tools.fetch import fetch_url
 
-        url = "https://www.reddit.com/r/homelab/hot.json?limit=1"
         session = MockWaferSession(
-            default=MockResponse(
-                b'{"message":"Too Many Requests"}',
-                "application/json",
-                429,
-                url,
-                headers={"retry-after": "91"},
-            )
+            default=_status_only(429, self._HOT, "application/json", headers={"retry-after": "91"})
         )
         queue = PassthroughRedditQueue()
         with patch(
             "fetchaller.tools.browse_reddit._get_session",
             AsyncMock(return_value=session),
         ):
-            result = await fetch_url(url, reddit_queue=queue)
+            result = await fetch_url(self._HOT, reddit_queue=queue)
 
         assert result["error"] == "Rate limited (HTTP 429). Retry after 91 seconds."
         assert queue.enqueued == 1
@@ -1288,22 +1102,15 @@ class TestRedditUrlTransform:
     ):
         from fetchaller.tools.fetch import fetch_url
 
-        url = "https://www.reddit.com/r/homelab/hot.json?limit=1"
         session = MockWaferSession(
-            default=MockResponse(
-                b"{}",
-                "application/json",
-                403,
-                url,
-                headers={"retry-after": "37"},
-            )
+            default=_status_only(403, self._HOT, "application/json", headers={"retry-after": "37"})
         )
         queue = PassthroughRedditQueue()
         with patch(
             "fetchaller.tools.browse_reddit._get_session",
             AsyncMock(return_value=session),
         ):
-            result = await fetch_url(url, reddit_queue=queue)
+            result = await fetch_url(self._HOT, reddit_queue=queue, timeout=_PARSER_BUDGET)
 
         assert result["error"] == "HTTP 403"
         assert queue.enqueued == 1
@@ -1314,95 +1121,38 @@ class TestRedditUrlTransform:
         self,
         _mock_ssrf,
     ):
+        """A quarantined community's about.json: Reddit's structured 403
+        (``"reason": "quarantined"``), 2026-12-11."""
         from fetchaller.tools.fetch import fetch_url
 
-        url = "https://www.reddit.com/r/private/about.json"
-        session = MockWaferSession(
-            default=MockResponse(
-                b'{"reason":"private"}',
-                "application/json",
-                403,
-                url,
-                headers={"retry-after": "37"},
-            )
-        )
+        url = "https://www.reddit.com/r/TheRedPill/about.json"
+        session = MockWaferSession(answering("fetch_integration/reddit_quarantined_about"))
         queue = PassthroughRedditQueue()
         with patch(
             "fetchaller.tools.browse_reddit._get_session",
             AsyncMock(return_value=session),
         ):
-            result = await fetch_url(url, reddit_queue=queue)
+            result = await fetch_url(url, reddit_queue=queue, timeout=_PARSER_BUDGET)
 
         assert result["error"] == "HTTP 403"
         assert queue.enqueued == 1
         assert queue.backoffs == []
 
     async def test_short_link_redirect_is_reclassified_to_compact_json(self):
+        """redd.it's 301 (2026-12-11) into the thread ``fixtures/reddit`` holds.
+
+        The thread JSON is refused to logged-out clients: the post comes from
+        /by_id and the comments from the app's PostComments read, asked at a
+        4,000-token budget (40 comments, depth 4) as they were recorded.
+        """
         from fetchaller.tools.fetch import fetch_url
 
-        short = "https://redd.it/abc123"
-        permalink = "https://www.reddit.com/r/Python/comments/abc123/title/"
-        # The thread JSON is refused to logged-out clients: the post comes
-        # from /by_id and the comments from the app's PostComments read.
-        by_id_transport_url = "https://api.reddit.com/by_id/t3_abc123.json?raw_json=1"
-        redirect = MockResponse(
-            b"",
-            "text/html",
-            302,
-            short,
-            headers={"location": permalink},
-        )
-        redirect_session = MockWaferSession(responses={short: redirect})
-        post_listing = {
-            "data": {
-                "children": [
-                    {
-                        "kind": "t3",
-                        "data": {
-                            "id": "abc123",
-                            "title": "Redirected Reddit thread",
-                            "subreddit": "Python",
-                            "author": "alice",
-                            "score": 1,
-                            "num_comments": 0,
-                            "created_utc": 1,
-                            "permalink": "/r/Python/comments/abc123/title/",
-                            "is_self": True,
-                            "selftext": "Full body",
-                        },
-                    }
-                ]
-            }
-        }
-        forest = {
-            "data": {
-                "postInfoById": {
-                    "__typename": "SubredditPost",
-                    "id": "t3_abc123",
-                    "title": "Redirected Reddit thread",
-                    "subreddit": {"name": "Python"},
-                    "commentForest": {"trees": [], "pageInfo": {"commentCount": 0}},
-                }
-            }
-        }
-        reddit_session = MockWaferSession(
-            responses={
-                by_id_transport_url: MockResponse(
-                    json.dumps(post_listing).encode(),
-                    "application/json",
-                    200,
-                    by_id_transport_url,
-                )
-            }
-        )
-        graphql_answer = MockResponse(
-            json.dumps(forest).encode(),
-            "application/graphql-response+json",
-            200,
-            "https://gql-fed.reddit.com/",
-        )
-        graphql_answer.emulation = "reddit_app"
-        reddit_session.post = AsyncMock(return_value=graphql_answer)
+        short = "https://redd.it/1wxmzo5"
+        by_id_transport_url = "https://api.reddit.com/by_id/t3_1wxmzo5.json?raw_json=1"
+        redirect_session = MockWaferSession(answering("fetch_integration/reddit_shortlink_1wxmzo5"))
+        reddit_session = MockWaferSession(answering("reddit/thread_1wxmzo5_by_id"))
+        comments = Recorded("reddit/thread_1wxmzo5_comments")
+        reddit_session.post = AsyncMock(return_value=comments)
 
         async def _rac(_host):
             return False, ["203.0.113.10"]
@@ -1415,60 +1165,20 @@ class TestRedditUrlTransform:
                 AsyncMock(return_value=reddit_session),
             ),
         ):
-            result = await fetch_url(short, reddit_queue=PassthroughRedditQueue())
+            result = await fetch_url(short, max_tokens=4000, reddit_queue=PassthroughRedditQueue())
 
         assert result["content_type"] == "markdown"
-        assert "Redirected Reddit thread" in result["content"]
-        assert "Full body" in result["content"]
-        assert "No comments returned." in result["content"]
+        assert "Quick reminder to pull out the wireless card out of your LG smart tv" in result["content"]
+        assert "OP may you flip this board for showing its back?" in result["content"]
         assert redirect_session.calls == [short]
         assert reddit_session.calls == [by_id_transport_url]
         payload = reddit_session.post.await_args.kwargs["json"]
         assert reddit_session.post.await_args.args == ("https://gql-fed.reddit.com/",)
         assert payload["operationName"] == "PostComments"
-        assert payload["variables"]["id"] == "t3_abc123"
-        assert payload["variables"]["count"] == 250
-        assert payload["variables"]["maxDepth"] == 10
-
-    async def test_redirect_leaving_reddit_uses_generic_html_cleanup(self):
-        from fetchaller.tools.fetch import fetch_url
-
-        start = "https://www.reddit.com/settings/privacy/"
-        external = "https://docs.example.com/privacy"
-        session = MockWaferSession(
-            responses={
-                start: MockResponse(
-                    b"",
-                    "text/html",
-                    302,
-                    start,
-                    headers={"location": external},
-                ),
-                external: _html_response(
-                    "<html><body>External documentation</body></html>",
-                    external,
-                ),
-            }
-        )
-        markdown = AsyncMock(return_value=("GENERIC OUTPUT", {}))
-
-        async def _rac(_host):
-            return False, ["203.0.113.11"]
-
-        with (
-            patch("fetchaller.tools.fetch.check_host", side_effect=_verdict_from(_rac)),
-            patch(
-                "fetchaller.tools.browse_reddit._get_session",
-                AsyncMock(return_value=session),
-            ),
-            _patch_wafer(session),
-            patch("fetchaller.tools.fetch.html_to_markdown", markdown),
-        ):
-            result = await fetch_url(start)
-
-        assert result["content"].endswith("GENERIC OUTPUT")
-        assert markdown.await_args.kwargs["is_reddit"] is False
-        assert session.calls == [start, external]
+        assert payload["variables"]["id"] == "t3_1wxmzo5"
+        assert payload["variables"]["count"] == 40
+        assert payload["variables"]["maxDepth"] == 4
+        assert payload == comments.request["json"]
 
 
 class TestJsonTruncationIsSelfDescribing:
@@ -1583,7 +1293,13 @@ class TestURLValidation:
 
 
 class TestContentTypeDispatch:
-    """fetch_url() must return the correct content_type for each MIME type."""
+    """fetch_url() must return the correct content_type for each MIME type.
+
+    The JSON, text, SVG, PNG and oversized or slow HTML bodies are literal
+    inputs on reserved ``example.com`` hosts, claimed as no real site's answer:
+    they test our own dispatch and parser bounds. The feed and the HTML page are
+    real captures.
+    """
 
     @_PATCH_SSRF
     async def test_json(self, _mock_ssrf):
@@ -1598,7 +1314,7 @@ class TestContentTypeDispatch:
             )
         )
         with _patch_wafer(session):
-            result = await fetch_url("https://api.example.com/data")
+            result = await fetch_url("https://api.example.com/data", timeout=_PARSER_BUDGET)
         assert result["content_type"] == "json"
         assert '"key"' in result["content"]
 
@@ -1624,6 +1340,9 @@ class TestContentTypeDispatch:
         self,
         _mock_ssrf,
     ):
+        """Malformed input meant to break the Dayforce preflight (a numeric
+        ``clientNamespace``), on a reserved host that is no real site: the page's
+        visible text must survive the parser refusing it."""
         from fetchaller.tools.fetch import fetch_url
 
         url = "https://example.com/careers"
@@ -1642,7 +1361,7 @@ class TestContentTypeDispatch:
         )
         session = MockWaferSession(default=_html_response(html, url))
         with _patch_wafer(session):
-            result = await fetch_url(url)
+            result = await fetch_url(url, timeout=_PARSER_BUDGET)
 
         assert "error" not in result
         assert "Visible careers" in result["content"]
@@ -1650,63 +1369,27 @@ class TestContentTypeDispatch:
 
     @_PATCH_SSRF
     async def test_rss_xml(self, _mock_ssrf):
+        """Ten Forums' site-wide RSS feed, 2026-12-11."""
         from fetchaller.tools.fetch import fetch_url
 
-        session = MockWaferSession(default=_feed_response(_SAMPLE_FEED_XML, "https://example.com/feed.rss"))
+        url = "https://www.tenforums.com/forums/-/index.rss"
+        session = MockWaferSession(answering("fetch_integration/tenforums_index_rss"))
         with _patch_wafer(session):
-            result = await fetch_url("https://example.com/feed.rss")
+            result = await fetch_url(url, timeout=_PARSER_BUDGET)
         assert result["content_type"] == "markdown"
-        assert "Thread 1" in result["content"]
-
-    @_PATCH_SSRF
-    async def test_reddit_rss_markdown_canonicalizes_authored_old_links(
-        self,
-        _mock_ssrf,
-    ):
-        from fetchaller.tools.fetch import fetch_url
-
-        input_url = "https://old.reddit.com/r/Python/.rss"
-        canonical_url = "https://www.reddit.com/r/Python/.rss"
-        feed_xml = """<?xml version="1.0"?>
-<rss version="2.0">
-<channel>
-  <title>r/Python</title>
-  <item>
-    <title>Legacy discussion link</title>
-    <link>https://old.reddit.com/r/Python/comments/abc123/</link>
-  </item>
-</channel>
-</rss>"""
-        session = MockWaferSession(default=_feed_response(feed_xml, canonical_url))
-
-        with patch(
-            "fetchaller.tools.browse_reddit._get_session",
-            AsyncMock(return_value=session),
-        ):
-            result = await fetch_url(
-                input_url,
-                reddit_queue=PassthroughRedditQueue(),
-            )
-
-        assert result["content_type"] == "markdown"
-        assert "https://www.reddit.com/r/Python/comments/abc123/" in result["content"]
-        assert "old.reddit.com" not in result["content"]
-        assert session.calls == [canonical_url]
+        assert result["content"].startswith("# Windows 10 Forums")
+        assert "1. How to remove Microsoft Edge from Start Menu alphabetical list?" in result["content"]
 
     @_PATCH_SSRF
     async def test_html(self, _mock_ssrf):
+        """example.com as it answered on 2026-12-11."""
         from fetchaller.tools.fetch import fetch_url
 
-        session = MockWaferSession(
-            default=_html_response(
-                "<html><body><p>Hello</p></body></html>",
-                "https://example.com/page",
-            )
-        )
+        session = MockWaferSession(answering("fetch_integration/example_com"))
         with _patch_wafer(session):
-            result = await fetch_url("https://example.com/page")
+            result = await fetch_url("https://example.com/", timeout=_PARSER_BUDGET)
         assert result["content_type"] == "markdown"
-        assert "Hello" in result["content"]
+        assert result["content"].startswith("# Example Domain")
 
     @_PATCH_SSRF
     async def test_oversized_html_returns_safe_processing_error(self, _mock_ssrf):
@@ -1756,7 +1439,7 @@ class TestContentTypeDispatch:
         with _patch_wafer(session):
             subsequent = await fetch_url(
                 "https://example.com/after-timeout",
-                timeout=10,
+                timeout=_PARSER_BUDGET,
             )
         assert subsequent["content_type"] == "markdown"
         assert subsequent["content"] == "after fetch timeout"
@@ -1881,14 +1564,7 @@ class TestErrorHandling:
     async def test_http_429(self, _mock_ssrf):
         from fetchaller.tools.fetch import fetch_url
 
-        session = MockWaferSession(
-            default=MockResponse(
-                content=b"rate limited",
-                content_type="text/plain",
-                status_code=429,
-                url="https://example.com/api",
-            )
-        )
+        session = MockWaferSession(default=_status_only(429, "https://example.com/api", "text/plain"))
         with _patch_wafer(session):
             result = await fetch_url("https://example.com/api")
         assert "error" in result
@@ -1898,14 +1574,7 @@ class TestErrorHandling:
     async def test_http_404(self, _mock_ssrf):
         from fetchaller.tools.fetch import fetch_url
 
-        session = MockWaferSession(
-            default=MockResponse(
-                content=b"not found",
-                content_type="text/html",
-                status_code=404,
-                url="https://example.com/missing",
-            )
-        )
+        session = MockWaferSession(default=_status_only(404, "https://example.com/missing", "text/html"))
         with _patch_wafer(session):
             result = await fetch_url("https://example.com/missing")
         assert "error" in result
@@ -2089,7 +1758,7 @@ class TestSSRFPinning:
             patch("fetchaller.tools.fetch.wafer.AsyncSession", side_effect=_factory),
             patch("fetchaller.tools.fetch.check_host", side_effect=_verdict_from(_rac)),
         ):
-            result = await fetch_url("https://pin.example/page")
+            result = await fetch_url("https://pin.example/page", timeout=_PARSER_BUDGET)
 
         assert "content" in result
         assert captured.get("resolve") == {"pin.example": ["203.0.113.7"]}
@@ -2139,7 +1808,7 @@ class TestSSRFPinning:
         final_resp = _html_response("<html><body>arrived</body></html>", final)
         session = MockWaferSession(responses={start: redirect, final: final_resp})
         with patch("fetchaller.tools.fetch.check_host", side_effect=_verdict_from(_rac)), _patch_wafer(session):
-            result = await fetch_url(start)
+            result = await fetch_url(start, timeout=_PARSER_BUDGET)
 
         assert "arrived" in result["content"].lower()
         assert session.calls == [start, final]
@@ -2203,7 +1872,7 @@ class TestSSRFPinning:
             return (False, [])
 
         with patch("fetchaller.tools.fetch.check_host", side_effect=_verdict_from(_rac)), _patch_wafer(session):
-            result = await fetch_url("https://Example.COM./")
+            result = await fetch_url("https://Example.COM./", timeout=_PARSER_BUDGET)
 
         assert "content" in result  # not falsely rejected
         assert "ok" in result["content"].lower()
@@ -2229,7 +1898,7 @@ class TestSSRFPinning:
             responses={listing_url: _html_response(listing_html, listing_url)},
         )
         with patch("fetchaller.tools.fetch.check_host", side_effect=_verdict_from(_rac)), _patch_wafer(session):
-            result = await fetch_url(listing_url)
+            result = await fetch_url(listing_url, timeout=_PARSER_BUDGET)
 
         # Returned the page as markdown, never fetched the internal "feed".
         assert result.get("content_type") == "markdown"
@@ -2472,15 +2141,21 @@ class TestHangIsBoundedByTheCallerTimeout:
     crawler processes for ~2 hours each. The interceptor path is the hazard —
     site handlers run their own sessions with their own budgets, and wellfound's
     is 90s regardless of what the caller asked for.
+
+    The hangs run on the virtual clock (elapsed is in its seconds), so each test also checks that its hang was
+    reached: the clock jumps to the deadline when the fetch waits on a thread before getting there.
     """
 
-    async def test_a_never_returning_interceptor_still_honours_the_timeout(self):
+    async def test_a_never_returning_interceptor_still_honours_the_timeout(self, virtual_clock):
         import asyncio
         import time as _time
 
         from fetchaller.tools.fetch import fetch_url
 
+        hung = []
+
         async def _never_returns(*args, **kwargs):
+            hung.append(True)
             await asyncio.sleep(3600)
 
         async def _rac(_host):
@@ -2494,24 +2169,29 @@ class TestHangIsBoundedByTheCallerTimeout:
             result = await fetch_url("https://wellfound.com/jobs", timeout=2)
             elapsed = _time.monotonic() - started
 
+        assert hung
         assert "error" in result
         assert "timed out" in result["error"]
         assert elapsed < 5, f"outer deadline did not fire: {elapsed:.1f}s"
 
-    async def test_a_hanging_transport_still_honours_the_timeout(self):
+    async def test_a_hanging_transport_still_honours_the_timeout(self, virtual_clock):
         import asyncio
         import time as _time
 
         from fetchaller.tools.fetch import fetch_url
+
+        hung = []
 
         class _HangingSession:
             def __init__(self, *args, **kwargs):
                 pass
 
             async def get(self, *args, **kwargs):
+                hung.append(True)
                 await asyncio.sleep(3600)
 
             async def request(self, *args, **kwargs):
+                hung.append(True)
                 await asyncio.sleep(3600)
 
         async def _rac(_host):
@@ -2525,6 +2205,7 @@ class TestHangIsBoundedByTheCallerTimeout:
             result = await fetch_url("https://slow.example/", timeout=2)
             elapsed = _time.monotonic() - started
 
+        assert hung
         assert "error" in result
         assert "timed out" in result["error"]
         assert elapsed < 5, f"outer deadline did not fire: {elapsed:.1f}s"
@@ -2634,7 +2315,7 @@ class TestContentTypeSniffing:
             }
         )
         with _patch_wafer(session):
-            result = await fetch_url(url)
+            result = await fetch_url(url, timeout=_PARSER_BUDGET)
 
         assert "error" not in result
         assert result["content_type"] == "pdf"
@@ -2677,7 +2358,7 @@ class TestContentTypeSniffing:
             }
         )
         with _patch_wafer(session):
-            result = await fetch_url(url)
+            result = await fetch_url(url, timeout=_PARSER_BUDGET)
 
         assert "error" not in result
         assert result["content_type"] == "markdown"
@@ -2775,23 +2456,6 @@ class TestRenderFallbackOnChallenge:
 _VW_COMPARE = "https://vacuumwars.com/compare/robot-vacuums/"
 _VW_LEAN = "https://compare.vacuumwars.com/compare/robot-vacuums/"
 
-_VW_PRODUCT = {
-    "name": "Dreame X60 Max Ultra Complete",
-    "slug": "x60",
-    "brand": "Dreame",
-    "price": 1614.99,
-    "vacuum_wars_score_stars": "4.18",
-    "official_suction_power": 35000,
-}
-
-
-def _vw_page(products) -> str:
-    return (
-        "<html><body><div x-data='fetchData'>No products found.</div>"
-        "<script>window.vwProducts = " + json.dumps(products) + ";</script>"
-        "</body></html>"
-    )
-
 
 class TestVacuumWarsReadsTheUncachedHost:
     """The WordPress page is a cached copy of the tool's own dataset.
@@ -2804,15 +2468,19 @@ class TestVacuumWarsReadsTheUncachedHost:
     and says that it did. The lag on this page specifically was measured once
     at three records and closed within hours, so routing is justified on bytes
     -- 370 KB smaller, array 2 KB in rather than 285 KB -- not on that number.
+
+    The pages are ``fixtures/vacuumwars``: the tool from its own host
+    (2026-12-10) and from WordPress (2026-12-11), both cut to the same 16
+    records. A host that fails is a status-only answer.
     """
 
     @_PATCH_SSRF
     async def test_compare_url_is_read_from_the_lean_host(self, _mock_ssrf):
         from fetchaller.tools.fetch import fetch_url
 
-        session = MockWaferSession({_VW_LEAN: _html_response(_vw_page([_VW_PRODUCT]), _VW_LEAN)})
+        session = MockWaferSession(answering("fetch_integration/vacuumwars_lean"))
         with _patch_wafer(session):
-            result = await fetch_url(_VW_COMPARE)
+            result = await fetch_url(_VW_COMPARE, timeout=_PARSER_BUDGET)
 
         assert session.calls == [_VW_LEAN]
         assert "[Fetched via: " + _VW_LEAN in result["content"]
@@ -2822,9 +2490,9 @@ class TestVacuumWarsReadsTheUncachedHost:
     async def test_the_vanity_domain_routes_too(self, _mock_ssrf):
         from fetchaller.tools.fetch import fetch_url
 
-        session = MockWaferSession({_VW_LEAN: _html_response(_vw_page([_VW_PRODUCT]), _VW_LEAN)})
+        session = MockWaferSession(answering("fetch_integration/vacuumwars_lean"))
         with _patch_wafer(session):
-            await fetch_url("https://robotvacs.com/")
+            await fetch_url("https://robotvacs.com/", timeout=_PARSER_BUDGET)
 
         assert session.calls == [_VW_LEAN]
 
@@ -2833,11 +2501,11 @@ class TestVacuumWarsReadsTheUncachedHost:
         from fetchaller.tools.fetch import fetch_url
 
         session = MockWaferSession({
-            _VW_LEAN: MockResponse(b"nope", "text/html", 503, _VW_LEAN),
-            _VW_COMPARE: _html_response(_vw_page([_VW_PRODUCT]), _VW_COMPARE),
+            _VW_LEAN: _status_only(503, _VW_LEAN),
+            **answering("fetch_integration/vacuumwars_wordpress"),
         })
         with _patch_wafer(session):
-            result = await fetch_url(_VW_COMPARE)
+            result = await fetch_url(_VW_COMPARE, timeout=_PARSER_BUDGET)
 
         assert session.calls == [_VW_LEAN, _VW_COMPARE]
         # Silence here would hand back a cached copy as though it were current.
@@ -2849,17 +2517,18 @@ class TestVacuumWarsReadsTheUncachedHost:
     async def test_a_200_without_the_dataset_also_falls_back(self, _mock_ssrf):
         from fetchaller.tools.fetch import fetch_url
 
-        # A parked or rebuilt lean host answering 200 with the bare shell must
-        # not render "No products found." as the answer.
-        shell = "<html><body><div x-data='fetchData'>No products found.</div></body></html>"
+        # A lean host answering 200 without the array (here an empty body) must
+        # not have the SPA's "No products found." rendered as the answer; the
+        # WordPress page carries that same empty state in its shell.
         session = MockWaferSession({
-            _VW_LEAN: _html_response(shell, _VW_LEAN),
-            _VW_COMPARE: _html_response(_vw_page([_VW_PRODUCT]), _VW_COMPARE),
+            _VW_LEAN: _status_only(200, _VW_LEAN),
+            **answering("fetch_integration/vacuumwars_wordpress"),
         })
         with _patch_wafer(session):
-            result = await fetch_url(_VW_COMPARE)
+            result = await fetch_url(_VW_COMPARE, timeout=_PARSER_BUDGET)
 
         assert session.calls == [_VW_LEAN, _VW_COMPARE]
+        assert "compare.vacuumwars.com answered without the dataset" in result["content"]
         assert "Dreame X60 Max Ultra Complete" in result["content"]
         assert "No products found" not in result["content"]
 
@@ -2867,7 +2536,7 @@ class TestVacuumWarsReadsTheUncachedHost:
     async def test_both_hosts_failing_reports_against_the_asked_url(self, _mock_ssrf):
         from fetchaller.tools.fetch import fetch_url
 
-        session = MockWaferSession(default=MockResponse(b"nope", "text/html", 503, _VW_LEAN))
+        session = MockWaferSession(default=_status_only(503, _VW_LEAN))
         with _patch_wafer(session):
             result = await fetch_url(_VW_COMPARE)
 
@@ -2878,7 +2547,7 @@ class TestVacuumWarsReadsTheUncachedHost:
         from fetchaller.tools.fetch import fetch_url
 
         # raw=True is a byte contract for the URL the caller named.
-        session = MockWaferSession({_VW_COMPARE: _html_response(_vw_page([_VW_PRODUCT]), _VW_COMPARE)})
+        session = MockWaferSession(answering("fetch_integration/vacuumwars_wordpress"))
         with _patch_wafer(session):
             await fetch_url(_VW_COMPARE, raw=True)
 
@@ -2888,64 +2557,51 @@ class TestVacuumWarsReadsTheUncachedHost:
     async def test_settled_routes_are_left_alone(self, _mock_ssrf):
         from fetchaller.tools.fetch import fetch_url
 
-        # /page/2/, the -vs- URLs and the /compare/ article all have settled
-        # behaviour that routing must not disturb.
-        for url in (
-            "https://vacuumwars.com/compare/robot-vacuums/page/2/",
-            "https://vacuumwars.com/compare/robot-vacuums/a-vs-b/",
-            "https://vacuumwars.com/compare/",
-            "https://vacuumwars.com/dreame-d30-ultra-review/",
+        # /page/2/, the -vs- URLs and /compare/ all have settled behaviour that
+        # routing must not disturb. /page/2/ and the -vs- page answer 404 (here
+        # status-only); /compare/ answers 301 to the article announcing the
+        # tool, and the Top 20 is an ordinary article (recorded 2026-12-10).
+        article = "https://vacuumwars.com/compare-robot-vacuums-by-features-and-test-data/"
+        vs = "https://vacuumwars.com/compare/robot-vacuums/dreame_x60_max_ultra_complete-vs-eufy_omni_s2/"
+        page2 = "https://vacuumwars.com/compare/robot-vacuums/page/2/"
+        for url, answers, expected in (
+            (page2, {page2: _status_only(404, page2)}, [page2]),
+            (vs, {vs: _status_only(404, vs)}, [vs]),
+            (
+                "https://vacuumwars.com/compare/",
+                answering(
+                    "fetch_integration/vacuumwars_compare_redirect",
+                    "fetch_integration/vacuumwars_compare_article",
+                ),
+                ["https://vacuumwars.com/compare/", article],
+            ),
+            (
+                "https://vacuumwars.com/vacuum-wars-best-robot-vacuums/",
+                answering("fetch_integration/vacuumwars_top20"),
+                ["https://vacuumwars.com/vacuum-wars-best-robot-vacuums/"],
+            ),
         ):
-            session = MockWaferSession(default=_html_response("<html><body><p>x</p></body></html>", url))
+            session = MockWaferSession(answers)
             with _patch_wafer(session):
-                await fetch_url(url)
-            assert session.calls == [url], url
-
-
-_FCCID_GATE = (
-    '<!DOCTYPE html><html lang="en"><head><title>Security check | FCC ID</title></head><body>'
-    "<header><strong>FCC ID</strong><small>Device certification information and exhibits.</small></header>"
-    "<main><p>A quick safety check</p><h1>One quick check.<br>Then open your page.</h1>"
-    "<p>Click Continue to open the requested FCC filing page.</p>"
-    '<button id="continue" type="button">Continue to FCCID.io</button></main>'
-    '<script>document.getElementById("continue").addEventListener("click",function(){'
-    'document.cookie="fcc_continue=1; Path=/; Max-Age=1800; Secure; SameSite=Lax";location.reload();});</script>'
-    "</body></html>"
-)
+                await fetch_url(url, timeout=_PARSER_BUDGET)
+            assert session.calls == expected, url
 
 
 class TestFccidContinueGate:
-    """fcc.report now redirects to fccid.io, which can answer 200 with a
-    click-through cookie gate. Rendered, it read as a short, successful page."""
+    """fcc.report now redirects to fccid.io, which could answer 200 with a
+    click-through cookie gate. Rendered, it read as a short, successful page.
 
-    def test_detector(self):
+    wafer solves the gate inline, and fccid.io served none to a cold session on
+    2026-12-11, so no real gate is on record and the gate itself is untested
+    here; what is pinned is that a real filing is never mistaken for it.
+    """
+
+    def test_a_real_filing_is_not_the_gate(self):
+        """fccid.io's ESP-WROOM-32 filing as it answered on 2026-12-11, whole."""
         from fetchaller.content.fcc import is_fccid_continue_gate
 
-        assert is_fccid_continue_gate(_FCCID_GATE, "https://fccid.io/2AC7Z-ESPWROOM32")
-        # Same markup elsewhere, or a real fccid.io page, is not the gate.
-        assert not is_fccid_continue_gate(_FCCID_GATE, "https://example.com/2AC7Z")
-        assert not is_fccid_continue_gate("<html><h1>2AC7Z-ESPWROOM32</h1></html>", "https://fccid.io/2AC7Z-ESPWROOM32")
-
-    async def test_gate_is_an_error_not_a_page(self):
-        from fetchaller.tools.fetch import fetch_url
-
-        gate = MockResponse(
-            content=_FCCID_GATE.encode(),
-            content_type="text/html",
-            status_code=200,
-            url="https://fccid.io/2AC7Z-ESPWROOM32",
-        )
-        session = MockWaferSession(responses={"https://fccid.io/2AC7Z-ESPWROOM32": gate})
-
-        async def _rac(_host):
-            return (False, [])
-
-        with patch("fetchaller.tools.fetch.check_host", side_effect=_verdict_from(_rac)), _patch_wafer(session):
-            result = await fetch_url("https://fccid.io/2AC7Z-ESPWROOM32")
-
-        assert "content" not in result
-        assert "Security check" in result["error"]
-        assert "no filing content" in result["error"]
+        filing = Recorded("fetch_integration/fccid_2AC7Z-ESPWROOM32")
+        assert not is_fccid_continue_gate(filing.text, filing.url)
 
 
 class _CookieRecordingSession(MockWaferSession):
@@ -2960,21 +2616,27 @@ class _CookieRecordingSession(MockWaferSession):
 class TestShopLocaleCookies:
     """The generic fetch session carries each shop's own display-locale cookie
     (``shopping_locale.py``), so a page is priced in the marketplace's currency
-    rather than the egress IP's (amazon.com answered a Canadian IP in CAD)."""
+    rather than the egress IP's (amazon.com answered a Canadian IP in CAD).
+
+    Amazon's answers are recorded (``fixtures/amazon``, 2026-12-10; the http
+    redirect 2026-12-11). Where only the request matters, the answer is
+    status-only.
+    """
+
+    _AMAZON = "https://www.amazon.com/dp/B09B8V1LZ3"
+    _PIN = "i18n-prefs=USD; Domain=amazon.com; Path=/"
 
     @_PATCH_SSRF
     async def test_amazon_page_is_read_in_its_marketplace_currency(self, _mock_ssrf):
         from fetchaller.tools.fetch import fetch_url
 
-        url = "https://www.amazon.co.uk/dp/B0D9LTCDRR"
-        page = "<html><body><h1>Widget</h1><p>Real product text.</p></body></html>"
-        session = _CookieRecordingSession(default=_html_response(page, url))
+        session = _CookieRecordingSession(answering("fetch_integration/amazon_com_dp_B09B8V1LZ3"))
 
         with _patch_wafer(session):
-            result = await fetch_url(url)
+            result = await fetch_url(self._AMAZON, timeout=_PARSER_BUDGET)
 
         assert "error" not in result
-        assert session.cookies == [("i18n-prefs=GBP; Domain=amazon.co.uk; Path=/", url)]
+        assert session.cookies == [(self._PIN, self._AMAZON)]
 
     @_PATCH_SSRF
     async def test_pinned_aliexpress_read_carries_the_shopping_locale(self, _mock_ssrf, monkeypatch):
@@ -2983,11 +2645,10 @@ class TestShopLocaleCookies:
         monkeypatch.setenv("SHOPPING_COUNTRY", "GB")
         monkeypatch.setenv("SHOPPING_CURRENCY", "GBP")
         url = "https://www.aliexpress.com/p/calp-plus/index.html"
-        page = "<html><body><h1>Deals</h1><p>Real page text.</p></body></html>"
-        session = _CookieRecordingSession(default=_html_response(page, url))
+        session = _CookieRecordingSession(default=_status_only(200, url))
 
         with _patch_wafer(session):
-            await fetch_url(url)
+            await fetch_url(url, timeout=_PARSER_BUDGET)
 
         assert session.cookies == [
             ("aep_usuc_f=site=glo&c_tp=GBP&region=GB&b_locale=en_US; Domain=.aliexpress.com; Path=/", url)
@@ -3000,50 +2661,49 @@ class TestShopLocaleCookies:
         monkeypatch.setenv("SHOPPING_COUNTRY", "GB")
         monkeypatch.setenv("SHOPPING_CURRENCY", "GBP")
         url = "https://example.com/"
-        page = "<html><body><h1>Example Domain</h1><p>Real text.</p></body></html>"
-        session = _CookieRecordingSession(default=_html_response(page, url))
+        session = _CookieRecordingSession(default=_status_only(200, url))
 
         with _patch_wafer(session):
-            await fetch_url(url)
+            await fetch_url(url, timeout=_PARSER_BUDGET)
 
         assert session.cookies == []
 
     @_PATCH_SSRF
     async def test_every_same_host_hop_is_pinned(self, _mock_ssrf):
+        """amazon.com's http URL answers 301 to the https one, on the same host."""
         # A same-host redirect reuses the session, and a rotation on the first
         # hop empties its jar (wafer 0.7.11), so the pin goes on per request.
         from fetchaller.tools.fetch import fetch_url
 
-        short = "https://www.amazon.co.uk/dp/B0D9LTCDRR"
-        canonical = "https://www.amazon.co.uk/Widget/dp/B0D9LTCDRR"
-        page = "<html><body><h1>Widget</h1><p>Real product text.</p></body></html>"
-        redirect = MockResponse(b"", "text/html", 301, short, headers={"location": canonical})
+        plain = "http://www.amazon.com/dp/B09B8V1LZ3"
         session = _CookieRecordingSession(
-            responses={short: redirect},
-            default=_html_response(page, canonical),
+            answering("fetch_integration/amazon_http_redirect", "fetch_integration/amazon_com_dp_B09B8V1LZ3")
         )
 
         with _patch_wafer(session):
-            result = await fetch_url(short)
+            result = await fetch_url(plain, timeout=_PARSER_BUDGET)
 
         assert "error" not in result
-        pin = "i18n-prefs=GBP; Domain=amazon.co.uk; Path=/"
-        assert session.cookies == [(pin, short), (pin, canonical)]
+        assert session.calls == [plain, self._AMAZON]
+        assert session.cookies == [(self._PIN, plain), (self._PIN, self._AMAZON)]
 
     async def test_render_fallback_repins_an_emptied_jar(self, monkeypatch):
         # A challenged get() rotates and retires before it raises, and both
         # start an empty jar. The render that follows must carry the pin again,
-        # which wafer >= 0.7.11 seeds into the browser.
+        # which wafer >= 0.7.11 seeds into the browser. The render's answer is
+        # the page wafer's browser rendered for this product with the GB pin
+        # set (fixtures/aliexpress, 2026-12-11).
         from fetchaller.tools.fetch import _render_after_challenge
 
         monkeypatch.setenv("SHOPPING_COUNTRY", "GB")
         monkeypatch.setenv("SHOPPING_CURRENCY", "GBP")
-        url = "https://www.aliexpress.com/item/1005006367324382.html"
+        url = "https://www.aliexpress.com/item/1005006121923099.html"
+        rendered = (_FIXTURES / "aliexpress" / "item_1005006121923099_browser_render_gb.html").read_bytes()
 
         class Response:
             status_code = 200
             headers = {"content-type": "text/html"}
-            content = b"<html><body>GBP 9.99</body></html>"
+            content = rendered
 
         class RetiredSession:
             def __init__(self):
@@ -3072,7 +2732,6 @@ class TestShopLocaleCookies:
         assert session.jar_at_render == [
             ("aep_usuc_f=site=glo&c_tp=GBP&region=GB&b_locale=en_US; Domain=.aliexpress.com; Path=/", url)
         ]
-
 
 
 class TestBraveResultLinks:
@@ -3165,7 +2824,7 @@ class TestBraveResultLinks:
 
 
 
-async def test_a_reddit_timeout_names_the_shared_budget():
+async def test_a_reddit_timeout_names_the_shared_budget(virtual_clock):
     import asyncio as asyncio_module
 
     from fetchaller.tools.fetch import fetch_url

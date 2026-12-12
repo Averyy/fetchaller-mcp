@@ -13,9 +13,10 @@ to. They change what a page is priced in, never whether it is served.
   amazon.com answered a Canadian IP CAD115.32 without it and $82.49 with it
   (2026-11-02). The converted figure is Amazon's currency-converter estimate,
   not the listing's price.
-- AliExpress (``aep_usuc_f``) and Alibaba (``sc_g_cfg_f``): pinned only when
-  ``SHOPPING_COUNTRY`` (ISO 3166-1 alpha-2) and ``SHOPPING_CURRENCY``
-  (ISO 4217) are both set. Unset, each site keeps choosing for itself.
+- AliExpress (``aep_usuc_f``), Alibaba (``sc_g_cfg_f``) and DigiKey's API
+  (its locale headers): always pinned, to ``SHOPPING_COUNTRY`` (ISO 3166-1
+  alpha-2) and ``SHOPPING_CURRENCY`` (ISO 4217) when both are set, else to
+  US/USD. Never to whatever the server's IP draws.
 """
 
 from __future__ import annotations
@@ -29,25 +30,27 @@ from .content.amazon import MARKETPLACE_CURRENCIES, amazon_marketplace
 
 _warned_invalid = False
 
+DEFAULT_LOCALE = ("US", "USD")
 
-def shopping_locale() -> tuple[str, str] | None:
-    """Return the configured ``(country, currency)``, or None when unset or invalid."""
+
+def shopping_locale() -> tuple[str, str]:
+    """The ``(country, currency)`` shops are read in: the configured pair, else US/USD."""
 
     global _warned_invalid
     country = os.environ.get("SHOPPING_COUNTRY", "").strip().upper()
     currency = os.environ.get("SHOPPING_CURRENCY", "").strip().upper()
     if not country and not currency:
-        return None
+        return DEFAULT_LOCALE
     if re.fullmatch(r"[A-Z]{2}", country) and re.fullmatch(r"[A-Z]{3}", currency):
         return country, currency
     if not _warned_invalid:
         _warned_invalid = True
         print(
             "shopping locale: SHOPPING_COUNTRY must be two letters and "
-            "SHOPPING_CURRENCY three, both set; ignoring them",
+            "SHOPPING_CURRENCY three, both set; using US/USD",
             file=sys.stderr,
         )
-    return None
+    return DEFAULT_LOCALE
 
 
 def amazon_currency(url: str) -> str | None:
@@ -65,10 +68,7 @@ def locale_cookies(url: str) -> list[str]:
         currency = MARKETPLACE_CURRENCIES[marketplace]
         return [f"i18n-prefs={currency}; Domain=amazon.{marketplace}; Path=/"]
 
-    locale = shopping_locale()
-    if locale is None:
-        return []
-    country, currency = locale
+    country, currency = shopping_locale()
     host = (urlparse(url).hostname or "").lower()
     if host == "aliexpress.com" or host.endswith(".aliexpress.com"):
         return [

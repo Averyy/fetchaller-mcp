@@ -1,0 +1,13 @@
+{
+ "results": [
+  {
+   "nbHits": 772,
+   "hitsPerPage": 0,
+   "page": 0,
+   "nbPages": 0,
+   "query": "",
+   "params": "query&hitsPerPage=0&facetFilters=%5B%5B%22collections%3Achips-and-popcorn%22%5D%5D&enableReRanking=false&optionalFilters=%5B%22named_tags.badge_en%3AAdvertised%3Cscore%3D2%3E%22%2C%22named_tags.badge_fr%3AAnnonc%C3%A9%3Cscore%3D1%3E%22%5D",
+   "hits": []
+  }
+ ]
+}

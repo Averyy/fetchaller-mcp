@@ -7,7 +7,7 @@ import re
 from bs4 import BeautifulSoup
 from markdownify import markdownify
 
-from ..jobfilter import counts_line
+from ..jobfilter import bounded, counts_line
 from ..security.xss import is_safe_markdown_link
 
 _MARKDOWN_ESCAPE = str.maketrans({ch: "\\" + ch for ch in "\\`*_[]()#<>|"})
@@ -47,17 +47,20 @@ _BODY_END_RE = re.compile(r'<div data-gc-analytics-pageid|<dl id="wb-dtmd">', re
 
 # Eligibility phrasing that should be surfaced as a restriction. The board
 # writes the open case as "Persons residing in Canada, and Canadian citizens
-# and Permanent residents abroad."
+# and Permanent residents abroad." Citizens named any other way is a
+# citizens-only process ("Canadian Citizens", for a Top Secret clearance).
 _RESTRICTED_RE = re.compile(
     r"employees|public servants|residing within|residing in [A-Z][^,.]*(?:region|radius)"
-    r"|enrolled under|members of|only",
+    r"|enrolled under|members of|only"
+    r"|\bcitizens\b(?!\s+and\s+permanent\s+residents\s+abroad)",
     re.I,
 )
 
 
 def _clean(value, limit: int = _MAX_FIELD_CHARS) -> str:
     text = " ".join(str(value or "").split())
-    return text[:limit].translate(_MARKDOWN_ESCAPE)
+    kept, marker = bounded(text, limit)
+    return kept.translate(_MARKDOWN_ESCAPE) + marker
 
 
 def _html_to_markdown(fragment: str) -> str:
@@ -87,7 +90,8 @@ def job_body_markdown(body_html: str) -> str:
     body_html = _BODY_NOISE_RE.sub("", body_html)
     body_html = _HR_EMPTY_RE.sub("", body_html)
     body_html = _SPACER_RE.sub("<br><br>", body_html)
-    return _html_to_markdown(body_html)[:_MAX_BODY_CHARS]
+    kept, marker = bounded(_html_to_markdown(body_html), _MAX_BODY_CHARS)
+    return kept + marker
 
 
 def render_search_results(

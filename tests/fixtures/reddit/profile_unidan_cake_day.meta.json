@@ -1,0 +1,28 @@
+{
+ "captured": "2026-12-10",
+ "request": {
+  "method": "POST",
+  "url": "https://gql-fed.reddit.com/",
+  "json": {
+   "operationName": "GetMatrixChatUsersByIds",
+   "variables": {
+    "userKindWithIds": [
+     "t2_3n71t"
+    ]
+   },
+   "extensions": {
+    "persistedQuery": {
+     "version": 1,
+     "sha256Hash": "1412e2c935de284ee35ec458baabc6920b530d87309da5eecdaa8b83f87f36c4"
+    }
+   }
+  }
+ },
+ "status": 200,
+ "headers": {
+  "content-type": "application/graphql-response+json"
+ },
+ "url": "https://gql-fed.reddit.com/",
+ "emulation": "reddit_app",
+ "body_file": "profile_unidan_cake_day.json"
+}

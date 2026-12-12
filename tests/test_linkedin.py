@@ -1,8 +1,14 @@
 """Tests for the LinkedIn public guest job search.
 
-Only logged-out endpoints are covered. The fixtures below are trimmed from live
-logged-out responses captured 2026-07-29.
+Only logged-out endpoints are covered. Every LinkedIn answer here is a real
+response recorded on 2026-12-10 (fixtures/linkedin/): the GEO typeahead for
+Toronto, the public search page for software engineers there (60 cards), the
+guest fragment from row 60 (10 more), one posting's detail fragment, and the
+sign-in page LinkedIn served for another posting's.
 """
+
+from pathlib import Path
+from types import SimpleNamespace
 
 import pytest
 
@@ -16,60 +22,58 @@ from fetchaller.linkedin.render import render_job_detail, render_search_results
 from fetchaller.linkedin.search import _build_params, _validate
 from fetchaller.linkedin.url import extract_linkedin_job_id, is_linkedin_host
 
-SEARCH_FRAGMENT = """
-<!DOCTYPE html>
-<li>
-  <div class="base-card relative base-search-card job-search-card"
-       data-entity-urn="urn:li:jobPosting:4445926062">
-    <a class="base-card__full-link"
-       href="https://ca.linkedin.com/jobs/view/software-developer-at-vbk-tech-systems-4445926062?position=1&amp;pageNum=0&amp;refId=abc&amp;trackingId=xyz"></a>
-    <h3 class="base-search-card__title">Software Developer</h3>
-    <h4 class="base-search-card__subtitle">
-      <a href="https://ca.linkedin.com/company/vbktechsystems?trackingId=q">VBK TECH SYSTEMS</a>
-    </h4>
-    <span class="job-search-card__location">Toronto, Ontario, Canada</span>
-    <time class="job-search-card__listdate" datetime="2026-07-27">2 days ago</time>
-  </div>
-</li>
-<li>
-  <div class="base-card base-search-card job-search-card"
-       data-entity-urn="urn:li:jobPosting:4437865637">
-    <a class="base-card__full-link" href="https://www.linkedin.com/jobs/view/4437865637?x=1"></a>
-    <h3 class="base-search-card__title">Software Engineer</h3>
-    <h4 class="base-search-card__subtitle">CircleCI</h4>
-    <span class="job-search-card__location">Toronto, Ontario, Canada</span>
-    <time class="job-search-card__listdate--new" datetime="2026-07-29">5 hours ago</time>
-  </div>
-</li>
-"""
+FIXTURES = Path(__file__).parent / "fixtures" / "linkedin"
 
-EMPTY_FRAGMENT = "<!DOCTYPE html> <!---->"
 
-DETAIL_FRAGMENT = """
-<section class="top-card-layout">
-  <a data-tracking-control-name="public_jobs_topcard-title"
-     href="https://ca.linkedin.com/jobs/view/software-developer-4445926062?refId=z">
-    <h2 class="top-card-layout__title">Software Developer</h2>
-  </a>
-  <a class="topcard__org-name-link" href="https://ca.linkedin.com/company/vbktechsystems?trackingId=q">
-    VBK TECH SYSTEMS
-  </a>
-  <span class="topcard__flavor--bullet">Toronto, Ontario, Canada</span>
-  <span class="posted-time-ago__text">2 days ago</span>
-  <figcaption class="num-applicants__caption">94 applicants</figcaption>
-  <div class="show-more-less-html__markup">Write, modify, integrate and test software code.</div>
-  <ul>
-    <li class="description__job-criteria-item">
-      <h3 class="description__job-criteria-subheader">Seniority level</h3>
-      <span class="description__job-criteria-text">Not Applicable</span>
-    </li>
-    <li class="description__job-criteria-item">
-      <h3 class="description__job-criteria-subheader">Employment type</h3>
-      <span class="description__job-criteria-text">Full-time</span>
-    </li>
-  </ul>
-</section>
-"""
+def _fixture(name: str) -> str:
+    return (FIXTURES / name).read_text()
+
+
+SEARCH_PAGE = _fixture("jobs_search_software_engineer_toronto.html")
+FRAGMENT = _fixture("fragment_software_engineer_toronto_start60.html")
+DETAIL = _fixture("jobposting_4471116597.html")
+SIGN_IN = _fixture("jobposting_4494695092_sign_in.html")
+
+_SITE = "https://www.linkedin.com"
+TYPEAHEAD_URL = f"{_SITE}/jobs-guest/api/typeaheadHits?typeaheadType=GEO&query=Toronto"
+PAGE_URL = f"{_SITE}/jobs/search?keywords=software+engineer&geoId=100025096"
+FRAGMENT_URL = f"{_SITE}/jobs-guest/jobs/api/seeMoreJobPostings/search?start=60&keywords=software+engineer&geoId=100025096"
+RECORDED = {
+    TYPEAHEAD_URL: _fixture("typeahead_geo_toronto.json"),
+    PAGE_URL: SEARCH_PAGE,
+    FRAGMENT_URL: FRAGMENT,
+    f"{_SITE}/jobs-guest/jobs/api/jobPosting/4471116597": DETAIL,
+    f"{_SITE}/jobs-guest/jobs/api/jobPosting/4494695092": SIGN_IN,
+}
+
+CARDS = parse_search_fragment(SEARCH_PAGE)
+
+
+class Replay:
+    """A session answering each request with LinkedIn's recorded answer to it, and nothing else."""
+
+    def __init__(self):
+        self.urls: list[str] = []
+
+    async def get(self, url, **kwargs):
+        self.urls.append(url)
+        if url not in RECORDED:
+            raise AssertionError(f"no recorded answer for {url}")
+        return SimpleNamespace(status_code=200, text=RECORDED[url])
+
+
+@pytest.fixture
+def linkedin(monkeypatch):
+    """The LinkedIn tools on a replayed session; returns the session."""
+    from fetchaller.linkedin import api
+
+    session = Replay()
+
+    async def replayed(browser_solver=None):
+        return session
+
+    monkeypatch.setattr(api, "_get_session", replayed)
+    return session
 
 
 class TestUrlRecognition:
@@ -112,40 +116,34 @@ class TestUrlRecognition:
 
 class TestSearchParsing:
     def test_cards_are_extracted(self):
-        cards = parse_search_fragment(SEARCH_FRAGMENT)
-        assert len(cards) == 2
-        first = cards[0]
-        assert first.job_id == "4445926062"
-        assert first.title == "Software Developer"
-        assert first.company == "VBK TECH SYSTEMS"
+        assert len(CARDS) == 60
+        first = CARDS[0]
+        assert first.job_id == "4494695092"
+        assert first.title == "Software Development Engineer II, AWS Identity - IAM Identity Center"
+        # Escaped: employer text lands in markdown.
+        assert first.company == "Amazon Web Services \\(AWS\\)"
         assert first.location == "Toronto, Ontario, Canada"
-        assert first.posted_date == "2026-07-27"
-        assert first.posted_label == "2 days ago"
+        assert first.posted_date == "2026-12-09"
+        assert first.posted_label == "1 day ago"
 
     def test_new_listdate_variant_is_read(self):
         """`--new` postings use a different time class."""
-        cards = parse_search_fragment(SEARCH_FRAGMENT)
-        assert cards[1].posted_date == "2026-07-29"
-        assert cards[1].posted_label == "5 hours ago"
-
-    def test_company_without_a_page_still_parses(self):
-        assert parse_search_fragment(SEARCH_FRAGMENT)[1].company == "CircleCI"
-        assert parse_search_fragment(SEARCH_FRAGMENT)[1].company_url == ""
+        card = next(c for c in CARDS if c.job_id == "4488649248")
+        assert 'class="job-search-card__listdate--new"' in SEARCH_PAGE
+        assert (card.posted_date, card.posted_label) == ("2026-12-10", "10 hours ago")
 
     def test_url_is_the_stable_canonical_not_the_tracking_one(self):
         """The returned href carries position/refId/trackingId that change every
         request, and a country subdomain that varies by caller."""
-        card = parse_search_fragment(SEARCH_FRAGMENT)[0]
-        assert card.url == "https://www.linkedin.com/jobs/view/4445926062"
-        assert "trackingId" not in card.url
-        assert "refId" not in card.url
+        assert "https://ca.linkedin.com/jobs/view/software-development-engineer-ii-aws-identity" in SEARCH_PAGE
+        assert CARDS[0].url == "https://www.linkedin.com/jobs/view/4494695092"
 
     def test_company_url_tracking_is_stripped(self):
-        card = parse_search_fragment(SEARCH_FRAGMENT)[0]
-        assert card.company_url == "https://ca.linkedin.com/company/vbktechsystems"
+        assert "linkedin.com/company/amazon-web-services?trk=" in SEARCH_PAGE
+        assert CARDS[0].company_url == "https://www.linkedin.com/company/amazon-web-services"
+        assert CARDS[1].company_url == "https://ca.linkedin.com/company/northbridge-financial-corporation"
 
     def test_empty_fragment_yields_nothing(self):
-        assert parse_search_fragment(EMPTY_FRAGMENT) == []
         assert parse_search_fragment("") == []
 
     @pytest.mark.parametrize(
@@ -173,20 +171,23 @@ class TestSearchParsing:
 
 class TestDetailParsing:
     def test_fields_are_extracted(self):
-        detail = parse_job_detail(DETAIL_FRAGMENT, "4445926062")
-        assert detail.title == "Software Developer"
-        assert detail.company == "VBK TECH SYSTEMS"
+        detail = parse_job_detail(DETAIL, "4471116597")
+        assert detail.title == "Software Engineer II"
+        assert detail.company == "Braze"
+        assert detail.company_url == "https://www.linkedin.com/company/braze"
         assert detail.location == "Toronto, Ontario, Canada"
-        assert detail.applicants == "94 applicants"
-        assert "software code" in detail.description
+        assert detail.applicants == "Be among the first 25 applicants"
+        assert detail.description.startswith("At Braze, we have found our people.")
 
     def test_criteria_are_keyed_by_heading_not_position(self):
-        detail = parse_job_detail(DETAIL_FRAGMENT, "4445926062")
-        assert detail.criteria["Seniority level"] == "Not Applicable"
-        assert detail.criteria["Employment type"] == "Full-time"
+        assert parse_job_detail(DETAIL, "4471116597").criteria == {
+            "Seniority level": "Not Applicable",
+            "Employment type": "Full-time",
+            "Industries": "Software Development",
+        }
 
     def test_untitled_fragment_is_rejected(self):
-        assert parse_job_detail("<section>nothing useful</section>") is None
+        assert parse_job_detail(SIGN_IN) is None
         assert parse_job_detail("") is None
 
 
@@ -254,31 +255,66 @@ class TestFilterValidation:
 
 class TestRendering:
     def test_search_results_render(self):
-        cards = parse_search_fragment(SEARCH_FRAGMENT)
-        out = render_search_results(cards, keywords="software engineer", location="Toronto")
+        out = render_search_results(CARDS[:2], keywords="software engineer", location="Toronto")
 
-        assert "Software Developer" in out
-        assert "VBK TECH SYSTEMS" in out
-        assert "https://www.linkedin.com/jobs/view/4445926062" in out
-        assert "2 jobs" in out
+        assert "Software Development Engineer II, AWS Identity - IAM Identity Center" in out
+        assert "Northbridge Financial Corporation" in out
+        assert "https://www.linkedin.com/jobs/view/4494695092" in out
+        assert "_2 jobs_" in out
 
     def test_salary_absence_is_stated_not_faked(self):
-        """No salary element appeared in any sampled guest fragment, so the
-        output says so rather than implying these jobs have none listed."""
-        out = render_search_results(parse_search_fragment(SEARCH_FRAGMENT))
-        assert "not published" in out
+        """No salary element appears in a guest card, so the output says so
+        rather than implying these jobs have none listed."""
+        assert "not published" in render_search_results(CARDS)
 
     def test_detail_renders_criteria_and_apply_caveat(self):
-        out = render_job_detail(parse_job_detail(DETAIL_FRAGMENT, "4445926062"))
-        assert "Employment type:** Full-time" in out
-        assert "94 applicants" in out
+        out = render_job_detail(parse_job_detail(DETAIL, "4471116597"))
+        assert "- **Employment type:** Full-time" in out
+        assert "Be among the first 25 applicants" in out
         assert "requires a LinkedIn account" in out
 
     def test_output_respects_the_token_budget(self):
-        detail = parse_job_detail(DETAIL_FRAGMENT, "4445926062")
+        detail = parse_job_detail(DETAIL, "4471116597")
         detail.description = "x" * 100_000
         out = render_job_detail(detail, max_tokens=500)
         assert len(out) <= 500 * 4
+
+    def test_a_description_over_budget_ends_on_a_word_and_says_how_much_is_missing(self):
+        detail = parse_job_detail(DETAIL, "4471116597")
+        out = render_job_detail(detail, max_tokens=500)
+
+        line = next(x for x in out.splitlines() if x.startswith("At Braze"))
+        kept, _, marker = line.partition(" … (cut: ")
+        assert detail.description.startswith(kept + " ")
+        assert marker == f"{len(detail.description) - len(kept):,} more characters)"
+        assert len(out) <= 500 * 4
+
+    def test_a_cut_counts_the_whole_description_not_a_parse_cap(self):
+        words = "word " * 6_000  # 30,000 characters
+        detail = parse_job_detail(
+            '<h2 class="top-card-layout__title">Role</h2>'
+            f'<div class="show-more-less-html__markup">{words}</div>'
+        )
+        line = next(x for x in render_job_detail(detail, max_tokens=500).splitlines() if x.startswith("word"))
+        kept, _, marker = line.partition(" … (cut: ")
+        assert marker == f"{len(words.strip()) - len(kept):,} more characters)"
+
+    def test_criteria_and_badges_past_their_cap_are_counted(self):
+        items = "".join(
+            '<li class="description__job-criteria-item">'
+            f'<h3 class="description__job-criteria-subheader">Key {i}</h3>'
+            f'<span class="description__job-criteria-text">Value {i}</span></li>'
+            for i in range(14)
+        )
+        detail = parse_job_detail(f'<h2 class="top-card-layout__title">Role</h2><ul>{items}</ul>')
+        assert "- **Key 11:** Value 11\n- +2 more\n" in render_job_detail(detail)
+
+        badges = "".join(f'<span class="job-posting-benefits__text">Badge {i}</span>' for i in range(6))
+        card = parse_search_fragment(
+            '<div class="base-search-card" data-entity-urn="urn:li:jobPosting:123456">'
+            f'<h3 class="base-search-card__title">Role</h3>{badges}</div>'
+        )[0]
+        assert card.badges == ("Badge 0", "Badge 1", "Badge 2", "Badge 3", "+2 more")
 
     def test_empty_result_set_renders_without_crashing(self):
         assert "0 jobs" in render_search_results([])
@@ -309,40 +345,17 @@ class TestPageFirstOptimization:
 
         assert PAGE_CARD_CAPACITY >= MAX_LIMIT
 
-    async def test_first_page_uses_one_request_not_three(self, monkeypatch):
-        from fetchaller.linkedin import api
+    async def test_first_page_uses_one_request_not_three(self, linkedin):
         from fetchaller.linkedin import search as search_mod
-
-        page_calls, fragment_calls = [], []
-
-        async def fake_page(params, *, session, timeout=None):
-            page_calls.append(params)
-            return SEARCH_FRAGMENT * 13  # 26 cards, more than the limit
-
-        async def fake_fragment(params, *, session, timeout=None):
-            fragment_calls.append(params)
-            return SEARCH_FRAGMENT
-
-        async def fake_session(browser_solver=None):
-            return object()
-
-        async def fake_geo(location, *, session, timeout=None):
-            return "100025096"
-
-        monkeypatch.setattr(api, "fetch_search_page", fake_page)
-        monkeypatch.setattr(api, "fetch_search_fragment", fake_fragment)
-        monkeypatch.setattr(api, "_get_session", fake_session)
-        monkeypatch.setattr(api, "resolve_geo_id", fake_geo)
 
         # strict_location=False: no filter will run, so the caller's page size
         # IS the pool and one full page satisfies it.
         result = await search_mod.search_linkedin_jobs(
-            "engineer", "Toronto", limit=2, strict_location=False
+            "software engineer", "Toronto", limit=25, strict_location=False
         )
 
         assert "content" in result
-        assert len(page_calls) == 1
-        assert fragment_calls == [], "fragment endpoint used despite a full page"
+        assert linkedin.urls == [TYPEAHEAD_URL, PAGE_URL], "fragment endpoint used despite a full page"
 
     async def test_filtering_collects_a_fixed_pool_not_just_limit(self, monkeypatch):
         """With a filter active the pool is fixed, and that costs requests.
@@ -356,37 +369,23 @@ class TestPageFirstOptimization:
         from fetchaller.linkedin import api
         from fetchaller.linkedin import search as search_mod
 
-        page_calls, fragment_calls = [], []
-
-        async def fake_page(params, *, session, timeout=None):
-            page_calls.append(params)
-            return SEARCH_FRAGMENT * 13
-
-        async def fake_fragment(params, *, session, timeout=None):
-            fragment_calls.append(params)
-            return SEARCH_FRAGMENT
-
-        async def fake_session(browser_solver=None):
-            return object()
-
-        async def fake_geo(location, *, session, timeout=None):
-            return "100025096"
-
-        monkeypatch.setattr(api, "fetch_search_page", fake_page)
-        monkeypatch.setattr(api, "fetch_search_fragment", fake_fragment)
-        monkeypatch.setattr(api, "_get_session", fake_session)
-        monkeypatch.setattr(api, "resolve_geo_id", fake_geo)
-
+        # The recorded answers hold 70 postings: the page's 60 and one fragment.
+        monkeypatch.setattr(search_mod, "_EXAMINE_CEILING", 70)
         for limit in (2, 20):
-            page_calls.clear()
-            fragment_calls.clear()
-            await search_mod.search_linkedin_jobs(
-                "engineer", "Toronto", limit=limit, strict_location=True
-            )
+            session = Replay()
+
+            async def replayed(browser_solver=None, _session=session):
+                return _session
+
+            monkeypatch.setattr(api, "_get_session", replayed)
+            content = (
+                await search_mod.search_linkedin_jobs(
+                    "software engineer", "Toronto", limit=limit, strict_location=True
+                )
+            )["content"]
             # Same pool regardless of the caller's page size.
-            assert len(page_calls) + len(fragment_calls) > 1, limit
-            examined = 26 + len(fragment_calls) * 2
-            assert examined >= search_mod._EXAMINE_CEILING or fragment_calls, limit
+            assert session.urls == [TYPEAHEAD_URL, PAGE_URL, FRAGMENT_URL], limit
+            assert f"_{limit} jobs shown of 70 matched" in content, limit
 
     def test_fixed_location_window_is_not_presented_as_the_whole_board(self):
         from fetchaller.linkedin.parse import JobCard
@@ -407,32 +406,16 @@ class TestPageFirstOptimization:
         assert "first 100 postings" in out
         assert "All 100 postings" not in out
 
-    async def test_paginated_request_skips_the_page(self, monkeypatch):
+    async def test_paginated_request_skips_the_page(self, linkedin):
         """The page cannot paginate, so start>0 must go straight to fragments."""
-        from fetchaller.linkedin import api
         from fetchaller.linkedin import search as search_mod
 
-        page_calls, fragment_calls = [], []
+        content = (
+            await search_mod.search_linkedin_jobs("software engineer", geo_id="100025096", start=60, limit=2)
+        )["content"]
 
-        async def fake_page(params, *, session, timeout=None):
-            page_calls.append(params)
-            return SEARCH_FRAGMENT
-
-        async def fake_fragment(params, *, session, timeout=None):
-            fragment_calls.append(params)
-            return SEARCH_FRAGMENT
-
-        async def fake_session(browser_solver=None):
-            return object()
-
-        monkeypatch.setattr(api, "fetch_search_page", fake_page)
-        monkeypatch.setattr(api, "fetch_search_fragment", fake_fragment)
-        monkeypatch.setattr(api, "_get_session", fake_session)
-
-        await search_mod.search_linkedin_jobs("engineer", geo_id="1", start=60, limit=2)
-
-        assert page_calls == []
-        assert fragment_calls and fragment_calls[0]["start"] == 60
+        assert linkedin.urls == [FRAGMENT_URL]
+        assert "Senior Software Engineer" in content
 
 
 class TestSortIsNotServerSide:
@@ -514,15 +497,9 @@ class TestUntrustedTextIsInert:
         assert "onerror" not in card.title
 
     def test_ordinary_titles_stay_readable(self):
-        html = '''
-        <li><div class="base-search-card" data-entity-urn="urn:li:jobPosting:123456">
-          <h3 class="base-search-card__title">Senior Engineer, Platform</h3>
-          <h4 class="base-search-card__subtitle">Acme Inc.</h4>
-        </div></li>
-        '''
-        card = parse_search_fragment(html)[0]
-        assert card.title == "Senior Engineer, Platform"
-        assert card.company == "Acme Inc."
+        card = next(c for c in CARDS if c.job_id == "4495720437")
+        assert card.title == "Senior Software Engineer - Full Stack"
+        assert card.company == "Northbridge Financial Corporation"
 
 
 class TestHiringBadges:
@@ -530,29 +507,18 @@ class TestHiringBadges:
     signal a logged-out searcher gets — LinkedIn publishes no applicant count
     or salary on cards."""
 
-    BADGED = '''
-    <li><div class="base-search-card" data-entity-urn="urn:li:jobPosting:123456">
-      <h3 class="base-search-card__title">Warehouse Associate</h3>
-      <h4 class="base-search-card__subtitle">DoorDash</h4>
-      <div class="job-posting-benefits">
-        <span class="job-posting-benefits__text">Be an early applicant</span>
-      </div>
-    </div></li>
-    '''
-
     def test_badge_is_extracted(self):
-        assert parse_search_fragment(self.BADGED)[0].badges == ("Be an early applicant",)
+        assert CARDS[0].badges == ("Actively Hiring",)
+        assert CARDS[2].badges == ("Be an early applicant",)
 
     def test_badge_reaches_the_output(self):
-        from fetchaller.linkedin.render import render_search_results
-
-        assert "Be an early applicant" in render_search_results(parse_search_fragment(self.BADGED))
+        assert "Be an early applicant" in render_search_results(CARDS[2:3])
 
     def test_absent_badges_render_nothing_extra(self):
-        from fetchaller.linkedin.render import render_search_results
-
-        out = render_search_results(parse_search_fragment(SEARCH_FRAGMENT))
-        assert "Be an early applicant" not in out
+        plain = next(c for c in CARDS if c.job_id == "4433442194")
+        assert plain.badges == ()
+        out = render_search_results([plain])
+        assert "Actively Hiring" not in out and "Be an early applicant" not in out
 
 
 class TestSessionPolicy:
@@ -577,19 +543,20 @@ class TestSessionPolicy:
         result = await get_linkedin_job(job_id)
         assert "error" in result and "6-20 digits" in result["error"]
 
-    async def test_page_without_a_posting_is_logged_by_title(self, monkeypatch, capsys):
-        from unittest.mock import AsyncMock
-
-        from fetchaller.linkedin import api
+    async def test_a_posting_is_read(self, linkedin):
         from fetchaller.linkedin.search import get_linkedin_job
 
-        wall = "<html><head><title>Sign Up | LinkedIn</title></head><body>authwall</body></html>"
-        monkeypatch.setattr(api, "_get_session", AsyncMock(return_value=object()))
-        monkeypatch.setattr(api, "fetch_job_detail", AsyncMock(return_value=wall))
+        content = (await get_linkedin_job("4471116597"))["content"]
+        assert content.startswith("# Software Engineer II\n\n**Braze**")
+
+    async def test_page_without_a_posting_is_logged_by_title(self, linkedin, capsys):
+        # LinkedIn answered this posting's guest fragment with its sign-in page.
+        from fetchaller.linkedin.search import get_linkedin_job
+
         result = await get_linkedin_job("4494695092")
         assert result == {"error": "LinkedIn returned no readable detail for job 4494695092."}
         log = capsys.readouterr().err
-        assert "'Sign Up | LinkedIn'" in log and "authwall=True" in log
+        assert "'Log In or Sign Up | LinkedIn'" in log and "authwall=True" in log
 
 
 class TestApplicationFilters:

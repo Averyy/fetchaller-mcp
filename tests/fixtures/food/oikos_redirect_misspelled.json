@@ -1,0 +1,9 @@
+{
+ "request": "GET https://www.oikos.ca/en/original-2-and-more/coconut",
+ "recorded": "2026-12-09",
+ "status": 301,
+ "headers": {
+  "location": "https://www.oikos.ca/en/original-0/coconut-0"
+ },
+ "body": ""
+}

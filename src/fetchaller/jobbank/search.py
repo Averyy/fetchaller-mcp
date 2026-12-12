@@ -17,8 +17,8 @@ from .render import render_search_results
 _EXAMINE_CEILING = 200
 
 # Job Bank's own default. Stated in the output rather than assumed, because
-# "near St. Catharines" legitimately includes Thorold and Hamilton and a caller
-# who thinks they asked for one city would read those as a broken filter.
+# "near" a city legitimately includes the towns around it, and a caller who
+# thinks they asked for one city would read those as a broken filter.
 DEFAULT_RADIUS_KM = 50
 _ALLOWED_RADII = (10, 25, 50, 100, 150, 200, 250, 300, 400, 500)
 
@@ -85,20 +85,20 @@ async def search_jobbank(
             )
 
             # Job Bank drops some keywords silently. "assistant" within 25 km of
-            # St. Catharines returned 424 — the same count, and the same first
-            # five titles, as no keyword at all. The postings shown stay correct
+            # a mid-size Ontario city returned 424 — the same count, and the
+            # same first five titles, as no keyword at all. The postings shown stay correct
             # because the title filter below is the guarantee, but the board's
             # figure would be reported for a query it never ran. One extra
             # request settles it, and only when a title was actually given.
             keyword_ignored_total = 0
             if title and total:
-                plain = await api.unfiltered_total(
+                plain_jobs, plain = await api.unfiltered_page(
                     session=session,
                     city_id=city_id,
                     location_label=city_label,
                     radius_km=radius_km,
                 )
-                if plain and total == plain:
+                if api.keyword_ignored(jobs, total, plain_jobs, plain):
                     keyword_ignored_total = plain
                     total = 0
                     plain_scope = (

@@ -1,0 +1,127 @@
+{
+  "response": {
+    "addressDefaults": {
+      "deliveryAddressId": "1",
+      "billingAddressId": "2"
+    },
+    "addresses": [
+      {
+        "addressId": "1",
+        "addressLine1": "",
+        "addressLine2": "",
+        "city": "Edgewater",
+        "state": "MD",
+        "zip": "21037",
+        "intersection": "",
+        "instructions": "",
+        "unattendedInstructions": "",
+        "name": {
+          "firstName": "",
+          "lastName": "",
+          "middleInitial": ""
+        },
+        "phone": {},
+        "alternatePhone": {},
+        "addressLine3": "",
+        "isValidAddress": false,
+        "locationCentroid": []
+      },
+      {
+        "addressId": "2",
+        "addressLine1": "",
+        "addressLine2": "",
+        "city": "",
+        "state": "",
+        "zip": "",
+        "intersection": "",
+        "instructions": "",
+        "unattendedInstructions": "",
+        "name": {
+          "firstName": "",
+          "lastName": "",
+          "middleInitial": ""
+        },
+        "phone": {},
+        "alternatePhone": {},
+        "isValidAddress": false,
+        "locationCentroid": []
+      }
+    ],
+    "information": {
+      "handle": "tmp+casper",
+      "userId": 2,
+      "userGuid": "casper-guid",
+      "userType": "C",
+      "email": "",
+      "buddyEmail": "",
+      "hasActivePaymentMethod": false,
+      "hasEBT": false,
+      "attributes": {},
+      "shopCode": ""
+    },
+    "opco": {
+      "title": "Giant",
+      "name": "GNTL",
+      "hasLoyaltyProgram": true
+    },
+    "refData": {
+      "availableServiceTypes": [
+        "B",
+        "P",
+        "D"
+      ],
+      "customerDefaultDeliveryServiceLocation": {
+        "serviceLocationId": 50000351,
+        "storeId": 104,
+        "priceZone": 952,
+        "maxPupRadius": 100,
+        "unattendedDeliveryAllowed": false,
+        "loyaltyCardAssignmentAllowed": false,
+        "loyaltyCardNumberLength": 12,
+        "orderStatusEnabled": true,
+        "hoursOffset": 1,
+        "showRegularPrice": true,
+        "podBagAvailable": false,
+        "oneWayAvailable": false,
+        "serviceTypeSelectionForNewOrdersEnabled": true,
+        "topSpecialsEnabled": false,
+        "loadedCouponsEnabled": true,
+        "clickAndCollect": false,
+        "zip": "21037",
+        "city": "Edgewater",
+        "state": "MD",
+        "feeAmounts": {
+          "standardFee": 9.95,
+          "standardQty": 100.0,
+          "level3Fee": 9.95,
+          "level3Qty": 30.0,
+          "pickupFee": 0.0,
+          "pickupQty": 10.0,
+          "minimumDeliveryAmount": 30.0,
+          "minimumPickupAmount": 10.0,
+          "oneWayFee": 0.0
+        },
+        "loyaltyCardProgramTitle": "Giant Card",
+        "numberOfOrdersAhead": 5,
+        "serviceType": "B",
+        "storeNumber": "0308"
+      },
+      "fuelSurcharge": 0.0,
+      "registrationReferenceInfo": {
+        "firstName": "",
+        "lastName": "",
+        "address1": "13 Lee Airpark Drive",
+        "address2": "",
+        "city": "Edgewater",
+        "state": "MD",
+        "loyaltyCard": "",
+        "email": "",
+        "preferredStore": "",
+        "phone": ""
+      }
+    },
+    "retailerCard": {
+      "cardNumber": ""
+    }
+  }
+}

@@ -1,0 +1,1328 @@
+{
+ "categoryId": "27985",
+ "categoryDisplayName": "Food",
+ "layout": {
+  "typeId": "productListingPageLayout",
+  "sections": {
+   "productListingSection": {
+    "components": [
+     {
+      "componentId": "productListingComponent",
+      "data": {
+       "productGrid": {
+        "pagination": {
+         "pageNumber": 209,
+         "pageSize": 48,
+         "hasMore": false,
+         "totalResults": 10000
+        },
+        "productTiles": [
+         {
+          "productId": "21733254_EA",
+          "title": "Flavoured Herbal Tea Lemon & Ginger Value Pack",
+          "link": "/flavoured-herbal-tea-lemon-ginger-value-pack/p/21733254_EA",
+          "brand": "Twinings",
+          "pricing": {
+           "price": "16.99",
+           "wasPrice": null,
+           "displayPrice": "$16.99",
+           "memberOnlyPrice": null,
+           "mopDisplayPrice": null,
+           "ehfTotal": null,
+           "environmentalHandlingFee": null,
+           "taxInfo": ""
+          },
+          "packageSizing": "100 ea, $0.17/1ea",
+          "inventoryIndicator": {
+           "indicatorId": "LOW",
+           "text": "Low Stock"
+          },
+          "deal": null,
+          "productBadge": null,
+          "mopDeal": null,
+          "pcoDeal": null,
+          "isSponsored": false
+         },
+         {
+          "productId": "21606471_EA",
+          "title": "Flavoured Herbal Tea Peppermint Cheer",
+          "link": "/flavoured-herbal-tea-peppermint-cheer/p/21606471_EA",
+          "brand": "Twinings",
+          "pricing": {
+           "price": "5.00",
+           "wasPrice": null,
+           "displayPrice": "$5.00",
+           "memberOnlyPrice": null,
+           "mopDisplayPrice": null,
+           "ehfTotal": null,
+           "environmentalHandlingFee": null,
+           "taxInfo": ""
+          },
+          "packageSizing": "20 ea, $0.25/1ea",
+          "inventoryIndicator": {
+           "indicatorId": "OUT",
+           "text": "Out of Stock"
+          },
+          "deal": null,
+          "productBadge": null,
+          "mopDeal": null,
+          "pcoDeal": null,
+          "isSponsored": false
+         },
+         {
+          "productId": "21733411_EA",
+          "title": "Flavoured Herbal Tea Pure Camomile Value Pack",
+          "link": "/flavoured-herbal-tea-pure-camomile-value-pack/p/21733411_EA",
+          "brand": "Twinings",
+          "pricing": {
+           "price": "16.99",
+           "wasPrice": null,
+           "displayPrice": "$16.99",
+           "memberOnlyPrice": null,
+           "mopDisplayPrice": null,
+           "ehfTotal": null,
+           "environmentalHandlingFee": null,
+           "taxInfo": ""
+          },
+          "packageSizing": "100 ea, $0.17/1ea",
+          "inventoryIndicator": null,
+          "deal": null,
+          "productBadge": null,
+          "mopDeal": null,
+          "pcoDeal": null,
+          "isSponsored": false
+         },
+         {
+          "productId": "21733323_EA",
+          "title": "Flavoured Herbal Tea Pure Peppermint Value Pack",
+          "link": "/flavoured-herbal-tea-pure-peppermint-value-pack/p/21733323_EA",
+          "brand": "Twinings",
+          "pricing": {
+           "price": "16.99",
+           "wasPrice": null,
+           "displayPrice": "$16.99",
+           "memberOnlyPrice": null,
+           "mopDisplayPrice": null,
+           "ehfTotal": null,
+           "environmentalHandlingFee": null,
+           "taxInfo": ""
+          },
+          "packageSizing": "100 ea, $0.17/1ea",
+          "inventoryIndicator": {
+           "indicatorId": "LOW",
+           "text": "Low Stock"
+          },
+          "deal": null,
+          "productBadge": null,
+          "mopDeal": null,
+          "pcoDeal": null,
+          "isSponsored": false
+         },
+         {
+          "productId": "21542456_EA",
+          "title": "Flavoured Herbal Tea Raspberry & Lemon",
+          "link": "/flavoured-herbal-tea-raspberry-lemon/p/21542456_EA",
+          "brand": "Twinings",
+          "pricing": {
+           "price": "5.00",
+           "wasPrice": "$5.99",
+           "displayPrice": "$5.00",
+           "memberOnlyPrice": null,
+           "mopDisplayPrice": null,
+           "ehfTotal": null,
+           "environmentalHandlingFee": null,
+           "taxInfo": ""
+          },
+          "packageSizing": "20 ea, $0.25/1ea",
+          "inventoryIndicator": null,
+          "deal": {
+           "type": "SALE",
+           "text": "SAVE $0.99",
+           "points": 0,
+           "name": "SALE",
+           "expiryDate": "2026-12-16T00:00:00Z",
+           "dealPrice": null
+          },
+          "productBadge": null,
+          "mopDeal": null,
+          "pcoDeal": null,
+          "isSponsored": false
+         },
+         {
+          "productId": "21709421_EA",
+          "title": "Flavoured Herbal Tea Sachets Lemon, Ginger & A Touch Of Manuka Honey Organic",
+          "link": "/flavoured-herbal-tea-sachets-lemon-ginger-a-touch/p/21709421_EA",
+          "brand": "Pukka",
+          "pricing": {
+           "price": "8.99",
+           "wasPrice": null,
+           "displayPrice": "$8.99",
+           "memberOnlyPrice": null,
+           "mopDisplayPrice": null,
+           "ehfTotal": null,
+           "environmentalHandlingFee": null,
+           "taxInfo": ""
+          },
+          "packageSizing": "20 ea, $0.45/1ea",
+          "inventoryIndicator": {
+           "indicatorId": "LOW",
+           "text": "Low Stock"
+          },
+          "deal": null,
+          "productBadge": null,
+          "mopDeal": null,
+          "pcoDeal": null,
+          "isSponsored": false
+         },
+         {
+          "productId": "21709270_EA",
+          "title": "Flavoured Herbal Tea Sachets Turmeric, Ginger & Orange Organic",
+          "link": "/flavoured-herbal-tea-sachets-turmeric-ginger-orang/p/21709270_EA",
+          "brand": "Pukka",
+          "pricing": {
+           "price": "8.99",
+           "wasPrice": null,
+           "displayPrice": "$8.99",
+           "memberOnlyPrice": null,
+           "mopDisplayPrice": null,
+           "ehfTotal": null,
+           "environmentalHandlingFee": null,
+           "taxInfo": ""
+          },
+          "packageSizing": "20 ea, $0.45/1ea",
+          "inventoryIndicator": null,
+          "deal": null,
+          "productBadge": null,
+          "mopDeal": null,
+          "pcoDeal": null,
+          "isSponsored": false
+         },
+         {
+          "productId": "21606421_EA",
+          "title": "Flavoured Herbal Tea Winter Spice",
+          "link": "/flavoured-herbal-tea-winter-spice/p/21606421_EA",
+          "brand": "Twinings",
+          "pricing": {
+           "price": "5.00",
+           "wasPrice": "$5.99",
+           "displayPrice": "$5.00",
+           "memberOnlyPrice": null,
+           "mopDisplayPrice": null,
+           "ehfTotal": null,
+           "environmentalHandlingFee": null,
+           "taxInfo": ""
+          },
+          "packageSizing": "20 ea, $0.25/1ea",
+          "inventoryIndicator": {
+           "indicatorId": "OUT",
+           "text": "Out of Stock"
+          },
+          "deal": {
+           "type": "SALE",
+           "text": "SAVE $0.99",
+           "points": 0,
+           "name": "SALE",
+           "expiryDate": "2026-12-30T00:00:00Z",
+           "dealPrice": null
+          },
+          "productBadge": null,
+          "mopDeal": null,
+          "pcoDeal": null,
+          "isSponsored": false
+         },
+         {
+          "productId": "21681990_EA",
+          "title": "Flavoured Popped Corn Hot Honey Medium",
+          "link": "/flavoured-popped-corn-hot-honey-medium/p/21681990_EA",
+          "brand": "G.H. Cretors",
+          "pricing": {
+           "price": "4.50",
+           "wasPrice": "$6.99",
+           "displayPrice": "$4.50",
+           "memberOnlyPrice": null,
+           "mopDisplayPrice": null,
+           "ehfTotal": null,
+           "environmentalHandlingFee": null,
+           "taxInfo": "Plus tax"
+          },
+          "packageSizing": "198 g, $2.27/100g",
+          "inventoryIndicator": null,
+          "deal": {
+           "type": "SALE",
+           "text": "SAVE $2.49",
+           "points": 0,
+           "name": "SALE",
+           "expiryDate": "2026-12-30T00:00:00Z",
+           "dealPrice": null
+          },
+          "productBadge": null,
+          "mopDeal": null,
+          "pcoDeal": null,
+          "isSponsored": false
+         },
+         {
+          "productId": "21758258_EA",
+          "title": "Flavoured Potato Chips, Cheddar & Sour Cream",
+          "link": "/flavoured-potato-chips-cheddar-sour-cream/p/21758258_EA",
+          "brand": "Ruffles",
+          "pricing": {
+           "price": "4.50",
+           "wasPrice": null,
+           "displayPrice": "$4.50",
+           "memberOnlyPrice": null,
+           "mopDisplayPrice": null,
+           "ehfTotal": null,
+           "environmentalHandlingFee": null,
+           "taxInfo": "Plus tax"
+          },
+          "packageSizing": "200 g, $2.25/100g",
+          "inventoryIndicator": null,
+          "deal": null,
+          "productBadge": null,
+          "mopDeal": null,
+          "pcoDeal": null,
+          "isSponsored": false
+         },
+         {
+          "productId": "21739521_C12",
+          "title": "Flavoured Rum Beverage Spiced Rum Punch (ID required at pick-up)",
+          "link": "/flavoured-rum-beverage-spiced-rum-punch-id-require/p/21739521_C12",
+          "brand": "Captain Morgan",
+          "pricing": {
+           "price": "28.32",
+           "wasPrice": null,
+           "displayPrice": "$28.32",
+           "memberOnlyPrice": null,
+           "mopDisplayPrice": null,
+           "ehfTotal": null,
+           "environmentalHandlingFee": null,
+           "taxInfo": "Plus tax"
+          },
+          "packageSizing": "12x355.0 ml, $0.66/100ml",
+          "inventoryIndicator": null,
+          "deal": null,
+          "productBadge": null,
+          "mopDeal": null,
+          "pcoDeal": null,
+          "isSponsored": false
+         },
+         {
+          "productId": "21745946_EA",
+          "title": "Flavoured Sauce Mix Herb Brown Butter",
+          "link": "/flavoured-sauce-mix-herb-brown-butter/p/21745946_EA",
+          "brand": "Club House",
+          "pricing": {
+           "price": "1.59",
+           "wasPrice": null,
+           "displayPrice": "$1.59",
+           "memberOnlyPrice": null,
+           "mopDisplayPrice": null,
+           "ehfTotal": null,
+           "environmentalHandlingFee": null,
+           "taxInfo": ""
+          },
+          "packageSizing": "24 g, $6.62/100g",
+          "inventoryIndicator": null,
+          "deal": {
+           "type": "MULTI",
+           "text": "$1.25 MIN 4",
+           "points": 0,
+           "name": "MULTI",
+           "expiryDate": null,
+           "dealPrice": null
+          },
+          "productBadge": null,
+          "mopDeal": null,
+          "pcoDeal": "PC Optimum Offer",
+          "isSponsored": false
+         },
+         {
+          "productId": "21650453_EA",
+          "title": "Flavoured Sparkling Water Based Beverage Strawberry Watermelon",
+          "link": "/flavoured-sparkling-water-based-beverage-strawberr/p/21650453_EA",
+          "brand": "Sparkling Ice",
+          "pricing": {
+           "price": "1.29",
+           "wasPrice": null,
+           "displayPrice": "$1.29",
+           "memberOnlyPrice": null,
+           "mopDisplayPrice": null,
+           "ehfTotal": null,
+           "environmentalHandlingFee": null,
+           "taxInfo": ""
+          },
+          "packageSizing": "503 ml, $0.26/100ml",
+          "inventoryIndicator": null,
+          "deal": null,
+          "productBadge": null,
+          "mopDeal": null,
+          "pcoDeal": null,
+          "isSponsored": false
+         },
+         {
+          "productId": "21691972_EA",
+          "title": "Flavoured Sparkling Water, Light Wave",
+          "link": "/flavoured-sparkling-water-light-wave/p/21691972_EA",
+          "brand": "BARBET",
+          "pricing": {
+           "price": "3.99",
+           "wasPrice": null,
+           "displayPrice": "$3.99",
+           "memberOnlyPrice": null,
+           "mopDisplayPrice": null,
+           "ehfTotal": null,
+           "environmentalHandlingFee": null,
+           "taxInfo": ""
+          },
+          "packageSizing": "355 ml, $1.12/100ml",
+          "inventoryIndicator": null,
+          "deal": null,
+          "productBadge": null,
+          "mopDeal": null,
+          "pcoDeal": null,
+          "isSponsored": false
+         },
+         {
+          "productId": "21705484_EA",
+          "title": "Flavoured Syrup Vanilla",
+          "link": "/flavoured-syrup-vanilla/p/21705484_EA",
+          "brand": "Torani",
+          "pricing": {
+           "price": "6.99",
+           "wasPrice": null,
+           "displayPrice": "$6.99",
+           "memberOnlyPrice": null,
+           "mopDisplayPrice": null,
+           "ehfTotal": null,
+           "environmentalHandlingFee": null,
+           "taxInfo": ""
+          },
+          "packageSizing": "375 ml, $1.86/100ml",
+          "inventoryIndicator": null,
+          "deal": null,
+          "productBadge": null,
+          "mopDeal": null,
+          "pcoDeal": null,
+          "isSponsored": false
+         },
+         {
+          "productId": "21440199_EA",
+          "title": "Flavoured Wine Beverage Green Tea Peach (ID required at pick-up)",
+          "link": "/flavoured-wine-beverage-green-tea-peach-id-require/p/21440199_EA",
+          "brand": "BASK",
+          "pricing": {
+           "price": "4.04",
+           "wasPrice": null,
+           "displayPrice": "$4.04",
+           "memberOnlyPrice": null,
+           "mopDisplayPrice": null,
+           "ehfTotal": null,
+           "environmentalHandlingFee": null,
+           "taxInfo": "Plus tax"
+          },
+          "packageSizing": "355 ml, $1.14/100ml",
+          "inventoryIndicator": null,
+          "deal": null,
+          "productBadge": {
+           "badgeId": "PREPARED_IN_CANADA",
+           "badgeClass": "badge11",
+           "text": "Prepared in Canada",
+           "icon": {
+            "url": "https://dis-prod.assetful.loblaw.ca/content/dam/loblaw-companies-limited/creative-assets/pc-optimum/global-list/maple-leaf-red.png",
+            "altText": "",
+            "placement": "LEFT"
+           }
+          },
+          "mopDeal": null,
+          "pcoDeal": null,
+          "isSponsored": false
+         },
+         {
+          "productId": "21691496_EA",
+          "title": "Flavours of the World Chili Garlic Potato Bites",
+          "link": "/flavours-of-the-world-chili-garlic-potato-bites/p/21691496_EA",
+          "brand": "McCain",
+          "pricing": {
+           "price": "2.77",
+           "wasPrice": "$3.50",
+           "displayPrice": "$2.77",
+           "memberOnlyPrice": null,
+           "mopDisplayPrice": null,
+           "ehfTotal": null,
+           "environmentalHandlingFee": null,
+           "taxInfo": ""
+          },
+          "packageSizing": "550 g, $0.50/100g",
+          "inventoryIndicator": null,
+          "deal": {
+           "type": "SALE",
+           "text": "SAVE $0.73",
+           "points": 0,
+           "name": "SALE",
+           "expiryDate": "2026-12-16T00:00:00Z",
+           "dealPrice": null
+          },
+          "productBadge": {
+           "badgeId": "PREPARED_IN_CANADA",
+           "badgeClass": "badge11",
+           "text": "Prepared in Canada",
+           "icon": {
+            "url": "https://dis-prod.assetful.loblaw.ca/content/dam/loblaw-companies-limited/creative-assets/pc-optimum/global-list/maple-leaf-red.png",
+            "altText": "",
+            "placement": "LEFT"
+           }
+          },
+          "mopDeal": null,
+          "pcoDeal": null,
+          "isSponsored": false
+         },
+         {
+          "productId": "21691504_EA",
+          "title": "Flavours of the World Masala Fries",
+          "link": "/flavours-of-the-world-masala-fries/p/21691504_EA",
+          "brand": "McCain",
+          "pricing": {
+           "price": "2.77",
+           "wasPrice": "$3.50",
+           "displayPrice": "$2.77",
+           "memberOnlyPrice": null,
+           "mopDisplayPrice": null,
+           "ehfTotal": null,
+           "environmentalHandlingFee": null,
+           "taxInfo": ""
+          },
+          "packageSizing": "650 g, $0.43/100g",
+          "inventoryIndicator": null,
+          "deal": {
+           "type": "SALE",
+           "text": "SAVE $0.73",
+           "points": 0,
+           "name": "SALE",
+           "expiryDate": "2026-12-16T00:00:00Z",
+           "dealPrice": null
+          },
+          "productBadge": {
+           "badgeId": "PREPARED_IN_CANADA",
+           "badgeClass": "badge11",
+           "text": "Prepared in Canada",
+           "icon": {
+            "url": "https://dis-prod.assetful.loblaw.ca/content/dam/loblaw-companies-limited/creative-assets/pc-optimum/global-list/maple-leaf-red.png",
+            "altText": "",
+            "placement": "LEFT"
+           }
+          },
+          "mopDeal": null,
+          "pcoDeal": null,
+          "isSponsored": false
+         },
+         {
+          "productId": "21428983_EA",
+          "title": "Flax & Quinoa Bread",
+          "link": "/flax-quinoa-bread/p/21428983_EA",
+          "brand": "Country Harvest",
+          "pricing": {
+           "price": "3.99",
+           "wasPrice": null,
+           "displayPrice": "$3.99",
+           "memberOnlyPrice": null,
+           "mopDisplayPrice": null,
+           "ehfTotal": null,
+           "environmentalHandlingFee": null,
+           "taxInfo": ""
+          },
+          "packageSizing": "600 g, $0.67/100g",
+          "inventoryIndicator": null,
+          "deal": null,
+          "productBadge": {
+           "badgeId": "PREPARED_IN_CANADA",
+           "badgeClass": "badge11",
+           "text": "Prepared in Canada",
+           "icon": {
+            "url": "https://dis-prod.assetful.loblaw.ca/content/dam/loblaw-companies-limited/creative-assets/pc-optimum/global-list/maple-leaf-red.png",
+            "altText": "",
+            "placement": "LEFT"
+           }
+          },
+          "mopDeal": null,
+          "pcoDeal": null,
+          "isSponsored": false
+         },
+         {
+          "productId": "21023096_EA",
+          "title": "Flax and Hemp Granola Organic",
+          "link": "/flax-and-hemp-granola-organic/p/21023096_EA",
+          "brand": "PC Organics",
+          "pricing": {
+           "price": "5.79",
+           "wasPrice": null,
+           "displayPrice": "$5.79",
+           "memberOnlyPrice": null,
+           "mopDisplayPrice": null,
+           "ehfTotal": null,
+           "environmentalHandlingFee": null,
+           "taxInfo": ""
+          },
+          "packageSizing": "325 g, $1.78/100g",
+          "inventoryIndicator": null,
+          "deal": null,
+          "productBadge": {
+           "badgeId": "SUBSCRIBE_EARN",
+           "badgeClass": "badge06",
+           "text": "Subscribe & Earn",
+           "icon": null
+          },
+          "mopDeal": null,
+          "pcoDeal": null,
+          "isSponsored": false
+         },
+         {
+          "productId": "20085767004_EA",
+          "title": "Flax Plus Waffles, Buckwheat Wildberry",
+          "link": "/flax-plus-waffles-buckwheat-wildberry/p/20085767004_EA",
+          "brand": "Nature's Path",
+          "pricing": {
+           "price": "5.99",
+           "wasPrice": null,
+           "displayPrice": "$5.99",
+           "memberOnlyPrice": null,
+           "mopDisplayPrice": null,
+           "ehfTotal": null,
+           "environmentalHandlingFee": null,
+           "taxInfo": ""
+          },
+          "packageSizing": "210 g, $2.85/100g",
+          "inventoryIndicator": null,
+          "deal": null,
+          "productBadge": {
+           "badgeId": "SUBSCRIBE_EARN",
+           "badgeClass": "badge06",
+           "text": "Subscribe & Earn",
+           "icon": null
+          },
+          "mopDeal": null,
+          "pcoDeal": null,
+          "isSponsored": false
+         },
+         {
+          "productId": "21102189_EA",
+          "title": "Flaxseed Meal Whole Ground",
+          "link": "/flaxseed-meal-whole-ground/p/21102189_EA",
+          "brand": "Bobs Red Mill",
+          "pricing": {
+           "price": "10.99",
+           "wasPrice": null,
+           "displayPrice": "$10.99",
+           "memberOnlyPrice": null,
+           "mopDisplayPrice": null,
+           "ehfTotal": null,
+           "environmentalHandlingFee": null,
+           "taxInfo": ""
+          },
+          "packageSizing": "907 g, $1.21/100g",
+          "inventoryIndicator": null,
+          "deal": null,
+          "productBadge": {
+           "badgeId": "SUBSCRIBE_EARN",
+           "badgeClass": "badge06",
+           "text": "Subscribe & Earn",
+           "icon": null
+          },
+          "mopDeal": null,
+          "pcoDeal": null,
+          "isSponsored": false
+         },
+         {
+          "productId": "21102181_EA",
+          "title": "Flaxseed Meal Whole Ground",
+          "link": "/flaxseed-meal-whole-ground/p/21102181_EA",
+          "brand": "Bobs Red Mill",
+          "pricing": {
+           "price": "7.49",
+           "wasPrice": null,
+           "displayPrice": "$7.49",
+           "memberOnlyPrice": null,
+           "mopDisplayPrice": null,
+           "ehfTotal": null,
+           "environmentalHandlingFee": null,
+           "taxInfo": ""
+          },
+          "packageSizing": "453 g, $1.65/100g",
+          "inventoryIndicator": null,
+          "deal": null,
+          "productBadge": {
+           "badgeId": "SUBSCRIBE_EARN",
+           "badgeClass": "badge06",
+           "text": "Subscribe & Earn",
+           "icon": null
+          },
+          "mopDeal": null,
+          "pcoDeal": null,
+          "isSponsored": false
+         },
+         {
+          "productId": "21107393_EA",
+          "title": "FlipSides Original Crackers",
+          "link": "/flipsides-original-crackers/p/21107393_EA",
+          "brand": "Kelloggs",
+          "pricing": {
+           "price": "2.99",
+           "wasPrice": "$3.79",
+           "displayPrice": "$2.99",
+           "memberOnlyPrice": null,
+           "mopDisplayPrice": null,
+           "ehfTotal": null,
+           "environmentalHandlingFee": null,
+           "taxInfo": ""
+          },
+          "packageSizing": "260 g, $1.15/100g",
+          "inventoryIndicator": null,
+          "deal": {
+           "type": "SALE",
+           "text": "SAVE $0.80",
+           "points": 0,
+           "name": "SALE",
+           "expiryDate": "2026-12-16T00:00:00Z",
+           "dealPrice": null
+          },
+          "productBadge": null,
+          "mopDeal": null,
+          "pcoDeal": null,
+          "isSponsored": false
+         },
+         {
+          "productId": "21451462_EA",
+          "title": "Floor Cleaner Strips Fresh Lemon",
+          "link": "/floor-cleaner-strips-fresh-lemon/p/21451462_EA",
+          "brand": "Nature Clean",
+          "pricing": {
+           "price": "9.49",
+           "wasPrice": null,
+           "displayPrice": "$9.49",
+           "memberOnlyPrice": null,
+           "mopDisplayPrice": null,
+           "ehfTotal": null,
+           "environmentalHandlingFee": null,
+           "taxInfo": "Plus tax"
+          },
+          "packageSizing": "1 ea, $9.49/1ea",
+          "inventoryIndicator": null,
+          "deal": null,
+          "productBadge": null,
+          "mopDeal": null,
+          "pcoDeal": null,
+          "isSponsored": false
+         },
+         {
+          "productId": "20735144_EA",
+          "title": "Flor-Essence Herbal Tea Blend",
+          "link": "/flor-essence-herbal-tea-blend/p/20735144_EA",
+          "brand": "Flora",
+          "pricing": {
+           "price": "38.49",
+           "wasPrice": null,
+           "displayPrice": "$38.49",
+           "memberOnlyPrice": null,
+           "mopDisplayPrice": null,
+           "ehfTotal": null,
+           "environmentalHandlingFee": null,
+           "taxInfo": "Plus tax"
+          },
+          "packageSizing": "500 ml, $7.70/100ml",
+          "inventoryIndicator": null,
+          "deal": null,
+          "productBadge": null,
+          "mopDeal": null,
+          "pcoDeal": "2,000 PC Optimum Points",
+          "isSponsored": false
+         },
+         {
+          "productId": "20924644_EA",
+          "title": "Floradix Formula",
+          "link": "/floradix-formula/p/20924644_EA",
+          "brand": "Salus Haus",
+          "pricing": {
+           "price": "42.99",
+           "wasPrice": null,
+           "displayPrice": "$42.99",
+           "memberOnlyPrice": null,
+           "mopDisplayPrice": null,
+           "ehfTotal": null,
+           "environmentalHandlingFee": null,
+           "taxInfo": "Plus tax"
+          },
+          "packageSizing": "500 ml, $8.60/100ml",
+          "inventoryIndicator": {
+           "indicatorId": "LOW",
+           "text": "Low Stock"
+          },
+          "deal": null,
+          "productBadge": null,
+          "mopDeal": null,
+          "pcoDeal": null,
+          "isSponsored": false
+         },
+         {
+          "productId": "21737299_EA",
+          "title": "Floradix Iron Tablets",
+          "link": "/floradix-iron-tablets/p/21737299_EA",
+          "brand": "Salus Haus",
+          "pricing": {
+           "price": "31.99",
+           "wasPrice": null,
+           "displayPrice": "$31.99",
+           "memberOnlyPrice": null,
+           "mopDisplayPrice": null,
+           "ehfTotal": null,
+           "environmentalHandlingFee": null,
+           "taxInfo": "Plus tax"
+          },
+          "packageSizing": "80 ea, $0.40/1ea",
+          "inventoryIndicator": {
+           "indicatorId": "LOW",
+           "text": "Low Stock"
+          },
+          "deal": null,
+          "productBadge": null,
+          "mopDeal": null,
+          "pcoDeal": null,
+          "isSponsored": false
+         },
+         {
+          "productId": "20735328_EA",
+          "title": "Floradix Liquid Iron Formula",
+          "link": "/floradix-liquid-iron-formula/p/20735328_EA",
+          "brand": "Salus Haus",
+          "pricing": {
+           "price": "26.99",
+           "wasPrice": null,
+           "displayPrice": "$26.99",
+           "memberOnlyPrice": null,
+           "mopDisplayPrice": null,
+           "ehfTotal": null,
+           "environmentalHandlingFee": null,
+           "taxInfo": "Plus tax"
+          },
+          "packageSizing": "250 ml, $10.80/100ml",
+          "inventoryIndicator": null,
+          "deal": null,
+          "productBadge": null,
+          "mopDeal": null,
+          "pcoDeal": null,
+          "isSponsored": false
+         },
+         {
+          "productId": "21619263_EA",
+          "title": "Florentine Spinach & Cheese Pasta Sauce",
+          "link": "/florentine-spinach-cheese-pasta-sauce/p/21619263_EA",
+          "brand": "Classico",
+          "pricing": {
+           "price": "3.47",
+           "wasPrice": null,
+           "displayPrice": "$3.47",
+           "memberOnlyPrice": null,
+           "mopDisplayPrice": null,
+           "ehfTotal": null,
+           "environmentalHandlingFee": null,
+           "taxInfo": ""
+          },
+          "packageSizing": "600 ml, $0.58/100ml",
+          "inventoryIndicator": null,
+          "deal": null,
+          "productBadge": {
+           "badgeId": "PREPARED_IN_CANADA",
+           "badgeClass": "badge11",
+           "text": "Prepared in Canada",
+           "icon": {
+            "url": "https://dis-prod.assetful.loblaw.ca/content/dam/loblaw-companies-limited/creative-assets/pc-optimum/global-list/maple-leaf-red.png",
+            "altText": "",
+            "placement": "LEFT"
+           }
+          },
+          "mopDeal": null,
+          "pcoDeal": "500 PC Optimum Points",
+          "isSponsored": false
+         },
+         {
+          "productId": "20312711001_EA",
+          "title": "Flour",
+          "link": "/flour/p/20312711001_EA",
+          "brand": "Golden Temple",
+          "pricing": {
+           "price": "20.99",
+           "wasPrice": null,
+           "displayPrice": "$20.99",
+           "memberOnlyPrice": null,
+           "mopDisplayPrice": null,
+           "ehfTotal": null,
+           "environmentalHandlingFee": null,
+           "taxInfo": ""
+          },
+          "packageSizing": "9 kg, $0.23/100g",
+          "inventoryIndicator": null,
+          "deal": null,
+          "productBadge": null,
+          "mopDeal": null,
+          "pcoDeal": null,
+          "isSponsored": false
+         },
+         {
+          "productId": "20109348_EA",
+          "title": "Flour Stick Noodles",
+          "link": "/flour-stick-noodles/p/20109348_EA",
+          "brand": "Buenas",
+          "pricing": {
+           "price": "1.99",
+           "wasPrice": null,
+           "displayPrice": "$1.99",
+           "memberOnlyPrice": null,
+           "mopDisplayPrice": null,
+           "ehfTotal": null,
+           "environmentalHandlingFee": null,
+           "taxInfo": ""
+          },
+          "packageSizing": "227 g, $0.88/100g",
+          "inventoryIndicator": null,
+          "deal": null,
+          "productBadge": null,
+          "mopDeal": null,
+          "pcoDeal": null,
+          "isSponsored": false
+         },
+         {
+          "productId": "21127433_EA",
+          "title": "Flour Tapioca",
+          "link": "/flour-tapioca/p/21127433_EA",
+          "brand": "Bobs Red Mill",
+          "pricing": {
+           "price": "6.29",
+           "wasPrice": "$6.99",
+           "displayPrice": "$6.29",
+           "memberOnlyPrice": null,
+           "mopDisplayPrice": null,
+           "ehfTotal": null,
+           "environmentalHandlingFee": null,
+           "taxInfo": ""
+          },
+          "packageSizing": "454 g, $1.39/100g",
+          "inventoryIndicator": null,
+          "deal": {
+           "type": "SALE",
+           "text": "SAVE $0.70",
+           "points": 0,
+           "name": "SALE",
+           "expiryDate": "2026-12-30T00:00:00Z",
+           "dealPrice": null
+          },
+          "productBadge": {
+           "badgeId": "SUBSCRIBE_EARN",
+           "badgeClass": "badge06",
+           "text": "Subscribe & Earn",
+           "icon": null
+          },
+          "mopDeal": null,
+          "pcoDeal": null,
+          "isSponsored": false
+         },
+         {
+          "productId": "21531740_EA",
+          "title": "Flour Tortillas",
+          "link": "/flour-tortillas/p/21531740_EA",
+          "brand": "Manny's",
+          "pricing": {
+           "price": "4.49",
+           "wasPrice": null,
+           "displayPrice": "$4.49",
+           "memberOnlyPrice": null,
+           "mopDisplayPrice": null,
+           "ehfTotal": null,
+           "environmentalHandlingFee": null,
+           "taxInfo": ""
+          },
+          "packageSizing": "482 g, $0.93/100g",
+          "inventoryIndicator": null,
+          "deal": null,
+          "productBadge": null,
+          "mopDeal": null,
+          "pcoDeal": null,
+          "isSponsored": false
+         },
+         {
+          "productId": "21091494_EA",
+          "title": "Fluoride Free Toddler Training Toothpaste",
+          "link": "/fluoride-free-toddler-training-toothpaste/p/21091494_EA",
+          "brand": "Tom's of Maine",
+          "pricing": {
+           "price": "5.50",
+           "wasPrice": "$6.29",
+           "displayPrice": "$5.50",
+           "memberOnlyPrice": null,
+           "mopDisplayPrice": null,
+           "ehfTotal": null,
+           "environmentalHandlingFee": null,
+           "taxInfo": "Plus tax"
+          },
+          "packageSizing": "38 ml, $14.47/100ml",
+          "inventoryIndicator": null,
+          "deal": {
+           "type": "SALE",
+           "text": "SAVE $0.79",
+           "points": 0,
+           "name": "SALE",
+           "expiryDate": "2026-12-30T00:00:00Z",
+           "dealPrice": null
+          },
+          "productBadge": null,
+          "mopDeal": null,
+          "pcoDeal": null,
+          "isSponsored": false
+         },
+         {
+          "productId": "21553893_EA",
+          "title": "Foaming Dish Spray",
+          "link": "/foaming-dish-spray/p/21553893_EA",
+          "brand": "Nature Clean",
+          "pricing": {
+           "price": "5.99",
+           "wasPrice": null,
+           "displayPrice": "$5.99",
+           "memberOnlyPrice": null,
+           "mopDisplayPrice": null,
+           "ehfTotal": null,
+           "environmentalHandlingFee": null,
+           "taxInfo": "Plus tax"
+          },
+          "packageSizing": "500 ml, $1.20/100ml",
+          "inventoryIndicator": null,
+          "deal": null,
+          "productBadge": {
+           "badgeId": "PREPARED_IN_CANADA",
+           "badgeClass": "badge11",
+           "text": "Prepared in Canada",
+           "icon": {
+            "url": "https://dis-prod.assetful.loblaw.ca/content/dam/loblaw-companies-limited/creative-assets/pc-optimum/global-list/maple-leaf-red.png",
+            "altText": "",
+            "placement": "LEFT"
+           }
+          },
+          "mopDeal": null,
+          "pcoDeal": null,
+          "isSponsored": false
+         },
+         {
+          "productId": "20059948_EA",
+          "title": "Fondue ",
+          "link": "/fondue/p/20059948_EA",
+          "brand": "President's Choice",
+          "pricing": {
+           "price": "10.00",
+           "wasPrice": "$11.00",
+           "displayPrice": "$10.00",
+           "memberOnlyPrice": null,
+           "mopDisplayPrice": null,
+           "ehfTotal": null,
+           "environmentalHandlingFee": null,
+           "taxInfo": ""
+          },
+          "packageSizing": "400 g, $2.50/100g",
+          "inventoryIndicator": null,
+          "deal": {
+           "type": "SALE",
+           "text": "SAVE $1.00",
+           "points": 0,
+           "name": "SALE",
+           "expiryDate": "2027-01-06T00:00:00Z",
+           "dealPrice": null
+          },
+          "productBadge": null,
+          "mopDeal": null,
+          "pcoDeal": null,
+          "isSponsored": false
+         },
+         {
+          "productId": "21497070_EA",
+          "title": "Food Colour",
+          "link": "/food-colour/p/21497070_EA",
+          "brand": "Club House",
+          "pricing": {
+           "price": "5.49",
+           "wasPrice": null,
+           "displayPrice": "$5.49",
+           "memberOnlyPrice": null,
+           "mopDisplayPrice": null,
+           "ehfTotal": null,
+           "environmentalHandlingFee": null,
+           "taxInfo": ""
+          },
+          "packageSizing": "44 ml, $12.48/100ml",
+          "inventoryIndicator": null,
+          "deal": null,
+          "productBadge": null,
+          "mopDeal": null,
+          "pcoDeal": "PC Optimum Offer",
+          "isSponsored": false
+         },
+         {
+          "productId": "21440752_EA",
+          "title": "Food Colour",
+          "link": "/food-colour/p/21440752_EA",
+          "brand": "Twinkle Baker Decor",
+          "pricing": {
+           "price": "5.50",
+           "wasPrice": null,
+           "displayPrice": "$5.50",
+           "memberOnlyPrice": null,
+           "mopDisplayPrice": null,
+           "ehfTotal": null,
+           "environmentalHandlingFee": null,
+           "taxInfo": ""
+          },
+          "packageSizing": "40 ml, $13.75/100ml",
+          "inventoryIndicator": null,
+          "deal": null,
+          "productBadge": null,
+          "mopDeal": null,
+          "pcoDeal": null,
+          "isSponsored": false
+         },
+         {
+          "productId": "20305282002_EA",
+          "title": "Food Colour Green",
+          "link": "/food-colour-green/p/20305282002_EA",
+          "brand": "Club House",
+          "pricing": {
+           "price": "2.99",
+           "wasPrice": null,
+           "displayPrice": "$2.99",
+           "memberOnlyPrice": null,
+           "mopDisplayPrice": null,
+           "ehfTotal": null,
+           "environmentalHandlingFee": null,
+           "taxInfo": ""
+          },
+          "packageSizing": "28 ml, $10.68/100ml",
+          "inventoryIndicator": null,
+          "deal": null,
+          "productBadge": {
+           "badgeId": "PREPARED_IN_CANADA",
+           "badgeClass": "badge11",
+           "text": "Prepared in Canada",
+           "icon": {
+            "url": "https://dis-prod.assetful.loblaw.ca/content/dam/loblaw-companies-limited/creative-assets/pc-optimum/global-list/maple-leaf-red.png",
+            "altText": "",
+            "placement": "LEFT"
+           }
+          },
+          "mopDeal": null,
+          "pcoDeal": "PC Optimum Offer",
+          "isSponsored": false
+         },
+         {
+          "productId": "21440753_EA",
+          "title": "Food Colour Neon",
+          "link": "/food-colour-neon/p/21440753_EA",
+          "brand": "Twinkle Baker Decor",
+          "pricing": {
+           "price": "4.49",
+           "wasPrice": null,
+           "displayPrice": "$4.49",
+           "memberOnlyPrice": null,
+           "mopDisplayPrice": null,
+           "ehfTotal": null,
+           "environmentalHandlingFee": null,
+           "taxInfo": ""
+          },
+          "packageSizing": "40 ml, $11.23/100ml",
+          "inventoryIndicator": null,
+          "deal": null,
+          "productBadge": null,
+          "mopDeal": null,
+          "pcoDeal": null,
+          "isSponsored": false
+         },
+         {
+          "productId": "20305282001_EA",
+          "title": "Food Colour Red",
+          "link": "/food-colour-red/p/20305282001_EA",
+          "brand": "Club House",
+          "pricing": {
+           "price": "2.99",
+           "wasPrice": null,
+           "displayPrice": "$2.99",
+           "memberOnlyPrice": null,
+           "mopDisplayPrice": null,
+           "ehfTotal": null,
+           "environmentalHandlingFee": null,
+           "taxInfo": ""
+          },
+          "packageSizing": "28 ml, $10.68/100ml",
+          "inventoryIndicator": null,
+          "deal": null,
+          "productBadge": {
+           "badgeId": "PREPARED_IN_CANADA",
+           "badgeClass": "badge11",
+           "text": "Prepared in Canada",
+           "icon": {
+            "url": "https://dis-prod.assetful.loblaw.ca/content/dam/loblaw-companies-limited/creative-assets/pc-optimum/global-list/maple-leaf-red.png",
+            "altText": "",
+            "placement": "LEFT"
+           }
+          },
+          "mopDeal": null,
+          "pcoDeal": "PC Optimum Offer",
+          "isSponsored": false
+         },
+         {
+          "productId": "20052838_EA",
+          "title": "Food Seasoning",
+          "link": "/food-seasoning/p/20052838_EA",
+          "brand": "Vegeta",
+          "pricing": {
+           "price": "6.99",
+           "wasPrice": null,
+           "displayPrice": "$6.99",
+           "memberOnlyPrice": null,
+           "mopDisplayPrice": null,
+           "ehfTotal": null,
+           "environmentalHandlingFee": null,
+           "taxInfo": ""
+          },
+          "packageSizing": "500 g, $1.40/100g",
+          "inventoryIndicator": null,
+          "deal": null,
+          "productBadge": null,
+          "mopDeal": null,
+          "pcoDeal": null,
+          "isSponsored": false
+         },
+         {
+          "productId": "20062206_EA",
+          "title": "Food Seasoning, No MSG added",
+          "link": "/food-seasoning-no-msg-added/p/20062206_EA",
+          "brand": "Vegeta",
+          "pricing": {
+           "price": "6.99",
+           "wasPrice": null,
+           "displayPrice": "$6.99",
+           "memberOnlyPrice": null,
+           "mopDisplayPrice": null,
+           "ehfTotal": null,
+           "environmentalHandlingFee": null,
+           "taxInfo": ""
+          },
+          "packageSizing": "500 g, $1.40/100g",
+          "inventoryIndicator": null,
+          "deal": null,
+          "productBadge": null,
+          "mopDeal": null,
+          "pcoDeal": null,
+          "isSponsored": false
+         },
+         {
+          "productId": "21576512_C08",
+          "title": "Forever Blackberry, Sparkling Water Beverage, Natural Blackberry Flavour, No Calories, No Sweeteners, No Sodium, Sourced & Bottled In France",
+          "link": "/forever-blackberry-sparkling-water-beverage-natura/p/21576512_C08",
+          "brand": "Maison Perrier",
+          "pricing": {
+           "price": "8.99",
+           "wasPrice": null,
+           "displayPrice": "$8.99",
+           "memberOnlyPrice": null,
+           "mopDisplayPrice": null,
+           "ehfTotal": null,
+           "environmentalHandlingFee": null,
+           "taxInfo": "Plus tax"
+          },
+          "packageSizing": "8x330.0 ml, $0.34/100ml",
+          "inventoryIndicator": null,
+          "deal": null,
+          "productBadge": null,
+          "mopDeal": null,
+          "pcoDeal": null,
+          "isSponsored": false
+         },
+         {
+          "productId": "21575556_C08",
+          "title": "Forever Lemon, Sparkling Water Beverage",
+          "link": "/forever-lemon-sparkling-water-beverage/p/21575556_C08",
+          "brand": "Maison Perrier",
+          "pricing": {
+           "price": "8.99",
+           "wasPrice": null,
+           "displayPrice": "$8.99",
+           "memberOnlyPrice": null,
+           "mopDisplayPrice": null,
+           "ehfTotal": null,
+           "environmentalHandlingFee": null,
+           "taxInfo": "Plus tax"
+          },
+          "packageSizing": "8x330.0 ml, $0.34/100ml",
+          "inventoryIndicator": null,
+          "deal": null,
+          "productBadge": null,
+          "mopDeal": null,
+          "pcoDeal": null,
+          "isSponsored": false
+         },
+         {
+          "productId": "21577556_C06",
+          "title": "Forever Lime, Sparkling Water Beverage, Natural Lime Flavour, No Calories, No Sweeteners, No Sodium, Sourced & Bottled In France",
+          "link": "/forever-lime-sparkling-water-beverage-natural-lime/p/21577556_C06",
+          "brand": "Maison Perrier",
+          "pricing": {
+           "price": "11.49",
+           "wasPrice": null,
+           "displayPrice": "$11.49",
+           "memberOnlyPrice": null,
+           "mopDisplayPrice": null,
+           "ehfTotal": null,
+           "environmentalHandlingFee": null,
+           "taxInfo": "Plus tax"
+          },
+          "packageSizing": "6x1.0 l, $0.19/100ml",
+          "inventoryIndicator": {
+           "indicatorId": "LOW",
+           "text": "Low Stock"
+          },
+          "deal": null,
+          "productBadge": null,
+          "mopDeal": null,
+          "pcoDeal": null,
+          "isSponsored": false
+         },
+         {
+          "productId": "21774738_EA",
+          "title": "Fortified Gluten-Free Oat Beverage Original",
+          "link": "/fortified-gluten-free-oat-beverage-original/p/21774738_EA",
+          "brand": "Simple",
+          "pricing": {
+           "price": "3.50",
+           "wasPrice": null,
+           "displayPrice": "$3.50",
+           "memberOnlyPrice": null,
+           "mopDisplayPrice": null,
+           "ehfTotal": null,
+           "environmentalHandlingFee": null,
+           "taxInfo": ""
+          },
+          "packageSizing": "1.75 l, $0.20/100ml",
+          "inventoryIndicator": null,
+          "deal": null,
+          "productBadge": {
+           "badgeId": "NEW",
+           "badgeClass": null,
+           "text": "New",
+           "icon": null
+          },
+          "mopDeal": null,
+          "pcoDeal": "1,000 PC Optimum Points",
+          "isSponsored": false
+         }
+        ]
+       }
+      }
+     }
+    ]
+   }
+  }
+ }
+}

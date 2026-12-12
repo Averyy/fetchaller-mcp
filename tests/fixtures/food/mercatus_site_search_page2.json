@@ -1,0 +1,230 @@
+{
+ "count": 100,
+ "total": 245,
+ "items": [
+  {
+   "productId": "00059724101722",
+   "sku": "00059724101722",
+   "name": "Kellogg's - Frosted Flakes Cereal, Family Size",
+   "brand": "Kellogg's",
+   "priceLabel": "",
+   "priceNumeric": 5.99,
+   "wholePrice": 5.99,
+   "price": "$5.99",
+   "wasPriceNumeric": 8.29,
+   "wasPrice": "$8.29",
+   "pricePerUnit": "$1.10/100g",
+   "unitOfSize": {
+    "abbreviation": "g",
+    "type": "gram",
+    "label": "Gram",
+    "size": 545.0
+   },
+   "unitOfMeasure": {
+    "abbreviation": "g",
+    "type": "gram",
+    "label": "Gram",
+    "size": 100.0
+   },
+   "unitOfPrice": {
+    "abbreviation": "",
+    "type": "each",
+    "label": "Each",
+    "size": 1.0
+   },
+   "taxDetails": [],
+   "sellBy": "Each",
+   "hasLoyaltyDiscount": false,
+   "isFavorite": false,
+   "isPastPurchased": false,
+   "promotionInfo": [],
+   "promotions": [],
+   "pointsBasedPromotions": [],
+   "totalNumberOfPromotions": 0,
+   "available": true,
+   "isValid": true,
+   "selection": [],
+   "wasWholePrice": 8.29,
+   "tprPrice": [
+    {
+     "markdown": 5.99,
+     "label": "",
+     "effectiveFrom": "2026-12-03T07:00:00Z",
+     "effectiveUntil": "2026-12-10T04:59:00Z",
+     "wholePrice": 5.99,
+     "active": true
+    }
+   ],
+   "priceSource": "tpr",
+   "isConfigurable": false
+  },
+  {
+   "productId": "00628154380337",
+   "sku": "00628154380337",
+   "name": "Post - Shreddies Cereal, Honey",
+   "brand": "Post",
+   "priceLabel": "",
+   "priceNumeric": 4.49,
+   "wholePrice": 4.49,
+   "price": "$4.49",
+   "wasPriceNumeric": 6.19,
+   "wasPrice": "$6.19",
+   "pricePerUnit": "$1.02/100g",
+   "unitOfSize": {
+    "abbreviation": "g",
+    "type": "gram",
+    "label": "Gram",
+    "size": 440.0
+   },
+   "unitOfMeasure": {
+    "abbreviation": "g",
+    "type": "gram",
+    "label": "Gram",
+    "size": 100.0
+   },
+   "unitOfPrice": {
+    "abbreviation": "",
+    "type": "each",
+    "label": "Each",
+    "size": 1.0
+   },
+   "taxDetails": [],
+   "sellBy": "Each",
+   "hasLoyaltyDiscount": false,
+   "isFavorite": false,
+   "isPastPurchased": false,
+   "promotionInfo": [],
+   "promotions": [],
+   "pointsBasedPromotions": [],
+   "totalNumberOfPromotions": 0,
+   "available": true,
+   "isValid": true,
+   "selection": [],
+   "wasWholePrice": 6.19,
+   "tprPrice": [
+    {
+     "markdown": 4.49,
+     "label": "",
+     "effectiveFrom": "2026-12-03T07:00:00Z",
+     "effectiveUntil": "2026-12-17T04:59:00Z",
+     "wholePrice": 4.49,
+     "active": true
+    }
+   ],
+   "priceSource": "tpr",
+   "isConfigurable": false
+  },
+  {
+   "productId": "00059724101661",
+   "sku": "00059724101661",
+   "name": "Kellogg's - Two Scoops Raisin Bran Cereal, Family Size",
+   "brand": "Kellogg's",
+   "priceLabel": "",
+   "priceNumeric": 5.99,
+   "wholePrice": 5.99,
+   "price": "$5.99",
+   "wasPriceNumeric": 8.29,
+   "wasPrice": "$8.29",
+   "pricePerUnit": "$1.00/100g",
+   "unitOfSize": {
+    "abbreviation": "g",
+    "type": "gram",
+    "label": "Gram",
+    "size": 600.0
+   },
+   "unitOfMeasure": {
+    "abbreviation": "g",
+    "type": "gram",
+    "label": "Gram",
+    "size": 100.0
+   },
+   "unitOfPrice": {
+    "abbreviation": "",
+    "type": "each",
+    "label": "Each",
+    "size": 1.0
+   },
+   "taxDetails": [],
+   "sellBy": "Each",
+   "hasLoyaltyDiscount": false,
+   "isFavorite": false,
+   "isPastPurchased": false,
+   "promotionInfo": [],
+   "promotions": [],
+   "pointsBasedPromotions": [],
+   "totalNumberOfPromotions": 0,
+   "available": true,
+   "isValid": true,
+   "selection": [],
+   "wasWholePrice": 8.29,
+   "tprPrice": [
+    {
+     "markdown": 5.99,
+     "label": "",
+     "effectiveFrom": "2026-12-03T07:00:00Z",
+     "effectiveUntil": "2026-12-10T04:59:00Z",
+     "wholePrice": 5.99,
+     "active": true
+    }
+   ],
+   "priceSource": "tpr",
+   "isConfigurable": false
+  },
+  {
+   "productId": "00065633132955",
+   "sku": "00065633132955",
+   "name": "General Mills - Golden Grahams Cereal",
+   "brand": "General Mills",
+   "priceLabel": "",
+   "priceNumeric": 3.99,
+   "wholePrice": 3.99,
+   "price": "$3.99",
+   "wasPriceNumeric": 6.69,
+   "wasPrice": "$6.69",
+   "pricePerUnit": "$1.21/100g",
+   "unitOfSize": {
+    "abbreviation": "g",
+    "type": "gram",
+    "label": "Gram",
+    "size": 331.0
+   },
+   "unitOfMeasure": {
+    "abbreviation": "g",
+    "type": "gram",
+    "label": "Gram",
+    "size": 100.0
+   },
+   "unitOfPrice": {
+    "abbreviation": "",
+    "type": "each",
+    "label": "Each",
+    "size": 1.0
+   },
+   "taxDetails": [],
+   "sellBy": "Each",
+   "hasLoyaltyDiscount": false,
+   "isFavorite": false,
+   "isPastPurchased": false,
+   "promotionInfo": [],
+   "promotions": [],
+   "pointsBasedPromotions": [],
+   "totalNumberOfPromotions": 0,
+   "available": true,
+   "isValid": true,
+   "selection": [],
+   "wasWholePrice": 6.69,
+   "tprPrice": [
+    {
+     "markdown": 3.99,
+     "label": "",
+     "effectiveFrom": "2026-12-03T07:00:00Z",
+     "effectiveUntil": "2026-12-10T04:59:00Z",
+     "wholePrice": 3.99,
+     "active": true
+    }
+   ],
+   "priceSource": "tpr",
+   "isConfigurable": false
+  }
+ ]
+}

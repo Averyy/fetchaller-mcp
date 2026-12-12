@@ -1,0 +1,126 @@
+{
+ "data": {
+  "route": {
+   "type": "PRODUCT",
+   "relative_url": "53872001-bestore-sweet-spicy-duck-snack-bag.html",
+   "redirect_code": 0
+  },
+  "products": {
+   "items": [
+    {
+     "id": 42307,
+     "sku": "53872001",
+     "name": "Bestore Sweet Spicy Duck Snack Bag (700g)",
+     "type_id": "simple",
+     "url_key": "53872001-bestore-sweet-spicy-duck-snack-bag",
+     "url_suffix": ".html",
+     "stock_status": "IN_STOCK",
+     "size_label": "700g",
+     "uom_type": 1,
+     "weight_uom": "",
+     "was_price": 17.99,
+     "promotion_date": "12/25",
+     "use_after_sale_price": true,
+     "is_pre_order_product": 0,
+     "availability_schedule_text": null,
+     "show_price_average_weight": {
+      "isShowAverageWeight": 0,
+      "isShowPricePerLb": 0,
+      "isShowPricePerKg": 0
+     },
+     "price_range": {
+      "minimum_price": {
+       "final_price": {
+        "currency": "CAD",
+        "value": 15.87
+       }
+      }
+     },
+     "price_notice": {
+      "fee": null,
+      "tax": null
+     },
+     "more_infomation": [
+      {
+       "code": "size_label",
+       "label": "Size",
+       "value": "700g"
+      }
+     ],
+     "new_description": {
+      "html": "",
+      "list": []
+     },
+     "description": {
+      "html": ""
+     },
+     "short_description": {
+      "html": ""
+     },
+     "product_description": null,
+     "media_gallery_entries": [
+      {
+       "file": "/5/3/5387200101775835008.jpg",
+       "media_type": "image",
+       "disabled": false
+      },
+      {
+       "file": "/5/3/5387200111775835008.jpg",
+       "media_type": "image",
+       "disabled": false
+      },
+      {
+       "file": "/5/3/5387200121775835008.jpg",
+       "media_type": "image",
+       "disabled": false
+      },
+      {
+       "file": "/5/3/5387200131775835008.jpg",
+       "media_type": "image",
+       "disabled": false
+      },
+      {
+       "file": "/5/3/5387200141775835008.jpg",
+       "media_type": "image",
+       "disabled": false
+      }
+     ],
+     "breadcrumbs": [
+      {
+       "label": "Product Categories",
+       "url": "product-categories.html"
+      },
+      {
+       "label": "Snacks & Drinks",
+       "url": "product-categories/tt-snacks-drinks.html"
+      },
+      {
+       "label": "Savory Snacks",
+       "url": "product-categories/tt-snacks-drinks/tt-savory-snacks.html"
+      },
+      {
+       "label": "Bestore Sweet Spicy Duck Snack Bag (700g)",
+       "url": null
+      }
+     ],
+     "review_count": 0,
+     "review": {
+      "review_avg_score": 0,
+      "review_total_rating": 0,
+      "review_total_vote": 0
+     },
+     "product_tags_v2": {
+      "auto_tags": [
+       {
+        "code": "discount",
+        "text": "-12%"
+       }
+      ],
+      "event_tag": null
+     }
+    }
+   ]
+  },
+  "categoryList": []
+ }
+}

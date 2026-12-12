@@ -265,10 +265,10 @@ def resolve_hostname(location_str: str) -> str | None:
     """Resolve a location string to a Craigslist hostname.
 
     Supports:
-    - Exact city names: "toronto", "St. Catharines"
+    - Exact city names: "toronto", "Ottawa"
     - City + province/state: "vancouver, BC", "austin, TX"
-    - Common aliases: "SF" → "sfbay", "niagara" → "hamilton"
-    - Fuzzy matching: "st cathrines" → "hamilton"
+    - Common aliases: "SF" → "sfbay", "gatineau" → "ottawa"
+    - Fuzzy matching: "otawa" → "ottawa"
 
     Returns:
         Full hostname (e.g. "toronto.craigslist.org") or None if no match.

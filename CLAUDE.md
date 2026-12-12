@@ -45,8 +45,12 @@ Brave receives the
 server's existing guarded, audited BrowserSolver (default solve budget 120s);
 its wafer request is bounded to 150s including solving, with a 180s provider
 budget for queueing, pacing and parsing. Google and DDG remain browser-free.
-Only wafer handles Brave PoW/blind tokens. Fetchaller 3.8.21 pins published
-wafer 0.7.22 (DataDome is met without SwiftShader's WebGL on Linux without a
+Only wafer handles Brave PoW/blind tokens. Fetchaller 3.9.0 pins published
+wafer 0.8.0 (Fastly, Discourse and eBay challenges, BJ's `cpr_chlge` 429 and
+PerimeterX's `/blocked` 3xx flagged; `browser_outcome` on a returned challenge;
+eBay's splash cleared for the URL asked for under `follow_redirects=False`; a
+host IDNA 2003 and UTS 46 spell differently refused on `resolve=` sessions;
+unknown request kwargs raise `TypeError`; 0.7.22 DataDome is met without SwiftShader's WebGL on Linux without a
 GPU, and a cold Amazon GET that draws its 503 page visits the homepage once
 and resends; 0.7.21 raises `RateLimited` at once when Retry-After outlasts the
 time left, and names a certificate that does not cover the host; 0.7.20 a page
@@ -77,7 +81,7 @@ consumed by HTTP reads; spare tokens stay session-local.
 `challenge_absent=False` can mean new work or spare
 reuse, so do not infer fresh PoW or restart persistence from that flag alone.
 The independent release approval and evidence are in
-`docs/brave-search-investigation.md` and `../wafer/todo-brave-search.md`.
+`docs/brave-search-investigation.md` and the wafer issue that tracked it.
 See `docs/google-search-fetchaller-handoff.md` and the
 Search Architecture section in `docs/architecture.md`.
 
@@ -476,7 +480,7 @@ passed from the same image and IP with no `TZ` set (6 of 6), and keeps a
 (README). Kasada's verdict on the image's browser moves with no change on our
 side: on 2026-11-04 it passed 7 of 7 cold searches there through 09:43 and
 refused the signed call 2 of 2 at 11:24-11:30 on the same wafer code, with
-macOS passing between them (`../wafer/todo-kasada-costco-linux-image-refused.md`).
+macOS passing between them (tracked as a wafer issue).
 Never loop costco.com to measure it. costco.ca still answers plain.
 **The service calls carry no cookies, because the site's do not:** its page
 calls gdx-api and ecom-api cross-origin with `fetch()`'s default credentials.
@@ -523,9 +527,11 @@ IP, so a VPN or a server abroad silently changes every figure.
 `shopping_locale.py` sends each site's own display-preference cookie: Amazon
 **always** gets its marketplace's currency (`i18n-prefs`, from
 `MARKETPLACE_CURRENCIES`, which the host pattern is built from), because the
-converted figure is Amazon's estimate, not the listing's price; AliExpress
-(`aep_usuc_f`, plus MTop's `_currency`/`country`) and Alibaba **product pages**
-(`sc_g_cfg_f`) only when `SHOPPING_COUNTRY`/`SHOPPING_CURRENCY` are set.
+converted figure is Amazon's estimate, not the listing's price (DigiKey too:
+the URL's domain decides its locale headers); AliExpress (`aep_usuc_f`, plus
+MTop's `_currency`/`country` and `_lang` `en_<country>`, from which MTop takes
+the location) and Alibaba **product pages** (`sc_g_cfg_f`) always, to
+`SHOPPING_COUNTRY`/`SHOPPING_CURRENCY` or US/USD, never to the IP's choice.
 Alibaba search ignores the cookie, so never describe it as pinned. wafer
 >= 0.7.11 carries `add_cookie()` cookies into renders and solves (up to 0.7.10
 the browser started without them and its cookie replaced the pin), but a
@@ -614,11 +620,11 @@ shell over zero postings, and the listing is a second request that needs
 **two** flags — `isSecondPartOfPage=1` alone is a "Lost Connection" page, and
 `isInitialNetworkCheck=1` is what unlocks it. That second flag is also the
 search: criteria go in the query under the form's input names (`title`,
-`addedLocation=W232`, `department`, `jobSalaryRange`, `officialLanguage`), are
+`addedLocation=W268`, `department`, `jobSalaryRange`, `officialLanguage`), are
 stored in the JSF session only when it is present, and are **reset to the
 whole board** by any later request that carries it — so paging omits it and
 walks the stored search, which makes a search a conversation and the exchange
-is locked like gojobs. An earlier probe sent `wLocation=232` (a display-button
+is locked like gojobs. An earlier probe sent `wLocation=268` (a display-button
 index from the page's script, not an input name), saw it silently ignored and
 concluded the location filter could not be applied; the input name works. The
 page echoes every criterion it applied as an `addTopSearchCritButton` call and
@@ -738,4 +744,5 @@ Do NOT test against the production version (Docker image from GHCR).
 - `docs/architecture.md` — System design: fetchaller vs wafer boundary, content modules, search, HTTP transport
 - `docs/site-apis.md` — Site-specific API clients: AliExpress MTop, Mouser/DigiKey, Kijiji GraphQL, Craigslist SAPI, Facebook Marketplace GraphQL, eBay search extraction, realtor.ca (api2 home search + SSR listings + `search_realtor` tool), aartech.ca (React listing API + embedded product blob; no prices in HTML), vacuumwars.com (robot-vacuum comparison tool: the full lab dataset inline as `window.vwProducts`, client-side pagination, tested vs listed-only, colour-variant collapsing), ui.com (UniFi store/techspecs `__NEXT_DATA__` spec tree, and installation guides rebuilt from their JS page assets), The Home Depot (homedepot.com via its federation-gateway GraphQL: products, search/category listings, pooled variant reviews, stores; homedepot.ca via `hdca-state` page data, the search API with its keyword redirects, and the localized price service that must follow a page), wellfound.com (Next.js/Apollo startup jobs). Job-board APIs and embed/white-label detection for Ashby, Greenhouse, Lever, Gem, Dayforce, Cornerstone, Workday, BambooHR, JazzHR, Teamtailor (JSON Feed + RSS joined on the posting UUID; filtered vs unfiltered paging). Big-tech career boards: Eightfold (Microsoft/Netflix/PayPal, two API generations), Workday search filtering, amazon.jobs (incl. inline pay bands), Apple SSR hydration, Meta persisted GraphQL, Uber. gojobs.gov.on.ca (Ontario Public Service: ASP.NET WebForms postback listing, JSON-array facets, no keyword search). jobbank.gc.ca (federal Job Bank: city_id-gated location, keyword silently dropped for some terms, radius search). emploisfp-psjobs.cfp-psc.gc.ca (GC Jobs: two-flag second-part listing, session-stored search and paging, criteria echo, external/legacy posting shapes). ca.indeed.com (embedded Mosaic job-card JSON; postings from `window._rootProps.preloadedVJData` since Indeed dropped their JSON-LD and expiry date; one stable anonymous result page).
 - `docs/spa-discovery.md` — SPA API discovery (`src/fetchaller/discovery/`): observing a page in a browser and replaying what it made, so an endpoint's shape never needs bundle archaeology again. Ranking (why coverage and record count are directly opposed), the oracle (why a 200 that means "malformed" is the core problem), minimization, mint steps, and the measured per-board results
+- `docs/food-sources.md` — Grocery and manufacturer clients, all wired into `fetch` (`food/page.py` dispatcher, `food/sites/`; readers in `src/fetchaller/food/`): per site the URLs served, data source, the store or region prices are for, what it lacks (UPC, label, price) and the traps that change behaviour.
 - `docs/testing.md` — Test organization, writing tests, live testing rules, test URLs

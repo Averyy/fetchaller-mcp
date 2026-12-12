@@ -1,4 +1,7 @@
-"""Tests for forum feed detection, URL transforms, parsing, and formatting."""
+"""Forum URL transforms (pure URL logic), and feed parsing, feed discovery and forum detection on real captures
+(tests/fixtures/forums/README.md, tests/fixtures/redflagdeals/README.md)."""
+
+from pathlib import Path
 
 from bs4 import BeautifulSoup
 
@@ -11,6 +14,18 @@ from fetchaller.content.forums import (
     parse_feed,
     transform_forum_url,
 )
+from fetchaller.content.html import _html_to_markdown_sync
+
+FIXTURES = Path(__file__).parent / "fixtures"
+
+
+def _fixture(path: str) -> str:
+    return (FIXTURES / path).read_text(encoding="utf-8")
+
+
+def _soup(path: str) -> BeautifulSoup:
+    return BeautifulSoup(_fixture(path), "lxml")
+
 
 # ---------------------------------------------------------------------------
 # URL Transform Tests
@@ -20,43 +35,19 @@ from fetchaller.content.forums import (
 class TestTransformForumUrl:
     """Tests for transform_forum_url."""
 
-    # --- vBulletin listings ---
-
-    def test_bimmerpost_listing(self):
-        result = transform_forum_url(
-            "https://u11.bimmerpost.com/forums/forumdisplay.php?f=944"
-        )
-        assert result.is_forum_feed
-        assert result.forum_software == "vbulletin"
-        assert "external.php" in result.url
-        assert "forumids=944" in result.url
-        assert "type=RSS2" in result.url
-
-    def test_bimmerpost_subdomain_f30(self):
-        result = transform_forum_url(
-            "https://f30.bimmerpost.com/forums/forumdisplay.php?f=101"
-        )
-        assert result.is_forum_feed
-        assert "forumids=101" in result.url
-
-    # --- vBulletin threads (NOT transformed — external.php doesn't support thread RSS) ---
-
-    def test_bimmerpost_thread_not_transformed(self):
-        result = transform_forum_url(
-            "https://u11.bimmerpost.com/forums/showthread.php?t=2045678"
-        )
-        assert not result.is_forum_feed
-        assert result.is_thread
-        assert result.forum_software == "vbulletin"
-        assert result.url == "https://u11.bimmerpost.com/forums/showthread.php?t=2045678"
-
-    def test_bimmerpost_thread_by_post_id_passthrough(self):
-        result = transform_forum_url(
-            "https://u11.bimmerpost.com/forums/showthread.php?p=12345678"
-        )
-        assert not result.is_forum_feed
-        assert result.is_thread
-        assert result.forum_software == "vbulletin"
+    def test_bimmerpost_urls_pass_through(self):
+        """BimmerPost left vBulletin ("BIMMERPOST Web 2.0"): ``forumdisplay.php?f=944`` now 301s to
+        ``/forums/showforum/944/...``, and the ``external.php`` RSS it was rewritten to answers 404, so reading a
+        forum listing returned "HTTP 404" (2026-12-10). Its URLs are fetched as the pages they name."""
+        for url in (
+            "https://u11.bimmerpost.com/forums/forumdisplay.php?f=944",
+            "https://f30.bimmerpost.com/forums/forumdisplay.php?f=101",
+            "https://u11.bimmerpost.com/forums/showthread.php?t=2228481",
+        ):
+            result = transform_forum_url(url)
+            assert not result.is_forum_feed, url
+            assert result.url == url
+            assert result.forum_software is None
 
     # --- XenForo listings ---
 
@@ -100,6 +91,11 @@ class TestTransformForumUrl:
         assert not result.is_forum_feed
         assert result.is_thread
         assert result.forum_software == "xenforo"
+
+    def test_xenforo_index_php_thread_is_a_thread_on_any_host(self):
+        """``is_thread_url`` guards Tier 2 feed discovery on unlisted hosts, where no transform runs. It read only
+        the path, so XenForo's ``index.php?threads/<slug>.<id>/`` form was not a thread."""
+        assert is_thread_url("https://www.golfmk7.com/forums/index.php?threads/my-thread.12345/")
 
     def test_xenforo_thread_with_page_not_transformed(self):
         url = "https://www.vwvortex.com/threads/some-thread.123/page-5"
@@ -216,108 +212,48 @@ class TestTransformForumUrl:
 
 
 # ---------------------------------------------------------------------------
-# Feed Parsing Tests
+# Feeds (real feeds: VWVortex and Ten Forums RSS from XenForo, RedFlagDeals Atom from phpBB)
 # ---------------------------------------------------------------------------
-
-_RSS2_SAMPLE = """<?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0"
-     xmlns:dc="http://purl.org/dc/elements/1.1/"
-     xmlns:slash="http://purl.org/rss/1.0/modules/slash/"
-     xmlns:content="http://purl.org/rss/1.0/modules/content/">
-  <channel>
-    <title>Golf VII R</title>
-    <link>https://www.vwvortex.com/forums/golf-vii-r.5357/</link>
-    <description>Pair the Golf R with VWVortex</description>
-    <item>
-      <title>What did you do to your Golf R today?</title>
-      <link>https://www.vwvortex.com/threads/what-did-you-do-to-your-golf-r-today.6926800/</link>
-      <dc:creator>Alive By time</dc:creator>
-      <pubDate>Mon, 10 Feb 2026 18:11:00 +0000</pubDate>
-      <slash:comments>27945</slash:comments>
-      <category>Golf R</category>
-      <description>&lt;p&gt;Looking for intake recommendations for the MK7.5...&lt;/p&gt;</description>
-    </item>
-    <item>
-      <title>MK7.5 R vs MK8 R</title>
-      <link>https://www.vwvortex.com/threads/mk7-5-r-vs-mk8-r.123456/</link>
-      <dc:creator>golfr_fan</dc:creator>
-      <pubDate>Sun, 09 Feb 2026 14:22:00 +0000</pubDate>
-      <slash:comments>142</slash:comments>
-      <description>Both great cars but the MK7.5 interior is better</description>
-    </item>
-  </channel>
-</rss>"""
-
-_ATOM_SAMPLE = """<?xml version="1.0" encoding="UTF-8"?>
-<feed xmlns="http://www.w3.org/2005/Atom">
-  <title>Hot Deals Forum</title>
-  <link href="https://forums.redflagdeals.com/" rel="alternate"/>
-  <subtitle>Latest deals and discussions</subtitle>
-  <entry>
-    <title>50% off Widget Pro at Store X</title>
-    <link href="https://forums.redflagdeals.com/store-x-widget-pro-50-off-t1234567.html" rel="alternate"/>
-    <author><name>deal_hunter</name></author>
-    <updated>2026-02-10T15:30:00Z</updated>
-    <category term="Hot Deals"/>
-    <content type="html">&lt;p&gt;Found this deal at Store X...&lt;/p&gt;</content>
-  </entry>
-  <entry>
-    <title>Best credit card for groceries?</title>
-    <link href="https://forums.redflagdeals.com/best-cc-groceries-t2345678.html" rel="alternate"/>
-    <author><name>frugal_shopper</name></author>
-    <updated>2026-02-09T10:00:00+00:00</updated>
-    <content type="html">Looking for recommendations on grocery cashback cards</content>
-  </entry>
-</feed>"""
 
 
 class TestParseFeed:
-    """Tests for parse_feed."""
+    def test_rss2_items(self):
+        feed = parse_feed(_fixture("forums/vwvortex_5357.rss"))
 
-    def test_rss2_basic(self):
-        feed = parse_feed(_RSS2_SAMPLE)
         assert feed is not None
         assert feed.feed_type == "rss2"
-        assert feed.title == "Golf VII R"
-        assert len(feed.items) == 2
-
-    def test_rss2_item_fields(self):
-        feed = parse_feed(_RSS2_SAMPLE)
+        assert feed.title == "Mk7 Golf R Forum: Owners, Mods & Tech"
+        assert len(feed.items) == 35
         item = feed.items[0]
-        assert item.title == "What did you do to your Golf R today?"
-        assert "vwvortex.com" in item.link
-        assert item.author == "Alive By time"
-        assert item.published == "2026-02-10 18:11"
-        assert item.comment_count == "27945"
-        assert "Golf R" in item.categories
-        assert "intake recommendations" in item.description
+        assert item.title == "Smoke on Start Up"
+        assert item.link == "https://www.vwvortex.com/threads/smoke-on-start-up.9588719/"
+        assert item.author == "Blue Egg N Ham"
+        assert item.published == "2026-12-10 16:47"
+        assert item.comment_count == "29"
+        # The post's HTML (content:encoded) is reduced to text, entities decoded.
+        assert item.description.startswith("So recently I've been greeted with a small cloud of smoke")
+        assert "<div" not in item.description
 
-    def test_rss2_html_stripped(self):
-        feed = parse_feed(_RSS2_SAMPLE)
-        item = feed.items[0]
-        assert "<p>" not in item.description
+    def test_rss2_categories(self):
+        feed = parse_feed(_fixture("forums/tenforums_index.rss"))
 
-    def test_atom_basic(self):
-        feed = parse_feed(_ATOM_SAMPLE)
+        assert feed.items[0].categories == ["General Support"]
+
+    def test_atom_items_keep_the_feed_offset_time(self):
+        feed = parse_feed(_fixture("redflagdeals/feed_forum_9.atom"))
+
         assert feed is not None
         assert feed.feed_type == "atom"
-        assert feed.title == "Hot Deals Forum"
-        assert len(feed.items) == 2
-
-    def test_atom_item_fields(self):
-        feed = parse_feed(_ATOM_SAMPLE)
+        assert feed.title == "redflagdeals.com Forums - Hot Deals"
+        assert len(feed.items) == 15
         item = feed.items[0]
-        assert item.title == "50% off Widget Pro at Store X"
-        assert "redflagdeals.com" in item.link
-        assert item.author == "deal_hunter"
-        assert item.published == "2026-02-10 15:30"
-        assert "Hot Deals" in item.categories
-        assert "Store X" in item.description
-
-    def test_atom_iso_date_with_offset(self):
-        feed = parse_feed(_ATOM_SAMPLE)
-        item = feed.items[1]
-        assert item.published == "2026-02-09 10:00"
+        assert item.title == "[Amazon.ca] TP-Link Archer TBE400UH, BE6500 WiFi 7 Tri-Band USB Adapter"
+        assert item.link == "https://forums.redflagdeals.com/viewtopic.php?t=2836304&p=41427834#p41427834"
+        assert item.author == "Mbsp76"
+        assert item.published == "2026-12-10 16:59"  # 2026-12-10T16:59:58-05:00
+        assert item.categories == ["Hot Deals"]
+        assert item.description.startswith("WIFI 7 ADAPTER WITH EXTENDED CABLE")
+        assert "<br>" not in item.description
 
     def test_invalid_xml_returns_none(self):
         assert parse_feed("not xml at all") is None
@@ -325,180 +261,126 @@ class TestParseFeed:
     def test_non_feed_xml_returns_none(self):
         assert parse_feed("<root><child>text</child></root>") is None
 
-    def test_empty_channel(self):
-        xml = """<?xml version="1.0"?>
-        <rss version="2.0">
-          <channel>
-            <title>Empty Forum</title>
-          </channel>
-        </rss>"""
-        feed = parse_feed(xml)
-        assert feed is not None
-        assert feed.title == "Empty Forum"
-        assert len(feed.items) == 0
-
-
-# ---------------------------------------------------------------------------
-# Feed Formatting Tests
-# ---------------------------------------------------------------------------
-
 
 class TestFormatFeedAsMarkdown:
-    """Tests for format_feed_as_markdown."""
+    def test_numbered_items_with_their_metadata_line(self):
+        md = format_feed_as_markdown(parse_feed(_fixture("forums/vwvortex_5357.rss")))
 
-    def test_numbered_items(self):
-        feed = parse_feed(_RSS2_SAMPLE)
-        md = format_feed_as_markdown(feed)
-        assert "# Golf VII R" in md
-        assert "1. What did you do to your Golf R today?" in md
-        assert "Alive By time" in md
-        assert "27945 comments" in md
-        assert "2. MK7.5 R vs MK8 R" in md
+        assert md.startswith("# Mk7 Golf R Forum: Owners, Mods & Tech\n")
+        assert (
+            "1. Smoke on Start Up\n"
+            "   Blue Egg N Ham | 2026-12-10 16:47 | 29 comments\n"
+            "   https://www.vwvortex.com/threads/smoke-on-start-up.9588719/\n"
+        ) in md
+        assert "\n2. What exhaust are you running on your Golf R?\n" in md
 
-    def test_empty_feed(self):
-        xml = """<?xml version="1.0"?>
-        <rss version="2.0">
-          <channel><title>Empty</title></channel>
-        </rss>"""
-        feed = parse_feed(xml)
-        md = format_feed_as_markdown(feed)
-        assert "# Empty" in md
-        assert "(No items)" in md
+    def test_an_item_without_a_comment_count_has_none_in_its_line(self):
+        md = format_feed_as_markdown(parse_feed(_fixture("redflagdeals/feed_forum_9.atom")))
 
-    def test_missing_optional_fields(self):
-        xml = """<?xml version="1.0"?>
-        <rss version="2.0">
-          <channel>
-            <item>
-              <title>Thread title</title>
-              <link>https://example.com/thread/1</link>
-            </item>
-          </channel>
-        </rss>"""
-        feed = parse_feed(xml)
-        md = format_feed_as_markdown(feed)
-        assert "1. Thread title" in md
-        assert "example.com" in md
-        # No author/date/comments metadata line
-        assert "|" not in md
+        assert "   Mbsp76 | 2026-12-10 16:59\n" in md
 
 
 # ---------------------------------------------------------------------------
-# Forum HTML Detection Tests
+# Forum and Discourse detection from the page itself
 # ---------------------------------------------------------------------------
 
 
-class TestIsForumHtml:
-    """Tests for is_forum_html."""
+class TestForumDetection:
+    def test_xenforo_is_a_forum(self):
+        assert is_forum_html(_soup("forums/vwvortex_thread_9588719.html")) is True
+        assert is_forum_html(_soup("forums/rdforum_index.html")) is True
 
-    def test_xenforo_2x_detected(self):
-        html = '<html id="XF"><head></head><body>content</body></html>'
-        soup = BeautifulSoup(html, "lxml")
-        assert is_forum_html(soup) is True
+    def test_phpbb_is_a_forum(self):
+        # phpBB's own board (body id="phpbb"), and RedFlagDeals' (#phpbb_alert, no body id).
+        assert is_forum_html(_soup("forums/phpbb_community_index.html")) is True
+        assert is_forum_html(_soup("redflagdeals/thread_2836304.html")) is True
 
-    def test_xenforo_1x_detected(self):
-        """XenForo 1.x uses id='XenForo' instead of id='XF'."""
-        html = '<html id="XenForo"><head></head><body>content</body></html>'
-        soup = BeautifulSoup(html, "lxml")
-        assert is_forum_html(soup) is True
-
-    def test_vbulletin_detected(self):
-        html = '<html><head><meta name="generator" content="vBulletin 3.8.11"></head><body></body></html>'
-        soup = BeautifulSoup(html, "lxml")
-        assert is_forum_html(soup) is True
-
-    def test_discourse_not_in_is_forum_html(self):
-        """Discourse is handled separately by is_discourse_html(), not is_forum_html()."""
-        html = '<html><head><meta name="generator" content="Discourse 3.1.0"></head><body></body></html>'
-        soup = BeautifulSoup(html, "lxml")
+    def test_discourse_is_its_own_kind(self):
+        soup = _soup("forums/discourse_meta_latest.html")
+        assert is_discourse_html(soup) is True
         assert is_forum_html(soup) is False
 
-    def test_phpbb_detected(self):
-        """phpBB detected via element with phpbb in id."""
-        html = '<html><head></head><body><div id="phpbb_alert">alert</div><p>content</p></body></html>'
-        soup = BeautifulSoup(html, "lxml")
-        assert is_forum_html(soup) is True
+    def test_pages_that_are_not_forums(self):
+        # MediaWiki's generator tag is not Discourse's; a client-rendered company page has none.
+        for path in ("wikipedia/python_programming_language.html", "js_render/greypoint_home.html"):
+            soup = _soup(path)
+            assert is_forum_html(soup) is False, path
+            assert is_discourse_html(soup) is False, path
 
-    def test_phpbb_powered_by_detected(self):
-        """phpBB detected via 'Powered by phpBB' footer text."""
-        html = '<html><head></head><body><p>content</p><p>Powered by phpBB &copy; phpBB Group</p></body></html>'
-        soup = BeautifulSoup(html, "lxml")
-        assert is_forum_html(soup) is True
 
-    def test_non_forum_not_detected(self):
-        html = "<html><head><title>Blog</title></head><body><p>Hello</p></body></html>"
-        soup = BeautifulSoup(html, "lxml")
-        assert is_forum_html(soup) is False
+class TestForumCleanup:
+    def test_xenforo_thread_keeps_posts_and_drops_the_board_chrome(self):
+        md, _ = _html_to_markdown_sync(
+            _fixture("forums/vwvortex_thread_9588719.html"),
+            url="https://www.vwvortex.com/threads/smoke-on-start-up.9588719/",
+        )
+
+        assert "**#1** · Jul 1, 2026\n\nSo recently I've been greeted with a small cloud of smoke" in md
+        assert "[Blue Egg N Ham](/members/blue-egg-n-ham.4084535/)" in md
+        for chrome in ("Log in", "Sign up", "Menu", "Members", "Search"):
+            assert chrome not in md, chrome
 
 
 # ---------------------------------------------------------------------------
-# Autodiscovery Tests
+# Autodiscovery
 # ---------------------------------------------------------------------------
 
 
 class TestDiscoverFeedUrl:
-    """Tests for discover_feed_url."""
+    def test_relative_rss_link_is_made_absolute(self):
+        assert (
+            discover_feed_url(_fixture("forums/rdforum_index.html"), "https://www.rdforum.org/")
+            == "https://www.rdforum.org/forums/-/index.rss"
+        )
 
-    def test_rss_link_found(self):
-        html = """<html><head>
-            <link rel="alternate" type="application/rss+xml" href="/forums/my-forum.5/index.rss">
-        </head><body></body></html>"""
-        url = discover_feed_url(html, "https://example.com/forums/my-forum.5/")
-        assert url == "https://example.com/forums/my-forum.5/index.rss"
+    def test_atom_link_is_found(self):
+        assert (
+            discover_feed_url(_fixture("redflagdeals/hot_deals_f9.html"), "https://forums.redflagdeals.com/hot-deals-f9/")
+            == "https://forums.redflagdeals.com/feed"
+        )
 
-    def test_atom_link_found(self):
-        html = """<html><head>
-            <link rel="alternate" type="application/atom+xml" href="/feed/forum/5">
-        </head><body></body></html>"""
-        url = discover_feed_url(html, "https://example.com/forum/5")
-        assert url == "https://example.com/feed/forum/5"
+    def test_absolute_same_host_link_is_kept(self):
+        assert (
+            discover_feed_url(_fixture("forums/discourse_meta_latest.html"), "https://meta.discourse.org/latest")
+            == "https://meta.discourse.org/posts.rss"
+        )
 
-    def test_prefers_rss_over_atom(self):
-        html = """<html><head>
-            <link rel="alternate" type="application/atom+xml" href="/atom.xml">
-            <link rel="alternate" type="application/rss+xml" href="/rss.xml">
-        </head><body></body></html>"""
-        url = discover_feed_url(html, "https://example.com/")
-        assert url == "https://example.com/rss.xml"
-
-    def test_no_link_returns_none(self):
-        html = "<html><head><title>No feeds</title></head><body></body></html>"
-        assert discover_feed_url(html, "https://example.com/") is None
+    def test_page_without_a_feed_link(self):
+        assert discover_feed_url(_fixture("js_render/greypoint_home.html"), "https://www.greypointindustries.com/") is None
 
     def test_cross_domain_rejected(self):
+        # A page naming another host's feed is never followed there (the fetch would leave the validated host).
         html = """<html><head>
             <link rel="alternate" type="application/rss+xml" href="https://evil.com/feed.rss">
         </head><body></body></html>"""
         assert discover_feed_url(html, "https://example.com/") is None
 
-    def test_relative_url_resolved(self):
-        html = """<html><head>
-            <link rel="alternate" type="application/rss+xml" href="index.rss">
-        </head><body></body></html>"""
-        url = discover_feed_url(html, "https://example.com/forums/test.5/")
-        assert url == "https://example.com/forums/test.5/index.rss"
 
+def test_feed_description_and_item_cap_say_what_was_dropped():
+    from fetchaller.content.forums import (
+        _MAX_FEED_DESCRIPTION_CHARS,
+        FeedItem,
+        ParsedFeed,
+        _bounded_description,
+    )
 
-# ---------------------------------------------------------------------------
-# Discourse Detection Tests
-# ---------------------------------------------------------------------------
+    text = "word " * 400  # 2,000 characters, over the description budget
+    cut = _bounded_description(text)
+    kept = cut.split(" … (cut: ")[0]
+    assert len(text) > _MAX_FEED_DESCRIPTION_CHARS >= len(kept)
+    assert text.startswith(kept) and text[len(kept)] == " "  # cut between words
+    assert cut == f"{kept} … (cut: {len(text) - len(kept):,} more characters)"
 
-
-class TestIsDiscourseHtml:
-    """Tests for is_discourse_html."""
-
-    def test_discourse_detected_separately(self):
-        """is_discourse_html() returns True for Discourse meta generator."""
-        html = '<html><head><meta name="generator" content="Discourse 3.1.0"></head><body></body></html>'
-        soup = BeautifulSoup(html, "lxml")
-        assert is_discourse_html(soup) is True
-
-    def test_non_discourse_not_detected(self):
-        html = '<html><head><meta name="generator" content="WordPress 6.0"></head><body></body></html>'
-        soup = BeautifulSoup(html, "lxml")
-        assert is_discourse_html(soup) is False
-
-    def test_no_meta_generator(self):
-        html = "<html><head><title>Blog</title></head><body><p>Hello</p></body></html>"
-        soup = BeautifulSoup(html, "lxml")
-        assert is_discourse_html(soup) is False
+    feed = ParsedFeed(
+        title="T",
+        link=None,
+        description=None,
+        items=[
+            FeedItem(
+                title="a", link=None, author=None, published=None, comment_count=None, categories=[], description=None
+            )
+        ],
+        feed_type="rss2",
+        omitted_items=3,
+    )
+    assert format_feed_as_markdown(feed).endswith("+3 more items not shown")

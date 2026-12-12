@@ -1,0 +1,100 @@
+{
+ "data": {
+  "products": {
+   "items": [
+    {
+     "sku": "53535801",
+     "name": "Sauce soja légère premium Xin He Liu Yue Xian (500mL)",
+     "type_id": "simple",
+     "url_key": "53535801-shiho-soy-sauce",
+     "url_suffix": ".html",
+     "stock_status": "IN_STOCK",
+     "size_label": "500mL",
+     "uom_type": 1,
+     "weight_uom": "",
+     "was_price": 0,
+     "show_price_average_weight": {
+      "isShowAverageWeight": 0,
+      "isShowPricePerLb": 0,
+      "isShowPricePerKg": 0
+     },
+     "price_range": {
+      "minimum_price": {
+       "final_price": {
+        "currency": "CAD",
+        "value": 4.99
+       }
+      }
+     },
+     "product_tags_v2": {
+      "auto_tags": [],
+      "event_tag": null
+     }
+    },
+    {
+     "sku": "53903901",
+     "name": "Pâte de soja allégée en sel Haitian (800g)",
+     "type_id": "simple",
+     "url_key": "53903901-haday-less-sodium-soybean-pst",
+     "url_suffix": ".html",
+     "stock_status": "IN_STOCK",
+     "size_label": "800g",
+     "uom_type": 1,
+     "weight_uom": "",
+     "was_price": 0,
+     "show_price_average_weight": {
+      "isShowAverageWeight": 0,
+      "isShowPricePerLb": 0,
+      "isShowPricePerKg": 0
+     },
+     "price_range": {
+      "minimum_price": {
+       "final_price": {
+        "currency": "CAD",
+        "value": 4.99
+       }
+      }
+     },
+     "product_tags_v2": {
+      "auto_tags": [],
+      "event_tag": null
+     }
+    },
+    {
+     "sku": "51443101",
+     "name": "KBR AGODASHI SAUCE SOYA 500ML",
+     "type_id": "simple",
+     "url_key": "51443101-kubara-agodashi-soy-sauce-500m",
+     "url_suffix": ".html",
+     "stock_status": "IN_STOCK",
+     "size_label": "500ml",
+     "uom_type": 1,
+     "weight_uom": "",
+     "was_price": 0,
+     "show_price_average_weight": {
+      "isShowAverageWeight": 0,
+      "isShowPricePerLb": 0,
+      "isShowPricePerKg": 0
+     },
+     "price_range": {
+      "minimum_price": {
+       "final_price": {
+        "currency": "CAD",
+        "value": 7.59
+       }
+      }
+     },
+     "product_tags_v2": {
+      "auto_tags": [],
+      "event_tag": null
+     }
+    }
+   ],
+   "page_info": {
+    "total_pages": 5,
+    "current_page": 1
+   },
+   "total_count": 163
+  }
+ }
+}

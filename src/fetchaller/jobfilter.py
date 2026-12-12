@@ -23,6 +23,9 @@ from __future__ import annotations
 import re
 import unicodedata
 
+# Shared with non-job modules (shop reviews, realtor), so it lives in content/.
+from .content._bounded import bounded as bounded
+
 # Words that carry no signal in a title or place name and would over-constrain.
 _STOPWORDS = frozenset(
     {"a", "an", "and", "for", "in", "of", "or", "the", "to", "with", "at", "on"}
@@ -182,7 +185,7 @@ def counts_line(
 
     ``exhausted`` says the client paged to the board's last page, so a gap
     between ``board_total`` and ``examined`` is the board's own arithmetic —
-    GC Jobs counted 84 for St. Catharines and its five pages served 83
+    GC Jobs counted 84 for one city and its five pages served 83
     distinct rows — and not something a narrower query would recover. Without
     it that gap printed "The remaining 1 were not examined. Narrow the query",
     which sends the reader chasing a posting that does not exist.

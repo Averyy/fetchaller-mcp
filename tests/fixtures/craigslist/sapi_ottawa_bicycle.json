@@ -1,0 +1,879 @@
+{
+ "apiVersion": 8,
+ "configId": "9ac0b8f1e74c9bb466f0f3632c41c25e00a8de2e066017279fb6c00e01e655d3",
+ "configTs": 1796860805,
+ "data": {
+  "areas": {
+   "76": {
+    "areaUnits": "ft",
+    "currency": "CAD",
+    "distanceUnits": "km",
+    "name": "ottawa"
+   }
+  },
+  "canonicalUrl": "https://www.craigslist.org/search/area/ottawa?cat=sss&query=bicycle",
+  "categoryAbbr": "sss",
+  "filters": [
+   {
+    "autocomplete": "search",
+    "label": "query",
+    "name": "query",
+    "type": "text"
+   },
+   {
+    "name": "vicinity",
+    "type": "hidden"
+   },
+   {
+    "label": "sort by",
+    "name": "sort",
+    "options": [
+     {
+      "label": "newest",
+      "value": "date"
+     },
+     {
+      "label": "oldest",
+      "value": "dateoldest"
+     },
+     {
+      "label": "relevant",
+      "value": "rel"
+     },
+     {
+      "label": "﹩→ $$$",
+      "value": "priceasc"
+     },
+     {
+      "label": "$$$ → ﹩",
+      "value": "pricedsc"
+     },
+     {
+      "label": "distance",
+      "value": "dist"
+     }
+    ],
+    "type": "select",
+    "value": "rel"
+   },
+   {
+    "checked": false,
+    "label": "free",
+    "name": "free",
+    "type": "boolean",
+    "value": 1
+   },
+   {
+    "input_prefix": "$",
+    "label": "price",
+    "maxVal": {
+     "name": "max_price",
+     "placeholder": "max"
+    },
+    "minVal": {
+     "name": "min_price",
+     "placeholder": "min"
+    },
+    "name": "price",
+    "type": "range",
+    "variant": "barchartwidget"
+   },
+   {
+    "label": "sold by",
+    "name": "purveyor",
+    "options": [
+     {
+      "label": "all",
+      "value": "all"
+     },
+     {
+      "label": "owner",
+      "value": "owner"
+     },
+     {
+      "label": "dealer",
+      "value": "dealer"
+     }
+    ],
+    "type": "select"
+   },
+   {
+    "autocomplete": "makemodel",
+    "label": "make and model",
+    "name": "auto_make_model",
+    "type": "text",
+    "variant": "text"
+   },
+   {
+    "label": "bicycle type",
+    "name": "bicycle_type",
+    "options": [
+     {
+      "label": "bmx",
+      "value": 1
+     },
+     {
+      "label": "cargo/pedicab",
+      "value": 2
+     },
+     {
+      "label": "cruiser",
+      "value": 3
+     },
+     {
+      "label": "cyclocross",
+      "value": 4
+     },
+     {
+      "label": "folding",
+      "value": 5
+     },
+     {
+      "label": "gravel",
+      "value": 15
+     },
+     {
+      "label": "hybrid/comfort",
+      "value": 6
+     },
+     {
+      "label": "kids",
+      "value": 7
+     },
+     {
+      "label": "mountain",
+      "value": 8
+     },
+     {
+      "label": "recumbent/trike",
+      "value": 9
+     },
+     {
+      "label": "road",
+      "value": 10
+     },
+     {
+      "label": "tandem",
+      "value": 11
+     },
+     {
+      "label": "track",
+      "value": 12
+     },
+     {
+      "label": "unicycle",
+      "value": 13
+     },
+     {
+      "label": "other",
+      "value": 14
+     }
+    ],
+    "type": "multi",
+    "variant": "standard"
+   },
+   {
+    "label": "wheel size",
+    "name": "bicycle_wheel_size",
+    "options": [
+     {
+      "label": "10 in",
+      "value": 1
+     },
+     {
+      "label": "12 in",
+      "value": 2
+     },
+     {
+      "label": "14 in",
+      "value": 3
+     },
+     {
+      "label": "16 in",
+      "value": 4
+     },
+     {
+      "label": "18 in",
+      "value": 5
+     },
+     {
+      "label": "20 in",
+      "value": 6
+     },
+     {
+      "label": "24 in",
+      "value": 7
+     },
+     {
+      "label": "25 in",
+      "value": 8
+     },
+     {
+      "label": "26 in",
+      "value": 9
+     },
+     {
+      "label": "26.5 in",
+      "value": 10
+     },
+     {
+      "label": "27 in",
+      "value": 11
+     },
+     {
+      "label": "27.5 in",
+      "value": 12
+     },
+     {
+      "label": "28 in",
+      "value": 13
+     },
+     {
+      "label": "29 in",
+      "value": 14
+     },
+     {
+      "label": "650B",
+      "value": 15
+     },
+     {
+      "label": "650C",
+      "value": 16
+     },
+     {
+      "label": "700C",
+      "value": 17
+     },
+     {
+      "label": "other/unknown",
+      "value": 18
+     }
+    ],
+    "type": "multi",
+    "variant": "standard"
+   },
+   {
+    "label": "bicycle frame material",
+    "name": "bicycle_frame_material",
+    "options": [
+     {
+      "label": "alloy",
+      "value": 1
+     },
+     {
+      "label": "aluminum",
+      "value": 2
+     },
+     {
+      "label": "carbon fiber",
+      "value": 3
+     },
+     {
+      "label": "composite",
+      "value": 4
+     },
+     {
+      "label": "scandium",
+      "value": 5
+     },
+     {
+      "label": "steel",
+      "value": 6
+     },
+     {
+      "label": "titanium",
+      "value": 7
+     },
+     {
+      "label": "other/unknown",
+      "value": 8
+     }
+    ],
+    "type": "multi",
+    "variant": "standard"
+   },
+   {
+    "label": "suspension",
+    "name": "bicycle_suspension",
+    "options": [
+     {
+      "label": "none (rigid)",
+      "value": 1
+     },
+     {
+      "label": "suspension fork (hardtail)",
+      "value": 2
+     },
+     {
+      "label": "frame and fork (full suspension)",
+      "value": 3
+     },
+     {
+      "label": "other/unknown",
+      "value": 4
+     }
+    ],
+    "type": "multi",
+    "variant": "standard"
+   },
+   {
+    "label": "brake type",
+    "name": "bicycle_brake_type",
+    "options": [
+     {
+      "label": "caliper",
+      "value": 1
+     },
+     {
+      "label": "cantilever",
+      "value": 2
+     },
+     {
+      "label": "coaster",
+      "value": 3
+     },
+     {
+      "label": "disc (hydraulic)",
+      "value": 4
+     },
+     {
+      "label": "disc (mechanical)",
+      "value": 5
+     },
+     {
+      "label": "drum",
+      "value": 6
+     },
+     {
+      "label": "gyro/bmx",
+      "value": 7
+     },
+     {
+      "label": "hydraulic rim brakes",
+      "value": 8
+     },
+     {
+      "label": "none",
+      "value": 9
+     },
+     {
+      "label": "u-brakes",
+      "value": 10
+     },
+     {
+      "label": "v-brakes",
+      "value": 11
+     },
+     {
+      "label": "other/unknown",
+      "value": 12
+     }
+    ],
+    "type": "multi",
+    "variant": "standard"
+   },
+   {
+    "label": "handlebar type",
+    "name": "bicycle_handlebar_type",
+    "options": [
+     {
+      "label": "aero",
+      "value": 1
+     },
+     {
+      "label": "bmx",
+      "value": 2
+     },
+     {
+      "label": "bullhorn",
+      "value": 3
+     },
+     {
+      "label": "cruiser",
+      "value": 4
+     },
+     {
+      "label": "downhill",
+      "value": 5
+     },
+     {
+      "label": "drop",
+      "value": 6
+     },
+     {
+      "label": "flat",
+      "value": 7
+     },
+     {
+      "label": "riser",
+      "value": 8
+     },
+     {
+      "label": "triathlon",
+      "value": 9
+     },
+     {
+      "label": "other/unknown",
+      "value": 10
+     }
+    ],
+    "type": "multi",
+    "variant": "standard"
+   },
+   {
+    "label": "electric assist",
+    "name": "bicycle_electric_assist",
+    "options": [
+     {
+      "label": "none",
+      "value": 1
+     },
+     {
+      "label": "pedal assist",
+      "value": 2
+     },
+     {
+      "label": "throttle",
+      "value": 3
+     },
+     {
+      "label": "other",
+      "value": 4
+     }
+    ],
+    "type": "multi",
+    "variant": "standard"
+   },
+   {
+    "label": "condition",
+    "name": "condition",
+    "options": [
+     {
+      "label": "new",
+      "value": 10
+     },
+     {
+      "label": "like new",
+      "value": 20
+     },
+     {
+      "label": "excellent",
+      "value": 30
+     },
+     {
+      "label": "good",
+      "value": 40
+     },
+     {
+      "label": "fair",
+      "value": 50
+     },
+     {
+      "label": "salvage",
+      "value": 60
+     }
+    ],
+    "type": "multi",
+    "variant": "standard"
+   },
+   {
+    "form": [
+     {
+      "label": "search titles only",
+      "name": "srchType",
+      "type": "boolean",
+      "value": "T"
+     },
+     {
+      "label": "has image",
+      "name": "hasPic",
+      "type": "boolean",
+      "value": 1
+     },
+     {
+      "label": "posted today",
+      "name": "postedToday",
+      "type": "boolean",
+      "value": 1
+     },
+     {
+      "label": "hide duplicates",
+      "name": "bundleDuplicates",
+      "type": "boolean",
+      "value": 1
+     }
+    ],
+    "name": "basic bools",
+    "type": "group"
+   },
+   {
+    "form": [
+     {
+      "label": "cryptocurrency ok",
+      "name": "crypto_currency_ok",
+      "type": "boolean",
+      "value": 1,
+      "variant": "checkbox"
+     },
+     {
+      "label": "delivery available",
+      "name": "delivery_available",
+      "type": "boolean",
+      "value": 1,
+      "variant": "checkbox"
+     }
+    ],
+    "name": "crypto_currency_ok",
+    "type": "group"
+   },
+   {
+    "label": "language of posting",
+    "name": "language",
+    "options": [
+     {
+      "label": "afrikaans",
+      "value": 1
+     },
+     {
+      "label": "català",
+      "value": 2
+     },
+     {
+      "label": "dansk",
+      "value": 3
+     },
+     {
+      "label": "deutsch",
+      "value": 4
+     },
+     {
+      "label": "english",
+      "value": 5
+     },
+     {
+      "label": "español",
+      "value": 6
+     },
+     {
+      "label": "suomi",
+      "value": 7
+     },
+     {
+      "label": "français",
+      "value": 8
+     },
+     {
+      "label": "italiano",
+      "value": 9
+     },
+     {
+      "label": "nederlands",
+      "value": 10
+     },
+     {
+      "label": "norsk",
+      "value": 11
+     },
+     {
+      "label": "português",
+      "value": 12
+     },
+     {
+      "label": "svenska",
+      "value": 13
+     },
+     {
+      "label": "filipino",
+      "value": 14
+     },
+     {
+      "label": "türkçe",
+      "value": 15
+     },
+     {
+      "label": "中文",
+      "value": 16
+     },
+     {
+      "label": "العربية",
+      "value": 17
+     },
+     {
+      "label": "日本語",
+      "value": 18
+     },
+     {
+      "label": "한국말",
+      "value": 19
+     },
+     {
+      "label": "русский",
+      "value": 20
+     },
+     {
+      "label": "tiếng việt",
+      "value": 21
+     }
+    ],
+    "type": "multi",
+    "variant": "standard"
+   }
+  ],
+  "hubLinks": [],
+  "humanReadableParams": [
+   {
+    "key": "query",
+    "name": "search terms",
+    "value": "bicycle"
+   }
+  ],
+  "items": [
+   {
+    "categoryAbbr": "bop",
+    "categoryId": "197",
+    "dedupeKey": "f67306572f6fd6c382d1b0796db7c29a",
+    "images": [
+     "3:00w0w_ibpYPXV0RSx_0gw0co",
+     "3:00i0i_gA6apAQm5mn_0gw0co"
+    ],
+    "location": {
+     "areaId": 76,
+     "hostname": "ottawa"
+    },
+    "postedDate": 1796934580,
+    "postingId": 8014130307,
+    "postingUuid": "jfiNvH2BaeyuEdNqkX74Pa",
+    "seo": "ottawa-giro-child-bike-helmet-46-50cm",
+    "title": "Giro Child Bike Helmet 46-50cm NEW"
+   },
+   {
+    "categoryAbbr": "bop",
+    "categoryId": "197",
+    "dedupeKey": "c7b553026197b1b356f65d0dbf60b7fd",
+    "images": [
+     "3:00303_7cjAVtYwFw8_0co0fA"
+    ],
+    "location": {
+     "areaId": 76,
+     "hostname": "ottawa"
+    },
+    "postedDate": 1796682919,
+    "postingId": 8012582328,
+    "postingUuid": "nTYSTHPLYoSf15EUpCm19X",
+    "seo": "nepean-new-bike-seat",
+    "title": "New Bike Seat"
+   },
+   {
+    "categoryAbbr": "bop",
+    "categoryId": "197",
+    "dedupeKey": "1e800286c8fff6418ae20b67a9718bfb",
+    "images": [
+     "3:00V0V_l8UHxuetuQo_0ak05O",
+     "3:00c0c_dw6eZL2ITwf_0ak05O",
+     "3:01616_itjleLvM50n_0ak05O",
+     "3:00y0y_j8amEZErcdS_0ak05O"
+    ],
+    "location": {
+     "areaId": 76,
+     "hostname": "ottawa"
+    },
+    "postedDate": 1796585870,
+    "postingId": 8011940997,
+    "postingUuid": "kPbCB1FuTnn3r837J88Mpo",
+    "seo": "nepean-vuelta-airline-mtb-hybrid-26in",
+    "title": "Vuelta Airline MTB Hybrid 26in alloy rim setç"
+   },
+   {
+    "categoryAbbr": "bop",
+    "categoryId": "197",
+    "dedupeKey": "7e9cdf01d97ae888783d7135ae7fbd45",
+    "images": [
+     "3:00H0H_2SuwJ6rU8Hi_0fG0bL"
+    ],
+    "location": {
+     "areaId": 76,
+     "hostname": "ottawa"
+    },
+    "postedDate": 1796217374,
+    "postingId": 8009619516,
+    "postingUuid": "sVZqoCaoAWGb91btLNi5Dx",
+    "seo": "nepean-bontrager-all-condition-kevlar",
+    "title": "Bontrager All condition kevlar clincher 700x23"
+   },
+   {
+    "categoryAbbr": "bop",
+    "categoryId": "197",
+    "dedupeKey": "55dfa4581b0df0051eb79467116068ba",
+    "images": [
+     "3:00303_7XSv2cI5qwI_0ak05O"
+    ],
+    "location": {
+     "areaId": 76,
+     "hostname": "ottawa"
+    },
+    "postedDate": 1795977035,
+    "postingId": 8008125528,
+    "postingUuid": "5G7VgNbowJZCYAm4Vm152F",
+    "seo": "nepean-all-metal-road-bike-fenders",
+    "title": "All metal road bike fenders"
+   },
+   {
+    "categoryAbbr": "bop",
+    "categoryId": "197",
+    "dedupeKey": "961d0b2d6d1736d085f299a4ae5318bc",
+    "images": [
+     "3:00X0X_aqRdPCNurXQ_0CI0CI",
+     "3:00808_lqC4bZwXkuz_0t20t2",
+     "3:00i0i_jCuiiUAB87d_0t20t2",
+     "3:01010_2IYCdpNVeAW_0t20t2",
+     "3:00W0W_dxnBtCw5L7M_0t20t2"
+    ],
+    "location": {
+     "areaId": 76,
+     "description": "downtown on Cooper st",
+     "hostname": "ottawa"
+    },
+    "postedDate": 1795143105,
+    "postingId": 8003550024,
+    "postingUuid": "jioMq7X3F28JRrHyzQk9xm",
+    "price": 240,
+    "priceString": "$240",
+    "seo": "ottawa-bike-battery-for-ninebot-segway",
+    "title": "e bike battery for ninebot Segway G30LP 40Volts"
+   },
+   {
+    "categoryAbbr": "bdp",
+    "categoryId": "198",
+    "dedupeKey": "f5f65143d8568551ae2cbf4edd5463ad",
+    "location": {
+     "areaId": 76,
+     "description": "VANIER",
+     "hostname": "ottawa"
+    },
+    "postedDate": 1795114402,
+    "postingId": 7990807326,
+    "postingUuid": "rkF3rHiVhLXGgLUw83Nbzo",
+    "price": 6315,
+    "priceString": "$6,315",
+    "seo": "vanier-smart-cap",
+    "title": "SMART CAP"
+   },
+   {
+    "categoryAbbr": "bop",
+    "categoryId": "197",
+    "dedupeKey": "545861b76324e643bed6c88f65f144d6",
+    "images": [
+     "3:00L0L_8K3NNsIYxyI_0ak05O",
+     "3:00808_4k1VG7hXZ1T_0ak05O"
+    ],
+    "location": {
+     "areaId": 76,
+     "hostname": "ottawa"
+    },
+    "postedDate": 1795011781,
+    "postingId": 8002573203,
+    "postingUuid": "51GQTuaGukyEioo8HUA7WC",
+    "seo": "nepean-child-bicycle-helmet-52-54cm",
+    "title": "Child bicycle helmet 52-54cmð·["
+   },
+   {
+    "categoryAbbr": "bik",
+    "categoryId": "68",
+    "dedupeKey": "c973cc2344863d531bcfe5288039350e",
+    "images": [
+     "3:00X0X_iq8JifGpJYI_0x20iA",
+     "3:00j0j_6TlV1bJwInq_0lM0t2",
+     "3:00e0e_hXLqH8ixlAk_0lM0t2",
+     "3:00e0e_1HMAuwAoBEo_0x20oM"
+    ],
+    "location": {
+     "areaId": 76,
+     "description": "Orleans",
+     "hostname": "ottawa"
+    },
+    "postedDate": 1794948064,
+    "postingId": 7986844932,
+    "postingUuid": "od1Wgc55zuVmiXXvT2sBQn",
+    "price": 1500,
+    "priceString": "$1,500",
+    "seo": "orleans-great-condition-rad-power-bike",
+    "title": "Great condition Rad Power e-bike with accessories"
+   },
+   {
+    "categoryAbbr": "bop",
+    "categoryId": "197",
+    "dedupeKey": "4d9a0838ce2bc203b6f56cef16dde4ee",
+    "images": [
+     "3:01313_iDW3hz4huL2_0ak05O"
+    ],
+    "location": {
+     "areaId": 76,
+     "hostname": "ottawa"
+    },
+    "postedDate": 1794422807,
+    "postingId": 7998997503,
+    "postingUuid": "qMteqRT2d1XNV45QbX4XZi",
+    "seo": "nepean-alloy-brake",
+    "title": "Alloy V brake…Š"
+   },
+   {
+    "categoryAbbr": "spo",
+    "categoryId": "93",
+    "dedupeKey": "e0113db0564344813a2f37fba66af374",
+    "images": [
+     "3:00000_644mvVQLkdR_04e04Q",
+     "3:00c0c_lOIW1Nx9lmd_05O0ak",
+     "3:00k0k_1Y7HeaoPWBe_05O0ak",
+     "3:00e0e_enpwEx078lC_05O0ak"
+    ],
+    "location": {
+     "areaId": 76,
+     "hostname": "ottawa"
+    },
+    "postedDate": 1793800094,
+    "postingId": 7995024714,
+    "postingUuid": "4qbWd8vJkrYsmnaVFNeDUr",
+    "seo": "nepean-new-multi-sport-helmet",
+    "title": "NEW multi sport helmet"
+   },
+   {
+    "categoryAbbr": "bik",
+    "categoryId": "68",
+    "dedupeKey": "46efbad6bfa6a575cfd669d2fb95779c",
+    "images": [
+     "3:00u0u_bHuEEwQ7J5K_0ak05O",
+     "3:00z0z_jaZ4hk2hSzu_0ak05O",
+     "3:00f0f_jytY2mp1xYP_05O0ak"
+    ],
+    "location": {
+     "areaId": 76,
+     "hostname": "ottawa"
+    },
+    "postedDate": 1793231826,
+    "postingId": 7991610060,
+    "postingUuid": "97cGmmcTziGSEsLKPuV5jx",
+    "seo": "kanata-vintage-raleigh-record-12-speed",
+    "title": "Vintage Raleigh record 12 speed road bike"
+   }
+  ],
+  "lang": "en_US",
+  "location": {
+   "areaId": 76,
+   "city": "ottawa-hull-gatineau",
+   "country": "CA",
+   "lat": 45.421398,
+   "lon": -75.691902,
+   "postal": "",
+   "radius": 60,
+   "region": "ON",
+   "url": "ottawa.craigslist.org"
+  },
+  "params": {
+   "query": "bicycle"
+  },
+  "relatedSearches": [],
+  "totalResultCount": 12,
+  "updated": 1796938848
+ },
+ "errors": []
+}

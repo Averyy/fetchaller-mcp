@@ -2,7 +2,8 @@
 
 from __future__ import annotations
 
-from ..jobfilter import counts_line
+from ..jobfilter import bounded, counts_line
+from .api import dollars
 
 _MARKDOWN_ESCAPE = str.maketrans({ch: "\\" + ch for ch in "\\`*_[]()#<>|"})
 _MAX_FIELD_CHARS = 300
@@ -12,7 +13,8 @@ _SUMMARY_FIELDS = ("employer", "location", "salary", "posted")
 
 def _clean(value, limit: int = _MAX_FIELD_CHARS) -> str:
     text = " ".join(str(value or "").split())
-    return text[:limit].translate(_MARKDOWN_ESCAPE)
+    kept, marker = bounded(text, limit)
+    return kept.translate(_MARKDOWN_ESCAPE) + marker
 
 
 def render_search_results(
@@ -67,9 +69,9 @@ def _band(job: dict) -> str:
     # Joined rather than interpolated: an unknown unit makes `suffix` empty, and
     # "$19 - $23  CAD" (two spaces) is the kind of detail that reads as a bug.
     if low and high and low != high:
-        head = f"${low:,.0f} - ${high:,.0f}"
+        head = f"{dollars(low)} - {dollars(high)}"
     elif low or high:
-        head = f"${low or high:,.0f}"
+        head = dollars(low or high)
     else:
         return ""
     return " ".join(part for part in (head, suffix, currency) if part)

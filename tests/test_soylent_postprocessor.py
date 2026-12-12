@@ -1,216 +1,91 @@
-"""Unit tests for Soylent regex postprocessor.
+"""Soylent's Shopify stores, from real captures (tests/fixtures/soylent/README.md)."""
 
-Tests postprocess_soylent() in isolation to verify each pattern works correctly,
-and is_soylent() for URL detection.
-"""
+from pathlib import Path
 
-from fetchaller.content.soylent import is_soylent, postprocess_soylent
+import pytest
 
+from fetchaller.content.html import _html_to_markdown_sync
+from fetchaller.content.soylent import is_soylent
 
-class TestIsSoylent:
-    """URL detection for Soylent domains."""
-
-    def test_soylent_ca_www(self):
-        assert is_soylent("https://www.soylent.ca/products/soylent-drink-creamy-chocolate")
-
-    def test_soylent_com_www(self):
-        assert is_soylent("https://www.soylent.com/products/soylent-drink")
-
-    def test_soylent_ca_bare(self):
-        assert is_soylent("https://soylent.ca/collections/all")
-
-    def test_soylent_com_bare(self):
-        assert is_soylent("https://soylent.com/collections/all")
-
-    def test_not_soylent(self):
-        assert not is_soylent("https://example.com/soylent")
-
-    def test_not_fake_soylent(self):
-        assert not is_soylent("https://notsoylent.com/products")
+FIXTURES = Path(__file__).parent / "fixtures" / "soylent"
+CA_PRODUCT = ("ca_product_soylent-drink-creamy-chocolate.html",
+              "https://www.soylent.ca/products/soylent-drink-creamy-chocolate")
+COM_PRODUCT = ("com_product_soylent-complete-energy-chocolate.html",
+               "https://soylent.com/products/soylent-complete-energy-chocolate")
+CA_COLLECTION = ("ca_collections_all.html", "https://www.soylent.ca/collections/all")
 
 
-class TestPostprocessSoylent:
-    """Regex postprocessor patterns."""
+def _render(page: tuple[str, str]) -> str:
+    name, url = page
+    return _html_to_markdown_sync((FIXTURES / name).read_text(encoding="utf-8"), url=url)[0]
 
-    def test_removes_subscribe_save_noise(self):
-        md = "Product info\nSubscribe & Save 25%\nOne-Time Purchase\nPrepaid Subscription\nMore content"
-        result = postprocess_soylent(md)
-        assert "Subscribe & Save" not in result
-        assert "One-Time Purchase" not in result
-        assert "Prepaid Subscription" not in result
-        assert "Product info" in result
-        assert "More content" in result
 
-    def test_removes_duplicate_benefits_sections(self):
-        md = (
-            "# Product\n\n"
-            "## The Benefits of Drinking Soylent\n\n"
-            "- Complete nutrition\n- 400 calories\n\n"
-            "---\n\n"
-            "## The Benefits of Drinking Soylent\n\n"
-            "- Complete nutrition\n- 400 calories\n\n"
-            "---\n\n"
-            "## Reviews"
-        )
-        result = postprocess_soylent(md)
-        assert result.count("Benefits of Drinking Soylent") == 1
-        assert "Complete nutrition" in result
-        assert "Reviews" in result
+@pytest.mark.parametrize(
+    ("url", "expected"),
+    [
+        ("https://www.soylent.ca/products/soylent-drink-creamy-chocolate", True),
+        ("https://soylent.ca/collections/all", True),
+        ("https://www.soylent.com/products/soylent-drink", True),
+        ("https://soylent.com/collections/all", True),
+        ("https://example.com/soylent", False),
+        ("https://notsoylent.com/products", False),
+    ],
+)
+def test_soylent_hosts(url, expected):
+    assert is_soylent(url) is expected
 
-    def test_removes_review_voting_ui(self):
-        md = "Great taste!\nWas this helpful?\nYes (5)\nNo (0)\nNext review"
-        result = postprocess_soylent(md)
-        assert "Was this helpful" not in result
-        assert "Great taste" in result
-        assert "Next review" in result
 
-    def test_removes_radio_button_artifacts(self):
-        md = "(/) Subscribe & Save\n( ) One-Time Purchase\nProduct details"
-        result = postprocess_soylent(md)
-        assert "(/) " not in result
-        assert "( ) " not in result
-        assert "Product details" in result
+class TestProductPage:
+    def test_stock_count_is_read_from_the_store_data(self):
+        """soylent.ca's gsf_conversion_data carries the variant's inventory; it is shown under the product."""
+        md = _render(CA_PRODUCT)
 
-    def test_preserves_product_info(self):
-        md = (
-            "# Soylent Drink Creamy Chocolate\n\n"
-            "$63.00 CAD\n\n"
-            "Each bottle of Soylent contains complete nutrition.\n\n"
-            "## FAQ\n\nWhat does it taste like?\n\nSmooth chocolate."
-        )
-        result = postprocess_soylent(md)
-        assert "Soylent Drink Creamy Chocolate" in result
-        assert "$63.00 CAD" in result
-        assert "complete nutrition" in result
-        assert "FAQ" in result
-        assert "Smooth chocolate" in result
+        assert "# complete meal\n\n**Stock: 2459 units**" in md
+        assert "__SOYLENT_" not in md
 
-    def test_preserves_reviews_content(self):
-        md = (
-            "## Customer Reviews\n\n"
-            "4.6 out of 5 stars\n\n"
-            "Great meal replacement, tastes good!\n\n"
-            "Easy to drink on the go."
-        )
-        result = postprocess_soylent(md)
-        assert "4.6 out of 5 stars" in result
-        assert "Great meal replacement" in result
-        assert "Easy to drink on the go" in result
+    def test_without_a_count_the_variant_availability_is_shown(self):
+        md = _render(COM_PRODUCT)
 
-    def test_inventory_extraction(self):
-        md = "# Soylent Drink\n\nProduct description\n\n__SOYLENT_INVENTORY_42__"
-        result = postprocess_soylent(md)
-        assert "**Stock: 42 units**" in result
-        assert "__SOYLENT_INVENTORY_" not in result
-        assert "Product description" in result
+        assert "# complete energy\n\n**Out of stock**" in md
+        assert "this product is currently out of stock." in md
+        assert "__SOYLENT_" not in md
 
-    def test_inventory_out_of_stock(self):
-        md = "# Soylent Drink\n\nProduct description\n\n__SOYLENT_INVENTORY_0__"
-        result = postprocess_soylent(md)
-        assert "**Out of stock**" in result
-        assert "__SOYLENT_INVENTORY_" not in result
+    @pytest.mark.parametrize("page", [CA_PRODUCT, COM_PRODUCT], ids=["ca", "com"])
+    def test_purchase_widget_and_review_ui_are_removed(self, page):
+        md = _render(page)
 
-    def test_available_in_stock(self):
-        md = "# Soylent Drink\n\nProduct description\n\n__SOYLENT_AVAILABLE_yes__"
-        result = postprocess_soylent(md)
-        assert "**In stock**" in result
-        assert "__SOYLENT_AVAILABLE_" not in result
-        assert "Product description" in result
+        assert "20g plant protein" in md or "15g protein, 12 brain boosting nutrients" in md
+        for noise in (
+            "subscribe & save",
+            "one-time purchase",
+            "prepaid subscription",
+            "why subscribe",
+            "(/)",
+            "sold out",
+            "add to cart",
+            "shop now",
+            "view details",
+            "duration:",
+            "was this helpful",
+            "write a review",
+            "sort most recent",
+            "verified buyer",
+            "loading...",
+            "things to consider",
+            "us vs them",
+            "best seller",
+            "\ntitle\n",
+        ):
+            assert noise not in md.lower(), noise
+        # The mobile and desktop copies of the benefits section collapse to one.
+        assert md.lower().count("benefits of drinking soylent") == 1
 
-    def test_available_out_of_stock(self):
-        md = "# Soylent Drink\n\nProduct description\n\n__SOYLENT_AVAILABLE_no__"
-        result = postprocess_soylent(md)
-        assert "**Out of stock**" in result
-        assert "__SOYLENT_AVAILABLE_" not in result
 
-    def test_inventory_takes_priority_over_available(self):
-        """When both gsf_conversion_data quantity and Shopify available exist, quantity wins."""
-        md = "# Soylent Drink\n\nProduct description\n\n__SOYLENT_INVENTORY_42__\n__SOYLENT_AVAILABLE_no__"
-        result = postprocess_soylent(md)
-        assert "**Stock: 42 units**" in result
-        assert "**Out of stock**" not in result
-        assert "__SOYLENT_" not in result
+def test_a_collection_page_claims_no_stock():
+    """A collection page's gsf_conversion_data lists every product in it. The first one's quantity -- a blender
+    bottle's 71 -- was printed under the collection heading as "Stock: 71 units" (2026-12-10)."""
+    md = _render(CA_COLLECTION)
 
-    def test_removes_button_text(self):
-        md = "Product info\nSold Out\nAdd to Cart\nShop Now\nMore content"
-        result = postprocess_soylent(md)
-        assert "Sold Out" not in result
-        assert "Add to Cart" not in result
-        assert "Shop Now" not in result
-        assert "Product info" in result
-        assert "More content" in result
-
-    def test_removes_us_vs_them(self):
-        md = (
-            "# Product\n\n"
-            "## Us vs. Them\n\n"
-            "| Feature | Soylent | Others |\n"
-            "| --- | --- | --- |\n"
-            "| Protein | 20g | 10g |\n\n"
-            "---\n\n## Reviews"
-        )
-        result = postprocess_soylent(md)
-        assert "Us vs. Them" not in result
-        assert "Reviews" in result
-
-    def test_removes_write_a_review_and_sort(self):
-        md = "Reviews section\nWrite a Review\nSort Most Recent\nActual review"
-        result = postprocess_soylent(md)
-        assert "Write a Review" not in result
-        assert "Sort Most Recent" not in result
-        assert "Actual review" in result
-
-    def test_removes_why_subscribe_heading(self):
-        md = (
-            "# Product\n\n"
-            "## Why Subscribe?\n\n"
-            "## Product Details\n\nGreat product."
-        )
-        result = postprocess_soylent(md)
-        assert "Why Subscribe" not in result
-        assert "Product Details" in result
-        assert "Great product" in result
-
-    def test_removes_5_things_to_consider(self):
-        md = (
-            "# Product\n\n"
-            "## 5 Things to Consider Before Buying Soylent\n\n"
-            "1. Nutrition\n2. Taste\n3. Convenience\n\n"
-            "---\n\n## FAQ"
-        )
-        result = postprocess_soylent(md)
-        assert "5 Things to Consider" not in result
-        assert "FAQ" in result
-
-    def test_removes_loading_text(self):
-        md = "Reviews\nLoading...\nMore content"
-        result = postprocess_soylent(md)
-        assert "Loading..." not in result
-        assert "More content" in result
-
-    def test_removes_read_more_links(self):
-        md = "Review text here.\nRead More\nNext review"
-        result = postprocess_soylent(md)
-        assert "Read More" not in result
-        assert "Review text here" in result
-
-    def test_removes_view_details(self):
-        md = "Product card\n[View Details](/products/soylent-drink)\nNext card"
-        result = postprocess_soylent(md)
-        assert "View Details" not in result
-        assert "Product card" in result
-
-    def test_removes_badge_text(self):
-        md = "Best Seller\n# Soylent Drink\nBundle & Save\nProduct info"
-        result = postprocess_soylent(md)
-        assert "Best Seller" not in result
-        assert "Bundle & Save" not in result
-        assert "Soylent Drink" in result
-
-    def test_removes_form_labels(self):
-        md = "Duration:\nTitle\nProduct content"
-        result = postprocess_soylent(md)
-        assert "Duration:" not in result
-        # "Title" on its own line is removed
-        assert "\nTitle\n" not in result
-        assert "Product content" in result
+    assert "Stock:" not in md
+    assert "In stock" not in md
+    assert "Out of stock" not in md

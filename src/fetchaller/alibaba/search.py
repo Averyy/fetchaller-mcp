@@ -85,10 +85,11 @@ def _offer_title(offer: dict) -> str:
         or len(value) > _MAX_TITLE_SOURCE_CHARS
     ):
         return ""
-    # Current live SSR embeds promotional image/span markup in ``title``.
-    # Search output is Markdown, so strip the markup instead of leaking HTML or
-    # dropping every title when the legacy ``enPureTitle`` key is absent.
-    title = " ".join(BeautifulSoup(value, "lxml").get_text(" ", strip=True).split())
+    # ``title`` carries markup: on 2026-12-10 it bolded the matched words,
+    # inside a word too ("Type-<b>C</b>"), so no separator goes between the
+    # text nodes. Search output is Markdown, so strip the markup instead of
+    # leaking HTML or dropping every title when ``enPureTitle`` is absent.
+    title = " ".join(BeautifulSoup(value, "lxml").get_text().split())
     return title if len(title) <= _MAX_TITLE_CHARS else ""
 
 
@@ -287,11 +288,14 @@ def _format_offer(idx: int, offer: dict) -> str:
     if moq:
         lines.append(f"   MOQ: {moq}")
 
-    # Product rating — combine score + count so "★4.8 (234 reviews)" is visible
+    # Product rating — combine score + count so "★4.8 (234 reviews)" is visible.
+    # An offer nobody has reviewed carries every score as "0.0" and a count of
+    # 0 (2026-12-10): no score, not a zero-star one, so zero is left out.
     review_score = bounded_number_text(
         offer.get("reviewScore") or offer.get("productScore"),
         minimum=0,
         maximum=5,
+        minimum_exclusive=True,
     )
     review_count = bounded_number_text(
         offer.get("reviewCount"),
@@ -299,6 +303,7 @@ def _format_offer(idx: int, offer: dict) -> str:
         maximum=1_000_000_000,
         integral=True,
         allow_grouping=True,
+        minimum_exclusive=True,
     )
     if review_score and review_count:
         lines.append(f"   ★{review_score} ({review_count} reviews)")
@@ -318,20 +323,20 @@ def _format_offer(idx: int, offer: dict) -> str:
     years = _bounded_offer_text(offer.get("goldSupplierYears"), 64)
     if years:
         supplier_parts.append(f"{years}")
-    svc_rating = bounded_number_text(
-        offer.get("supplierService"),
-        minimum=0,
-        maximum=5,
-    )
-    if svc_rating:
-        supplier_parts.append(f"service ★{svc_rating}")
+    # The supplier's review scores out of 5. ``shippingTime`` is the reviewers'
+    # "Shipping Time" score (the product page's latitudeType "shippingTime"),
+    # not a number of days.
+    for key, label in (("supplierService", "service"), ("shippingTime", "shipping time")):
+        score = bounded_number_text(
+            offer.get(key),
+            minimum=0,
+            maximum=5,
+            minimum_exclusive=True,
+        )
+        if score:
+            supplier_parts.append(f"{label} ★{score}")
     if supplier_parts:
         lines.append(f"   {' | '.join(supplier_parts)}")
-
-    # Shipping time
-    shipping = _bounded_offer_text(offer.get("shippingTime", ""), 256)
-    if shipping:
-        lines.append(f"   Ships: {shipping}")
 
     # Customizable flag
     if offer.get("customizable") is True:

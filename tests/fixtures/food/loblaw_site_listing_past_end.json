@@ -1,0 +1,27 @@
+{
+ "categoryId": "28174",
+ "categoryDisplayName": "Beef",
+ "layout": {
+  "typeId": "productListingPageLayout",
+  "sections": {
+   "productListingSection": {
+    "components": [
+     {
+      "componentId": "productListingComponent",
+      "data": {
+       "productGrid": {
+        "pagination": {
+         "pageNumber": 9,
+         "pageSize": 48,
+         "hasMore": false,
+         "totalResults": 134
+        },
+        "productTiles": []
+       }
+      }
+     }
+    ]
+   }
+  }
+ }
+}

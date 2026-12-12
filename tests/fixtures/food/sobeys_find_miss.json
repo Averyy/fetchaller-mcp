@@ -1,0 +1,15 @@
+{
+ "results": [
+  {
+   "hits": [],
+   "nbHits": 0,
+   "hitsPerPage": 1,
+   "index": "dxp_product_en",
+   "page": 0,
+   "nbPages": 0,
+   "query": "011110029942",
+   "params": "query=011110029942&hitsPerPage=1",
+   "exhaustiveNbHits": false
+  }
+ ]
+}

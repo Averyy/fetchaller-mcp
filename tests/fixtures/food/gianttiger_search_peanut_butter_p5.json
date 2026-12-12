@@ -1,0 +1,13 @@
+{
+ "results": [
+  {
+   "nbHits": 112,
+   "hitsPerPage": 32,
+   "page": 4,
+   "nbPages": 4,
+   "query": "peanut butter",
+   "params": "query=peanut+butter&hitsPerPage=32&page=4",
+   "hits": []
+  }
+ ]
+}

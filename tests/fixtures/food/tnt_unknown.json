@@ -1,0 +1,13 @@
+{
+ "data": {
+  "route": {
+   "type": "PWA_404",
+   "relative_url": "nope-not-here.html",
+   "redirect_code": 404
+  },
+  "products": {
+   "items": []
+  },
+  "categoryList": []
+ }
+}

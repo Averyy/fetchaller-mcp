@@ -1,0 +1,10 @@
+{
+ "query": "yogurt",
+ "correctedQuery": "yogurt",
+ "results": [],
+ "pagination": {
+  "pageNumber": 48,
+  "pageSize": 48,
+  "totalResults": 227
+ }
+}

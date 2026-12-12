@@ -172,10 +172,16 @@ def _general(node: dict) -> dict | None:
     if not listing_id or not isinstance(title, str) or not title:
         return None
     out = {"id": listing_id, "title": title, "url": _listing_url(listing_id)}
-    price = _offset_price(_dig(node, "data", "price"))
+    price_info = _dig(node, "data", "price")
+    price = _offset_price(price_info)
     if price:
         out["price"] = price
-    original = _offset_price(node.get("strikethrough_price"))
+    # The old price carries no currency of its own ({"amount_with_offset":
+    # "6000"} on 2026-12-10): it is the listing's.
+    strikethrough = node.get("strikethrough_price")
+    if isinstance(strikethrough, dict) and "currency" not in strikethrough:
+        strikethrough = {**strikethrough, "currency": _dig(price_info, "currency")}
+    original = _offset_price(strikethrough)
     if original:
         out["original_price"] = original
     place = _place(_dig(node, "entity", "location"))

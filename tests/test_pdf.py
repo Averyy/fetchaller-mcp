@@ -4,6 +4,7 @@ import asyncio
 import multiprocessing
 import subprocess
 import sys
+import threading
 import time
 from unittest.mock import patch
 
@@ -12,19 +13,12 @@ import pymupdf4llm
 import pytest
 
 from fetchaller.config import Config
+from fetchaller.content import pdf as pdf_module
 from fetchaller.content.pdf import _extract_pdf_sync, _postprocess_markdown, extract_pdf
 
 
-async def _wait_for_no_pdf_children() -> None:
-    deadline = time.monotonic() + 2
-    while (
-        any(
-            child.name == "fetchaller-pdf-parser"
-            for child in multiprocessing.active_children()
-        )
-        and time.monotonic() < deadline
-    ):
-        await asyncio.sleep(0.01)
+def _pdf_parser_pids() -> set[int]:
+    return {child.pid for child in multiprocessing.active_children() if child.name == "fetchaller-pdf-parser"}
 
 
 def test_pdf_module_import_never_contaminates_stdio_mcp_stdout():
@@ -303,16 +297,14 @@ class TestExtractPdfAsync:
         )
 
     async def test_timeout_releases_capacity_and_reaps_worker(self):
+        # The PDF boundary has one slot, released only once its child is reaped: the extraction after the
+        # timeout can start only when the timed-out worker is gone, so it needs no polling for it.
+        baseline = _pdf_parser_pids()
         config = Config(pdf_processing_timeout=0.001)  # 1ms timeout
         pdf = _make_pdf(["Content"])
         result = await extract_pdf(pdf, config)
         assert result.error is not None
         assert "timed out" in result.error.lower()
-        await _wait_for_no_pdf_children()
-        assert not any(
-            child.name == "fetchaller-pdf-parser"
-            for child in multiprocessing.active_children()
-        )
 
         subsequent = await extract_pdf(
             pdf,
@@ -320,8 +312,11 @@ class TestExtractPdfAsync:
         )
         assert subsequent.error is None
         assert "Content" in subsequent.text
+        assert not _pdf_parser_pids() - baseline
 
     async def test_cancellation_reaps_worker_and_releases_capacity(self):
+        # One slot, released only once its child is reaped (see the timeout test above).
+        baseline = _pdf_parser_pids()
         task = asyncio.create_task(
             extract_pdf(
                 _make_blank_pdf(100),
@@ -333,45 +328,41 @@ class TestExtractPdfAsync:
         with pytest.raises(asyncio.CancelledError):
             await task
 
-        await _wait_for_no_pdf_children()
-        assert not any(
-            child.name == "fetchaller-pdf-parser"
-            for child in multiprocessing.active_children()
-        )
-
         subsequent = await extract_pdf(
             _make_pdf(["After cancellation"]),
             Config(pdf_processing_timeout=10),
         )
         assert subsequent.error is None
         assert "After cancellation" in subsequent.text
+        assert not _pdf_parser_pids() - baseline
 
-    async def test_slow_process_start_does_not_block_timeout_or_event_loop(self):
+    async def test_slow_process_start_does_not_block_timeout_or_event_loop(self, virtual_clock):
         loop_progressed = asyncio.Event()
+        start_may_finish = threading.Event()
+        real_start = pdf_module._start_pdf_process
+        pdf = _make_pdf(["Slow start"])
 
         async def mark_progress():
             await asyncio.sleep(0.005)
             loop_progressed.set()
 
-        def slow_start(*_args):
-            time.sleep(0.2)
-            return True
+        def slow_start(start):
+            # Held until the timeout has been reported; the wait bound only matters if the start ran on the loop.
+            start_may_finish.wait(30)
+            return real_start(start)
 
         marker = asyncio.create_task(mark_progress())
         started = time.monotonic()
-        with patch(
-            "fetchaller.content.pdf._start_pdf_process",
-            side_effect=slow_start,
-        ):
-            result = await extract_pdf(
-                _make_pdf(["Slow start"]),
-                Config(pdf_processing_timeout=0.02),
-            )
-        elapsed = time.monotonic() - started
+        try:
+            with patch.object(pdf_module, "_start_pdf_process", side_effect=slow_start):
+                result = await extract_pdf(pdf, Config(pdf_processing_timeout=0.02))
+            elapsed = time.monotonic() - started
+        finally:
+            start_may_finish.set()
         await marker
 
         assert "timed out" in (result.error or "").lower()
-        assert elapsed < 0.1
+        assert elapsed == pytest.approx(0.02, abs=1e-3)
         assert loop_progressed.is_set()
 
     async def test_encrypted_via_async(self):

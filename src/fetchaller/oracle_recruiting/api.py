@@ -131,10 +131,15 @@ async def search_requisitions(
     ``expand=requisitionList`` is mandatory: without it the response still
     returns HTTP 200 and a correct ``TotalJobsCount``, but the postings array
     is absent entirely — a silent empty result rather than an error.
+
+    It is expanded down to ``secondaryLocations``. ORC matches ``location`` on
+    every location a requisition has, but a row names only its primary one,
+    so a posting found for "Canada" through its Kitchener office read as
+    Nashville alone and the client's own location check dropped it.
     """
     url = (
         f"{host}{_REST_BASE}/{_SEARCH_RESOURCE}"
-        f"?onlyData=true&expand=requisitionList"
+        f"?onlyData=true&expand=requisitionList.secondaryLocations"
         f"&finder={_finder(site_number, limit=limit, offset=offset, keyword=keyword, location=location)}"
     )
     await oracle_recruiting_limiter.wait()

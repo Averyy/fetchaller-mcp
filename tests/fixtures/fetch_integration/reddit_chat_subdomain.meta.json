@@ -1,0 +1,15 @@
+{
+ "captured": "2026-12-11",
+ "request": {
+  "method": "GET",
+  "url": "https://chat.reddit.com/",
+  "json": null
+ },
+ "status": 301,
+ "headers": {
+  "location": "https://www.reddit.com/chat/"
+ },
+ "url": "https://chat.reddit.com/",
+ "emulation": "Profile.Chrome154",
+ "body_file": "reddit_chat_subdomain.txt"
+}

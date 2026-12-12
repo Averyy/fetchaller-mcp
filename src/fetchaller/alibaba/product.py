@@ -145,6 +145,13 @@ def _tier_maximum(value: object) -> tuple[bool, int | None]:
     return True, maximum
 
 
+def _more_items(hidden: object) -> list[str]:
+    """The list item that says a capped list went on, or nothing."""
+    if isinstance(hidden, int) and not isinstance(hidden, bool) and hidden > 0:
+        return [f"  - +{hidden} more"]
+    return []
+
+
 def _normalized_price_tiers(value: object) -> list[dict]:
     """Return sorted, non-overlapping, positive price tiers."""
 
@@ -260,6 +267,7 @@ def _extract_details(global_data: dict) -> dict:
             {"min": min_qty, "max": max_qty, "price": price_str}
         )
     data["price_tiers"] = _normalized_price_tiers(data["price_tiers"])
+    data["price_tiers_more"] = max(len(ladder_prices) - _MAX_PRICE_TIERS, 0)
 
     # Lead times — field is "day" or "processPeriod" depending on page
     lead_time_info = _as_dict(trade.get("leadTimeInfo"))
@@ -284,6 +292,7 @@ def _extract_details(global_data: dict) -> dict:
                 f"{min_qty}-{max_qty}" if max_qty is not None else f"{min_qty}+"
             )
             data["lead_times"].append(f"{qty_str} units: {days} days")
+    data["lead_times_more"] = max(len(ladder_periods) - _MAX_LEAD_TIMES, 0)
 
     # Key properties (specs) — fields are attrName/attrValue on real pages
     # Merge key + basic + other properties, dedup by name+value pair
@@ -294,8 +303,7 @@ def _extract_details(global_data: dict) -> dict:
         "productOtherProperties",
     ):
         for prop in _as_list(product.get(source_name)):
-            if len(data["key_properties"]) >= _MAX_PROPERTIES:
-                break
+            full = len(data["key_properties"]) >= _MAX_PROPERTIES
             if not isinstance(prop, dict):
                 continue
             name = _bounded_scalar(
@@ -311,6 +319,9 @@ def _extract_details(global_data: dict) -> dict:
                 if key in seen_props:
                     continue
                 seen_props.add(key)
+                if full:
+                    data["key_properties_more"] = data.get("key_properties_more", 0) + 1
+                    continue
                 data["key_properties"].append(f"{name}: {value}")
 
     # Variants (SKU attributes)
@@ -321,16 +332,20 @@ def _extract_details(global_data: dict) -> dict:
             continue
         attr_name = _bounded_scalar(attr.get("name"), 100)
         values = []
-        for value in _as_list(attr.get("values"))[:_MAX_VARIANT_VALUES]:
+        all_values = _as_list(attr.get("values"))
+        for value in all_values[:_MAX_VARIANT_VALUES]:
             if not isinstance(value, dict):
                 continue
             value_name = _bounded_scalar(value.get("name"), 100)
             if value_name:
                 values.append(value_name)
         if attr_name and values:
+            if len(all_values) > _MAX_VARIANT_VALUES:
+                values.append(f"+{len(all_values) - _MAX_VARIANT_VALUES} more")
             variant = f"{attr_name}: {', '.join(values)}"
             if len(variant) <= 2_500:
                 data["variants"].append(variant)
+    data["variants_more"] = max(len(sku_attrs) - _MAX_VARIANTS, 0)
 
     # Reviews
     product_review = _as_dict(review.get("productReview"))
@@ -450,6 +465,7 @@ def _format_output(product_id: str, data: dict) -> str:
         lines.append("**Tiered pricing:**")
         for tier in tiers:
             lines.append(f"  - {tier['qty_str']}: {tier['price']}")
+        lines.extend(_more_items(data.get("price_tiers_more")))
 
     # Trade type
     trade_type = data.get("trade_type", "")
@@ -489,6 +505,7 @@ def _format_output(product_id: str, data: dict) -> str:
         lines.append("**Lead times:**")
         for lt in lead_times:
             lines.append(f"  - {lt}")
+        lines.extend(_more_items(data.get("lead_times_more")))
         lines.append("")
 
     # Variants
@@ -497,6 +514,7 @@ def _format_output(product_id: str, data: dict) -> str:
         lines.append("**Variants:**")
         for v in variants:
             lines.append(f"  - {v}")
+        lines.extend(_more_items(data.get("variants_more")))
         lines.append("")
 
     # Specs
@@ -505,6 +523,7 @@ def _format_output(product_id: str, data: dict) -> str:
         lines.append("**Specifications:**")
         for p in props:
             lines.append(f"  - {p}")
+        lines.extend(_more_items(data.get("key_properties_more")))
         lines.append("")
 
     # URL

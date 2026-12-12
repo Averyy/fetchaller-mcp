@@ -213,6 +213,10 @@ def render_bamboohr_job(payload: dict, source_url: str | None = None) -> str:
         if key in _POSTING_SKIP:
             continue
         if key in ("location", "atsLocation"):
+            # A record with every field null says nothing (Avidbots' postings
+            # carry one as atsLocation); dumping it printed a JSON of nulls.
+            if isinstance(value, dict) and all(v is None or v == "" for v in value.values()):
+                continue
             # Usually a dict; fall back to _stringify so a plain scalar like
             # "Remote" isn't silently dropped (dump-every-field).
             formatted = _format_location(value) or _stringify(value)

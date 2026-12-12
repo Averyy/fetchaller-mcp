@@ -268,6 +268,10 @@ async def fetch_catalogue_page(url: str, *, timeout: float = 30.0) -> tuple[str,
     """
     session = await _get_session()
     page = await session.get(url, timeout=timeout)
+    if page.status_code >= 400:
+        # An unknown part answers with the site's 404 page. Leaving it to the HTML path would only fetch the
+        # same page again to report the same status.
+        raise LookupError(f"aartech.ca answered HTTP {page.status_code}")
     html = page.text
 
     # Listing first: only listing pages define searchId, while a listing's

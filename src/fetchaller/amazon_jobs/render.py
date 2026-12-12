@@ -6,7 +6,7 @@ import re
 
 from markdownify import markdownify
 
-from ..jobfilter import counts_line
+from ..jobfilter import bounded, counts_line
 
 _MARKDOWN_ESCAPE = str.maketrans({ch: "\\" + ch for ch in "\\`*_[]()#<>|"})
 _BLANK_LINE_COLLAPSE_RE = re.compile(r"\n{3,}")
@@ -26,7 +26,21 @@ _PAY_BAND_RE = re.compile(
 
 def _clean(value, limit: int = _MAX_FIELD_CHARS) -> str:
     text = " ".join(str(value or "").split())
-    return text[:limit].translate(_MARKDOWN_ESCAPE)
+    kept, marker = bounded(text, limit)
+    return kept.translate(_MARKDOWN_ESCAPE) + marker
+
+
+# Pay bands shown per posting. Amazon lists one per location, and the rest are
+# counted, never dropped silently.
+_PAY_BANDS_LISTED = 4
+_PAY_BANDS_POSTING = 6
+
+
+def _pay_line(bands: list[str], shown: int) -> str:
+    line = "; ".join(_clean(b) for b in bands[:shown])
+    if len(bands) > shown:
+        line += f"; +{len(bands) - shown} more"
+    return line
 
 
 def _money(low: str, high: str) -> tuple[str, str]:
@@ -48,7 +62,7 @@ def extract_pay_bands(job: dict) -> list[str]:
     Amazon publishes these only where local law requires it, so an empty list
     means "not disclosed", not "unpaid".
     """
-    seen: set[str] = set()
+    seen: dict[str, int] = {}
     bands: list[str] = []
     for field in ("preferred_qualifications", "basic_qualifications", "description"):
         text = job.get(field) or ""
@@ -63,9 +77,17 @@ def extract_pay_bands(job: dict) -> list[str]:
                 f"{city}, {region}: {low}-{high} {match.group('currency')}"
                 f"{' ' + period if period else ''}"
             )
-            if band not in seen:
-                seen.add(band)
-                bands.append(band)
+            # Amazon often lists a city twice, in capitals and as written
+            # ("USA, MD, FREDERICK" then "USA, MD, Frederick"), with the same
+            # band. That is one band; keep the written spelling.
+            key = band.casefold()
+            if key in seen:
+                kept = seen[key]
+                if bands[kept].split(",", 1)[0].isupper() and not city.isupper():
+                    bands[kept] = band
+                continue
+            seen[key] = len(bands)
+            bands.append(band)
     return bands
 
 
@@ -147,9 +169,9 @@ def render_search_results(
         req = _clean(job.get("id_icims") or job.get("id"))
         if req:
             lines.append(f"- **Req ID**: {req}")
-        bands = extract_pay_bands(job)
-        if bands:
-            lines.append(f"- **Pay**: {'; '.join(_clean(b) for b in bands[:4])}")
+        pay = _pay_line(extract_pay_bands(job), _PAY_BANDS_LISTED)
+        if pay:
+            lines.append(f"- **Pay**: {pay}")
         summary = _clean(job.get("description_short"), 400)
         if summary:
             lines.append(f"- {summary}")
@@ -176,9 +198,9 @@ def render_job(job: dict) -> str:
     req = _clean(job.get("id_icims") or job.get("id"))
     if req:
         lines.append(f"- **Req ID**: {req}")
-    bands = extract_pay_bands(job)
-    if bands:
-        lines.append(f"- **Pay**: {'; '.join(_clean(b) for b in bands[:6])}")
+    pay = _pay_line(extract_pay_bands(job), _PAY_BANDS_POSTING)
+    if pay:
+        lines.append(f"- **Pay**: {pay}")
     lines.append("")
 
     for heading, key in (

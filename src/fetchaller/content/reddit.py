@@ -30,6 +30,7 @@ from urllib.parse import (
 from bs4 import BeautifulSoup
 from markdownify import markdownify
 
+from ._bounded import bounded
 from .reddit_graphql import (
     FEED_SORTS,
     RedditGraphQLRequest,
@@ -1744,7 +1745,8 @@ def format_reddit_post(
     preview = ""
     if selftext:
         clean = _collapse_whitespace(selftext)
-        preview_text = clean[:preview_length] + ("..." if len(clean) > preview_length else "")
+        kept, cut_marker = bounded(clean, preview_length)
+        preview_text = kept + cut_marker
         preview = f"\n   > {preview_text}"
 
     sub_line = f"r/{subreddit} · " if include_subreddit and subreddit else ""
@@ -2094,7 +2096,13 @@ def _render_comment(
     post_id: str | None = None,
 ) -> str:
     author = data.get("author") or "[deleted]"
-    score_text = _score_summary(data)
+    score = data.get("score")
+    # A DeletedComment over GraphQL carries no score and no hidden flag:
+    # "score hidden" would report a state Reddit never sent, so none is shown.
+    states_a_score = (
+        isinstance(score, (int, float)) and not isinstance(score, bool)
+    ) or _flag(data, "score_hidden") or _flag(data, "hide_score")
+    score_text = f" · {_score_summary(data)}" if states_a_score else ""
     selected = " · **selected comment**" if data.get("id") == selected_comment_id else ""
     # Markdown stops at six heading levels, so the heading alone cannot express
     # nesting past depth 3. The branch marker has no such limit, and capping it
@@ -2135,7 +2143,7 @@ def _render_comment(
     distinction = f" · {', '.join(distinctions)}" if distinctions else ""
     body = _comment_body_text(data.get("body"))
     lines = [
-        f"{'#' * heading_level} {branch}u/{author} · {score_text} · {_created(data.get('created_utc'))}{distinction}{selected}",
+        f"{'#' * heading_level} {branch}u/{author}{score_text} · {_created(data.get('created_utc'))}{distinction}{selected}",
         "",
         body,
     ]
@@ -2645,7 +2653,8 @@ def parse_reddit_wiki_revisions(
             revision["timestamp"] = when
         reason = node.get("reason")
         if isinstance(reason, str) and reason.strip():
-            revision["reason"] = " ".join(reason.split())[:1000]
+            kept, cut_marker = bounded(" ".join(reason.split()), 1000)
+            revision["reason"] = kept + cut_marker
         if node.get("isHidden") is True:
             revision["revision_hidden"] = True
         children.append({"kind": "WikiRevision", "data": revision})

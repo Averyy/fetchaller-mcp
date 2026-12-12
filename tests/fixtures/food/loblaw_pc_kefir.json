@@ -1,0 +1,122 @@
+{
+  "code": "20840914003_EA",
+  "articleNumber": "20840914003",
+  "uom": "EA",
+  "gtin": "00060383138011",
+  "name": "Kefir Plain Probiotic Fermented Milk",
+  "brand": "President's Choice",
+  "packageSize": "1 l",
+  "ingredients": "Ingrédients : Lait Écrémé, Crème, Poudre De Lait Écrémé, Cultures Bactériennes. Procure 2 Milliards De Bifidobacterium Bifidum, Bifidobacterium Longum Subsp. Longum, Et Bifidobacterium Animalis Subsp. Lactis Ufc Par Portion De 250 Ml. Ce Produit Contient Des Micro-organismes Vivants Qui Contribuent À Une Flore Intestinale Saine.",
+  "nutritionFacts": [
+    {
+      "topNutrition": [
+        {
+          "code": "servingSizeEN",
+          "valueInGram": "194 ml",
+          "valuePercent": null,
+          "subNutrients": null
+        }
+      ],
+      "calories": {
+        "code": "calories",
+        "valueInGram": "90 cal",
+        "valuePercent": null,
+        "subNutrients": null
+      },
+      "totalFat": {
+        "code": "totalFat",
+        "valueInGram": "2.0 g",
+        "valuePercent": "3 %",
+        "subNutrients": [
+          {
+            "code": "saturatedFat",
+            "valueInGram": "1.5 g",
+            "valuePercent": null,
+            "subNutrients": null
+          },
+          {
+            "code": "transFat",
+            "valueInGram": "0.1 g",
+            "valuePercent": null,
+            "subNutrients": null
+          },
+          {
+            "code": "saturatedTransFat",
+            "valueInGram": "1.5 g",
+            "valuePercent": "8 %",
+            "subNutrients": null
+          }
+        ]
+      },
+      "totalCarbohydrate": {
+        "code": "totalCarbohydrate",
+        "valueInGram": "10 g",
+        "valuePercent": "0 %",
+        "subNutrients": [
+          {
+            "code": "sugar",
+            "valueInGram": "9 g",
+            "valuePercent": "9 %",
+            "subNutrients": null
+          },
+          {
+            "code": "dietaryFiber",
+            "valueInGram": "0 g",
+            "valuePercent": "0 %",
+            "subNutrients": null
+          }
+        ]
+      },
+      "protein": {
+        "code": "protein",
+        "valueInGram": "7 g",
+        "valuePercent": null,
+        "subNutrients": null
+      },
+      "potassium": {
+        "code": "potassium",
+        "valueInGram": "350 mg",
+        "valuePercent": "10 %",
+        "subNutrients": null
+      },
+      "microNutrition": [
+        {
+          "code": "vitaminA",
+          "valueInGram": null,
+          "valuePercent": "0 %",
+          "subNutrients": null
+        },
+        {
+          "code": "vitaminC",
+          "valueInGram": null,
+          "valuePercent": "0 %",
+          "subNutrients": null
+        },
+        {
+          "code": "calcium",
+          "valueInGram": "250 mg",
+          "valuePercent": "19 %",
+          "subNutrients": null
+        },
+        {
+          "code": "iron",
+          "valueInGram": "0.1 mg",
+          "valuePercent": "1 %",
+          "subNutrients": null
+        }
+      ],
+      "cholesterol": {
+        "code": "cholesterol",
+        "valueInGram": "10 mg",
+        "valuePercent": null,
+        "subNutrients": null
+      },
+      "sodium": {
+        "code": "sodium",
+        "valueInGram": "90 mg",
+        "valuePercent": "4 %",
+        "subNutrients": null
+      }
+    }
+  ]
+}

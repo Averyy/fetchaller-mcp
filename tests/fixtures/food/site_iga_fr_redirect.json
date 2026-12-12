@@ -1,0 +1,8 @@
+{
+ "request": "GET https://www.iga.ca/fr/produits/cheerios-cereal-honey-nut-416-g",
+ "at": "2026-12-10 08:21:20 EST",
+ "status": 307,
+ "location": "/fr/produits/cheerios-c%25C3%25A9r%25C3%25A9ales-au-miel-et-aux-noix-416-g",
+ "request_body": null,
+ "body": "<!DOCTYPE html><html id=\"__next_error__\"><head><meta charSet=\"utf-8\"/></head><body><title>Achetez Cheerios Cereal Honey Nut 416 g | IGA</title></body></html>"
+}

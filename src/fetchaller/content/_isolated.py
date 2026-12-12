@@ -4,13 +4,12 @@ from __future__ import annotations
 
 import asyncio
 import math
-import multiprocessing
 import threading
 from collections.abc import Callable
 from multiprocessing.connection import Connection
 
 from ._slots import SlotHandle
-from .html import _apply_worker_limits, _process_context, _stop_process
+from .html import _apply_worker_limits, _ParserStart, _process_context, _stop_process
 
 _MAX_CONCURRENT_PROCESSES = 2
 _MAX_PROCESSING_TIMEOUT = 120.0
@@ -67,77 +66,9 @@ def _worker_from_pipe(
         send_connection.close()
 
 
-def _close_and_stop(
-    process: multiprocessing.Process,
-    *connections: Connection,
-) -> None:
-    for connection in connections:
-        connection.close()
-    _stop_process(process)
-
-
-def _defer_cleanup(
-    process: multiprocessing.Process,
-    handle: SlotHandle,
-    *connections: Connection,
-) -> None:
-    def _close_stop_and_release() -> None:
-        try:
-            _close_and_stop(process, *connections)
-        finally:
-            handle.release_from_thread()
-
-    cleanup_thread = threading.Thread(
-        target=_close_stop_and_release,
-        name="fetchaller-isolated-parser-cleanup",
-        daemon=True,
-    )
-    try:
-        cleanup_thread.start()
-    except RuntimeError:
-        # The owning task has not left its finally block yet. Take ownership
-        # back before falling back to synchronous cleanup so its release()
-        # returns the slot even when no cleanup thread could be created.
-        handle.untransfer()
-        _close_and_stop(process, *connections)
-
-
-def _start_process(
-    process: multiprocessing.Process,
-    connections: tuple[Connection, ...],
-    state: dict[str, bool],
-    state_lock: threading.Lock,
-    handle: SlotHandle,
-) -> bool:
-    try:
-        process.start()
-    except BaseException:
-        release_slot = False
-        try:
-            _close_and_stop(process, *connections)
-        finally:
-            with state_lock:
-                state["finished"] = True
-                if state["cancelled"] and not state["cleanup_claimed"]:
-                    state["cleanup_claimed"] = True
-                    release_slot = True
-            if release_slot:
-                handle.release_from_thread()
-        raise
-    cleanup = False
-    with state_lock:
-        state["started"] = True
-        state["finished"] = True
-        if state["cancelled"] and not state["cleanup_claimed"]:
-            state["cleanup_claimed"] = True
-            cleanup = True
-    if cleanup:
-        try:
-            _close_and_stop(process, *connections)
-        finally:
-            handle.release_from_thread()
-        return False
-    return True
+def _start_process(start: _ParserStart) -> bool:
+    """Start an isolated parser on a worker thread (see ``_ParserStart``)."""
+    return start.run()
 
 
 async def _run_started_process[T](
@@ -159,50 +90,17 @@ async def _run_started_process[T](
     except (OSError, RuntimeError):
         raise IsolatedProcessingError("An isolated parser process could not be created.") from None
 
-    state = {
-        "started": False,
-        "finished": False,
-        "cancelled": False,
-        "cleanup_claimed": False,
-    }
-    state_lock = threading.Lock()
     connections = (
         receive_connection,
         send_connection,
         task_receive_connection,
         task_send_connection,
     )
+    start = _ParserStart(process, connections, handle, "fetchaller-isolated-parser-cleanup")
     try:
-        started = await asyncio.to_thread(
-            _start_process,
-            process,
-            connections,
-            state,
-            state_lock,
-            handle,
-        )
+        started = await asyncio.shield(asyncio.to_thread(_start_process, start))
     except asyncio.CancelledError:
-        cleanup = False
-        release_slot = False
-        # asyncio cancellation does not stop the thread running process.start().
-        # Transfer the slot before publishing cancellation so either that worker
-        # or the cleanup thread retains capacity until the child is reaped.
-        handle.transfer()
-        with state_lock:
-            state["cancelled"] = True
-            if not state["cleanup_claimed"]:
-                if state["started"]:
-                    state["cleanup_claimed"] = True
-                    cleanup = True
-                elif state["finished"]:
-                    # process.start() failed and already cleaned up before the
-                    # cancellation was delivered; only the slot remains.
-                    state["cleanup_claimed"] = True
-                    release_slot = True
-        if cleanup:
-            _defer_cleanup(process, handle, *connections)
-        elif release_slot:
-            handle.release_from_thread()
+        start.cancel()
         raise
     except (AssertionError, OSError, RuntimeError):
         for connection in connections:

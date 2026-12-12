@@ -1,0 +1,9 @@
+{
+ "request": "GET https://www.mapleleaf.ca/products/maple-leaf-original-natural-baco/",
+ "recorded": "2026-12-09",
+ "status": 301,
+ "headers": {
+  "location": "https://www.mapleleaf.ca/products/maple-leaf-original-natural-bacon/"
+ },
+ "body": ""
+}

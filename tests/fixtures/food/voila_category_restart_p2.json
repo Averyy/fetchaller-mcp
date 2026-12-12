@@ -1,0 +1,3411 @@
+{
+ "metadata": {
+  "nextPageToken": "98a8bf84-0200-42f4-92b0-e63453f42b20"
+ },
+ "additionalPageInfo": {
+  "categories": [
+   {
+    "childCategories": [],
+    "name": "Fresh Fruits",
+    "categoryId": "9b6d91b9-3da5-4290-a02b-1c01103772f3",
+    "productCount": 109,
+    "imageProductId": "17bbe798-6a02-4183-8ee4-e08f625cdf2f",
+    "breadcrumbs": [
+     {
+      "name": "Fresh Fruits & Vegetables",
+      "categoryId": "43a936d1-df1d-4bf1-a09c-b23c6a8edf63",
+      "retailerCategoryId": "WEB1100606"
+     },
+     {
+      "name": "Fresh Fruits",
+      "categoryId": "9b6d91b9-3da5-4290-a02b-1c01103772f3",
+      "retailerCategoryId": "WEB2100621"
+     }
+    ],
+    "retailerCategoryId": "WEB2100621"
+   },
+   {
+    "childCategories": [],
+    "name": "Fresh Vegetables",
+    "categoryId": "7ac279a8-c157-43e2-816b-b5a08767453d",
+    "productCount": 240,
+    "imageProductId": "b3cb2bb1-32c8-4e94-8451-de487954e6d0",
+    "breadcrumbs": [
+     {
+      "name": "Fresh Fruits & Vegetables",
+      "categoryId": "43a936d1-df1d-4bf1-a09c-b23c6a8edf63",
+      "retailerCategoryId": "WEB1100606"
+     },
+     {
+      "name": "Fresh Vegetables",
+      "categoryId": "7ac279a8-c157-43e2-816b-b5a08767453d",
+      "retailerCategoryId": "WEB2100622"
+     }
+    ],
+    "retailerCategoryId": "WEB2100622"
+   },
+   {
+    "childCategories": [],
+    "name": "Fresh Cut Fruits & Vegetables",
+    "categoryId": "8cd2980d-cf2c-4dc6-b532-9257ce062a60",
+    "productCount": 31,
+    "imageProductId": "c4402ab8-8ab2-4526-8ff2-4c777e6a66c0",
+    "breadcrumbs": [
+     {
+      "name": "Fresh Fruits & Vegetables",
+      "categoryId": "43a936d1-df1d-4bf1-a09c-b23c6a8edf63",
+      "retailerCategoryId": "WEB1100606"
+     },
+     {
+      "name": "Fresh Cut Fruits & Vegetables",
+      "categoryId": "8cd2980d-cf2c-4dc6-b532-9257ce062a60",
+      "retailerCategoryId": "WEB2100626"
+     }
+    ],
+    "retailerCategoryId": "WEB2100626"
+   },
+   {
+    "childCategories": [],
+    "name": "Fresh Packaged Salads & Dressing",
+    "categoryId": "06409208-6525-4221-82d7-d29821ed07a6",
+    "productCount": 185,
+    "imageProductId": "ad343564-d003-41fc-8d56-4ab493b570a3",
+    "breadcrumbs": [
+     {
+      "name": "Fresh Fruits & Vegetables",
+      "categoryId": "43a936d1-df1d-4bf1-a09c-b23c6a8edf63",
+      "retailerCategoryId": "WEB1100606"
+     },
+     {
+      "name": "Fresh Packaged Salads & Dressing",
+      "categoryId": "06409208-6525-4221-82d7-d29821ed07a6",
+      "retailerCategoryId": "WEB2100623"
+     }
+    ],
+    "retailerCategoryId": "WEB2100623"
+   },
+   {
+    "childCategories": [],
+    "name": "Fresh Herbs",
+    "categoryId": "a37fda93-42fd-433d-8bb2-6b9e7851d6ad",
+    "productCount": 19,
+    "imageProductId": "15f77d04-1dc7-4219-90b1-4c95fd72ba9b",
+    "breadcrumbs": [
+     {
+      "name": "Fresh Fruits & Vegetables",
+      "categoryId": "43a936d1-df1d-4bf1-a09c-b23c6a8edf63",
+      "retailerCategoryId": "WEB1100606"
+     },
+     {
+      "name": "Fresh Herbs",
+      "categoryId": "a37fda93-42fd-433d-8bb2-6b9e7851d6ad",
+      "retailerCategoryId": "WEB2100624"
+     }
+    ],
+    "retailerCategoryId": "WEB2100624"
+   },
+   {
+    "childCategories": [],
+    "name": "Refrigerated Juices, Smoothies & Kombucha",
+    "categoryId": "4ca6003f-67ca-441a-a3ee-3bdb71f10d33",
+    "productCount": 148,
+    "imageProductId": "d039c1e6-f2cf-4500-a757-f91691a5c66d",
+    "breadcrumbs": [
+     {
+      "name": "Fresh Fruits & Vegetables",
+      "categoryId": "43a936d1-df1d-4bf1-a09c-b23c6a8edf63",
+      "retailerCategoryId": "WEB1100606"
+     },
+     {
+      "name": "Refrigerated Juices, Smoothies & Kombucha",
+      "categoryId": "4ca6003f-67ca-441a-a3ee-3bdb71f10d33",
+      "retailerCategoryId": "WEB2100625"
+     }
+    ],
+    "retailerCategoryId": "WEB2100625"
+   },
+   {
+    "childCategories": [],
+    "name": "Fresh Organic Fruits",
+    "categoryId": "595ce763-c886-4e9f-8689-bee2eca5008d",
+    "productCount": 22,
+    "imageProductId": "00cb843b-5b03-433d-98a1-c3fab2875df9",
+    "breadcrumbs": [
+     {
+      "name": "Fresh Fruits & Vegetables",
+      "categoryId": "43a936d1-df1d-4bf1-a09c-b23c6a8edf63",
+      "retailerCategoryId": "WEB1100606"
+     },
+     {
+      "name": "Fresh Organic Fruits",
+      "categoryId": "595ce763-c886-4e9f-8689-bee2eca5008d",
+      "retailerCategoryId": "WEB29718672"
+     }
+    ],
+    "retailerCategoryId": "WEB29718672"
+   },
+   {
+    "childCategories": [],
+    "name": "Fresh Organic Vegetables",
+    "categoryId": "02116503-080e-4046-85fb-ba24d1cca62c",
+    "productCount": 54,
+    "imageProductId": "5ee1c565-8424-4883-b61b-5a6f8abf9b8b",
+    "breadcrumbs": [
+     {
+      "name": "Fresh Fruits & Vegetables",
+      "categoryId": "43a936d1-df1d-4bf1-a09c-b23c6a8edf63",
+      "retailerCategoryId": "WEB1100606"
+     },
+     {
+      "name": "Fresh Organic Vegetables",
+      "categoryId": "02116503-080e-4046-85fb-ba24d1cca62c",
+      "retailerCategoryId": "WEB29718676"
+     }
+    ],
+    "retailerCategoryId": "WEB29718676"
+   }
+  ],
+  "filters": [
+   {
+    "filterId": "boolean",
+    "label": "boolean",
+    "attributes": [
+     {
+      "filterAttributeId": "onOffer",
+      "label": "onOffer",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "new",
+      "label": "new",
+      "selected": false
+     }
+    ],
+    "type": "BOOLEAN"
+   },
+   {
+    "filterId": "brands",
+    "label": "brands",
+    "attributes": [
+     {
+      "filterAttributeId": "Dole",
+      "label": "Dole",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "Compliments",
+      "label": "Compliments",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "GoFresh",
+      "label": "GoFresh",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "HH",
+      "label": "HH",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "Driscoll's",
+      "label": "Driscoll's",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "Broccoli",
+      "label": "Broccoli",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "Taylor Farms",
+      "label": "Taylor Farms",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "GoodLeaf",
+      "label": "GoodLeaf",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "The Little Potato Company",
+      "label": "The Little Potato Company",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "Sunset",
+      "label": "Sunset",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "Compliments Organic",
+      "label": "Compliments Organic",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "Longo's",
+      "label": "Longo's",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "Drisc",
+      "label": "Drisc",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "Best Buy",
+      "label": "Best Buy",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "Mike & Mike's Organics",
+      "label": "Mike & Mike's Organics",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "Go Fresh",
+      "label": "Go Fresh",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "Nature Fresh Farms",
+      "label": "Nature Fresh Farms",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "Oasis",
+      "label": "Oasis",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "HGreens",
+      "label": "HGreens",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "Renees",
+      "label": "Renees",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "Arte*",
+      "label": "Arte*",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "Bolthouse Farms",
+      "label": "Bolthouse Farms",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "Mann's",
+      "label": "Mann's",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "Longos",
+      "label": "Longos",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "Greenhouse",
+      "label": "Greenhouse",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "Farm Boy",
+      "label": "Farm Boy",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "Berlos Best",
+      "label": "Berlos Best",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "HGREENS",
+      "label": "HGREENS",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "Rise Kombucha",
+      "label": "Rise Kombucha",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "POM Wonderful",
+      "label": "POM Wonderful",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "Summer Fresh",
+      "label": "Summer Fresh",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "Litehouse",
+      "label": "Litehouse",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "Naturefresh Farms",
+      "label": "Naturefresh Farms",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "Nature Fresh",
+      "label": "Nature Fresh",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "Fresh Gourmet",
+      "label": "Fresh Gourmet",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "Derlea",
+      "label": "Derlea",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "Lil Snappers",
+      "label": "Lil Snappers",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "Lil Snapper",
+      "label": "Lil Snapper",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "GT's",
+      "label": "GT's",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "Mrs. Cubbison's",
+      "label": "Mrs. Cubbison's",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "Grillhouse",
+      "label": "Grillhouse",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "Suntree",
+      "label": "Suntree",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "Loop",
+      "label": "Loop",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "Tomz",
+      "label": "Tomz",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "Premium",
+      "label": "Premium",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "Maple Leaf",
+      "label": "Maple Leaf",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "Mann’s",
+      "label": "Mann’s",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "Born Farms",
+      "label": "Born Farms",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "Cove Kombucha",
+      "label": "Cove Kombucha",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "Rise",
+      "label": "Rise",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "Earth Fresh",
+      "label": "Earth Fresh",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "Renée’s",
+      "label": "Renée’s",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "GT's Kombucha",
+      "label": "GT's Kombucha",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "Taylor Farm",
+      "label": "Taylor Farm",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "Patience Fruit & Co.",
+      "label": "Patience Fruit & Co.",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "Tonica",
+      "label": "Tonica",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "Mrs Cubbison's",
+      "label": "Mrs Cubbison's",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "POM",
+      "label": "POM",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "French's",
+      "label": "French's",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "Ocean Spray",
+      "label": "Ocean Spray",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "Tropicana",
+      "label": "Tropicana",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "Nature's Pick",
+      "label": "Nature's Pick",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "The Little Potato Co.",
+      "label": "The Little Potato Co.",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "Et-Tu",
+      "label": "Et-Tu",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "RISE Kombucha Inc.",
+      "label": "RISE Kombucha Inc.",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "PotatoCo",
+      "label": "PotatoCo",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "Aurora",
+      "label": "Aurora",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "Valor",
+      "label": "Valor",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "Thai Mango Chicken Salad",
+      "label": "Thai Mango Chicken Salad",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "GT'S",
+      "label": "GT'S",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "Renée's",
+      "label": "Renée's",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "RISE Kombucha",
+      "label": "RISE Kombucha",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "Natural One",
+      "label": "Natural One",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "Freshana",
+      "label": "Freshana",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "Natursource Inc",
+      "label": "Natursource Inc",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "Queen Victoria",
+      "label": "Queen Victoria",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "Cherry Lane",
+      "label": "Cherry Lane",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "Renée's Gourmet",
+      "label": "Renée's Gourmet",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "Kaki",
+      "label": "Kaki",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "Santa Claus Melons",
+      "label": "Santa Claus Melons",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "Underground Beverages",
+      "label": "Underground Beverages",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "Brew Dr.",
+      "label": "Brew Dr.",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "Tradition",
+      "label": "Tradition",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "Derlea Foods",
+      "label": "Derlea Foods",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "TaylFarm",
+      "label": "TaylFarm",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "Reser's",
+      "label": "Reser's",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "Natursource Inc.",
+      "label": "Natursource Inc.",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "Black Label",
+      "label": "Black Label",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "MPK Foods",
+      "label": "MPK Foods",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "Sweet Lady Brand",
+      "label": "Sweet Lady Brand",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "Blue Monkey",
+      "label": "Blue Monkey",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "RICARDO",
+      "label": "RICARDO",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "Booch Organic Kombucha",
+      "label": "Booch Organic Kombucha",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "Terra Beata Farms",
+      "label": "Terra Beata Farms",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "Well Juicery",
+      "label": "Well Juicery",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "Naked",
+      "label": "Naked",
+      "selected": false
+     }
+    ],
+    "type": "BRANDS"
+   },
+   {
+    "filterId": "filterGroup1",
+    "label": "Food content",
+    "attributes": [
+     {
+      "filterAttributeId": "lactoseFree",
+      "label": "Lactose Free",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "nutFree",
+      "label": "Nut Free",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "peanutFree",
+      "label": "Peanut Free",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "glutenFree",
+      "label": "Gluten Free",
+      "selected": false
+     }
+    ],
+    "type": "RETAILER"
+   },
+   {
+    "filterId": "filterGroup2",
+    "label": "Food Preference",
+    "attributes": [
+     {
+      "filterAttributeId": "organic",
+      "label": "Organic",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "vegan",
+      "label": "Vegan",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "vegetarian",
+      "label": "Vegetarian",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "halal",
+      "label": "Halal",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "kosher",
+      "label": "Kosher",
+      "selected": false
+     },
+     {
+      "filterAttributeId": "local",
+      "label": "Shop Canada",
+      "selected": false
+     }
+    ],
+    "type": "RETAILER"
+   }
+  ],
+  "advertisingBanners": [],
+  "breadcrumb": [
+   {
+    "name": "Fresh Fruits & Vegetables",
+    "categoryId": "43a936d1-df1d-4bf1-a09c-b23c6a8edf63",
+    "retailerCategoryId": "WEB1100606"
+   }
+  ],
+  "sortOptions": [
+   {
+    "sortOptionId": "favorite",
+    "messageKey": "sorting.option.favorite",
+    "selected": true
+   },
+   {
+    "sortOptionId": "pricePerAscending",
+    "messageKey": "sorting.option.price.per.ascending",
+    "selected": false
+   },
+   {
+    "sortOptionId": "pricePerDescending",
+    "messageKey": "sorting.option.price.per.descending",
+    "selected": false
+   },
+   {
+    "sortOptionId": "priceAscending",
+    "messageKey": "sorting.option.price.ascending",
+    "selected": false
+   },
+   {
+    "sortOptionId": "priceDescending",
+    "messageKey": "sorting.option.price.descending",
+    "selected": false
+   }
+  ],
+  "currentCategory": {
+   "name": "Fresh Fruits & Vegetables",
+   "categoryId": "43a936d1-df1d-4bf1-a09c-b23c6a8edf63",
+   "productCount": 722,
+   "imageProductId": "17bbe798-6a02-4183-8ee4-e08f625cdf2f",
+   "retailerCategoryId": "WEB1100606"
+  }
+ },
+ "missedPromotions": [],
+ "productGroups": [
+  {
+   "type": "ungrouped",
+   "otherProductIds": [],
+   "name": "fop.headertitle.other",
+   "clusterCategories": [],
+   "decoratedProducts": [
+    {
+     "retailerProductId": "396284EA",
+     "name": "Mann's Green Beans 340 g",
+     "brand": "Mann's",
+     "price": {
+      "amount": "5.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "623172EA",
+     "name": "Compliments Lettuce Simply Romaine 284 g",
+     "brand": "Compliments",
+     "price": {
+      "amount": "4.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "655583EA",
+     "name": "Snap Peas 285 g",
+     "price": {
+      "amount": "5.49",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "959413EA",
+     "name": "Organic Avocado 4 Count",
+     "price": {
+      "amount": "7.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "1408309EA",
+     "name": "Organic Tomatoes On The Vine 4-6 Counts",
+     "price": {
+      "amount": "8.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "775008EA",
+     "name": "Organic Peppers Sweet Mini 227 g",
+     "price": {
+      "amount": "7.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "418388EA",
+     "name": "Mann's Family Favorites Broccoli Wokly 340 g",
+     "brand": "Mann's",
+     "price": {
+      "amount": "5.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "112793EA",
+     "name": "Organic Kiwi 454 g",
+     "price": {
+      "amount": "6.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "592204EA",
+     "name": "Cocktail Cucumber 255 g",
+     "price": {
+      "amount": "4.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "196281EA",
+     "name": "Onions Sweet 1.36 kg",
+     "price": {
+      "amount": "5.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "834314EA",
+     "name": "Jalapeno Peppers 280 g",
+     "brand": "GoFresh",
+     "price": {
+      "amount": "4.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "261566EA",
+     "name": "Compliments Organic Baby Spinach 142 g",
+     "brand": "Compliments Organic",
+     "price": {
+      "amount": "5.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "976404EA",
+     "name": "Organic Cilantro 1 Bunch",
+     "brand": "Mike & Mike's Organics",
+     "price": {
+      "amount": "3.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "133509EA",
+     "name": "Compliments Apples Red Delicious 1.36 kg",
+     "brand": "Compliments",
+     "price": {
+      "amount": "6.79",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "631087EA",
+     "name": "Compliments Roasting Red Potatoes 2.27 kg",
+     "brand": "Compliments",
+     "price": {
+      "amount": "4.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "833766EA",
+     "name": "Asparagus 454 g             ",
+     "brand": "GoFresh",
+     "price": {
+      "amount": "13.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "130657EA",
+     "name": "Organic Onions Yellow 1.36 kg",
+     "price": {
+      "amount": "6.49",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "472128EA",
+     "name": "Organic Potatoes Yellow 1.36 kg",
+     "price": {
+      "amount": "7.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "214560EA",
+     "name": "Sunset Kumato Tomatoes Brown 454 g",
+     "brand": "Sunset",
+     "price": {
+      "amount": "4.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "631084EA",
+     "name": "Compliments White Boiling Potatoes 2.27 kg",
+     "brand": "Compliments",
+     "price": {
+      "amount": "4.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "834219EA",
+     "name": "White Onions 2 Count",
+     "brand": "GoFresh",
+     "price": {
+      "amount": "4.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "1404342EA",
+     "name": "Organic Garlic 150 g",
+     "price": {
+      "amount": "5.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "802285EA",
+     "name": "Banana Plantain 1 Count ",
+     "price": {
+      "amount": "1.79",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "417423EA",
+     "name": "Taylor Farms Chopped Salad Kit Asian 369 g",
+     "brand": "Taylor Farms",
+     "price": {
+      "amount": "5.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "834424EA",
+     "name": "Rapini 1 Bunch ",
+     "brand": "GoFresh",
+     "price": {
+      "amount": "5.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "442504EA",
+     "name": "Bolthouse Farms Carrots Premium Sweet Petite 340 g",
+     "brand": "Bolthouse Farms ",
+     "price": {
+      "amount": "3.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "833823EA",
+     "name": "Top Carrots 1 Bunch ",
+     "brand": "GoFresh",
+     "price": {
+      "amount": "4.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "1414997EA",
+     "name": "Arte* Zesty Kale Caesar with Crispy Canadian Chickpeas 315 g",
+     "brand": "Arte*",
+     "price": {
+      "amount": "6.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "996880EA",
+     "name": "Taylor Farms Chopped Salad Kit Sunflower Crunch 326 g",
+     "brand": "Taylor Farms",
+     "price": {
+      "amount": "5.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "417509EA",
+     "name": "Taylor Farms Chopped Salad Kit Southwest 357 g",
+     "brand": "Taylor Farms",
+     "price": {
+      "amount": "5.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "976429EA",
+     "name": "Organics Green Onions 2 Bunch",
+     "brand": "Mike & Mike's Organics",
+     "price": {
+      "amount": "5.49",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "1340686EA",
+     "name": "Taylor Farms Salad Kit Honey Balsamic 235 g",
+     "brand": "Taylor Farms",
+     "price": {
+      "amount": "5.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "238972EA",
+     "name": "Rainbow Carrots 907 g",
+     "price": {
+      "amount": "3.49",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "1319622EA",
+     "name": "GoodLeaf Lettuce Cool Crisp 226 g",
+     "brand": "GoodLeaf",
+     "price": {
+      "amount": "8.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "440349EA",
+     "name": "Nature Fresh Farms Tomatoes Orange Cherry 340 g",
+     "brand": "Tomz",
+     "price": {
+      "amount": "6.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "967853EA",
+     "name": "Tomatoes Medley Pint",
+     "brand": "HH",
+     "price": {
+      "amount": "4.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "812158EA",
+     "name": "Baking Potatoes 4 Count",
+     "brand": "Grillhouse",
+     "price": {
+      "amount": "4.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "307634EA",
+     "name": "Compliments Spring Mix 142 g",
+     "brand": "Compliments",
+     "price": {
+      "amount": "4.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "9499EA",
+     "name": "Dragon Fruit 1 Count",
+     "price": {
+      "amount": "5.49",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "387331EA",
+     "name": "The Little Potato Company Fresh Potatoes Little Fingerlings 680 g",
+     "brand": "The Little Potato Company",
+     "price": {
+      "amount": "4.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "501187EA",
+     "name": "Top Seal Tomato Grape 680 g",
+     "price": {
+      "amount": "12.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "833940EA",
+     "name": "Grapes Black Seedless 907 g",
+     "brand": "GoFresh",
+     "price": {
+      "amount": "11.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "32943EA",
+     "name": "Longo's Baby Spinach 454 g",
+     "brand": "Longos",
+     "price": {
+      "amount": "7.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "38030EA",
+     "name": "GoodLeaf Salad Mix Sweet & Spicy 113 g",
+     "brand": "GoodLeaf",
+     "price": {
+      "amount": "4.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "1404355EA",
+     "name": "Organic Ginger 150 g",
+     "price": {
+      "amount": "4.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "1342563EA",
+     "name": "Peeled Garlic 125 g",
+     "price": {
+      "amount": "2.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "801112EA",
+     "name": "Heirloom Tomatoes 2 Count",
+     "price": {
+      "amount": "5.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "243393EA",
+     "name": "Ataulfo Mango 1 Count",
+     "price": {
+      "amount": "2.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "976424EA",
+     "name": "Organics Italian Organic Parsley 1 Bunch",
+     "brand": "Mike & Mike's Organics",
+     "price": {
+      "amount": "3.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "2819EA",
+     "name": "Organic Kale Black 1 Bunch",
+     "brand": "Mike & Mike's Organics",
+     "price": {
+      "amount": "4.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "112780EA",
+     "name": "Organic Iceberg Lettuce 1 Count",
+     "price": {
+      "amount": "7.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "674687EA",
+     "name": "Lil Snapper Organic Apples Pink Lady 1.36 kg",
+     "brand": "Lil Snapper",
+     "price": {
+      "amount": "9.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "834668EA",
+     "name": "Vegetable Tray With Dip 800 g",
+     "brand": "GoFresh",
+     "price": {
+      "amount": "12.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "491607EA",
+     "name": "Baby Shanghai Bok Choy 454 g",
+     "price": {
+      "amount": "5.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "958522EA",
+     "name": "Tri Fruit Pack 1.3 kg",
+     "price": {
+      "amount": "14.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "784735EA",
+     "name": "White Turnips 907 g",
+     "price": {
+      "amount": "5.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "172886EA",
+     "name": "Grapefruit Red 1.36 kg",
+     "price": {
+      "amount": "5.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "254940EA",
+     "name": "Bean Sprouts 454 g",
+     "price": {
+      "amount": "1.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "660952EA",
+     "name": "The Little Potato Company Fresh Potatoes Little Trios 1.36 kg",
+     "brand": "The Little Potato Company",
+     "price": {
+      "amount": "7.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "1415089EA",
+     "name": "Arte* Maple Tahini Crunch with Roasted Broad Beans and Crumbled Feta 359 g",
+     "brand": "Arte*",
+     "price": {
+      "amount": "6.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "802873EA",
+     "name": "Bok Choy 600 g",
+     "price": {
+      "amount": "5.49",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "666408EA",
+     "name": "Maple Leaf Ready Crisp Natural Bacon Bits Fully Cooked 85 g",
+     "brand": "Maple Leaf",
+     "price": {
+      "amount": "6.00",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "618449EA",
+     "name": "Compliments Organic Mushrooms White Button 227 g",
+     "brand": "Compliments ",
+     "price": {
+      "amount": "4.49",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "1414998EA",
+     "name": "Arte* Sweet Sesame Heat with Chewy Ginger and Crispy Wontons 338 g",
+     "brand": "Arte*",
+     "price": {
+      "amount": "6.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "18643EA",
+     "name": "Longo's Organic Spring Mix 142 g",
+     "brand": "Longo's ",
+     "price": {
+      "amount": "5.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "961697EA",
+     "name": "Passion Fruit Purple 2 Count ",
+     "price": {
+      "amount": "3.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "8503EA",
+     "name": "Melon Honeydew Extra-Large 1 Count        ",
+     "price": {
+      "amount": "10.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "471519EA",
+     "name": "Chopped Kale 284 g",
+     "price": {
+      "amount": "4.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "555142EA",
+     "name": "Renees Dressing And Dip Caesar 355 ml",
+     "brand": "Renees",
+     "price": {
+      "amount": "6.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "324240EA",
+     "name": "Mann’s Brussel Sprouts 340 g",
+     "brand": "Mann’s",
+     "price": {
+      "amount": "4.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "5513EA",
+     "name": "Beets Bag 2.27 kg",
+     "price": {
+      "amount": "6.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "995931EA",
+     "name": "Purple Yams 2 Count",
+     "price": {
+      "amount": "6.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "206804EA",
+     "name": "Blood Oranges Bag 907 g",
+     "price": {
+      "amount": "6.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "555143EA",
+     "name": "Renees Dressing And Dip Mighty Caesar 355 ml",
+     "brand": "Renees",
+     "price": {
+      "amount": "6.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "995930EA",
+     "name": "Japanese Yams Fingerlings 3 Count",
+     "price": {
+      "amount": "5.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "834519EA",
+     "name": "Greek Salad Kit 250 g",
+     "brand": "GoFresh",
+     "price": {
+      "amount": "5.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "588834EA",
+     "name": "Organic Mango 1 Count",
+     "brand": "",
+     "price": {
+      "amount": "4.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "834524EA",
+     "name": "Turnip Cubes 400 g",
+     "brand": "GoFresh",
+     "price": {
+      "amount": "5.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "802862EA",
+     "name": "Chinese Eggplant 500 g",
+     "price": {
+      "amount": "4.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "802876EA",
+     "name": "Indian Okra Bhindi 300 g",
+     "brand": "",
+     "price": {
+      "amount": "5.49",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "10094EA",
+     "name": "Apples Granny Smith 1.36 kg",
+     "price": {
+      "amount": "7.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "418389EA",
+     "name": "Mann's Broccoli Cole Slaw The Original 340 g",
+     "brand": "Mann's",
+     "price": {
+      "amount": "3.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "551543EA",
+     "name": "Organic Oranges 907 g",
+     "price": {
+      "amount": "8.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "491780EA",
+     "name": "Mini Baby Bok Choy 454 g",
+     "price": {
+      "amount": "5.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "10318EA",
+     "name": "Organic Onion Red 1.36 kg",
+     "price": {
+      "amount": "6.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "373868EA",
+     "name": "Organic Apples Ambrosia",
+     "price": {
+      "amount": "7.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "37735EA",
+     "name": "Yellow Asian Pears Box",
+     "brand": "Premium",
+     "price": {
+      "amount": "14.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "655350EA",
+     "name": "Farm Boy Organic Kombucha Ginger 1.1 L",
+     "brand": "Farm Boy",
+     "price": {
+      "amount": "8.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "595808EA",
+     "name": "Taylor Farms Salad Kit Chopped Everything 328 g",
+     "brand": "Taylor Farms",
+     "price": {
+      "amount": "5.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "802886EA",
+     "name": "Napa Cabbage 1 Count",
+     "price": {
+      "amount": "6.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "625623EA",
+     "name": "Patience Fruit & Co. Organic Juice Pure Cranberry 946 ml",
+     "brand": "Patience Fruit & Co.",
+     "price": {
+      "amount": "12.79",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "868316EA",
+     "name": "Grapes Organic Red Seedless 454  g",
+     "price": {
+      "amount": "9.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "45320EA",
+     "name": "Organic Lemon 1 Count",
+     "price": {
+      "amount": "1.49",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "825279EA",
+     "name": "GT's Organic Kombucha Beverage Gingerade 480 ml",
+     "brand": "GT's",
+     "price": {
+      "amount": "4.69",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "628432EA",
+     "name": "Earth Fresh Fingerlings Potatoes Yellow 680 g",
+     "brand": "Earth Fresh",
+     "price": {
+      "amount": "5.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "163474EA",
+     "name": "Compliments Caesar Salad Croutons 145 g",
+     "brand": "Compliments",
+     "price": {
+      "amount": "3.49",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "611458EA",
+     "name": "Compliments Organic Mushrooms Shiitake 113 g",
+     "brand": "Compliments Organic",
+     "price": {
+      "amount": "6.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "13965EA",
+     "name": "Longo's Organic Arugula And Baby Spinach Blend 142 g",
+     "brand": "Longo's",
+     "price": {
+      "amount": "5.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "973775EA",
+     "name": "Taylor Farms Chopped Salad Kit Buffalo Ranch 383 g",
+     "brand": "Taylor Farms",
+     "price": {
+      "amount": "5.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "18722EA",
+     "name": "Longo's Spring Mix 454 g",
+     "brand": "Longo's ",
+     "price": {
+      "amount": "7.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "133591EA",
+     "name": "Compliments Apples Golden Delicious 1.36 kg",
+     "brand": "Compliments",
+     "price": {
+      "amount": "6.79",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "130489EA",
+     "name": "Honey Pomelo 1 Count ",
+     "price": {
+      "amount": "4.49",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "884266EA",
+     "name": "Organic Limes 454 g",
+     "price": {
+      "amount": "5.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "958517EA",
+     "name": "Stir-Fry Mix 400 g",
+     "price": {
+      "amount": "5.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "834662EA",
+     "name": "Pre-Cut Fruit Tray With Cream Cheese Dip 1 kg",
+     "brand": "GoFresh",
+     "price": {
+      "amount": "12.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "965821EA",
+     "name": "Compliments Refrigerated Juice Blend Orange Peach Mango 1.75 L",
+     "brand": "Compliments",
+     "price": {
+      "amount": "4.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "833834EA",
+     "name": "Swiss Chard Red 1 Bunch",
+     "brand": "Go Fresh",
+     "price": {
+      "amount": "5.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "489543EA",
+     "name": "Mrs. Cubbison's Wonton Strips Authentic 99 g",
+     "brand": "Mrs. Cubbison's",
+     "price": {
+      "amount": "4.29",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "611049EA",
+     "name": "Compliments Organic Mushrooms Sliced Washed Cremini 680 g",
+     "brand": "Compliments Organic",
+     "price": {
+      "amount": "8.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "976411EA",
+     "name": "Organic Spinach 1 Bunch ",
+     "brand": "Mike & Mike's Organics",
+     "price": {
+      "amount": "6.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "1180827EA",
+     "name": "Farm Boy Organic Juice Grapefruit 1.54 L",
+     "brand": "Farm Boy",
+     "price": {
+      "amount": "6.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "833842EA",
+     "name": "Collard Greens 1 Bunch",
+     "brand": "GoFresh",
+     "price": {
+      "amount": "5.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "18634EA",
+     "name": "Longo's Gourmet Mushrooms Mixed Package 340 g",
+     "brand": "Longo's",
+     "price": {
+      "amount": "7.49",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "756113EA",
+     "name": "Compliments Sweet Apple Cider 2 L",
+     "brand": "Compliments",
+     "price": {
+      "amount": "5.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "671391EA",
+     "name": "Organic Turmeric 85 g",
+     "price": {
+      "amount": "2.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "1509EA",
+     "name": "Derlea Garlic Puree 125 g",
+     "brand": "Derlea",
+     "price": {
+      "amount": "3.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "988388EA",
+     "name": "Farm Boy Salad Harvest Grain 830 g",
+     "brand": "Farm Boy",
+     "price": {
+      "amount": "12.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "555149EA",
+     "name": "Renees Dressing And Dip Caesar 355 ml",
+     "brand": "Renees",
+     "price": {
+      "amount": "6.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "868136EA",
+     "name": "Organic Eggplant 1 Count",
+     "price": {
+      "amount": "4.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "555140EA",
+     "name": "Renees Dressing And Dip Greek 355 ml",
+     "brand": "Renees",
+     "price": {
+      "amount": "5.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "940693EA",
+     "name": "Greenhouse Organic Immunity Booster Shot Fiery Ginger 60 ml (bottle)",
+     "brand": "Greenhouse",
+     "price": {
+      "amount": "4.49",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "834504EA",
+     "name": "Garden Salad Kit 250 g",
+     "brand": "GoFresh",
+     "price": {
+      "amount": "5.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "491589EA",
+     "name": "Gai Lan 454 g",
+     "price": {
+      "amount": "4.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "660955EA",
+     "name": "The Little Potato Company Fresh Potatoes Little Reds 1.36 kg",
+     "brand": "The Little Potato Company",
+     "price": {
+      "amount": "7.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "1326154EA",
+     "name": "Carrot Chips 340 g",
+     "price": {
+      "amount": "2.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "32855EA",
+     "name": "Longo's Whole Mushroom Brown 680 g",
+     "brand": "Longos",
+     "price": {
+      "amount": "7.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "996868EA",
+     "name": "Taylor Farms Chopped Salad Kit Maple Bourbon Bacon 315 g",
+     "brand": "Taylor Farms",
+     "price": {
+      "amount": "5.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "32966EA",
+     "name": "Longo's Organic Spinach & Butter Lettuce 142 g",
+     "brand": "Longo's",
+     "price": {
+      "amount": "5.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "13350EA",
+     "name": "Longo's Croutons Multigrain Caesar 145 g",
+     "brand": "Longo's",
+     "price": {
+      "amount": "3.49",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "12153EA",
+     "name": "Romaine Lettuce Organic 1 Count",
+     "price": {
+      "amount": "5.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "985922EA",
+     "name": "Cove Pop Lemon Lime 355 ml (can)",
+     "brand": "Cove Kombucha",
+     "price": {
+      "amount": "3.19",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "13968EA",
+     "name": "Longo's Organic Mushrooms Shitake 114 g",
+     "brand": "Longo's",
+     "price": {
+      "amount": "4.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "677081EA",
+     "name": "Compliments Naturally Simple Salad Kit Caesar Supreme 296 g",
+     "brand": "Compliments",
+     "price": {
+      "amount": "6.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "1415124EA",
+     "name": "Arte* Sweet Italian Pickle with Garden Herb Crumbles 286 g",
+     "brand": "Arte*",
+     "price": {
+      "amount": "6.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "155518EA",
+     "name": "Fresh Gourmet Garlic Pepper Crispy Onion 99 g",
+     "brand": "Fresh Gourmet",
+     "price": {
+      "amount": "4.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "144235EA",
+     "name": "Renée’s Dressing And Dip Mighty Caesar 750 ml",
+     "brand": "Renée’s",
+     "price": {
+      "amount": "10.49",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "13939EA",
+     "name": "Longo's Organic Mushrooms Unami Mix 150 g",
+     "brand": "Longo's",
+     "price": {
+      "amount": "5.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "212809EA",
+     "name": "Fresh Gourmet Salad Topping Wonton Strips Authentic 99 g",
+     "brand": "Fresh Gourmet",
+     "price": {
+      "amount": "3.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "13351EA",
+     "name": "Longo's Croutons Cheese & Garlic 145 g",
+     "brand": "Longo's",
+     "price": {
+      "amount": "3.49",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "834489EA",
+     "name": "Caesar Salad Kit 250 g",
+     "brand": "GoFresh",
+     "price": {
+      "amount": "5.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "748960EA",
+     "name": "French's Fried Onions 170g",
+     "brand": "French's",
+     "price": {
+      "amount": "6.79",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "611450EA",
+     "name": "Compliments Organic Mushrooms Portabella Caps 170 g",
+     "brand": "Compliments ",
+     "price": {
+      "amount": "6.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "282744EA",
+     "name": "GT's Synergy Organic Raw Trilogy Kombucha 480 ml",
+     "brand": "GT's",
+     "price": {
+      "amount": "4.69",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "72414EA",
+     "name": "Fresh Gourmet Croutons Classic Caesar 142 g",
+     "brand": "Fresh Gourmet",
+     "price": {
+      "amount": "4.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "256812EA",
+     "name": "Kaki Persimmon Vanilla 1 Case",
+     "brand": "Kaki",
+     "price": {
+      "amount": "13.00",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "18645EA",
+     "name": "Longo's Organic Half & Half Spring Mix & Baby Spinach 142 g",
+     "brand": "Longo's ",
+     "price": {
+      "amount": "5.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "976406EA",
+     "name": "Organics Swiss Chard Rainbow 1 Bunch",
+     "brand": "Mike & Mike's Organics",
+     "price": {
+      "amount": "5.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "418378EA",
+     "name": "Mann's Vegetable Medley 340 g",
+     "brand": "Mann's",
+     "price": {
+      "amount": "3.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "1449156EA",
+     "name": "Taylor Farms Salad Kit Chopped Nashville Hot 319 g",
+     "brand": "Taylor Farms",
+     "price": {
+      "amount": "5.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "1294506EA",
+     "name": "Farm Boy Croutons Garlic Seasoned 125 g",
+     "brand": "Farm Boy",
+     "price": {
+      "amount": "2.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "611614EA",
+     "name": "Compliments Organic Mushrooms Whole White 680 g",
+     "brand": "Compliments ",
+     "price": {
+      "amount": "7.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "169111EA",
+     "name": "POM Wonderful 100% Pomegranate Juice 1.4 L",
+     "brand": "POM",
+     "price": {
+      "amount": "15.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "868144EA",
+     "name": "Grapes Organic Green 454 g",
+     "price": {
+      "amount": "9.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "640527EA",
+     "name": "Yu Choy 454 g",
+     "price": {
+      "amount": "5.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "793547EA",
+     "name": "Sunset Organic Grape Tomatoes 680 g",
+     "price": {
+      "amount": "15.00",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "616261EA",
+     "name": "Compliments Organic Mushrooms Portabella Grill Caps 397 g",
+     "brand": "Compliments ",
+     "price": {
+      "amount": "9.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "555145EA",
+     "name": "Renee's Dressing And Dip Chunky Blue Cheese 355 ml",
+     "brand": "Renees",
+     "price": {
+      "amount": "5.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "970197EA",
+     "name": "Organic Butternut Squash 1 Count",
+     "brand": "Mike & Mike's Organics",
+     "price": {
+      "amount": "6.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "24131EA",
+     "name": "Farm Boy Crispy Fried Onions 175 g",
+     "brand": "Farm Boy",
+     "price": {
+      "amount": "4.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "429398EA",
+     "name": "Compliments Bacon Bits 85 g",
+     "brand": "Compliments",
+     "price": {
+      "amount": "5.79",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "1319129EA",
+     "name": "Taylor Farms Salad Kit Smoky Ranch 328 g",
+     "brand": "Taylor Farm",
+     "price": {
+      "amount": "5.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "472126EA",
+     "name": "Organic Potatoes Red 1.36 kg",
+     "price": {
+      "amount": "9.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "439377EA",
+     "name": "POM Wonderful Juice 100% Pure Pomegranate 473 ml",
+     "brand": "POM Wonderful",
+     "price": {
+      "amount": "7.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "1458493EA",
+     "name": "Longo's Flavoured Apple Cider Fresh Spice 2 L",
+     "brand": "Longo's",
+     "price": {
+      "amount": "5.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "235715EA",
+     "name": "Litehouse Dressing Homestyle Ranch 591 ml",
+     "brand": "Litehouse ",
+     "price": {
+      "amount": "6.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "802864EA",
+     "name": "Lo Bok 550 g",
+     "price": {
+      "amount": "4.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "868235EA",
+     "name": "Meridol Papaya 1 Count ",
+     "price": {
+      "amount": "8.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "834299EA",
+     "name": "Habanero Peppers 113 g",
+     "brand": "GoFresh",
+     "price": {
+      "amount": "4.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "868100EA",
+     "name": "Organic Green Cabbage 1 Count",
+     "price": {
+      "amount": "5.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "489537EA",
+     "name": "Mrs. Cubbison's Crispy Onions Garlic & Pepper 99 g",
+     "brand": "Mrs. Cubbison's",
+     "price": {
+      "amount": "4.29",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "729486EA",
+     "name": "Summer Fresh Pasta Salad Greek Feta 300 g",
+     "brand": "Summer Fresh",
+     "price": {
+      "amount": "5.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "12800EA",
+     "name": "Guava Red 350 g",
+     "price": {
+      "amount": "5.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "243457EA",
+     "name": "Summer Fresh Pad Thai Bowl 300 g",
+     "brand": "Summer Fresh",
+     "price": {
+      "amount": "5.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "150296EA",
+     "name": "Fresh Gourmet Salad Toppings Tortilla Strips Santa Fe Style 99 g",
+     "brand": "Fresh Gourmet",
+     "price": {
+      "amount": "3.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "958515EA",
+     "name": "Vegetables Tri-Pack 1.1 kg",
+     "brand": "Go Fresh",
+     "price": {
+      "amount": "14.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "1398334EA",
+     "name": "Taylor Farms Salad Kit Jalapeno Popper 305 g",
+     "brand": "Taylor Farms",
+     "price": {
+      "amount": "5.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "18637EA",
+     "name": "Longo's Organic Portobello Mushroom Caps 170 g",
+     "brand": "Longo's",
+     "price": {
+      "amount": "5.49",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "970780EA",
+     "name": "Green Thai Chili 300 g",
+     "price": {
+      "amount": "5.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "765921EA",
+     "name": "GT's Kombucha Organic Ginger Berry 480 ml",
+     "brand": "GT's",
+     "price": {
+      "amount": "4.69",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "940676EA",
+     "name": "Greenhouse Organic Raw Juice The Good 300 ml (bottle)",
+     "brand": "Greenhouse",
+     "price": {
+      "amount": "9.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "1319525EA",
+     "name": "GoodLeaf Mix Sweet & Spicy 226 g",
+     "brand": "GoodLeaf",
+     "price": {
+      "amount": "8.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "683793EA",
+     "name": "GT's Kombucha Synergy Organic Raw Kombucha Tea Trilogy 1.4 L",
+     "brand": "GT's Kombucha",
+     "price": {
+      "amount": "11.79",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "165368EA",
+     "name": "Renees Dressing And Dip Caesar 43 mL",
+     "brand": "Renees",
+     "price": {
+      "amount": "0.79",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "1326674EA",
+     "name": "Rise Organic Kombucha Zero Sugar Strawberry & Lemon 414 ml (bottle)",
+     "brand": "Rise",
+     "price": {
+      "amount": "4.29",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "1458484EA",
+     "name": "Longos Apple Cider Honey Crisp 2 L",
+     "brand": "Longos",
+     "price": {
+      "amount": "5.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "683794EA",
+     "name": "GT's Kombucha Organic & Raw Gingerade 1.4 L",
+     "brand": "GT's Kombucha",
+     "price": {
+      "amount": "11.79",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "833830EA",
+     "name": "Swiss Chard Green 1 Bunch",
+     "brand": "GoFresh",
+     "price": {
+      "amount": "5.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "802865EA",
+     "name": "Indian Eggplant 350 g",
+     "price": {
+      "amount": "4.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "1425439EA",
+     "name": "Baby Broccoli 284 g",
+     "price": {
+      "amount": "7.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "477442EA",
+     "name": "Compliments Salad Elbow Macaroni 454 g",
+     "brand": "Compliments",
+     "price": {
+      "amount": "5.49",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "13941EA",
+     "name": "Longo's Organic Mushrooms Black Maitake 100 g",
+     "brand": "Longo's ",
+     "price": {
+      "amount": "4.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "611455EA",
+     "name": "Compliments Organic Mushrooms Sauté Blend 227 g",
+     "brand": "Compliments ",
+     "price": {
+      "amount": "5.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "429517EA",
+     "name": "Fresh Gourmet Croutons Parmesan Caesar 142 g",
+     "brand": "Fresh Gourmet",
+     "price": {
+      "amount": "4.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "112223EA",
+     "name": "Renee's Vinaigrette Mediterranean Greek 350 ml",
+     "brand": "Renees",
+     "price": {
+      "amount": "5.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "129887EA",
+     "name": "Organic Apples Fuji 1.36 kg",
+     "price": {
+      "amount": "8.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "212032EA",
+     "name": "Summer Fresh Italiano Pasta Salad 300 g",
+     "brand": "Summer Fresh",
+     "price": {
+      "amount": "5.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "422625EA",
+     "name": "Litehouse Freeze Dried Parsley 8 g",
+     "brand": "Litehouse",
+     "price": {
+      "amount": "6.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "282752EA",
+     "name": "GT's Organic Synergy Raw Kombucha Divine Grape 480 ml",
+     "brand": "GT's",
+     "price": {
+      "amount": "4.69",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "232143EA",
+     "name": "Rise Organic  Kombucha Ginger Tea 414 ml (bottle)",
+     "brand": "Rise Kombucha",
+     "price": {
+      "amount": "4.29",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "555058EA",
+     "name": "Renees Dressing And Dip Caesar 750 ml",
+     "brand": "Renees",
+     "price": {
+      "amount": "10.49",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "232145EA",
+     "name": "Rise Kombucha Organic Tea Hibiscus & Rose Hips 414 ml (bottle)",
+     "brand": "Rise Kombucha",
+     "price": {
+      "amount": "4.29",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "7921EA",
+     "name": "Organic Fennel 1 Count",
+     "brand": "Mike & Mike's Organics",
+     "price": {
+      "amount": "6.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "800963EA",
+     "name": "Butternut Squash Noodles 340 g",
+     "brand": "GoFresh",
+     "price": {
+      "amount": "5.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "649852EA",
+     "name": "Lemongrass 150 g",
+     "price": {
+      "amount": "3.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "503957EA",
+     "name": "GT's Organic Raw Kombucha Synergy Mystic Mango 480 ml",
+     "brand": "GT's",
+     "price": {
+      "amount": "4.69",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "976428EA",
+     "name": "Organic Green Leaf Lettuce 1 Count",
+     "brand": "Mike & Mike's Organics",
+     "price": {
+      "amount": "5.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "750027EA",
+     "name": "Red Finger Hot Peppers 200 g",
+     "price": {
+      "amount": "7.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "555005EA",
+     "name": "Et-Tu Caesar Salad Kit Original 132 g",
+     "brand": "Et-Tu",
+     "price": {
+      "amount": "5.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "967548EA",
+     "name": "Organics Swiss Chard Green 1 Bunch",
+     "brand": "Mike & Mike's Organics",
+     "price": {
+      "amount": "5.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "965826EA",
+     "name": "Compliments Juice Blend Orange Strawberry Banana 1.75 L",
+     "brand": "Compliments",
+     "price": {
+      "amount": "4.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "163475EA",
+     "name": "Compliments Croutons Cheese & Garlic 145 g",
+     "brand": "Compliments",
+     "price": {
+      "amount": "3.49",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "2891EA",
+     "name": "Farm Boy Salad Kale Caesar 450 g",
+     "brand": "Farm Boy",
+     "price": {
+      "amount": "12.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "555141EA",
+     "name": "Renees Dressing And Dip Ranch 355 ml",
+     "brand": "Renees",
+     "price": {
+      "amount": "5.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "843350EA",
+     "name": "Cubanelle Pepper 3 Pack",
+     "price": {
+      "amount": "6.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "972334EA",
+     "name": "Valor Vegetables Broad Beans 300 g",
+     "brand": "Valor",
+     "price": {
+      "amount": "5.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "10170EA",
+     "name": "Freshana Guacamole Dip Mix 28 g",
+     "brand": "Freshana",
+     "price": {
+      "amount": "2.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "664826EA",
+     "name": "Tonica Organic Kombucha Drink Luminous Peach 355 ml (bottle)",
+     "brand": "Tonica",
+     "price": {
+      "amount": "4.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "1404320EA",
+     "name": "Organic Shallotts 150 g",
+     "price": {
+      "amount": "4.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "18642EA",
+     "name": "Longo's Mushrooms Saute Blend 227 g",
+     "brand": "Longo's ",
+     "price": {
+      "amount": "4.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "8219EA",
+     "name": "Organic Dandelion Green 1 Bunch ",
+     "price": {
+      "amount": "6.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "112226EA",
+     "name": "Renees Dressing Italian Spring Herb Vinaigrette 350 ml",
+     "brand": "Renees",
+     "price": {
+      "amount": "5.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "429119EA",
+     "name": "Renees Vinaigrette Sweet Onion 350 ml",
+     "brand": "Renees",
+     "price": {
+      "amount": "5.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "129698EA",
+     "name": "Renees Vinaigrette Honey Dijon 350 ml",
+     "brand": "Renees",
+     "price": {
+      "amount": "5.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "422614EA",
+     "name": "Litehouse Freeze Dried Chives Herbs 7 g",
+     "brand": "Litehouse",
+     "price": {
+      "amount": "6.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "591721EA",
+     "name": "Compliments Salad Topper Asian Style 100 g",
+     "brand": "Compliments",
+     "price": {
+      "amount": "3.79",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "282749EA",
+     "name": "GT's Organic Synergy Raw Kombucha Cranberry 480 ml",
+     "brand": "GT's",
+     "price": {
+      "amount": "4.69",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "940677EA",
+     "name": "Greenhouse Gatsby Organic Cold Pressed Green Juice with Ginger 300 ml (bottle)",
+     "brand": "Greenhouse",
+     "price": {
+      "amount": "9.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "611600EA",
+     "name": "Compliments Organic Mushrooms Steak-Cut 227 g",
+     "brand": "Compliments",
+     "price": {
+      "amount": "5.49",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "294701EA",
+     "name": "Parisienne Potatoes 400 g",
+     "price": {
+      "amount": "4.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "404990EA",
+     "name": "Rise Organic Kombucha Lychee & Jasmine 414 ml (bottle)",
+     "brand": "Rise Kombucha",
+     "price": {
+      "amount": "4.29",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "220382EA",
+     "name": "Bolthouse Farms Fruit Smoothie Green Goodness 946 ml",
+     "brand": "Bolthouse Farms",
+     "price": {
+      "amount": "8.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "422605EA",
+     "name": "Litehouse Freeze Dried Basil 8 g",
+     "brand": "Litehouse",
+     "price": {
+      "amount": "6.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "220753EA",
+     "name": "Bolthouse Farms Juice 100% Carrot 946 ml",
+     "brand": "Bolthouse Farms",
+     "price": {
+      "amount": "8.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "586768EA",
+     "name": "Rise Organic Kombucha Raspberry & Vanilla 414 ml (bottle)",
+     "brand": "Rise Kombucha",
+     "price": {
+      "amount": "4.29",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "1358964EA",
+     "name": "PotatoCo Organic Potato Yellow 680 g",
+     "brand": "PotatoCo",
+     "price": {
+      "amount": "5.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "18916EA",
+     "name": "Longo's Mixed Garden Salad 275 g",
+     "brand": "Longo's",
+     "price": {
+      "amount": "10.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "611606EA",
+     "name": "Organic Pineapple 1 Count",
+     "price": {
+      "amount": "8.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "987267EA",
+     "name": "Sugar Mango 2 Count ",
+     "price": {
+      "amount": "7.49",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "961698EA",
+     "name": "Granadilla 2 Count",
+     "price": {
+      "amount": "5.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "129697EA",
+     "name": "Renees Vinaigrette Balsamic 350 ml",
+     "brand": "Renees",
+     "price": {
+      "amount": "5.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "984572EA",
+     "name": "Organic Red Cabbage 1 Count",
+     "brand": "Mike & Mike's Organics",
+     "price": {
+      "amount": "5.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "1181009EA",
+     "name": "Farm Boy Organic Juice Apple 1.54 L",
+     "brand": "Farm Boy",
+     "price": {
+      "amount": "6.49",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "802853EA",
+     "name": "Long Bean 600 g",
+     "price": {
+      "amount": "6.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "8205EA",
+     "name": "Organic Radicchio 1 Count",
+     "price": {
+      "amount": "7.49",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "14134EA",
+     "name": "Longo's Mushrooms Sliced King Oyster 200 g",
+     "brand": "Longo's",
+     "price": {
+      "amount": "5.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "257988EA",
+     "name": "Bolthouse Farms Smoothie Amazing Mango 946 ml",
+     "brand": "Bolthouse Farms",
+     "price": {
+      "amount": "8.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "111187EA",
+     "name": "Renees Dressing And Dip Coleslaw 355 ml",
+     "brand": "Renees",
+     "price": {
+      "amount": "5.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "700126EA",
+     "name": "Renee's Dressing And Dip Cucumber Dill 355 ml",
+     "brand": "Renees",
+     "price": {
+      "amount": "5.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "192396EA",
+     "name": "Compliments Organic Mushrooms Sliced Portabella 170 g",
+     "brand": "Compliments Organic",
+     "price": {
+      "amount": "6.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "758293EA",
+     "name": "Compliments Salad Elbow Macaroni 908 g",
+     "brand": "Compliments",
+     "price": {
+      "amount": "8.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "470360EA",
+     "name": "GT'S Synergy Kombucha Guava Goodness 480 ml",
+     "brand": "GT'S",
+     "price": {
+      "amount": "4.69",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "213898EA",
+     "name": "Renees Dressing Creamy Caesar 350 ml",
+     "brand": "Renees",
+     "price": {
+      "amount": "5.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "220378EA",
+     "name": "Bolthouse Farms Fruit Smoothie Strawberry Banana 946 ml ",
+     "brand": "Bolthouse Farms",
+     "price": {
+      "amount": "8.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "220369EA",
+     "name": "Bolthouse Farms Smoothie 100% Fruit C-Boost 946 ml",
+     "brand": "Bolthouse Farms",
+     "price": {
+      "amount": "8.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "758241EA",
+     "name": "Compliments Salad Cheesy Macaroni 908 g",
+     "brand": "Compliments",
+     "price": {
+      "amount": "8.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "586767EA",
+     "name": "Rise Kombucha Organic Tea Mango & Papaya 414 ml (bottle)",
+     "brand": "Rise Kombucha",
+     "price": {
+      "amount": "4.29",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "1378780EA",
+     "name": "Nature's Pick Jackfruit Pods 350 g",
+     "brand": "Nature's Pick",
+     "price": {
+      "amount": "10.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "220377EA",
+     "name": "Bolthouse Farms Perfectly Protein Mocha Cappuccino 946 ml (bottle)",
+     "brand": "Bolthouse Farms",
+     "price": {
+      "amount": "8.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "611439EA",
+     "name": "Compliments Organic Mushrooms Oyster 85 g",
+     "brand": "Compliments Organic",
+     "price": {
+      "amount": "4.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "422615EA",
+     "name": "Litehouse Freeze Dried Dill 10 g",
+     "brand": "Litehouse",
+     "price": {
+      "amount": "6.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "220379EA",
+     "name": "Bolthouse Farms Fruit Smoothie Berry Boost 946 ml",
+     "brand": "Bolthouse Farms",
+     "price": {
+      "amount": "8.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "586766EA",
+     "name": "Rise Organic Kombucha Kiwi & Pineapple 414 ml (bottle)",
+     "brand": "Rise Kombucha",
+     "price": {
+      "amount": "4.29",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "698104EA",
+     "name": "Queen Victoria  Spinach 454 g",
+     "brand": "Queen Victoria",
+     "price": {
+      "amount": "6.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "995933EA",
+     "name": "Sweet White Yams 2 Count",
+     "price": {
+      "amount": "6.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "1294527EA",
+     "name": "Farm Boy Croutons Lightly Seasoned 125 g",
+     "brand": "Farm Boy",
+     "price": {
+      "amount": "2.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "375430EA",
+     "name": "Renée’s Dressing And Dip Classic Ranch 355 ml",
+     "brand": "Renees",
+     "price": {
+      "amount": "5.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "664828EA",
+     "name": "Tonica Organic Kombucha Drink Blueberry 355 ml (bottle)",
+     "brand": "Tonica",
+     "price": {
+      "amount": "4.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "477029EA",
+     "name": "Compliments Salad Cheesy Macaroni 454 g",
+     "brand": "Compliments",
+     "price": {
+      "amount": "5.49",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "1328848EA",
+     "name": "Tropicana Chilled Apple Juice Pure Premium 1.36 L",
+     "brand": "Tropicana",
+     "price": {
+      "amount": "6.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "273229EA",
+     "name": "Organic Grapefruit",
+     "price": {
+      "amount": "9.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "388954EA",
+     "name": "Organic Soybean Sprouts 350 g",
+     "price": {
+      "amount": "2.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "802849EA",
+     "name": "Curry Leaf 170 g",
+     "price": {
+      "amount": "4.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "18626EA",
+     "name": "Longo's Whole White Stuffer Mushrooms 397 g",
+     "brand": "Longo's",
+     "price": {
+      "amount": "5.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "555150EA",
+     "name": "Renees Dressing And Dip Caesar 750 ml",
+     "brand": "Renees",
+     "price": {
+      "amount": "10.49",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "802824EA",
+     "name": "Chinese Bitter Melon 450 g",
+     "price": {
+      "amount": "6.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "962159EA",
+     "name": "Chayote Squash 2 Count",
+     "price": {
+      "amount": "5.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "655351EA",
+     "name": "Farm Boy Organic Kombucha Mango Grapefruit 1.1 L",
+     "brand": "Farm Boy",
+     "price": {
+      "amount": "8.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "1449013EA",
+     "name": "Taylor Farms Salad Kit Chopped Curry Crunch 326 g",
+     "brand": "Taylor Farms",
+     "price": {
+      "amount": "5.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "785256EA",
+     "name": "RISE Kombucha Inc. Kombucha Peach & Mango 414 ml",
+     "brand": "RISE Kombucha Inc.",
+     "price": {
+      "amount": "4.29",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "665858EA",
+     "name": "Tonica Organic Kombucha Drink Mango Shine 355 ml (bottle)",
+     "brand": "Tonica",
+     "price": {
+      "amount": "4.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "239850EA",
+     "name": "Renees Dressing And Dip Mighty Caesar 43 mL",
+     "brand": "Renees",
+     "price": {
+      "amount": "0.79",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "970822EA",
+     "name": "Red Thai Chili 300 g",
+     "price": {
+      "amount": "6.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "655353EA",
+     "name": "Farm Boy Organic Kombucha Raspberry Lemongrass 355 ml",
+     "brand": "Farm Boy",
+     "price": {
+      "amount": "3.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "439388EA",
+     "name": "POM Wonderful Juice Pomegranate Cherry 473 ml",
+     "brand": "POM Wonderful",
+     "price": {
+      "amount": "7.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "167968EA",
+     "name": "Aurora Sundried Ready to Eat Tomatoes 125 g",
+     "brand": "Aurora",
+     "price": {
+      "amount": "4.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "220372EA",
+     "name": "Bolthouse Farms Fruit Smoothie Blue Goodness 946 ml",
+     "brand": "Bolthouse Farms",
+     "price": {
+      "amount": "8.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "591727EA",
+     "name": "Compliments Salad Topper Westcoast Blend 100 g",
+     "brand": "Compliments",
+     "price": {
+      "amount": "3.79",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "802823EA",
+     "name": "Long Squash 425 g",
+     "price": {
+      "amount": "4.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "411470EA",
+     "name": "Renees Dressing Greek 43 mL",
+     "brand": "Renees",
+     "price": {
+      "amount": "0.79",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "611613EA",
+     "name": "Compliments Organic Mushrooms White Stuffing 397 g",
+     "brand": "Compliments ",
+     "price": {
+      "amount": "6.49",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "464596EA",
+     "name": "Natursource Salad Topper Original 625 g",
+     "brand": "Natursource Inc",
+     "price": {
+      "amount": "16.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "458043EA",
+     "name": "Bolthouse Farms Fruit Smoothie Strawberry Banana 450 ml",
+     "brand": "Bolthouse Farms",
+     "price": {
+      "amount": "5.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "13967EA",
+     "name": "Longo's Organic Mushroomos Oyster 114 g",
+     "brand": "Longo's",
+     "price": {
+      "amount": "4.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "163476EA",
+     "name": "Compliments Croutons Garlic & Onion 145 g",
+     "brand": "Compliments",
+     "price": {
+      "amount": "3.49",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "849456EA",
+     "name": "Lettuce Escarole 1 Count",
+     "price": {
+      "amount": "5.49",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "802878EA",
+     "name": "Indian Bitter Melon Karela 300 g",
+     "brand": "",
+     "price": {
+      "amount": "4.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "72318EA",
+     "name": "Fresh Gourmet Croutons Cheese & Garlic 142 g",
+     "brand": "Fresh Gourmet",
+     "price": {
+      "amount": "4.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "681835EA",
+     "name": "Cove Raspberry Lemonade Beverage 4 x 355 ml (cans)",
+     "brand": "Cove Kombucha",
+     "price": {
+      "amount": "12.49",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "14131EA",
+     "name": "Longo's Mushrooms Whole King Oyster 200 g",
+     "brand": "Longo's",
+     "price": {
+      "amount": "5.99",
+      "currency": "CAD"
+     }
+    },
+    {
+     "retailerProductId": "18638EA",
+     "name": "Longo's Organic Sliced Portobello Mushrooms 170 g",
+     "brand": "Longo's",
+     "price": {
+      "amount": "5.49",
+      "currency": "CAD"
+     }
+    }
+   ]
+  }
+ ]
+}

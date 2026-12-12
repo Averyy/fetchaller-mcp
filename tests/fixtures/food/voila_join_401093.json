@@ -1,0 +1,979 @@
+{
+ "results": [
+  {
+   "hits": [
+    {
+     "isMassOffers": false,
+     "keywords": [],
+     "scaleLabelFixedWeightConcat": null,
+     "itemAmountUnit": "EA",
+     "productOfCanada": false,
+     "itemAmountValue": "12",
+     "linkeditem": false,
+     "discount": 0,
+     "discountType": "",
+     "categories": [
+      "Kitchen & Household",
+      "Paper Products",
+      "Toilet Paper"
+     ],
+     "moistureContentPercentageConcat": null,
+     "durableLifeCustomerShelfLife": null,
+     "price": 14.99,
+     "pageSlug": "cashmere-toilet-paper-2-ply-12-double-rolls-x-242-sheets",
+     "name": "Cashmere Toilet Paper 2-Ply 12 Double Rolls x 242 Sheets",
+     "catchWeightMax": "",
+     "slugTranslation": "cashmere-papier-hygiénique-2-plis-12-rouleaux-doubles-x-242-feuilles",
+     "channel": "Voila",
+     "milkFatContentRoundedOffPercentage": null,
+     "scenePlusPoints": 0,
+     "brand": "Cashmere",
+     "gtin": null,
+     "upc": "061328342425",
+     "weight": "1.42 KG",
+     "allergens": {
+      "alcohol": false,
+      "nutFree": false,
+      "peanutFree": false,
+      "mustardFree": false,
+      "glutenFree": false,
+      "vegan": false,
+      "kosher": false,
+      "shellfishFree": false,
+      "oatFree": false,
+      "sulphitesFree": false,
+      "eggFree": false,
+      "sesameFree": false,
+      "lactoseFree": false,
+      "vegetarian": false,
+      "milkFree": false,
+      "halal": false,
+      "tobacco": false,
+      "wheatFree": false,
+      "soyaFree": false,
+      "organic": false
+     },
+     "hierarchicalCategories": {
+      "lvl0": [
+       "Kitchen & Household"
+      ],
+      "lvl1": [
+       "Kitchen & Household > Paper Products"
+      ],
+      "lvl2": [
+       "Kitchen & Household > Paper Products > Toilet Paper"
+      ]
+     },
+     "uom": "EA",
+     "nutritionalInformation": {
+      "sugarRoundedOffValue": 0,
+      "calciumValuePercentage": null,
+      "proteinRoundedOffValue": 0,
+      "saturatedAndTransFatValuePercentage": 0,
+      "fatRoundedOffValue": 0,
+      "vitaminAValuePercentage": 0,
+      "sobeysMayContain": "",
+      "sugarAlcoholRoundedOffValue": 0,
+      "omega6PublishNutritional": 0,
+      "ingredients": [
+       ""
+      ],
+      "omega3PublishNutritional": 0,
+      "caloriesRoundedOffValue": 0,
+      "saturatedAndTransFatRoundedOffValue": 0,
+      "servingSize": "",
+      "proteinValuePercentage": null,
+      "fibreValuePercentage": 0,
+      "sodiumValuePercentage": 0,
+      "polyunsaturatedPublishNutritional": null,
+      "potassiumValuePercentage": 0,
+      "potassiumRoundedOffValue": 0,
+      "carbohydratesRoundedOffValue": 0,
+      "servingUOM": "",
+      "calciumRoundedOffValue": null,
+      "vitaminCValuePercentage": 0,
+      "fibreRoundedOffValue": 0,
+      "sugarValuePercentage": 0,
+      "transFatRoundedOffValue": 0,
+      "fatValuePercentage": 0,
+      "ironRoundedOffValue": null,
+      "metricServingSizeRoundedOffValue": null,
+      "cholesterolRoundedOffValue": 0,
+      "householdMeasureQuantity": null,
+      "saturatedFatRoundedOffValue": 0,
+      "saturatedFatValuePercentage": null,
+      "householdUOM": "",
+      "carbohydratesValuePercentage": null,
+      "ironValuePercentage": null,
+      "sodiumRoundedOffValue": 0,
+      "cholesterolValuePercentage": null
+     },
+     "itemPackCount": null,
+     "seasonedRequired": "false",
+     "activePromotion": false,
+     "inventoryLevel": 0,
+     "persoOffer": [
+      {
+       "posOfferID": "51813558379",
+       "promotionNumber": 2015840,
+       "startDate": 1796256000,
+       "endDate": 1796860799
+      },
+      {
+       "posOfferID": "51813558373",
+       "promotionNumber": 2015834,
+       "startDate": 1796256000,
+       "endDate": 1796860799
+      },
+      {
+       "posOfferID": "51813558377",
+       "promotionNumber": 2015838,
+       "startDate": 1796256000,
+       "endDate": 1796860799
+      },
+      {
+       "posOfferID": "51813558380",
+       "promotionNumber": 2015841,
+       "startDate": 1796256000,
+       "endDate": 1796860799
+      },
+      {
+       "posOfferID": "51813558384",
+       "promotionNumber": 2015845,
+       "startDate": 1796256000,
+       "endDate": 1796860799
+      },
+      {
+       "posOfferID": "51813558371",
+       "promotionNumber": 2015832,
+       "startDate": 1796256000,
+       "endDate": 1796860799
+      },
+      {
+       "posOfferID": "51813558378",
+       "promotionNumber": 2015839,
+       "startDate": 1796256000,
+       "endDate": 1796860799
+      },
+      {
+       "posOfferID": "51813558375",
+       "promotionNumber": 2015836,
+       "startDate": 1796256000,
+       "endDate": 1796860799
+      },
+      {
+       "posOfferID": "51813558372",
+       "promotionNumber": 2015833,
+       "startDate": 1796256000,
+       "endDate": 1796860799
+      },
+      {
+       "posOfferID": "51813558381",
+       "promotionNumber": 2015842,
+       "startDate": 1796256000,
+       "endDate": 1796860799
+      },
+      {
+       "posOfferID": "51813558369",
+       "promotionNumber": 2015830,
+       "startDate": 1796256000,
+       "endDate": 1796860799
+      },
+      {
+       "posOfferID": "51813558370",
+       "promotionNumber": 2015831,
+       "startDate": 1796256000,
+       "endDate": 1796860799
+      },
+      {
+       "posOfferID": "51813558383",
+       "promotionNumber": 2015844,
+       "startDate": 1796256000,
+       "endDate": 1796860799
+      },
+      {
+       "posOfferID": "51813558382",
+       "promotionNumber": 2015843,
+       "startDate": 1796256000,
+       "endDate": 1796860799
+      },
+      {
+       "posOfferID": "51813558376",
+       "promotionNumber": 2015837,
+       "startDate": 1796256000,
+       "endDate": 1796860799
+      },
+      {
+       "posOfferID": "51813558374",
+       "promotionNumber": 2015835,
+       "startDate": 1796256000,
+       "endDate": 1796860799
+      },
+      {
+       "posOfferID": "51823558380",
+       "promotionNumber": 4664073,
+       "startDate": 1796860800,
+       "endDate": 1797465599
+      },
+      {
+       "posOfferID": "51823558382",
+       "promotionNumber": 4664075,
+       "startDate": 1796860800,
+       "endDate": 1797465599
+      },
+      {
+       "posOfferID": "51823558375",
+       "promotionNumber": 4664068,
+       "startDate": 1796860800,
+       "endDate": 1797465599
+      },
+      {
+       "posOfferID": "51823558374",
+       "promotionNumber": 4664067,
+       "startDate": 1796860800,
+       "endDate": 1797465599
+      },
+      {
+       "posOfferID": "51823558381",
+       "promotionNumber": 4664074,
+       "startDate": 1796860800,
+       "endDate": 1797465599
+      },
+      {
+       "posOfferID": "51823558383",
+       "promotionNumber": 4664076,
+       "startDate": 1796860800,
+       "endDate": 1797465599
+      },
+      {
+       "posOfferID": "51823558384",
+       "promotionNumber": 4664077,
+       "startDate": 1796860800,
+       "endDate": 1797465599
+      },
+      {
+       "posOfferID": "51823558373",
+       "promotionNumber": 4664066,
+       "startDate": 1796860800,
+       "endDate": 1797465599
+      },
+      {
+       "posOfferID": "51823558379",
+       "promotionNumber": 4664072,
+       "startDate": 1796860800,
+       "endDate": 1797465599
+      },
+      {
+       "posOfferID": "51823558376",
+       "promotionNumber": 4664069,
+       "startDate": 1796860800,
+       "endDate": 1797465599
+      },
+      {
+       "posOfferID": "51823558377",
+       "promotionNumber": 4664070,
+       "startDate": 1796860800,
+       "endDate": 1797465599
+      },
+      {
+       "posOfferID": "51823558372",
+       "promotionNumber": 4664065,
+       "startDate": 1796860800,
+       "endDate": 1797465599
+      },
+      {
+       "posOfferID": "51823558369",
+       "promotionNumber": 4664062,
+       "startDate": 1796860800,
+       "endDate": 1797465599
+      },
+      {
+       "posOfferID": "51823558378",
+       "promotionNumber": 4664071,
+       "startDate": 1796860800,
+       "endDate": 1797465599
+      },
+      {
+       "posOfferID": "51823558371",
+       "promotionNumber": 4664064,
+       "startDate": 1796860800,
+       "endDate": 1797465599
+      },
+      {
+       "posOfferID": "51823558370",
+       "promotionNumber": 4664063,
+       "startDate": 1796860800,
+       "endDate": 1797465599
+      }
+     ],
+     "createdAt": 1796834111,
+     "articleNumber": "401093",
+     "moistureContentRoundedOffPercentage": null,
+     "scaleLabelFixedWeight": null,
+     "taxes": [
+      {
+       "salesOrganization": "8000",
+       "provinceCode": "NL",
+       "unitOfMeasure": "EA",
+       "taxCode1": "Y",
+       "taxCode2": "N",
+       "taxCode3": "N",
+       "taxCode4": "N",
+       "taxConditional": "N",
+       "taxQualifying": "N",
+       "sweetBakedGoods": "N",
+       "ospTaxType": "HST",
+       "ospAdditionalFlag": null,
+       "validFrom": "2020-01-01",
+       "validTo": "9999-12-31"
+      }
+     ],
+     "objectID": "401093_EA_9221",
+     "promotions": [
+      {
+       "id": "9285387_A_ACS_8000_79_031_ams",
+       "promotionNumber": 9285387,
+       "promotionDescription": "SCOTTIES FACIAL TISSUES",
+       "storeNumber": "9221",
+       "startDate": 1796860800,
+       "endDate": 1797465599,
+       "promotionComplianceFlag": true,
+       "priority": 1,
+       "source": "CMA",
+       "promotionReward": [
+        {
+         "rewardShortDesc": "Points",
+         "applyTo": 1,
+         "rewardNumber": 1,
+         "membershipLevelText": "YYYYYYYYYYYYYYYY",
+         "rewardTrigger": 2,
+         "rewardTypeCode": 7,
+         "rewardType": 7,
+         "isGroupOfferReward": true,
+         "rewardLevel": 0,
+         "value1Value20": [
+          {
+           "value_1": "200.00",
+           "value_2": null,
+           "value_3": null,
+           "value_4": null,
+           "value_5": null,
+           "value_6": null,
+           "value_7": null,
+           "value_8": null,
+           "value_9": null,
+           "value_10": null,
+           "value_11": null,
+           "value_12": null,
+           "value_13": null,
+           "value_14": null,
+           "value_15": null,
+           "value_16": null,
+           "value_17": null,
+           "value_18": null,
+           "value_19": null,
+           "value_20": null
+          }
+         ],
+         "items": [
+          {
+           "articleNumber": "401093",
+           "baseUOM": "EA",
+           "universalProductCode": "6132834242"
+          }
+         ]
+        }
+       ],
+       "couponLimit": null,
+       "posType": "ACS",
+       "salesOrganization": "8000",
+       "regionCode": "ams",
+       "promotionPlanner": "Y",
+       "loadToCardFlag": "N",
+       "distributionChannel": "79",
+       "posOfferID": null,
+       "trans_Cd": "A",
+       "promotionCondition": [
+        {
+         "isGroupOfferCondition": false,
+         "breakpointFlag": "N",
+         "conditionType": null,
+         "conditionShortDesc": null,
+         "fieldsUsed": null,
+         "conditionNumber": null,
+         "conditionLevel": null,
+         "items": [],
+         "value1Value20": [
+          {
+           "value_1": "",
+           "value_2": null,
+           "value_3": null,
+           "value_4": null,
+           "value_5": null,
+           "value_6": null,
+           "value_7": null,
+           "value_8": null,
+           "value_9": null,
+           "value_10": null,
+           "value_11": null,
+           "value_12": null,
+           "value_13": null,
+           "value_14": null,
+           "value_15": null,
+           "value_16": null,
+           "value_17": null,
+           "value_18": null,
+           "value_19": null,
+           "value_20": null
+          }
+         ]
+        }
+       ],
+       "activeStatusCode": "A",
+       "nationalBannerCode": "031",
+       "currencyCode": "CAD",
+       "lastModifiedDateTime": 1796834111,
+       "file_timestamp": 1794252543
+      },
+      {
+       "id": "264167804___8000_79__s4",
+       "promotionNumber": 264167804,
+       "promotionDescription": null,
+       "storeNumber": "9221",
+       "startDate": 1796860800,
+       "endDate": 1797465599,
+       "promotionComplianceFlag": true,
+       "priority": 1,
+       "source": "VKA0",
+       "promotionReward": [
+        {
+         "rewardShortDesc": "Customer Price",
+         "applyTo": null,
+         "rewardNumber": 1,
+         "membershipLevelText": "NNNNNNNNNNNNNNNN",
+         "rewardTrigger": null,
+         "rewardTypeCode": 4,
+         "rewardType": 4,
+         "isGroupOfferReward": true,
+         "rewardLevel": null,
+         "value1Value20": [
+          {
+           "value_1": "6.99",
+           "value_2": null,
+           "value_3": null,
+           "value_4": null,
+           "value_5": null,
+           "value_6": null,
+           "value_7": null,
+           "value_8": null,
+           "value_9": null,
+           "value_10": null,
+           "value_11": null,
+           "value_12": null,
+           "value_13": null,
+           "value_14": null,
+           "value_15": null,
+           "value_16": null,
+           "value_17": null,
+           "value_18": null,
+           "value_19": null,
+           "value_20": null
+          }
+         ],
+         "items": [
+          {
+           "articleNumber": "401093",
+           "baseUOM": "EA",
+           "universalProductCode": null
+          }
+         ]
+        }
+       ],
+       "couponLimit": null,
+       "posType": null,
+       "salesOrganization": "8000",
+       "regionCode": "s4",
+       "promotionPlanner": null,
+       "loadToCardFlag": "N",
+       "distributionChannel": "79",
+       "posOfferID": null,
+       "trans_Cd": null,
+       "promotionCondition": [
+        {
+         "isGroupOfferCondition": true,
+         "breakpointFlag": "N",
+         "conditionType": 1,
+         "conditionShortDesc": "QTY",
+         "fieldsUsed": 1,
+         "conditionNumber": 2,
+         "conditionLevel": 0,
+         "items": [
+          {
+           "articleNumber": "401093",
+           "baseUOM": "EA",
+           "universalProductCode": null
+          }
+         ],
+         "value1Value20": [
+          {
+           "value_1": "1.00",
+           "value_2": null,
+           "value_3": null,
+           "value_4": null,
+           "value_5": null,
+           "value_6": null,
+           "value_7": null,
+           "value_8": null,
+           "value_9": null,
+           "value_10": null,
+           "value_11": null,
+           "value_12": null,
+           "value_13": null,
+           "value_14": null,
+           "value_15": null,
+           "value_16": null,
+           "value_17": null,
+           "value_18": null,
+           "value_19": null,
+           "value_20": null
+          }
+         ]
+        }
+       ],
+       "activeStatusCode": null,
+       "nationalBannerCode": null,
+       "currencyCode": "CAD",
+       "lastModifiedDateTime": 1796834111,
+       "file_timestamp": 1796719736
+      }
+     ],
+     "priceQuantity": "1",
+     "inStock": true,
+     "milkFatContentPercentageConcat": "",
+     "storeId": "9221",
+     "catchWeightMin": "",
+     "storageInstructions": "13 GC - 28 GC",
+     "description": "Cashmere is a high quality two-ply toilet paper that is quilted to feel irresistibly soft, because Nothing feels like Cashmere. Cashmere is both hypoallergenic and dermatologist approved, and safe for septic and sewer systems. Canadian made and proudly supporting the Canadian Cancer Society's breast cancer cause for over 15 years.",
+     "updatedAt": 1796859708,
+     "scaleLabelFixedWeightUOM": null,
+     "isVisible": true,
+     "monounsaturatedPublishNutritional": null,
+     "countryOfOrigin": "",
+     "numberOfItemsInPack": 1
+    },
+    {
+     "createdAt": 1796847122,
+     "uom": "EA",
+     "itemAmountUnit": "EA",
+     "gtin": null,
+     "allergens": {
+      "alcohol": false,
+      "nutFree": false,
+      "peanutFree": false,
+      "mustardFree": false,
+      "glutenFree": false,
+      "vegan": false,
+      "kosher": false,
+      "shellfishFree": false,
+      "oatFree": false,
+      "sulphitesFree": false,
+      "eggFree": false,
+      "sesameFree": false,
+      "lactoseFree": false,
+      "vegetarian": false,
+      "milkFree": false,
+      "halal": false,
+      "tobacco": false,
+      "wheatFree": false,
+      "soyaFree": false,
+      "organic": false
+     },
+     "categories": [
+      "Kitchen & Household",
+      "Paper Products",
+      "Toilet Paper"
+     ],
+     "promotions": [],
+     "updatedAt": 1796847122,
+     "isVisible": true,
+     "articleNumber": "401093",
+     "moistureContentRoundedOffPercentage": null,
+     "slugTranslation": "cashmere-papier-hygiénique-2-plis-12-rouleaux-doubles-x-242-feuilles",
+     "countryOfOrigin": "",
+     "catchWeightMin": "",
+     "itemAmountValue": "12",
+     "scaleLabelFixedWeight": null,
+     "persoOffer": [],
+     "upc": "061328342425",
+     "keywords": [],
+     "channel": "Voila",
+     "nutritionalInformation": {
+      "sugarRoundedOffValue": 0,
+      "calciumValuePercentage": null,
+      "proteinRoundedOffValue": 0,
+      "saturatedAndTransFatValuePercentage": 0,
+      "fatRoundedOffValue": 0,
+      "vitaminAValuePercentage": 0,
+      "sobeysMayContain": "",
+      "sugarAlcoholRoundedOffValue": 0,
+      "omega6PublishNutritional": 0,
+      "ingredients": [
+       ""
+      ],
+      "omega3PublishNutritional": 0,
+      "caloriesRoundedOffValue": 0,
+      "saturatedAndTransFatRoundedOffValue": 0,
+      "servingSize": "",
+      "proteinValuePercentage": null,
+      "fibreValuePercentage": 0,
+      "sodiumValuePercentage": 0,
+      "polyunsaturatedPublishNutritional": null,
+      "potassiumValuePercentage": 0,
+      "potassiumRoundedOffValue": 0,
+      "carbohydratesRoundedOffValue": 0,
+      "servingUOM": "",
+      "calciumRoundedOffValue": null,
+      "vitaminCValuePercentage": 0,
+      "fibreRoundedOffValue": 0,
+      "sugarValuePercentage": 0,
+      "transFatRoundedOffValue": 0,
+      "fatValuePercentage": 0,
+      "ironRoundedOffValue": null,
+      "metricServingSizeRoundedOffValue": null,
+      "cholesterolRoundedOffValue": 0,
+      "householdMeasureQuantity": null,
+      "saturatedFatRoundedOffValue": 0,
+      "saturatedFatValuePercentage": null,
+      "householdUOM": "",
+      "carbohydratesValuePercentage": null,
+      "ironValuePercentage": null,
+      "sodiumRoundedOffValue": 0,
+      "cholesterolValuePercentage": null
+     },
+     "milkFatContentPercentageConcat": "",
+     "moistureContentPercentageConcat": null,
+     "catchWeightMax": "",
+     "price": 15.99,
+     "weight": "1.42 KG",
+     "description": "Cashmere is a high quality two-ply toilet paper that is quilted to feel irresistibly soft, because Nothing feels like Cashmere. Cashmere is both hypoallergenic and dermatologist approved, and safe for septic and sewer systems. Canadian made and proudly supporting the Canadian Cancer Society's breast cancer cause for over 15 years.",
+     "milkFatContentRoundedOffPercentage": null,
+     "scaleLabelFixedWeightUOM": null,
+     "inventoryLevel": 0,
+     "priceQuantity": "1",
+     "inStock": true,
+     "storeId": "4178",
+     "scaleLabelFixedWeightConcat": null,
+     "numberOfItemsInPack": 1,
+     "objectID": "401093_EA_4178",
+     "linkedItems": [],
+     "storageInstructions": "13 GC - 28 GC",
+     "seasonedRequired": "false",
+     "name": "Cashmere Toilet Paper 2-Ply 12 Double Rolls x 242 Sheets",
+     "durableLifeCustomerShelfLife": null,
+     "hierarchicalCategories": {
+      "lvl0": [
+       "Kitchen & Household"
+      ],
+      "lvl1": [
+       "Kitchen & Household > Paper Products"
+      ],
+      "lvl2": [
+       "Kitchen & Household > Paper Products > Toilet Paper"
+      ]
+     },
+     "isMassOffers": false,
+     "taxes": [
+      {
+       "salesOrganization": "8000",
+       "provinceCode": "ON",
+       "unitOfMeasure": "EA",
+       "taxCode1": "Y",
+       "taxCode2": "N",
+       "taxCode3": "N",
+       "taxCode4": "N",
+       "taxConditional": "N",
+       "taxQualifying": "N",
+       "sweetBakedGoods": "N",
+       "ospTaxType": "HST",
+       "ospAdditionalFlag": null,
+       "validFrom": "2026-04-24",
+       "validTo": "9999-12-31"
+      }
+     ],
+     "itemPackCount": null,
+     "scenePlusPoints": 0,
+     "brand": "Cashmere",
+     "pageSlug": "cashmere-toilet-paper-2-ply-12-double-rolls-x-242-sheets",
+     "productOfCanada": false,
+     "monounsaturatedPublishNutritional": null
+    },
+    {
+     "objectID": "401093_EA_3697",
+     "scaleLabelFixedWeightConcat": null,
+     "brand": "Cashmere",
+     "milkFatContentPercentageConcat": "",
+     "name": "Cashmere Toilet Paper 2-Ply 12 Double Rolls x 242 Sheets",
+     "inStock": true,
+     "hierarchicalCategories": {
+      "lvl0": [
+       "Kitchen & Household"
+      ],
+      "lvl1": [
+       "Kitchen & Household > Paper Products"
+      ],
+      "lvl2": [
+       "Kitchen & Household > Paper Products > Toilet Paper"
+      ]
+     },
+     "categories": [
+      "Kitchen & Household",
+      "Paper Products",
+      "Toilet Paper"
+     ],
+     "scaleLabelFixedWeightUOM": null,
+     "updatedAt": 1796847122,
+     "uom": "EA",
+     "moistureContentRoundedOffPercentage": null,
+     "durableLifeCustomerShelfLife": null,
+     "inventoryLevel": 0,
+     "catchWeightMin": "",
+     "taxes": [
+      {
+       "salesOrganization": "8000",
+       "provinceCode": "ON",
+       "unitOfMeasure": "EA",
+       "taxCode1": "Y",
+       "taxCode2": "N",
+       "taxCode3": "N",
+       "taxCode4": "N",
+       "taxConditional": "N",
+       "taxQualifying": "N",
+       "sweetBakedGoods": "N",
+       "ospTaxType": "HST",
+       "ospAdditionalFlag": null,
+       "validFrom": "2026-04-24",
+       "validTo": "9999-12-31"
+      }
+     ],
+     "description": "Cashmere is a high quality two-ply toilet paper that is quilted to feel irresistibly soft, because Nothing feels like Cashmere. Cashmere is both hypoallergenic and dermatologist approved, and safe for septic and sewer systems. Canadian made and proudly supporting the Canadian Cancer Society's breast cancer cause for over 15 years.",
+     "createdAt": 1796847122,
+     "allergens": {
+      "alcohol": false,
+      "nutFree": false,
+      "peanutFree": false,
+      "mustardFree": false,
+      "glutenFree": false,
+      "vegan": false,
+      "kosher": false,
+      "shellfishFree": false,
+      "oatFree": false,
+      "sulphitesFree": false,
+      "eggFree": false,
+      "sesameFree": false,
+      "lactoseFree": false,
+      "vegetarian": false,
+      "milkFree": false,
+      "halal": false,
+      "tobacco": false,
+      "wheatFree": false,
+      "soyaFree": false,
+      "organic": false
+     },
+     "moistureContentPercentageConcat": null,
+     "priceQuantity": "1",
+     "isMassOffers": false,
+     "linkedItems": [],
+     "isVisible": true,
+     "channel": "Voila",
+     "nutritionalInformation": {
+      "sugarRoundedOffValue": 0,
+      "calciumValuePercentage": null,
+      "proteinRoundedOffValue": 0,
+      "saturatedAndTransFatValuePercentage": 0,
+      "fatRoundedOffValue": 0,
+      "vitaminAValuePercentage": 0,
+      "sobeysMayContain": "",
+      "sugarAlcoholRoundedOffValue": 0,
+      "omega6PublishNutritional": 0,
+      "ingredients": [
+       ""
+      ],
+      "omega3PublishNutritional": 0,
+      "caloriesRoundedOffValue": 0,
+      "saturatedAndTransFatRoundedOffValue": 0,
+      "servingSize": "",
+      "proteinValuePercentage": null,
+      "fibreValuePercentage": 0,
+      "sodiumValuePercentage": 0,
+      "polyunsaturatedPublishNutritional": null,
+      "potassiumValuePercentage": 0,
+      "potassiumRoundedOffValue": 0,
+      "carbohydratesRoundedOffValue": 0,
+      "servingUOM": "",
+      "calciumRoundedOffValue": null,
+      "vitaminCValuePercentage": 0,
+      "fibreRoundedOffValue": 0,
+      "sugarValuePercentage": 0,
+      "transFatRoundedOffValue": 0,
+      "fatValuePercentage": 0,
+      "ironRoundedOffValue": null,
+      "metricServingSizeRoundedOffValue": null,
+      "cholesterolRoundedOffValue": 0,
+      "householdMeasureQuantity": null,
+      "saturatedFatRoundedOffValue": 0,
+      "saturatedFatValuePercentage": null,
+      "householdUOM": "",
+      "carbohydratesValuePercentage": null,
+      "ironValuePercentage": null,
+      "sodiumRoundedOffValue": 0,
+      "cholesterolValuePercentage": null
+     },
+     "slugTranslation": "cashmere-papier-hygiénique-2-plis-12-rouleaux-doubles-x-242-feuilles",
+     "countryOfOrigin": "",
+     "persoOffer": [],
+     "numberOfItemsInPack": 1,
+     "itemPackCount": null,
+     "scaleLabelFixedWeight": null,
+     "promotions": [
+      {
+       "id": "235082845___8000_67__s4",
+       "promotionNumber": 235082845,
+       "promotionDescription": null,
+       "storeNumber": "3697",
+       "startDate": 1792627200,
+       "endDate": 1793231999,
+       "promotionComplianceFlag": true,
+       "priority": 1,
+       "source": "VKA0",
+       "promotionReward": [
+        {
+         "rewardShortDesc": "Customer Price",
+         "applyTo": null,
+         "rewardNumber": 1,
+         "membershipLevelText": "NNNNNNNNNNNNNNNN",
+         "rewardTrigger": null,
+         "rewardTypeCode": 4,
+         "rewardType": 4,
+         "isGroupOfferReward": true,
+         "rewardLevel": null,
+         "value1Value20": [
+          {
+           "value_1": "6.49",
+           "value_2": null,
+           "value_3": null,
+           "value_4": null,
+           "value_5": null,
+           "value_6": null,
+           "value_7": null,
+           "value_8": null,
+           "value_9": null,
+           "value_10": null,
+           "value_11": null,
+           "value_12": null,
+           "value_13": null,
+           "value_14": null,
+           "value_15": null,
+           "value_16": null,
+           "value_17": null,
+           "value_18": null,
+           "value_19": null,
+           "value_20": null
+          }
+         ],
+         "items": [
+          {
+           "articleNumber": "401093",
+           "baseUOM": "EA",
+           "universalProductCode": null
+          }
+         ]
+        }
+       ],
+       "couponLimit": null,
+       "posType": null,
+       "salesOrganization": "8000",
+       "regionCode": "s4",
+       "promotionPlanner": null,
+       "loadToCardFlag": "N",
+       "distributionChannel": "67",
+       "posOfferID": null,
+       "trans_Cd": null,
+       "promotionCondition": [
+        {
+         "isGroupOfferCondition": true,
+         "breakpointFlag": "N",
+         "conditionType": 1,
+         "conditionShortDesc": "QTY",
+         "fieldsUsed": 1,
+         "conditionNumber": 2,
+         "conditionLevel": 0,
+         "items": [
+          {
+           "articleNumber": "401093",
+           "baseUOM": "EA",
+           "universalProductCode": null
+          }
+         ],
+         "value1Value20": [
+          {
+           "value_1": "1.00",
+           "value_2": null,
+           "value_3": null,
+           "value_4": null,
+           "value_5": null,
+           "value_6": null,
+           "value_7": null,
+           "value_8": null,
+           "value_9": null,
+           "value_10": null,
+           "value_11": null,
+           "value_12": null,
+           "value_13": null,
+           "value_14": null,
+           "value_15": null,
+           "value_16": null,
+           "value_17": null,
+           "value_18": null,
+           "value_19": null,
+           "value_20": null
+          }
+         ]
+        }
+       ],
+       "activeStatusCode": null,
+       "nationalBannerCode": null,
+       "currencyCode": "CAD",
+       "lastModifiedDateTime": 1792963513,
+       "file_timestamp": 1792572012
+      }
+     ],
+     "seasonedRequired": "false",
+     "storageInstructions": "13 GC - 28 GC",
+     "articleNumber": "401093",
+     "milkFatContentRoundedOffPercentage": null,
+     "scenePlusPoints": 0,
+     "itemAmountUnit": "EA",
+     "gtin": null,
+     "keywords": [],
+     "pageSlug": "cashmere-toilet-paper-2-ply-12-double-rolls-x-242-sheets",
+     "productOfCanada": false,
+     "weight": "1.42 KG",
+     "itemAmountValue": "12",
+     "monounsaturatedPublishNutritional": null,
+     "catchWeightMax": "",
+     "price": 16.49,
+     "upc": "061328342425",
+     "storeId": "3697"
+    }
+   ],
+   "nbHits": 556,
+   "hitsPerPage": 3,
+   "index": "dxp_product_en",
+   "page": 0,
+   "nbPages": 186,
+   "query": "",
+   "params": "hitsPerPage=3&page=0&analytics=false&clickAnalytics=false&filters=articleNumber%3A401093&attributesToHighlight=%5B%5D",
+   "exhaustiveNbHits": true
+  }
+ ]
+}

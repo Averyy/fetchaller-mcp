@@ -1,0 +1,15 @@
+{
+ "captured": "2026-12-11",
+ "request": {
+  "method": "GET",
+  "url": "https://redd.it/1wxmzo5",
+  "json": null
+ },
+ "status": 301,
+ "headers": {
+  "location": "https://www.reddit.com/comments/1wxmzo5"
+ },
+ "url": "https://redd.it/1wxmzo5",
+ "emulation": "Profile.Chrome154",
+ "body_file": "reddit_shortlink_1wxmzo5.txt"
+}

@@ -1,0 +1,326 @@
+{
+ "products": [
+  {
+   "id": 7556537909309,
+   "title": "Giant Value Kettle Original Chips, 150 g",
+   "handle": "giant-tiger-marche-kettle-original-chips-150-g",
+   "body_html": "Simple, crispy, classic. Kettle cooked for a hearty crunch and lightly seasoned for that just-right flavour.",
+   "published_at": "2025-01-17T19:07:16-05:00",
+   "created_at": "2025-01-16T17:06:46-05:00",
+   "updated_at": "2026-12-07T12:17:31-05:00",
+   "vendor": "Giant Value",
+   "product_type": "Snacks",
+   "tags": [
+    "algolia_refresh:1",
+    "badge_en:New Look",
+    "badge_fr:Nouvelle allure",
+    "bbq_favourites",
+    "big_game_grocery_deals",
+    "bopis:true",
+    "brand_giant_value",
+    "coupon_group_all_but_d6",
+    "coupon_group_all_but_gift_cards",
+    "drinks_and_snacks",
+    "in_store_only:false",
+    "L1_category_en:Grocery",
+    "L1_category_fr:Épicerie",
+    "L1_Grocery_01",
+    "L2_category_en:Snacks Chips & Candy",
+    "L2_category_fr:Grignotines croustilles et friandises",
+    "L2_Snacks_and_Drinks_01",
+    "L3_category_en:Chips & Popcorn",
+    "L3_category_fr:Croustilles et maïs à éclater",
+    "L3_Chips_and_Popcorn_01",
+    "made_in_canada",
+    "mms_class_id:1",
+    "mms_department_id:9",
+    "mms_mms_sub_class_id:9",
+    "mms_province_code:AB",
+    "mms_province_code:MB",
+    "mms_province_code:NB",
+    "mms_province_code:NS",
+    "mms_province_code:ON",
+    "mms_province_code:PE",
+    "mms_province_code:QC",
+    "mms_province_code:SK",
+    "mms_sub_department:97",
+    "new_look",
+    "packaging_instruction:false",
+    "parent:0",
+    "shippable:false"
+   ],
+   "variants": [
+    {
+     "id": 41946733641789,
+     "title": "Default Title",
+     "option1": "Default Title",
+     "option2": null,
+     "option3": null,
+     "sku": "1518458",
+     "requires_shipping": true,
+     "taxable": true,
+     "featured_image": {
+      "id": 37021220569149,
+      "product_id": 7556537909309,
+      "position": 1,
+      "created_at": "2026-09-30T17:12:26-04:00",
+      "updated_at": "2026-09-30T17:12:28-04:00",
+      "alt": null,
+      "width": 2000,
+      "height": 2000,
+      "src": "https://cdn.shopify.com/s/files/1/0557/6858/0157/files/preview_images_1518458_f_02.jpg?v=1790802748",
+      "variant_ids": [
+       41946733641789
+      ]
+     },
+     "available": true,
+     "price": "1.97",
+     "grams": 0,
+     "compare_at_price": null,
+     "position": 1,
+     "product_id": 7556537909309,
+     "created_at": "2025-01-16T17:06:46-05:00",
+     "updated_at": "2026-12-07T12:17:31-05:00"
+    }
+   ],
+   "images": [
+    {
+     "id": 37021220569149,
+     "created_at": "2026-09-30T17:12:26-04:00",
+     "position": 1,
+     "updated_at": "2026-09-30T17:12:28-04:00",
+     "product_id": 7556537909309,
+     "variant_ids": [
+      41946733641789
+     ],
+     "src": "https://cdn.shopify.com/s/files/1/0557/6858/0157/files/preview_images_1518458_f_02.jpg?v=1790802748",
+     "width": 2000,
+     "height": 2000
+    }
+   ],
+   "options": [
+    {
+     "name": "Title",
+     "position": 1,
+     "values": [
+      "Default Title"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 7556537712701,
+   "title": "Giant Value Regular Chips, 320 g",
+   "handle": "giant-value-regular-chips-320-g",
+   "body_html": "The classic you know and love. Light, crispy chips with simple seasoning - perfect for snacking anytime.",
+   "published_at": "2026-07-09T13:43:43-04:00",
+   "created_at": "2025-01-16T17:06:45-05:00",
+   "updated_at": "2026-12-07T12:17:31-05:00",
+   "vendor": "Giant Value",
+   "product_type": "Snacks",
+   "tags": [
+    "algolia_refresh:1",
+    "badge_en:New Look",
+    "badge_fr:Nouvelle allure",
+    "bbq_favourites",
+    "big_game_grocery_deals",
+    "bopis:true",
+    "brand_giant_value",
+    "coupon_group_all_but_d6",
+    "coupon_group_all_but_gift_cards",
+    "drinks_and_snacks",
+    "essentials",
+    "hosting",
+    "in_store_only:false",
+    "L1_category_en:Grocery",
+    "L1_category_fr:Épicerie",
+    "L1_Grocery_01",
+    "L2_category_en:Snacks Chips & Candy",
+    "L2_category_fr:Grignotines croustilles et friandises",
+    "L2_Snacks_and_Drinks_01",
+    "L3_category_en:Chips & Popcorn",
+    "L3_category_fr:Croustilles et maïs à éclater",
+    "L3_Chips_and_Popcorn_01",
+    "made_in_canada",
+    "mms_class_id:1",
+    "mms_department_id:9",
+    "mms_mms_sub_class_id:2",
+    "mms_province_code:AB",
+    "mms_province_code:MB",
+    "mms_province_code:NB",
+    "mms_province_code:NS",
+    "mms_province_code:ON",
+    "mms_province_code:PE",
+    "mms_province_code:QC",
+    "mms_province_code:SK",
+    "mms_sub_department:97",
+    "new_look",
+    "packaging_instruction:false",
+    "parent:0",
+    "shippable:false"
+   ],
+   "variants": [
+    {
+     "id": 41946733445181,
+     "title": "Default Title",
+     "option1": "Default Title",
+     "option2": null,
+     "option3": null,
+     "sku": "1518310",
+     "requires_shipping": true,
+     "taxable": true,
+     "featured_image": {
+      "id": 37021219553341,
+      "product_id": 7556537712701,
+      "position": 1,
+      "created_at": "2026-09-30T17:12:06-04:00",
+      "updated_at": "2026-09-30T17:12:08-04:00",
+      "alt": null,
+      "width": 2000,
+      "height": 2000,
+      "src": "https://cdn.shopify.com/s/files/1/0557/6858/0157/files/preview_images_1518310_f_02.jpg?v=1790802728",
+      "variant_ids": [
+       41946733445181
+      ]
+     },
+     "available": true,
+     "price": "2.29",
+     "grams": 0,
+     "compare_at_price": null,
+     "position": 1,
+     "product_id": 7556537712701,
+     "created_at": "2025-01-16T17:06:45-05:00",
+     "updated_at": "2026-12-07T12:17:31-05:00"
+    }
+   ],
+   "images": [
+    {
+     "id": 37021219553341,
+     "created_at": "2026-09-30T17:12:06-04:00",
+     "position": 1,
+     "updated_at": "2026-09-30T17:12:08-04:00",
+     "product_id": 7556537712701,
+     "variant_ids": [
+      41946733445181
+     ],
+     "src": "https://cdn.shopify.com/s/files/1/0557/6858/0157/files/preview_images_1518310_f_02.jpg?v=1790802728",
+     "width": 2000,
+     "height": 2000
+    }
+   ],
+   "options": [
+    {
+     "name": "Title",
+     "position": 1,
+     "values": [
+      "Default Title"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 6939668316221,
+   "title": "Del Monte Cut Wax Beans, 398-ml",
+   "handle": "del-monte-cut-wax-beans-398-ml",
+   "body_html": "Size: 398 ml (13.45 fl. oz.) No preservatives Ingredients: Wax beans, Water, Salt (for taste)",
+   "published_at": "2022-11-11T16:26:30-05:00",
+   "created_at": "2022-11-11T16:26:30-05:00",
+   "updated_at": "2026-12-07T12:17:31-05:00",
+   "vendor": "Del Monte",
+   "product_type": "Non-Perishable",
+   "tags": [
+    "algolia_refresh:0",
+    "bopis:true",
+    "coupon_group_all_but_d6",
+    "coupon_group_all_but_gift_cards",
+    "in_store_only:false",
+    "L1_category_en:Grocery",
+    "L1_category_fr:Épicerie",
+    "L1_Grocery_01",
+    "L2_category_en:Pantry",
+    "L2_category_fr:Garde-manger",
+    "L2_Pantry_01",
+    "L3_Canned_and_Pickled_01",
+    "L3_category_en:Canned & Pickled",
+    "L3_category_fr:Produits en conserve et marinés",
+    "L4_Canned_Fruit_and_Vegetables_01",
+    "L4_category_en:Canned Fruit & Vegetables",
+    "L4_category_fr:Fruits et légumes en conserve",
+    "meals_made_easy",
+    "mms_class_id:1",
+    "mms_department_id:9",
+    "mms_mms_sub_class_id:2",
+    "mms_province_code:AB",
+    "mms_province_code:MB",
+    "mms_province_code:NB",
+    "mms_province_code:NS",
+    "mms_province_code:ON",
+    "mms_province_code:PE",
+    "mms_province_code:QC",
+    "mms_province_code:SK",
+    "mms_sub_department:109",
+    "packaging_instruction:false",
+    "parent:0",
+    "shippable:false"
+   ],
+   "variants": [
+    {
+     "id": 40372796358717,
+     "title": "Default Title",
+     "option1": "Default Title",
+     "option2": null,
+     "option3": null,
+     "sku": "98026",
+     "requires_shipping": true,
+     "taxable": false,
+     "featured_image": {
+      "id": 30647853547581,
+      "product_id": 6939668316221,
+      "position": 1,
+      "created_at": "2023-04-04T12:18:04-04:00",
+      "updated_at": "2026-03-25T15:37:46-04:00",
+      "alt": null,
+      "width": 1000,
+      "height": 1000,
+      "src": "https://cdn.shopify.com/s/files/1/0557/6858/0157/products/gs1_98026_gs1_12.jpg?v=1774467466",
+      "variant_ids": [
+       40372796358717
+      ]
+     },
+     "available": true,
+     "price": "1.97",
+     "grams": 0,
+     "compare_at_price": null,
+     "position": 1,
+     "product_id": 6939668316221,
+     "created_at": "2022-11-11T16:26:31-05:00",
+     "updated_at": "2026-12-07T12:17:31-05:00"
+    }
+   ],
+   "images": [
+    {
+     "id": 30647853547581,
+     "created_at": "2023-04-04T12:18:04-04:00",
+     "position": 1,
+     "updated_at": "2026-03-25T15:37:46-04:00",
+     "product_id": 6939668316221,
+     "variant_ids": [
+      40372796358717
+     ],
+     "src": "https://cdn.shopify.com/s/files/1/0557/6858/0157/products/gs1_98026_gs1_12.jpg?v=1774467466",
+     "width": 1000,
+     "height": 1000
+    }
+   ],
+   "options": [
+    {
+     "name": "Title",
+     "position": 1,
+     "values": [
+      "Default Title"
+     ]
+    }
+   ]
+  }
+ ]
+}

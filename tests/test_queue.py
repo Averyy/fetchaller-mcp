@@ -63,9 +63,9 @@ class TestRedditQueue:
         await queue.stop()
 
     @pytest.mark.asyncio
-    async def test_backoff_delays_next_request(self):
-        """set_backoff(429) causes the next enqueue to be delayed."""
-        config = QueueConfig(backoff_rate_limit=0.05, backoff_blocked=0.1)
+    async def test_backoff_delays_next_request(self, virtual_clock):
+        """set_backoff(429) delays the next enqueue by the configured backoff (virtual seconds)."""
+        config = QueueConfig(backoff_rate_limit=20)  # within max_queue_wait (30s)
         queue = RedditRequestQueue(config)
 
         async def dummy():
@@ -75,13 +75,12 @@ class TestRedditQueue:
         await queue.enqueue(dummy)
 
         queue.set_backoff(429)
-        start = time.time()
-        result = await queue.enqueue(dummy)
-        elapsed = time.time() - start
+        start = time.monotonic()
+        result = await queue.enqueue(dummy, _queue_timeout=config.backoff_rate_limit + 10)
+        elapsed = time.monotonic() - start
 
         assert result == "ok"
-        # Should have waited ~0.05s (the backoff_rate_limit value)
-        assert 0.03 <= elapsed < 1.0
+        assert elapsed == pytest.approx(config.backoff_rate_limit)
 
         await queue.stop()
 
@@ -145,34 +144,37 @@ class TestRedditQueue:
         assert queue._backoff_until == 503.0
 
     @pytest.mark.asyncio
-    async def test_backoff_beyond_max_queue_wait_rejects_fast(self):
+    @pytest.mark.parametrize("queue_timeout", [None, 70])
+    async def test_backoff_beyond_max_queue_wait_rejects_fast(self, virtual_clock, queue_timeout):
         """A backoff longer than max_queue_wait must fail the item fast, not sleep it.
 
         Regression: the stale-drop check ran BEFORE the delay sleep, so an item
         dequeued during a 300s (403) backoff slept the whole backoff and hung its
-        caller far past any per-request timeout.
+        caller far past any per-request timeout. Every Reddit caller passes
+        ``_queue_timeout``; the rejection reached them reworded as a 70s queue
+        timeout that never happened, without the backoff that caused it.
         """
-        queue = RedditRequestQueue(QueueConfig(max_queue_wait=2.0))
+        queue = RedditRequestQueue(QueueConfig(max_queue_wait=30.0))
 
         async def dummy():
             return "ok"
 
         queue.set_backoff(403)  # 300s backoff (default backoff_blocked)
-        start = time.time()
-        with pytest.raises(TimeoutError):
-            await queue.enqueue(dummy)
-        assert time.time() - start < 2.0  # rejected fast, did not sleep 300s
+        start = time.monotonic()
+        with pytest.raises(TimeoutError, match=r"expired: total wait 300\.0s exceeds max 30s"):
+            await queue.enqueue(dummy, _queue_timeout=queue_timeout)
+        assert time.monotonic() - start == 0  # rejected at once, did not sleep 300s (virtual seconds)
 
         await queue.stop()
 
     @pytest.mark.asyncio
-    async def test_timeout_during_backoff_sleep_skips_callback(self):
+    async def test_timeout_during_backoff_sleep_skips_callback(self, virtual_clock):
         """If the caller times out DURING the rate-limit/backoff sleep, the
         processor must re-check and skip the callback — no wasted request/quota.
         """
-        queue = RedditRequestQueue(QueueConfig(backoff_rate_limit=0.4, max_queue_wait=30.0))
+        queue = RedditRequestQueue(QueueConfig(backoff_rate_limit=20, max_queue_wait=30.0))
         await queue.enqueue(lambda: asyncio.sleep(0))  # prime (records 1 request)
-        queue.set_backoff(429)  # processor will sleep ~0.4s before running
+        queue.set_backoff(429)  # processor will sleep 20s before running
 
         ran = {"n": 0}
 
@@ -181,8 +183,8 @@ class TestRedditQueue:
             return "ok"
 
         with pytest.raises(TimeoutError):
-            await queue.enqueue(cb, _queue_timeout=0.1)  # times out mid-sleep
-        await asyncio.sleep(0.6)  # let the processor finish the backoff sleep
+            await queue.enqueue(cb, _queue_timeout=5)  # times out mid-sleep
+        await asyncio.sleep(30)  # let the processor finish the backoff sleep (virtual seconds)
 
         assert ran["n"] == 0, "callback ran for an abandoned (timed-out) item"
         assert len(queue._request_times) == 1, "quota consumed for abandoned item"
@@ -190,7 +192,7 @@ class TestRedditQueue:
         await queue.stop()
 
     @pytest.mark.asyncio
-    async def test_queue_timeout_honored(self):
+    async def test_queue_timeout_honored(self, virtual_clock):
         """_queue_timeout bounds the caller's wait even when the callback is slow."""
         queue = RedditRequestQueue()
 
@@ -198,15 +200,15 @@ class TestRedditQueue:
             await asyncio.sleep(10)
             return "late"
 
-        start = time.time()
+        start = time.monotonic()
         with pytest.raises(TimeoutError):
             await queue.enqueue(slow, _queue_timeout=0.2)
-        assert time.time() - start < 2.0
+        assert time.monotonic() - start == pytest.approx(0.2)  # virtual seconds
 
         await queue.stop()
 
     @pytest.mark.asyncio
-    async def test_timeout_cancels_in_flight_callback_and_unblocks_next_item(self):
+    async def test_timeout_cancels_in_flight_callback_and_unblocks_next_item(self, virtual_clock):
         queue = RedditRequestQueue()
         cancelled = asyncio.Event()
 
@@ -272,7 +274,7 @@ class TestRedditQueue:
 
     @pytest.mark.asyncio
     async def test_stop_does_not_wait_for_callback_suppressing_cancellation(
-        self,
+        self, virtual_clock,
     ):
         queue = RedditRequestQueue()
         started = asyncio.Event()
@@ -294,7 +296,7 @@ class TestRedditQueue:
         await queue.stop()
         elapsed = time.monotonic() - started_at
 
-        assert elapsed < 0.5
+        assert elapsed < 0.5  # virtual seconds: the stop grace (1s) was not waited out
         with pytest.raises(asyncio.CancelledError):
             await caller
 

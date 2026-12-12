@@ -21,6 +21,8 @@ from urllib.parse import urlparse
 
 from bs4 import BeautifulSoup, Tag
 
+from ._bounded import bounded
+
 # ---------------------------------------------------------------------------
 # URL detection
 # ---------------------------------------------------------------------------
@@ -170,9 +172,8 @@ def extract_fcc_data(soup: BeautifulSoup) -> None:
     for key, val in details.items():
         if key in header_keys:
             continue
-        # Truncate very long values
-        if len(val) > 120:
-            val = val[:117] + "..."
+        kept, marker = bounded(val, 120)
+        val = kept + marker
         detail_lines.append(f"| {key} | {val} |")
 
     if detail_lines:

@@ -1,12 +1,35 @@
-"""Tests for TI (ti.com) postprocessor and document viewer."""
+"""Tests for TI (ti.com) postprocessor and document viewer.
 
-from fetchaller.content.html import _detect_site
+Both pages are real captures from 2026-12-10, trimmed of scripts, styles and SVG: the BQ25622ERYKR part-details page
+and the BQ25622E HTML datasheet viewer.
+"""
+
+from functools import cache
+from pathlib import Path
+
+from fetchaller.content.html import _detect_site, _html_to_markdown_sync
 from fetchaller.content.ti import (
     extract_section_urls,
     extract_ti_part_from_pdf_url,
     is_ti_document_viewer,
-    postprocess_ti,
 )
+
+FIXTURES = Path(__file__).parent / "fixtures" / "ti"
+PART_URL = "https://www.ti.com/product/BQ25622E/part-details/BQ25622ERYKR"
+
+
+def _part_page() -> str:
+    return (FIXTURES / "bq25622erykr_part_details.html").read_text()
+
+
+def _viewer_page() -> str:
+    return (FIXTURES / "bq25622e_datasheet_viewer.html").read_text()
+
+
+@cache
+def _part_markdown() -> str:
+    out = _html_to_markdown_sync(_part_page(), url=PART_URL)
+    return out[0] if isinstance(out, tuple) else out
 
 
 def test_detect_ti_urls():
@@ -16,49 +39,27 @@ def test_detect_ti_urls():
     assert _detect_site("https://example.com/ti.com", False) is None
 
 
-def test_removes_inventory_placeholder_blocks():
-    markdown = (
-        "# BQ25622ERYKR\n\n"
-        "Log in to order\nlock\nLog in to view inventory\n\n"
-        "- Inventory:\n\n  Limit:\n\n"
-        "  This limit is in place to protect sample purchases.\n\n"
-        "**Out of stock**\n\n"
-        "## Quality information\n\nReal content."
-    )
-    result = postprocess_ti(markdown)
-    assert "Out of stock" not in result
-    assert "Log in to order" not in result
-    assert "Log in to view inventory" not in result
-    assert "Real content" in result
+def test_inventory_placeholders_go_and_the_page_between_them_stays():
+    """The part page carries the add-to-cart slots twice (desktop and phone layouts), out-of-stock slot first.
+
+    Every slot is a placeholder JavaScript picks between, so none of them is the part's real stock, and the
+    page's own data sheet, quality, export and packaging sections sit between the two copies.
+    """
+    md = _part_markdown()
+    assert "Out of stock" not in md
+    assert "Log in to order" not in md
+    assert "Log in to view inventory" not in md
+    assert "[HTML](https://www.ti.com/document-viewer/BQ25622E/datasheet)" in md
+    assert "## Quality information" in md
+    assert "US ECCN: EAR99" in md
+    assert "## Packaging information" in md
 
 
 def test_removes_empty_pricing_tables():
-    markdown = (
-        "## Pricing\n\n"
-        "| Qty | Price |\n"
-        "| --- | --- |\n"
-        "| — |  |\n"
-        "| — |  |\n"
-        "| — |  |\n"
-        "| + |  |\n\n"
-        "## Quality information"
-    )
-    result = postprocess_ti(markdown)
-    assert "| — |  |" not in result
-    assert "Quality information" in result
-
-
-def test_preserves_real_content():
-    markdown = (
-        "Log in to order\nlock\nLog in to view inventory\n\n"
-        "- Inventory:\n\n**Out of stock**\n\n"
-        "## Features\n\n- High-efficiency charger\n- BATFET control\n\n"
-        "## Description\n\nThe BQ25622E is a charger IC."
-    )
-    result = postprocess_ti(markdown)
-    assert "High-efficiency charger" in result
-    assert "BATFET control" in result
-    assert "BQ25622E is a charger IC" in result
+    md = _part_markdown()
+    assert "## Pricing" not in md
+    assert "| — |  |" not in md
+    assert "## Quality information" in md
 
 
 # ---------------------------------------------------------------------------
@@ -96,41 +97,23 @@ class TestDocumentViewerDetection:
 
 class TestExtractSectionUrls:
 
-    SAMPLE_TOC = '''
-    <yield to="toc">
-    <a href="//www.ti.com/document-viewer/BQ25622E/datasheet/GUID-94E28C8B-C11F-496C-8151-F7124DE91B11#TITLE-FEATURES"
-       data-chaptertitle="Features">1 Features</a>
-    <a href="//www.ti.com/document-viewer/BQ25622E/datasheet/GUID-A4D8AAEF-6674-4D81-89BA-9E3A47B4EF9A#TITLE-APPLICATIONS"
-       data-chaptertitle="Applications">2 Applications</a>
-    <a href="//www.ti.com/document-viewer/BQ25622E/datasheet/GUID-94E28C8B-C11F-496C-8151-F7124DE91B11#TITLE-DUP"
-       data-chaptertitle="Features dup">1 Features (dup)</a>
-    </yield>
-    '''
+    def test_every_section_once_in_document_order(self):
+        urls = extract_section_urls(_viewer_page())
+        assert len(urls) == len(set(urls)) == 105
+        assert urls[0] == (
+            "https://www.ti.com/document-viewer/BQ25622E/datasheet/GUID-D543C8B3-7B61-4CC3-99D6-BCC521AE66A3?raw=1"
+        )
+        assert urls[1] == (
+            "https://www.ti.com/document-viewer/BQ25622E/datasheet/GUID-94E28C8B-C11F-496C-8151-F7124DE91B11?raw=1"
+        )
 
-    def test_extracts_unique_urls(self):
-        urls = extract_section_urls(self.SAMPLE_TOC)
-        # Two unique GUIDs (third href is same GUID as first, just different fragment)
-        assert len(urls) == 2
+    def test_urls_are_absolute_raw_fragments_without_anchors(self):
+        urls = extract_section_urls(_viewer_page())
+        assert all(url.startswith("https://www.ti.com/document-viewer/BQ25622E/datasheet/GUID-") for url in urls)
+        assert all(url.endswith("?raw=1") and "#" not in url for url in urls)
 
-    def test_urls_have_raw_param(self):
-        urls = extract_section_urls(self.SAMPLE_TOC)
-        assert all(url.endswith("?raw=1") for url in urls)
-
-    def test_urls_have_https(self):
-        urls = extract_section_urls(self.SAMPLE_TOC)
-        assert all(url.startswith("https://") for url in urls)
-
-    def test_fragments_stripped(self):
-        urls = extract_section_urls(self.SAMPLE_TOC)
-        assert all("#" not in url for url in urls)
-
-    def test_preserves_order(self):
-        urls = extract_section_urls(self.SAMPLE_TOC)
-        assert "GUID-94E28C8B" in urls[0]
-        assert "GUID-A4D8AAEF" in urls[1]
-
-    def test_empty_html_returns_empty(self):
-        assert extract_section_urls("<html><body>no toc here</body></html>") == []
+    def test_a_page_without_a_toc_has_no_sections(self):
+        assert extract_section_urls(_part_page()) == []
 
 
 # ---------------------------------------------------------------------------

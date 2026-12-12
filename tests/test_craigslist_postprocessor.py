@@ -1,10 +1,17 @@
-"""Unit tests for Craigslist regex postprocessor.
+"""Craigslist listing pages: URL detection and the cleanup, through the pipeline on a real listing.
 
-Tests postprocess_craigslist() in isolation to verify each pattern works correctly,
-and is_craigslist() for URL detection.
+Fixture: https://www.craigslist.org/view/d/ottawa-bike-battery-for-ninebot-segway/jioMq7X3F28JRrHyzQk9xm,
+the 301 target of https://ottawa.craigslist.org/bop/d/ottawa-bike-battery-for-ninebot-segway/8003550024.html,
+recorded 2026-12-10. The seller's map position and postal code are scrubbed.
 """
 
-from fetchaller.content.craigslist import is_craigslist, postprocess_craigslist
+from pathlib import Path
+
+from fetchaller.content.craigslist import is_craigslist
+from fetchaller.content.html import _html_to_markdown_sync
+
+LISTING_URL = "https://www.craigslist.org/view/d/ottawa-bike-battery-for-ninebot-segway/jioMq7X3F28JRrHyzQk9xm"
+LISTING_HTML = (Path(__file__).parent / "fixtures" / "craigslist" / "listing_bike_battery.html").read_text()
 
 
 class TestIsCraigslist:
@@ -29,99 +36,28 @@ class TestIsCraigslist:
         assert not is_craigslist("https://notcraigslist.org/page")
 
 
-class TestPostprocessCraigslist:
-    """Regex postprocessor patterns."""
+class TestListingPage:
+    def test_listing_is_kept_and_the_page_chrome_removed(self):
+        markdown, _ = _html_to_markdown_sync(LISTING_HTML, url=LISTING_URL)
 
-    def test_removes_cl_branding(self):
-        md = "[CL](https://vancouver.craigslist.org/)\nContent here"
-        result = postprocess_craigslist(md)
-        assert "[CL]" not in result
-        assert "Content here" in result
-
-    def test_removes_nav_arrows(self):
-        md = "◀ prev\n▲\nnext ▶\nActual content"
-        result = postprocess_craigslist(md)
-        assert "prev" not in result
-        assert "next" not in result
-        assert "Actual content" in result
-
-    def test_removes_action_buttons(self):
-        md = "reply\nfavorite\nhide\nunhide\nprint\nContent"
-        result = postprocess_craigslist(md)
-        assert "reply" not in result
-        assert "favorite" not in result
-        assert "hide" not in result
-        assert "print" not in result
-        assert "Content" in result
-
-    def test_removes_scam_warning(self):
-        md = (
-            "Product description\n"
-            "[Avoid scams, deal locally](https://www.craigslist.org/about/help/safety/scams/)\n"
-            "*Beware wiring (e.g. Western Union), cashier checks, money orders, shipping.*\n"
-            "More content"
+        assert markdown.startswith(
+            "# e bike battery for ninebot Segway G30LP 40Volts - $240 (downtown on Cooper st)\n\n"
+            "![e bike battery for ninebot Segway G30LP 40Volts 1]"
         )
-        result = postprocess_craigslist(md)
-        assert "Avoid scams" not in result
-        assert "Beware wiring" not in result
-        assert "Product description" in result
-        assert "More content" in result
+        assert "condition:\n [like new](" in markdown
+        assert "make / manufacturer:\nSegway" in markdown
+        assert "model name / number:\nG30LP E SCOOTER" in markdown
+        assert markdown.endswith("Pick up only downtown, cash only. txt only please.")
 
-    def test_removes_do_not_contact(self):
-        md = "Listing\ndo NOT contact me with unsolicited services or offers\nMore"
-        result = postprocess_craigslist(md)
-        assert "do NOT contact" not in result
-        assert "Listing" in result
-
-    def test_removes_post_metadata(self):
-        md = "Content\npost id: 7908238463\nposted: 2026-01-12 14:01\nupdated: 2026-02-16 05:06\nMore"
-        result = postprocess_craigslist(md)
-        assert "post id:" not in result
-        assert "posted:" not in result
-        assert "updated:" not in result
-        assert "Content" in result
-
-    def test_removes_loading_indicators(self):
-        md = "loading\nreading\nwriting\nsaving\nsearching\nrefresh the page.\nReal content"
-        result = postprocess_craigslist(md)
-        assert "loading" not in result
-        assert "refresh the page" not in result
-        assert "Real content" in result
-
-    def test_removes_qr_code_text(self):
-        md = "Product info\nQR Code Link to This Post\nDescription"
-        result = postprocess_craigslist(md)
-        assert "QR Code" not in result
-        assert "Product info" in result
-
-    def test_removes_flag_symbols(self):
-        md = "Content\n⚐\n⚑\n[flagged](https://www.craigslist.org/about/help/faqs/flagging)\nMore"
-        result = postprocess_craigslist(md)
-        assert "⚐" not in result
-        assert "flagged" not in result
-        assert "Content" in result
-
-    def test_removes_gallery_nav(self):
-        md = "‹\nimage 1 of 6\n›\nProduct description"
-        result = postprocess_craigslist(md)
-        assert "image 1 of 6" not in result
-        assert "Product description" in result
-
-    def test_preserves_listing_content(self):
-        md = (
-            "# Stanton ST 150 - $1,250 (West End)\n\n"
-            "I'm selling a Stanton ST 150 turntable on very good condition.\n\n"
-            "condition: excellent\n\n"
-            "make / manufacturer: Stanton, Kenwood"
-        )
-        result = postprocess_craigslist(md)
-        assert "Stanton ST 150" in result
-        assert "$1,250" in result
-        assert "very good condition" in result
-        assert "excellent" in result
-
-    def test_removes_best_of(self):
-        md = "Content\n[♥ best of](https://post.craigslist.org/flag) [[?]]\nMore"
-        result = postprocess_craigslist(md)
-        assert "best of" not in result
-        assert "Content" in result
+        lines = [line.strip() for line in markdown.splitlines()]
+        for chrome in (
+            "...", "reply", "favorite", "hide", "unhide", "flag", "print", "Posted", "‹", "›", "image 1 of 5",
+            "loading", "reading", "writing", "saving", "searching", "refresh the page.", "- favorites", "- hidden",
+            "◀ prev", "▲", "next ▶",  # the listing's prev/back/next bar (&#9664; &#9650; &#9654; in the page)
+        ):
+            assert chrome not in lines, chrome
+        for chrome in (
+            "[CL](", "[post](", "[account](", "⚐", "⚑", "[flagged]", "2026-11-19 21:47", "Avoid scams",
+            "Beware wiring", "QR Code", "post id:", "best of", "Contact Information", "- bicycle parts - by owner",
+        ):
+            assert chrome not in markdown, chrome

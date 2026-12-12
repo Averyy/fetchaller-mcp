@@ -1,0 +1,15 @@
+{
+ "captured": "2026-12-10",
+ "request": {
+  "method": "GET",
+  "url": "https://www.amazon.com/dp/B09B8V1LZ3",
+  "json": null
+ },
+ "status": 200,
+ "headers": {
+  "content-type": "text/html;charset=UTF-8"
+ },
+ "url": "https://www.amazon.com/dp/B09B8V1LZ3",
+ "emulation": null,
+ "body_file": "../amazon/amazon_com_dp_B09B8V1LZ3.html"
+}

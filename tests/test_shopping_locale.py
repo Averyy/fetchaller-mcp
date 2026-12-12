@@ -15,8 +15,8 @@ def _pin(monkeypatch, country: str, currency: str) -> None:
 
 
 class TestShoppingLocale:
-    def test_unset_is_none(self):
-        assert shopping_locale() is None
+    def test_unset_is_us_dollars_never_the_ip(self):
+        assert shopping_locale() == ("US", "USD")
 
     def test_pinned_and_normalised(self, monkeypatch):
         _pin(monkeypatch, " gb ", "gbp")
@@ -29,7 +29,7 @@ class TestShoppingLocale:
     def test_partial_or_malformed_is_ignored(self, monkeypatch, country, currency):
         monkeypatch.setattr(shopping_locale_mod, "_warned_invalid", False)
         _pin(monkeypatch, country, currency)
-        assert shopping_locale() is None
+        assert shopping_locale() == ("US", "USD")
 
 
 class TestAmazonCurrency:
@@ -78,12 +78,13 @@ class TestLocaleCookies:
         _pin(monkeypatch, "US", "USD")
         assert locale_cookies("https://www.amazon.co.uk/dp/X") == ["i18n-prefs=GBP; Domain=amazon.co.uk; Path=/"]
 
-    @pytest.mark.parametrize(
-        "url",
-        ["https://www.aliexpress.com/w/wholesale-ld2450.html", "https://www.alibaba.com/trade/search?SearchText=x"],
-    )
-    def test_marketplaces_keep_their_own_choice_when_unset(self, url):
-        assert locale_cookies(url) == []
+    def test_unset_pins_us_dollars_not_the_servers_ip(self):
+        assert locale_cookies("https://www.aliexpress.com/w/wholesale-ld2450.html") == [
+            "aep_usuc_f=site=glo&c_tp=USD&region=US&b_locale=en_US; Domain=.aliexpress.com; Path=/"
+        ]
+        assert locale_cookies("https://www.alibaba.com/product-detail/_1600935428680.html") == [
+            "sc_g_cfg_f=sc_b_site=US&sc_b_locale=en_US&sc_b_currency=USD; Domain=alibaba.com; Path=/; Secure"
+        ]
 
     def test_aliexpress_pinned(self, monkeypatch):
         _pin(monkeypatch, "GB", "GBP")

@@ -1,0 +1,37 @@
+{
+ "captured": "2026-12-11",
+ "request": {
+  "method": "POST",
+  "url": "https://gql-fed.reddit.com/",
+  "json": {
+   "operationName": "PostsByIds",
+   "variables": {
+    "ids": [
+     "t3_1yi5yv2",
+     "t3_1yi2t1s",
+     "t3_1yhxdhi",
+     "t3_1yhqmes",
+     "t3_1yhpeoy",
+     "t3_1yhj2op",
+     "t3_1yh4q76",
+     "t3_1yg93fr",
+     "t3_1yg3dpf",
+     "t3_1yfmntb"
+    ]
+   },
+   "extensions": {
+    "persistedQuery": {
+     "version": 1,
+     "sha256Hash": "29a8d4c6e135fffb95fc4cd303c57ad926c6c5ff582f4c4577c8a69b7f322d91"
+    }
+   }
+  }
+ },
+ "status": 200,
+ "headers": {
+  "content-type": "application/graphql-response+json"
+ },
+ "url": "https://gql-fed.reddit.com/",
+ "emulation": "reddit_app",
+ "body_file": "feed_python_new_10_posts.json"
+}

@@ -1,0 +1,784 @@
+{
+ "results": [
+  {
+   "hits": [
+    {
+     "itemAmountUnit": "G",
+     "seasonedRequired": "false",
+     "inventoryLevel": 0,
+     "catchWeightMin": "",
+     "productOfCanada": false,
+     "createdAt": 1796868538,
+     "discountType": "",
+     "categories": [
+      "Pantry",
+      "Cereal & Breakfast Foods",
+      "Cereal"
+     ],
+     "updatedAt": 1796879089,
+     "storeId": "6827",
+     "itemAmountValue": "570",
+     "scaleLabelFixedWeightConcat": null,
+     "milkFatContentRoundedOffPercentage": null,
+     "moistureContentRoundedOffPercentage": null,
+     "inStock": true,
+     "weight": "0.57 KG",
+     "monounsaturatedPublishNutritional": null,
+     "scaleLabelFixedWeight": null,
+     "discount": 0,
+     "uom": "EA",
+     "price": 8.49,
+     "pageSlug": "cheerios-cereal-original-whole-grains-family-size-570-g",
+     "countryOfOrigin": "",
+     "promotions": [],
+     "storageInstructions": "2 GC - 28 GC",
+     "description": "General Mills Original Cheerios Cereal provides a wholesome and delicious option to start your day. Original Cheerios Breakfast Cereal features the classic original toasted oat flavour you know and love. This cereal is perfect for breakfast with milk, as an afternoon snack, or added to your favourite trail mix or cereal bars. Original Cheerios Breakfast Cereal is a family favourite perfect for toddlers, adults, and everyone in between. This tasty kosher cereal is made with 100% whole grain oats and includes three grams of fibre and only one gram of sugar per serving. Contains one 570 gram Family Size cereal box in total.",
+     "articleNumber": "811250",
+     "taxes": [
+      {
+       "salesOrganization": "8000",
+       "provinceCode": "ON",
+       "unitOfMeasure": "EA",
+       "taxCode1": "N",
+       "taxCode2": "N",
+       "taxCode3": "N",
+       "taxCode4": "N",
+       "taxConditional": "N",
+       "taxQualifying": "N",
+       "sweetBakedGoods": "N",
+       "ospTaxType": "Z",
+       "ospAdditionalFlag": null,
+       "validFrom": "2020-01-01",
+       "validTo": "9999-12-31"
+      }
+     ],
+     "persoOffer": [
+      {
+       "posOfferID": "51813506959",
+       "promotionNumber": 9412827,
+       "startDate": 1796256000,
+       "endDate": 1796860799
+      },
+      {
+       "posOfferID": "51813506957",
+       "promotionNumber": 9412825,
+       "startDate": 1796256000,
+       "endDate": 1796860799
+      },
+      {
+       "posOfferID": "51813506958",
+       "promotionNumber": 9412826,
+       "startDate": 1796256000,
+       "endDate": 1796860799
+      },
+      {
+       "posOfferID": "51813506960",
+       "promotionNumber": 9412828,
+       "startDate": 1796256000,
+       "endDate": 1796860799
+      },
+      {
+       "posOfferID": "51823506957",
+       "promotionNumber": 9473428,
+       "startDate": 1796860800,
+       "endDate": 1797465599
+      },
+      {
+       "posOfferID": "51823506960",
+       "promotionNumber": 9473431,
+       "startDate": 1796860800,
+       "endDate": 1797465599
+      },
+      {
+       "posOfferID": "51823506959",
+       "promotionNumber": 9473430,
+       "startDate": 1796860800,
+       "endDate": 1797465599
+      },
+      {
+       "posOfferID": "51823506958",
+       "promotionNumber": 9473429,
+       "startDate": 1796860800,
+       "endDate": 1797465599
+      }
+     ],
+     "gtin": null,
+     "keywords": [],
+     "nutritionalInformation": {
+      "sugarRoundedOffValue": 1,
+      "calciumValuePercentage": 4,
+      "proteinRoundedOffValue": 4,
+      "saturatedAndTransFatValuePercentage": 2,
+      "fatRoundedOffValue": 2,
+      "vitaminAValuePercentage": 0,
+      "sobeysMayContain": "",
+      "sugarAlcoholRoundedOffValue": 0,
+      "omega6PublishNutritional": 0,
+      "ingredients": [
+       "Whole grain oats, Corn starch, Sugar, Salt, Trisodium phosphate, Calcium carbonate, Monoglycerides, Tocopherols (for freshness), Vitamins & minerals: Iron, Niacinamide (vitamin B3), Calcium pantothenate (vitamin B5), Pyridoxine hydrochloride (vitamin B6), Folate."
+      ],
+      "omega3PublishNutritional": 0,
+      "caloriesRoundedOffValue": 100,
+      "saturatedAndTransFatRoundedOffValue": 0.4,
+      "servingSize": "1 cup (27 g)",
+      "proteinValuePercentage": null,
+      "fibreValuePercentage": 11,
+      "sodiumValuePercentage": 7,
+      "polyunsaturatedPublishNutritional": null,
+      "potassiumValuePercentage": 3,
+      "potassiumRoundedOffValue": 100,
+      "carbohydratesRoundedOffValue": 20,
+      "servingUOM": "g",
+      "calciumRoundedOffValue": 50,
+      "vitaminCValuePercentage": 0,
+      "fibreRoundedOffValue": 3,
+      "sugarValuePercentage": 1,
+      "transFatRoundedOffValue": 0,
+      "fatValuePercentage": 3,
+      "ironRoundedOffValue": 3.5,
+      "metricServingSizeRoundedOffValue": null,
+      "cholesterolRoundedOffValue": 0,
+      "householdMeasureQuantity": 1,
+      "saturatedFatRoundedOffValue": 0.4,
+      "saturatedFatValuePercentage": null,
+      "householdUOM": "cup",
+      "carbohydratesValuePercentage": null,
+      "ironValuePercentage": 19,
+      "sodiumRoundedOffValue": 170,
+      "cholesterolValuePercentage": null
+     },
+     "milkFatContentPercentageConcat": "",
+     "isVisible": true,
+     "allergens": {
+      "alcohol": false,
+      "nutFree": false,
+      "peanutFree": false,
+      "mustardFree": false,
+      "glutenFree": false,
+      "vegan": false,
+      "kosher": false,
+      "shellfishFree": false,
+      "oatFree": false,
+      "sulphitesFree": false,
+      "eggFree": false,
+      "sesameFree": false,
+      "lactoseFree": false,
+      "vegetarian": false,
+      "milkFree": false,
+      "halal": false,
+      "tobacco": false,
+      "wheatFree": false,
+      "soyaFree": false,
+      "organic": false
+     },
+     "isMassOffers": false,
+     "channel": "Voila",
+     "hierarchicalCategories": {
+      "lvl0": [
+       "Pantry"
+      ],
+      "lvl1": [
+       "Pantry > Cereal & Breakfast Foods"
+      ],
+      "lvl2": [
+       "Pantry > Cereal & Breakfast Foods > Cereal"
+      ]
+     },
+     "scenePlusPoints": 0,
+     "brand": "Cheerios",
+     "upc": "065633134652",
+     "activePromotion": false,
+     "name": "Cheerios Cereal Original Whole Grains Family Size 570 g",
+     "slugTranslation": "cheerios-céréales-saveur-originale-à-base-de-grains-entiers-format-familial-570-g",
+     "itemPackCount": null,
+     "scaleLabelFixedWeightUOM": null,
+     "moistureContentPercentageConcat": null,
+     "linkeditem": false,
+     "durableLifeCustomerShelfLife": null,
+     "catchWeightMax": "",
+     "numberOfItemsInPack": 1,
+     "objectID": "811250_EA_6827",
+     "priceQuantity": "1"
+    },
+    {
+     "itemPackCount": null,
+     "scenePlusPoints": 0,
+     "taxes": [
+      {
+       "salesOrganization": "8000",
+       "provinceCode": "ON",
+       "unitOfMeasure": "EA",
+       "taxCode1": "N",
+       "taxCode2": "N",
+       "taxCode3": "N",
+       "taxCode4": "N",
+       "taxConditional": "N",
+       "taxQualifying": "N",
+       "sweetBakedGoods": "N",
+       "ospTaxType": "Z",
+       "ospAdditionalFlag": null,
+       "validFrom": "2020-01-01",
+       "validTo": "9999-12-31"
+      }
+     ],
+     "channel": "Voila",
+     "milkFatContentRoundedOffPercentage": null,
+     "itemAmountValue": "570",
+     "moistureContentPercentageConcat": null,
+     "name": "Cheerios Cereal Original Whole Grains Family Size 570 g",
+     "linkeditem": false,
+     "isMassOffers": false,
+     "storageInstructions": "2 GC - 28 GC",
+     "upc": "065633134652",
+     "seasonedRequired": "false",
+     "activePromotion": false,
+     "scaleLabelFixedWeightUOM": null,
+     "articleNumber": "811250",
+     "inStock": true,
+     "itemAmountUnit": "G",
+     "productOfCanada": false,
+     "updatedAt": 1796879089,
+     "nutritionalInformation": {
+      "sugarRoundedOffValue": 1,
+      "calciumValuePercentage": 4,
+      "proteinRoundedOffValue": 4,
+      "saturatedAndTransFatValuePercentage": 2,
+      "fatRoundedOffValue": 2,
+      "vitaminAValuePercentage": 0,
+      "sobeysMayContain": "",
+      "sugarAlcoholRoundedOffValue": 0,
+      "omega6PublishNutritional": 0,
+      "ingredients": [
+       "Whole grain oats, Corn starch, Sugar, Salt, Trisodium phosphate, Calcium carbonate, Monoglycerides, Tocopherols (for freshness), Vitamins & minerals: Iron, Niacinamide (vitamin B3), Calcium pantothenate (vitamin B5), Pyridoxine hydrochloride (vitamin B6), Folate."
+      ],
+      "omega3PublishNutritional": 0,
+      "caloriesRoundedOffValue": 100,
+      "saturatedAndTransFatRoundedOffValue": 0.4,
+      "servingSize": "1 cup (27 g)",
+      "proteinValuePercentage": null,
+      "fibreValuePercentage": 11,
+      "sodiumValuePercentage": 7,
+      "polyunsaturatedPublishNutritional": null,
+      "potassiumValuePercentage": 3,
+      "potassiumRoundedOffValue": 100,
+      "carbohydratesRoundedOffValue": 20,
+      "servingUOM": "g",
+      "calciumRoundedOffValue": 50,
+      "vitaminCValuePercentage": 0,
+      "fibreRoundedOffValue": 3,
+      "sugarValuePercentage": 1,
+      "transFatRoundedOffValue": 0,
+      "fatValuePercentage": 3,
+      "ironRoundedOffValue": 3.5,
+      "metricServingSizeRoundedOffValue": null,
+      "cholesterolRoundedOffValue": 0,
+      "householdMeasureQuantity": 1,
+      "saturatedFatRoundedOffValue": 0.4,
+      "saturatedFatValuePercentage": null,
+      "householdUOM": "cup",
+      "carbohydratesValuePercentage": null,
+      "ironValuePercentage": 19,
+      "sodiumRoundedOffValue": 170,
+      "cholesterolValuePercentage": null
+     },
+     "promotions": [],
+     "keywords": [],
+     "hierarchicalCategories": {
+      "lvl0": [
+       "Pantry"
+      ],
+      "lvl1": [
+       "Pantry > Cereal & Breakfast Foods"
+      ],
+      "lvl2": [
+       "Pantry > Cereal & Breakfast Foods > Cereal"
+      ]
+     },
+     "priceQuantity": "1",
+     "categories": [
+      "Pantry",
+      "Cereal & Breakfast Foods",
+      "Cereal"
+     ],
+     "brand": "Cheerios",
+     "price": 8.49,
+     "gtin": null,
+     "pageSlug": "cheerios-cereal-original-whole-grains-family-size-570-g",
+     "isVisible": true,
+     "monounsaturatedPublishNutritional": null,
+     "scaleLabelFixedWeight": null,
+     "catchWeightMin": "",
+     "moistureContentRoundedOffPercentage": null,
+     "weight": "0.57 KG",
+     "allergens": {
+      "alcohol": false,
+      "nutFree": false,
+      "peanutFree": false,
+      "mustardFree": false,
+      "glutenFree": false,
+      "vegan": false,
+      "kosher": false,
+      "shellfishFree": false,
+      "oatFree": false,
+      "sulphitesFree": false,
+      "eggFree": false,
+      "sesameFree": false,
+      "lactoseFree": false,
+      "vegetarian": false,
+      "milkFree": false,
+      "halal": false,
+      "tobacco": false,
+      "wheatFree": false,
+      "soyaFree": false,
+      "organic": false
+     },
+     "catchWeightMax": "",
+     "numberOfItemsInPack": 1,
+     "persoOffer": [
+      {
+       "posOfferID": "51813506959",
+       "promotionNumber": 9412827,
+       "startDate": 1796256000,
+       "endDate": 1796860799
+      },
+      {
+       "posOfferID": "51813506957",
+       "promotionNumber": 9412825,
+       "startDate": 1796256000,
+       "endDate": 1796860799
+      },
+      {
+       "posOfferID": "51813506958",
+       "promotionNumber": 9412826,
+       "startDate": 1796256000,
+       "endDate": 1796860799
+      },
+      {
+       "posOfferID": "51813506960",
+       "promotionNumber": 9412828,
+       "startDate": 1796256000,
+       "endDate": 1796860799
+      },
+      {
+       "posOfferID": "51823506957",
+       "promotionNumber": 9473428,
+       "startDate": 1796860800,
+       "endDate": 1797465599
+      },
+      {
+       "posOfferID": "51823506960",
+       "promotionNumber": 9473431,
+       "startDate": 1796860800,
+       "endDate": 1797465599
+      },
+      {
+       "posOfferID": "51823506959",
+       "promotionNumber": 9473430,
+       "startDate": 1796860800,
+       "endDate": 1797465599
+      },
+      {
+       "posOfferID": "51823506958",
+       "promotionNumber": 9473429,
+       "startDate": 1796860800,
+       "endDate": 1797465599
+      }
+     ],
+     "discount": 0,
+     "discountType": "",
+     "storeId": "6422",
+     "durableLifeCustomerShelfLife": null,
+     "countryOfOrigin": "",
+     "inventoryLevel": 0,
+     "slugTranslation": "cheerios-céréales-saveur-originale-à-base-de-grains-entiers-format-familial-570-g",
+     "objectID": "811250_EA_6422",
+     "milkFatContentPercentageConcat": "",
+     "createdAt": 1796868524,
+     "uom": "EA",
+     "description": "General Mills Original Cheerios Cereal provides a wholesome and delicious option to start your day. Original Cheerios Breakfast Cereal features the classic original toasted oat flavour you know and love. This cereal is perfect for breakfast with milk, as an afternoon snack, or added to your favourite trail mix or cereal bars. Original Cheerios Breakfast Cereal is a family favourite perfect for toddlers, adults, and everyone in between. This tasty kosher cereal is made with 100% whole grain oats and includes three grams of fibre and only one gram of sugar per serving. Contains one 570 gram Family Size cereal box in total.",
+     "scaleLabelFixedWeightConcat": null
+    },
+    {
+     "nutritionalInformation": {
+      "sugarRoundedOffValue": 1,
+      "calciumValuePercentage": 4,
+      "proteinRoundedOffValue": 4,
+      "saturatedAndTransFatValuePercentage": 2,
+      "fatRoundedOffValue": 2,
+      "vitaminAValuePercentage": 0,
+      "sobeysMayContain": "",
+      "sugarAlcoholRoundedOffValue": 0,
+      "omega6PublishNutritional": 0,
+      "ingredients": [
+       "Whole grain oats, Corn starch, Sugar, Salt, Trisodium phosphate, Calcium carbonate, Monoglycerides, Tocopherols (for freshness), Vitamins & minerals: Iron, Niacinamide (vitamin B3), Calcium pantothenate (vitamin B5), Pyridoxine hydrochloride (vitamin B6), Folate."
+      ],
+      "omega3PublishNutritional": 0,
+      "caloriesRoundedOffValue": 100,
+      "saturatedAndTransFatRoundedOffValue": 0.4,
+      "servingSize": "1 cup (27 g)",
+      "proteinValuePercentage": null,
+      "fibreValuePercentage": 11,
+      "sodiumValuePercentage": 7,
+      "polyunsaturatedPublishNutritional": null,
+      "potassiumValuePercentage": 3,
+      "potassiumRoundedOffValue": 100,
+      "carbohydratesRoundedOffValue": 20,
+      "servingUOM": "g",
+      "calciumRoundedOffValue": 50,
+      "vitaminCValuePercentage": 0,
+      "fibreRoundedOffValue": 3,
+      "sugarValuePercentage": 1,
+      "transFatRoundedOffValue": 0,
+      "fatValuePercentage": 3,
+      "ironRoundedOffValue": 3.5,
+      "metricServingSizeRoundedOffValue": null,
+      "cholesterolRoundedOffValue": 0,
+      "householdMeasureQuantity": 1,
+      "saturatedFatRoundedOffValue": 0.4,
+      "saturatedFatValuePercentage": null,
+      "householdUOM": "cup",
+      "carbohydratesValuePercentage": null,
+      "ironValuePercentage": 19,
+      "sodiumRoundedOffValue": 170,
+      "cholesterolValuePercentage": null
+     },
+     "price": 7.99,
+     "milkFatContentRoundedOffPercentage": null,
+     "discountType": "",
+     "milkFatContentPercentageConcat": "",
+     "countryOfOrigin": "",
+     "inventoryLevel": 0,
+     "brand": "Cheerios",
+     "updatedAt": 1796879089,
+     "moistureContentPercentageConcat": null,
+     "scaleLabelFixedWeight": null,
+     "taxes": [
+      {
+       "salesOrganization": "8000",
+       "provinceCode": "ON",
+       "unitOfMeasure": "EA",
+       "taxCode1": "N",
+       "taxCode2": "N",
+       "taxCode3": "N",
+       "taxCode4": "N",
+       "taxConditional": "N",
+       "taxQualifying": "N",
+       "sweetBakedGoods": "N",
+       "ospTaxType": "Z",
+       "ospAdditionalFlag": null,
+       "validFrom": "2020-01-01",
+       "validTo": "9999-12-31"
+      }
+     ],
+     "objectID": "811250_EA_4728",
+     "storageInstructions": "2 GC - 28 GC",
+     "inStock": true,
+     "activePromotion": false,
+     "isVisible": true,
+     "allergens": {
+      "alcohol": false,
+      "nutFree": false,
+      "peanutFree": false,
+      "mustardFree": false,
+      "glutenFree": false,
+      "vegan": false,
+      "kosher": false,
+      "shellfishFree": false,
+      "oatFree": false,
+      "sulphitesFree": false,
+      "eggFree": false,
+      "sesameFree": false,
+      "lactoseFree": false,
+      "vegetarian": false,
+      "milkFree": false,
+      "halal": false,
+      "tobacco": false,
+      "wheatFree": false,
+      "soyaFree": false,
+      "organic": false
+     },
+     "productOfCanada": false,
+     "catchWeightMin": "",
+     "priceQuantity": "1",
+     "articleNumber": "811250",
+     "moistureContentRoundedOffPercentage": null,
+     "promotions": [
+      {
+       "id": "256492044___8000_68__s4",
+       "promotionNumber": 256492044,
+       "promotionDescription": null,
+       "storeNumber": "4728",
+       "startDate": 1795651200,
+       "endDate": 1796255999,
+       "promotionComplianceFlag": true,
+       "priority": 1,
+       "source": "VKA0",
+       "promotionReward": [
+        {
+         "rewardShortDesc": "Customer Price",
+         "applyTo": null,
+         "rewardNumber": 1,
+         "membershipLevelText": "NNNNNNNNNNNNNNNN",
+         "rewardTrigger": null,
+         "rewardTypeCode": 4,
+         "rewardType": 4,
+         "isGroupOfferReward": false,
+         "rewardLevel": null,
+         "value1Value20": [
+          {
+           "value_1": "5.99",
+           "value_2": null,
+           "value_3": null,
+           "value_4": null,
+           "value_5": null,
+           "value_6": null,
+           "value_7": null,
+           "value_8": null,
+           "value_9": null,
+           "value_10": null,
+           "value_11": null,
+           "value_12": null,
+           "value_13": null,
+           "value_14": null,
+           "value_15": null,
+           "value_16": null,
+           "value_17": null,
+           "value_18": null,
+           "value_19": null,
+           "value_20": null
+          }
+         ],
+         "items": [
+          {
+           "articleNumber": "811250",
+           "baseUOM": "EA",
+           "universalProductCode": null
+          }
+         ]
+        }
+       ],
+       "couponLimit": null,
+       "posType": null,
+       "salesOrganization": "8000",
+       "regionCode": "s4",
+       "promotionPlanner": null,
+       "loadToCardFlag": "N",
+       "distributionChannel": "68",
+       "posOfferID": null,
+       "trans_Cd": null,
+       "promotionCondition": [
+        {
+         "isGroupOfferCondition": false,
+         "breakpointFlag": "N",
+         "conditionType": 1,
+         "conditionShortDesc": "QTY",
+         "fieldsUsed": 1,
+         "conditionNumber": 2,
+         "conditionLevel": 0,
+         "items": [
+          {
+           "articleNumber": "811250",
+           "baseUOM": "EA",
+           "universalProductCode": null
+          }
+         ],
+         "value1Value20": [
+          {
+           "value_1": "1.00",
+           "value_2": null,
+           "value_3": null,
+           "value_4": null,
+           "value_5": null,
+           "value_6": null,
+           "value_7": null,
+           "value_8": null,
+           "value_9": null,
+           "value_10": null,
+           "value_11": null,
+           "value_12": null,
+           "value_13": null,
+           "value_14": null,
+           "value_15": null,
+           "value_16": null,
+           "value_17": null,
+           "value_18": null,
+           "value_19": null,
+           "value_20": null
+          }
+         ]
+        }
+       ],
+       "activeStatusCode": null,
+       "nationalBannerCode": null,
+       "currencyCode": "CAD",
+       "lastModifiedDateTime": 1796241146,
+       "file_timestamp": 1795515209
+      },
+      {
+       "id": "260512046___8000_68__s4",
+       "promotionNumber": 260512046,
+       "promotionDescription": null,
+       "storeNumber": "4728",
+       "startDate": 1796256000,
+       "endDate": 1796860799,
+       "promotionComplianceFlag": true,
+       "priority": 1,
+       "source": "VKA0",
+       "promotionReward": [
+        {
+         "rewardShortDesc": "Customer Price",
+         "applyTo": null,
+         "rewardNumber": 1,
+         "membershipLevelText": "NNNNNNNNNNNNNNNN",
+         "rewardTrigger": null,
+         "rewardTypeCode": 4,
+         "rewardType": 4,
+         "isGroupOfferReward": false,
+         "rewardLevel": null,
+         "value1Value20": [
+          {
+           "value_1": "6.49",
+           "value_2": null,
+           "value_3": null,
+           "value_4": null,
+           "value_5": null,
+           "value_6": null,
+           "value_7": null,
+           "value_8": null,
+           "value_9": null,
+           "value_10": null,
+           "value_11": null,
+           "value_12": null,
+           "value_13": null,
+           "value_14": null,
+           "value_15": null,
+           "value_16": null,
+           "value_17": null,
+           "value_18": null,
+           "value_19": null,
+           "value_20": null
+          }
+         ],
+         "items": [
+          {
+           "articleNumber": "811250",
+           "baseUOM": "EA",
+           "universalProductCode": null
+          }
+         ]
+        }
+       ],
+       "couponLimit": null,
+       "posType": null,
+       "salesOrganization": "8000",
+       "regionCode": "s4",
+       "promotionPlanner": null,
+       "loadToCardFlag": "N",
+       "distributionChannel": "68",
+       "posOfferID": null,
+       "trans_Cd": null,
+       "promotionCondition": [
+        {
+         "isGroupOfferCondition": false,
+         "breakpointFlag": "N",
+         "conditionType": 1,
+         "conditionShortDesc": "QTY",
+         "fieldsUsed": 1,
+         "conditionNumber": 2,
+         "conditionLevel": 0,
+         "items": [
+          {
+           "articleNumber": "811250",
+           "baseUOM": "EA",
+           "universalProductCode": null
+          }
+         ],
+         "value1Value20": [
+          {
+           "value_1": "1.00",
+           "value_2": null,
+           "value_3": null,
+           "value_4": null,
+           "value_5": null,
+           "value_6": null,
+           "value_7": null,
+           "value_8": null,
+           "value_9": null,
+           "value_10": null,
+           "value_11": null,
+           "value_12": null,
+           "value_13": null,
+           "value_14": null,
+           "value_15": null,
+           "value_16": null,
+           "value_17": null,
+           "value_18": null,
+           "value_19": null,
+           "value_20": null
+          }
+         ]
+        }
+       ],
+       "activeStatusCode": null,
+       "nationalBannerCode": null,
+       "currencyCode": "CAD",
+       "lastModifiedDateTime": 1796241146,
+       "file_timestamp": 1796115761
+      }
+     ],
+     "itemAmountUnit": "G",
+     "slugTranslation": "cheerios-céréales-saveur-originale-à-base-de-grains-entiers-format-familial-570-g",
+     "persoOffer": [],
+     "gtin": null,
+     "pageSlug": "cheerios-cereal-original-whole-grains-family-size-570-g",
+     "upc": "065633134652",
+     "channel": "Voila",
+     "description": "General Mills Original Cheerios Cereal provides a wholesome and delicious option to start your day. Original Cheerios Breakfast Cereal features the classic original toasted oat flavour you know and love. This cereal is perfect for breakfast with milk, as an afternoon snack, or added to your favourite trail mix or cereal bars. Original Cheerios Breakfast Cereal is a family favourite perfect for toddlers, adults, and everyone in between. This tasty kosher cereal is made with 100% whole grain oats and includes three grams of fibre and only one gram of sugar per serving. Contains one 570 gram Family Size cereal box in total.",
+     "scenePlusPoints": 0,
+     "storeId": "4728",
+     "name": "Cheerios Cereal Original Whole Grains Family Size 570 g",
+     "scaleLabelFixedWeightConcat": null,
+     "linkeditem": false,
+     "isMassOffers": false,
+     "hierarchicalCategories": {
+      "lvl0": [
+       "Pantry"
+      ],
+      "lvl1": [
+       "Pantry > Cereal & Breakfast Foods"
+      ],
+      "lvl2": [
+       "Pantry > Cereal & Breakfast Foods > Cereal"
+      ]
+     },
+     "createdAt": 1796875601,
+     "categories": [
+      "Pantry",
+      "Cereal & Breakfast Foods",
+      "Cereal"
+     ],
+     "seasonedRequired": "false",
+     "scaleLabelFixedWeightUOM": null,
+     "monounsaturatedPublishNutritional": null,
+     "numberOfItemsInPack": 1,
+     "weight": "0.57 KG",
+     "keywords": [],
+     "discount": 0,
+     "uom": "EA",
+     "itemPackCount": null,
+     "durableLifeCustomerShelfLife": null,
+     "itemAmountValue": "570",
+     "catchWeightMax": ""
+    }
+   ],
+   "nbHits": 911,
+   "hitsPerPage": 3,
+   "index": "dxp_product_en",
+   "page": 0,
+   "nbPages": 304,
+   "query": "",
+   "params": "hitsPerPage=3&page=0&analytics=false&clickAnalytics=false&filters=articleNumber%3A811250&attributesToHighlight=%5B%5D",
+   "exhaustiveNbHits": true
+  }
+ ]
+}

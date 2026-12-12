@@ -45,23 +45,41 @@ def _log(msg: str) -> None:
 # /search/sss?query=bicycle or /search/cta?query=car
 _SEARCH_PATH_RE = re.compile(r"^/search/([a-z]{2,4})")
 
+# www.craigslist.org/search/area/ottawa?cat=sss&query=bicycle: where a city
+# host's search now redirects (2026-12-10). The area is a path segment and the
+# category a parameter.
+_AREA_SEARCH_PATH_RE = re.compile(r"^/search/area/([a-z0-9-]+)/?$")
+_CATEGORY_RE = re.compile(r"^[a-z]{2,4}$")
+
 
 def extract_search_params(url: str) -> dict | None:
     """Extract search parameters from a CL search URL.
 
     Returns dict with ``query``, ``category``, ``hostname``, and
     ``extra_params`` (forwarded to SAPI), or None if not a CL search URL.
+    ``hostname`` keys the area ID cache: for an area URL on www it is the
+    area's own host, so two areas never share one entry.
     """
     parsed = urlparse(url)
     hostname = (parsed.hostname or "").lower()
     if not (hostname.endswith(".craigslist.org") or hostname == "craigslist.org"):
         return None
 
+    qs = parse_qs(parsed.query)
+
+    area = _AREA_SEARCH_PATH_RE.match(parsed.path)
+    if area:
+        category = qs.get("cat", ["sss"])[0]
+        return {
+            "query": qs.get("query", [""])[0],
+            "category": category if _CATEGORY_RE.match(category) else "sss",
+            "hostname": f"{area.group(1)}.craigslist.org",
+            "extra_params": {k: v[0] for k, v in qs.items() if k not in ("query", "cat") and v},
+        }
+
     m = _SEARCH_PATH_RE.match(parsed.path)
     if not m:
         return None
-
-    qs = parse_qs(parsed.query)
 
     # Extract all single-value query params for SAPI forwarding
     extra_params: dict[str, str] = {}

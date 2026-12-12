@@ -1,0 +1,2865 @@
+{
+ "query": "crackers",
+ "correctedQuery": "crackers",
+ "results": [
+  {
+   "code": "20431569003_EA",
+   "name": "Asiago and Sundried Tomato Flavoured Mini Cheese Crackers",
+   "link": "/asiago-and-sundried-tomato-flavoured-mini-cheese-c/p/20431569003_EA",
+   "brand": "President's Choice",
+   "packageSize": "200 g",
+   "prices": {
+    "price": {
+     "value": 4.0,
+     "unit": "ea",
+     "quantity": 1,
+     "reasonCode": 4,
+     "type": "REGULAR",
+     "expiryDate": "9999-12-31T00:00"
+    },
+    "wasPrice": null,
+    "comparisonPrices": [
+     {
+      "value": 2.0,
+      "unit": "g",
+      "quantity": 100,
+      "reasonCode": null,
+      "type": "REGULAR",
+      "expiryDate": null
+     }
+    ],
+    "memberOnlyPrice": null,
+    "memberOnlyComparisonPrices": [],
+    "ehfTotal": null,
+    "deposit": null,
+    "environmentalHandlingFee": null,
+    "taxInfo": ""
+   },
+   "pricingUnits": {
+    "type": "SOLD_BY_EACH",
+    "unit": "ea",
+    "interval": 1,
+    "minOrderQuantity": 1,
+    "maxOrderQuantity": 24,
+    "weighted": false
+   },
+   "shoppable": true,
+   "upcs": [
+    "06038389169"
+   ],
+   "sponsored": false,
+   "stockStatus": "OK",
+   "promotions": [],
+   "badges": {}
+  },
+  {
+   "code": "20319107_EA",
+   "name": "Original Spreadable Cheese 8P",
+   "link": "/original-spreadable-cheese-8p/p/20319107_EA",
+   "brand": "The Laughing Cow",
+   "packageSize": "133 g",
+   "prices": {
+    "price": {
+     "value": 3.0,
+     "unit": "ea",
+     "quantity": 1,
+     "reasonCode": 2,
+     "type": "SPECIAL",
+     "expiryDate": "2026-12-16T00:00"
+    },
+    "wasPrice": {
+     "value": 3.99,
+     "unit": "ea",
+     "quantity": 1,
+     "reasonCode": null,
+     "type": "WAS",
+     "expiryDate": null
+    },
+    "comparisonPrices": [
+     {
+      "value": 2.26,
+      "unit": "g",
+      "quantity": 100,
+      "reasonCode": null,
+      "type": "REGULAR",
+      "expiryDate": null
+     }
+    ],
+    "memberOnlyPrice": null,
+    "memberOnlyComparisonPrices": [],
+    "ehfTotal": null,
+    "deposit": null,
+    "environmentalHandlingFee": null,
+    "taxInfo": ""
+   },
+   "pricingUnits": {
+    "type": "SOLD_BY_EACH",
+    "unit": "ea",
+    "interval": 1,
+    "minOrderQuantity": 1,
+    "maxOrderQuantity": 24,
+    "weighted": false
+   },
+   "shoppable": true,
+   "upcs": [
+    "04175701157"
+   ],
+   "sponsored": false,
+   "stockStatus": "OK",
+   "promotions": [],
+   "badges": {
+    "dealBadge": {
+     "type": "SALE",
+     "text": "SAVE $0.99",
+     "mopDealText": null,
+     "points": null,
+     "name": "SALE",
+     "expiryDate": "2026-12-16T00:00:00Z",
+     "promoType": null
+    },
+    "preparedInCanadaBadge": {
+     "type": "PREPARED_IN_CANADA",
+     "text": "Prepared in Canada",
+     "mopDealText": null,
+     "points": null,
+     "name": "PREPARED_IN_CANADA",
+     "expiryDate": null,
+     "promoType": null
+    }
+   }
+  },
+  {
+   "code": "21031561_EA",
+   "name": "TRISCUIT Thin Crisp Garlic Parmesan Crackers",
+   "link": "/triscuit-thin-crisp-garlic-parmesan-crackers/p/21031561_EA",
+   "brand": "Christie",
+   "packageSize": "200 g",
+   "prices": {
+    "price": {
+     "value": 2.5,
+     "unit": "ea",
+     "quantity": 1,
+     "reasonCode": 1,
+     "type": "SPECIAL",
+     "expiryDate": "2026-12-09T00:00"
+    },
+    "wasPrice": null,
+    "comparisonPrices": [
+     {
+      "value": 1.25,
+      "unit": "g",
+      "quantity": 100,
+      "reasonCode": null,
+      "type": "REGULAR",
+      "expiryDate": null
+     }
+    ],
+    "memberOnlyPrice": null,
+    "memberOnlyComparisonPrices": [],
+    "ehfTotal": null,
+    "deposit": null,
+    "environmentalHandlingFee": null,
+    "taxInfo": ""
+   },
+   "pricingUnits": {
+    "type": "SOLD_BY_EACH",
+    "unit": "ea",
+    "interval": 1,
+    "minOrderQuantity": 1,
+    "maxOrderQuantity": 24,
+    "weighted": false
+   },
+   "shoppable": true,
+   "upcs": [
+    "06672100752"
+   ],
+   "sponsored": false,
+   "stockStatus": "OK",
+   "promotions": [],
+   "badges": {}
+  },
+  {
+   "code": "21585222_EA",
+   "name": "Teddy Graham Cookies, made in a peanut-free factory, school Snacks",
+   "link": "/teddy-graham-cookies-made-in-a-peanut-free-factory/p/21585222_EA",
+   "brand": "Christie",
+   "packageSize": "200 g",
+   "prices": {
+    "price": {
+     "value": 3.69,
+     "unit": "ea",
+     "quantity": 1,
+     "reasonCode": 4,
+     "type": "REGULAR",
+     "expiryDate": "9999-12-31T00:00"
+    },
+    "wasPrice": null,
+    "comparisonPrices": [
+     {
+      "value": 1.85,
+      "unit": "g",
+      "quantity": 100,
+      "reasonCode": null,
+      "type": "REGULAR",
+      "expiryDate": null
+     }
+    ],
+    "memberOnlyPrice": null,
+    "memberOnlyComparisonPrices": [],
+    "ehfTotal": null,
+    "deposit": null,
+    "environmentalHandlingFee": null,
+    "taxInfo": ""
+   },
+   "pricingUnits": {
+    "type": "SOLD_BY_EACH",
+    "unit": "ea",
+    "interval": 1,
+    "minOrderQuantity": 1,
+    "maxOrderQuantity": 24,
+    "weighted": false
+   },
+   "shoppable": true,
+   "upcs": [
+    "06672102882"
+   ],
+   "sponsored": false,
+   "stockStatus": "OK",
+   "promotions": [],
+   "badges": {
+    "preparedInCanadaBadge": {
+     "type": "PREPARED_IN_CANADA",
+     "text": "Prepared in Canada",
+     "mopDealText": null,
+     "points": null,
+     "name": "PREPARED_IN_CANADA",
+     "expiryDate": null,
+     "promoType": null
+    }
+   }
+  },
+  {
+   "code": "20012532_EA",
+   "name": "Ritz Original Crackers, Party Size",
+   "link": "/ritz-original-crackers-party-size/p/20012532_EA",
+   "brand": "Christie",
+   "packageSize": "900 g",
+   "prices": {
+    "price": {
+     "value": 10.99,
+     "unit": "ea",
+     "quantity": 1,
+     "reasonCode": 4,
+     "type": "REGULAR",
+     "expiryDate": "9999-12-31T00:00"
+    },
+    "wasPrice": null,
+    "comparisonPrices": [
+     {
+      "value": 1.22,
+      "unit": "g",
+      "quantity": 100,
+      "reasonCode": null,
+      "type": "REGULAR",
+      "expiryDate": null
+     }
+    ],
+    "memberOnlyPrice": null,
+    "memberOnlyComparisonPrices": [],
+    "ehfTotal": null,
+    "deposit": null,
+    "environmentalHandlingFee": null,
+    "taxInfo": ""
+   },
+   "pricingUnits": {
+    "type": "SOLD_BY_EACH",
+    "unit": "ea",
+    "interval": 1,
+    "minOrderQuantity": 1,
+    "maxOrderQuantity": 24,
+    "weighted": false
+   },
+   "shoppable": true,
+   "upcs": [
+    "06672101760"
+   ],
+   "sponsored": false,
+   "stockStatus": "OK",
+   "promotions": [],
+   "badges": {}
+  },
+  {
+   "code": "21030764_EA",
+   "name": "TRISCUIT Balsamic Vinegar & Basil Crackers",
+   "link": "/triscuit-balsamic-vinegar-basil-crackers/p/21030764_EA",
+   "brand": "Christie",
+   "packageSize": "200 g",
+   "prices": {
+    "price": {
+     "value": 2.5,
+     "unit": "ea",
+     "quantity": 1,
+     "reasonCode": 1,
+     "type": "SPECIAL",
+     "expiryDate": "2026-12-09T00:00"
+    },
+    "wasPrice": null,
+    "comparisonPrices": [
+     {
+      "value": 1.25,
+      "unit": "g",
+      "quantity": 100,
+      "reasonCode": null,
+      "type": "REGULAR",
+      "expiryDate": null
+     }
+    ],
+    "memberOnlyPrice": null,
+    "memberOnlyComparisonPrices": [],
+    "ehfTotal": null,
+    "deposit": null,
+    "environmentalHandlingFee": null,
+    "taxInfo": ""
+   },
+   "pricingUnits": {
+    "type": "SOLD_BY_EACH",
+    "unit": "ea",
+    "interval": 1,
+    "minOrderQuantity": 1,
+    "maxOrderQuantity": 24,
+    "weighted": false
+   },
+   "shoppable": true,
+   "upcs": [
+    "06672100750"
+   ],
+   "sponsored": false,
+   "stockStatus": "OK",
+   "promotions": [],
+   "badges": {}
+  },
+  {
+   "code": "21623511_EA",
+   "name": "Boulangerie Grissol Baguettes Olive Oil & Sea Salt",
+   "link": "/boulangerie-grissol-baguettes-olive-oil-sea-salt/p/21623511_EA",
+   "brand": "Grissol",
+   "packageSize": "220 g",
+   "prices": {
+    "price": {
+     "value": 6.49,
+     "unit": "ea",
+     "quantity": 1,
+     "reasonCode": 4,
+     "type": "REGULAR",
+     "expiryDate": "9999-12-31T00:00"
+    },
+    "wasPrice": null,
+    "comparisonPrices": [
+     {
+      "value": 2.95,
+      "unit": "g",
+      "quantity": 100,
+      "reasonCode": null,
+      "type": "REGULAR",
+      "expiryDate": null
+     }
+    ],
+    "memberOnlyPrice": null,
+    "memberOnlyComparisonPrices": [],
+    "ehfTotal": null,
+    "deposit": null,
+    "environmentalHandlingFee": null,
+    "taxInfo": ""
+   },
+   "pricingUnits": {
+    "type": "SOLD_BY_EACH",
+    "unit": "ea",
+    "interval": 1,
+    "minOrderQuantity": 1,
+    "maxOrderQuantity": 24,
+    "weighted": false
+   },
+   "shoppable": true,
+   "upcs": [
+    "05695144850"
+   ],
+   "sponsored": false,
+   "stockStatus": "OK",
+   "promotions": [],
+   "badges": {
+    "preparedInCanadaBadge": {
+     "type": "PREPARED_IN_CANADA",
+     "text": "Prepared in Canada",
+     "mopDealText": null,
+     "points": null,
+     "name": "PREPARED_IN_CANADA",
+     "expiryDate": null,
+     "promoType": null
+    }
+   }
+  },
+  {
+   "code": "21546874_EA",
+   "name": "Holiday Crackers",
+   "link": "/holiday-crackers/p/21546874_EA",
+   "brand": "Christie",
+   "packageSize": "180 g",
+   "prices": {
+    "price": {
+     "value": 2.5,
+     "unit": "ea",
+     "quantity": 1,
+     "reasonCode": 1,
+     "type": "SPECIAL",
+     "expiryDate": "2026-12-09T00:00"
+    },
+    "wasPrice": null,
+    "comparisonPrices": [
+     {
+      "value": 1.39,
+      "unit": "g",
+      "quantity": 100,
+      "reasonCode": null,
+      "type": "REGULAR",
+      "expiryDate": null
+     }
+    ],
+    "memberOnlyPrice": null,
+    "memberOnlyComparisonPrices": [],
+    "ehfTotal": null,
+    "deposit": null,
+    "environmentalHandlingFee": null,
+    "taxInfo": ""
+   },
+   "pricingUnits": {
+    "type": "SOLD_BY_EACH",
+    "unit": "ea",
+    "interval": 1,
+    "minOrderQuantity": 1,
+    "maxOrderQuantity": 25,
+    "weighted": false
+   },
+   "shoppable": true,
+   "upcs": [
+    "06672102836"
+   ],
+   "sponsored": false,
+   "stockStatus": "OK",
+   "promotions": [],
+   "badges": {
+    "preparedInCanadaBadge": {
+     "type": "PREPARED_IN_CANADA",
+     "text": "Prepared in Canada",
+     "mopDealText": null,
+     "points": null,
+     "name": "PREPARED_IN_CANADA",
+     "expiryDate": null,
+     "promoType": null
+    }
+   }
+  },
+  {
+   "code": "21370317_EA",
+   "name": "Harvest Cheddar flavour Multigrain Snacks",
+   "link": "/harvest-cheddar-flavour-multigrain-snacks/p/21370317_EA",
+   "brand": "Sunchips",
+   "packageSize": "205 g",
+   "prices": {
+    "price": {
+     "value": 5.0,
+     "unit": "ea",
+     "quantity": 1,
+     "reasonCode": 4,
+     "type": "REGULAR",
+     "expiryDate": "9999-12-31T00:00"
+    },
+    "wasPrice": null,
+    "comparisonPrices": [
+     {
+      "value": 2.44,
+      "unit": "g",
+      "quantity": 100,
+      "reasonCode": null,
+      "type": "REGULAR",
+      "expiryDate": null
+     }
+    ],
+    "memberOnlyPrice": null,
+    "memberOnlyComparisonPrices": [],
+    "ehfTotal": null,
+    "deposit": null,
+    "environmentalHandlingFee": null,
+    "taxInfo": "Plus tax"
+   },
+   "pricingUnits": {
+    "type": "SOLD_BY_EACH",
+    "unit": "ea",
+    "interval": 1,
+    "minOrderQuantity": 1,
+    "maxOrderQuantity": 24,
+    "weighted": false
+   },
+   "shoppable": true,
+   "upcs": [
+    "06041005394"
+   ],
+   "sponsored": false,
+   "stockStatus": "OK",
+   "promotions": [],
+   "badges": {
+    "preparedInCanadaBadge": {
+     "type": "PREPARED_IN_CANADA",
+     "text": "Prepared in Canada",
+     "mopDealText": null,
+     "points": null,
+     "name": "PREPARED_IN_CANADA",
+     "expiryDate": null,
+     "promoType": null
+    }
+   }
+  },
+  {
+   "code": "20322719_EA",
+   "name": "Goldfish Cheddar Crackers",
+   "link": "/goldfish-cheddar-crackers/p/20322719_EA",
+   "brand": "Pepperidge Farm",
+   "packageSize": "6x28.0 g",
+   "prices": {
+    "price": {
+     "value": 2.5,
+     "unit": "ea",
+     "quantity": 1,
+     "reasonCode": 1,
+     "type": "SPECIAL",
+     "expiryDate": "2026-12-09T00:00"
+    },
+    "wasPrice": null,
+    "comparisonPrices": [
+     {
+      "value": 1.49,
+      "unit": "g",
+      "quantity": 100,
+      "reasonCode": null,
+      "type": "REGULAR",
+      "expiryDate": null
+     }
+    ],
+    "memberOnlyPrice": null,
+    "memberOnlyComparisonPrices": [],
+    "ehfTotal": null,
+    "deposit": null,
+    "environmentalHandlingFee": null,
+    "taxInfo": ""
+   },
+   "pricingUnits": {
+    "type": "SOLD_BY_EACH",
+    "unit": "ea",
+    "interval": 1,
+    "minOrderQuantity": 1,
+    "maxOrderQuantity": 24,
+    "weighted": false
+   },
+   "shoppable": true,
+   "upcs": [
+    "01410008133"
+   ],
+   "sponsored": false,
+   "stockStatus": "OK",
+   "promotions": [],
+   "badges": {}
+  },
+  {
+   "code": "20219188001_EA",
+   "name": "Salted Tops Soda Crackers",
+   "link": "/salted-tops-soda-crackers/p/20219188001_EA",
+   "brand": "President's Choice",
+   "packageSize": "500 g",
+   "prices": {
+    "price": {
+     "value": 4.0,
+     "unit": "ea",
+     "quantity": 1,
+     "reasonCode": 4,
+     "type": "REGULAR",
+     "expiryDate": "9999-12-31T00:00"
+    },
+    "wasPrice": null,
+    "comparisonPrices": [
+     {
+      "value": 0.8,
+      "unit": "g",
+      "quantity": 100,
+      "reasonCode": null,
+      "type": "REGULAR",
+      "expiryDate": null
+     }
+    ],
+    "memberOnlyPrice": null,
+    "memberOnlyComparisonPrices": [],
+    "ehfTotal": null,
+    "deposit": null,
+    "environmentalHandlingFee": null,
+    "taxInfo": ""
+   },
+   "pricingUnits": {
+    "type": "SOLD_BY_EACH",
+    "unit": "ea",
+    "interval": 1,
+    "minOrderQuantity": 1,
+    "maxOrderQuantity": 24,
+    "weighted": false
+   },
+   "shoppable": true,
+   "upcs": [
+    "06038398220"
+   ],
+   "sponsored": false,
+   "stockStatus": "OK",
+   "promotions": [],
+   "badges": {}
+  },
+  {
+   "code": "21715191_EA",
+   "name": "Baked Snack Crackers",
+   "link": "/baked-snack-crackers/p/21715191_EA",
+   "brand": "Kelloggs",
+   "packageSize": "283.495 g",
+   "prices": {
+    "price": {
+     "value": 4.99,
+     "unit": "ea",
+     "quantity": 1,
+     "reasonCode": 4,
+     "type": "REGULAR",
+     "expiryDate": "9999-12-31T00:00"
+    },
+    "wasPrice": null,
+    "comparisonPrices": [
+     {
+      "value": 1.76,
+      "unit": "g",
+      "quantity": 100,
+      "reasonCode": null,
+      "type": "REGULAR",
+      "expiryDate": null
+     }
+    ],
+    "memberOnlyPrice": null,
+    "memberOnlyComparisonPrices": [],
+    "ehfTotal": null,
+    "deposit": null,
+    "environmentalHandlingFee": null,
+    "taxInfo": ""
+   },
+   "pricingUnits": {
+    "type": "SOLD_BY_EACH",
+    "unit": "ea",
+    "interval": 1,
+    "minOrderQuantity": 1,
+    "maxOrderQuantity": 25,
+    "weighted": false
+   },
+   "shoppable": true,
+   "upcs": [
+    "06410015972"
+   ],
+   "sponsored": false,
+   "stockStatus": "OK",
+   "promotions": [],
+   "badges": {}
+  },
+  {
+   "code": "21358304_EA",
+   "name": "Crispers, Ranch Flavour, Salty Snacks",
+   "link": "/crispers-ranch-flavour-salty-snacks/p/21358304_EA",
+   "brand": "Christie",
+   "packageSize": "145 g",
+   "prices": {
+    "price": {
+     "value": 2.5,
+     "unit": "ea",
+     "quantity": 1,
+     "reasonCode": 1,
+     "type": "SPECIAL",
+     "expiryDate": "2026-12-09T00:00"
+    },
+    "wasPrice": {
+     "value": 2.75,
+     "unit": "ea",
+     "quantity": 1,
+     "reasonCode": null,
+     "type": "WAS",
+     "expiryDate": null
+    },
+    "comparisonPrices": [
+     {
+      "value": 1.72,
+      "unit": "g",
+      "quantity": 100,
+      "reasonCode": null,
+      "type": "REGULAR",
+      "expiryDate": null
+     }
+    ],
+    "memberOnlyPrice": null,
+    "memberOnlyComparisonPrices": [],
+    "ehfTotal": null,
+    "deposit": null,
+    "environmentalHandlingFee": null,
+    "taxInfo": "Plus tax"
+   },
+   "pricingUnits": {
+    "type": "SOLD_BY_EACH",
+    "unit": "ea",
+    "interval": 1,
+    "minOrderQuantity": 1,
+    "maxOrderQuantity": 24,
+    "weighted": false
+   },
+   "shoppable": true,
+   "upcs": [
+    "06672102650"
+   ],
+   "sponsored": false,
+   "stockStatus": "OK",
+   "promotions": [],
+   "badges": {
+    "dealBadge": {
+     "type": "SALE",
+     "text": "SAVE $0.25",
+     "mopDealText": null,
+     "points": null,
+     "name": "SALE",
+     "expiryDate": "2026-12-09T00:00:00Z",
+     "promoType": null
+    },
+    "preparedInCanadaBadge": {
+     "type": "PREPARED_IN_CANADA",
+     "text": "Prepared in Canada",
+     "mopDealText": null,
+     "points": null,
+     "name": "PREPARED_IN_CANADA",
+     "expiryDate": null,
+     "promoType": null
+    }
+   }
+  },
+  {
+   "code": "21109007_EA",
+   "name": "Premium Plus Salted Crackers, Canada's favourite soda cracker brand",
+   "link": "/premium-plus-salted-crackers-canada-s-favourite-so/p/21109007_EA",
+   "brand": "Christie",
+   "packageSize": "900 g",
+   "prices": {
+    "price": {
+     "value": 8.99,
+     "unit": "ea",
+     "quantity": 1,
+     "reasonCode": 4,
+     "type": "REGULAR",
+     "expiryDate": "9999-12-31T00:00"
+    },
+    "wasPrice": null,
+    "comparisonPrices": [
+     {
+      "value": 1.0,
+      "unit": "g",
+      "quantity": 100,
+      "reasonCode": null,
+      "type": "REGULAR",
+      "expiryDate": null
+     }
+    ],
+    "memberOnlyPrice": null,
+    "memberOnlyComparisonPrices": [],
+    "ehfTotal": null,
+    "deposit": null,
+    "environmentalHandlingFee": null,
+    "taxInfo": ""
+   },
+   "pricingUnits": {
+    "type": "SOLD_BY_EACH",
+    "unit": "ea",
+    "interval": 1,
+    "minOrderQuantity": 1,
+    "maxOrderQuantity": 24,
+    "weighted": false
+   },
+   "shoppable": true,
+   "upcs": [
+    "06672100785"
+   ],
+   "sponsored": false,
+   "stockStatus": "OK",
+   "promotions": [],
+   "badges": {
+    "preparedInCanadaBadge": {
+     "type": "PREPARED_IN_CANADA",
+     "text": "Prepared in Canada",
+     "mopDealText": null,
+     "points": null,
+     "name": "PREPARED_IN_CANADA",
+     "expiryDate": null,
+     "promoType": null
+    }
+   }
+  },
+  {
+   "code": "21547046_EA",
+   "name": "Wheat Thins Vegetable Thins 40% Less Fat Crackers",
+   "link": "/wheat-thins-vegetable-thins-40-less-fat-crackers/p/21547046_EA",
+   "brand": "Christie",
+   "packageSize": "180 g",
+   "prices": {
+    "price": {
+     "value": 2.5,
+     "unit": "ea",
+     "quantity": 1,
+     "reasonCode": 1,
+     "type": "SPECIAL",
+     "expiryDate": "2026-12-09T00:00"
+    },
+    "wasPrice": null,
+    "comparisonPrices": [
+     {
+      "value": 1.39,
+      "unit": "g",
+      "quantity": 100,
+      "reasonCode": null,
+      "type": "REGULAR",
+      "expiryDate": null
+     }
+    ],
+    "memberOnlyPrice": null,
+    "memberOnlyComparisonPrices": [],
+    "ehfTotal": null,
+    "deposit": null,
+    "environmentalHandlingFee": null,
+    "taxInfo": ""
+   },
+   "pricingUnits": {
+    "type": "SOLD_BY_EACH",
+    "unit": "ea",
+    "interval": 1,
+    "minOrderQuantity": 1,
+    "maxOrderQuantity": 24,
+    "weighted": false
+   },
+   "shoppable": true,
+   "upcs": [
+    "06672102834"
+   ],
+   "sponsored": false,
+   "stockStatus": "OK",
+   "promotions": [],
+   "badges": {
+    "preparedInCanadaBadge": {
+     "type": "PREPARED_IN_CANADA",
+     "text": "Prepared in Canada",
+     "mopDealText": null,
+     "points": null,
+     "name": "PREPARED_IN_CANADA",
+     "expiryDate": null,
+     "promoType": null
+    }
+   }
+  },
+  {
+   "code": "21362289_EA",
+   "name": "TRISCUIT Minis Original Crackers",
+   "link": "/triscuit-minis-original-crackers/p/21362289_EA",
+   "brand": "Triscuit",
+   "packageSize": "200 g",
+   "prices": {
+    "price": {
+     "value": 2.5,
+     "unit": "ea",
+     "quantity": 1,
+     "reasonCode": 1,
+     "type": "SPECIAL",
+     "expiryDate": "2026-12-09T00:00"
+    },
+    "wasPrice": null,
+    "comparisonPrices": [
+     {
+      "value": 1.25,
+      "unit": "g",
+      "quantity": 100,
+      "reasonCode": null,
+      "type": "REGULAR",
+      "expiryDate": null
+     }
+    ],
+    "memberOnlyPrice": null,
+    "memberOnlyComparisonPrices": [],
+    "ehfTotal": null,
+    "deposit": null,
+    "environmentalHandlingFee": null,
+    "taxInfo": ""
+   },
+   "pricingUnits": {
+    "type": "SOLD_BY_EACH",
+    "unit": "ea",
+    "interval": 1,
+    "minOrderQuantity": 1,
+    "maxOrderQuantity": 24,
+    "weighted": false
+   },
+   "shoppable": true,
+   "upcs": [
+    "06672102627"
+   ],
+   "sponsored": false,
+   "stockStatus": "OK",
+   "promotions": [],
+   "badges": {}
+  },
+  {
+   "code": "21348903_EA",
+   "name": "Black Pepper & Sea Salt Crackers",
+   "link": "/black-pepper-sea-salt-crackers/p/21348903_EA",
+   "brand": "President's Choice",
+   "packageSize": "185 g",
+   "prices": {
+    "price": {
+     "value": 3.0,
+     "unit": "ea",
+     "quantity": 1,
+     "reasonCode": 4,
+     "type": "REGULAR",
+     "expiryDate": "9999-12-31T00:00"
+    },
+    "wasPrice": null,
+    "comparisonPrices": [
+     {
+      "value": 1.62,
+      "unit": "g",
+      "quantity": 100,
+      "reasonCode": null,
+      "type": "REGULAR",
+      "expiryDate": null
+     }
+    ],
+    "memberOnlyPrice": null,
+    "memberOnlyComparisonPrices": [],
+    "ehfTotal": null,
+    "deposit": null,
+    "environmentalHandlingFee": null,
+    "taxInfo": ""
+   },
+   "pricingUnits": {
+    "type": "SOLD_BY_EACH",
+    "unit": "ea",
+    "interval": 1,
+    "minOrderQuantity": 1,
+    "maxOrderQuantity": 24,
+    "weighted": false
+   },
+   "shoppable": true,
+   "upcs": [
+    "06038302005"
+   ],
+   "sponsored": false,
+   "stockStatus": "OK",
+   "promotions": [],
+   "badges": {}
+  },
+  {
+   "code": "21176798_EA",
+   "name": "M.Y Sans Crackers",
+   "link": "/m-y-sans-crackers/p/21176798_EA",
+   "brand": "Skyflakes",
+   "packageSize": "800 g",
+   "prices": {
+    "price": {
+     "value": 6.99,
+     "unit": "ea",
+     "quantity": 1,
+     "reasonCode": 2,
+     "type": "SPECIAL",
+     "expiryDate": "2026-12-23T00:00"
+    },
+    "wasPrice": null,
+    "comparisonPrices": [
+     {
+      "value": 0.87,
+      "unit": "g",
+      "quantity": 100,
+      "reasonCode": null,
+      "type": "REGULAR",
+      "expiryDate": null
+     }
+    ],
+    "memberOnlyPrice": null,
+    "memberOnlyComparisonPrices": [],
+    "ehfTotal": null,
+    "deposit": null,
+    "environmentalHandlingFee": null,
+    "taxInfo": ""
+   },
+   "pricingUnits": {
+    "type": "SOLD_BY_EACH",
+    "unit": "ea",
+    "interval": 1,
+    "minOrderQuantity": 1,
+    "maxOrderQuantity": 24,
+    "weighted": false
+   },
+   "shoppable": true,
+   "upcs": [
+    "75051501801"
+   ],
+   "sponsored": false,
+   "stockStatus": "OK",
+   "promotions": [],
+   "badges": {}
+  },
+  {
+   "code": "20316727002_EA",
+   "name": "Organic Original",
+   "link": "/organic-original/p/20316727002_EA",
+   "brand": "Marys Crackers",
+   "packageSize": "184 g",
+   "prices": {
+    "price": {
+     "value": 6.0,
+     "unit": "ea",
+     "quantity": 1,
+     "reasonCode": 1,
+     "type": "SPECIAL",
+     "expiryDate": "2026-12-09T00:00"
+    },
+    "wasPrice": {
+     "value": 6.99,
+     "unit": "ea",
+     "quantity": 1,
+     "reasonCode": null,
+     "type": "WAS",
+     "expiryDate": null
+    },
+    "comparisonPrices": [
+     {
+      "value": 3.26,
+      "unit": "g",
+      "quantity": 100,
+      "reasonCode": null,
+      "type": "REGULAR",
+      "expiryDate": null
+     }
+    ],
+    "memberOnlyPrice": null,
+    "memberOnlyComparisonPrices": [],
+    "ehfTotal": null,
+    "deposit": null,
+    "environmentalHandlingFee": null,
+    "taxInfo": ""
+   },
+   "pricingUnits": {
+    "type": "SOLD_BY_EACH",
+    "unit": "ea",
+    "interval": 1,
+    "minOrderQuantity": 1,
+    "maxOrderQuantity": 24,
+    "weighted": false
+   },
+   "shoppable": true,
+   "upcs": [
+    "89758000010"
+   ],
+   "sponsored": false,
+   "stockStatus": "OK",
+   "promotions": [],
+   "badges": {
+    "dealBadge": {
+     "type": "SALE",
+     "text": "SAVE $0.99",
+     "mopDealText": null,
+     "points": null,
+     "name": "SALE",
+     "expiryDate": "2026-12-09T00:00:00Z",
+     "promoType": null
+    }
+   }
+  },
+  {
+   "code": "21358273_EA",
+   "name": "Crispers Salt &Vinegar Cracker Snacks",
+   "link": "/crispers-salt-vinegar-cracker-snacks/p/21358273_EA",
+   "brand": "Christie",
+   "packageSize": "145 g",
+   "prices": {
+    "price": {
+     "value": 2.5,
+     "unit": "ea",
+     "quantity": 1,
+     "reasonCode": 1,
+     "type": "SPECIAL",
+     "expiryDate": "2026-12-09T00:00"
+    },
+    "wasPrice": {
+     "value": 2.75,
+     "unit": "ea",
+     "quantity": 1,
+     "reasonCode": null,
+     "type": "WAS",
+     "expiryDate": null
+    },
+    "comparisonPrices": [
+     {
+      "value": 1.72,
+      "unit": "g",
+      "quantity": 100,
+      "reasonCode": null,
+      "type": "REGULAR",
+      "expiryDate": null
+     }
+    ],
+    "memberOnlyPrice": null,
+    "memberOnlyComparisonPrices": [],
+    "ehfTotal": null,
+    "deposit": null,
+    "environmentalHandlingFee": null,
+    "taxInfo": "Plus tax"
+   },
+   "pricingUnits": {
+    "type": "SOLD_BY_EACH",
+    "unit": "ea",
+    "interval": 1,
+    "minOrderQuantity": 1,
+    "maxOrderQuantity": 24,
+    "weighted": false
+   },
+   "shoppable": true,
+   "upcs": [
+    "06672102651"
+   ],
+   "sponsored": false,
+   "stockStatus": "OK",
+   "promotions": [],
+   "badges": {
+    "dealBadge": {
+     "type": "SALE",
+     "text": "SAVE $0.25",
+     "mopDealText": null,
+     "points": null,
+     "name": "SALE",
+     "expiryDate": "2026-12-09T00:00:00Z",
+     "promoType": null
+    },
+    "preparedInCanadaBadge": {
+     "type": "PREPARED_IN_CANADA",
+     "text": "Prepared in Canada",
+     "mopDealText": null,
+     "points": null,
+     "name": "PREPARED_IN_CANADA",
+     "expiryDate": null,
+     "promoType": null
+    }
+   }
+  },
+  {
+   "code": "21451181_EA",
+   "name": "SNAP’d Double Cheese Flavour Crackers",
+   "link": "/snap-d-double-cheese-flavour-crackers/p/21451181_EA",
+   "brand": "Cheez-It",
+   "packageSize": "213 g",
+   "prices": {
+    "price": {
+     "value": 3.79,
+     "unit": "ea",
+     "quantity": 1,
+     "reasonCode": 4,
+     "type": "REGULAR",
+     "expiryDate": "9999-12-31T00:00"
+    },
+    "wasPrice": null,
+    "comparisonPrices": [
+     {
+      "value": 1.78,
+      "unit": "g",
+      "quantity": 100,
+      "reasonCode": null,
+      "type": "REGULAR",
+      "expiryDate": null
+     }
+    ],
+    "memberOnlyPrice": null,
+    "memberOnlyComparisonPrices": [],
+    "ehfTotal": null,
+    "deposit": null,
+    "environmentalHandlingFee": null,
+    "taxInfo": ""
+   },
+   "pricingUnits": {
+    "type": "SOLD_BY_EACH",
+    "unit": "ea",
+    "interval": 1,
+    "minOrderQuantity": 1,
+    "maxOrderQuantity": 24,
+    "weighted": false
+   },
+   "shoppable": true,
+   "upcs": [
+    "06410014483"
+   ],
+   "sponsored": false,
+   "stockStatus": "LOW",
+   "promotions": [],
+   "badges": {}
+  },
+  {
+   "code": "20297188001_EA",
+   "name": "Cheese Rice Crackers",
+   "link": "/cheese-rice-crackers/p/20297188001_EA",
+   "brand": "No Name",
+   "packageSize": "100 g",
+   "prices": {
+    "price": {
+     "value": 1.5,
+     "unit": "ea",
+     "quantity": 1,
+     "reasonCode": 4,
+     "type": "REGULAR",
+     "expiryDate": "9999-12-31T00:00"
+    },
+    "wasPrice": null,
+    "comparisonPrices": [
+     {
+      "value": 1.5,
+      "unit": "g",
+      "quantity": 100,
+      "reasonCode": null,
+      "type": "REGULAR",
+      "expiryDate": null
+     }
+    ],
+    "memberOnlyPrice": null,
+    "memberOnlyComparisonPrices": [],
+    "ehfTotal": null,
+    "deposit": null,
+    "environmentalHandlingFee": null,
+    "taxInfo": ""
+   },
+   "pricingUnits": {
+    "type": "SOLD_BY_EACH",
+    "unit": "ea",
+    "interval": 1,
+    "minOrderQuantity": 1,
+    "maxOrderQuantity": 24,
+    "weighted": false
+   },
+   "shoppable": true,
+   "upcs": [
+    "06038371434"
+   ],
+   "sponsored": false,
+   "stockStatus": "OK",
+   "promotions": [],
+   "badges": {}
+  },
+  {
+   "code": "21757151_EA",
+   "name": "Goldfish Cinnamon Roll Baked Graham Snacks",
+   "link": "/goldfish-cinnamon-roll-baked-graham-snacks/p/21757151_EA",
+   "brand": "Pepperidge Farm",
+   "packageSize": "180 g",
+   "prices": {
+    "price": {
+     "value": 2.5,
+     "unit": "ea",
+     "quantity": 1,
+     "reasonCode": 1,
+     "type": "SPECIAL",
+     "expiryDate": "2026-12-09T00:00"
+    },
+    "wasPrice": null,
+    "comparisonPrices": [
+     {
+      "value": 1.39,
+      "unit": "g",
+      "quantity": 100,
+      "reasonCode": null,
+      "type": "REGULAR",
+      "expiryDate": null
+     }
+    ],
+    "memberOnlyPrice": null,
+    "memberOnlyComparisonPrices": [],
+    "ehfTotal": null,
+    "deposit": null,
+    "environmentalHandlingFee": null,
+    "taxInfo": ""
+   },
+   "pricingUnits": {
+    "type": "SOLD_BY_EACH",
+    "unit": "ea",
+    "interval": 1,
+    "minOrderQuantity": 1,
+    "maxOrderQuantity": 25,
+    "weighted": false
+   },
+   "shoppable": true,
+   "upcs": [
+    "01410029757"
+   ],
+   "sponsored": false,
+   "stockStatus": "OK",
+   "promotions": [],
+   "badges": {}
+  },
+  {
+   "code": "21394910_EA",
+   "name": "Bits & Bites Cheddar Snack and Cracker Mix",
+   "link": "/bits-bites-cheddar-snack-and-cracker-mix/p/21394910_EA",
+   "brand": "Christie",
+   "packageSize": "145 g",
+   "prices": {
+    "price": {
+     "value": 2.5,
+     "unit": "ea",
+     "quantity": 1,
+     "reasonCode": 1,
+     "type": "SPECIAL",
+     "expiryDate": "2026-12-09T00:00"
+    },
+    "wasPrice": {
+     "value": 2.75,
+     "unit": "ea",
+     "quantity": 1,
+     "reasonCode": null,
+     "type": "WAS",
+     "expiryDate": null
+    },
+    "comparisonPrices": [
+     {
+      "value": 1.72,
+      "unit": "g",
+      "quantity": 100,
+      "reasonCode": null,
+      "type": "REGULAR",
+      "expiryDate": null
+     }
+    ],
+    "memberOnlyPrice": null,
+    "memberOnlyComparisonPrices": [],
+    "ehfTotal": null,
+    "deposit": null,
+    "environmentalHandlingFee": null,
+    "taxInfo": "Plus tax"
+   },
+   "pricingUnits": {
+    "type": "SOLD_BY_EACH",
+    "unit": "ea",
+    "interval": 1,
+    "minOrderQuantity": 1,
+    "maxOrderQuantity": 24,
+    "weighted": false
+   },
+   "shoppable": true,
+   "upcs": [
+    "06672102742"
+   ],
+   "sponsored": false,
+   "stockStatus": "OK",
+   "promotions": [],
+   "badges": {
+    "dealBadge": {
+     "type": "SALE",
+     "text": "SAVE $0.25",
+     "mopDealText": null,
+     "points": null,
+     "name": "SALE",
+     "expiryDate": "2026-12-09T00:00:00Z",
+     "promoType": null
+    }
+   }
+  },
+  {
+   "code": "21685209_EA",
+   "name": "PREMIUM PLUS TO- GO SALTED, Crackers, Soda Cracker, Snack",
+   "link": "/premium-plus-to-go-salted-crackers-soda-cracker-sn/p/21685209_EA",
+   "brand": "Premium",
+   "packageSize": "402 g",
+   "prices": {
+    "price": {
+     "value": 4.5,
+     "unit": "ea",
+     "quantity": 1,
+     "reasonCode": 2,
+     "type": "SPECIAL",
+     "expiryDate": "2026-12-31T00:00"
+    },
+    "wasPrice": {
+     "value": 4.99,
+     "unit": "ea",
+     "quantity": 1,
+     "reasonCode": null,
+     "type": "WAS",
+     "expiryDate": null
+    },
+    "comparisonPrices": [
+     {
+      "value": 1.12,
+      "unit": "g",
+      "quantity": 100,
+      "reasonCode": null,
+      "type": "REGULAR",
+      "expiryDate": null
+     }
+    ],
+    "memberOnlyPrice": null,
+    "memberOnlyComparisonPrices": [],
+    "ehfTotal": null,
+    "deposit": null,
+    "environmentalHandlingFee": null,
+    "taxInfo": ""
+   },
+   "pricingUnits": {
+    "type": "SOLD_BY_EACH",
+    "unit": "ea",
+    "interval": 1,
+    "minOrderQuantity": 1,
+    "maxOrderQuantity": 25,
+    "weighted": false
+   },
+   "shoppable": true,
+   "upcs": [
+    "06672103001"
+   ],
+   "sponsored": false,
+   "stockStatus": "OK",
+   "promotions": [],
+   "badges": {
+    "dealBadge": {
+     "type": "SALE",
+     "text": "SAVE $0.49",
+     "mopDealText": null,
+     "points": null,
+     "name": "SALE",
+     "expiryDate": "2026-12-31T00:00:00Z",
+     "promoType": null
+    }
+   }
+  },
+  {
+   "code": "21302925_EA",
+   "name": "Loads Of Cheddar Cheese Crackers",
+   "link": "/loads-of-cheddar-cheese-crackers/p/21302925_EA",
+   "brand": "President's Choice",
+   "packageSize": "200 g",
+   "prices": {
+    "price": {
+     "value": 3.0,
+     "unit": "ea",
+     "quantity": 1,
+     "reasonCode": 4,
+     "type": "REGULAR",
+     "expiryDate": "9999-12-31T00:00"
+    },
+    "wasPrice": null,
+    "comparisonPrices": [
+     {
+      "value": 1.5,
+      "unit": "g",
+      "quantity": 100,
+      "reasonCode": null,
+      "type": "REGULAR",
+      "expiryDate": null
+     }
+    ],
+    "memberOnlyPrice": null,
+    "memberOnlyComparisonPrices": [],
+    "ehfTotal": null,
+    "deposit": null,
+    "environmentalHandlingFee": null,
+    "taxInfo": ""
+   },
+   "pricingUnits": {
+    "type": "SOLD_BY_EACH",
+    "unit": "ea",
+    "interval": 1,
+    "minOrderQuantity": 1,
+    "maxOrderQuantity": 24,
+    "weighted": false
+   },
+   "shoppable": true,
+   "upcs": [
+    "06038300374"
+   ],
+   "sponsored": false,
+   "stockStatus": "OK",
+   "promotions": [],
+   "badges": {
+    "preparedInCanadaBadge": {
+     "type": "PREPARED_IN_CANADA",
+     "text": "Prepared in Canada",
+     "mopDealText": null,
+     "points": null,
+     "name": "PREPARED_IN_CANADA",
+     "expiryDate": null,
+     "promoType": null
+    }
+   }
+  },
+  {
+   "code": "21350259_EA",
+   "name": "Baked Snack Crackers Extra Cheesy Flavour",
+   "link": "/baked-snack-crackers-extra-cheesy-flavour/p/21350259_EA",
+   "brand": "Cheez-It",
+   "packageSize": "200 g",
+   "prices": {
+    "price": {
+     "value": 3.79,
+     "unit": "ea",
+     "quantity": 1,
+     "reasonCode": 4,
+     "type": "REGULAR",
+     "expiryDate": "9999-12-31T00:00"
+    },
+    "wasPrice": null,
+    "comparisonPrices": [
+     {
+      "value": 1.9,
+      "unit": "g",
+      "quantity": 100,
+      "reasonCode": null,
+      "type": "REGULAR",
+      "expiryDate": null
+     }
+    ],
+    "memberOnlyPrice": null,
+    "memberOnlyComparisonPrices": [],
+    "ehfTotal": null,
+    "deposit": null,
+    "environmentalHandlingFee": null,
+    "taxInfo": ""
+   },
+   "pricingUnits": {
+    "type": "SOLD_BY_EACH",
+    "unit": "ea",
+    "interval": 1,
+    "minOrderQuantity": 1,
+    "maxOrderQuantity": 24,
+    "weighted": false
+   },
+   "shoppable": true,
+   "upcs": [
+    "06410013690"
+   ],
+   "sponsored": false,
+   "stockStatus": "OK",
+   "promotions": [],
+   "badges": {}
+  },
+  {
+   "code": "20574332_EA",
+   "name": "Original Cheese Snacks 6P",
+   "link": "/original-cheese-snacks-6p/p/20574332_EA",
+   "brand": "Babybel",
+   "packageSize": "120 g",
+   "prices": {
+    "price": {
+     "value": 5.29,
+     "unit": "ea",
+     "quantity": 1,
+     "reasonCode": 4,
+     "type": "REGULAR",
+     "expiryDate": "9999-12-31T00:00"
+    },
+    "wasPrice": null,
+    "comparisonPrices": [
+     {
+      "value": 4.41,
+      "unit": "g",
+      "quantity": 100,
+      "reasonCode": null,
+      "type": "REGULAR",
+      "expiryDate": null
+     }
+    ],
+    "memberOnlyPrice": null,
+    "memberOnlyComparisonPrices": [],
+    "ehfTotal": null,
+    "deposit": null,
+    "environmentalHandlingFee": null,
+    "taxInfo": ""
+   },
+   "pricingUnits": {
+    "type": "SOLD_BY_EACH",
+    "unit": "ea",
+    "interval": 1,
+    "minOrderQuantity": 1,
+    "maxOrderQuantity": 24,
+    "weighted": false
+   },
+   "shoppable": true,
+   "upcs": [
+    "307378102178"
+   ],
+   "sponsored": false,
+   "stockStatus": "OK",
+   "promotions": [],
+   "badges": {
+    "preparedInCanadaBadge": {
+     "type": "PREPARED_IN_CANADA",
+     "text": "Prepared in Canada",
+     "mopDealText": null,
+     "points": null,
+     "name": "PREPARED_IN_CANADA",
+     "expiryDate": null,
+     "promoType": null
+    }
+   }
+  },
+  {
+   "code": "20377204001_EA",
+   "name": "Garden Veggie Straws-Original",
+   "link": "/garden-veggie-straws-original/p/20377204001_EA",
+   "brand": "Sensible Portions",
+   "packageSize": "142 g",
+   "prices": {
+    "price": {
+     "value": 3.49,
+     "unit": "ea",
+     "quantity": 1,
+     "reasonCode": 4,
+     "type": "REGULAR",
+     "expiryDate": "9999-12-31T00:00"
+    },
+    "wasPrice": null,
+    "comparisonPrices": [
+     {
+      "value": 2.46,
+      "unit": "g",
+      "quantity": 100,
+      "reasonCode": null,
+      "type": "REGULAR",
+      "expiryDate": null
+     }
+    ],
+    "memberOnlyPrice": null,
+    "memberOnlyComparisonPrices": [],
+    "ehfTotal": null,
+    "deposit": null,
+    "environmentalHandlingFee": null,
+    "taxInfo": "Plus tax"
+   },
+   "pricingUnits": {
+    "type": "SOLD_BY_EACH",
+    "unit": "ea",
+    "interval": 1,
+    "minOrderQuantity": 1,
+    "maxOrderQuantity": 24,
+    "weighted": false
+   },
+   "shoppable": true,
+   "upcs": [
+    "82951530858"
+   ],
+   "sponsored": false,
+   "stockStatus": "OK",
+   "promotions": [],
+   "badges": {
+    "subscribeEarnBadge": {
+     "type": "SUBSCRIBE_EARN",
+     "text": null,
+     "mopDealText": null,
+     "points": null,
+     "name": "SUBSCRIBE_EARN",
+     "expiryDate": null,
+     "promoType": null
+    }
+   }
+  },
+  {
+   "code": "20315215_EA",
+   "name": "Pretzel Sticks",
+   "link": "/pretzel-sticks/p/20315215_EA",
+   "brand": "No Name",
+   "packageSize": "200 g",
+   "prices": {
+    "price": {
+     "value": 1.5,
+     "unit": "ea",
+     "quantity": 1,
+     "reasonCode": 4,
+     "type": "REGULAR",
+     "expiryDate": "9999-12-31T00:00"
+    },
+    "wasPrice": null,
+    "comparisonPrices": [
+     {
+      "value": 0.75,
+      "unit": "g",
+      "quantity": 100,
+      "reasonCode": null,
+      "type": "REGULAR",
+      "expiryDate": null
+     }
+    ],
+    "memberOnlyPrice": null,
+    "memberOnlyComparisonPrices": [],
+    "ehfTotal": null,
+    "deposit": null,
+    "environmentalHandlingFee": null,
+    "taxInfo": "Plus tax"
+   },
+   "pricingUnits": {
+    "type": "SOLD_BY_EACH",
+    "unit": "ea",
+    "interval": 1,
+    "minOrderQuantity": 1,
+    "maxOrderQuantity": 24,
+    "weighted": false
+   },
+   "shoppable": true,
+   "upcs": [
+    "06038301285"
+   ],
+   "sponsored": false,
+   "stockStatus": "OK",
+   "promotions": [],
+   "badges": {}
+  },
+  {
+   "code": "20116794_EA",
+   "name": "Garlic & Fine Herbs Spreadable Cheese",
+   "link": "/garlic-fine-herbs-spreadable-cheese/p/20116794_EA",
+   "brand": "Boursin",
+   "packageSize": "150 g",
+   "prices": {
+    "price": {
+     "value": 6.79,
+     "unit": "ea",
+     "quantity": 1,
+     "reasonCode": 4,
+     "type": "REGULAR",
+     "expiryDate": "9999-12-31T00:00"
+    },
+    "wasPrice": null,
+    "comparisonPrices": [
+     {
+      "value": 4.53,
+      "unit": "g",
+      "quantity": 100,
+      "reasonCode": null,
+      "type": "REGULAR",
+      "expiryDate": null
+     }
+    ],
+    "memberOnlyPrice": null,
+    "memberOnlyComparisonPrices": [],
+    "ehfTotal": null,
+    "deposit": null,
+    "environmentalHandlingFee": null,
+    "taxInfo": ""
+   },
+   "pricingUnits": {
+    "type": "SOLD_BY_EACH",
+    "unit": "ea",
+    "interval": 1,
+    "minOrderQuantity": 1,
+    "maxOrderQuantity": 24,
+    "weighted": false
+   },
+   "shoppable": true,
+   "upcs": [
+    "07981300011"
+   ],
+   "sponsored": false,
+   "stockStatus": "OK",
+   "promotions": [],
+   "badges": {
+    "preparedInCanadaBadge": {
+     "type": "PREPARED_IN_CANADA",
+     "text": "Prepared in Canada",
+     "mopDealText": null,
+     "points": null,
+     "name": "PREPARED_IN_CANADA",
+     "expiryDate": null,
+     "promoType": null
+    }
+   }
+  },
+  {
+   "code": "20188557_EA",
+   "name": "Pretzel Twists",
+   "link": "/pretzel-twists/p/20188557_EA",
+   "brand": "No Name",
+   "packageSize": "200 g",
+   "prices": {
+    "price": {
+     "value": 1.5,
+     "unit": "ea",
+     "quantity": 1,
+     "reasonCode": 4,
+     "type": "REGULAR",
+     "expiryDate": "9999-12-31T00:00"
+    },
+    "wasPrice": null,
+    "comparisonPrices": [
+     {
+      "value": 0.75,
+      "unit": "g",
+      "quantity": 100,
+      "reasonCode": null,
+      "type": "REGULAR",
+      "expiryDate": null
+     }
+    ],
+    "memberOnlyPrice": null,
+    "memberOnlyComparisonPrices": [],
+    "ehfTotal": null,
+    "deposit": null,
+    "environmentalHandlingFee": null,
+    "taxInfo": "Plus tax"
+   },
+   "pricingUnits": {
+    "type": "SOLD_BY_EACH",
+    "unit": "ea",
+    "interval": 1,
+    "minOrderQuantity": 1,
+    "maxOrderQuantity": 24,
+    "weighted": false
+   },
+   "shoppable": true,
+   "upcs": [
+    "06038301286"
+   ],
+   "sponsored": false,
+   "stockStatus": "OK",
+   "promotions": [],
+   "badges": {}
+  },
+  {
+   "code": "20973370_EA",
+   "name": "Veggie Crisps Sea Salt",
+   "link": "/veggie-crisps-sea-salt/p/20973370_EA",
+   "brand": "Dare",
+   "packageSize": "100 g",
+   "prices": {
+    "price": {
+     "value": 2.25,
+     "unit": "ea",
+     "quantity": 1,
+     "reasonCode": 2,
+     "type": "SPECIAL",
+     "expiryDate": "2026-12-09T00:00"
+    },
+    "wasPrice": {
+     "value": 2.5,
+     "unit": "ea",
+     "quantity": 1,
+     "reasonCode": null,
+     "type": "WAS",
+     "expiryDate": null
+    },
+    "comparisonPrices": [
+     {
+      "value": 2.25,
+      "unit": "g",
+      "quantity": 100,
+      "reasonCode": null,
+      "type": "REGULAR",
+      "expiryDate": null
+     }
+    ],
+    "memberOnlyPrice": {
+     "value": 2.0,
+     "unit": "ea",
+     "quantity": 1,
+     "reasonCode": null,
+     "type": null,
+     "expiryDate": "2026-12-09T23:59:59"
+    },
+    "memberOnlyComparisonPrices": [
+     {
+      "value": 2.0,
+      "unit": "g",
+      "quantity": 100,
+      "reasonCode": null,
+      "type": null,
+      "expiryDate": null
+     }
+    ],
+    "ehfTotal": null,
+    "deposit": null,
+    "environmentalHandlingFee": null,
+    "taxInfo": "Plus tax"
+   },
+   "pricingUnits": {
+    "type": "SOLD_BY_EACH",
+    "unit": "ea",
+    "interval": 1,
+    "minOrderQuantity": 1,
+    "maxOrderQuantity": 24,
+    "weighted": false
+   },
+   "shoppable": true,
+   "upcs": [
+    "05565364580"
+   ],
+   "sponsored": false,
+   "stockStatus": "OK",
+   "promotions": [
+    {
+     "type": "LOYALTY",
+     "quantity": null,
+     "savings": null,
+     "value": null,
+     "promoCode": "2649200232441000001",
+     "expiryDate": "2026-12-09T23:59:59Z",
+     "title": "PC Optimum Offer",
+     "promoType": "00037",
+     "pricingMethod": null,
+     "text": "PC Optimum Points",
+     "reward": null,
+     "callToAction": null
+    }
+   ],
+   "badges": {
+    "dealBadge": {
+     "type": "SALE",
+     "text": "SAVE $0.25",
+     "mopDealText": null,
+     "points": null,
+     "name": "SALE",
+     "expiryDate": "2026-12-09T00:00:00Z",
+     "promoType": null
+    },
+    "preparedInCanadaBadge": {
+     "type": "PREPARED_IN_CANADA",
+     "text": "Prepared in Canada",
+     "mopDealText": null,
+     "points": null,
+     "name": "PREPARED_IN_CANADA",
+     "expiryDate": null,
+     "promoType": null
+    }
+   }
+  },
+  {
+   "code": "20898753002_EA",
+   "name": "3 Seed Sweet Potato Crackers",
+   "link": "/3-seed-sweet-potato-crackers/p/20898753002_EA",
+   "brand": "RW Garcia",
+   "packageSize": "180 g",
+   "prices": {
+    "price": {
+     "value": 8.0,
+     "unit": "ea",
+     "quantity": 1,
+     "reasonCode": 4,
+     "type": "REGULAR",
+     "expiryDate": "9999-12-31T00:00"
+    },
+    "wasPrice": null,
+    "comparisonPrices": [
+     {
+      "value": 4.44,
+      "unit": "g",
+      "quantity": 100,
+      "reasonCode": null,
+      "type": "REGULAR",
+      "expiryDate": null
+     }
+    ],
+    "memberOnlyPrice": null,
+    "memberOnlyComparisonPrices": [],
+    "ehfTotal": null,
+    "deposit": null,
+    "environmentalHandlingFee": null,
+    "taxInfo": ""
+   },
+   "pricingUnits": {
+    "type": "SOLD_BY_EACH",
+    "unit": "ea",
+    "interval": 1,
+    "minOrderQuantity": 1,
+    "maxOrderQuantity": 24,
+    "weighted": false
+   },
+   "shoppable": true,
+   "upcs": [
+    "03659315008"
+   ],
+   "sponsored": false,
+   "stockStatus": "OK",
+   "promotions": [],
+   "badges": {}
+  },
+  {
+   "code": "20795290_EA",
+   "name": "Salted Tops Soda Crackers",
+   "link": "/salted-tops-soda-crackers/p/20795290_EA",
+   "brand": "No Name",
+   "packageSize": "907 g",
+   "prices": {
+    "price": {
+     "value": 6.0,
+     "unit": "ea",
+     "quantity": 1,
+     "reasonCode": 4,
+     "type": "REGULAR",
+     "expiryDate": "9999-12-31T00:00"
+    },
+    "wasPrice": null,
+    "comparisonPrices": [
+     {
+      "value": 0.66,
+      "unit": "g",
+      "quantity": 100,
+      "reasonCode": null,
+      "type": "REGULAR",
+      "expiryDate": null
+     }
+    ],
+    "memberOnlyPrice": null,
+    "memberOnlyComparisonPrices": [],
+    "ehfTotal": null,
+    "deposit": null,
+    "environmentalHandlingFee": null,
+    "taxInfo": ""
+   },
+   "pricingUnits": {
+    "type": "SOLD_BY_EACH",
+    "unit": "ea",
+    "interval": 1,
+    "minOrderQuantity": 1,
+    "maxOrderQuantity": 24,
+    "weighted": false
+   },
+   "shoppable": true,
+   "upcs": [
+    "06038301581"
+   ],
+   "sponsored": false,
+   "stockStatus": "OK",
+   "promotions": [],
+   "badges": {}
+  },
+  {
+   "code": "21589303_EA",
+   "name": "Vinta Snacks Everything",
+   "link": "/vinta-snacks-everything/p/21589303_EA",
+   "brand": "Dare",
+   "packageSize": "200 g",
+   "prices": {
+    "price": {
+     "value": 2.25,
+     "unit": "ea",
+     "quantity": 1,
+     "reasonCode": 2,
+     "type": "SPECIAL",
+     "expiryDate": "2026-12-09T00:00"
+    },
+    "wasPrice": {
+     "value": 2.5,
+     "unit": "ea",
+     "quantity": 1,
+     "reasonCode": null,
+     "type": "WAS",
+     "expiryDate": null
+    },
+    "comparisonPrices": [
+     {
+      "value": 1.13,
+      "unit": "g",
+      "quantity": 100,
+      "reasonCode": null,
+      "type": "REGULAR",
+      "expiryDate": null
+     }
+    ],
+    "memberOnlyPrice": {
+     "value": 2.0,
+     "unit": "ea",
+     "quantity": 1,
+     "reasonCode": null,
+     "type": null,
+     "expiryDate": "2026-12-09T23:59:59"
+    },
+    "memberOnlyComparisonPrices": [
+     {
+      "value": 1.0,
+      "unit": "g",
+      "quantity": 100,
+      "reasonCode": null,
+      "type": null,
+      "expiryDate": null
+     }
+    ],
+    "ehfTotal": null,
+    "deposit": null,
+    "environmentalHandlingFee": null,
+    "taxInfo": ""
+   },
+   "pricingUnits": {
+    "type": "SOLD_BY_EACH",
+    "unit": "ea",
+    "interval": 1,
+    "minOrderQuantity": 1,
+    "maxOrderQuantity": 24,
+    "weighted": false
+   },
+   "shoppable": true,
+   "upcs": [
+    "05565364080"
+   ],
+   "sponsored": false,
+   "stockStatus": "OK",
+   "promotions": [
+    {
+     "type": "LOYALTY",
+     "quantity": null,
+     "savings": null,
+     "value": null,
+     "promoCode": "2649200232441000001",
+     "expiryDate": "2026-12-09T23:59:59Z",
+     "title": "PC Optimum Offer",
+     "promoType": "00037",
+     "pricingMethod": null,
+     "text": "PC Optimum Points",
+     "reward": null,
+     "callToAction": null
+    }
+   ],
+   "badges": {
+    "dealBadge": {
+     "type": "SALE",
+     "text": "SAVE $0.25",
+     "mopDealText": null,
+     "points": null,
+     "name": "SALE",
+     "expiryDate": "2026-12-09T00:00:00Z",
+     "promoType": null
+    },
+    "preparedInCanadaBadge": {
+     "type": "PREPARED_IN_CANADA",
+     "text": "Prepared in Canada",
+     "mopDealText": null,
+     "points": null,
+     "name": "PREPARED_IN_CANADA",
+     "expiryDate": null,
+     "promoType": null
+    }
+   }
+  },
+  {
+   "code": "21618540_EA",
+   "name": "Premium Plus, Whole Wheat Crackers, Canada's favourite soda cracker brand",
+   "link": "/premium-plus-whole-wheat-crackers-canada-s-favouri/p/21618540_EA",
+   "brand": "Christie",
+   "packageSize": "481 g",
+   "prices": {
+    "price": {
+     "value": 4.5,
+     "unit": "ea",
+     "quantity": 1,
+     "reasonCode": 2,
+     "type": "SPECIAL",
+     "expiryDate": "2026-12-31T00:00"
+    },
+    "wasPrice": null,
+    "comparisonPrices": [
+     {
+      "value": 0.94,
+      "unit": "g",
+      "quantity": 100,
+      "reasonCode": null,
+      "type": "REGULAR",
+      "expiryDate": null
+     }
+    ],
+    "memberOnlyPrice": null,
+    "memberOnlyComparisonPrices": [],
+    "ehfTotal": null,
+    "deposit": null,
+    "environmentalHandlingFee": null,
+    "taxInfo": ""
+   },
+   "pricingUnits": {
+    "type": "SOLD_BY_EACH",
+    "unit": "ea",
+    "interval": 1,
+    "minOrderQuantity": 1,
+    "maxOrderQuantity": 24,
+    "weighted": false
+   },
+   "shoppable": true,
+   "upcs": [
+    "06672102932"
+   ],
+   "sponsored": false,
+   "stockStatus": "OK",
+   "promotions": [],
+   "badges": {}
+  },
+  {
+   "code": "21646831_EA",
+   "name": "Breton Simple Goodness Dill & Herb Crackers",
+   "link": "/breton-simple-goodness-dill-herb-crackers/p/21646831_EA",
+   "brand": "Dare",
+   "packageSize": "180 g",
+   "prices": {
+    "price": {
+     "value": 2.25,
+     "unit": "ea",
+     "quantity": 1,
+     "reasonCode": 2,
+     "type": "SPECIAL",
+     "expiryDate": "2026-12-09T00:00"
+    },
+    "wasPrice": {
+     "value": 2.5,
+     "unit": "ea",
+     "quantity": 1,
+     "reasonCode": null,
+     "type": "WAS",
+     "expiryDate": null
+    },
+    "comparisonPrices": [
+     {
+      "value": 1.25,
+      "unit": "g",
+      "quantity": 100,
+      "reasonCode": null,
+      "type": "REGULAR",
+      "expiryDate": null
+     }
+    ],
+    "memberOnlyPrice": {
+     "value": 2.0,
+     "unit": "ea",
+     "quantity": 1,
+     "reasonCode": null,
+     "type": null,
+     "expiryDate": "2026-12-09T23:59:59"
+    },
+    "memberOnlyComparisonPrices": [
+     {
+      "value": 1.11,
+      "unit": "g",
+      "quantity": 100,
+      "reasonCode": null,
+      "type": null,
+      "expiryDate": null
+     }
+    ],
+    "ehfTotal": null,
+    "deposit": null,
+    "environmentalHandlingFee": null,
+    "taxInfo": ""
+   },
+   "pricingUnits": {
+    "type": "SOLD_BY_EACH",
+    "unit": "ea",
+    "interval": 1,
+    "minOrderQuantity": 1,
+    "maxOrderQuantity": 24,
+    "weighted": false
+   },
+   "shoppable": true,
+   "upcs": [
+    "05565363955"
+   ],
+   "sponsored": false,
+   "stockStatus": "OK",
+   "promotions": [
+    {
+     "type": "LOYALTY",
+     "quantity": null,
+     "savings": null,
+     "value": null,
+     "promoCode": "2649200232441000001",
+     "expiryDate": "2026-12-09T23:59:59Z",
+     "title": "PC Optimum Offer",
+     "promoType": "00037",
+     "pricingMethod": null,
+     "text": "PC Optimum Points",
+     "reward": null,
+     "callToAction": null
+    }
+   ],
+   "badges": {
+    "dealBadge": {
+     "type": "SALE",
+     "text": "SAVE $0.25",
+     "mopDealText": null,
+     "points": null,
+     "name": "SALE",
+     "expiryDate": "2026-12-09T00:00:00Z",
+     "promoType": null
+    },
+    "preparedInCanadaBadge": {
+     "type": "PREPARED_IN_CANADA",
+     "text": "Prepared in Canada",
+     "mopDealText": null,
+     "points": null,
+     "name": "PREPARED_IN_CANADA",
+     "expiryDate": null,
+     "promoType": null
+    }
+   }
+  },
+  {
+   "code": "21189848_EA",
+   "name": "TRISCUIT Original Family Size Original Crackers",
+   "link": "/triscuit-original-family-size-original-crackers/p/21189848_EA",
+   "brand": "Christie",
+   "packageSize": "354 g",
+   "prices": {
+    "price": {
+     "value": 5.49,
+     "unit": "ea",
+     "quantity": 1,
+     "reasonCode": 4,
+     "type": "REGULAR",
+     "expiryDate": "9999-12-31T00:00"
+    },
+    "wasPrice": null,
+    "comparisonPrices": [
+     {
+      "value": 1.55,
+      "unit": "g",
+      "quantity": 100,
+      "reasonCode": null,
+      "type": "REGULAR",
+      "expiryDate": null
+     }
+    ],
+    "memberOnlyPrice": null,
+    "memberOnlyComparisonPrices": [],
+    "ehfTotal": null,
+    "deposit": null,
+    "environmentalHandlingFee": null,
+    "taxInfo": ""
+   },
+   "pricingUnits": {
+    "type": "SOLD_BY_EACH",
+    "unit": "ea",
+    "interval": 1,
+    "minOrderQuantity": 1,
+    "maxOrderQuantity": 24,
+    "weighted": false
+   },
+   "shoppable": true,
+   "upcs": [
+    "06672100943"
+   ],
+   "sponsored": false,
+   "stockStatus": "OK",
+   "promotions": [],
+   "badges": {}
+  },
+  {
+   "code": "21547032_EA",
+   "name": "Ritz Bacon Dippers, Smoky Bacon Flavoured Crackers",
+   "link": "/ritz-bacon-dippers-smoky-bacon-flavoured-crackers/p/21547032_EA",
+   "brand": "Christie",
+   "packageSize": "180 g",
+   "prices": {
+    "price": {
+     "value": 2.5,
+     "unit": "ea",
+     "quantity": 1,
+     "reasonCode": 1,
+     "type": "SPECIAL",
+     "expiryDate": "2026-12-09T00:00"
+    },
+    "wasPrice": null,
+    "comparisonPrices": [
+     {
+      "value": 1.39,
+      "unit": "g",
+      "quantity": 100,
+      "reasonCode": null,
+      "type": "REGULAR",
+      "expiryDate": null
+     }
+    ],
+    "memberOnlyPrice": null,
+    "memberOnlyComparisonPrices": [],
+    "ehfTotal": null,
+    "deposit": null,
+    "environmentalHandlingFee": null,
+    "taxInfo": ""
+   },
+   "pricingUnits": {
+    "type": "SOLD_BY_EACH",
+    "unit": "ea",
+    "interval": 1,
+    "minOrderQuantity": 1,
+    "maxOrderQuantity": 24,
+    "weighted": false
+   },
+   "shoppable": true,
+   "upcs": [
+    "06672102838"
+   ],
+   "sponsored": false,
+   "stockStatus": "OK",
+   "promotions": [],
+   "badges": {
+    "preparedInCanadaBadge": {
+     "type": "PREPARED_IN_CANADA",
+     "text": "Prepared in Canada",
+     "mopDealText": null,
+     "points": null,
+     "name": "PREPARED_IN_CANADA",
+     "expiryDate": null,
+     "promoType": null
+    }
+   }
+  },
+  {
+   "code": "20538543002_EA",
+   "name": "Parmesan Cheese and Garlic Swiss Sticks",
+   "link": "/parmesan-cheese-and-garlic-swiss-sticks/p/20538543002_EA",
+   "brand": "President's Choice",
+   "packageSize": "100 g",
+   "prices": {
+    "price": {
+     "value": 3.0,
+     "unit": "ea",
+     "quantity": 1,
+     "reasonCode": 1,
+     "type": "SPECIAL",
+     "expiryDate": "2026-12-09T00:00"
+    },
+    "wasPrice": {
+     "value": 3.49,
+     "unit": "ea",
+     "quantity": 1,
+     "reasonCode": null,
+     "type": "WAS",
+     "expiryDate": null
+    },
+    "comparisonPrices": [
+     {
+      "value": 3.0,
+      "unit": "g",
+      "quantity": 100,
+      "reasonCode": null,
+      "type": "REGULAR",
+      "expiryDate": null
+     }
+    ],
+    "memberOnlyPrice": null,
+    "memberOnlyComparisonPrices": [],
+    "ehfTotal": null,
+    "deposit": null,
+    "environmentalHandlingFee": null,
+    "taxInfo": ""
+   },
+   "pricingUnits": {
+    "type": "SOLD_BY_EACH",
+    "unit": "ea",
+    "interval": 1,
+    "minOrderQuantity": 1,
+    "maxOrderQuantity": 24,
+    "weighted": false
+   },
+   "shoppable": true,
+   "upcs": [
+    "06038389413"
+   ],
+   "sponsored": false,
+   "stockStatus": "OK",
+   "promotions": [],
+   "badges": {
+    "dealBadge": {
+     "type": "SALE",
+     "text": "SAVE $0.49",
+     "mopDealText": null,
+     "points": null,
+     "name": "SALE",
+     "expiryDate": "2026-12-09T00:00:00Z",
+     "promoType": null
+    }
+   }
+  },
+  {
+   "code": "20032311003_EA",
+   "name": "Goldfish Cheese Trio Crackers",
+   "link": "/goldfish-cheese-trio-crackers/p/20032311003_EA",
+   "brand": "Pepperidge Farm",
+   "packageSize": "200 g",
+   "prices": {
+    "price": {
+     "value": 2.5,
+     "unit": "ea",
+     "quantity": 1,
+     "reasonCode": 1,
+     "type": "SPECIAL",
+     "expiryDate": "2026-12-09T00:00"
+    },
+    "wasPrice": null,
+    "comparisonPrices": [
+     {
+      "value": 1.25,
+      "unit": "g",
+      "quantity": 100,
+      "reasonCode": null,
+      "type": "REGULAR",
+      "expiryDate": null
+     }
+    ],
+    "memberOnlyPrice": null,
+    "memberOnlyComparisonPrices": [],
+    "ehfTotal": null,
+    "deposit": null,
+    "environmentalHandlingFee": null,
+    "taxInfo": ""
+   },
+   "pricingUnits": {
+    "type": "SOLD_BY_EACH",
+    "unit": "ea",
+    "interval": 1,
+    "minOrderQuantity": 1,
+    "maxOrderQuantity": 24,
+    "weighted": false
+   },
+   "shoppable": true,
+   "upcs": [
+    "01410017094"
+   ],
+   "sponsored": false,
+   "stockStatus": "OK",
+   "promotions": [],
+   "badges": {}
+  },
+  {
+   "code": "21547044_EA",
+   "name": "Snowflake Crackers",
+   "link": "/snowflake-crackers/p/21547044_EA",
+   "brand": "Christie",
+   "packageSize": "180 g",
+   "prices": {
+    "price": {
+     "value": 2.5,
+     "unit": "ea",
+     "quantity": 1,
+     "reasonCode": 1,
+     "type": "SPECIAL",
+     "expiryDate": "2026-12-09T00:00"
+    },
+    "wasPrice": null,
+    "comparisonPrices": [
+     {
+      "value": 1.39,
+      "unit": "g",
+      "quantity": 100,
+      "reasonCode": null,
+      "type": "REGULAR",
+      "expiryDate": null
+     }
+    ],
+    "memberOnlyPrice": null,
+    "memberOnlyComparisonPrices": [],
+    "ehfTotal": null,
+    "deposit": null,
+    "environmentalHandlingFee": null,
+    "taxInfo": ""
+   },
+   "pricingUnits": {
+    "type": "SOLD_BY_EACH",
+    "unit": "ea",
+    "interval": 1,
+    "minOrderQuantity": 1,
+    "maxOrderQuantity": 25,
+    "weighted": false
+   },
+   "shoppable": true,
+   "upcs": [
+    "06672102837"
+   ],
+   "sponsored": false,
+   "stockStatus": "OK",
+   "promotions": [],
+   "badges": {
+    "preparedInCanadaBadge": {
+     "type": "PREPARED_IN_CANADA",
+     "text": "Prepared in Canada",
+     "mopDealText": null,
+     "points": null,
+     "name": "PREPARED_IN_CANADA",
+     "expiryDate": null,
+     "promoType": null
+    }
+   }
+  },
+  {
+   "code": "21050572_EA",
+   "name": "Scoops! tortilla chips 215g",
+   "link": "/scoops-tortilla-chips-215g/p/21050572_EA",
+   "brand": "Tostitos",
+   "packageSize": "215 g",
+   "prices": {
+    "price": {
+     "value": 4.49,
+     "unit": "ea",
+     "quantity": 1,
+     "reasonCode": 4,
+     "type": "REGULAR",
+     "expiryDate": "9999-12-31T00:00"
+    },
+    "wasPrice": null,
+    "comparisonPrices": [
+     {
+      "value": 2.09,
+      "unit": "g",
+      "quantity": 100,
+      "reasonCode": null,
+      "type": "REGULAR",
+      "expiryDate": null
+     }
+    ],
+    "memberOnlyPrice": null,
+    "memberOnlyComparisonPrices": [],
+    "ehfTotal": null,
+    "deposit": null,
+    "environmentalHandlingFee": null,
+    "taxInfo": "Plus tax"
+   },
+   "pricingUnits": {
+    "type": "SOLD_BY_EACH",
+    "unit": "ea",
+    "interval": 1,
+    "minOrderQuantity": 1,
+    "maxOrderQuantity": 24,
+    "weighted": false
+   },
+   "shoppable": true,
+   "upcs": [
+    "06041090117"
+   ],
+   "sponsored": false,
+   "stockStatus": "OK",
+   "promotions": [],
+   "badges": {}
+  },
+  {
+   "code": "20150692_EA",
+   "name": "Original Snack Crackers",
+   "link": "/original-snack-crackers/p/20150692_EA",
+   "brand": "No Name",
+   "packageSize": "900 g",
+   "prices": {
+    "price": {
+     "value": 9.0,
+     "unit": "ea",
+     "quantity": 1,
+     "reasonCode": 4,
+     "type": "REGULAR",
+     "expiryDate": "9999-12-31T00:00"
+    },
+    "wasPrice": null,
+    "comparisonPrices": [
+     {
+      "value": 1.0,
+      "unit": "g",
+      "quantity": 100,
+      "reasonCode": null,
+      "type": "REGULAR",
+      "expiryDate": null
+     }
+    ],
+    "memberOnlyPrice": null,
+    "memberOnlyComparisonPrices": [],
+    "ehfTotal": null,
+    "deposit": null,
+    "environmentalHandlingFee": null,
+    "taxInfo": ""
+   },
+   "pricingUnits": {
+    "type": "SOLD_BY_EACH",
+    "unit": "ea",
+    "interval": 1,
+    "minOrderQuantity": 1,
+    "maxOrderQuantity": 24,
+    "weighted": false
+   },
+   "shoppable": true,
+   "upcs": [
+    "06038310132"
+   ],
+   "sponsored": false,
+   "stockStatus": "OK",
+   "promotions": [],
+   "badges": {}
+  },
+  {
+   "code": "20763958001_EA",
+   "name": "Whole Grain Snackbread",
+   "link": "/whole-grain-snackbread/p/20763958001_EA",
+   "brand": "Ryvita",
+   "packageSize": "125 g",
+   "prices": {
+    "price": {
+     "value": 3.99,
+     "unit": "ea",
+     "quantity": 1,
+     "reasonCode": 4,
+     "type": "REGULAR",
+     "expiryDate": "9999-12-31T00:00"
+    },
+    "wasPrice": null,
+    "comparisonPrices": [
+     {
+      "value": 3.19,
+      "unit": "g",
+      "quantity": 100,
+      "reasonCode": null,
+      "type": "REGULAR",
+      "expiryDate": null
+     }
+    ],
+    "memberOnlyPrice": null,
+    "memberOnlyComparisonPrices": [],
+    "ehfTotal": null,
+    "deposit": null,
+    "environmentalHandlingFee": null,
+    "taxInfo": ""
+   },
+   "pricingUnits": {
+    "type": "SOLD_BY_EACH",
+    "unit": "ea",
+    "interval": 1,
+    "minOrderQuantity": 1,
+    "maxOrderQuantity": 24,
+    "weighted": false
+   },
+   "shoppable": true,
+   "upcs": [
+    "07893500546"
+   ],
+   "sponsored": false,
+   "stockStatus": "OK",
+   "promotions": [],
+   "badges": {}
+  },
+  {
+   "code": "20538543003_EA",
+   "name": "Gruyère Cheese Swiss Sticks",
+   "link": "/gruy-re-cheese-swiss-sticks/p/20538543003_EA",
+   "brand": "President's Choice",
+   "packageSize": "100 g",
+   "prices": {
+    "price": {
+     "value": 3.0,
+     "unit": "ea",
+     "quantity": 1,
+     "reasonCode": 1,
+     "type": "SPECIAL",
+     "expiryDate": "2026-12-09T00:00"
+    },
+    "wasPrice": {
+     "value": 3.49,
+     "unit": "ea",
+     "quantity": 1,
+     "reasonCode": null,
+     "type": "WAS",
+     "expiryDate": null
+    },
+    "comparisonPrices": [
+     {
+      "value": 3.0,
+      "unit": "g",
+      "quantity": 100,
+      "reasonCode": null,
+      "type": "REGULAR",
+      "expiryDate": null
+     }
+    ],
+    "memberOnlyPrice": null,
+    "memberOnlyComparisonPrices": [],
+    "ehfTotal": null,
+    "deposit": null,
+    "environmentalHandlingFee": null,
+    "taxInfo": ""
+   },
+   "pricingUnits": {
+    "type": "SOLD_BY_EACH",
+    "unit": "ea",
+    "interval": 1,
+    "minOrderQuantity": 1,
+    "maxOrderQuantity": 24,
+    "weighted": false
+   },
+   "shoppable": true,
+   "upcs": [
+    "06038300904"
+   ],
+   "sponsored": false,
+   "stockStatus": "OK",
+   "promotions": [],
+   "badges": {
+    "dealBadge": {
+     "type": "SALE",
+     "text": "SAVE $0.49",
+     "mopDealText": null,
+     "points": null,
+     "name": "SALE",
+     "expiryDate": "2026-12-09T00:00:00Z",
+     "promoType": null
+    }
+   }
+  },
+  {
+   "code": "21370458_EA",
+   "name": "Classic Style Sticks Pretzels",
+   "link": "/classic-style-sticks-pretzels/p/21370458_EA",
+   "brand": "Rold Gold",
+   "packageSize": "370 g",
+   "prices": {
+    "price": {
+     "value": 4.99,
+     "unit": "ea",
+     "quantity": 1,
+     "reasonCode": 4,
+     "type": "REGULAR",
+     "expiryDate": "9999-12-31T00:00"
+    },
+    "wasPrice": null,
+    "comparisonPrices": [
+     {
+      "value": 1.35,
+      "unit": "g",
+      "quantity": 100,
+      "reasonCode": null,
+      "type": "REGULAR",
+      "expiryDate": null
+     }
+    ],
+    "memberOnlyPrice": null,
+    "memberOnlyComparisonPrices": [],
+    "ehfTotal": null,
+    "deposit": null,
+    "environmentalHandlingFee": null,
+    "taxInfo": "Plus tax"
+   },
+   "pricingUnits": {
+    "type": "SOLD_BY_EACH",
+    "unit": "ea",
+    "interval": 1,
+    "minOrderQuantity": 1,
+    "maxOrderQuantity": 24,
+    "weighted": false
+   },
+   "shoppable": true,
+   "upcs": [
+    "06041005468"
+   ],
+   "sponsored": false,
+   "stockStatus": "OUT",
+   "promotions": [],
+   "badges": {}
+  }
+ ],
+ "pagination": {
+  "pageNumber": 1,
+  "pageSize": 48,
+  "totalResults": 315
+ }
+}

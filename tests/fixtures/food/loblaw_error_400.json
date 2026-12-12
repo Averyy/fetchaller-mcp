@@ -1,0 +1,7 @@
+{
+  "errors": [
+    {
+      "message": "{\"reason\":\"INVALID_INPUT_PARAMS\",\"message\":\"Validation failed for argument [0] in public com.loblaw.search.platform.model.CatalogSearchResponse com.loblaw.search.platform.pcx.controller.v1.CatalogPcxSearchControllerV1.search(com.loblaw.search.platform.pcx.model.request.PcxSearchRequest,java.lang.Integer): [Field error in object 'pcxSearchRequest' on field 'pagination': rejected value [Pagination(from=46080, size=48)]; codes [ValidPagination.pcxSearchRequest.pagination,ValidPagination.pagination,ValidPagination.com.loblaw.search.model.Pagination,ValidPagination]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [pcxSearchRequest.pagination,pagination]; arguments []; default message [pagination],25000]; default message [Pagination 'size' and 'from' values must be zero or positive, and the max permissible value of 'size + from' is 25000]] \",\"httpCode\":400}"
+    }
+  ]
+}

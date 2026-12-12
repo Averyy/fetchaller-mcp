@@ -332,6 +332,8 @@ def render_com_product(product: dict, url: str) -> str:
     if images:
         out += ["", "## Images"]
         out.extend(f"- {i}" for i in images[:8])
+        if len(images) > 8:
+            out.append(f"- +{len(images) - 8} more")
 
     slug = urlparse(canonical).path.rstrip("/").split("/")
     review_slug = slug[2] if len(slug) > 3 and slug[1] == "p" else "product"
@@ -860,6 +862,8 @@ def render_ca_product(
     if images:
         out += ["", "## Images"]
         out.extend(f"- {i}" for i in images[:8])
+        if len(images) > 8:
+            out.append(f"- +{len(images) - 8} more")
 
     urls = _m(product.get("urls"))
     out.append("")
