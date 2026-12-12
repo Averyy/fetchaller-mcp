@@ -618,4 +618,4 @@ async def handle(url: str, *, timeout: float, browser_solver=None) -> dict | Non
 
 
 
-SITE = register(SiteHandler("metro", frozenset(_BY_HOST), matches, handle))
+SITE = register(SiteHandler("metro", frozenset(_BY_HOST), matches, handle, cold_solve=True))

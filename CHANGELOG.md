@@ -1,6 +1,14 @@
 # Changelog
 
-## 3.9.0 (unreleased)
+## 3.9.1 (2026-12-11)
+
+- `fetch` waits 45 s by default, not 10, for a page that can need a browser
+  solve on a cold read: eBay, homedepot.com, costco.com and the grocery sites
+  that do (each sets `cold_solve`). eBay's search now always draws its splash,
+  whose cold solve took 12 s, so every read without a timeout failed. A
+  timeout the caller passes still wins; a warm read returns in about a second.
+
+## 3.9.0 (2026-12-11)
 
 Pins wafer 0.8.0 (wreq 0.13.1, Patchright 1.64.4): it flags Fastly, Discourse
 and eBay challenges, BJ's `cpr_chlge` 429 and PerimeterX's `/blocked` redirect;

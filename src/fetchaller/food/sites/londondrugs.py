@@ -778,4 +778,4 @@ async def handle(url: str, *, timeout: float, browser_solver=None) -> dict | Non
 
 
 
-register(SiteHandler("londondrugs", frozenset(HOSTS), matches, handle))
+register(SiteHandler("londondrugs", frozenset(HOSTS), matches, handle, cold_solve=True))

@@ -880,4 +880,4 @@ async def handle(url: str, *, timeout: float, browser_solver=None) -> dict | Non
         return {"error": str(exc)}
 
 
-SITE = register(SiteHandler("kroger", frozenset(_HOSTS), matches, handle))
+SITE = register(SiteHandler("kroger", frozenset(_HOSTS), matches, handle, cold_solve=True))

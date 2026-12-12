@@ -538,4 +538,4 @@ async def handle(url: str, *, timeout: float, browser_solver=None) -> dict | Non
         return {"error": str(exc)}
 
 
-SITE = register(SiteHandler("walmart_ca", frozenset(HOSTS), matches, handle))
+SITE = register(SiteHandler("walmart_ca", frozenset(HOSTS), matches, handle, cold_solve=True))

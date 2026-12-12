@@ -145,7 +145,7 @@ search "python asyncio tutorial" page=2
 |-----------|------|---------|-------------|
 | url | string | required | URL to fetch (http/https) |
 | maxTokens | number | 25000 | Max tokens to return |
-| timeout | number | 10 | Request timeout in seconds. Pass 60 for a cold read of a grocery or retail site behind bot protection: a browser solve or a chain of paced calls there can take up to about 25 s. The grocery sites that need it are in the timeout rule of [`docs/food-sources.md`](docs/food-sources.md) |
+| timeout | number | 10 (45) | Request timeout in seconds. 45 by default for a page that can need a browser solve or a chain of paced calls on a cold read (eBay, homedepot.com, costco.com and the grocery sites listed in the timeout rule of [`docs/food-sources.md`](docs/food-sources.md)): such a read can take up to about 25 s. A timeout you pass always wins. |
 | raw | boolean | false | Return raw HTML instead of markdown |
 | method | string | `GET` | `GET` or `POST` |
 | headers | object | — | Extra request headers (max 32) |

@@ -548,4 +548,4 @@ async def handle(url: str, *, timeout: float, browser_solver=None) -> dict | Non
         return {"error": str(exc)}
 
 
-register(SiteHandler("ahold", frozenset(_HOSTS), matches, handle))
+register(SiteHandler("ahold", frozenset(_HOSTS), matches, handle, cold_solve=True))

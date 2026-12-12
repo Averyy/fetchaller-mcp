@@ -1267,4 +1267,5 @@ def reset_for_tests(limiter: ratelimit.DomainRateLimiter | None = None) -> None:
 
 
 
-register(SiteHandler("instacart_stores", frozenset((*STORES, *MARKETPLACE_HOSTS)), matches, handle))
+register(SiteHandler("instacart_stores", frozenset((*STORES, *MARKETPLACE_HOSTS)), matches, handle,
+                     cold_solve=True))

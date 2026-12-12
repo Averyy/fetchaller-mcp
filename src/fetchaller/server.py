@@ -48,6 +48,7 @@ from .tools.fetch import (
     validate_request_headers,
     validate_request_method,
 )
+from .tools.fetch import default_timeout as fetch_default_timeout
 from .tools.get_alibaba_product import get_alibaba_product
 from .tools.get_aliexpress_product import get_aliexpress_product
 from .tools.search import search_web
@@ -1412,8 +1413,9 @@ def create_server(
                             "minimum": 1,
                             "maximum": 300,
                             "description": (
-                                "Request timeout in seconds (default: 10). A cold read of a site through the "
-                                "browser solver can take up to about 25 s; pass 60 for one."
+                                "Request timeout in seconds (default: 10, or 45 for a page that can need a "
+                                "browser solve on a cold read: eBay, homedepot.com, costco.com and the grocery "
+                                "sites that do; such a read can take up to about 25 s)."
                             ),
                         },
                         "raw": {
@@ -2989,7 +2991,8 @@ def create_server(
                 result = await fetch_url(
                     url=arguments["url"],
                     max_tokens=max(1, min(250000, arguments.get("maxTokens", config.default_max_tokens))),
-                    timeout=max(1, min(300, arguments.get("timeout", config.default_timeout_seconds))),
+                    timeout=max(1, min(300, arguments["timeout"] if "timeout" in arguments
+                                       else fetch_default_timeout(arguments["url"], config.default_timeout_seconds))),
                     raw=arguments.get("raw", False),
                     cache=cache,
                     config=config,

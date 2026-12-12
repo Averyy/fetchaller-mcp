@@ -362,6 +362,25 @@ async def test_success_returns_is_error_false(server):
         assert "Hello World" in result.content[0].text
 
 
+@pytest.mark.parametrize(
+    ("arguments", "timeout"),
+    [
+        ({"url": "https://www.ebay.com/sch/i.html?_nkw=raspberry+pi+5"}, 45),
+        ({"url": "https://www.ebay.com/sch/i.html?_nkw=raspberry+pi+5", "timeout": 10}, 10),
+        ({"url": "https://example.com"}, 10),
+    ],
+)
+@pytest.mark.asyncio
+async def test_a_page_that_can_need_a_browser_solve_gets_the_longer_default(server, arguments, timeout):
+    """eBay's search draws its splash, whose cold solve took 12 s on 2026-12-11; at the 10 s
+    default every such read failed. A timeout the caller names is kept."""
+    with patch("fetchaller.server.fetch_url", new_callable=AsyncMock) as mock_fetch:
+        mock_fetch.return_value = {"content": "# results"}
+        await _call_tool(server, "fetch", arguments)
+
+    assert mock_fetch.call_args.kwargs["timeout"] == timeout
+
+
 @pytest.mark.parametrize("result_value", [None, {}, {"content": ""}, {"content": " \n "}])
 @pytest.mark.asyncio
 async def test_invalid_or_empty_tool_result_is_an_mcp_error(server, result_value):

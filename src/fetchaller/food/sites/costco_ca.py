@@ -536,4 +536,4 @@ async def handle(url: str, *, timeout: float, browser_solver=None) -> dict | Non
     return result
 
 
-register(SiteHandler("costco_ca", frozenset(HOSTS), matches, handle))
+register(SiteHandler("costco_ca", frozenset(HOSTS), matches, handle, cold_solve=True))

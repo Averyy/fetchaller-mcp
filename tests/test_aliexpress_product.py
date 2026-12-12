@@ -299,6 +299,7 @@ class TestBrowserProductFallback:
         session = AsyncMock()
         session.__aenter__.return_value = session
         session.__aexit__.return_value = None
+        session.add_cookie = MagicMock()  # wafer's add_cookie is synchronous
         session.render.return_value.status_code = 200
         session.render.return_value.url = (
             "https://www.aliexpress.com/item/1005006367324383.html"

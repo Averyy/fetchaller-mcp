@@ -75,6 +75,7 @@ from ..content.dayforce import (
     render_dayforce_job,
 )
 from ..content.digikey import is_digikey as _is_digikey
+from ..content.ebay import is_ebay
 from ..content.ebay import sign_in_redirect_error as ebay_sign_in_redirect_error
 from ..content.facebook_marketplace import (
     extract_listing_id as _extract_fb_listing_id,
@@ -183,6 +184,7 @@ from ..content.workday import (
     render_workday_job,
 )
 from ..homedepot.urls import CA_HOSTS as _HOMEDEPOT_CA_HOSTS
+from ..homedepot.urls import COM_HOSTS as _HOMEDEPOT_COM_HOSTS
 from ..homedepot.urls import is_homedepot as _is_homedepot
 from ..kijiji.api import is_kijiji as _is_kijiji
 from ..queue.reddit_queue import RedditRequestQueue, parse_retry_after
@@ -461,6 +463,31 @@ def _canon_host(host: str) -> str:
 # Below this much of the budget a render fallback is not attempted, and a
 # challenge error says the budget, not the site, was the limit.
 _RENDER_MIN_SECONDS = 5
+
+# fetch's default timeout for a page that can need a browser solve on a cold
+# session. Measured cold reads (2026-12-09 to 12-11): eBay's splash 12 s, the
+# grocery sites 6-23 s, homedepot.com 8-19 s and costco.com's signed search up
+# to 25 s in the Linux image. 10 s cut those solves short and the caller saw a
+# bot-protection or timeout error; a warm read still returns in about a second.
+COLD_SOLVE_TIMEOUT = 45
+
+
+def default_timeout(url: str, configured: int) -> int:
+    """fetch's timeout when the caller names none: ``configured``, raised to
+    COLD_SOLVE_TIMEOUT for a page that can need a browser solve on a cold read."""
+    try:
+        host = (urlparse(url).hostname or "").lower()
+    except ValueError:
+        return configured
+    from ..food.page import needs_cold_solve
+
+    solve = (
+        is_ebay(url)
+        or host in _HOMEDEPOT_COM_HOSTS
+        or host in ("www.costco.com", "costco.com")
+        or needs_cold_solve(url)
+    )
+    return max(configured, COLD_SOLVE_TIMEOUT) if solve else configured
 
 
 def _pin_shop_locale(session, url: str) -> None:

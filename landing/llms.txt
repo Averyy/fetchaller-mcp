@@ -14,7 +14,7 @@ Reddit context behavior: request size and nesting scale with the caller's token 
 |-------|------|---------|-------------|
 | url | string | required | URL to fetch |
 | maxTokens | integer | 25000 | Max tokens to return |
-| timeout | integer | 10 | Request timeout in seconds. Pass 60 for a cold read (the first in a while) of a grocery or retail site behind bot protection: a browser solve or a chain of paced calls there can take up to about 25 s. A grocery read's error says to retry with a longer timeout only when the timeout, not the site, cut the read short. |
+| timeout | integer | 10 (45) | Request timeout in seconds. 45 by default for a page that can need a browser solve or a chain of paced calls on a cold read (eBay, homedepot.com, costco.com and the grocery sites that do): such a read can take up to about 25 s. A grocery read's error says to retry with a longer timeout only when the timeout, not the site, cut the read short. |
 | raw | boolean | false | Return raw HTML instead of markdown |
 | method | string | GET | `GET` or `POST` |
 | headers | object | — | Extra request headers (max 32; connection/framing headers refused). For an API a site's own page calls, pass that page as `Referer`: a Cloudflare block that the page clears with Turnstile is then cleared on it. |

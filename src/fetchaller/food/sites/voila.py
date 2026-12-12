@@ -1104,4 +1104,4 @@ async def handle(url: str, *, timeout: float, browser_solver=None) -> dict | Non
         return {"error": str(exc)}
 
 
-register(SiteHandler("voila", frozenset(HOSTS), matches, handle))
+register(SiteHandler("voila", frozenset(HOSTS), matches, handle, cold_solve=True))

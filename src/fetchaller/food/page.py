@@ -23,6 +23,9 @@ class SiteHandler:
     hosts: frozenset[str]  # every hostname ``matches`` accepts (www. and bare alike); stored lower case
     matches: Callable[[str], bool]
     handler: Callable[..., Awaitable[dict | None]]  # (url, *, timeout, browser_solver)
+    # A cold read can need a browser solve (or pacing waits) that outlasts fetch's 10 s default; such a site
+    # gets fetch's longer default timeout when the caller names none (tools/fetch.default_timeout).
+    cold_solve: bool = False
 
     def __post_init__(self) -> None:
         hosts = frozenset(h.lower() for h in self.hosts) if not isinstance(self.hosts, str) else frozenset()
@@ -86,6 +89,11 @@ def handlers_for(url: str) -> list[SiteHandler]:
 
 def is_grocery(url: str) -> bool:
     return any(site.matches(url) for site in handlers_for(url))
+
+
+def needs_cold_solve(url: str) -> bool:
+    """Whether the grocery site that reads ``url`` can need a browser solve on a cold read."""
+    return any(site.cold_solve and site.matches(url) for site in handlers_for(url))
 
 
 async def get_grocery(url: str, *, timeout: float, browser_solver: Any = None) -> dict | None:
