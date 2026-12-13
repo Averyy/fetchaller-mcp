@@ -300,7 +300,7 @@ def render_category_page(page_html: str, target: Target, label_url: str, moved_t
     soup = BeautifulSoup(page_html, "lxml")
     sections = soup.select("section.cmp-contentfragmentlist")
     counts = [str(sec.get("data-totalresults") or "") for sec in sections]
-    if not sections or not all(c.isdigit() for c in counts):
+    if not sections or not all(c.isdecimal() for c in counts):
         raise SourceError(
             f"Activia's page {label_url} has no product list (section.cmp-contentfragmentlist with "
             "data-totalresults); it is not a product category or the layout changed, so no products are claimed"

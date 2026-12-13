@@ -79,7 +79,7 @@ class Target:
 
 
 def _int(value: str | None, default: int = 1) -> int:
-    return int(value) if value and value.isdigit() and int(value) > 0 else default
+    return int(value) if value and value.isdecimal() and int(value) > 0 else default
 
 
 def parse_url(url: str) -> Target | None:
@@ -366,9 +366,9 @@ def render_rest_page(resp_text: str, headers, target: Target) -> dict:
     if not isinstance(items, list):
         return {"error": f"Campbell's product service answered {str(items)[:160]}"}
     total_raw, pages_raw = _header(headers, "x-wp-total"), _header(headers, "x-wp-totalpages")
-    if total_raw is None or not total_raw.isdigit():
+    if total_raw is None or not total_raw.isdecimal():
         return {"error": "Campbell's product service gave no X-WP-Total; the total is unknown, so nothing is rendered"}
-    total, pages = int(total_raw), int(pages_raw or 0) if (pages_raw or "").isdigit() else 0
+    total, pages = int(total_raw), int(pages_raw or 0) if (pages_raw or "").isdecimal() else 0
     rows = [_rest_row(i) for i in items if isinstance(i, dict)]
     if len(rows) > PAGE_SIZE:
         return {"error": f"Campbell's product service returned {len(rows)} rows for a page of {PAGE_SIZE}"}

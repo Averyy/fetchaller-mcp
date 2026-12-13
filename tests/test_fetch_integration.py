@@ -2067,7 +2067,7 @@ class TestInterceptorCacheNamespace:
         assert search.await_args.kwargs["min_price"] == 2.5
         assert search.await_args.kwargs["max_price"] == 9.0
 
-    async def test_other_commerce_intercepts_preserve_timeout_and_filters(self):
+    async def test_other_commerce_intercepts_preserve_timeout_and_filters(self, virtual_clock):
         from fetchaller.tools.fetch import fetch_url
 
         aliexpress_product_url = "https://www.aliexpress.com/item/1005009999999911.html"
@@ -2818,9 +2818,10 @@ class TestBraveResultLinks:
             patch("fetchaller.search.resolve_brave_link", resolved),
             patch("fetchaller.tools.fetch._fetch_url_impl", impl),
         ):
-            result = await fetch_url(self._LINK, timeout=30)
+            result = await fetch_url(self._LINK, timeout=30, max_tokens=20)
 
         assert json_module.loads(result["content"]) == {"ok": True}
+        assert impl.await_args.kwargs["max_tokens"] == 20  # JSON gets no note, so nothing is kept back for one
 
 
 

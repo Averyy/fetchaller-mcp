@@ -181,9 +181,9 @@ def barcode(p: dict[str, str]) -> SiteCode | None:
     plu = (p.get("bbPLU") or "").strip()
     if not code.strip("0"):
         return None
-    if code.isdigit() and plu.isdigit() and int(code) == int(plu):
+    if code.isdecimal() and plu.isdecimal() and int(code) == int(plu):
         return None  # the PLU again
-    if not code.isdigit() or (len(code) in (6, 7, 9) and len(code.lstrip("0")) > 5):
+    if not code.isdecimal() or (len(code) in (6, 7, 9) and len(code.lstrip("0")) > 5):
         # No barcode has this many digits (site_code would say only that it fails the check digit).
         return SiteCode(None, None, f"site code {code} (not a barcode: a short in-store code)")
     return site_code(code, stems=True)
@@ -193,7 +193,7 @@ def product_type(value: str | None) -> str | None:
     """The site's product type ("Almonds", "extract"), or None for a blank or a bare number ("0", a
     placeholder some items carry instead of a type)."""
     text = (value or "").replace("\xa0", " ").strip()
-    return text if text and not text.isdigit() else None
+    return text if text and not text.isdecimal() else None
 
 
 def plu_text(p: dict[str, str]) -> str | None:
@@ -262,7 +262,7 @@ _PROV_NAMES = {"NN": "Nunavut", "YK": "Yukon"}
 
 def price_table_notes(page: str, plu: str | None) -> list[str]:
     """The page's hard-coded Nunavut/Yukon rows for this item, labelled; empty for any other item."""
-    if not plu or not plu.isdigit():
+    if not plu or not plu.isdecimal():
         return []
     notes = []
     for row in _PRICE_ROW.finditer(page):
@@ -494,4 +494,4 @@ async def handle(url: str, *, timeout: float, browser_solver=None) -> dict | Non
 
 
 
-register(SiteHandler("bulkbarn", frozenset(HOSTS), matches, handle))
+register(SiteHandler("bulkbarn", frozenset(HOSTS), matches, handle, location_by_caller=True))

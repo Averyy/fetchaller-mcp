@@ -556,12 +556,12 @@ def _browser_solver_ready(
     return True, chrome
 
 
-def _summarize_args(tool_name: str, args: dict) -> str:
-    """Summarize tool arguments for logging."""
+def _summarize_args(tool_name: str, args: dict, fetch_timeout: int | None = None) -> str:
+    """Summarize tool arguments for logging. ``fetch_timeout`` is the timeout
+    fetch actually runs with, which a URL can raise above the configured one."""
     if tool_name == "fetch":
         url = redact_secrets_for_log(args.get("url", "?"))
-        timeout = args.get("timeout", 10)
-        return f"url={url} timeout={timeout}s"
+        return f"url={url} timeout={fetch_timeout or args.get('timeout', '?')}s"
     elif tool_name == "browse_reddit":
         return f"subreddit_len={len(str(args.get('subreddit', '')))} sort={args.get('sort', 'hot')}"
     elif tool_name == "search_reddit":
@@ -2983,7 +2983,11 @@ def create_server(
                 isError=True,
             )
         arguments = _normalize_optional_string_arguments(name, arguments)
-        tool_args_summary = _summarize_args(name, arguments)
+        fetch_timeout = None
+        if name == "fetch":
+            fetch_timeout = max(1, min(300, arguments["timeout"] if "timeout" in arguments
+                                   else fetch_default_timeout(arguments["url"], config.default_timeout_seconds)))
+        tool_args_summary = _summarize_args(name, arguments, fetch_timeout)
         _log(f"TOOL START: {name} {tool_args_summary}")
 
         try:
@@ -2991,8 +2995,7 @@ def create_server(
                 result = await fetch_url(
                     url=arguments["url"],
                     max_tokens=max(1, min(250000, arguments.get("maxTokens", config.default_max_tokens))),
-                    timeout=max(1, min(300, arguments["timeout"] if "timeout" in arguments
-                                       else fetch_default_timeout(arguments["url"], config.default_timeout_seconds))),
+                    timeout=fetch_timeout,
                     raw=arguments.get("raw", False),
                     cache=cache,
                     config=config,

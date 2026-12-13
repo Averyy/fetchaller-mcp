@@ -67,6 +67,16 @@ def log(msg: str, *, max_length: int = 500) -> None:
     print(f"[{datetime.now(UTC).isoformat()}] food: {safe_log_text(msg, max_length)}", file=sys.stderr)
 
 
+def without_query(message: str, query: str | None) -> str:
+    """``message`` with the caller's search words taken out, for the log: the answer names them to the caller who
+    typed them, but a log is kept, and a pharmacy or grocery search can name a medication or a condition."""
+    if not query:
+        return message
+    for form in (repr(query), f'"{query}"', query):
+        message = message.replace(form, "<the search>")
+    return message
+
+
 def compact_traceback(exc: BaseException, frames: int = 8) -> str:
     """``exc`` and its innermost ``frames`` frames on one line ("file.py:12 in fn > ..."), for ``log``."""
     tb = traceback.extract_tb(exc.__traceback__)[-frames:]

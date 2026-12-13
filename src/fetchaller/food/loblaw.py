@@ -121,10 +121,10 @@ async def _request(banner: str, method: str, path: str, *, deadline: float | Non
         raise SourceError(f"{where} failed: {exc}") from None
 
     status = resp.status_code
-    if status == 429:
-        raise _rate_limited(where, resp.retry_after)
     if resp.challenge_type or status == 206:
         raise SourceError(f"{where} received a {resp.challenge_type or 'partial content'} challenge (HTTP {status})")
+    if status == 429:
+        raise _rate_limited(where, resp.retry_after)
     try:
         data = json.loads(resp.text or "")
     except ValueError:
@@ -357,7 +357,7 @@ def gtin_without_upc(product: dict) -> str | None:
         return "The site gives no GTIN."
     # The GTIN always ends in its check digit, a PLU's too: bananas are 00000000040112, PLU 4011 (2026-12-10).
     body = gtin[:-1]
-    if gtin.isdigit() and len(gtin) == 14 and check_digit(body) == int(gtin[-1]) and (short := short_code(body)):
+    if gtin.isdecimal() and len(gtin) == 14 and check_digit(body) == int(gtin[-1]) and (short := short_code(body)):
         return f"The site's GTIN {gtin} is {short_code_kind(short)} ({short}) with its check digit, not a UPC."
     code = site_code(gtin)
     if code.upc is None:

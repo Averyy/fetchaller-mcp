@@ -294,8 +294,13 @@ async def search_google(
                 return [], False, "Google response exceeded the safe JSON size limit"
             try:
                 results, next_cursor = await run_isolated(parse_response, response.text, timeout=10)
-            except (IsolatedProcessingError, ValueError, TypeError):
-                _log(f"WARNING Google protocol error; HTTP 200; response_chars={len(response.text)}")
+            except (IsolatedProcessingError, ValueError, TypeError) as exc:
+                # The type tells a parser worker that ran out of time from a
+                # response Google really shaped differently.
+                _log(
+                    f"WARNING Google protocol error; HTTP 200; response_chars={len(response.text)}; "
+                    f"{type(exc).__name__}: {str(exc)[:120]}"
+                )
                 return [], False, "Unexpected Google response structure (HTTP 200)"
             _document_unavailable.pop(document, None)
             _document_resting.pop(document, None)

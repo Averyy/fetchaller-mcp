@@ -294,7 +294,8 @@ async def search_linkedin_jobs(
             }
     except TimeoutError as exc:
         return {"error": timeout_error("LinkedIn search", timeout, exc)}
-    except api.LinkedInBlockedError:
+    except api.LinkedInBlockedError as exc:
+        _log(f"declined: {exc}")  # the status only; the URL carries the query
         return {"error": "LinkedIn declined the request. Slow down and retry later."}
     except api.LinkedInUnavailableError:
         return {"error": "LinkedIn is not responding correctly. Try again shortly."}
@@ -338,7 +339,8 @@ async def get_linkedin_job(
             }
     except TimeoutError as exc:
         return {"error": timeout_error("LinkedIn job fetch", timeout, exc)}
-    except api.LinkedInBlockedError:
+    except api.LinkedInBlockedError as exc:
+        _log(f"declined: {exc}")  # the status only; the URL carries the query
         return {"error": "LinkedIn declined the request. Slow down and retry later."}
     except api.LinkedInUnavailableError:
         return {"error": "LinkedIn is not responding correctly. Try again shortly."}

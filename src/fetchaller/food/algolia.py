@@ -173,7 +173,7 @@ def hit_upcs(hit: dict) -> list[str]:
     value = hit.get("upc")
     if not isinstance(value, str):
         return []
-    return [code.strip() for code in value.split(",") if code.strip().isdigit()]
+    return [code.strip() for code in value.split(",") if code.strip().isdecimal()]
 
 
 async def _post(source: AlgoliaSource, body: str, deadline: float | None):

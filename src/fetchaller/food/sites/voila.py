@@ -712,6 +712,18 @@ class Chain:
 
 
 _chains: dict[tuple, Chain] = {}
+CHAINS_KEPT = 64  # listings whose cursors are remembered at once, oldest dropped first
+
+
+def _remember(key: tuple, chain: Chain) -> None:
+    """Keep ``chain`` under ``key``, dropping every expired chain (a search's words go with it) and the oldest
+    past ``CHAINS_KEPT``."""
+    for old in [k for k, c in _chains.items() if not _fresh(c)]:
+        del _chains[old]
+    _chains.pop(key, None)
+    _chains[key] = chain
+    while len(_chains) > CHAINS_KEPT:
+        del _chains[next(iter(_chains))]
 
 
 def _filters_param(target: Target) -> str | None:
@@ -884,7 +896,7 @@ async def fetch_page(
             if start == 0:
                 check_filters(target, data)
                 chain = Chain(reply.solver, time.monotonic(), _total(target, data))
-                _chains[key] = chain
+                _remember(key, chain)
             before = chain.pages[start - 1] if start > 0 else None  # type: ignore[union-attr]
             first = 1 if before is None else before.first_row + before.rows
             meta = data.get("metadata") if isinstance(data.get("metadata"), dict) else {}
@@ -1021,7 +1033,7 @@ def _applied_filters(data: dict) -> set[tuple[str, str]] | None:
 async def read_listing(target: Target, url: str, *, deadline: float, browser_solver) -> dict:
     if target.page is None:
         index = 0
-    elif target.page.isdigit() and int(target.page) >= 1:
+    elif target.page.isdecimal() and int(target.page) >= 1:
         index = int(target.page) - 1
     else:
         return {"error": f"page={target.page!r} is not a page number; pages count from 1"}
@@ -1104,4 +1116,4 @@ async def handle(url: str, *, timeout: float, browser_solver=None) -> dict | Non
         return {"error": str(exc)}
 
 
-register(SiteHandler("voila", frozenset(HOSTS), matches, handle, cold_solve=True))
+register(SiteHandler("voila", frozenset(HOSTS), matches, handle, cold_solve=True, location_by_caller=True))

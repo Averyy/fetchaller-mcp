@@ -122,7 +122,7 @@ def parse_url(url: str) -> Target | None:
         return Target("root", path=path)
     cursor = (qs.get("cursor") or [""])[0]
     item = next((v for v in qs.get("product_id", []) if v), None)
-    if item is not None and not item.isdigit():
+    if item is not None and not item.isdecimal():
         return Target("unserved", problem=f"Dollarama's product_id must be digits, not {item!r}")
     if found := _CATEGORY.match(path):
         lang = _language(found["lang"])

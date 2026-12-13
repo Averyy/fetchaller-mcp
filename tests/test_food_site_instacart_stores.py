@@ -602,6 +602,31 @@ async def test_a_product_page_drawn_for_another_postal_code_is_placed_again_and_
     assert sent["operationName"] == "UpdateUserLocation" and sent["variables"] == {"postalCode": "L5N5P9"}
 
 
+@pytest.mark.parametrize("still_elsewhere", ["storefront", "product"])
+async def test_a_page_still_drawn_elsewhere_is_an_error_that_never_names_the_sites_postal_code(still_elsewhere,
+                                                                                              capsys):
+    """The postal code the site places a guest at is picked from the caller's IP: it is the server's location, so a
+    page the re-placement did not fix is reported without it, in the answer and in the log. The ``*_elsewhere``
+    recordings carry ``REDACTED`` where the site's pick was."""
+    product = "/store/rexall/products/17997571-emergen-c-super-orange-30-ct"
+    elsewhere = fixture("instacart_rexall_storefront_elsewhere.html")
+    if still_elsewhere == "storefront":
+        session = rexall_session()
+        session.pages["/store/rexall/storefront"] = [_resp(200, elsewhere), _resp(200, elsewhere)]
+    else:
+        session = rexall_session()
+        await run(f"{RX_STORE}/storefront", session)
+        session.pages["/store/rexall/storefront"] = [_resp(200, elsewhere),
+                                                     _resp(200, fixture("instacart_rexall_storefront_placed.html"))]
+        page = fixture("instacart_rexall_product_emergenc_elsewhere.html")
+        session.pages[product] = [_resp(200, page), _resp(200, page)]
+    session.ops["UpdateUserLocation"] = _resp(200, fixture("instacart_rexall_update_location.json"))
+    url = f"{RX_STORE}/storefront" if still_elsewhere == "storefront" else f"{RX}{product}"
+    error = (await run(url, session))["error"]
+    assert "L5N5P9" in error and "REDACTED" not in error
+    assert "REDACTED" not in capsys.readouterr().err
+
+
 async def test_second_listing_reuses_the_session_context():
     session = fruit_session()
     await run(COLLECTION, session)

@@ -359,10 +359,10 @@ def keyword_ignored(jobs: list[dict], total: int, plain_jobs: list[dict], plain_
 
     That evidence holds only when arrivals explain the counts. A filter the
     board honoured keeps the listing's order too, so overlap alone called a
-    keyword matching 24 of an area's 30 postings ignored. Arrivals land at the
-    head of the later page and push as many off the earlier one, so every
-    posting the counts gained must show there; and a listing does not move by
-    1% in the seconds between the reads.
+    keyword matching 24 of an area's 30 postings ignored. Arrivals are newer
+    than every posting the pages share and push as many off the earlier page's
+    tail, so every posting the counts gained must show that way; and a listing
+    does not move by 1% in the seconds between the reads.
     """
     if not total or not plain_total:
         return False
@@ -377,7 +377,32 @@ def keyword_ignored(jobs: list[dict], total: int, plain_jobs: list[dict], plain_
     shown_moving = max(len(plain), len(first)) - len(shared)
     if moved > shown_moving or moved * 100 > plain_total:
         return False
-    return [i for i in first if i in shared] == [i for i in plain if i in shared]
+    if [i for i in first if i in shared] != [i for i in plain if i in shared]:
+        return False
+    # Arrivals explain the difference only if every posting one page lacks is either newer than all the postings
+    # both share (job ids grow; postings made the same minute tie, so an arrival can land second, not first:
+    # 2026-12-10) or was pushed off the other page's tail. A posting missing from inside a page is a filter.
+    # The page whose count is higher is the later one, and it gained exactly the postings it alone shows.
+    if plain_total > total:
+        return _moved_by_arrivals(plain, first, shared, plain_total - total)
+    return _moved_by_arrivals(first, plain, shared, total - plain_total)
+
+
+def _moved_by_arrivals(later: list[str], earlier: list[str], shared: set[str], gained: int) -> bool:
+    if not all(i.isascii() and i.isdecimal() and len(i) <= 18 for i in [*later, *earlier]):
+        return False  # not a job id the board issues; nothing is inferred
+    arrived = [i for i in later if i not in shared]
+    if len(arrived) != gained:
+        return False
+    newest_shared = max(int(i) for i in shared)
+    if any(int(i) <= newest_shared for i in arrived):
+        return False
+    # As many as arrived were pushed off the earlier page's tail. Pages of different lengths (the parser skips a
+    # card with no title) leave the departures unaccounted for, so nothing is inferred from them.
+    gone = [i for i in earlier if i not in shared]
+    if len(later) != len(earlier) or len(gone) != len(arrived):
+        return False
+    return not gone or earlier[-len(gone):] == gone
 
 
 async def search_all(

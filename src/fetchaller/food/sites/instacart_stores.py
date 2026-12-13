@@ -222,7 +222,7 @@ def parse_url(url: str) -> Target | None:
     page = 1
     raw_page = (qs.get("page") or [""])[0]
     if raw_page:
-        if not raw_page.isdigit() or int(raw_page) < 1:
+        if not raw_page.isdecimal() or int(raw_page) < 1:
             return Target(store, "unserved", problem=f"page={raw_page!r} is not a page number; pages count from 1")
         page = int(raw_page)
     if found := _PRODUCT.match(rest):
@@ -269,7 +269,7 @@ def restore_upc(raw: str | None) -> tuple[str | None, str | None, str | None]:
     if not text:
         return None, None, None
     code = text.split(":", 1)[1].strip() if ":" in text else text
-    if not code.isdigit():
+    if not code.isdecimal():
         return None, None, f"the site's lookup code {text!r} is not numeric and is not read as a UPC"
     if len(code.lstrip("0")) <= 5:
         return None, code.lstrip("0"), None
@@ -503,7 +503,8 @@ async def _storefront(store: Store, *, deadline: float, browser_solver) -> tuple
             return ctx, state
         if attempt == 0:
             await _place(store, deadline=deadline, browser_solver=browser_solver)
-    raise SourceError(f"{store.label} kept the visitor at postal code {ctx.postal_code} after fetchaller placed it at "
+    # Never name where the site kept the visitor: it picks that from the caller's IP, so it is the server's location
+    raise SourceError(f"{store.label} kept the visitor at another postal code after fetchaller placed it at "
                       f"{store.postal_code} ({store.postal_place}), so its prices are not read")
 
 
@@ -1064,7 +1065,7 @@ async def _placed_page(store: Store, path: str, *, deadline: float, browser_solv
         if attempt == 0:
             log(f"instacart_stores {store.label}: {path} was drawn for another postal code; placing the guest again")
             await get_context(store, deadline=deadline, browser_solver=browser_solver, force=True)
-    raise SourceError(f"{store.label}'s product page was drawn for postal code {drawn.postal_code}, not "
+    raise SourceError(f"{store.label}'s product page was drawn for another postal code, not "
                       f"{store.postal_code} ({store.postal_place}) where fetchaller placed the visitor, even after "
                       "placing it again; not read")
 

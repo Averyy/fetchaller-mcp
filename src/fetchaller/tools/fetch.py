@@ -479,14 +479,14 @@ def default_timeout(url: str, configured: int) -> int:
         host = (urlparse(url).hostname or "").lower()
     except ValueError:
         return configured
-    from ..food.page import needs_cold_solve
+    solve = is_ebay(url) or host in _HOMEDEPOT_COM_HOSTS or host in ("www.costco.com", "costco.com")
+    if not solve:
+        try:
+            from ..food.page import needs_cold_solve
 
-    solve = (
-        is_ebay(url)
-        or host in _HOMEDEPOT_COM_HOSTS
-        or host in ("www.costco.com", "costco.com")
-        or needs_cold_solve(url)
-    )
+            solve = needs_cold_solve(url)
+        except Exception as exc:  # noqa: BLE001 - a broken site matcher must not fail the fetch before it starts
+            _log(f"FETCH grocery matcher failed choosing the timeout ({type(exc).__name__}: {exc}); using {configured}s")
     return max(configured, COLD_SOLVE_TIMEOUT) if solve else configured
 
 
@@ -1322,6 +1322,7 @@ async def _fetch_url_impl(
     _skip_alibaba_intercept: bool = False,
     _skip_craigslist_intercept: bool = False,
     _skip_vacuumwars_route: bool = False,
+    _deadline: float | None = None,
 ) -> dict:
     """
     Fetch a URL and return its content.
@@ -1465,9 +1466,12 @@ async def _fetch_url_impl(
             config=config,
             browser_solver=browser_solver,
             timeout=min(timeout, 180),
+            # ends before fetch's own timeout, so what MTop answered is reported rather than cut off by it
+            finish_by=(_deadline if _deadline is not None else start + timeout) - 0.25,
         )
         if "content" in result:
-            _intercept_cache_set(url, result["content"])
+            if not result.get("partial"):  # one missing its reviews is not kept: a retry may get them
+                _intercept_cache_set(url, result["content"])
             content = truncate(result["content"], max_tokens)
             _log(f"FETCH {url} -> AliExpress product ({len(content)} chars, {time.monotonic() - start:.1f}s)")
             return {"content": content, "content_type": "text", "url": url}
@@ -1816,14 +1820,15 @@ async def _fetch_url_impl(
     # does not cover, which take the HTML path.
     if structured:
         try:
-            from ..food.page import get_grocery, is_grocery
+            from ..food.page import caches_output, get_grocery, is_grocery
 
             grocery = is_grocery(url)
+            cacheable = grocery and caches_output(url)
         except Exception as exc:  # noqa: BLE001 - one broken site module must not fail every fetch
             _log(f"FETCH grocery registry unavailable ({type(exc).__name__}: {exc}); using the HTML path")
             grocery = False
         if grocery:
-            _hit = _intercept_cache_get(url)
+            _hit = _intercept_cache_get(url) if cacheable else None
             if _hit:
                 return _hit
             # The handler's deadline is what is left of the caller's timeout, so its own named error
@@ -1832,7 +1837,8 @@ async def _fetch_url_impl(
             result = await get_grocery(url, timeout=left, browser_solver=browser_solver)
             if result is not None:
                 if "content" in result:
-                    _intercept_cache_set(url, result["content"], "markdown")
+                    if cacheable:
+                        _intercept_cache_set(url, result["content"], "markdown")
                     content = truncate(result["content"], max_tokens)
                     _log(
                         f"FETCH {url} -> grocery:{result.get('site')} "
@@ -2854,7 +2860,12 @@ async def _fetch_url_impl(
                 # Validate + pin the redirect target BEFORE connecting to it.
                 err = await _validate_and_pin(next_url)
                 if err:
-                    return {"error": f"Redirect to {next_url} refused. {err}"}
+                    # Only the host: the rest of a redirect's URL can carry credentials or an authorization code
+                    try:
+                        refused_host = urlparse(next_url).hostname or "an unreadable address"
+                    except ValueError:
+                        refused_host = "an unreadable address"
+                    return {"error": f"Redirect to {refused_host} refused. {err}"}
                 is_reddit = next_reddit.is_reddit
                 if is_reddit and structured:
                     redirected_route = route_reddit_url_with_sort(
@@ -3180,7 +3191,7 @@ async def _fetch_url_impl(
                 fetch_url_str,
                 _sitemap.SITEMAP_PAGE_SIZE,
                 sitemap_start,
-                max(0, max_tokens) * 4,
+                max(0, max_tokens) * (config.chars_per_token if config else 4),  # the ratio fetch_url cuts by
                 timeout=min(float(timeout), 60.0),
             )
         except IsolatedProcessingError:
@@ -3188,7 +3199,11 @@ async def _fetch_url_impl(
         if sm_status == "error":
             return {"error": str(sm_payload)}
         if sm_status == "ok":
-            return {"content": truncate(str(sm_payload), max_tokens), "content_type": "markdown", "url": result.final_url}
+            return {
+                "content": truncate(str(sm_payload), max_tokens, config.chars_per_token if config else 4),
+                "content_type": "markdown",
+                "url": result.final_url,
+            }
         try:
             rendered_feed = await run_isolated(
                 parse_and_format_feed,
@@ -3761,6 +3776,7 @@ async def fetch_url(
         return {
             "error": "redditSort must be one of: " + ", ".join(REDDIT_SORT_OPTIONS) + "."
         }
+    deadline = time.monotonic() + float(timeout)
     try:
         async with asyncio.timeout(float(timeout)):
             brave_link = None
@@ -3785,10 +3801,15 @@ async def fetch_url(
                             for name, value in headers.items()
                             if name.lower() in _CROSS_ORIGIN_REDIRECT_SAFE_HEADERS
                         }
+            # Notes naming where a read went stand above the content and outside the caller's budget, so the
+            # cut below never takes the end of a page (a sitemap, JSON) that was fitted to the whole budget.
+            brave_note = f"[Brave result link resolved to {url}]\n\n" if brave_link is not None else ""
+            fallback_note = ""
             result = await _fetch_url_impl(
                 url=url,
                 max_tokens=max_tokens,
                 timeout=timeout,
+                _deadline=deadline,
                 raw=raw,
                 cache=cache,
                 config=config,
@@ -3815,10 +3836,16 @@ async def fetch_url(
                 and _vw_route_compare_url(url)
             ):
                 first_error = result["error"]
+                fallback_note = (
+                    f"[compare.vacuumwars.com did not answer with the dataset "
+                    f"({first_error}); read the cached copy at {url} instead, "
+                    f"which can lag behind the tool's own host]\n\n"
+                )
                 result = await _fetch_url_impl(
                     url,
                     max_tokens=max_tokens,
                     timeout=timeout,
+                    _deadline=deadline,
                     raw=raw,
                     config=config,
                     cache=cache,
@@ -3831,20 +3858,6 @@ async def fetch_url(
                     _skip_craigslist_intercept=_skip_craigslist_intercept,
                     _skip_vacuumwars_route=True,
                 )
-                if isinstance(result.get("content"), str):
-                    result["content"] = truncate(
-                        f"[compare.vacuumwars.com did not answer with the dataset "
-                        f"({first_error}); read the cached copy at {url} instead, "
-                        f"which can lag behind the tool's own host]\n\n"
-                        f"{result['content']}",
-                        max_tokens,
-                    )
-            if brave_link is not None and isinstance(result.get("content"), str):
-                mime = str(result.get("content_type") or "").lower().partition(";")[0].strip()
-                # A JSON destination stays valid JSON; anything else names
-                # where the link led.
-                if mime not in {"json", "application/json"} and not mime.endswith("+json"):
-                    result["content"] = f"[Brave result link resolved to {url}]\n\n{result['content']}"
             if isinstance(result.get("content"), str):
                 chars_per_token = config.chars_per_token if config else 4
                 result_mime = str(result.get("content_type") or "").lower().partition(";")[0].strip()
@@ -3867,6 +3880,9 @@ async def fetch_url(
                     result["content"] = content
                 elif not is_result_json:
                     result["content"] = truncate(result["content"], max_tokens, chars_per_token)
+                # A JSON destination stays valid JSON; anything else names where the read went.
+                if not is_result_json:
+                    result["content"] = f"{brave_note}{fallback_note}{result['content']}"
             if isinstance(result.get("body"), str):
                 chars_per_token = config.chars_per_token if config else 4
                 total_chars = max(0, max_tokens * chars_per_token)

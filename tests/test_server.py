@@ -1501,3 +1501,13 @@ async def test_search_reddit_accepts_its_own_cursor_at_the_boundary(server):
 
     assert _validate_tool_arguments("browse_reddit", {"subreddit": "Python", "after": "t3_abc123"}) is None
     assert _validate_tool_arguments("browse_reddit", {"subreddit": "Python", "after": "OQ=="})
+
+
+@pytest.mark.asyncio
+async def test_fetch_with_no_timeout_survives_a_page_number_int_cannot_read(server):
+    """``²`` passes str.isdigit() but int() refuses it: choosing fetch's default timeout asks the grocery matchers
+    about the URL before anything is sent, and that must not fail the call."""
+    url = "https://www.kroger.com/search?query=milk&page=%C2%B2"
+    with patch("fetchaller.server.fetch_url", new_callable=AsyncMock, return_value={"error": "x"}) as fetch:
+        await _call_tool(server, "fetch", {"url": url})
+    assert fetch.await_args.kwargs["timeout"] >= 10

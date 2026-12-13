@@ -27,8 +27,11 @@ listing's coordinates and price.
 from __future__ import annotations
 
 import asyncio
+import ipaddress
 import re
-from datetime import timedelta
+import sys
+import unicodedata
+from datetime import UTC, datetime, timedelta
 from urllib.parse import parse_qs, unquote, urlparse
 
 import wafer
@@ -36,6 +39,7 @@ from bs4 import BeautifulSoup
 
 from ..config import get_wafer_cache_dir
 from ..content._bounded import bounded
+from ..security.xss import safe_log_text
 
 API = "https://api2.realtor.ca"
 SITE = "https://www.realtor.ca"
@@ -138,16 +142,92 @@ async def _api(s: wafer.AsyncSession, method: str, url: str, **kw):
     Clears the origin first, then sends. api2 answers a missing or expired
     clearance with a Cloudflare WAF block page — a 403 wafer classifies as
     ``generic_js`` and cannot solve in place, because there is nothing to
-    solve: the fix is the front page. So one block here re-clears the origin
-    once and replays; a second block is reported.
+    solve: the fix is the front page. wafer can also hand that 403 back as a
+    plain response (seen in CI, 2026-12-12), which gets the same treatment.
+    So one block here re-clears the origin once and replays; a second block
+    is reported. The refused body is logged, as the 403 alone does not say
+    which refusal it was.
     """
     await _clear_origin(s)
     send = getattr(s, method)
     try:
-        return await send(url, **kw)
-    except wafer.ChallengeDetected:
-        await _clear_origin(s, force=True)
-        return await send(url, **kw)
+        r = await send(url, **kw)
+    except wafer.ChallengeDetected as e:
+        _log(f"api2 {e.challenge_type} {e.status_code} on {_path(url)}; re-clearing once")
+    else:
+        if r.status_code != 403:
+            return r
+        _log(f"api2 403 on {_path(url)}; re-clearing once. Body: {_excerpt(r)}")
+    await _clear_origin(s, force=True)
+    r = await send(url, **kw)
+    if r.status_code == 403:
+        _log(f"api2 403 again on {_path(url)} after re-clearing. Body: {_excerpt(r)}")
+    return r
+
+
+def _log(msg: str) -> None:
+    print(f"[{datetime.now(UTC).isoformat()}] realtor: {safe_log_text(msg)}", file=sys.stderr)
+
+
+def _path(url: str) -> str:
+    """The endpoint without its query, which carries the caller's search."""
+    return urlparse(url).path
+
+
+# Not inside a longer dotted number ("1.192.0.2.1" is no address); after any other dot it is one ("IP.192.0.2.1")
+_IPV4 = re.compile(r"(?<![0-9])(?<![0-9]\.)(?:[0-9]{1,3}\.){3}[0-9]{1,3}(?![0-9])")
+# two colons among hex digits and dots, spaces allowed around them (an address a control character split)
+_COLON_RUN = re.compile(r"[0-9A-Fa-f.<>ip]*(?: *: *[0-9A-Fa-f.<>ip]*){2,}")
+_SPLIT_DOTTED = re.compile(r"(?<![0-9])[0-9]{1,3}(?:[ \t]*\.[ \t]*[0-9]{1,3}){2,3}(?![0-9])"
+                           r"|(?<![0-9])[0-9]{1,3}(?:[ \t]*\.[ \t]*[0-9]{1,3}){2}[ \t]*\.")
+_CLOCK = re.compile(r"[0-9]{1,2}:[0-9]{2}(?::[0-9]{2})?")
+
+
+def mask_ips(text: str) -> str:
+    """``text`` with every IP address replaced by ``<ip>``. An IPv4 address is matched wherever it stands (after
+    "IP:", before a port or a full stop); an IPv6 one cannot be told from the hex letters of a word beside it,
+    so any run of hex digits, dots and colons holding two colons is masked whole, a clock time aside."""
+
+    def v4(m: re.Match) -> str:
+        try:
+            ipaddress.IPv4Address(m.group(0))
+        except ValueError:
+            return m.group(0)
+        return "<ip>"
+
+    def v6(m: re.Match) -> str:
+        run = m.group(0)
+        return run if _CLOCK.fullmatch(run.strip(".")) else "<ip>"
+
+    # Control characters become spaces (a log deletes them, joining what they split), and the first three parts
+    # of an address split after them are masked too
+    # Invisible format characters (a zero-width space) go, as a reader never sees them; every other control
+    # and Unicode space a log may turn into a space (or delete) becomes one here first
+    text = "".join(
+        "" if unicodedata.category(c) == "Cf" else " " if c.isspace() or unicodedata.category(c)[0] in "CZ" else c
+        for c in text
+    )
+    text = _IPV4.sub(v4, text)
+    text = _SPLIT_DOTTED.sub("<ip>", text)  # an address with spaces in it, where a control character split it
+    return _COLON_RUN.sub(v6, text)
+
+
+def _excerpt(r) -> str:
+    """The refusal page's title and first text, enough to tell one block from another."""
+    try:
+        text = BeautifulSoup((r.text or "")[:20000], "html.parser").get_text(" ", strip=True)
+    except Exception:  # noqa: BLE001 - a log line must never fail the read
+        return "(unreadable)"
+    # A block page can show the visitor's IP (Cloudflare's "Your IP"): never log an address. Masked before the
+    # cut, over a bounded stretch, so an address is never left half-shown at the end.
+    return scrub_excerpt(text[:1000])[:300] or "(empty)"
+
+
+def scrub_excerpt(text: str) -> str:
+    """A refusal page's text for the log: addresses masked, then every digit left replaced by ``#``. Telling one
+    block page from another needs its words, never its numbers, and an address split inside an octet (a tab,
+    an invisible joiner) cannot always be recognised as one."""
+    return re.sub(r"[0-9]", "#", mask_ips(text))
 
 
 async def close_session() -> None:

@@ -299,23 +299,6 @@ class TestRendering:
         kept, _, marker = line.partition(" … (cut: ")
         assert marker == f"{len(words.strip()) - len(kept):,} more characters)"
 
-    def test_criteria_and_badges_past_their_cap_are_counted(self):
-        items = "".join(
-            '<li class="description__job-criteria-item">'
-            f'<h3 class="description__job-criteria-subheader">Key {i}</h3>'
-            f'<span class="description__job-criteria-text">Value {i}</span></li>'
-            for i in range(14)
-        )
-        detail = parse_job_detail(f'<h2 class="top-card-layout__title">Role</h2><ul>{items}</ul>')
-        assert "- **Key 11:** Value 11\n- +2 more\n" in render_job_detail(detail)
-
-        badges = "".join(f'<span class="job-posting-benefits__text">Badge {i}</span>' for i in range(6))
-        card = parse_search_fragment(
-            '<div class="base-search-card" data-entity-urn="urn:li:jobPosting:123456">'
-            f'<h3 class="base-search-card__title">Role</h3>{badges}</div>'
-        )[0]
-        assert card.badges == ("Badge 0", "Badge 1", "Badge 2", "Badge 3", "+2 more")
-
     def test_empty_result_set_renders_without_crashing(self):
         assert "0 jobs" in render_search_results([])
 

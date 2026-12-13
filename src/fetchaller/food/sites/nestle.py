@@ -95,7 +95,7 @@ def parse_url(url: str) -> Target | None:
         sort = (qs.get("sort") or [""])[0]
         if not query:
             return Target(host, "unserved", problem="/search.html needs a query (?q=...)")
-        if not page_raw.isdigit() or int(page_raw) < 1:
+        if not page_raw.isdecimal() or int(page_raw) < 1:
             return Target(host, "unserved", problem=f"page={page_raw!r} is not a page number; pages count from 1")
         if sort not in ("", "title"):
             return Target(host, "unserved", problem=f"sort={sort!r} is not one the site offers (relevance by default, or title)")
@@ -313,10 +313,10 @@ def render_search(page_html: str, target: Target, host_label: str) -> dict:
             "the layout may have changed, so no results are claimed"
         )
     count_raw = str(root.get("data-search-count") or "")
-    if not count_raw.isdigit():
+    if not count_raw.isdecimal():
         raise SourceError(f"{host_label}'s search page gave no result count (data-search-count={count_raw!r})")
     total = int(count_raw)
-    digits_query = target.query.replace(" ", "").isdigit() and len(target.query.replace(" ", "")) >= 8
+    digits_query = target.query.replace(" ", "").isdecimal() and len(target.query.replace(" ", "")) >= 8
     rows: list[ListingRow] = []
     menu = brand_menu(soup, target.origin)
     for item in root.select("a.nestle-search-results__card"):

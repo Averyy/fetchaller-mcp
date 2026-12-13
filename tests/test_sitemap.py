@@ -168,6 +168,54 @@ async def test_page_fits_budget_and_next_link_points_at_first_unshown_row(serve)
     assert both == locs[: len(both)] and len(both) > shown
 
 
+async def test_a_budget_too_small_for_one_row_is_an_error_not_a_skipped_row(serve):
+    # a cut first row was counted as shown, so following "Next page" skipped it for good
+    serve_captures(serve, MDN_CHILD_URL)
+    out = await _fetch_url_impl(MDN_CHILD_URL, timeout=20, max_tokens=38)
+    assert "error" in out and "maxTokens" in out["error"]
+
+
+async def test_a_small_budget_that_fits_one_row_shows_it_and_links_the_next(serve):
+    serve_captures(serve, MDN_CHILD_URL)
+    out = await _fetch_url_impl(MDN_CHILD_URL, timeout=20, max_tokens=50)  # a one-row page takes 156 characters
+    shown = int(re.search(r"Showing 1-(\d+) of 1036", out["content"]).group(1))
+    assert shown >= 1 and len(_rows(out["content"])) == shown and f"{MDN_CHILD_URL}#start={shown + 1}" in out["content"]
+
+
+async def test_the_last_rows_are_shown_together_when_dropping_the_next_link_makes_room(serve):
+    # at #start=1035 the two last rows take 138 characters with no next link; one row with its link took more
+    serve_captures(serve, MDN_CHILD_URL)
+    out = await _fetch_url_impl(f"{MDN_CHILD_URL}#start=1035", timeout=20, max_tokens=40)
+    assert "Showing 1035-1036 of 1036" in out["content"] and "Next page" not in out["content"]
+
+
+async def test_rows_are_fitted_to_the_configured_characters_per_token(serve):
+    # the outer cut uses the configured ratio; rows fitted at four characters a token were cut off unshown
+    from fetchaller.config import Config
+
+    serve_captures(serve, MDN_CHILD_URL)
+    out = await fetch_url(MDN_CHILD_URL, timeout=20, max_tokens=500, config=Config(data_dir=None, chars_per_token=2))
+    shown = int(re.search(r"Showing 1-(\d+) of", out["content"]).group(1))
+    assert "[Truncated" not in out["content"] and len(_rows(out["content"])) == shown
+
+
+async def test_a_brave_links_note_stands_outside_the_budget_the_page_was_fitted_to(serve, monkeypatch):
+    # the note naming the destination was added after the page was fitted, and the cut took the page's last row
+    serve_captures(serve, MDN_CHILD_URL)
+    monkeypatch.setattr("fetchaller.search.is_brave_result_link", lambda url: url.startswith("https://search.brave.com/"))
+
+    async def _resolved(url, browser_solver=None):
+        return {"url": f"{MDN_CHILD_URL}#start=2"}
+
+    monkeypatch.setattr("fetchaller.search.resolve_brave_link", _resolved)
+    out = await fetch_url("https://search.brave.com/go/v1/x", timeout=20, max_tokens=65)
+    shown = int(re.search(r"Showing 2-(\d+) of", out["content"]).group(1)) - 1
+    note = f"[Brave result link resolved to {MDN_CHILD_URL}#start=2]\n\n"
+    assert out["content"].startswith(note)
+    page = out["content"][len(note):]
+    assert "[Truncated" not in page and len(_rows(page)) == shown
+
+
 async def test_raw_returns_decompressed_text(serve):
     serve_captures(serve, OL_INDEX_URL)
     r = await _fetch_url_impl(OL_INDEX_URL, timeout=20, raw=True)
@@ -211,6 +259,16 @@ async def test_bomb_guard(serve, monkeypatch):
     serve({URL: (bomb, "application/x-gzip")})
     r = await _fetch_url_impl(URL, timeout=20)
     assert "exceeds" in r["error"] and "decompression bomb" in r["error"]
+
+
+def test_gunzip_reads_every_member_of_a_multi_member_file():
+    # gzip allows members back to back (what `cat a.gz b.gz` makes); each is part of the one file
+    assert sm.gunzip_bounded(gzip.compress(b"<urlset>") + gzip.compress(b"</urlset>")) == b"<urlset></urlset>"
+    with pytest.raises(sm.SitemapError, match="exceeds"):  # the cap covers the members together
+        sm.gunzip_bounded(gzip.compress(b"x" * 60) + gzip.compress(b"x" * 60), 100)
+    assert sm.gunzip_bounded(gzip.compress(b"<a/>") + b"\x00" + gzip.compress(b"<b/>") + b"\x00\x00") == b"<a/><b/>"
+    with pytest.raises(sm.SitemapError, match="members"):  # empty members take no output but cost work each
+        sm.gunzip_bounded(gzip.compress(b"") * (sm.MAX_GZIP_MEMBERS + 1))
 
 
 def test_gunzip_bounded_direct():

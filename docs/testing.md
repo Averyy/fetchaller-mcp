@@ -2,7 +2,7 @@
 
 ## Home Depot gateway recovery
 
-Fetchaller 3.9.0 pins published wafer 0.8.0. Omit `--wafer-path` to test
+Fetchaller 3.9.2 pins published wafer 0.8.2. Omit `--wafer-path` to test
 the installed release; the override below is only for wafer development.
 
 ```bash
@@ -80,7 +80,7 @@ Rules for live testing:
 - **Wait 5+ seconds between requests** to the same domain. Use `asyncio.sleep()` or just wait between manual tests.
 - **Always go through `fetch_url()`** — never make raw HTTP requests outside wafer.
 - **Save HTML responses to files** during development (`/tmp/alibaba_search.html`, etc.) and test parsing against saved files instead of hitting the site repeatedly. This is the fastest way to iterate on extraction code.
-- **Guard standalone scripts.** Put `asyncio.run(main())` under `if __name__ == "__main__":`. Isolated parsing uses spawned worker processes on macOS (a forkserver preloading `fetchaller.tools.fetch` on Linux); an unguarded script can run its live requests again in each worker and bypass process-local pacing. Prefer the stdio MCP smoke harness for acceptance checks.
+- **Guard standalone scripts.** Put `asyncio.run(main())` under `if __name__ == "__main__":`. Isolated parsing forks workers from a forkserver that preloads `fetchaller.tools.fetch` (Linux and macOS) and re-imports a script's main module; an unguarded script can run its live requests again in each worker and bypass process-local pacing. Prefer the stdio MCP smoke harness for acceptance checks.
 - **When blocked, stop.** Don't retry — you'll make it worse. Switch to saved HTML, fix the code, and try again after 10+ minutes.
 - **Test against the MCP tool** (not direct Python) when checking end-to-end — the MCP tool goes through wafer and has proper cookie caching.
 
@@ -489,7 +489,7 @@ copied into the docs as a constant, only as a dated measurement.
 
 ## Brave search with local wafer
 
-Fetchaller 3.9.0 pins published wafer 0.8.0; its lockfile pins the PyPI
+Fetchaller 3.9.2 pins published wafer 0.8.2; its lockfile pins the PyPI
 artifact. Test the released package with normal environment synchronization:
 
 ```bash

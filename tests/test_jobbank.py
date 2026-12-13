@@ -269,6 +269,36 @@ class TestDroppedKeyword:
 
         assert not api.keyword_ignored(first_page(matched), 24, first_page(listing), 30)
 
+    def test_a_keyword_dropping_one_posting_mid_page_is_not_called_ignored(self):
+        # A filter that leaves out one posting from the middle of a large listing keeps the order and nearly the
+        # count, but the posting is missing from inside the page: arrivals only ever add at the head of the later read.
+        listing = [str(50_001_000 - n) for n in range(1000)]
+        matched = listing[:10] + listing[11:]
+
+        def first_page(ids):
+            return [{"job_id": job_id} for job_id in ids[: api.PAGE_SIZE]]
+
+        assert not api.keyword_ignored(first_page(matched), 999, first_page(listing), 1000)
+
+    def test_arrivals_must_be_on_the_page_whose_count_rose_and_match_the_gain(self):
+        listing = [str(50_001_000 - n) for n in range(1000)]
+
+        def first_page(ids):
+            return [{"job_id": job_id} for job_id in ids[: api.PAGE_SIZE]]
+
+        newer = ["50001001", *listing]  # one posting newer than the listing's newest, on the keyword's page
+        # the keyword's count is the lower one, so its page cannot be the one a new posting arrived on
+        assert not api.keyword_ignored(first_page(newer), 999, first_page(listing), 1000)
+        # a count one higher with two newer postings on the page is not two arrivals
+        two_newer = ["50001002", "50001001", *listing]
+        assert not api.keyword_ignored(first_page(listing), 1000, first_page(two_newer), 1001)
+        # one arrival cannot push two postings off a page (a card the parser skipped makes a page short)
+        short = first_page(["50001001", *listing])[: api.PAGE_SIZE - 1]
+        assert not api.keyword_ignored(first_page(listing), 1000, short, 1001)
+        # an id int() refuses (over 4,300 digits) declines the inference instead of failing the search
+        huge = first_page(["9" * 5000, *listing])
+        assert not api.keyword_ignored(first_page(listing), 1000, huge, 1001)
+
 
 class TestUnresolvedLocation:
     async def test_unresolved_location_is_reported_and_filtered_locally(self, board):

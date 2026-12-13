@@ -458,7 +458,8 @@ def render_page(url: str, html: str, product_id: str) -> dict:
     complete = label_is_complete(serving, calories, nutrients)
     others = [c for c in children if c is not child]
     if others:
-        listed = "; ".join(f"item {c.get('id')} UPC {c.get('upc') or '-'}" for c in others)
+        # each sibling's code passes the same check as this item's: a padded item number is no UPC
+        listed = "; ".join(f"item {c.get('id')} UPC {_barcode(c, multipack)[0] or '-'}" for c in others)
         notes.append(f"The product has {len(children)} items (variants); this page's is item {item}. Others: {listed}.")
 
     record = None

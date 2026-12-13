@@ -102,10 +102,14 @@ def _process_context() -> multiprocessing.context.BaseContext:
         # This fallback is limited to those interactive development entrypoints;
         # the MCP server and normal scripts use an isolated clean-start method.
         return multiprocessing.get_context("fork")
-    if sys.platform.startswith("linux") and "forkserver" in methods:
+    if (sys.platform.startswith("linux") or sys.platform == "darwin") and "forkserver" in methods:
         # Forkserver keeps worker creation isolated from the MCP server's
-        # threads without paying Rosetta's synchronous spawn/import penalty
-        # on every conversion.
+        # threads without paying a spawn's interpreter start and parser
+        # imports on every conversion. macOS spawned until 3.9.2: a worker
+        # that did nothing took 1-3 s to start on a loaded Mac, and search
+        # parses ran out their 10 s (2026-12-12). The forkserver itself is a
+        # fresh single-threaded interpreter, and the preload starts no
+        # threads, so forking it is safe on macOS too.
         context = multiprocessing.get_context("forkserver")
         context.set_forkserver_preload(list(_FORKSERVER_PRELOAD))
         return context

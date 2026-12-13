@@ -48,7 +48,7 @@ from ..page import SiteHandler, register
 from ..product import Offer, render_product
 from ..upc import site_code
 from ._http import Transport
-from ._rsc import resolve, rsc_rows, rsc_text
+from ._rsc import Resolver, resolve, rsc_rows, rsc_text
 
 HOSTS = ("www.londondrugs.com", "londondrugs.com")
 ORIGIN = "https://www.londondrugs.com"
@@ -103,7 +103,7 @@ def parse_url(url: str) -> Target | None:
     page = 1
     raw_page = (qs.get("page") or [""])[0]
     if raw_page:
-        if not raw_page.isdigit() or int(raw_page) < 1:
+        if not raw_page.isdecimal() or int(raw_page) < 1:
             return Target("unserved", problem=f"page={raw_page!r} is not a page number; pages count from 1")
         page = int(raw_page)
     if found_category:
@@ -152,9 +152,13 @@ def _val(value):
     return None if value == "$undefined" else value
 
 
+_DECODER = json.JSONDecoder()
+MAX_LISTING_CANDIDATES = 20
+
+
 def _decode_at(text: str, start: int):
     try:
-        return json.JSONDecoder().raw_decode(text[start:])[0]
+        return _DECODER.raw_decode(text, start)[0]  # in place: a copy of the rest of the page per candidate grew
     except ValueError:
         return None
 
@@ -271,7 +275,7 @@ class PageError(Exception):
 
 def read_product_object(page_html: str, code: str) -> dict:
     rows = rsc_rows(rsc_text(page_html))
-    for _rid, (kind, body) in rows.items():
+    for rid, (kind, body) in rows.items():
         if kind != "J" or not body.startswith("{") or f'"productCode":"{code}"' not in body or '"productName"' not in body:
             continue
         try:
@@ -279,7 +283,7 @@ def read_product_object(page_html: str, code: str) -> dict:
         except ValueError:
             continue
         if isinstance(obj, dict) and obj.get("productCode") == code and ("upc" in obj or "fullDescription" in obj):
-            return resolve(rows, obj)
+            return resolve(rows, f"${rid}")  # by its row, so a reference back to it is a cycle from the start
     raise PageError(f"the page carries no product record for {code}")
 
 
@@ -395,12 +399,16 @@ class PageListing:
 def read_page_listing(page_html: str) -> PageListing | None:
     """The product grid of a category or search page, from its RSC payload. None: no grid."""
     text = rsc_text(page_html)
-    rows = rsc_rows(text)
-    for found in re.finditer(r'\{"products":"\$', text):
+    page = Resolver(rsc_rows(text))  # one budget for the page, however many candidates it holds
+    for n, found in enumerate(re.finditer(r'\{"products":"\$', text)):
+        if n >= MAX_LISTING_CANDIDATES:
+            break  # a real page carries one or two; each decode of a malformed one costs a scan of the page
         props = _decode_at(text, found.start())
         if not isinstance(props, dict) or "totalCount" not in props:
             continue
-        items = resolve(rows, props.get("products"))
+        if not props.get("categoryId") and "query" not in props:
+            continue  # neither a category's grid nor a search's: its products are never read
+        items = page.resolve(props.get("products"))
         items = items if isinstance(items, list) else []
         total, count = _count(props.get("totalCount")), _count(props.get("pageCount"))
         size = _count(props.get("pageSize")) or PAGE_SIZE
@@ -423,9 +431,10 @@ def action_result(text: str, field: str) -> dict:
     if kind != "J":
         raise PageError("the action answer carries no result row")
     try:
-        answer = resolve(rows, json.loads(body))
+        json.loads(body)
     except ValueError:
         raise PageError("the action answer's result row is not JSON") from None
+    answer = resolve(rows, "$1")  # by its row, so a reference back to it is a cycle from the start
     if not isinstance(answer, dict) or not answer.get("isSuccess"):
         raise PageError("the site reports the action failed")
     result = (answer.get("data") or {}).get(field)

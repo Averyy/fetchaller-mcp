@@ -10,7 +10,7 @@ import pytest
 
 from fetchaller.food import page
 from fetchaller.food.page import SiteHandler, get_grocery
-from fetchaller.tools.fetch import _fetch_url_impl
+from fetchaller.tools.fetch import _fetch_url_impl, default_timeout
 
 
 async def _allow_host(hostname):
@@ -209,18 +209,32 @@ def test_a_handler_never_matches_a_url_off_its_own_hosts():
 
 
 async def test_a_handler_that_raises_while_matching_leaves_fetch_on_the_html_path(sites, monkeypatch):
-    async def _block_host(hostname):
-        from fetchaller.security.ssrf import HostVerdict
+    from types import SimpleNamespace
 
-        return HostVerdict(hostname, True, [])
+    from fetchaller.security.ssrf import HostVerdict
+
+    async def _allow(hostname):
+        return HostVerdict(hostname, False, ["93.184.216.34"])
+
+    called, sent = [], []
 
     def broken(url):
+        called.append(url)
         raise RuntimeError("broken site module")
 
-    monkeypatch.setattr("fetchaller.tools.fetch.check_host", _block_host)
-    sites.append(SiteHandler("broken", {"fakegrocer.test"}, broken, None))
-    out = await _fetch_url_impl("https://fakegrocer.test/p/4", timeout=1)
-    assert "error" in out and "broken site module" not in out["error"]
+    async def _status_only(self, *args, **kwargs):  # the HTML path's request, answered with a bare 404
+        sent.append(args[-1])
+        return SimpleNamespace(status_code=404, url=args[-1], headers={}, text="", content=b"")
+
+    monkeypatch.setattr("fetchaller.tools.fetch.check_host", _allow)
+    monkeypatch.setattr("wafer.AsyncSession.get", _status_only)
+    monkeypatch.setattr("wafer.AsyncSession.request", _status_only)
+    sites.append(SiteHandler("broken", {"fakegrocer.test"}, broken, None, cold_solve=True))
+    # fetch's timeout is chosen before anything is sent: the broken matcher runs there and leaves the configured one
+    assert default_timeout("https://fakegrocer.test/p/4", 10) == 10 and called
+    out = await _fetch_url_impl("https://fakegrocer.test/p/4", timeout=5)
+    assert sent == ["https://fakegrocer.test/p/4"]  # read on the HTML path, not answered by the grocery dispatcher
+    assert "404" in out["error"] and "broken site module" not in out["error"]
 
 
 def test_a_site_module_that_fails_to_import_leaves_the_others_registered(monkeypatch):
@@ -236,3 +250,28 @@ def test_a_site_module_that_fails_to_import_leaves_the_others_registered(monkeyp
     monkeypatch.setattr(real, "_loaded", False)
     real.load_sites()
     assert real.is_grocery("https://www.metro.ca/en/online-grocery/aisles/pantry/p/065633134652")
+
+
+async def test_a_page_priced_where_the_caller_is_placed_is_read_again_not_served_from_the_cache(sites, monkeypatch):
+    """The store behind a Walmart.ca, Voila or unpinned Kroger price is picked from the caller's IP or the
+    session at read time, so a cached page can carry another store's prices: only other sites' pages are cached."""
+    from fetchaller.cache.response_cache import ResponseCache
+    from fetchaller.security.ssrf import HostVerdict
+
+    async def _allow(hostname):
+        return HostVerdict(hostname, False, [])
+
+    reads = []
+
+    async def handle(url, *, timeout, browser_solver):
+        reads.append(url)
+        return {"content": f"# page {len(reads)}"}
+
+    monkeypatch.setattr("fetchaller.tools.fetch.check_host", _allow)
+    sites.append(SiteHandler("placed", {"placed.test"}, lambda url: True, handle, location_by_caller=True))
+    sites.append(SiteHandler("pinned", {"pinned.test"}, lambda url: True, handle))
+    cache = ResponseCache()
+    for url in ("https://placed.test/p/1", "https://pinned.test/p/1"):
+        for _ in range(2):
+            assert "content" in await _fetch_url_impl(url, timeout=5, cache=cache)
+    assert reads == ["https://placed.test/p/1", "https://placed.test/p/1", "https://pinned.test/p/1"]

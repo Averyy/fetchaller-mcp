@@ -334,13 +334,13 @@ async def _get(
         raise SourceError(f"{where} failed: {exc}") from None
 
     status = resp.status_code
-    if status == 429:
-        raise _rate_limited(b, where, resp.retry_after)
     if getattr(resp, "challenge_type", None):  # wafer returns (max_rotations=0) a challenge its solve did not clear
         outcome = getattr(resp, "browser_outcome", None)
         if solve_ran_out(timeout, SOLVER_REQUEST_TIMEOUT, outcome):
             raise ran_out(resp.challenge_type)
         raise _challenge_error(where, resp.challenge_type, status, browser_outcome=outcome)
+    if status == 429:
+        raise _rate_limited(b, where, resp.retry_after)
     text = resp.text or ""
     if _looks_like_datadome(text):
         raise _challenge_error(where, "datadome", status)
@@ -354,7 +354,7 @@ def _parse_id(value) -> str | None:
         return str(value)
     if isinstance(value, str):
         s = value.strip()
-        if s.isascii() and s.isdigit() and int(s) > 0:
+        if s.isascii() and s.isdecimal() and int(s) > 0:
             return s
     return None
 
@@ -553,14 +553,14 @@ def _clean_upc_str(value) -> str | None:
     if not isinstance(value, str):
         return None
     s = value.strip()
-    if not (s.isascii() and s.isdigit()) or _is_plu(s):
+    if not (s.isascii() and s.isdecimal()) or _is_plu(s):
         return None
     return s
 
 
 def select_matching_hit(products: list[dict], expected_upc: str, label: str = "Ahold") -> dict | None:
     """Return the first search hit whose ``upc`` equals ``expected_upc`` exactly (never matching PLUs)."""
-    if not expected_upc or not (expected_upc.isascii() and expected_upc.isdigit()) or _is_plu(expected_upc):
+    if not expected_upc or not (expected_upc.isascii() and expected_upc.isdecimal()) or _is_plu(expected_upc):
         return None
     for hit in products:
         if not isinstance(hit, dict):
@@ -631,7 +631,7 @@ def site_upc(raw) -> SiteCode:
     so the code is a stem: completed (never read as a full code that happens to pass), then held to the shared
     rule (PLUs and store-assigned codes are not UPCs)."""
     cleaned = raw.strip() if isinstance(raw, str) else ""
-    if not (cleaned.isascii() and cleaned.isdigit()):
+    if not (cleaned.isascii() and cleaned.isdecimal()):
         return SiteCode(None, None, f"The site's code {raw!r} is not a barcode." if cleaned else None)
     if 5 < len(cleaned) < 10:
         cleaned = cleaned.zfill(10)  # a stem that lost more leading zeros than usual

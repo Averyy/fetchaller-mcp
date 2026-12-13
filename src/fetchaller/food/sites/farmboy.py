@@ -86,7 +86,7 @@ def parse_url(url: str) -> Target | None:
     page_raw = (qs.get("_products_pagination") or [""])[0]
     page, notes = 1, []
     if page_raw:
-        if not page_raw.isdigit() or int(page_raw) < 1:
+        if not page_raw.isdecimal() or int(page_raw) < 1:
             return Target("unserved", problem=f"_products_pagination={page_raw!r} is not a page number; pages count from 1")
         page = int(page_raw)
     query = " ".join((qs.get("_search") or [""])[0].split())
@@ -111,7 +111,7 @@ def parse_url(url: str) -> Target | None:
             return Target("product", slug=rest[0])
         return None
     # /fb-products/<slug>[/<child>...][/page/N]
-    if len(rest) >= 2 and rest[-2] == "page" and rest[-1].isdigit():
+    if len(rest) >= 2 and rest[-2] == "page" and rest[-1].isdecimal():
         if page_raw:
             return Target("unserved", problem="the URL gives its page twice (/page/N/ and _products_pagination)")
         page, rest = int(rest[-1]), rest[:-2]
@@ -300,7 +300,7 @@ def render_shop_page(page_html: str, slug: str, url: str) -> str:
         lines = []
         for v in variants:
             vp = [float(sp["price"]) for o in _as_list(v.get("offers")) for sp in _as_list(o.get("priceSpecification"))
-                  if str(sp.get("price") or "").replace(".", "", 1).isdigit()]
+                  if str(sp.get("price") or "").replace(".", "", 1).isdecimal()]
             sku = f", item {v['sku']}" if v.get("sku") else ""
             lines.append(f"{v.get('name') or '-'}: {f'${vp[0]:.2f}' if vp else '-'}{sku}")
         details[f"Variants ({len(variants)})"] = "; ".join(lines)

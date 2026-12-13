@@ -95,9 +95,11 @@ class Transport:
     def _site_challenge(self, resp) -> str | None:
         return self.challenge_check(resp) if self.challenge_check is not None and resp is not None else None
 
-    def _hold_429(self, where: str):
-        self.limiter.defer(60.0)
-        raise SourceError(f"{where} is rate limited (HTTP 429); not asking again for 60s")
+    def _hold_429(self, where: str, retry_after: float | None = None):
+        """Hold the host as long as the 429's Retry-After asks (capped at an hour), else 60 s."""
+        wait = min(retry_after, 3600.0) if retry_after and retry_after > 0 else 60.0
+        self.limiter.defer(wait)
+        raise SourceError(f"{where} is rate limited (HTTP 429); not asking again for {wait:.0f}s")
 
     @staticmethod
     def _unsolved(where: str, kind: str, given: float, cap: float, outcome: str | None) -> SourceError | None:
@@ -172,9 +174,7 @@ class Transport:
             except wafer.WaferTimeout as exc:
                 raise timed_out(where, exc, given, cap, solving=solver is not None) from None
             except wafer.RateLimited as exc:
-                wait = min(exc.retry_after, 3600.0) if exc.retry_after and exc.retry_after > 0 else 60.0
-                self.limiter.defer(wait)
-                raise SourceError(f"{where} is rate limited (HTTP 429); not asking again for {wait:.0f}s") from None
+                self._hold_429(where, exc.retry_after)
             except wafer.ChallengeDetected as exc:
                 # A challenge wafer names, whatever its status (a 429 included): the solver's, never a hold.
                 kind = exc.challenge_type or "a"
@@ -191,7 +191,7 @@ class Transport:
                 if kind is None and not flagged and resp.status_code == 429:
                     # A rate limit: held before any solver, since a browser would hit the same limit. A 429 that wafer
                     # (>= 0.8.0: BJ's cpr_chlge as "akamai") or the site's check names a challenge goes to the solver.
-                    self._hold_429(where)
+                    self._hold_429(where, getattr(resp, "retry_after", None))
                 if kind is None and flagged and solver is not None and (error := self._unsolved(
                         where, flagged, given, cap, getattr(resp, "browser_outcome", None))):
                     raise error  # wafer returns (with max_rotations=0) a challenge its solve did not clear

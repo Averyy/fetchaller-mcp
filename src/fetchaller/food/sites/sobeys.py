@@ -694,7 +694,7 @@ async def read_listing(target: Target, url: str, *, deadline: float, now: float 
     banner = target.banner
     if target.page is None:
         page = 0
-    elif target.page.isdigit() and int(target.page) >= 1:
+    elif target.page.isdecimal() and int(target.page) >= 1:
         page = int(target.page) - 1
     else:
         return {"error": f"page={target.page!r} is not a page number; pages count from 1"}

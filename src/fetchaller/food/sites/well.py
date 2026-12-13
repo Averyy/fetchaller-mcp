@@ -113,7 +113,7 @@ def parse_url(url: str) -> Target | None:
     page = 1
     raw_page = (qs.get("page") or [""])[0]
     if raw_page:
-        if not raw_page.isdigit():
+        if not raw_page.isdecimal():
             return Target("unserved", problem=f"page={raw_page!r} is not a page number; pages count from 1")
         page = max(int(raw_page), 1)  # the site's own "First" link is page=0
     sort = (qs.get("sort") or [""])[0]
@@ -490,7 +490,7 @@ def parse_grid(markup: str) -> tuple[list[ListingRow], int | None, bool]:
     if grid is None:
         return [], None, False
     total_raw = grid.get("data-total")
-    total = int(total_raw) if isinstance(total_raw, str) and total_raw.isdigit() else None
+    total = int(total_raw) if isinstance(total_raw, str) and total_raw.isdecimal() else None
     rows: list[ListingRow] = []
     for item in grid.select("div.grid__item"):
         product = item.select_one("div.product-item")

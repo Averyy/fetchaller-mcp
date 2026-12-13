@@ -88,13 +88,13 @@ def parse_url(url: str) -> Target | None:
         notes = (f"The URL's {', '.join(ignored)} parameter(s) are not part of the site's range query and are not "
                  "applied.",) if ignored else ()
         page = next((v for k, v in kept if k == "page"), "0")
-        return Target("range", path, kept, page=int(page) if page.isdigit() else -1, notes=notes)
+        return Target("range", path, kept, page=int(page) if page.isdecimal() else -1, notes=notes)
     if path == "/search-results":
         term = " ".join(next((v for k, v in pairs if k == "term"), "").split())
         slot = next((v for k, v in pairs if k == "page"), "")
         fields = slot.split(",")
         products_page = fields[1] if len(fields) > 1 else ""
-        return Target("search", path, term=term, page=int(products_page) if products_page.isdigit() else 0)
+        return Target("search", path, term=term, page=int(products_page) if products_page.isdecimal() else 0)
     if _PRODUCT.match(path):
         return Target("product", path)
     return None
@@ -288,7 +288,7 @@ def render_range(data: dict, target: Target) -> dict:
         return {"error": error}
     query = _range_query(target)
     per_page = int(paging.get("rows_per_page") or 0)
-    asked = next((int(v) for k, v in query if k == "items_per_page" and v.isdigit()), None)
+    asked = next((int(v) for k, v in query if k == "items_per_page" and v.isdecimal()), None)
     if asked is not None and per_page and asked != per_page:
         return {"error": f"Dempster's answered {per_page} rows a page for items_per_page={asked}: the site accepts "
                          "6, 12, 18 or 24"}

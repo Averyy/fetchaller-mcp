@@ -122,7 +122,7 @@ def parse_url(url: str) -> Target | None:
         return None
     path = parts.path.rstrip("/") or "/"
     offset_raw = (qs.get("offset") or ["0"])[0]
-    offset = int(offset_raw) if offset_raw.isdigit() else 0
+    offset = int(offset_raw) if offset_raw.isdecimal() else 0
     token = (qs.get("pageToken") or [""])[0]
     if token and not re.fullmatch(r"[A-Za-z0-9_=+/-]{1,200}", token):
         token = ""

@@ -696,6 +696,14 @@ class TestPostRedirectsAreStillSsrfChecked:
         # The redirect target was validated BEFORE any connection to it.
         assert "169.254.169.254" in seen
 
+    async def test_a_refused_redirect_names_its_host_but_not_what_its_url_carries(self, monkeypatch):
+        # a redirect to an internal callback can carry an authorization code, or credentials in the userinfo
+        _, result = await self._redirect_to(
+            monkeypatch, "http://user:secret@10.0.0.5/oauth/callback?code=abc123#frag", method="GET"
+        )
+        assert "10.0.0.5" in result["error"]
+        assert not any(part in result["error"] for part in ("secret", "user:", "abc123", "callback", "frag"))
+
     async def test_post_redirect_to_a_public_host_is_validated_and_pinned(self, monkeypatch):
         seen, _ = await self._redirect_to(monkeypatch, "https://elsewhere.example/y")
 

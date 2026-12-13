@@ -1,5 +1,66 @@
 # Changelog
 
+## 3.9.2 (2026-12-13)
+
+Pins wafer 0.8.2, which reads eBay from a Linux deploy:
+- an identity Akamai turns away rotates to Safari;
+- eBay's splash puzzle is answered without a browser (cryptography >= 44);
+- with `cache_dir`, the next session comes back as the identity that earned
+  the cookies.
+
+In the image, eBay searches passed on a first visit and on each return visit
+to one data volume. From 0.8.1: Akamai's "Access Denied" 403 on a session that
+already holds Akamai's cookies is an `akamai` challenge, and an API call
+refused that way is cleared on its same-site calling page.
+
+- The image's browser is Chrome for Testing 159.0.8154.59, the major version
+  wafer presents (wafer reports 159.0.8154.58; a test holds the majors equal). 3.9.0 and 3.9.1 kept Chrome 158, and the preflighted solver
+  makes every session claim the installed browser, so the deploy presented a
+  Chrome one release behind stable. eBay searches failed there (eBay's error
+  page after the solve) while macOS, on Chrome 159, read them; whether this was
+  the whole cause is unconfirmed.
+- On macOS, parser workers fork from the preloaded forkserver, as on Linux,
+  instead of each spawning a fresh interpreter: about 0.2 s per search parse
+  instead of 1 s, so a busy Mac no longer runs Google and DDG parses past their
+  10 s limit. A failed Google parse logs whether it ran out of time.
+- realtor.ca: a 403 that wafer returns from `api2.realtor.ca`, rather than
+  raises as a challenge, now re-clears the front page once and replays, like
+  the challenge does. The returned 403 logs the start of the page that came
+  back (addresses masked, digits removed); the raised challenge logs its type.
+  One such 403 failed the v3.9.0 and v3.9.1 tag builds' smoke gate.
+- `fetch`'s start log shows the timeout it runs with; with none given it
+  showed 10 s even where the URL raised it to 45 s.
+- `fetch` with no timeout no longer fails before it starts on a grocery URL
+  whose page number `int()` cannot read (`page=²`); site matchers accept only
+  digits `int()` reads, and a matcher that fails leaves the configured timeout.
+- Rexall: a page still drawn for another postal code is reported without that
+  code, which the site picks from the server's IP.
+- Walmart.ca, Voila, Kroger and Bulk Barn pages are no longer served from the
+  response cache: the store or region they name is picked at read time.
+- Costco.ca and London Drugs: page data whose references expand past 200,000
+  values (a string counts once per 64 characters) is an error, not a stalled
+  server; a row met again inside its own expansion is dropped.
+- AliExpress: a product MTop says is not sold to the ship-to country is
+  reported as that, not "MTop API may be blocked", on every fallback, even when
+  the reviews request or the browser read fails; a product read whose reviews
+  did not come back is returned but not cached, so a retry can get them.
+- Grocery readers: a 429 wafer names a challenge is reported as the challenge,
+  not held as a rate limit, and a returned 429 is held for its Retry-After.
+- Sitemaps: every member of a multi-member gzip is read (zero padding between
+  members allowed, at most 1,000 members); rows are fitted with the configured
+  characters per token; a `maxTokens` too small for one whole row is an error
+  instead of a skipped row. The note naming a Brave link's destination, or the
+  Vacuum Wars cached-copy fallback, stands outside `maxTokens`, so it never cuts
+  the end of a page or a JSON document fitted to it.
+- Voila drops expired page cursors (and the search words with them) and keeps
+  at most 64; Ahold's next-page link keeps the suggestion it read for an empty
+  search; Job Bank calls a keyword ignored only when the postings one page
+  lacks are newer arrivals on the page whose count rose, as many as it rose; Costco.ca checks every variant's code before calling it
+  a UPC.
+- Logs: Shoppers Drug Mart and Loblaw errors are logged without the search
+  words, realtor.ca's refusal excerpt with IP addresses masked and no digits, and a refused
+  redirect's error names only its host.
+
 ## 3.9.1 (2026-12-11)
 
 - `fetch` waits 45 s by default, not 10, for a page that can need a browser

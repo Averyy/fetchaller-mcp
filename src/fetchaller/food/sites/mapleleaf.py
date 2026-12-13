@@ -98,9 +98,9 @@ def parse_url(url: str) -> Target | None:
         page, search, facets, ignored, per_page = 1, "", [], [], DEFAULT_PER_PAGE
         for key, value in qs:
             if key == "fwp_paged":
-                page = int(value) if value.isdigit() and int(value) > 0 else 1
+                page = int(value) if value.isdecimal() and int(value) > 0 else 1
             elif key == "fwp_per_page":
-                if value.isdigit() and int(value) in PER_PAGE_OPTIONS:
+                if value.isdecimal() and int(value) in PER_PAGE_OPTIONS:
                     per_page = int(value)
                 else:
                     ignored.append(f"fwp_per_page={value} (the site offers {', '.join(map(str, PER_PAGE_OPTIONS))}; "

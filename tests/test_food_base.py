@@ -98,7 +98,12 @@ async def test_a_referer_is_sent_as_a_browser_sends_it():
 # ------------------------------------------------------------------ holds, challenges, other statuses, redirects
 
 
-@pytest.mark.parametrize(("answer", "held"), [(_resp(429), 60), (wafer.RateLimited(URL, retry_after=30), 30)])
+@pytest.mark.parametrize(("answer", "held"), [
+    (_resp(429), 60),
+    (wafer.RateLimited(URL, retry_after=30), 30),
+    # a returned 429 is held as long as its Retry-After asks, as a raised one is
+    (wafer.WaferResponse(status_code=429, headers={"retry-after": "600"}, url=URL, text=""), 600),
+])
 async def test_a_429_holds_the_host_and_never_goes_to_the_solver(virtual_clock, answer, held):
     transport, session = _transport(answer)
     solved = _solving(transport)

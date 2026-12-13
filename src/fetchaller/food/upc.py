@@ -107,7 +107,7 @@ def complete_stem(code: str) -> tuple[str, str]:
 def is_produce_plu(code: str) -> bool:
     """An IFPS produce PLU: 3000-4999, or one of those after an 8 (retired) or 9 (organic). Other 4-5 digit codes
     are the store's own lookup codes (bulk foods, deli)."""
-    return code.isdigit() and (
+    return code.isdecimal() and (
         (len(code) == 4 and "3000" <= code <= "4999") or (len(code) == 5 and code[0] in "89" and "3" <= code[1] <= "4")
     )
 
@@ -117,7 +117,7 @@ def short_code(raw: str | int | None) -> str | None:
     width), else None."""
     digits = str(raw if raw is not None else "").strip()
     significant = digits.lstrip("0")
-    return significant if digits.isascii() and digits.isdigit() and 0 < len(significant) <= 5 else None
+    return significant if digits.isascii() and digits.isdecimal() and 0 < len(significant) <= 5 else None
 
 
 def short_code_kind(code: str) -> str:

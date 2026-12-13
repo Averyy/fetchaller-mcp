@@ -4,8 +4,8 @@
 FROM python:3.14.11-slim-bookworm@sha256:b295aff0442bf828c71e01c8e6f4eab2076635fd84acc31099132efda6baffb7
 
 ARG TARGETARCH
-ARG CHROME_VERSION=158.0.8127.88
-ARG CHROME_SHA256=59e3b43f8b3aaa292238fbdcfb36a93127debd53e212510dcdc2cc8812b4b57e
+ARG CHROME_VERSION=159.0.8154.59
+ARG CHROME_SHA256=90a50ae501264dcba9ebacf3986475a8ca4fc42c455d06e431da85bea4cca423
 
 WORKDIR /app
 
@@ -42,8 +42,8 @@ ENV HF_HOME=/app/model-cache
 #
 # A session that solves anything in the browser takes on the browser's own
 # version, so the browser and the plain client must name the same Chrome.
-# wreq's newest TLS profile is 154; wafer claims current stable over it (158
-# since wafer 0.7.17), because eBay's Akamai refused Linux clients claiming 154
+# wreq's newest TLS profile is 154; wafer claims current stable over it (159
+# since wafer 0.8.0), because eBay's Akamai refused Linux clients claiming 154
 # where it served ones claiming 157 with identical TLS and HTTP/2 (alternating
 # runs, 2026-11-03).
 # With this image's browser on 154, every cold eBay search failed fetch's 10 s

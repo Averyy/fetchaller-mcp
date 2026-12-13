@@ -371,12 +371,15 @@ async def read_product(target: Target, url: str, reader: _Reader) -> dict:
 # ---------------------------------------------------------------- listings
 
 
-def _paging_url(url: str, start: int) -> str:
-    """``url`` with fetchaller's own ``start`` offset set; the sites' pages ignore it."""
+def _paging_url(url: str, start: int, *, keywords: str | None = None) -> str:
+    """``url`` with fetchaller's own ``start`` offset set (the sites' pages ignore it), and a search's path keywords
+    replaced by ``keywords`` when given: the suggestion the site read for an empty first page, which it never
+    reads in place of a search asked at an offset."""
     parts = urlsplit(url)
+    path = f"/product-search/{quote(keywords, safe='')}" if keywords else parts.path
     qs = [(k, v) for k, values in parse_qs(parts.query, keep_blank_values=True).items() if k != "start" for v in values]
     qs.append(("start", str(start)))
-    return urlunsplit((parts.scheme, parts.netloc, parts.path, urlencode(qs, quote_via=quote), ""))
+    return urlunsplit((parts.scheme, parts.netloc, path, urlencode(qs, quote_via=quote), ""))
 
 
 def _row(banner: str, product: dict) -> ListingRow:
@@ -411,7 +414,7 @@ def _validate(target: Target, b: core.Banner) -> tuple[int, str, str] | dict:
     """(start, sort, filter) from the URL, or an error for a value the API would silently ignore."""
     start = 0
     if target.start is not None:
-        if not (target.start.isascii() and target.start.isdigit()):
+        if not (target.start.isascii() and target.start.isdecimal()):
             return {"error": f"start={target.start!r} is not an offset; offsets count rows from 0"}
         start = int(target.start)
     sort = target.sort or "bestMatch asc"
@@ -514,7 +517,7 @@ async def read_listing(target: Target, url: str, reader: _Reader) -> dict:
         page=start // rows_per_page + 1 if start % rows_per_page == 0 else None,
         page_size=rows_per_page,
         first_row=start + 1,
-        next_url=_paging_url(url, next_start) if has_next else None,
+        next_url=_paging_url(url, next_start, keywords=searched if suggestion else None) if has_next else None,
         notes=notes,
         query=searched if target.kind == "search" else None,
     )

@@ -395,6 +395,13 @@ async def test_empty_search_reads_the_sites_own_suggestion(monkeypatch):
     assert "found nothing for 'chereos' and suggested 'cheerios'" in md
 
 
+def test_the_next_page_of_a_suggested_search_is_the_suggestion_s():
+    # the site corrects only an empty first page: a misspelling asked at an offset is never corrected, so the
+    # next-page link carries the suggestion (the recorded suggestion fits one page, so this is the link alone)
+    nxt = site._paging_url(f"{SS}/product-search/chereos?sort=price%20asc", 40, keywords="cheerios")
+    assert nxt == f"{SS}/product-search/cheerios?sort=price%20asc&start=40"
+
+
 async def test_search_204_past_the_end_is_an_error(monkeypatch):
     # Stop & Shop answered start=10000 of "cereal" with HTTP 204 and no body (2026-12-10)
     install(monkeypatch, lambda url: reply("", 204))

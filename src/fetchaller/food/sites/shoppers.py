@@ -47,7 +47,7 @@ from dataclasses import dataclass
 from urllib.parse import parse_qsl, quote, urlencode, urlsplit
 
 from ... import ratelimit
-from .._base import MIN_REQUEST_BUDGET, SourceError, log, store_date
+from .._base import MIN_REQUEST_BUDGET, SourceError, log, store_date, without_query
 from ..listing import Listing, ListingRow, render_listing
 from ..page import SiteHandler, register
 from ..product import Offer, render_product
@@ -123,7 +123,7 @@ def parse_url(url: str) -> Target | None:
     page = 1
     raw_page = qs.get("page", "")
     if raw_page:
-        if not raw_page.isdigit() or int(raw_page) < 1:
+        if not raw_page.isdecimal() or int(raw_page) < 1:
             return Target("unserved", problem=f"page={raw_page!r} is not a page number; pages count from 1")
         page = int(raw_page)
     params = tuple(
@@ -238,7 +238,7 @@ def _code(code) -> tuple[str | None, str | None]:
     text = str(code or "").strip()
     if not text:
         return None, None
-    if not text.isdigit():
+    if not text.isdecimal():
         return None, None
     judged = site_code(text)
     return judged.upc, judged.note
@@ -652,7 +652,7 @@ async def handle(url: str, *, timeout: float, browser_solver=None) -> dict | Non
             return await read_product(target, deadline=deadline, browser_solver=browser_solver)
         return await read_listing(target, deadline=deadline, browser_solver=browser_solver)
     except SourceError as exc:
-        log(f"shoppers {target.kind}: {exc}")
+        log(f"shoppers {target.kind}: {without_query(str(exc), getattr(target, 'query', None))}")
         return {"error": str(exc)}
 
 

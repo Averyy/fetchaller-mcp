@@ -130,7 +130,7 @@ def parse_url(url: str) -> Target | None:
     for name, low, high in (("page", 1, 10000), ("pageSize", 1, MAX_PAGE_SIZE_ROWS)):
         if name in qs:
             raw = qs[name][0].strip()
-            if not raw.isdigit() or not low <= int(raw) <= high:
+            if not raw.isdecimal() or not low <= int(raw) <= high:
                 problem = problem or f"{name}={qs[name][0]!r} is not a whole number from {low} to {high}"
             elif name == "page":
                 page = int(raw)
@@ -149,7 +149,7 @@ def parse_url(url: str) -> Target | None:
         return Target("search", query=query, club=club, page=page, size=size, problem=problem)
     if match := _CATEGORY.match(path):
         segments = [s for s in match.group("path").split("/") if s]
-        if segments and segments[-1].isdigit():  # the site's `/category/.../<numeric id>` form
+        if segments and segments[-1].isdecimal():  # the site's `/category/.../<numeric id>` form
             segments.pop()
         if not segments:
             return None

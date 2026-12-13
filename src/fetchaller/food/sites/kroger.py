@@ -183,7 +183,7 @@ def parse_url(url: str) -> Target | None:
     if listing:
         page = 1
         if page_values:
-            if not page_values[-1].isdigit() or int(page_values[-1]) < 1:
+            if not page_values[-1].isdecimal() or int(page_values[-1]) < 1:
                 return Target("unserved", banner, path=path, problem=f"page must be a positive integer, not {page_values[-1]!r}")
             page = int(page_values[-1])
     if path == "/search":
@@ -263,11 +263,11 @@ async def _get(t: Target, *, deadline: float, browser_solver, what: str) -> str:
     except wafer.WaferError as exc:
         raise SourceError(f"{where} failed: {exc}") from None
     status = resp.status_code
-    if status == 429:
-        raise core._rate_limited(b, resp.retry_after)
     if getattr(resp, "challenge_type", None):  # wafer returns (max_rotations=0) a challenge its solve did not clear
         raise _challenged(where, resp.challenge_type, status, browser_solver, getattr(resp, "browser_outcome", None),
                           given=timeout, cap=per_request)
+    if status == 429:
+        raise core._rate_limited(b, resp.retry_after)
     if 300 <= status < 400:
         raise SourceError(f"{where} redirected (HTTP {status}) to {resp.headers.get('location') or 'another page'}; not followed")
     if status != 200:
@@ -880,4 +880,4 @@ async def handle(url: str, *, timeout: float, browser_solver=None) -> dict | Non
         return {"error": str(exc)}
 
 
-SITE = register(SiteHandler("kroger", frozenset(_HOSTS), matches, handle, cold_solve=True))
+SITE = register(SiteHandler("kroger", frozenset(_HOSTS), matches, handle, cold_solve=True, location_by_caller=True))

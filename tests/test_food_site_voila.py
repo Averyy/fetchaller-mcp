@@ -14,6 +14,7 @@ https://voila.ca/ after a product read, 2026-12-10), cut to its state script and
 ``session.metadata``, the session identifiers in it scrubbed; every test's plain session starts with that region read.
 """
 
+import asyncio
 import json
 import time
 from pathlib import Path
@@ -554,6 +555,14 @@ async def test_search_with_no_match_is_reported_as_none_with_the_caveat():
     result, _ = await _handle("https://voila.ca/search?q=zzqxkvjwp", _resp(200, _json("voila_search_nomatch.json")))
     page = result["content"]
     assert "no products for this term" in page and "check the spelling" in page and "0 rows" in page
+
+
+async def test_an_expired_search_cursor_is_dropped_not_kept_until_shutdown(virtual_clock):
+    # each search's cursors (its words included) were kept for the life of the server, read or not
+    await _handle("https://voila.ca/search?q=zzqxkvjwp", _resp(200, _json("voila_search_nomatch.json")))
+    await asyncio.sleep(voila.CHAIN_TTL + 1)
+    await _handle("https://voila.ca/search?q=milk", _resp(200, _json("voila_search_milk.json")))
+    assert [key[1] for key in voila._chains] == ["milk"]
 
 
 async def test_sort_and_filters_reach_the_request_and_are_disclosed():

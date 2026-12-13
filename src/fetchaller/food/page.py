@@ -26,6 +26,9 @@ class SiteHandler:
     # A cold read can need a browser solve (or pacing waits) that outlasts fetch's 10 s default; such a site
     # gets fetch's longer default timeout when the caller names none (tools/fetch.default_timeout).
     cold_solve: bool = False
+    # The store or region behind its prices is picked at read time (the caller's IP, the session the server
+    # gives), so its pages are never served from fetch's response cache: one cached under another store would be.
+    location_by_caller: bool = False
 
     def __post_init__(self) -> None:
         hosts = frozenset(h.lower() for h in self.hosts) if not isinstance(self.hosts, str) else frozenset()
@@ -89,6 +92,11 @@ def handlers_for(url: str) -> list[SiteHandler]:
 
 def is_grocery(url: str) -> bool:
     return any(site.matches(url) for site in handlers_for(url))
+
+
+def caches_output(url: str) -> bool:
+    """Whether fetch may serve this grocery page from its response cache (see ``location_by_caller``)."""
+    return not any(site.location_by_caller and site.matches(url) for site in handlers_for(url))
 
 
 def needs_cold_solve(url: str) -> bool:

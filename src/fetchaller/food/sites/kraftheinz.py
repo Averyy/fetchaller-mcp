@@ -108,7 +108,7 @@ def parse_url(url: str) -> Target | None:
     page_raw = (qs.get("page") or [""])[0]
     page, notes = 1, []
     if page_raw:
-        if not page_raw.isdigit() or int(page_raw) < 1:
+        if not page_raw.isdecimal() or int(page_raw) < 1:
             return Target("unserved", problem=f"page={page_raw!r} is not a page number; pages count from 1")
         page = int(page_raw)
     if rest[0] == "search" and len(rest) == 1:
@@ -304,7 +304,7 @@ def _row(hit: dict) -> ListingRow | None:
     slug = str(hit.get("slug") or "")
     if not name or not slug:
         return None
-    gtins = [str(g) for g in (hit.get("gtins") or []) if str(g).isdigit()]
+    gtins = [str(g) for g in (hit.get("gtins") or []) if str(g).isdecimal()]
     codes = [_maker.barcode(g) for g in gtins]
     upcs = [c.upc for c in codes if c.upc]
     brand = str(((hit.get("brand") or {}).get("name")) or "").strip() or None

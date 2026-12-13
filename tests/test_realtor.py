@@ -7,7 +7,7 @@ agents' names, profile ids and slugs, review-site keys, telephone numbers, photo
 
 import json
 from pathlib import Path
-from unittest.mock import AsyncMock, patch
+from unittest.mock import AsyncMock, MagicMock, patch
 
 import pytest
 from bs4 import BeautifulSoup
@@ -369,6 +369,67 @@ class TestOriginClearance:
         r = await api._api(s, "get", f"{api.API}/x")
 
         assert r is ok
+        assert calls == [f"{api.API}/x", api.SITE + "/", f"{api.API}/x"]
+
+    @pytest.mark.asyncio
+    async def test_plain_403_mid_session_reclears_once_and_replays(self):
+        """api2 can refuse with a 403 wafer returns rather than raises (failed
+        the v3.9.0 and v3.9.1 tag builds' smoke gate). It means the same
+        expired clearance, so it gets the same one re-clear and replay."""
+        api._origin_cleared = True
+        calls: list[str] = []
+        refused = MagicMock(status_code=403, text="")  # status-only: no refusal page was recorded
+        ok = MagicMock(status_code=200)
+
+        async def post(url, **kw):
+            calls.append(url)
+            return refused if calls.count(url) == 1 else ok
+
+        s = AsyncMock()
+        s.post.side_effect = post
+        s.get.side_effect = lambda url, **kw: calls.append(url) or AsyncMock()
+
+        r = await api._api(s, "post", f"{api.API}/x", form={})
+
+        assert r is ok
+        assert calls == [f"{api.API}/x", api.SITE + "/", f"{api.API}/x"]
+
+    @pytest.mark.parametrize("shown", [
+        "Your IP:192.0.2.1.", "192.0.2.1:443", "Source:192.0.2.1", "IPv4:192.0.2.1", "Your IP...192.0.2.1",
+        "IP.192.0.2.1", "192.0.2.\t1", "192.0.2.1\n2026", "192.0.\t2.1", "192.0.2\n.1", "192.0.2.1. Next",
+        "192.0.\u00a02.1", "192.0.\u20282.1", "192.0.\u00852.1", "2001:\tdb8:\t:1", "198.5\u200b1.100.27",
+        "19\u200b8.5\u200b1.10\u200b0.27", "2001:d\u200bb8::1",
+        "2001:db8::1.", "2001:db8:1::", "::ffff:192.0.2.1", "Your IP: 2001:db8::1",
+    ])
+    def test_the_refusal_log_masks_an_ip_address_wherever_it_stands(self, shown):
+        """A block page can name the visitor's address (Cloudflare's "Your IP"); documentation ranges here."""
+        masked = api.mask_ips(f"Ray ID: 8f1 {shown} at 12:30:45, v1.2")
+        rest = masked
+        for kept in ("8f1", "12:30:45", "v1.2", "443", "IPv4", "2026"):  # what the line holds besides the address
+            rest = rest.replace(kept, "")
+        assert "<ip>" in masked and not any(c.isdigit() for c in rest) and "db" not in rest and "ff" not in rest
+
+    @pytest.mark.parametrize("split", ["\t", "\u00a0", "\u2028", "\x00", "\u034f", "\ufe0f"])
+    def test_the_logged_excerpt_keeps_no_digit_of_an_address_split_inside_its_octets(self, split):
+        s = split
+        excerpt = api.scrub_excerpt(f"Sorry, you have been blocked. Your IP: 19{s}8.5{s}1.10{s}0.27 / 2001:d{s}b8::1")
+        assert excerpt.startswith("Sorry, you have been blocked.") and not any(c.isdigit() for c in excerpt)
+
+    @pytest.mark.asyncio
+    async def test_a_second_plain_403_is_returned_not_replayed_again(self):
+        api._origin_cleared = True
+        calls: list[str] = []
+        refused = MagicMock(status_code=403, text="")  # status-only
+
+        async def post(url, **kw):
+            calls.append(url)
+            return refused
+
+        s = AsyncMock()
+        s.post.side_effect = post
+        s.get.side_effect = lambda url, **kw: calls.append(url) or AsyncMock()
+
+        assert await api._api(s, "post", f"{api.API}/x", form={}) is refused
         assert calls == [f"{api.API}/x", api.SITE + "/", f"{api.API}/x"]
 
     @pytest.mark.asyncio

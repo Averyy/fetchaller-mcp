@@ -89,7 +89,7 @@ def parse_url(url: str) -> Target | None:
     if found := _ALL.match(path):
         page = int(found["page"] or 1)
         category = " ".join((qs.get("category") or [""])[0].split())
-        if category.isdigit():
+        if category.isdecimal():
             # /shop?category=N: the shop's own category route is /shop/category/N (the query is not sent)
             cat_path = f"/shop/category/{category}" + (f"/page/{page}" if page > 1 else "")
             note = f"The URL's category={category} was read as the category page {cat_path}."
@@ -137,7 +137,7 @@ def describe_barcode(raw: str) -> tuple[str | None, str]:
     already passes the UPC-A check may be a full UPC-A, so it is kept but called unconfirmed. PLUs and
     store-assigned (2...) codes are never a UPC."""
     code = re.sub(r"[\s-]+", "", raw)
-    if len(code) == 12 and code.isdigit() and check_digit(code[:-1]) == int(code[-1]) \
+    if len(code) == 12 and code.isdecimal() and check_digit(code[:-1]) == int(code[-1]) \
             and not code.startswith(("3", "80", "81", "82", "83")):
         judged = site_code(code)
         if judged.upc is None:
@@ -274,7 +274,7 @@ def parse_pager(soup) -> tuple[int | None, str | None]:
     if pager is None:
         return None, None
     active = pager.select_one("li.page-item.active")
-    current = int(_text(active)) if active is not None and _text(active).isdigit() else None
+    current = int(_text(active)) if active is not None and _text(active).isdecimal() else None
     arrow = pager.find("span", attrs={"aria-label": "Next"})
     item = arrow.find_parent("li") if arrow is not None else None
     link = item.find("a", href=True) if item is not None and "disabled" not in (item.get("class") or []) else None

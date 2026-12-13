@@ -864,6 +864,26 @@ async def _fetch_browser_product(
     return None
 
 
+def _mtop_refusal(product_data: dict) -> str:
+    """What MTop said when it gave no product, as the rest of "its product API (MTop) ..."."""
+    codes = [
+        code
+        for code in _as_list(product_data.get("_mtop_refused"))
+        if isinstance(code, str) and re.fullmatch(r"(?:FAIL|SITEM)_[A-Z0-9_]{1,60}", code)
+    ]
+    tip = product_data.get("_mtop_tip")
+    why = f"refused the read ({', '.join(codes)})" if codes else "was unavailable"
+    ship_to = product_data.get("_mtop_country")
+    if codes and isinstance(tip, str) and tip:
+        why = f'withheld the product ({", ".join(codes)}: "{tip}")'
+        if isinstance(ship_to, str) and re.fullmatch(r"[A-Z]{2}", ship_to):
+            why = (
+                f'answered for ship-to {ship_to} that it is not sold there ({", ".join(codes)}: '
+                f'"{tip}"; SHOPPING_COUNTRY sets the ship-to country)'
+            )
+    return why
+
+
 def _format_output(
     product_id: str,
     product_data: dict | None,
@@ -949,29 +969,14 @@ def _format_output(
             lines.append(ship)
 
         if product_data.get("_source") == "search_listing":
-            lines.append(
-                "Source: verified AliExpress search listing snapshot; "
-                "full product modules were unavailable."
-            )
+            source = "Source: verified AliExpress search listing snapshot; full product modules were unavailable."
+            if product_data.get("_mtop_refused"):
+                source += f" Its product API (MTop) {_mtop_refusal(product_data)}."
+            lines.append(source)
         elif product_data.get("_source") == "browser_render":
-            codes = [
-                code
-                for code in _as_list(product_data.get("_mtop_refused"))
-                if isinstance(code, str) and re.fullmatch(r"(?:FAIL|SITEM)_[A-Z0-9_]{1,60}", code)
-            ]
-            tip = product_data.get("_mtop_tip")
-            why = f"refused the read ({', '.join(codes)})" if codes else "was unavailable"
-            ship_to = product_data.get("_mtop_country")
-            if codes and isinstance(tip, str) and tip:
-                why = f'withheld the product ({", ".join(codes)}: "{tip}")'
-                if isinstance(ship_to, str) and re.fullmatch(r"[A-Z]{2}", ship_to):
-                    why = (
-                        f'answered for ship-to {ship_to} that it is not sold there ({", ".join(codes)}: '
-                        f'"{tip}"; SHOPPING_COUNTRY sets the ship-to country)'
-                    )
             lines.append(
                 "Source: the product page as AliExpress rendered it in a browser; "
-                f"its product API (MTop) {why}, so SKU pricing, shipping "
+                f"its product API (MTop) {_mtop_refusal(product_data)}, so SKU pricing, shipping "
                 "and the store's positive rate may be missing."
             )
 
@@ -1046,9 +1051,10 @@ def _format_output(
         and "error" in reviews_data
     ):
         # A failed reviews call is not "no reviews": say which it was.
+        timed_out = any(word in str(reviews_data.get("error")).lower() for word in ("timed out", "timeout"))
         lines.append(
-            "Reviews: unavailable - AliExpress's reviews service did not answer, "
-            "so none are shown."
+            "Reviews: unavailable - AliExpress's reviews service "
+            f"{'did not answer within the timeout' if timed_out else 'did not answer'}, so none are shown."
         )
 
     if not lines:
@@ -1194,6 +1200,7 @@ async def get_product(
     config=None,
     browser_solver=None,
     timeout: int = 180,
+    finish_by: float | None = None,
 ) -> dict:
     """Get AliExpress product details with reviews.
 
@@ -1205,6 +1212,8 @@ async def get_product(
         config: Config instance.
         browser_solver: Optional BrowserSolver for browser-based challenges.
         timeout: End-to-end operation deadline in seconds (1 through 180).
+        finish_by: A ``time.monotonic()`` moment to finish by when that is sooner: the caller's own deadline,
+            so what MTop answered is reported before the caller gives up, even with under a second left.
 
     Returns:
         Dict with ``content`` (formatted text) or ``error``.
@@ -1212,6 +1221,8 @@ async def get_product(
     if type(timeout) is not int or not 1 <= timeout <= 180:
         return {"error": "timeout must be an integer from 1 to 180."}
     deadline = time.monotonic() + timeout
+    if finish_by is not None:
+        deadline = min(deadline, finish_by)
 
     def remaining() -> float:
         value = deadline - time.monotonic()
@@ -1244,7 +1255,8 @@ async def get_product(
     # No extra_delay → 3.0s base interval between product fetches.
     # Reviews (feedback.aliexpress.com) are exempt — different service.
     try:
-        await asyncio.wait_for(aliexpress_limiter.wait(), timeout=remaining())
+        left = remaining()  # before the limiter's coroutine exists, so an expired deadline leaves none unawaited
+        await asyncio.wait_for(aliexpress_limiter.wait(), timeout=left)
     except TimeoutError:
         return {"error": "AliExpress product retrieval timed out."}
 
@@ -1264,23 +1276,40 @@ async def get_product(
             {mtop_task, reviews_task},
             timeout=remaining(),
         )
+    except TimeoutError:  # the deadline passed while the two were being started
+        cancel_and_detach(mtop_task, reviews_task)
+        return {"error": "AliExpress product retrieval timed out."}
     except asyncio.CancelledError:
         cancel_and_detach(mtop_task, reviews_task)
         raise
 
     if pending:
         cancel_and_detach(mtop_task, reviews_task)
-        return {"error": "AliExpress product retrieval timed out."}
+        if mtop_task in pending:
+            return {"error": "AliExpress product retrieval timed out."}
+        # Only the reviews ran out of time: what MTop answered (a product or a refusal) still stands.
 
+    # A provider may cancel itself or fail: an ordinary retrieval failure, not cancellation of the MCP
+    # caller (handled around asyncio.wait). Each is read on its own, so a failed reviews call never
+    # discards what MTop answered (a refusal included).
     try:
         product_data = mtop_task.result()
-        reviews_data = reviews_task.result()
-    except asyncio.CancelledError:
-        # A provider may cancel itself. It is an ordinary retrieval failure,
-        # not cancellation of the MCP caller (handled around asyncio.wait).
+    except (asyncio.CancelledError, Exception):  # noqa: BLE001
         return {"error": "Could not retrieve product details. MTop API may be blocked."}
-    except Exception:
-        return {"error": "Could not retrieve product details. MTop API may be blocked."}
+    if reviews_task in pending:
+        reviews_data = {"error": "the reviews request timed out"}
+    else:
+        try:
+            reviews_data = reviews_task.result()
+        except (asyncio.CancelledError, Exception):  # noqa: BLE001
+            reviews_data = {"error": "the reviews request failed"}
+
+    if not isinstance(reviews_data, dict) or (
+        "error" not in reviews_data and not isinstance(reviews_data.get("productEvaluationStatistic"), dict)
+    ):  # null, a bare value or an empty object where the reviews belong (an unreviewed item counts zero of them)
+        reviews_data = {"error": "the reviews service answered without its reviews"}
+    # A read whose reviews did not come back is answered but not cached: a retry may get them
+    partial = {"partial": True} if "error" in reviews_data else {}
 
     # Product delisted — return clear error
     if product_data and product_data.get("_error") == "product_not_found":
@@ -1289,7 +1318,7 @@ async def get_product(
     # MTop succeeded — format structured data + reviews
     if _has_useful_product_data(product_data, expected_product_id=pid):
         content = _format_output(pid, product_data, reviews_data)
-        return {"content": content}
+        return {"content": content, **partial}
 
     refusal = {
         key: product_data[key]
@@ -1299,7 +1328,7 @@ async def get_product(
 
     product_data = _get_recent_search_product(pid)
     if _has_useful_product_data(product_data, expected_product_id=pid):
-        return {"content": _format_output(pid, product_data, reviews_data)}
+        return {"content": _format_output(pid, {**product_data, **refusal}, reviews_data), **partial}
 
     # MTop is the preferred structured source, but wafer 0.4.3 also exposes a
     # validated real-browser render contract. The Chrome extractor above was
@@ -1312,10 +1341,13 @@ async def get_product(
             deadline=deadline,
         )
     except TimeoutError:
+        if refusal.get("_mtop_refused"):  # MTop's answer stands; only the page it might have been read from timed out
+            return {"error": f"Could not retrieve product {pid}: its product API (MTop) {_mtop_refusal(refusal)}, "
+                             "and the time left was not enough to read the product page in a browser."}
         return {"error": "AliExpress product retrieval timed out."}
     if _has_useful_product_data(product_data, expected_product_id=pid):
         product_data.update(refusal)
-        return {"content": _format_output(pid, product_data, reviews_data)}
+        return {"content": _format_output(pid, product_data, reviews_data), **partial}
 
     # Reviews do not identify a purchasable product or provide its price,
     # variants, or specifications.  Returning them as a successful product
@@ -1323,4 +1355,6 @@ async def get_product(
     # contract, so preserve the failure explicitly instead.
     if reviews_data and "error" not in reviews_data:
         _log("MTop product detail unavailable; refusing reviews-only success")
+    if refusal.get("_mtop_refused"):
+        return {"error": f"Could not retrieve product {pid}: its product API (MTop) {_mtop_refusal(refusal)}."}
     return {"error": "Could not retrieve product details. MTop API may be blocked."}

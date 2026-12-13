@@ -101,7 +101,7 @@ def parse_url(url: str) -> Target | None:
     key = "page" if (qs.get("page") or [""])[0] else "p"
     raw_page = (qs.get(key) or [""])[0]
     if raw_page:
-        if not raw_page.isdigit() or int(raw_page) < 1:
+        if not raw_page.isdecimal() or int(raw_page) < 1:
             return Target("unserved", problem=f"{key}={raw_page!r} is not a page number; pages count from 1")
         page = int(raw_page)
         if key == "p":

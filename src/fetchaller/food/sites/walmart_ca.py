@@ -400,7 +400,7 @@ def _requested_page(url: str) -> int | None:
     values = [v for k, v in parse_qsl(urlsplit(url).query) if k == "page"]
     if not values:
         return 1
-    return int(values[0]) if values[0].isdigit() and int(values[0]) >= 1 else None
+    return int(values[0]) if values[0].isdecimal() and int(values[0]) >= 1 else None
 
 
 def render_listing_page(initial: dict, url: str, kind: str) -> dict:
@@ -421,7 +421,7 @@ def render_listing_page(initial: dict, url: str, kind: str) -> dict:
     page = _requested_page(url) or 1
     paging = result.get("paginationV2") or {}
     ps = str((paging.get("pageProperties") or {}).get("ps") or "")
-    page_rows = int(ps) if ps.isdigit() and int(ps) > 0 else PAGE_ROWS
+    page_rows = int(ps) if ps.isdecimal() and int(ps) > 0 else PAGE_ROWS
     rows: list[ListingRow] = []
     seen: set[tuple[str, bool]] = set()
     repeats = 0
@@ -538,4 +538,4 @@ async def handle(url: str, *, timeout: float, browser_solver=None) -> dict | Non
         return {"error": str(exc)}
 
 
-SITE = register(SiteHandler("walmart_ca", frozenset(HOSTS), matches, handle, cold_solve=True))
+SITE = register(SiteHandler("walmart_ca", frozenset(HOSTS), matches, handle, cold_solve=True, location_by_caller=True))

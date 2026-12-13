@@ -38,7 +38,7 @@ from urllib.parse import parse_qs, urlencode, urlsplit
 from uuid import uuid4
 
 from .. import loblaw as pcx
-from .._base import SourceError, log
+from .._base import SourceError, log, without_query
 from ..listing import Listing, ListingRow, render_listing
 from ..page import SiteHandler, register
 from ..product import Offer, render_product
@@ -155,7 +155,7 @@ def parse_url(url: str) -> Target | None:
     page = 1
     if kind != "product" and "page" in qs:
         raw = qs["page"][0].strip()
-        if not raw.isdigit() or int(raw) < 1:
+        if not raw.isdecimal() or int(raw) < 1:
             return None
         page = int(raw)
     ignored = tuple(sorted(k for k in qs if k.lower() not in _HARMLESS_PARAMS and not k.lower().startswith("utm_")))
@@ -456,7 +456,7 @@ def _upc_text(upcs) -> tuple[str | None, list[str]]:
     out: list[str] = []
     notes: list[str] = []
     for code in upcs if isinstance(upcs, list) else []:
-        if not isinstance(code, str) or not code.isdigit():
+        if not isinstance(code, str) or not code.isdecimal():
             continue
         full = code + str(check_digit(code)) if len(code) in (7, 11, 12, 13) else code
         judged = site_code(full)
@@ -736,7 +736,7 @@ async def handle(url: str, *, timeout: float, browser_solver=None) -> dict | Non
             return await read_category(target, url, deadline=deadline)
         return await read_search(target, url, deadline=deadline)
     except SourceError as exc:
-        log(f"{target.banner.key} {target.kind}: {exc}")
+        log(f"{target.banner.key} {target.kind}: {without_query(str(exc), getattr(target, 'query', None))}")
         return {"error": str(exc)}
 
 

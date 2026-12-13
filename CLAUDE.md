@@ -45,8 +45,13 @@ Brave receives the
 server's existing guarded, audited BrowserSolver (default solve budget 120s);
 its wafer request is bounded to 150s including solving, with a 180s provider
 budget for queueing, pacing and parsing. Google and DDG remain browser-free.
-Only wafer handles Brave PoW/blind tokens. Fetchaller 3.9.0 pins published
-wafer 0.8.0 (Fastly, Discourse and eBay challenges, BJ's `cpr_chlge` 429 and
+Only wafer handles Brave PoW/blind tokens. Fetchaller 3.9.2 pins published
+wafer 0.8.2 (presents Chrome 159, which the image's Chrome-for-Testing pin
+must match: 3.9.2 moved it from 158; 0.8.2 answers eBay's splash puzzle without
+a browser, rotates an identity Akamai refuses to Safari, and brings a
+`cache_dir` session back as the identity that earned its cookies; 0.8.1 raises Akamai's "Access Denied" 403
+as an `akamai` challenge on a session holding Akamai's cookies and clears an
+API call's one on the same-site calling page; 0.8.0 Fastly, Discourse and eBay challenges, BJ's `cpr_chlge` 429 and
 PerimeterX's `/blocked` 3xx flagged; `browser_outcome` on a returned challenge;
 eBay's splash cleared for the URL asked for under `follow_redirects=False`; a
 host IDNA 2003 and UTS 46 spell differently refused on `resolve=` sessions;
@@ -61,8 +66,7 @@ challenge says how its browser attempt ended, and `fetch` skips the render
 only when it was `refused`; the audited
 solver wrapper must name `report` or wafer never passes it; a URL the browser
 clears but whose cookies the site refuses is read in the browser; a site-wide
-CSP alone no longer counts as Turnstile; 0.7.17 Chrome 158, which the image's
-Chrome-for-Testing pin matches, Akamai's explicit denial page as
+CSP alone no longer counts as Turnstile; 0.7.17 Chrome 158, Akamai's explicit denial page as
 `akamai_denied`, malformed caller URLs no longer fail requests, and sessions
 with a launched browser rotate again; 0.7.16
 told Cloudflare block pages and origin 403s apart from JS challenges, and

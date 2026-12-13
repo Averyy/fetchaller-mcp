@@ -171,10 +171,10 @@ async def _fetch_docs(barcode: Barcode, *, deadline: float | None = None) -> lis
         raise SourceError(f"{where} failed: {exc}") from None
 
     status = resp.status_code
-    if status == 429:
-        raise _rate_limited(resp.retry_after)
     if getattr(resp, "challenge_type", None):
         raise SourceError(f"{where} received a {resp.challenge_type} challenge (HTTP {status})")
+    if status == 429:
+        raise _rate_limited(resp.retry_after)
 
     try:
         data = json.loads(resp.text or "")

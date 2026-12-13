@@ -446,6 +446,14 @@ async def test_429_holds_the_banner(monkeypatch):
     assert "on hold after HTTP 429" in out["error"]
 
 
+async def test_a_429_wafer_names_a_challenge_is_reported_as_one_not_held_as_a_rate_limit(monkeypatch):
+    # a status-only answer: wafer returns (max_rotations=0) a challenge it flagged, whatever its status
+    serve(monkeypatch, reply("", status=429, challenge="akamai"))
+    out = await read(f"{ORIGIN}/p/x/0001600012479")
+    assert "akamai challenge" in out["error"] and "rate limited" not in out["error"]
+    assert kroger.BANNERS["kroger"].limiter.remaining_backoff == 0
+
+
 async def test_consecutive_calls_fit_the_default_timeout(monkeypatch, virtual_clock):
     """Two reads back to back at the default 10 s timeout, with a real 2 s limiter on the banner."""
     real = shipped_limiter(kroger.BANNERS["kroger"].limiter)

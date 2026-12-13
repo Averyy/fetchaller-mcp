@@ -381,7 +381,7 @@ class TestBrowserProductFallback:
 
         async def _request(api_name, version, data, deadline=None):
             sent.append(data)
-            return READ_MISSING
+            return _mtop("mtop_pdp_1005012376145506_ca.json")  # what en_CA was answered
 
         client = MagicMock(request=_request)
         with patch("fetchaller.aliexpress.product._get_client", AsyncMock(return_value=client)):
@@ -391,10 +391,12 @@ class TestBrowserProductFallback:
         assert sent[0]["_lang"] == "en_CA"
 
     @pytest.mark.asyncio
-    async def test_a_withheld_product_is_named_and_no_other_api_is_asked(self):
+    @pytest.mark.parametrize("trouble", ["none", "reviews cancelled", "reviews still waiting", "browser timed out"])
+    async def test_a_withheld_product_is_named_and_no_other_api_is_asked(self, trouble, virtual_clock):
         """MTop's SUCCESS for 1005012376145506, which is not sold to the US, held
         only a stub (SITEM_BAN_NO_AVAIL_SKU) on 2026-12-11. The next API answered
-        FAIL_SYS_TRAFFIC_LIMIT, and the output blamed that instead of the stub."""
+        FAIL_SYS_TRAFFIC_LIMIT, and the output blamed that instead of the stub;
+        with no browser render to fall back on it said "MTop API may be blocked"."""
         withheld = _mtop("mtop_pdp_1005012376145506_unavailable.json")
         asked = []
 
@@ -403,16 +405,125 @@ class TestBrowserProductFallback:
             return withheld
 
         client = MagicMock(request=_request)
-        with patch("fetchaller.aliexpress.product._get_client", AsyncMock(return_value=client)):
-            refused = await _fetch_mtop("1005012376145506", deadline=time.monotonic() + 10)
+        with (
+            patch("fetchaller.aliexpress.product._get_client", AsyncMock(return_value=client)),
+            patch("fetchaller.aliexpress.product.aliexpress_limiter.wait", new_callable=AsyncMock),
+            patch("fetchaller.aliexpress.product._get_recent_search_product", return_value=None),
+            patch("fetchaller.aliexpress.product._fetch_browser_product", AsyncMock(
+                side_effect=TimeoutError if trouble == "browser timed out" else None, return_value=None)),
+            patch("fetchaller.aliexpress.product.fetch_reviews", AsyncMock(
+                side_effect={"reviews cancelled": asyncio.CancelledError,
+                             "reviews still waiting": _never_answers}.get(trouble),
+                return_value={"error": "x"})),
+        ):
+            timeout = 1 if trouble == "reviews still waiting" else 180
+            result = await get_product("1005012376145506", browser_solver=object(), timeout=timeout)
 
         assert asked == ["mtop.aliexpress.pdp.pc.query"]
-        rendered = _extract_from_chrome_html(RENDERED)
-        rendered.update(_source="browser_render", **refused)
-        note = _format_output(PRODUCT_ID, rendered, None)
-        assert "SITEM_BAN_NO_AVAIL_SKU" in note
-        assert "Sorry, this item's currently unavailable in your location." in note
-        assert "FAIL_SYS_TRAFFIC_LIMIT" not in note
+        assert "SITEM_BAN_NO_AVAIL_SKU" in result["error"]
+        assert "Sorry, this item's currently unavailable in your location." in result["error"]
+        assert "blocked" not in result["error"] and "FAIL_SYS_TRAFFIC_LIMIT" not in result["error"]
+
+
+class TestThroughFetch:
+    @pytest.mark.asyncio
+    @pytest.mark.parametrize("timeout", [5, 1])  # one second leaves the read under a second: it must still finish
+    async def test_a_refusal_is_reported_before_fetchs_own_timeout_cuts_the_read(
+            self, virtual_clock, monkeypatch, timeout):
+        """fetch's timeout started first and was handed whole to get_product, so with the reviews still out it
+        cancelled the read before the completed refusal could be reported."""
+        from fetchaller.security.ssrf import HostVerdict
+        from fetchaller.tools.fetch import fetch_url
+
+        async def _allow(hostname):
+            return HostVerdict(hostname, False, ["93.184.216.34"])
+
+        async def _request(api_name, version, data, deadline=None):
+            return _mtop("mtop_pdp_1005012376145506_unavailable.json")
+
+        monkeypatch.setattr("fetchaller.tools.fetch.check_host", _allow)
+        client = MagicMock(request=_request)
+        with (
+            patch("fetchaller.aliexpress.product._get_client", AsyncMock(return_value=client)),
+            patch("fetchaller.aliexpress.product.aliexpress_limiter.wait", new_callable=AsyncMock),
+            patch("fetchaller.aliexpress.product._get_recent_search_product", return_value=None),
+            patch("fetchaller.aliexpress.product.fetch_reviews", AsyncMock(side_effect=_never_answers)),
+        ):
+            result = await fetch_url("https://www.aliexpress.com/item/1005012376145506.html", timeout=timeout)
+
+        assert "SITEM_BAN_NO_AVAIL_SKU" in result["error"]
+
+    @pytest.mark.asyncio
+    async def test_time_spent_resolving_a_brave_link_comes_out_of_the_products_allowance(
+            self, virtual_clock, monkeypatch):
+        from fetchaller.security.ssrf import HostVerdict
+        from fetchaller.tools.fetch import fetch_url
+
+        async def _allow(hostname):
+            return HostVerdict(hostname, False, ["93.184.216.34"])
+
+        async def _resolve(url, browser_solver=None):
+            await asyncio.sleep(2)
+            return {"url": "https://www.aliexpress.com/item/1005012376145506.html"}
+
+        async def _request(api_name, version, data, deadline=None):
+            return _mtop("mtop_pdp_1005012376145506_unavailable.json")
+
+        monkeypatch.setattr("fetchaller.tools.fetch.check_host", _allow)
+        monkeypatch.setattr("fetchaller.search.is_brave_result_link", lambda url: "search.brave.com" in url)
+        monkeypatch.setattr("fetchaller.search.resolve_brave_link", _resolve)
+        client = MagicMock(request=_request)
+        with (
+            patch("fetchaller.aliexpress.product._get_client", AsyncMock(return_value=client)),
+            patch("fetchaller.aliexpress.product.aliexpress_limiter.wait", new_callable=AsyncMock),
+            patch("fetchaller.aliexpress.product._get_recent_search_product", return_value=None),
+            patch("fetchaller.aliexpress.product.fetch_reviews", AsyncMock(side_effect=_never_answers)),
+        ):
+            result = await fetch_url("https://search.brave.com/go/v1/x", timeout=5)
+
+        assert "SITEM_BAN_NO_AVAIL_SKU" in result["error"]
+
+    @pytest.mark.asyncio
+    @pytest.mark.parametrize("first_answer", [None, {}], ids=["null", "empty object"])
+    async def test_a_product_read_whose_reviews_did_not_come_back_is_not_cached(
+            self, virtual_clock, monkeypatch, first_answer):
+        from fetchaller.cache.response_cache import ResponseCache
+        from fetchaller.security.ssrf import HostVerdict
+        from fetchaller.tools.fetch import fetch_url
+
+        async def _allow(hostname):
+            return HostVerdict(hostname, False, ["93.184.216.34"])
+
+        monkeypatch.setattr("fetchaller.tools.fetch.check_host", _allow)
+        reviews = AsyncMock(side_effect=[first_answer, REVIEWS])  # no reviews in the first answer, then the reviews
+        with (
+            patch("fetchaller.aliexpress.product._fetch_mtop", AsyncMock(return_value=_extract_product_data(READ_USD))),
+            patch("fetchaller.aliexpress.product.aliexpress_limiter.wait", new_callable=AsyncMock),
+            patch("fetchaller.aliexpress.product.fetch_reviews", reviews),
+        ):
+            cache = ResponseCache()
+            first = await fetch_url(PRODUCT_URL, timeout=30, cache=cache)
+            second = await fetch_url(PRODUCT_URL, timeout=30, cache=cache)
+
+        assert "Reviews: unavailable" in first["content"] and "Reviews: unavailable" not in second["content"]
+
+
+class TestDeadlineAlreadyPast:
+    @pytest.mark.asyncio
+    async def test_a_spent_deadline_returns_the_timeout_and_starts_nothing(self, virtual_clock):
+        mtop, limiter_wait = AsyncMock(), MagicMock()
+        with (
+            patch("fetchaller.aliexpress.product._fetch_mtop", mtop),
+            patch("fetchaller.aliexpress.product.fetch_reviews", AsyncMock()),
+            patch("fetchaller.aliexpress.product.aliexpress_limiter.wait", limiter_wait),
+        ):
+            result = await get_product(PRODUCT_ID, finish_by=time.monotonic() - 1)
+        assert result == {"error": "AliExpress product retrieval timed out."}
+        assert not mtop.called and not limiter_wait.called  # no limiter coroutine was made to be left unawaited
+
+
+async def _never_answers(*args, **kwargs):
+    await asyncio.Event().wait()
 
 
 class TestUsefulProductData:

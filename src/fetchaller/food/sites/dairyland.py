@@ -87,7 +87,7 @@ def parse_url(url: str) -> Target | None:
     if found := _PAGE.match(path):
         # The page takes no parameters (it draws every row at once): a later page is refused, the rest named.
         raw_page = (qs.get("page") or [""])[0]
-        valid = raw_page.isdigit() and int(raw_page) > 0
+        valid = raw_page.isdecimal() and int(raw_page) > 0
         page = int(raw_page) if valid else 1
         ignored = sorted(k for k in qs if k != "page" or not valid)
         notes = (f"The URL's {', '.join(ignored)} parameter{'s' if len(ignored) > 1 else ''} "
@@ -96,10 +96,10 @@ def parse_url(url: str) -> Target | None:
     if found := _SEARCH.match(path):
         notes = []
         raw_page = (qs.get("page") or [""])[0]
-        page = int(raw_page) if raw_page.isdigit() and int(raw_page) > 0 else 1
+        page = int(raw_page) if raw_page.isdecimal() and int(raw_page) > 0 else 1
         raw_pp = (qs.get("perpage") or [""])[0]
-        per_page = int(raw_pp) if raw_pp.isdigit() and int(raw_pp) in PER_PAGE_CHOICES else 12
-        if raw_pp and not (raw_pp.isdigit() and int(raw_pp) in PER_PAGE_CHOICES):
+        per_page = int(raw_pp) if raw_pp.isdecimal() and int(raw_pp) in PER_PAGE_CHOICES else 12
+        if raw_pp and not (raw_pp.isdecimal() and int(raw_pp) in PER_PAGE_CHOICES):
             notes.append(f"The URL's perpage={raw_pp} is not one of {', '.join(map(str, PER_PAGE_CHOICES))}; 12 is used.")
         sort = (qs.get("sort") or ["score"])[0].lower()
         if sort not in SORTS:

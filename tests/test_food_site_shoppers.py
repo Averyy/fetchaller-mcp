@@ -377,12 +377,15 @@ async def test_q_parameter_is_read_as_text_and_said_so():
     assert session.urls() == [f"{SITE}/search?text=reese%27s&lang=en"]
 
 
-async def test_a_search_the_site_redirects_is_an_error_naming_where_it_goes():
+async def test_a_search_the_site_redirects_is_an_error_naming_where_it_goes(capsys):
     """2026-12-10, /search?text=flyer&lang=en through the solver: the page's view definition is only the site's
     searchRedirectData (to /flyer), which was reported as a page with no layout sections."""
     result, _ = await run(f"{SITE}/search?text=flyer", page("search_flyer_redirect.html"))
     assert "redirects the search 'flyer' to https://www.shoppersdrugmart.ca/flyer" in result["error"]
     assert "layout" not in result["error"]
+    # the caller sees their own words; the log never does (a pharmacy search can name a medication)
+    err = capsys.readouterr().err
+    assert "redirects the search" in err and "flyer" not in err
 
 
 async def test_an_item_code_that_is_not_a_barcode_is_not_shown_as_a_upc():

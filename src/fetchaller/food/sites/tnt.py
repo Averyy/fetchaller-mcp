@@ -140,7 +140,7 @@ def parse_url(url: str) -> Target | None:
     page, notes = 1, []
     raw_page = (qs.get("page") or [""])[0]
     if raw_page:
-        if not raw_page.isdigit() or int(raw_page) < 1:
+        if not raw_page.isdecimal() or int(raw_page) < 1:
             return Target("unserved", problem=f"page={raw_page!r} is not a page number; pages count from 1")
         page = int(raw_page)
     ignored = sorted(k for k in qs if k not in ("page", "query", "q"))

@@ -168,7 +168,7 @@ def sku_code(sku: str, brand) -> SiteCode:
     """What a Mercatus SKU is: the one rule for the reader and the site pages. PLUs, the store's own item codes,
     in-store bakery codes and store-assigned codes are not UPCs (no UPC, and a note). ``brand`` is the item's own
     brand field: an in-store bakery code is one only on a Bake Shop item."""
-    if sku.isdigit() and len(sku) == 14 and sku.startswith("00000000"):
+    if sku.isdecimal() and len(sku) == 14 and sku.startswith("00000000"):
         # ShopRite pads a produce PLU and a check digit out to 14 digits ("00000000040112" is PLU 4011).
         plu = sku[:-1].lstrip("0")
         return SiteCode(None, None, f"SKU {sku} is {short_code_kind(plu)} ({plu}) padded to 14 digits with a check "
@@ -228,10 +228,10 @@ async def _fetch_page(banner: str, url: str, *, deadline: float | None = None) -
         raise SourceError(f"{where} failed: {exc}") from None
 
     status = resp.status_code
-    if status == 429:
-        raise _rate_limited(limiter, where, resp.retry_after)
     if getattr(resp, "challenge_type", None):
         raise SourceError(f"{where} received a {resp.challenge_type} challenge (HTTP {status})")
+    if status == 429:
+        raise _rate_limited(limiter, where, resp.retry_after)
     if status != 200:
         raise SourceError(f"{where} answered HTTP {status}")
     return resp.text or ""
@@ -339,7 +339,7 @@ def _looks_truncated(raw_desc: str, cleaned: str) -> bool:
         return True
     if len(raw_desc) == 10 and not raw_desc[-1].isspace():
         last = cleaned.split()[-1].rstrip(".,;:)")
-        if last and not last.isdigit() and last.lower() not in _COMPLETE_SERVING_WORDS:
+        if last and not last.isdecimal() and last.lower() not in _COMPLETE_SERVING_WORDS:
             return True
     return False
 
@@ -487,7 +487,7 @@ def record_from_product(product: dict, banner: str = "saveon", barcode: Barcode 
         if sku != barcode.gtin14:
             raise SourceError(f"{label} product SKU {sku!r} does not match requested GTIN {barcode.gtin14}")
         upc, gtin14, notes = barcode.code, barcode.gtin14, list(barcode.notes)
-    elif sku.isdigit() and len(sku) < 8:
+    elif sku.isdecimal() and len(sku) < 8:
         upc, gtin14 = "", ""
         notes = [short_code_note(sku, "SKU") if short_code(sku) else f"SKU {sku} is too short for a UPC/GTIN."]
     else:

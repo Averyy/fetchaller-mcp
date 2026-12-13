@@ -443,3 +443,15 @@ async def test_a_wait_longer_than_the_timeout_is_an_error_not_a_bare_timeout():
 def test_slugify_matches_the_site_slugs():
     assert londondrugs.slugify("Kettle Chips Honey Dijon - 198g") == "kettle-chips-honey-dijon-198g"
 
+
+
+def test_a_page_is_searched_through_at_most_twenty_listing_candidates():
+    """Each malformed candidate costs a decode that scans the page; a real page carries one or two."""
+
+    def page_with(malformed: int) -> str:
+        grid = json.dumps({"products": "$1", "totalCount": 1, "query": "milk", "pageCount": 1}, separators=(",", ":"))
+        payload = "0:[" + '{"products":"$1",' * malformed + "]\n9:" + grid + "\n1:[]\n"
+        return "<script>self.__next_f.push([1," + json.dumps(payload) + "])</script>"
+
+    assert londondrugs.read_page_listing(page_with(19)).query == "milk"  # the grid is the 20th candidate
+    assert londondrugs.read_page_listing(page_with(20)) is None  # the 21st is never decoded

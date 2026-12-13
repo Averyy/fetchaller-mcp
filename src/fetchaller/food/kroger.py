@@ -315,8 +315,6 @@ async def _fetch_page(
         raise SourceError(f"{where} failed: {exc}") from None
 
     status = resp.status_code
-    if status == 429:
-        raise _rate_limited(b, resp.retry_after)
     if getattr(resp, "challenge_type", None):
         raise _challenge_error(
             where,
@@ -327,6 +325,8 @@ async def _fetch_page(
             given=timeout if b.needs_solver else None,
             cap=per_request,
         )
+    if status == 429:
+        raise _rate_limited(b, resp.retry_after)
     if status != 200:
         raise SourceError(f"{where} answered HTTP {status}")
     text = resp.text or ""
@@ -579,13 +579,13 @@ def _resolve_gtin14(item: dict, label: str = "Kroger") -> str:
     raw_gtin = item.get("gtin14")
     if isinstance(raw_gtin, str) and raw_gtin.strip():
         gtin = raw_gtin.strip()
-        if not (gtin.isascii() and gtin.isdigit()):
+        if not (gtin.isascii() and gtin.isdecimal()):
             raise SourceError(f"{label} product has invalid gtin14 {raw_gtin!r}")
         return gtin
     raw_upc = item.get("upc")
     if isinstance(raw_upc, str):
         upc13 = raw_upc.strip()
-        if upc13.isascii() and upc13.isdigit() and len(upc13) == 13:
+        if upc13.isascii() and upc13.isdecimal() and len(upc13) == 13:
             return upc13 + str(check_digit(upc13))
     raise SourceError(f"{label} product is missing its gtin14 and upc")
 

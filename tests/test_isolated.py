@@ -372,8 +372,11 @@ class TestForkserverPreload:
 
         from fetchaller.content.html import _FORKSERVER_PRELOAD, _process_context
 
-        if not sys.platform.startswith("linux") or _process_context().get_start_method() != "forkserver":
-            pytest.skip("workers start from a forkserver only on Linux")
+        if not (sys.platform.startswith("linux") or sys.platform == "darwin"):
+            pytest.skip("workers start from a forkserver on Linux and macOS")
+        # macOS spawned every worker until 3.9.2, and a loaded Mac ran search
+        # parses out of their 10 s just starting them.
+        assert _process_context().get_start_method() == "forkserver"
         # eval is a builtin, so unpickling it imports nothing in the worker:
         # the module can only be there because the forkserver preloaded it.
         expression = f"{_FORKSERVER_PRELOAD[0]!r} in __import__('sys').modules"

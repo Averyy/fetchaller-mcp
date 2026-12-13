@@ -405,7 +405,7 @@ def parse_listing(html: str, target: Target) -> dict:
         return {"error": f"{banner.label} answered {target.url} without a product grid ({what}); nothing was read. "
                          "Give a product aisle URL (one that ends in a sub-aisle) or a search"}
     raw_total = grid.get("data-total-results")
-    total = int(raw_total) if isinstance(raw_total, str) and raw_total.isdigit() else None
+    total = int(raw_total) if isinstance(raw_total, str) and raw_total.isdecimal() else None
     tiles = [t for t in grid.select("div.default-product-tile") if t.get("data-product-code")]
     if not tiles:
         if total == 0 or empty:

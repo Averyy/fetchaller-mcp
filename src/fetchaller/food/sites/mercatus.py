@@ -153,7 +153,7 @@ def _int_param(qs: dict, name: str, *, low: int, high: int | None = None) -> tup
     if not values:
         return None, None
     raw = values[0].strip()
-    if not raw.isdigit() or int(raw) < low or (high is not None and int(raw) > high):
+    if not raw.isdecimal() or int(raw) < low or (high is not None and int(raw) > high):
         bound = f"{low} to {high}" if high is not None else f"{low} or more"
         return None, f"{name}={values[0]!r} is not a whole number from {bound}"
     return int(raw), None
