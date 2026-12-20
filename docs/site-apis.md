@@ -428,9 +428,17 @@ Both parse with the same card selectors.
   salary-filtered searches. The output says salary is not published rather than
   implying these postings have none.
 
-**Rate limit.** 3.2s minimum interval (`linkedin_limiter`), the measured safe
-operating point across 46 probes with no 403/429/challenge. The blocking
-threshold was deliberately never probed, so treat it as a floor.
+**Rate limit.** 3.2s minimum interval (`linkedin_limiter`), never probed
+faster, so treat it as a floor.
+
+**Guest 429.** LinkedIn answers about one guest read in five with a 429 that is
+a JavaScript challenge, not a rate limit: 41 of 218 job reads in CI look like it
+(timing), and 6 of 27 paced local reads on 2026-12-19 were it. Loading the page
+first or sending the endpoints as background (`fetch()`) calls did not stop it.
+wafer clears it in the server's browser, adding about 3 s; with no browser, or
+when the clear fails, the tools say LinkedIn declined the request. Up to wafer
+0.7.22 a clear could return LinkedIn's home page as the posting ("no readable
+detail"); 0.8.0 refuses that page.
 
 Modules: `src/fetchaller/linkedin/{api,parse,render,search,url}.py`.
 Full endpoint evidence: `.codex-dobby/linkedin_guest_api_spec.md`.
