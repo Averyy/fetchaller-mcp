@@ -145,7 +145,7 @@ search "python asyncio tutorial" page=2
 |-----------|------|---------|-------------|
 | url | string | required | URL to fetch (http/https) |
 | maxTokens | number | 25000 | Max tokens to return |
-| timeout | number | 10 (45) | Request timeout in seconds. 45 by default for a page that can need a browser solve or a chain of paced calls on a cold read (eBay, homedepot.com, costco.com and the grocery sites listed in the timeout rule of [`docs/food-sources.md`](docs/food-sources.md)): such a read can take up to about 25 s. A timeout you pass always wins. |
+| timeout | number | 10 (30, 45) | Request timeout in seconds. 30 by default for Reddit, and 45 for a page that can need a browser solve or a chain of paced calls on a cold read (eBay, homedepot.com, costco.com and the grocery sites listed in the timeout rule of [`docs/food-sources.md`](docs/food-sources.md)): such a read can take up to about 25 s. A timeout you pass always wins. |
 | raw | boolean | false | Return raw HTML instead of markdown |
 | method | string | `GET` | `GET` or `POST` |
 | headers | object | — | Extra request headers (max 32) |
@@ -204,7 +204,7 @@ Clean markdown with:
 | CSV files | Returned as-is |
 | Plain text | Returned as-is |
 | PDF files | Text extracted |
-| Timeout | Error after timeout (default 10s) |
+| Timeout | Error after timeout (default 10s, 30s for Reddit, 45s for some shops) |
 | Huge page | Truncated at maxTokens |
 
 ### `search(query, provider, page?)`
@@ -246,8 +246,8 @@ browse_reddit({
 ```
 
 Returns post titles, scores, comment counts, and URLs. Use `fetch` to read full posts.
-`new` and `rising` arrive a few posts per read and default to a 30-second
-timeout; a short page says so, and a longer `timeout` reads more at once.
+The timeout is 30 seconds by default. `new` and `rising` arrive a few posts per
+read; a short page says so, and a longer `timeout` reads more at once.
 
 ### `search_reddit` - Search Posts
 

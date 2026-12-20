@@ -65,7 +65,8 @@ class Recorded:
     """A Reddit answer recorded live on 2026-12-10 (``tests/fixtures/reddit``;
     the ten-post ``/new`` feed, the missing wiki page and the two
     ``PostsByIds`` reads -- homelab/worldnews, and one naming a post that never
-    existed -- on 2026-12-11, each meta file names its date).
+    existed -- on 2026-12-11, the r/macapps search on 2026-12-19; each meta file
+    names its date).
 
     Bodies are as Reddit sent them, but for per-request ids, which are
     blanked: GraphQL's ``traceID``, and in the HTML documents (also
@@ -3215,6 +3216,24 @@ class TestRedditTransportAndTools:
             {"key": "nsfw", "value": "0"},
         ]
 
+    async def test_search_reddit_reads_a_restriction_named_only_in_applied_state(self):
+        session = _JsonSession([Recorded("search_macapps_scope_in_state")])
+        with patch("fetchaller.tools.search_reddit._get_session", AsyncMock(return_value=session)):
+            result = await search_reddit("window manager", subreddit="macapps", limit=3)
+
+        assert result["content"].startswith('Search: "window manager" in r/macapps · relevance · all · 3 results')
+
+    async def test_search_reddit_rejects_a_post_from_outside_the_community(self):
+        answer = _search_answer(
+            [_gql_post("post1", "Elsewhere", subreddit="Python")],
+            applied=[("subreddit_names", "macapps")],
+        )
+        session = _JsonSession([_GqlResponse(answer)])
+        with patch("fetchaller.tools.search_reddit._get_session", AsyncMock(return_value=session)):
+            result = await search_reddit("window manager", subreddit="macapps")
+
+        assert "did not confirm the r/macapps restriction" in result["error"]
+
     async def _fetch_search(self, url: str, responses: list) -> tuple[dict, _JsonSession]:
         route = route_reddit_url(url)
         assert route is not None and route.kind == "search"
@@ -3702,7 +3721,7 @@ class TestRedditTransportAndTools:
         ):
             result = await browse_reddit("Python", sort="new", timeout=10)
 
-        assert "two Reddit reads six seconds apart" in result["error"]
+        assert "two Reddit reads up to six seconds apart" in result["error"]
         assert "allow a timeout of 20 or more" in result["error"]
 
     @pytest.mark.parametrize(

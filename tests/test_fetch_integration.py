@@ -2825,7 +2825,7 @@ class TestBraveResultLinks:
 
 
 
-async def test_a_reddit_timeout_names_the_shared_budget(virtual_clock):
+async def test_a_reddit_timeout_names_the_shared_queue(virtual_clock):
     import asyncio as asyncio_module
 
     from fetchaller.tools.fetch import fetch_url
@@ -2837,7 +2837,7 @@ async def test_a_reddit_timeout_names_the_shared_budget(virtual_clock):
         reddit = await fetch_url("https://www.reddit.com/r/Python/wiki/index/", timeout=1)
         other = await fetch_url("https://example.com/", timeout=1)
 
-    assert "10 a minute" in reddit["error"]
+    assert "behind earlier reads" in reddit["error"]
     assert "slow servers" in other["error"]
 
 

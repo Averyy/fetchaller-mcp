@@ -5,7 +5,7 @@ import time
 
 import pytest
 
-from fetchaller.queue.reddit_queue import QueueConfig, RedditRequestQueue, parse_retry_after
+from fetchaller.queue.reddit_queue import QueueConfig, RedditReadHeldError, RedditRequestQueue, parse_retry_after
 
 
 class TestRedditQueue:
@@ -161,7 +161,7 @@ class TestRedditQueue:
 
         queue.set_backoff(403)  # 300s backoff (default backoff_blocked)
         start = time.monotonic()
-        with pytest.raises(TimeoutError, match=r"expired: total wait 300\.0s exceeds max 30s"):
+        with pytest.raises(RedditReadHeldError, match=r"on hold after Reddit refused .* can go in 300s"):
             await queue.enqueue(dummy, _queue_timeout=queue_timeout)
         assert time.monotonic() - start == 0  # rejected at once, did not sleep 300s (virtual seconds)
 
@@ -304,22 +304,40 @@ class TestRedditQueue:
         await asyncio.wait_for(finished.wait(), timeout=1)
 
     @pytest.mark.asyncio
-    async def test_rate_limit_delays_at_capacity(self):
-        """At max_requests_per_minute, next request is delayed until window expires."""
-        config = QueueConfig(max_requests_per_minute=2, proactive_threshold=2)
-        queue = RedditRequestQueue(config)
+    async def test_burst_within_reddits_window_is_not_held(self, virtual_clock):
+        """Reddit counts 100 reads per 10 minutes, bursts included. Counting 10 per minute held the read after
+        the eighth for about 14 s, past fetch's timeout, so every read after two searches and three threads failed."""
+        queue = RedditRequestQueue()
 
-        async def dummy():
+        async def read():
             return "ok"
 
-        # Fill the rate limit window
-        await queue.enqueue(dummy)
-        await queue.enqueue(dummy)
+        start = time.monotonic()
+        for _ in range(40):
+            assert await queue.enqueue(read, _queue_timeout=10) == "ok"
+        assert time.monotonic() - start == 0  # virtual seconds
 
-        # Third request should be delayed until oldest expires (~60s window)
-        # We can't wait 60s in a test, so just verify the delay is calculated > 0
-        # by checking _calculate_delay (it's the only way without a real 60s wait)
-        delay = queue._calculate_delay()
-        assert 50 < delay < 65  # Should be close to 60s
+        await queue.stop()
+
+    @pytest.mark.asyncio
+    async def test_never_sends_more_than_reddits_budget_in_ten_minutes(self, virtual_clock):
+        """100 reads in any ten minutes; the last 20 are spaced so a thread's two reads fit fetch's default timeout."""
+        queue = RedditRequestQueue()
+        sent = []
+
+        async def read():
+            sent.append(time.monotonic())
+
+        for _ in range(100):
+            await queue.enqueue(read, _queue_timeout=10)
+        with pytest.raises(RedditReadHeldError, match=r"100 of 100 reads per 10 minutes are used"):
+            await queue.enqueue(read, _queue_timeout=30)
+        held_at = time.monotonic()
+        for _ in range(60):
+            await queue.enqueue(read, _queue_timeout=600)
+
+        assert held_at == sent[99]  # refused at once, not after its timeout
+        assert len(sent) == 160
+        assert all(later - earlier >= 600 for earlier, later in zip(sent, sent[100:], strict=False))
 
         await queue.stop()

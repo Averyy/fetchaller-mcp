@@ -22,7 +22,7 @@ from ..content.reddit_graphql import (
 from ..content.reddit_graphql import (
     GRAPHQL_URL as REDDIT_GRAPHQL_URL,
 )
-from ..queue.reddit_queue import RedditRequestQueue, parse_retry_after
+from ..queue.reddit_queue import RedditReadHeldError, RedditRequestQueue, parse_retry_after
 from ..ratelimit import reddit_limiter
 
 # Pre-compiled regex for subreddit name validation
@@ -525,6 +525,8 @@ async def fetch_reddit_json(
                     queued_get,
                     _queue_timeout=remaining,
                 )
+            except RedditReadHeldError as exc:
+                return {"error": str(exc)}
             except TimeoutError:
                 return {"error": f"Request timed out ({timeout:g}s limit)"}
         try:
@@ -766,6 +768,8 @@ async def fetch_reddit_graphql(
     if queue:
         try:
             fetched = await queue.enqueue(_do_post, _queue_timeout=remaining)
+        except RedditReadHeldError as exc:
+            return {"error": str(exc)}
         except TimeoutError:
             return timed_out
     else:
@@ -848,8 +852,8 @@ async def fetch_subreddit_feed(
     timed_out = {
         "error": (
             f"Request timed out ({timeout:g}s limit): r/{subreddit}/{sort} is "
-            "Reddit's app feed and then its posts, two Reddit reads six seconds "
-            "apart; allow a timeout of 20 or more."
+            "Reddit's app feed and then its posts, two Reddit reads up to six "
+            "seconds apart; allow a timeout of 20 or more."
         )
     }
     fullnames: list[str] = []

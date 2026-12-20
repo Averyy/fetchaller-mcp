@@ -201,9 +201,8 @@ async def test_every_tool_dispatches_through_the_server(
 @pytest.mark.parametrize(
     ("arguments", "timeout"),
     [
-        ({"subreddit": "Python"}, 10),
-        ({"subreddit": "Python", "sort": "top"}, 10),
-        # new and rising are two Reddit reads six seconds apart.
+        ({"subreddit": "Python"}, 30),
+        # new and rising are two Reddit reads, up to six seconds apart.
         ({"subreddit": "Python", "sort": "new"}, 30),
         ({"subreddit": "Python", "sort": "rising"}, 30),
         ({"subreddit": "Python", "sort": "new", "timeout": 12}, 12),

@@ -156,7 +156,7 @@ class Config:
 
     # Reddit queue settings (NEW)
     reddit_max_requests_per_minute: int = 10
-    reddit_proactive_threshold: int = 8  # Start slowing at 8/10
+    reddit_proactive_threshold: int = 8  # Start spacing reads at 8/10 of that budget
     reddit_backoff_rate_limit: int = 60  # After 429
     reddit_backoff_blocked: int = 300  # After 403
 

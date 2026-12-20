@@ -45,7 +45,7 @@ Brave receives the
 server's existing guarded, audited BrowserSolver (default solve budget 120s);
 its wafer request is bounded to 150s including solving, with a 180s provider
 budget for queueing, pacing and parsing. Google and DDG remain browser-free.
-Only wafer handles Brave PoW/blind tokens. Fetchaller 3.9.2 pins published
+Only wafer handles Brave PoW/blind tokens. Fetchaller 3.9.3 pins published
 wafer 0.8.2 (presents Chrome 159, which the image's Chrome-for-Testing pin
 must match: 3.9.2 moved it from 158; 0.8.2 answers eBay's splash puzzle without
 a browser, rotates an identity Akamai refuses to Safari, and brings a
@@ -146,8 +146,9 @@ an empty stream. See `docs/architecture.md` ("Reads Reddit serves logged-out
 clients only over GraphQL").
 
 **Search, new/rising and the wiki (2026-11-22).** Post search is the app's
-`SearchPosts`; a subreddit-limited search must appear in Reddit's
-`appliedFilters` or it errors. Community/user search use the directory
+`SearchPosts`; a subreddit-limited search must be named in Reddit's
+`appliedFilters` or `appliedState` (the first can omit it) and return only that
+community's posts, or it errors. Community/user search use the directory
 endpoints. `/r/<sub>/new` and `/rising` are `SubredditFeedSdui` post ids
 hydrated by `PostsByIds` (never render its cells). Wiki pages are the rendered
 New Reddit page; revisions are `WikiPageRevisionsV2`. A subreddit's

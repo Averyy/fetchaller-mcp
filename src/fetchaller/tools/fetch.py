@@ -187,7 +187,7 @@ from ..homedepot.urls import CA_HOSTS as _HOMEDEPOT_CA_HOSTS
 from ..homedepot.urls import COM_HOSTS as _HOMEDEPOT_COM_HOSTS
 from ..homedepot.urls import is_homedepot as _is_homedepot
 from ..kijiji.api import is_kijiji as _is_kijiji
-from ..queue.reddit_queue import RedditRequestQueue, parse_retry_after
+from ..queue.reddit_queue import RedditReadHeldError, RedditRequestQueue, parse_retry_after
 from ..realtor.api import is_realtor as _is_realtor
 from ..security.ssrf import check_host
 from ..security.xss import redact_secrets_for_log
@@ -471,10 +471,15 @@ _RENDER_MIN_SECONDS = 5
 # bot-protection or timeout error; a warm read still returns in about a second.
 COLD_SOLVE_TIMEOUT = 45
 
+REDDIT_TIMEOUT = 30
+
 
 def default_timeout(url: str, configured: int) -> int:
     """fetch's timeout when the caller names none: ``configured``, raised to
-    COLD_SOLVE_TIMEOUT for a page that can need a browser solve on a cold read."""
+    REDDIT_TIMEOUT for Reddit and to COLD_SOLVE_TIMEOUT for a page that can need
+    a browser solve on a cold read."""
+    if _is_reddit_host(url):
+        return max(configured, REDDIT_TIMEOUT)
     try:
         host = (urlparse(url).hostname or "").lower()
     except ValueError:
@@ -2778,6 +2783,8 @@ async def _fetch_url_impl(
                     _get,
                     _queue_timeout=min(remaining, float(timeout)),
                 )
+            except RedditReadHeldError:
+                raise
             except TimeoutError:
                 raise wafer.WaferTimeout(request_url, min(remaining, float(timeout))) from None
 
@@ -3021,6 +3028,8 @@ async def _fetch_url_impl(
         return {"error": "Too many redirects (redirect loop detected)."}
     except wafer.ConnectionFailed as e:
         return {"error": describe_connection_failure(str(e.reason))}
+    except RedditReadHeldError as exc:
+        return {"error": str(exc)}
     except wafer.WaferTimeout:
         return {"error": f"Request timed out after {timeout}s. Try increasing the timeout parameter for slow servers."}
     except wafer.ResponseTooLarge:
@@ -3895,13 +3904,13 @@ async def fetch_url(
             return result
     except TimeoutError:
         if _is_reddit_host(url):
-            # Usually not a slow server: Reddit reads share fetchaller's
-            # 10-a-minute budget, so a burst of reads queues.
+            # Reddit reads go out one at a time, so this one may have spent
+            # its time behind others.
             return {
                 "error": (
-                    f"Request timed out after {timeout}s. Reddit reads share a budget of "
-                    "10 a minute, so this one may have waited behind earlier reads: retry "
-                    "shortly, or raise timeout (e.g. 30)."
+                    f"Request timed out after {timeout}s. Reddit reads go out one at a "
+                    "time, so this one may have waited behind earlier reads: retry "
+                    "shortly, or raise timeout (e.g. 60)."
                 )
             }
         return {

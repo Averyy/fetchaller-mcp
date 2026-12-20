@@ -49,7 +49,7 @@ from ..content.reddit_graphql import (
     user_profile_request,
     valid_comment_cursor,
 )
-from ..queue.reddit_queue import RedditRequestQueue, parse_retry_after
+from ..queue.reddit_queue import RedditReadHeldError, RedditRequestQueue, parse_retry_after
 from ..ratelimit import reddit_limiter
 from .browse_reddit import (
     _feed_notice,
@@ -1513,6 +1513,8 @@ async def _fetch_reddit_html(
         else:
             await asyncio.wait_for(reddit_limiter.wait(), timeout=remaining)
             response = await _get()
+    except RedditReadHeldError as exc:
+        return {"error": str(exc)}
     except (TimeoutError, wafer.WaferTimeout):
         return {"error": "Request timed out."}
     except wafer.ResponseTooLarge:
@@ -1658,6 +1660,8 @@ async def _post_wiki_page_revisions(
         else:
             await asyncio.wait_for(reddit_limiter.wait(), timeout=remaining)
             response = await _post()
+    except RedditReadHeldError as exc:
+        return {"error": str(exc)}
     except (TimeoutError, wafer.WaferTimeout):
         return {"error": "Request timed out."}
     except wafer.ResponseTooLarge:

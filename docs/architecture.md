@@ -94,9 +94,16 @@ the seven boards it was validated against needed a challenge solved. See
 ### Reddit read path
 
 Mapped normal-URL `fetch` calls, `browse_reddit`, and `search_reddit` share the
-server's `RedditRequestQueue`, which runs them one at a time within a rolling
-per-minute budget (`REDDIT_MAX_REQUESTS_PER_MINUTE`, default 10, slowing from
-`REDDIT_PROACTIVE_THRESHOLD`, default 8). Every read is logged out, on one
+server's `RedditRequestQueue`, which runs them one at a time within Reddit's own
+budget: 100 reads in any ten minutes, bursts included
+(`REDDIT_MAX_REQUESTS_PER_MINUTE`, default 10, is the ten-minute average). From
+80 (`REDDIT_PROACTIVE_THRESHOLD`, default 8) reads go out six seconds apart. A
+read whose turn falls after its timeout fails at once, saying when the next can
+go; the three tools default to 30 s for Reddit, which fits a thread's two reads
+at that spacing. Reddit's headers (2026-12-19) count GraphQL reads apart, 300
+per ten minutes; the queue counts both kinds in the one 100. The app token is
+shared by every server on one `WAFER_CACHE_DIR`, but each counts only its own
+reads. Every read is logged out, on one
 long-lived `wafer.AsyncSession`. wafer >=0.7.0 serves the JSON reads through
 Reddit's Android app API on an anonymous install token it mints and caches
 itself, honouring the API's `x-ratelimit-*` headers, and serves HTML (and any
@@ -174,7 +181,7 @@ GraphQL actually returned (`_fetchaller_reddit_provenance: "graphql"`).
 | Several posts at once: `/by_id` lists, related-post details, collections | `PostsByIds` (one batch): `/by_id` refuses a list of posts, and `/api/info` refuses even one |
 | Profile details (`about`, profile root, user directory) | `UserProfile`; an account with no profile is dated by `GetMatrixChatUsersByIds`' `cakeDayOn` |
 | Comment streams | none: reported as Reddit's refusal, never as an empty stream |
-| Post search (`search_reddit`, `/search/`, `/r/<sub>/search/`) | `SearchPosts`: sort plus `time_range`, `subreddit_names` (`a,b` for `r/a+b`) and `nsfw` filters; `AdPost` nodes dropped; a restricted search missing from `appliedFilters` errors; opaque base64 cursor |
+| Post search (`search_reddit`, `/search/`, `/r/<sub>/search/`) | `SearchPosts`: sort plus `time_range`, `subreddit_names` (`a,b` for `r/a+b`) and `nsfw` filters; `AdPost` nodes dropped; a restricted search errors unless `feedMetadata.appliedFilters` or `appliedState.filters` names the restriction (since 2026-12-19 the first omits it from some answers) and every post is from that community; opaque base64 cursor |
 | Community / account search (`type=sr`, `type=user`) | `/subreddits/search.json`, `/users/search.json`; a mixed `type=` is one read per kind, with no shared cursor |
 | `/r/<sub>/new`, `/rising` | `SubredditFeedSdui` post ids (`CellGroup.groupId`, ads and carousels dropped) hydrated by `PostsByIds`; ~7 per read, pages followed while the deadline allows; `endCursor` is base64 of the last fullname, so `after=t3_` carries over |
 | Wiki page | New Reddit's rendered page (`main div.md.wiki`, "Last revised by"), converted to Markdown |

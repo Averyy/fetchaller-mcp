@@ -1,5 +1,19 @@
 # Changelog
 
+## 3.9.3 (2026-12-19)
+
+Reddit reads:
+- A burst no longer times out. The queue allowed 10 reads a minute, so after
+  two searches and three threads every further read waited about 14 s, past
+  `fetch`'s 10 s timeout. It now counts as Reddit does, 100 reads in ten
+  minutes with bursts allowed, and spaces reads six seconds apart from 80.
+- A read that cannot go before its timeout fails at once and says when the next
+  one can, instead of using up the timeout.
+- `fetch` (Reddit URLs), `browse_reddit` and `search_reddit` default to a 30 s
+  timeout.
+- A subreddit-limited search works again when Reddit names the restriction only
+  in `appliedState`; a post from outside the community is now an error.
+
 ## 3.9.2 (2026-12-13)
 
 Pins wafer 0.8.2, which reads eBay from a Linux deploy:

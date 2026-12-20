@@ -1203,9 +1203,9 @@ def search_posts_listing(
 
     Promoted posts (``AdPost``) are the app's ads, not results, and REST
     search never returned them, so they are dropped. A search restricted to
-    one community must come back with that restriction among the filters
-    Reddit says it applied: an answer that dropped it would be sitewide
-    results presented as the community's.
+    a community must come back with that restriction among the filters Reddit
+    says it applied, and with posts of that community only: an answer that
+    dropped it would be sitewide results presented as the community's.
     """
 
     data = payload.get("data") if isinstance(payload, dict) else None
@@ -1219,21 +1219,19 @@ def search_posts_listing(
             "error": "Reddit's post search failed"
             + (f": {'; '.join(errors)}" if errors else ".")
         }
-    if subreddits:
-        wanted = {name.lower() for name in subreddits}
-        applied = _applied_search_filters(posts) or []
-        if not any(
-            key == "subreddit_names"
-            and {name.strip().lower() for name in value.split(",")} == wanted
-            for key, value in applied
-        ):
-            scope = "+".join(subreddits)
-            return {
-                "error": (
-                    f"Reddit's post search did not confirm the r/{scope} "
-                    "restriction, so its results may be from all of Reddit."
-                )
-            }
+    wanted = {name.lower() for name in subreddits}
+    unconfirmed = {
+        "error": (
+            f"Reddit's post search did not confirm the r/{'+'.join(subreddits)} "
+            "restriction, so its results may be from all of Reddit."
+        )
+    }
+    if wanted and not any(
+        key == "subreddit_names"
+        and {name.strip().lower() for name in value.split(",")} == wanted
+        for key, value in _applied_search_filters(search, posts)
+    ):
+        return unconfirmed
     if graphql_errors_under(payload, ("search", "general", "posts")):
         errors = graphql_errors(payload)
         return {"error": "Reddit's post search failed: " + "; ".join(errors) + "."}
@@ -1248,6 +1246,8 @@ def search_posts_listing(
         converted = post_data(node)
         if converted is None:
             return {"error": "Reddit's post search returned an invalid post."}
+        if wanted and str(converted.get("subreddit") or "").lower() not in wanted:
+            return unconfirmed
         children.append({"kind": "t3", "data": converted})
     page_info = posts.get("pageInfo")
     after = None
@@ -1270,15 +1270,23 @@ def search_posts_listing(
     }
 
 
-def _applied_search_filters(posts: dict) -> list[tuple[str, str]] | None:
-    metadata = posts.get("feedMetadata")
-    applied = metadata.get("appliedFilters") if isinstance(metadata, dict) else None
-    edges = applied.get("edges") if isinstance(applied, dict) else None
-    if not isinstance(edges, list):
-        return None
+def _applied_search_filters(search: dict, posts: dict) -> list[tuple[str, str]]:
+    """The filters Reddit says it applied, from both places it names them.
+
+    ``feedMetadata.appliedFilters`` leaves ``subreddit_names`` out of some
+    answers it did restrict; ``appliedState.filters`` names it in those too.
+    """
+
+    def nested(value: object, *names: str) -> list:
+        for name in names:
+            value = value.get(name) if isinstance(value, dict) else None
+        return value[:50] if isinstance(value, list) else []
+
+    edges = nested(posts, "feedMetadata", "appliedFilters", "edges")
+    nodes = [edge.get("node") for edge in edges if isinstance(edge, dict)]
+    nodes += nested(search, "dynamic", "modifiers", "appliedState", "filters")
     pairs = []
-    for edge in edges[:50]:
-        node = edge.get("node") if isinstance(edge, dict) else None
+    for node in nodes:
         if not isinstance(node, dict):
             continue
         key, value = node.get("key"), node.get("value")

@@ -44,6 +44,7 @@ from .security.xss import redact_secrets_for_log, sanitize_for_log
 from .tools.browse_reddit import browse_reddit
 from .tools.fetch import (
     ALLOWED_METHODS,
+    REDDIT_TIMEOUT,
     fetch_url,
     validate_request_headers,
     validate_request_method,
@@ -1413,7 +1414,7 @@ def create_server(
                             "minimum": 1,
                             "maximum": 300,
                             "description": (
-                                "Request timeout in seconds (default: 10, or 45 for a page that can need a "
+                                "Request timeout in seconds (default: 10, 30 for Reddit, or 45 for a page that can need a "
                                 "browser solve on a cold read: eBay, homedepot.com, costco.com and the grocery "
                                 "sites that do; such a read can take up to about 25 s)."
                             ),
@@ -1500,7 +1501,7 @@ def create_server(
                             "description": (
                                 "Sort order. new and rising are read from "
                                 "Reddit's app feed, a few posts per read: "
-                                "allow a longer timeout (e.g. 30) for more."
+                                "allow a longer timeout (e.g. 60) for more."
                             ),
                         },
                         "time": {
@@ -1525,11 +1526,7 @@ def create_server(
                             "type": "integer",
                             "minimum": 1,
                             "maximum": 300,
-                            "description": (
-                                "Request timeout in seconds (default: 10; 30 for "
-                                "new and rising, which are two Reddit reads six "
-                                "seconds apart)"
-                            ),
+                            "description": "Request timeout in seconds (default: 30)",
                         },
                     },
                     "required": ["subreddit"],
@@ -1584,7 +1581,7 @@ def create_server(
                             "type": "integer",
                             "minimum": 1,
                             "maximum": 300,
-                            "description": "Request timeout in seconds (default: 10)",
+                            "description": "Request timeout in seconds (default: 30)",
                         },
                     },
                     "required": ["query"],
@@ -3011,17 +3008,13 @@ def create_server(
 
             elif name == "browse_reddit":
                 sort = arguments.get("sort", "hot")
-                # new and rising are the app's community feed plus a PostsByIds
-                # read, six seconds apart on the Reddit limiter: ten seconds
-                # cannot hold both once another read took the last slot.
-                default_timeout = 30 if sort in ("new", "rising") else 10
                 result = await browse_reddit(
                     subreddit=arguments["subreddit"],
                     sort=sort,
                     time=arguments.get("time", "day"),
                     limit=arguments.get("limit", 10),
                     after=arguments.get("after"),
-                    timeout=max(1, min(300, arguments.get("timeout", default_timeout))),
+                    timeout=max(1, min(300, arguments.get("timeout", REDDIT_TIMEOUT))),
                     queue=reddit_queue,
                     browser_solver=browser_solver,
                 )
@@ -3035,7 +3028,7 @@ def create_server(
                     time=arguments.get("time", "all"),
                     limit=arguments.get("limit", 10),
                     after=arguments.get("after"),
-                    timeout=max(1, min(300, arguments.get("timeout", 10))),
+                    timeout=max(1, min(300, arguments.get("timeout", REDDIT_TIMEOUT))),
                     queue=reddit_queue,
                     browser_solver=browser_solver,
                 )
