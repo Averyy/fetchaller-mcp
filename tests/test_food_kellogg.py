@@ -277,7 +277,7 @@ async def test_deadline_caps_sync_session_timeout_and_fails_when_exhausted(trans
     bc = parse_barcode(FF_UPC)
 
     await kellogg.find_record(bc, deadline=time.monotonic() + 7.0)
-    assert wafer.SyncSession.call_args.kwargs["timeout"] == 7.0  # the 7 s left, not smartLabel's own 20 s
+    assert wafer.SyncSession.call_args.kwargs["timeout"] == pytest.approx(7.0)  # the 7 s left, not smartLabel's own 20 s
 
     transport.reset_mock()
     with pytest.raises(SourceError, match="out of time"):

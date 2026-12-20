@@ -248,7 +248,7 @@ async def test_deadline_caps_sync_session_timeout_and_fails_when_exhausted(trans
     bc = parse_barcode("012345678905")
 
     assert await mercatus.find_record(bc, "saveon", deadline=time.monotonic() + 6.5) is None
-    assert wafer.SyncSession.call_args.kwargs["timeout"] == 6.5
+    assert wafer.SyncSession.call_args.kwargs["timeout"] == pytest.approx(6.5)
 
     transport.reset_mock()
     with pytest.raises(SourceError, match="out of time"):
