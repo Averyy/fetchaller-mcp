@@ -1798,6 +1798,13 @@ claude mcp add fetchaller -- uv --directory "$(pwd)" run fetchaller-mcp</pre>
       <span class="s">"mcp__fetchaller__search_apple_jobs"</span>,
       <span class="s">"mcp__fetchaller__search_meta_jobs"</span>,
       <span class="s">"mcp__fetchaller__search_uber_jobs"</span>,
+      <span class="s">"mcp__fetchaller__search_gojobs"</span>,
+      <span class="s">"mcp__fetchaller__get_gojobs_job"</span>,
+      <span class="s">"mcp__fetchaller__search_indeed"</span>,
+      <span class="s">"mcp__fetchaller__get_indeed_job"</span>,
+      <span class="s">"mcp__fetchaller__search_jobbank"</span>,
+      <span class="s">"mcp__fetchaller__search_gcjobs"</span>,
+      <span class="s">"mcp__fetchaller__get_gcjobs_job"</span>,
       <span class="s">"mcp__fetchaller__get_aliexpress_product"</span>,
       <span class="s">"mcp__fetchaller__search_aliexpress"</span>,
       <span class="s">"mcp__fetchaller__get_alibaba_product"</span>,
@@ -1841,7 +1848,8 @@ claude mcp add fetchaller -- uv --directory "$(pwd)" run fetchaller-mcp</pre>
 - <span class="s">**search_linkedin_jobs**</span> / <span class="s">**get_linkedin_job**</span> — LinkedIn's public logged-out job board
 - <span class="s">**search_eightfold_jobs**</span> / <span class="s">**search_workday_jobs**</span> — Any Eightfold or Workday board (Microsoft, Netflix, PayPal, Adobe, NVIDIA, Salesforce&hellip;)
 - <span class="s">**search_oracle_jobs**</span> — Any Oracle Recruiting Cloud board (Oracle, Uber&hellip;)
-- <span class="s">**search_amazon_jobs**</span> / <span class="s">**search_apple_jobs**</span> / <span class="s">**search_meta_jobs**</span> / <span class="s">**search_uber_jobs**</span> — Filter by job title and location
+- <span class="s">**search_amazon_jobs**</span> / <span class="s">**search_google_jobs**</span> / <span class="s">**search_apple_jobs**</span> / <span class="s">**search_meta_jobs**</span> / <span class="s">**search_uber_jobs**</span> — Filter by job title and location
+- <span class="s">**search_indeed**</span> / <span class="s">**search_jobbank**</span> / <span class="s">**search_gcjobs**</span> / <span class="s">**search_gojobs**</span> — Canadian boards: Indeed Canada, the federal Job Bank, GC Jobs, Ontario Public Service
 - <span class="s">**get_aliexpress_product**</span> / <span class="s">**search_aliexpress**</span> — AliExpress products
 - <span class="s">**get_alibaba_product**</span> / <span class="s">**search_alibaba**</span> — Alibaba.com B2B products
 
@@ -1885,7 +1893,7 @@ Exception: If a dedicated MCP tool exists for a service (e.g., GitHub via <span 
                         <span style="height:24px;animation-delay:.07s"></span>
                     </div>
                     <div class="winamp-marquee">
-                        <span>*** fetchaller - 10 sites with smart cleanup - no domain restrictions - no permission prompts ***&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
+                        <span>*** fetchaller - 15+ sites with smart cleanup - no domain restrictions - no permission prompts ***&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
                     </div>
                     <div class="winamp-bitrate"><span>320kbps</span><span>44kHz</span></div>
                     <div class="winamp-time" id="wa-timer">0:00</div>
@@ -2080,7 +2088,7 @@ Exception: If a dedicated MCP tool exists for a service (e.g., GitHub via <span 
                                 <h3>Can it search the web?</h3>
                                 <p>Yes. Include <code>provider</code> in each <code>search</code> call: <code>google</code> is the default choice, or select <code>ddg</code>, <code>brave</code> or <code>all</code>. Google failures automatically fall back to DuckDuckGo, then Brave. Every result names its source. Choosing <code>all</code> queries all three and deduplicates URLs. Complete results are cached for 5 minutes.</p>
                                 <p>The typical workflow is: use <code>search</code> to find relevant URLs, then use <code>fetch</code> to read the pages you need. Claude does this naturally when you ask it to research something.</p>
-                                <p>Google uses a JSON search endpoint without login or a browser, with six-second pacing and a rotating pool of verified public document IDs. Failed IDs are skipped with a cooldown; rate limits trigger global backoff. All three engines use at least six-second spacing per provider, matching Reddit&rsquo;s default budget of ten requests per minute. DuckDuckGo and Brave add jitter and shared cooldowns after rate limits or blocks; the cooldown applies to direct searches, merged searches and fallback. Google and Brave support pages 1&ndash;100; DuckDuckGo supports 1&ndash;10.</p>
+                                <p>Google uses a JSON search endpoint without login or a browser, with six-second pacing and a rotating pool of verified public document IDs. Failed IDs are skipped with a cooldown; rate limits trigger global backoff. All three engines use at least six-second spacing per provider. DuckDuckGo and Brave add jitter and shared cooldowns after rate limits or blocks; the cooldown applies to direct searches, merged searches and fallback. Google and Brave support pages 1&ndash;100; DuckDuckGo supports 1&ndash;10.</p>
                                 <p>Brave delegates verification challenges to its browser runtime. Verification may take up to three minutes. If verification does not produce search results, the provider error remains visible and searches pause for a cooldown. Google and DuckDuckGo searches do not launch a browser.</p>
                                 <div class="see-also">See Also: <a class="winhelp-link" data-topic="2">What do I need?</a></div>
                             </div>
@@ -2189,6 +2197,7 @@ Exception: If a dedicated MCP tool exists for a service (e.g., GitHub via <span 
                                 &bull; <code>search_amazon_jobs</code> &mdash; amazon.jobs, including the pay bands Amazon publishes inline<br>
                                 &bull; <code>search_google_jobs</code> &mdash; Google&rsquo;s own board<br>
                                 &bull; <code>search_apple_jobs</code>, <code>search_meta_jobs</code>, <code>search_uber_jobs</code></p>
+                                <p>It also searches LinkedIn&rsquo;s public board (<code>search_linkedin_jobs</code>) and four Canadian ones: Indeed Canada (<code>search_indeed</code>), the federal Job Bank (<code>search_jobbank</code>), GC Jobs (<code>search_gcjobs</code>) and the Ontario Public Service (<code>search_gojobs</code>).</p>
                                 <p><strong>Filter by job title and location.</strong> This matters more than it sounds: every one of these boards <em>ranks</em> rather than filters. Ask Amazon for a &quot;product designer&quot; in Toronto and it will happily return a Software Development Engineer. fetchaller re-checks the title and location against each posting and reports how many it dropped, so a short list means a short list &mdash; not a filter that quietly failed.</p>
                                 <p>Pasting a posting URL into <code>fetch</code> works too: Eightfold, Apple, Meta, Amazon, and Uber posting links all return the full description instead of an empty page.</p>
                                 <div class="see-also">See Also: <a class="winhelp-link" data-topic="4">What sites are optimized?</a></div>

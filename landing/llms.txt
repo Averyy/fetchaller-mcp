@@ -14,7 +14,7 @@ Reddit context behavior: request size and nesting scale with the caller's token 
 |-------|------|---------|-------------|
 | url | string | required | URL to fetch |
 | maxTokens | integer | 25000 | Max tokens to return |
-| timeout | integer | 10 (45) | Request timeout in seconds. 45 by default for a page that can need a browser solve or a chain of paced calls on a cold read (eBay, homedepot.com, costco.com and the grocery sites that do): such a read can take up to about 25 s. A grocery read's error says to retry with a longer timeout only when the timeout, not the site, cut the read short. |
+| timeout | integer | 10 (30, 45) | Request timeout in seconds. 30 by default for Reddit, and 45 for a page that can need a browser solve or a chain of paced calls on a cold read (eBay, homedepot.com, costco.com and the grocery sites that do): such a read can take up to about 25 s. A grocery read's error says to retry with a longer timeout only when the timeout, not the site, cut the read short. |
 | raw | boolean | false | Return raw HTML instead of markdown |
 | method | string | GET | `GET` or `POST` |
 | headers | object | — | Extra request headers (max 32; connection/framing headers refused). For an API a site's own page calls, pass that page as `Referer`: a Cloudflare block that the page clears with Turnstile is then cleared on it. |
@@ -52,9 +52,9 @@ Unified web search. Include the required `provider`: `google` (default choice), 
 
 Google failures fall back to DDG, then Brave, with the failure and fallback disclosed. An honest empty answer does not trigger fallback. Explicit DDG or Brave calls use only that provider. `all` queries and merges all three with URL deduplication, Google first. DDG is explicitly skipped beyond page 10 in `all` and Google fallback. Complete nonempty successes are cached for five minutes by query/page/provider; degraded results are not cached. A later page drops results an earlier page of the same query and provider showed in the last five minutes (Google's page 2 often repeats one or two), and says how many. A Brave result may be Brave's own link with "Brave shows: …" (a display, not a URL); `fetch` the link to open it.
 
-Google uses the Google Docs research-search JSON API, not an HTML SERP: ten requested results per page, no API key, login, browser or Opera Mini. Public document IDs provide request context and do not scope the web search. Every uncached search starts with a random healthy verified ID, avoiding consecutive reuse when possible. Failed IDs are warned about, skipped and cooled down for 15 minutes; an HTTP 500 rests an ID for 60 seconds and is retried on another. All IDs share six-second pacing, a five-attempt total budget, and global 429/Retry-After backoff. Prefer returned pagination cursors; stateless pages encode the offset as a protobuf varint. Configure eligible IDs with `FETCHALLER_GOOGLE_DOCUMENT_IDS` (JSON array); defaults are packaged in `search/google_documents.json`. Ranking/freshness/SafeSearch/geographic/time-filter parity with ordinary Google search is unverified. All engines share Reddit’s default ten-requests-per-minute budget per provider via at least six-second spacing. DDG/Brave add jitter, serialize the full HTTP exchange, and set wafer’s limiter to six seconds with hidden retries disabled. Their provider-wide cooldowns are 60 seconds after 429 and 300 after 403 (or DDG’s blocking 202), extended by longer Retry-After; cooldowns apply to explicit, all and fallback calls.
+Google uses the Google Docs research-search JSON API, not an HTML SERP: ten requested results per page, no API key, login, browser or Opera Mini. Public document IDs provide request context and do not scope the web search. Every uncached search starts with a random healthy verified ID, avoiding consecutive reuse when possible. Failed IDs are warned about, skipped and cooled down for 15 minutes; an HTTP 500 rests an ID for 60 seconds and is retried on another. All IDs share six-second pacing, a five-attempt total budget, and global 429/Retry-After backoff. Prefer returned pagination cursors; stateless pages encode the offset as a protobuf varint. Configure eligible IDs with `FETCHALLER_GOOGLE_DOCUMENT_IDS` (JSON array); defaults are packaged in `search/google_documents.json`. Ranking/freshness/SafeSearch/geographic/time-filter parity with ordinary Google search is unverified. Each engine's requests are at least six seconds apart. DDG/Brave add jitter, serialize the full HTTP exchange, and set wafer’s limiter to six seconds with hidden retries disabled. Their provider-wide cooldowns are 60 seconds after 429 and 300 after 403 (or DDG’s blocking 202), extended by longer Retry-After; cooldowns apply to explicit, all and fallback calls.
 
-Brave verification handling uses the server’s existing guarded browser solver and requires the published wafer 0.7.9 release (fetchaller 3.8.6). Its approved commit d01c811 fixes the earlier reload stall and fast spare-token classification race. Real challenge recovery through MCP has returned 20 attributed results on macOS and Linux; native headed/headless checks verified fresh PoW, spare-token reuse and browser-free restart. See docs/brave-search-investigation.md. Brave consumes token cookies after HTTP reads; wafer can reuse session-local spare tokens for later gates. Only unspent cookies persist across restart, and a later gate may need fresh PoW. Brave has a 150-second total HTTP budget and a 180-second provider budget; the default solver cap is 120 seconds. Brave’s first-party browser exchanges share wafer’s six-second limiter. An unresolved challenge is a disclosed provider error with a cooldown, even on HTTP 200; it is never an empty result. Google and DDG remain browser-free. MCP clients should allow 360 seconds for the full Google/DDG/Brave fallback chain.
+Brave verification is handled by the server’s guarded browser solver. Brave consumes token cookies after HTTP reads; wafer can reuse session-local spare tokens for later gates. Only unspent cookies persist across restart, and a later gate may need fresh PoW. Brave has a 150-second total HTTP budget and a 180-second provider budget; the default solver cap is 120 seconds. Brave’s first-party browser exchanges share wafer’s six-second limiter. An unresolved challenge is a disclosed provider error with a cooldown, even on HTTP 200; it is never an empty result. Google and DDG remain browser-free. MCP clients should allow 360 seconds for the full Google/DDG/Brave fallback chain.
 
 Example: `search({"query":"Python asyncio documentation","provider":"google"})`. Use `"provider":"all"` to compare sources. The former standalone web-search tools have been replaced by this tool; allow-list only `mcp__fetchaller__search`.
 
@@ -69,7 +69,7 @@ Browse subreddit posts. Returns Reddit's public score and upvote ratio (when ret
 | time | string | day | hour, day, week, month, year, all (for "top" sort only) |
 | limit | integer | 10 | Number of posts (1-25) |
 | after | string | — | Pagination cursor from previous response |
-| timeout | integer | 10 | Request timeout in seconds |
+| timeout | integer | 30 | Request timeout in seconds |
 
 ### search_reddit(query, subreddit?, sort?, time?, limit?, after?, timeout?)
 
@@ -83,7 +83,7 @@ Search Reddit posts through the Reddit app's own anonymous search. A search limi
 | time | string | all | hour, day, week, month, year, all |
 | limit | integer | 10 | Number of results (1-25) |
 | after | string | — | Pagination cursor from previous response |
-| timeout | integer | 10 | Request timeout in seconds |
+| timeout | integer | 30 | Request timeout in seconds |
 
 ### search_marketplace(query, location, platforms?, category?, sort?, condition?, min_price?, max_price?)
 
@@ -100,7 +100,7 @@ Search Kijiji, Craigslist, and Facebook Marketplace simultaneously. Returns grou
 | min_price | integer | — | Minimum price in dollars |
 | max_price | integer | — | Maximum price in dollars |
 
-### search_linkedin_jobs(keywords, location?, strict_location?, date_posted?, workplace?, experience?, job_type?, min_salary?, easy_apply?, under_10_applicants?, sort?, start?, limit?)
+### search_linkedin_jobs(keywords, location?, geo_id?, strict_location?, date_posted?, workplace?, experience?, job_type?, min_salary?, easy_apply?, under_10_applicants?, sort?, start?, limit?)
 
 Search LinkedIn's public logged-out job board — no account required. Filters: date posted (any/24h/week/month), workplace (on_site/remote/hybrid), experience (internship..executive), job type (full_time/part_time/contract/temporary/internship), minimum salary (40k-120k), easy_apply (LinkedIn-internal application), under_10_applicants (few applicants so far). `strict_location` defaults to `true`: when `location` is supplied, each posting's own location must match; set it to `false` only when LinkedIn's broader geographic ranking is wanted. Returns title, company, location, posting date, LinkedIn's "Be an early applicant"/"Actively Hiring" badges when present, and a stable linkedin.com/jobs/view URL. Pagination via `start` (rows 0-999, 10 per page). `sort=recent` is applied client-side because LinkedIn's own sortBy is not honoured on this endpoint; salary is not published in logged-out results and is never implied.
 
@@ -402,6 +402,7 @@ Add to `~/.claude/settings.json` (or `.claude/settings.local.json` for per-proje
       "mcp__fetchaller__get_gcjobs_job",
       "mcp__fetchaller__search_meta_jobs",
       "mcp__fetchaller__search_uber_jobs",
+      "mcp__fetchaller__get_unifi_manual",
       "mcp__fetchaller__get_aliexpress_product",
       "mcp__fetchaller__search_aliexpress",
       "mcp__fetchaller__get_alibaba_product",

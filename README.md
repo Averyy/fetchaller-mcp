@@ -19,6 +19,8 @@ Claude Code's built-in `WebFetch` asks permission for every new domain and block
 - **`search_indeed`** / **`get_indeed_job`**: Search Indeed Canada and read full public posting data, including salary bands and whether a posting has expired
 - **`search_jobbank`**: Search Canada's federal Job Bank by title, city, and radius with local result rechecking
 - **`search_gcjobs`** / **`get_gcjobs_job`**: Search GC Jobs, the federal public service board, and read full postings with the "Who can apply" eligibility line first
+- **`search_eightfold_jobs`** / **`search_workday_jobs`** / **`search_oracle_jobs`**: Search any employer's board on Eightfold, Workday or Oracle Recruiting Cloud by title and location
+- **`search_amazon_jobs`** / **`search_google_jobs`** / **`search_apple_jobs`** / **`search_meta_jobs`** / **`search_uber_jobs`**: Search those companies' own career sites by title and location
 - **`get_unifi_manual`**: Download a Ubiquiti UniFi installation guide as a PDF or per-page PNGs. Ubiquiti publishes no PDF and draws these guides as vector artwork, so they carry no readable text — this rebuilds the pages into a real document
 - **`get_aliexpress_product`**: AliExpress product details (price, specs, ratings, reviews)
 - **`search_aliexpress`**: Search AliExpress products with price filters and sorting
@@ -64,6 +66,14 @@ Add permissions to `~/.claude/settings.json`:
       "mcp__fetchaller__search_jobbank",
       "mcp__fetchaller__search_gcjobs",
       "mcp__fetchaller__get_gcjobs_job",
+      "mcp__fetchaller__search_eightfold_jobs",
+      "mcp__fetchaller__search_workday_jobs",
+      "mcp__fetchaller__search_oracle_jobs",
+      "mcp__fetchaller__search_amazon_jobs",
+      "mcp__fetchaller__search_google_jobs",
+      "mcp__fetchaller__search_apple_jobs",
+      "mcp__fetchaller__search_meta_jobs",
+      "mcp__fetchaller__search_uber_jobs",
       "mcp__fetchaller__get_unifi_manual",
       "mcp__fetchaller__get_aliexpress_product",
       "mcp__fetchaller__search_aliexpress",
@@ -91,7 +101,7 @@ Add this to your project's `CLAUDE.md` (or global `~/.claude/CLAUDE.md`) to inst
 - `mcp__fetchaller__search_reddit(query, subreddit?, sort?, time?, limit?)` — Search Reddit posts
 - `mcp__fetchaller__search_marketplace(query, location, platforms?, category?, sort?, condition?, min_price?, max_price?)` — Search Kijiji + Craigslist + Facebook Marketplace
 - `mcp__fetchaller__search_realtor(location, transaction?, property_type?, building_type?, min_price?, max_price?, min_beds?, min_baths?, ownership?, sort?, page?)` — Search realtor.ca homes
-- `mcp__fetchaller__search_linkedin_jobs(keywords, location?, strict_location?, date_posted?, workplace?, experience?, job_type?, min_salary?, easy_apply?, under_10_applicants?, sort?, start?, limit?)` — Search LinkedIn public jobs; `strict_location` defaults to `true` and re-checks each posting's own location
+- `mcp__fetchaller__search_linkedin_jobs(keywords, location?, geo_id?, strict_location?, date_posted?, workplace?, experience?, job_type?, min_salary?, easy_apply?, under_10_applicants?, sort?, start?, limit?)` — Search LinkedIn public jobs; `strict_location` defaults to `true` and re-checks each posting's own location
 - `mcp__fetchaller__get_linkedin_job(job_id)` — Full public detail for one LinkedIn posting
 - `mcp__fetchaller__search_gojobs(title?, location?, job_category?, career_level?, min_salary?, strict_title?, limit?)` — Search Ontario Public Service jobs
 - `mcp__fetchaller__get_gojobs_job(job_id)` — Full OPS posting and competition status
@@ -100,6 +110,14 @@ Add this to your project's `CLAUDE.md` (or global `~/.claude/CLAUDE.md`) to inst
 - `mcp__fetchaller__search_jobbank(title?, location?, radius_km?, strict_title?, strict_location?, limit?)` — Search Canada's federal Job Bank
 - `mcp__fetchaller__search_gcjobs(title?, location?, organization?, min_salary?, language?, exclude_various_locations?, strict_title?, limit?)` — Search GC Jobs, the federal public service board
 - `mcp__fetchaller__get_gcjobs_job(job_id)` — Full GC Jobs posting: eligibility, closing date, salary, classification
+- `mcp__fetchaller__search_eightfold_jobs(employer, title?, location?, strict_title?, include_remote?, sort?, limit?)` — Search any Eightfold board (Microsoft, Netflix, PayPal, or a board URL)
+- `mcp__fetchaller__search_workday_jobs(employer, title?, location?, strict_title?, limit?)` — Search any Workday board (Adobe, NVIDIA, Salesforce, or a board URL)
+- `mcp__fetchaller__search_oracle_jobs(employer, title?, location?, strict_title?, strict_location?, limit?)` — Search any Oracle Recruiting Cloud board
+- `mcp__fetchaller__search_amazon_jobs(title?, location?, country?, job_category?, strict_title?, strict_location?, sort?, limit?)` — Search amazon.jobs
+- `mcp__fetchaller__search_google_jobs(title, location?, strict_title?, strict_location?, remote_only?, sort?, limit?)` — Search Google careers
+- `mcp__fetchaller__search_apple_jobs(title, location?, locale?, strict_title?, limit?)` — Search jobs.apple.com
+- `mcp__fetchaller__search_meta_jobs(title, location?, remote_only?, strict_title?, limit?)` — Search metacareers.com
+- `mcp__fetchaller__search_uber_jobs(title, location?, strict_title?, strict_location?, limit?)` — Search Uber careers
 - `mcp__fetchaller__get_unifi_manual(url, format?)` — Rebuild a UniFi installation guide as `pdf`/`png`/`svg`. Writes into the server's `DATA_DIR`, so on a containerised deployment the files land inside the container
 - `mcp__fetchaller__get_aliexpress_product(product_id, timeout?)` — AliExpress product details
 - `mcp__fetchaller__search_aliexpress(query, page?, sort?, min_price?, max_price?, timeout?)` — Search AliExpress
@@ -139,7 +157,7 @@ search "python asyncio tutorial" page=2
 
 ## Tool Reference
 
-### `fetch(url, maxTokens?, timeout?, raw?, method?, headers?, body?)`
+### `fetch(url, maxTokens?, timeout?, raw?, method?, headers?, body?, redditComments?, redditSort?)`
 
 | Parameter | Type | Default | Description |
 |-----------|------|---------|-------------|
@@ -150,6 +168,8 @@ search "python asyncio tutorial" page=2
 | method | string | `GET` | `GET` or `POST` |
 | headers | object | — | Extra request headers (max 32) |
 | body | string | — | Request body, `POST` only (max 1MB) |
+| redditComments | string | `fast` | Reddit threads only: `fast` is one read (up to 200 comments) with links to the rest; `more` follows those links |
+| redditSort | string | `best` | Reddit threads only: `best`, `top`, `new`, `old`, `controversial` or `qa` |
 
 #### POST
 
@@ -226,7 +246,7 @@ Google returns ten requested results per page through the Google Docs research-s
 
 Override the verified pool with `FETCHALLER_GOOGLE_DOCUMENT_IDS`, a JSON array of eligible IDs. Do not add IDs without validating the search endpoint. See [the handoff](docs/google-search-fetchaller-handoff.md) and [verified pool](docs/google-search-document-pool.json). This legacy endpoint has no established parity with the ordinary Google SERP for ranking, freshness, SafeSearch, geography or time filters.
 
-DuckDuckGo pages by walking its previous Next form, up to page 10; Brave uses a zero-based page offset and returns about twenty results per page. All three engines are paced at least six seconds apart per provider, matching Reddit’s default budget of ten requests per minute. DuckDuckGo and Brave add jitter, serialize HTTP requests, and also enable wafer’s six-second limiter; hidden transport retries are disabled. Their shared provider cooldowns cover explicit calls, `all`, and fallback: 60 seconds after HTTP 429 and 300 seconds after HTTP 403 (also DDG’s blocking 202), extended by a longer `Retry-After`. Google retains its escalating global backoff. Complete nonempty successes are cached for five minutes per query, page and provider; fallback and partial failures are retried on the next call. A later page drops results an earlier page of the same query and provider showed in the last five minutes (Google's page 2 often repeats one or two), and says how many. Provider errors always remain visible.
+DuckDuckGo pages by walking its previous Next form, up to page 10; Brave uses a zero-based page offset and returns about twenty results per page. All three engines are paced at least six seconds apart per provider. DuckDuckGo and Brave add jitter, serialize HTTP requests, and also enable wafer’s six-second limiter; hidden transport retries are disabled. Their shared provider cooldowns cover explicit calls, `all`, and fallback: 60 seconds after HTTP 429 and 300 seconds after HTTP 403 (also DDG’s blocking 202), extended by a longer `Retry-After`. Google retains its escalating global backoff. Complete nonempty successes are cached for five minutes per query, page and provider; fallback and partial failures are retried on the next call. A later page drops results an earlier page of the same query and provider showed in the last five minutes (Google's page 2 often repeats one or two), and says how many. Provider errors always remain visible.
 
 Brave delegates its verification challenge to wafer through the server’s existing guarded browser solver. Recovery uses the published wafer 0.7.9 release, required by fetchaller 3.8.6. The solver allows up to 120 seconds, the complete HTTP call 150 seconds, and the Brave provider 180 seconds including pacing and parsing. A challenge that remains unresolved is reported as a provider failure and starts a cooldown, including a challenge returned with HTTP 200. No challenge solving or cookie manipulation lives in fetchaller. Wafer 0.7.9 includes commit `d01c811`, which fixes the earlier reload stall and fast-recovery classification race. Real challenged MCP searches returned 20 Brave results on macOS and Linux, and native headed/headless checks verified fresh PoW, spare-token reuse and browser-free restart. Brave consumes token cookies after HTTP reads; wafer can use session-local spare tokens for later gates, with fresh work potentially needed after restart. See [the verification record](docs/brave-search-investigation.md). Google and DuckDuckGo remain browser-free. Allow up to 360 seconds in MCP clients for the complete Google → DDG → Brave fallback chain. See [local Brave verification](docs/testing.md#brave-search-with-local-wafer).
 
@@ -580,7 +600,7 @@ reference version and archive checksum are the `CHROME_VERSION` and
 - **`craigslist.py`** — All city subdomains. CSS selectors, regex post-processors. Search URL detection for SAPI intercept.
 - **`facebook_marketplace.py`** — URL detection only. GraphQL client in `facebook_marketplace/` package.
 - **`digikey.py`** — All TLDs. CSS selectors, soup cleanup. Behind Akamai (wafer handles). HTML fallback without API key.
-- **`ebay.py`** — All TLDs. JSON-LD product extraction, search result DOM extraction (`.s-item`), regex post-processors.
+- **`ebay.py`** — All TLDs. JSON-LD product extraction, search result card extraction, regex post-processors.
 - **`molex.py`** — JSON-LD Product extraction (additionalProperty specs). CSR site — specs only in structured data.
 - **`mouser.py`** — All TLDs. CSS selectors, soup cleanup. Behind Akamai. HTML fallback without API key.
 - **`soylent.py`** — Shopify store cleanup, inventory extraction from `gsf_conversion_data`.
@@ -601,7 +621,7 @@ CSR sites where HTML scraping produces garbage are intercepted in `fetch_url()` 
 - **Facebook Marketplace** (`src/fetchaller/facebook_marketplace/`) — GraphQL (`facebook.com/api/graphql/`) sent in the logged-out Comet form (`__a`, `__comet_req`; without them search silently serves nothing). A search or city URL is read from the page's own preloaded query and results, so location and filters match facebook.com; listing detail with photos.
 - **AliExpress** (`src/fetchaller/aliexpress/`) — MTop API for products (token bootstrap + MD5 signing). SSR HTML for search. Reviews from `feedback.aliexpress.com`.
 - **Alibaba.com** (`src/fetchaller/alibaba/`) — SSR HTML with embedded JSON. No MTop API for international site.
-- **eBay** — SSR search results extracted from `.s-item` DOM elements, formatted as numbered list.
+- **eBay** — SSR search results extracted from the result cards, formatted as numbered list.
 - **Mouser** (`src/fetchaller/mouser/`) — Search API client. Requires `MOUSER_API_KEY`.
 - **DigiKey** (`src/fetchaller/digikey/`) — OAuth2 client_credentials API. Requires `DIGIKEY_CLIENT_ID` + `DIGIKEY_CLIENT_SECRET`.
 - **Ubiquiti / UniFi** (`src/fetchaller/ubiquiti/`) — `*.store.ui.com`, `techspecs.ui.com`, and `ui.com/qig/<slug>` installation guides. Store pages carry the price in their HTML but none of the technical specifications, which render client-side from `__NEXT_DATA__`; dispatch is by Next.js route, not URL shape. Guides are JS page assets of outlined vector art with no readable text, rebuilt into a PDF/PNG by `get_unifi_manual`.
@@ -614,6 +634,7 @@ CSR sites where HTML scraping produces garbage are intercepted in `fetch_url()` 
 - **Workday** (`src/fetchaller/content/workday.py`) — `{tenant}.wd{1-103}.myworkdayjobs.com` boards and postings. Posting GET `/wday/cxs/{tenant}/{site}/job{externalPath}`; board POST `/wday/cxs/{tenant}/{site}/jobs` paginated in batches of 20 (capped at 200).
 - **BambooHR** (`src/fetchaller/content/bamboohr.py`) — `{tenant}.bamboohr.com/careers`. Board GET `/careers/list`; posting GET `/careers/{id}/detail`. Both return clean JSON unauthenticated. Widget embeds (`<div id="BambooHR" data-domain="{tenant}.bamboohr.com">`) on company sites are auto-detected and resolved to the tenant subdomain.
 - **Teamtailor** (`src/fetchaller/content/teamtailor.py`) — `{slug}.teamtailor.com/jobs` or the company's own domain (`careers.oatly.com/jobs`, recognised from the page). The HTML list stops at 20 with no salaries, so the board is read from `jobs.json` (salary band, dates) joined to `jobs.rss` (department, location, remote status) on the posting UUID, walking both feeds' paging to the end — which works differently with a filter than without. Postings render from their own page.
+- **Company career sites** (`eightfold/`, `workday/`, `oracle_recruiting/`, `amazon_jobs/`, `google_jobs/`, `apple_jobs/`, `meta_careers/`, `uber_jobs/`) and **public boards** (`linkedin/`, `indeed/`, `jobbank/`, `gojobs/`, `gcjobs/`) — One client per board behind the job tools, each re-checking title and location against every posting. See [`docs/site-apis.md`](docs/site-apis.md).
 - **JazzHR** (`src/fetchaller/content/jazzhr.py`) — `{tenant}.applytojob.com/apply`. Board SSR'd HTML (`.list-group .list-group-item`); posting reads schema.org `JobPosting` JSON-LD. Company sites that reference one or more JazzHR tenants via JS (e.g. `earthdaily.com/job-openings`) are auto-aggregated into a combined board.
 
 ### HTTP Transport (Wafer)
@@ -773,6 +794,13 @@ fetchaller-mcp/
 │   ├── homedepot/           # homedepot.com gateway GraphQL + homedepot.ca page state
 │   ├── food/                # Grocery and food-maker sites read by fetch (one module per site in food/sites/)
 │   ├── digikey/             # DigiKey API client (OAuth2 + product/search)
+│   ├── costco/              # Costco catalogue search
+│   ├── realtor/             # realtor.ca home search and listings
+│   ├── linkedin/ indeed/ jobbank/ gojobs/ gcjobs/  # Public job boards
+│   ├── eightfold/ workday/ oracle_recruiting/      # Career boards hosted for many employers
+│   ├── amazon_jobs/ google_jobs/ apple_jobs/ meta_careers/ uber_jobs/  # Company career sites
+│   ├── aartech/ wellfound/  # aartech.ca and wellfound.com
+│   ├── discovery/           # Finding the API behind a client-rendered page
 │   ├── cache/               # Response caching
 │   ├── queue/               # Reddit rate limiting
 │   └── security/            # SSRF, crypto, XSS

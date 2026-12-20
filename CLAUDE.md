@@ -27,8 +27,8 @@ Google uses the Google Docs research-search JSON endpoint with the verified pool
 in `src/fetchaller/search/google_documents.json`, randomized healthy IDs, shared
 six-second pacing and document cooldowns. No Opera Mini, ordinary Google SERP,
 account cookies or browser. Do not rotate IDs after HTTP 429; honor Google-wide
-backoff and Retry-After. Retry a timed-out Google request on a fresh session. Search engines match Reddit's default ten-request-per-minute
-budget per provider with at least six-second spacing. DDG/Brave add jitter,
+backoff and Retry-After. Retry a timed-out Google request on a fresh session. Each search engine's requests
+are at least six seconds apart. DDG/Brave add jitter,
 serialize the full HTTP exchange, disable hidden wafer retries, and enable
 wafer's own six-second limiter. DDG's page 1 is asked once more, through the
 same gate, when it answers its "No results found" block: it sometimes sends that
