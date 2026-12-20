@@ -336,6 +336,37 @@ def test_blocked_response_gate_recognizes_live_failure_shapes(text) -> None:
 
 
 @pytest.mark.asyncio
+@pytest.mark.parametrize(
+    ("answers", "passed", "calls"),
+    [
+        (["ok"], True, 1),
+        (["refused", "ok"], True, 2),
+        (["refused", "refused", "ok"], False, 2),
+    ],
+)
+async def test_live_gate_retries_a_failed_call_once_and_says_so(monkeypatch, answers, passed, calls) -> None:
+    monkeypatch.setattr(smoke_test, "_RETRY_PAUSE_SECONDS", 0)
+    made = []
+
+    class FakeSession:
+        async def call_tool(self, name, arguments, **kwargs):
+            del arguments, kwargs
+            made.append(name)
+            answer = answers[len(made) - 1]
+            text = "Error: HTTP 403" if answer == "refused" else "# Example Domain\n\nA complete example page."
+            return SimpleNamespace(
+                isError=answer == "refused",
+                content=[SimpleNamespace(type="text", text=text)],
+            )
+
+    result = await smoke_test._call(FakeSession(), "fetch", {}, semantic_check=_validate_fetch)
+
+    assert result.passed is passed
+    assert len(made) == calls
+    assert ("HTTP 403" in result.detail) is (calls == 2)
+
+
+@pytest.mark.asyncio
 async def test_shared_live_suite_calls_every_tool_and_uses_search_ids() -> None:
     class FakeSession:
         async def initialize(self):

@@ -113,6 +113,7 @@ LIVE_SUITE_EXEMPT = frozenset(
 )
 
 _STDIO_COMMAND_ENV = "SMOKE_STDIO_COMMAND"
+_RETRY_PAUSE_SECONDS = 65.0
 
 _BLOCKED_RESPONSE = re.compile(
     r"(?:please wait for verification|"
@@ -447,13 +448,12 @@ def _validate_unifi_manual(text: str) -> str | None:
     return None
 
 
-async def _call(
+async def _attempt(
     session: ClientSession,
     name: str,
     arguments: dict,
-    *,
-    minimum_chars: int = 40,
-    semantic_check: SemanticCheck | None = None,
+    minimum_chars: int,
+    semantic_check: SemanticCheck | None,
 ) -> Result:
     started = time.monotonic()
     try:
@@ -487,6 +487,30 @@ async def _call(
     else:
         state = f"thin response ({len(text)} chars)"
     return Result(name, passed, f"{state}, {elapsed:.1f}s", text)
+
+
+async def _call(
+    session: ClientSession,
+    name: str,
+    arguments: dict,
+    *,
+    minimum_chars: int = 40,
+    semantic_check: SemanticCheck | None = None,
+) -> Result:
+    first = await _attempt(session, name, arguments, minimum_chars, semantic_check)
+    if first.passed:
+        return first
+    await asyncio.sleep(_RETRY_PAUSE_SECONDS)
+    second = await _attempt(session, name, arguments, minimum_chars, semantic_check)
+    first_answer = " ".join(f"{first.detail}: {first.text[:300]}".split())
+    if second.passed:
+        second.detail += f" [passed on retry; first answer: {first_answer}]"
+        if os.environ.get("GITHUB_ACTIONS") == "true":
+            annotation = f"{name}: {first_answer}".replace("%", "%25")
+            print(f"::warning title=Live gate passed only on retry::{annotation}")
+    else:
+        second.detail += f" [failed twice; first answer: {first_answer}]"
+    return second
 
 
 def _first_id(text: str, patterns: tuple[str, ...]) -> str | None:

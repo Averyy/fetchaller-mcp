@@ -1,0 +1,104 @@
+name: Release tested image
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  promote:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    permissions:
+      actions: read
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@c771a70e6277c0a99b617c7a806ffedaca235ff9 # v9.0.0
+
+      - name: Verify release tag matches project version
+        env:
+          RELEASE_TAG: ${{ github.ref_name }}
+        run: |
+          project_version="$(uv version --short)"
+          expected_tag="v${project_version}"
+          if [ "$RELEASE_TAG" != "$expected_tag" ]; then
+            echo "Release tag ${RELEASE_TAG} does not match project version ${project_version}" >&2
+            exit 1
+          fi
+
+      - name: Wait for main to test and publish this commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          commit="$(git rev-parse HEAD)"
+          started="$SECONDS"
+          while :; do
+            waited=$((SECONDS - started))
+            if build="$(gh run list \
+              --repo "$GITHUB_REPOSITORY" \
+              --workflow docker.yml \
+              --branch main \
+              --event push \
+              --commit "$commit" \
+              --limit 1 \
+              --json status,conclusion,url \
+              --jq '.[0] // {} | "\(.status // "missing") \(.conclusion // "") \(.url // "")"')"; then
+              read -r status conclusion url <<<"$build"
+              case "$status" in
+                completed)
+                  if [ "$conclusion" = success ]; then
+                    echo "main tested and published ${commit}: ${url}"
+                    exit 0
+                  fi
+                  echo "::error title=main did not publish this commit::main's build ended '${conclusion}': ${url}. Re-run it, then re-run this job."
+                  exit 1
+                  ;;
+                missing)
+                  if [ "$waited" -ge 300 ]; then
+                    echo "::error title=main never built this commit::No build of ${commit} on main. Push the commit to main without [skip ci], then re-run this job."
+                    exit 1
+                  fi
+                  ;;
+              esac
+            fi
+            if [ "$waited" -ge 2700 ]; then
+              echo "::error title=Timed out waiting for main::main's build of ${commit} did not finish in 45 minutes."
+              exit 1
+            fi
+            sleep 20
+          done
+
+      - name: Log in to GHCR
+        uses: docker/login-action@dbcb813823bdd20940b903addbd779551569679f # v4.6.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ github.token }}
+
+      - name: Give the tested image its version
+        env:
+          RELEASE_TAG: ${{ github.ref_name }}
+        run: |
+          image="ghcr.io/${GITHUB_REPOSITORY,,}"
+          commit="$(git rev-parse HEAD)"
+          released="${image}:${RELEASE_TAG#v}"
+          digest="$(docker buildx imagetools inspect "${image}:${commit::7}" --format '{{.Manifest.Digest}}')"
+          docker buildx imagetools create --prefer-index=false --tag "$released" "${image}@${digest}"
+          released_digest="$(docker buildx imagetools inspect "$released" --format '{{.Manifest.Digest}}')"
+          if [ "$released_digest" != "$digest" ]; then
+            echo "${released} is ${released_digest}, not the tested ${digest}" >&2
+            exit 1
+          fi
+          echo "${released} is the tested image ${digest}" | tee -a "$GITHUB_STEP_SUMMARY"

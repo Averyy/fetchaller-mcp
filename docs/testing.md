@@ -188,6 +188,23 @@ ambient cookies or silently re-solve. No Reddit credential is ever forwarded,
 because fetchaller holds none; wafer mints its own anonymous app token. `report.json` derives its publication denominator from
 the corpus and lists every offline entry and reason separately.
 
+## How an image is published
+
+- A push to main (`docker.yml`) runs the tests, builds the image, runs the live
+  gates over stdio and HTTP, then pushes that image as `latest` and the
+  commit's first seven characters.
+- A `v*` tag (`release.yml`) builds and tests nothing. It checks the tag against
+  the project version, waits for main's build of the same commit, and gives that
+  image the version number, so `3.9.4` and its commit's tag share one digest. It
+  fails if main's build failed or never ran (`[skip ci]`): re-run main's build,
+  then the release job.
+- A live gate that fails is called once more after 65 s, which outlasts the 60 s
+  hold a search provider gets after a 429 (a 403's or DDG's 300 s hold still
+  fails the build). `fetch` caches pages, so its retry helps after an error, not
+  after a wrong page. Two failures fail the gate. A pass on the retry keeps the
+  first answer in the log and puts a warning on the run: the same gate warning
+  again and again is a bug to find, not noise.
+
 ## Waived live gates on GitHub runners
 
 Three live gates are waived in `container-validate.yml`. Each is a separate
@@ -205,8 +222,8 @@ The two tmd waivers are about *release blocking*, not capability. The gate is
 intermittent on a timescale of minutes and fails from ordinary networks too,
 not just hosted runners -- `search_alibaba` failed locally on wafer 0.4.5 after
 170.1s on the same day it passed in CI. wafer's own notes say this gate
-"should be validated across a window rather than a single run", which a
-one-shot publish gate cannot do, so it does not gate publishes.
+"should be validated across a window rather than a single run", which a gate
+with one retry cannot do, so it does not gate publishes.
 
 Waived does not mean untested. Run the smoke locally with every gate armed,
 and use a throwaway cache directory so the challenge actually fires instead of
