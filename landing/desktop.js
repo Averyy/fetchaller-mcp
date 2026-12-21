@@ -55,12 +55,11 @@ whenNear(setup, () => {
     const setupInk = setupCanvas.getContext('2d');
     const cube = one('.package canvas').getContext('2d');
     setupCanvas.setAttribute('aria-hidden', 'true');
-    let setupFrame, waveHeight, readingTimer;
+    let setupFrame = 0, waveHeight, readingTimer;
     let stepIndex = steps.indexOf(one('.steps [aria-current]'));
     let setupVisible = false;
     let stepReadable = false;
-    let cubeOffset = 0, lastPreview;
-    let hoveringSetup = matchMedia('(hover: hover)').matches && setup.matches(':hover');
+    let artTime = 0, lastFrame = 0;
     let pressingSetup = false;
     let touchingSetup = false;
     let keyboardSetup = false;
@@ -126,8 +125,8 @@ whenNear(setup, () => {
         const ctx = setupInk;
         if (!ctx) return;
         const { width, height } = setupCanvas;
-        const t = stepClock.currentTime / 1000;
-        if (cube) paintCube(cubeOffset + stepIndex + stepClock.currentTime / stepDuration);
+        const t = reduced.matches ? stepDuration / 1000 : artTime / 1000;
+        if (cube) paintCube(reduced.matches ? stepIndex + 1 : artTime / stepDuration);
         const { sin, cos, floor, PI } = Math;
         ctx.clearRect(0, 0, width, height);
         if (steps[stepIndex].dataset.step === 'restart') {
@@ -181,11 +180,9 @@ whenNear(setup, () => {
                 }
             }
         }
-        if (stepClock.playState === 'running') setupFrame = requestAnimationFrame(paintSetup);
     }
 
     function fitSetupCanvas() {
-        cancelAnimationFrame(setupFrame);
         setupCanvas.width = Math.round(setupCanvas.clientWidth / 1.5);
         setupCanvas.height = Math.round(setupCanvas.clientHeight / 1.5);
         waveHeight = stepIndex ? setupCanvas.height :
@@ -196,16 +193,30 @@ whenNear(setup, () => {
     one('#install .crt-screen').prepend(setupCanvas);
     new ResizeObserver(fitSetupCanvas).observe(setupCanvas);
 
-    function previewCube(now) {
-        if (lastPreview) cubeOffset += (now - lastPreview) / stepDuration;
-        lastPreview = now;
-        paintCube(cubeOffset);
-        setupFrame = requestAnimationFrame(previewCube);
+    function animateSetup(now) {
+        if (lastFrame) artTime += Math.min(100, now - lastFrame);
+        lastFrame = now;
+        if (wizard.querySelector('.current')) paintSetup();
+        else if (cube) paintCube(artTime / stepDuration);
+        setupFrame = requestAnimationFrame(animateSetup);
+    }
+
+    function setupResting() {
+        return !setupVisible || document.hidden || reduced.matches || setupPaused || flight.open;
+    }
+
+    function syncArt() {
+        if (setupResting()) {
+            cancelAnimationFrame(setupFrame);
+            setupFrame = 0;
+        } else if (!setupFrame) {
+            lastFrame = 0;
+            setupFrame = requestAnimationFrame(animateSetup);
+        }
     }
 
     function holdingStep() {
-        if (!setupVisible || document.hidden || reduced.matches || setupPaused || flight.open ||
-            hoveringSetup || touchingSetup || pressingSetup || readingTimer ||
+        if (setupResting() || touchingSetup || pressingSetup || readingTimer ||
             (keyboardSetup && setup.contains(document.activeElement)) ||
             setup.querySelector('.path[open], [data-busy]')) return true;
         const selection = getSelection();
@@ -213,17 +224,12 @@ whenNear(setup, () => {
     }
 
     function syncStepClock() {
-        cancelAnimationFrame(setupFrame);
-        lastPreview = 0;
-        const held = holdingStep();
-        if (held || !stepReadable) {
-            stepClock.pause();
-            if (!held && cube && !wizard.querySelector('.current')) setupFrame = requestAnimationFrame(previewCube);
-        } else if (stepClock.currentTime >= stepDuration) {
+        syncArt();
+        if (holdingStep() || !stepReadable) stepClock.pause();
+        else if (stepClock.currentTime >= stepDuration) {
             showStep((stepIndex + 1) % steps.length, true);
         } else {
             stepClock.play();
-            setupFrame = requestAnimationFrame(paintSetup);
         }
     }
 
@@ -309,18 +315,6 @@ whenNear(setup, () => {
         syncStepClock();
     });
 
-    setup.addEventListener('pointerenter', event => {
-        if (event.pointerType === 'mouse') {
-            hoveringSetup = true;
-            syncStepClock();
-        }
-    });
-    setup.addEventListener('pointerleave', event => {
-        if (event.pointerType === 'mouse') {
-            hoveringSetup = false;
-            syncStepClock();
-        }
-    });
     setup.addEventListener('pointerdown', () => {
         pressingSetup = true;
         keyboardSetup = false;
@@ -433,9 +427,9 @@ whenNear(setup, () => {
         named.set(row, names);
     });
 
-    function highlightTool(source) {
+    function highlightTool(source, picked = true) {
         const names = named.get(source) || [];
-        if (names.length) source.closest('.file').classList.add('reading');
+        if (picked && names.length) source.closest('.file').classList.add('reading');
         const match = tools.find(row => row.parentElement !== source?.parentElement &&
             named.get(row).some(name => names.includes(name)));
         const group = match ? [...names, ...named.get(match)] : [];
@@ -459,7 +453,7 @@ whenNear(setup, () => {
         });
         paper.addEventListener('focusout', () => highlightTool(null));
         paper.addEventListener('pointerover', event => {
-            if (event.pointerType === 'mouse') highlightTool(event.target.closest('.tool'));
+            if (event.pointerType === 'mouse') highlightTool(event.target.closest('.tool'), false);
         });
         paper.addEventListener('pointerleave', event => {
             if (event.pointerType === 'mouse') highlightTool(document.activeElement);
@@ -502,7 +496,7 @@ whenNear(player, () => {
     let playerVisible = false;
     const playhead = one('.track-time i').animate(
         [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }],
-        { duration: 5000, fill: 'both' }
+        { duration: 3000, fill: 'both' }
     );
     playhead.pause();
     playhead.onfinish = () => {

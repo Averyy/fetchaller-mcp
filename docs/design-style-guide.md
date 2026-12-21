@@ -12,7 +12,7 @@ this page holds the rules.
 | Nav | Dark metal bar, 50.8 px tall on every width. Setup, Sites, FAQ, KEYGEN TUNES, GitHub, in that order |
 | `FETCHALLER.EXE` (hero) | Keygen window: chrome headline, green phosphor globe, command rows, install block, flashy COPY button |
 | `FETCHALLER SETUP` | Keygen installer. Moves through its four steps by itself, 8 seconds each |
-| `SITES.WAV - Winamp` | The supported sites as a playlist. Cycles by itself, 5 seconds a track |
+| `SITES.WAV - Winamp` | The supported sites as a playlist. Cycles by itself, 3 seconds a track |
 | `FETCHALLER HELP` | Windows Help: topics on the left, a short answer on the right |
 | Footer | Dark metal front panel: links and one line of stats |
 | Taskbar | Grey Windows 95 bar with the Start menu, the one part left in the original colours |
@@ -46,8 +46,10 @@ recoloured or stretched.
 - Automatic motion pauses offscreen and in a hidden tab. Reduced motion shows a
   finished still.
 - Nothing blinks more than three times a second.
-- Setup never changes step while someone hovers, selects, chooses a file or
-  copies. Winamp keeps cycling after a site is picked; only Pause and Stop stop it.
+- Setup's art never freezes on screen, and hovering changes nothing. Its step
+  waits only while someone selects text, chooses a file, scrolls, copies or
+  uses the keyboard in it. Winamp keeps cycling after a site is picked; only
+  Pause and Stop stop it.
 - Sound is off on every visit until KEYGEN TUNES is pressed. The tune is
   generated in code.
 
