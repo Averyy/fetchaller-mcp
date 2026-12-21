@@ -50,3 +50,7 @@ data/
 
 # Claude Code local settings, skills and agent memory: never published from this repo
 .claude/
+
+# Website redesign working files (mockups, captures)
+design/
+.eyes/
