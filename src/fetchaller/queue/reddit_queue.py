@@ -249,7 +249,7 @@ class RedditRequestQueue:
                 f"{BUDGET_WINDOW_MINUTES} minutes are used"
             )
         return (
-            f"Reddit read not sent: {why}. The next can go in {math.ceil(wait)}s: "
+            f"Reddit read not sent: {why}. The next can go in {math.ceil(round(wait, 3))}s: "
             "retry then, or raise timeout past that."
         )
 
