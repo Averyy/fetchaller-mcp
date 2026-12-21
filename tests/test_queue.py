@@ -341,3 +341,36 @@ class TestRedditQueue:
         assert all(later - earlier >= 600 for earlier, later in zip(sent, sent[100:], strict=False))
 
         await queue.stop()
+
+    @pytest.mark.asyncio
+    async def test_reddits_own_budgets_hold_reads_until_their_window_ends(self, virtual_clock):
+        # Header values as Reddit sent them on 2026-12-21: a JSON read costs
+        # three units of 100, and GraphQL reads have a budget of their own.
+        queue = RedditRequestQueue()
+        sent = 0
+
+        async def json_read():
+            nonlocal sent
+            sent += 1
+            used = 3 * sent
+            queue.note_usage(
+                {"x-ratelimit-used": f"{used}", "x-ratelimit-remaining": f"{100 - used}.0", "x-ratelimit-reset": "240"}
+            )
+            return "ok"
+
+        async def graphql_read():
+            queue.note_usage(
+                {"x-ratelimit-used": "1", "x-ratelimit-remaining": "549.0", "x-ratelimit-reset": "240"}, graphql=True
+            )
+            return "ok"
+
+        for _ in range(33):
+            assert await queue.enqueue(json_read, _queue_timeout=10) == "ok"
+        with pytest.raises(RedditReadHeldError, match="99 of 100 units"):
+            await queue.enqueue(json_read, _queue_timeout=30)
+        assert await queue.enqueue(graphql_read, _queue_timeout=10, _graphql=True) == "ok"
+        await asyncio.sleep(242)
+        assert await queue.enqueue(json_read, _queue_timeout=5) == "ok"
+        assert sent == 34
+
+        await queue.stop()

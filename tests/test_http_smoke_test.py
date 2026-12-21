@@ -35,7 +35,7 @@ class _ClientSession:
 @asynccontextmanager
 async def _streamable_client(*args, **kwargs):
     del args, kwargs
-    yield object(), object(), None
+    yield object(), object()
 
 
 class _Response:
@@ -95,7 +95,7 @@ async def test_all_tools_http_gate_propagates_semantic_failure(
             new=AsyncMock(return_value=health),
         ),
         patch(
-            "scripts.http_smoke_test.httpx.AsyncClient",
+            "scripts.http_smoke_test.httpx2.AsyncClient",
             _AsyncClient,
         ),
         patch(
@@ -214,7 +214,7 @@ async def test_oauth_smoke_rotates_persisted_refresh_and_rejects_replay(
     verified = AsyncMock()
     with (
         patch(
-            "scripts.http_smoke_test.httpx.AsyncClient",
+            "scripts.http_smoke_test.httpx2.AsyncClient",
             return_value=client,
         ),
         patch(
@@ -264,7 +264,7 @@ async def test_oauth_smoke_registers_pairs_calls_mcp_and_seals_state(
     verified = AsyncMock()
     with (
         patch(
-            "scripts.http_smoke_test.httpx.AsyncClient",
+            "scripts.http_smoke_test.httpx2.AsyncClient",
             return_value=client,
         ),
         patch(

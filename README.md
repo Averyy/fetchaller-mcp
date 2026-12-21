@@ -818,7 +818,8 @@ fetchaller-mcp/
 ## Dependencies
 
 - `wafer-py[browser]` - HTTP transport with TLS fingerprinting, bot challenge bypass, and browser solver (Rust/BoringSSL + Patchright)
-- `mcp` - MCP protocol SDK
+- `mcp` - official MCP Python SDK (2.x, low-level `Server`)
+- `jsonschema` - tool argument validation
 - `fastapi` + `uvicorn` - HTTP server
 - `beautifulsoup4` + `markdownify` - HTML to markdown
 - `pymupdf4llm` - PDF to markdown extraction

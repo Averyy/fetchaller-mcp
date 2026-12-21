@@ -1,6 +1,7 @@
 """Browse Reddit tool - browse subreddit listings."""
 
 import asyncio
+import math
 import re
 import time as monotonic_time
 from urllib.parse import parse_qs, parse_qsl, urlencode, urljoin, urlparse
@@ -156,6 +157,8 @@ def _rate_limited(
 ) -> dict:
     """Back off the shared Reddit budget and say when to retry."""
 
+    if retry_after is None and queue:
+        retry_after = queue.seconds_to_json_reset()
     applied_delay = 60.0 if retry_after is None else retry_after
     if queue:
         queue.set_backoff(429, retry_after=retry_after)
@@ -163,10 +166,29 @@ def _rate_limited(
         reddit_limiter.defer(applied_delay)
     return {
         "error": (
-            "Rate limited. Reddit allows ~10 requests/min. "
-            f"Retry after {applied_delay:g}s."
+            f"Rate limited. Retry after {math.ceil(applied_delay)}s."
         )
     }
+
+
+def _app_ratelimit_fallbacks(session: object) -> int | None:
+    """How many reads wafer's app route has handed to the web route, when the
+    last was for a spent rate-limit window; None otherwise.
+
+    The web route refuses most logged-out reads, so its 403 for such a read
+    says nothing about the read itself: it is a rate limit.
+    """
+
+    state = getattr(session, "reddit_bootstrap_state", None)
+    if not callable(state):
+        return None
+    try:
+        stats = state()
+        if stats["app_last_outcome"] != "ratelimit":
+            return None
+        return int(stats["app_fallbacks"])
+    except (KeyError, TypeError, ValueError):
+        return None
 
 
 def _is_refused_response(resp: object) -> bool:
@@ -474,6 +496,18 @@ async def fetch_reddit_json(
         return {"error": "Invalid Reddit JSON URL."}
 
     async def _do_get(request_url: str) -> dict:
+        before = _app_ratelimit_fallbacks(session)
+        fetched = await _send_get(request_url)
+        response = fetched.get("response")
+        if response is not None and queue:
+            queue.note_usage(response.headers)
+        if fetched.get("reddit_refused") or getattr(response, "status_code", None) == 403:
+            after = _app_ratelimit_fallbacks(session)
+            if after is not None and after != before:
+                return {"rate_limited": True, "retry_after": None}
+        return fetched
+
+    async def _send_get(request_url: str) -> dict:
         try:
             remaining = deadline - monotonic_time.monotonic()
             if remaining <= 0:
@@ -760,6 +794,8 @@ async def fetch_reddit_graphql(
             }
         except Exception as exc:
             return {"error": f"Fetch failed: {exc}"}
+        if queue:
+            queue.note_usage(response.headers, graphql=True)
         return {"response": response}
 
     remaining = deadline - monotonic_time.monotonic()
@@ -767,7 +803,7 @@ async def fetch_reddit_graphql(
         return timed_out
     if queue:
         try:
-            fetched = await queue.enqueue(_do_post, _queue_timeout=remaining)
+            fetched = await queue.enqueue(_do_post, _queue_timeout=remaining, _graphql=True)
         except RedditReadHeldError as exc:
             return {"error": str(exc)}
         except TimeoutError:

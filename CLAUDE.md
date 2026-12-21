@@ -45,9 +45,9 @@ Brave receives the
 server's existing guarded, audited BrowserSolver (default solve budget 120s);
 its wafer request is bounded to 150s including solving, with a 180s provider
 budget for queueing, pacing and parsing. Google and DDG remain browser-free.
-Only wafer handles Brave PoW/blind tokens. Fetchaller 3.9.3 pins published
-wafer 0.8.2 (presents Chrome 159, which the image's Chrome-for-Testing pin
-must match: 3.9.2 moved it from 158; 0.8.2 answers eBay's splash puzzle without
+Only wafer handles Brave PoW/blind tokens. Fetchaller 3.9.4 pins published
+wafer 0.8.3 (presents Chrome 159, which the image's Chrome-for-Testing pin
+must match: 3.9.2 moved it from 158; 0.8.3 sends the primed page as Referer to its host; 0.8.2 answers eBay's splash puzzle without
 a browser, rotates an identity Akamai refuses to Safari, and brings a
 `cache_dir` session back as the identity that earned its cookies; 0.8.1 raises Akamai's "Access Denied" 403
 as an `akamai` challenge on a session holding Akamai's cookies and clears an

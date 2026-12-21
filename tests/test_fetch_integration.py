@@ -143,6 +143,9 @@ class MockWaferSession:
 class PassthroughRedditQueue:
     """Exercise the injected server-queue path without real test delays."""
 
+    def note_usage(self, headers, **_kwargs):
+        del headers
+
     def __init__(self):
         self.enqueued = 0
         self.backoffs: list[tuple[int, float | None]] = []

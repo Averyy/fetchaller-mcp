@@ -16,7 +16,6 @@ from mcp.types import (
     CallToolRequest,
     CallToolRequestParams,
     CallToolResult,
-    ListToolsRequest,
     TextContent,
 )
 
@@ -34,19 +33,17 @@ def server():
 
 async def _call_tool(server, name, arguments):
     """Invoke the server's call_tool handler directly."""
-    handler = server.request_handlers[CallToolRequest]
+    handler = server.get_request_handler("tools/call").handler
     request = CallToolRequest(
         method="tools/call",
         params=CallToolRequestParams(name=name, arguments=arguments),
     )
-    result = await handler(request)
-    return result.root
+    return await handler(None, request.params)
 
 
 async def _list_tools(server):
-    handler = server.request_handlers[ListToolsRequest]
-    result = await handler(ListToolsRequest(method="tools/list"))
-    return result.root.tools
+    handler = server.get_request_handler("tools/list").handler
+    return (await handler(None, None)).tools
 
 
 def test_server_advertises_package_version(server):
@@ -88,7 +85,7 @@ async def test_exact_tool_surface_has_strict_schemas(server):
         "search_uber_jobs",
         "search_realtor",
     ]
-    assert all(tool.inputSchema["additionalProperties"] is False for tool in tools)
+    assert all(tool.input_schema["additionalProperties"] is False for tool in tools)
     # Every tool must make the caller commit to at least one argument, so a
     # zero-argument call cannot dump an unfiltered board. search_amazon_jobs
     # expresses that as anyOf instead of a flat `required` list: filtering by
@@ -96,14 +93,14 @@ async def test_exact_tool_surface_has_strict_schemas(server):
     # whose titles vary, like Amazon's "Art Director" Design req), so no one
     # field can be mandatory on its own.
     for tool in tools:
-        if "required" in tool.inputSchema:
-            assert tool.inputSchema["required"], tool.name
+        if "required" in tool.input_schema:
+            assert tool.input_schema["required"], tool.name
         else:
-            alternatives = tool.inputSchema["anyOf"]
+            alternatives = tool.input_schema["anyOf"]
             assert alternatives, tool.name
             assert all(option["required"] for option in alternatives), tool.name
     product = next(tool for tool in tools if tool.name == "get_aliexpress_product")
-    assert product.inputSchema["properties"]["timeout"] == {
+    assert product.input_schema["properties"]["timeout"] == {
         "type": "integer",
         "minimum": 1,
         "maximum": 180,
@@ -111,7 +108,7 @@ async def test_exact_tool_surface_has_strict_schemas(server):
         "description": "End-to-end timeout in seconds (default: 180)",
     }
     alibaba_search = next(tool for tool in tools if tool.name == "search_alibaba")
-    assert alibaba_search.inputSchema["properties"]["timeout"] == {
+    assert alibaba_search.input_schema["properties"]["timeout"] == {
         "type": "integer",
         "minimum": 1,
         "maximum": 300,
@@ -121,7 +118,7 @@ async def test_exact_tool_surface_has_strict_schemas(server):
     aliexpress_search = next(
         tool for tool in tools if tool.name == "search_aliexpress"
     )
-    assert aliexpress_search.inputSchema["properties"]["timeout"] == {
+    assert aliexpress_search.input_schema["properties"]["timeout"] == {
         "type": "integer",
         "minimum": 1,
         "maximum": 300,
@@ -131,7 +128,7 @@ async def test_exact_tool_surface_has_strict_schemas(server):
     alibaba_product = next(
         tool for tool in tools if tool.name == "get_alibaba_product"
     )
-    assert alibaba_product.inputSchema["properties"]["timeout"] == {
+    assert alibaba_product.input_schema["properties"]["timeout"] == {
         "type": "integer",
         "minimum": 1,
         "maximum": 300,
@@ -193,7 +190,7 @@ async def test_every_tool_dispatches_through_the_server(
     ) as implementation:
         result = await _call_tool(server, tool_name, arguments)
 
-    assert result.isError is False
+    assert result.is_error is False
     assert result.content[0].text == "verified"
     implementation.assert_awaited_once()
 
@@ -217,7 +214,7 @@ async def test_browse_reddit_default_timeout_fits_the_feed(server, arguments, ti
     ) as implementation:
         result = await _call_tool(server, "browse_reddit", arguments)
 
-    assert result.isError is False
+    assert result.is_error is False
     assert implementation.await_args.kwargs["timeout"] == timeout
 
 
@@ -234,14 +231,14 @@ async def test_aliexpress_product_timeout_dispatch_and_range(server):
             {"product_id": "1005006727707575", "timeout": 17},
         )
 
-    assert result.isError is False
+    assert result.is_error is False
     assert implementation.await_args.kwargs["timeout"] == 17
     invalid = await _call_tool(
         server,
         "get_aliexpress_product",
         {"product_id": "1005006727707575", "timeout": 181},
     )
-    assert invalid.isError is True
+    assert invalid.is_error is True
     assert "maximum of 180" in invalid.content[0].text
 
 
@@ -258,14 +255,14 @@ async def test_alibaba_search_timeout_dispatch_and_range(server):
             {"query": "linear rail", "timeout": 240},
         )
 
-    assert result.isError is False
+    assert result.is_error is False
     assert implementation.await_args.kwargs["timeout"] == 240
     invalid = await _call_tool(
         server,
         "search_alibaba",
         {"query": "linear rail", "timeout": 301},
     )
-    assert invalid.isError is True
+    assert invalid.is_error is True
     assert "maximum of 300" in invalid.content[0].text
 
 
@@ -298,11 +295,11 @@ async def test_other_protected_commerce_timeout_dispatch_and_range(
     ) as implementation:
         result = await _call_tool(server, tool_name, arguments)
 
-    assert result.isError is False
+    assert result.is_error is False
     assert implementation.await_args.kwargs["timeout"] == 240
     invalid_arguments = dict(arguments, timeout=301)
     invalid = await _call_tool(server, tool_name, invalid_arguments)
-    assert invalid.isError is True
+    assert invalid.is_error is True
     assert "maximum of 300" in invalid.content[0].text
 
 
@@ -310,6 +307,7 @@ async def test_other_protected_commerce_timeout_dispatch_and_range(
     ("tool_name", "arguments", "error_fragment"),
     [
         ("fetch", {"url": "https://example.com", "unknown": True}, "not allowed"),
+        ("fetch", {"url": "https://example.com", "redditSort": ["top"]}, "is not of type 'string'"),
         ("search", {"query": "", "provider": "google"}, "non-empty"),
         ("browse_reddit", {"subreddit": "python/evil"}, "match"),
         (
@@ -344,18 +342,18 @@ async def test_invalid_arguments_are_machine_detectable(
 ):
     result = await _call_tool(server, tool_name, arguments)
 
-    assert result.isError is True
+    assert result.is_error is True
     assert error_fragment in result.content[0].text
 
 
 @pytest.mark.asyncio
 async def test_success_returns_is_error_false(server):
-    """Success results return CallToolResult with isError=False."""
+    """Success results return CallToolResult with is_error=False."""
     with patch("fetchaller.server.fetch_url", new_callable=AsyncMock) as mock_fetch:
         mock_fetch.return_value = {"content": "# Hello World"}
         result = await _call_tool(server, "fetch", {"url": "https://example.com"})
         assert isinstance(result, CallToolResult)
-        assert result.isError is False
+        assert result.is_error is False
         assert len(result.content) == 1
         assert isinstance(result.content[0], TextContent)
         assert "Hello World" in result.content[0].text
@@ -394,7 +392,7 @@ async def test_invalid_or_empty_tool_result_is_an_mcp_error(server, result_value
             {"url": "https://example.com"},
         )
 
-    assert result.isError is True
+    assert result.is_error is True
     assert "Error:" in result.content[0].text
 
 
@@ -420,7 +418,7 @@ async def test_reddit_content_states_are_not_mcp_errors(server, message):
             {"url": "https://www.reddit.com/r/example/about/"},
         )
 
-    assert result.isError is False
+    assert result.is_error is False
     assert message in result.content[0].text
 
 
@@ -431,7 +429,7 @@ async def test_content_error_returns_is_error_true(server):
         mock_fetch.return_value = {"error": "Connection timeout"}
         result = await _call_tool(server, "fetch", {"url": "https://example.com"})
         assert isinstance(result, CallToolResult)
-        assert result.isError is True
+        assert result.is_error is True
         assert "Error: Connection timeout" in result.content[0].text
 
 
@@ -458,7 +456,7 @@ async def test_account_gated_reddit_moderator_roster_is_an_mcp_error(server):
             },
         )
 
-    assert result.isError is True
+    assert result.is_error is True
     assert "requires a logged-in account" in result.content[0].text
     assert "No moderator names were guessed" in result.content[0].text
 
@@ -478,7 +476,7 @@ async def test_reddit_morechildren_declared_failure_is_an_mcp_error(server):
     ) as fetch:
         result = await _call_tool(server, "fetch", {"url": url})
 
-    assert result.isError is True
+    assert result.is_error is True
     assert result.content[0].text == (
         "Error: Reddit reported that comment expansion failed."
     )
@@ -492,7 +490,7 @@ async def test_error_with_partial_body(server):
         mock_fetch.return_value = {"error": "Truncated", "body": "partial content here"}
         result = await _call_tool(server, "fetch", {"url": "https://example.com"})
         assert isinstance(result, CallToolResult)
-        assert result.isError is True
+        assert result.is_error is True
         text = result.content[0].text
         assert "Truncated" in text
         assert "partial content here" in text
@@ -500,10 +498,10 @@ async def test_error_with_partial_body(server):
 
 @pytest.mark.asyncio
 async def test_unknown_tool_returns_is_error_true(server):
-    """Unknown tool name returns CallToolResult with isError=True."""
+    """Unknown tool name returns CallToolResult with is_error=True."""
     result = await _call_tool(server, "nonexistent_tool", {})
     assert isinstance(result, CallToolResult)
-    assert result.isError is True
+    assert result.is_error is True
     assert "Unknown tool" in result.content[0].text
 
 
@@ -514,7 +512,7 @@ async def test_exception_returns_sanitized_error(server):
         mock_fetch.side_effect = RuntimeError("https://api.mouser.com/search?apiKey=SECRET123")
         result = await _call_tool(server, "fetch", {"url": "https://example.com"})
         assert isinstance(result, CallToolResult)
-        assert result.isError is True
+        assert result.is_error is True
         text = result.content[0].text
         # Must NOT leak the exception message (could contain API keys)
         assert "SECRET123" not in text
@@ -1278,7 +1276,7 @@ async def test_every_advertised_integer_bound_is_actually_accepted(server):
     for tool in await _list_tools(server):
         if tool.name not in _TOOL_ARGUMENTS:
             continue
-        properties = tool.inputSchema.get("properties") or {}
+        properties = tool.input_schema.get("properties") or {}
 
         def sample(name, _properties=properties):
             spec = _properties.get(name) or {}
@@ -1288,7 +1286,7 @@ async def test_every_advertised_integer_bound_is_actually_accepted(server):
                 spec.get("type"), "microsoft"
             )
 
-        needed = list(tool.inputSchema.get("required") or [])
+        needed = list(tool.input_schema.get("required") or [])
         any_required = _TOOL_ANY_REQUIRED.get(tool.name)
         if any_required:
             needed.append(sorted(any_required)[0])
@@ -1320,7 +1318,7 @@ async def test_unified_search_schema_requires_provider_and_enforces_ddg_limit(se
     from fetchaller.server import _validate_tool_arguments
 
     tools = {tool.name: tool for tool in await _list_tools(server)}
-    schema = tools["search"].inputSchema
+    schema = tools["search"].input_schema
     assert "provider" in schema["required"]
     assert not {"search_google", "search_ddg", "search_brave"} & tools.keys()
     assert _validate_tool_arguments("search", {"query": "x"}) == "missing required argument: provider"
@@ -1336,7 +1334,7 @@ async def test_search_dispatches_selected_provider(server, provider):
     with patch("fetchaller.tools.search.search", new_callable=AsyncMock) as asked:
         asked.return_value = {"content": "search response"}
         result = await _call_tool(server, "search", {"query": "x", "provider": provider, "page": 2})
-    assert result.isError is False
+    assert result.is_error is False
     asked.assert_awaited_once_with(query="x", page=2, provider=provider, browser_solver=None)
 
 
@@ -1398,7 +1396,7 @@ class TestOptionalEmptyStrings:
                 {"title": "nurse", "location": "   "},
             )
 
-        assert result.isError is False
+        assert result.is_error is False
         assert search_mock.await_args.kwargs["title"] == "nurse"
         assert search_mock.await_args.kwargs["location"] == ""
 
@@ -1450,7 +1448,7 @@ async def test_search_receives_the_server_audited_guarded_solver():
             assert guarded._solver is solver
             assert solver.egress_guard_proxy == proxy.url
             assert instance._browser_dispatch_audit is guarded._audit
-            assert not result.isError
+            assert not result.is_error
         finally:
             srv.close_browser_runtime(instance)
 
@@ -1491,9 +1489,9 @@ async def test_search_reddit_accepts_its_own_cursor_at_the_boundary(server):
         result = await _call_tool(server, "search_reddit", {"query": "asyncio", "after": "OQ=="})
         rejected = await _call_tool(server, "search_reddit", {"query": "asyncio", "after": "t3_abc123"})
 
-    assert result.isError is False
+    assert result.is_error is False
     assert implementation.await_args.kwargs["after"] == "OQ=="
-    assert rejected.isError is True
+    assert rejected.is_error is True
     assert implementation.await_count == 1
     # browse_reddit still pages by fullname.
     from fetchaller.server import _validate_tool_arguments

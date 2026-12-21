@@ -86,6 +86,7 @@ _FULLNAME_RE = re.compile(r"t3_[A-Za-z0-9]{2,16}\Z")
 # A feed page holds about seven elements (2026-11-22); this bounds the
 # answer, never the page size, which the operation does not take.
 _MAX_FEED_EDGES = 100
+_FEED_POST_ELEMENTS = frozenset({"PostPreviewComponent", "CellGroup"})
 
 # REST search sorts and the app's SearchPostSort enum (com.reddit.type).
 _SEARCH_POST_SORT_ENUM = {
@@ -357,9 +358,11 @@ def subreddit_feed_request(
 def subreddit_feed_page(payload: object) -> dict:
     """A ``SubredditFeedSdui`` page as its ordered post fullnames.
 
-    Only cell groups identifying a post are kept: recommendation carousels,
-    onboarding units and promoted posts (a group with an ad payload) are the
-    app's furniture, not the listing. ``after`` is the fullname the next page
+    Only elements identifying a post are kept: ``PostPreviewComponent`` (since
+    December 2026) or, before it, ``CellGroup``. Recommendation carousels,
+    onboarding units and promoted posts are the app's furniture, not the
+    listing. A page whose elements are all of a kind not known here is an
+    error naming them, never an empty listing. ``after`` is the fullname the next page
     starts after, None at the end, or ``False`` when Reddit sent a cursor that
     does not name a post. A community Reddit does not serve (none by that
     name, private, banned) answers ``subredditV3: null`` or an input error.
@@ -383,18 +386,33 @@ def subreddit_feed_page(payload: object) -> dict:
             "error": "Reddit's community feed failed: " + "; ".join(errors) + ".",
         }
     fullnames: list[str] = []
+    typenames: list[str] = []
     for edge in edges[:_MAX_FEED_EDGES]:
         node = edge.get("node") if isinstance(edge, dict) else None
         if not isinstance(node, dict) or not isinstance(node.get("__typename"), str):
             return {"error": "Reddit's community feed returned an invalid element."}
-        if node["__typename"] != "CellGroup":
+        typename = node["__typename"]
+        if typename not in typenames:
+            typenames.append(typename)
+        if typename == "PostPreviewComponent":
+            post = node.get("post")
+            if isinstance(post, dict) and post.get("__typename") == "AdPost":
+                continue
+            group = node.get("id")
+        elif typename == "CellGroup":
+            if node.get("adPayload"):
+                continue
+            group = node.get("groupId")
+        else:
             continue
-        if node.get("adPayload"):
-            continue
-        group = node.get("groupId")
         if isinstance(group, str) and _FULLNAME_RE.fullmatch(group):
             if group not in fullnames:
                 fullnames.append(group)
+    if typenames and not _FEED_POST_ELEMENTS.intersection(typenames):
+        return {
+            "error": "Reddit's community feed returned no posts, only elements "
+            f"fetchaller does not read as posts: {', '.join(typenames[:5])}."
+        }
     page_info = elements.get("pageInfo")
     cursor = page_info.get("endCursor") if isinstance(page_info, dict) else None
     after: str | None | bool = None

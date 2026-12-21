@@ -296,6 +296,31 @@ class TestRefusedReadsAreFinal:
         assert len(session.calls) == 1  # no gate retry
         defer.assert_not_called()
 
+    async def test_a_block_after_the_app_window_ran_out_is_a_rate_limit(self, no_limiter):
+        # With the app token's window spent, wafer sends the read by the web
+        # route, whose 403 is not Reddit's answer about the read.
+        class _SpentWindow(_Session):
+            fallbacks = 0
+
+            def reddit_bootstrap_state(self):
+                outcome = "ratelimit" if self.fallbacks else "served"
+                return {"app_last_outcome": outcome, "app_fallbacks": self.fallbacks}
+
+            async def get(self, *args, **kwargs):
+                self.fallbacks += 1
+                return await super().get(*args, **kwargs)
+
+        url = "https://www.reddit.com/r/Python/hot.json"
+        queue = MagicMock(spec=RedditRequestQueue)
+        queue.enqueue.side_effect = _run_now
+        queue.seconds_to_json_reset.return_value = 235.7
+        result = await fetch_reddit_json(
+            url, _SpentWindow([wafer.RequestBlocked("reddit", url, 403)]), queue, timeout=10
+        )
+
+        assert result == {"error": "Rate limited. Retry after 236s."}
+        queue.set_backoff.assert_called_once_with(429, retry_after=235.7)
+
     async def test_returned_block_under_zero_rotations_is_treated_the_same(
         self, no_limiter
     ):
@@ -368,6 +393,7 @@ class TestGraphQLTransport:
 
     async def test_raised_rate_limit_backs_off_like_a_429(self, no_limiter):
         queue = MagicMock(spec=RedditRequestQueue)
+        queue.seconds_to_json_reset.return_value = None
         queue.enqueue.side_effect = _run_now
         graphql = await fetch_reddit_graphql(
             user_profile_request("spez"),
@@ -582,6 +608,17 @@ class TestLiveShapes:
             {"trees": [_tree({"__typename": "Comment", "content": {"markdown": "x"}})]},
             post_id="abc123",
         ) is None
+
+    def test_feed_page_reads_the_posts_reddit_lists_as_preview_components(self):
+        # Recorded 2026-12-21: Reddit had replaced the feed's CellGroup
+        # elements, and /new read as an empty listing.
+        from fetchaller.content.reddit_graphql import subreddit_feed_page
+
+        page = subreddit_feed_page(Recorded("feed_python_new_components").json())
+
+        assert page["fullnames"][0] == "t3_1yq7z51"
+        assert len(page["fullnames"]) == 6
+        assert page["fullnames"][-1] == page["after"] == "t3_1yp1ajt"
 
     def test_posts_by_ids_converts_card_fields_and_skips_missing(self):
         from fetchaller.content.reddit_graphql import posts_by_ids_things

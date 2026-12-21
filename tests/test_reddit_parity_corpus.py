@@ -1107,7 +1107,7 @@ class _Session:
     async def call_tool(self, name: str, arguments: dict[str, object]):
         self.calls.append((name, arguments))
         return SimpleNamespace(
-            isError=False,
+            is_error=False,
             content=[SimpleNamespace(text=next(self._texts))],
         )
 
@@ -1132,7 +1132,7 @@ async def test_parity_runner_accepts_only_exact_declared_access_state_error(
 
         async def call_tool(self, _name, _arguments):
             return SimpleNamespace(
-                isError=self.is_error,
+                is_error=self.is_error,
                 content=[SimpleNamespace(text=self.text)],
             )
 
@@ -1629,7 +1629,7 @@ async def test_parity_runner_rejects_morechildren_api_failure_mcp_error(
     class ErrorSession:
         async def call_tool(self, name, arguments):
             return SimpleNamespace(
-                isError=True,
+                is_error=True,
                 content=[
                     SimpleNamespace(
                         text=(

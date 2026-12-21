@@ -1,5 +1,27 @@
 # Changelog
 
+## 3.9.4 (2026-12-21)
+
+- Moves to version 2 of the official MCP Python SDK (`mcp` 2.4.0). Clients on
+  the 2026-07-28 protocol are served as well as every earlier one; the tools and
+  their schemas are unchanged.
+- SDK 2.x no longer checks tool arguments against their schemas, so fetchaller
+  does it (`jsonschema`). A malformed argument is still a tool error.
+- Pins wafer 0.8.3: the page a browser prime opened is the Referer of the next
+  request to its host (AliExpress), and the image's browser reports the
+  `Desktop` form factor in its workers.
+
+Reddit reads:
+- `/r/<sub>/new` and `/rising` return posts again. Reddit renamed the feed's
+  elements, which read as an empty listing; elements of an unknown kind are now
+  an error.
+- Reads are held on Reddit's own budgets, which every fetchaller process on the
+  same cache directory shares. Reddit now charges three units of its 100 for a
+  JSON read, so 100 reads were counted where about 33 fit; threads, profiles and
+  post searches have a separate, larger budget.
+- A read refused because that window was spent is reported as a rate limit, not
+  as one Reddit never serves.
+
 ## 3.9.3 (2026-12-19)
 
 Reddit reads:

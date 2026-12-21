@@ -16,7 +16,6 @@ import re
 import sys
 import tempfile
 import time
-from datetime import timedelta
 from pathlib import Path
 
 from mcp import ClientSession
@@ -50,7 +49,7 @@ async def verify(args) -> int:
     successful = True
     with tempfile.TemporaryFile(mode="w+", encoding="utf-8") as diagnostic:
         async with stdio_client(parameters, errlog=diagnostic) as streams:
-            async with ClientSession(*streams, read_timeout_seconds=timedelta(seconds=360)) as client:
+            async with ClientSession(*streams, read_timeout_seconds=360) as client:
                 await client.initialize()
                 diagnostic.flush()
                 diagnostic.seek(0)
@@ -68,7 +67,7 @@ async def verify(args) -> int:
                     required = ("google", "ddg", "brave") if provider == "all" else ("brave",)
                     summary = content.splitlines()[0] if content else ""
                     counts = {name: re.search(rf"\b{name}: ([1-9]\d*)\b", summary) for name in required}
-                    if response.isError or not all(counts.values()):
+                    if response.is_error or not all(counts.values()):
                         print(f"FAIL provider={provider} page={page}: {content}", flush=True)
                         successful = False
                         break

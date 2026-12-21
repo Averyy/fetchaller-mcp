@@ -13,7 +13,7 @@ import time
 from pathlib import Path
 from urllib.parse import parse_qs, urlparse
 
-import httpx
+import httpx2
 from mcp import ClientSession
 from mcp.client.streamable_http import streamable_http_client
 
@@ -35,7 +35,7 @@ _PKCE_CHALLENGE = (
 async def _wait_for_health(base_url: str, wait_seconds: float) -> dict:
     deadline = time.monotonic() + wait_seconds
     last_error = "server did not respond"
-    async with httpx.AsyncClient(timeout=5) as client:
+    async with httpx2.AsyncClient(timeout=5) as client:
         while time.monotonic() < deadline:
             try:
                 response = await client.get(f"{base_url}/health")
@@ -43,7 +43,7 @@ async def _wait_for_health(base_url: str, wait_seconds: float) -> dict:
                 if response.status_code == 200 and payload.get("status") == "healthy":
                     return payload
                 last_error = f"HTTP {response.status_code}: {payload}"
-            except (httpx.HTTPError, ValueError) as exc:
+            except (httpx2.HTTPError, ValueError) as exc:
                 last_error = f"{type(exc).__name__}: {exc}"
             await asyncio.sleep(1)
     raise RuntimeError(f"health gate failed after {wait_seconds:g}s: {last_error}")
@@ -91,25 +91,25 @@ def _read_oauth_state(state_path: Path) -> dict[str, str]:
 
 
 async def _verify_mcp_bearer(base_url: str, bearer: str) -> None:
-    async with httpx.AsyncClient(
+    async with httpx2.AsyncClient(
         headers={"Authorization": f"Bearer {bearer}"},
-        timeout=httpx.Timeout(10, read=30),
+        timeout=httpx2.Timeout(10, read=30),
     ) as client:
         async with streamable_http_client(
             f"{base_url}/mcp",
             http_client=client,
-        ) as (read_stream, write_stream, _):
+        ) as (read_stream, write_stream):
             async with ClientSession(read_stream, write_stream) as session:
                 initialized = await session.initialize()
                 listed = await session.list_tools()
-    if initialized.serverInfo.name != "fetchaller":
+    if initialized.server_info.name != "fetchaller":
         raise RuntimeError("OAuth access token failed MCP initialization")
     if [tool.name for tool in listed.tools] != EXPECTED_TOOLS:
         raise RuntimeError("OAuth access token returned the wrong MCP tool surface")
 
 
 async def _pair_oauth_client(
-    client: httpx.AsyncClient,
+    client: httpx2.AsyncClient,
     base_url: str,
     api_key: str,
     client_id: str,
@@ -202,7 +202,7 @@ async def _verify_oauth_persistence(
     state_path: Path,
 ) -> str:
     state = _read_oauth_state(state_path) if state_path.exists() else {}
-    async with httpx.AsyncClient(timeout=10) as client:
+    async with httpx2.AsyncClient(timeout=10) as client:
         client_id = state.get("client_id")
         if client_id is None:
             registered = await client.post(
@@ -298,17 +298,17 @@ async def run(
             oauth_client_state,
         )
 
-    async with httpx.AsyncClient(
+    async with httpx2.AsyncClient(
         headers={"Authorization": f"Bearer {api_key}"},
         # The shared semantic suite grants each MCP call up to 180 seconds.
         # Keep the HTTP transport above that contract so its socket timeout
         # cannot abort a valid 90-second protected-commerce operation first.
-        timeout=httpx.Timeout(30, read=200),
+        timeout=httpx2.Timeout(30, read=200),
     ) as client:
         async with streamable_http_client(
             f"{base_url.rstrip('/')}/mcp",
             http_client=client,
-        ) as (read_stream, write_stream, _):
+        ) as (read_stream, write_stream):
             async with ClientSession(read_stream, write_stream) as session:
                 if all_tools:
                     results = await run_live_tool_suite(session)
@@ -346,11 +346,11 @@ async def run(
                 )
 
     names = [tool.name for tool in listed.tools]
-    if initialized.serverInfo.name != "fetchaller":
-        raise RuntimeError(f"unexpected server name: {initialized.serverInfo.name}")
-    if initialized.serverInfo.version != __version__:
+    if initialized.server_info.name != "fetchaller":
+        raise RuntimeError(f"unexpected server name: {initialized.server_info.name}")
+    if initialized.server_info.version != __version__:
         raise RuntimeError(
-            f"version mismatch: server={initialized.serverInfo.version}, "
+            f"version mismatch: server={initialized.server_info.version}, "
             f"client={__version__}"
         )
     if names != EXPECTED_TOOLS:
@@ -359,14 +359,14 @@ async def run(
         str(getattr(item, "text", ""))
         for item in fetched.content
     )
-    if fetched.isError or "Example Domain" not in fetched_text:
+    if fetched.is_error or "Example Domain" not in fetched_text:
         raise RuntimeError(
             "live fetch tool dispatch failed "
-            f"(isError={fetched.isError}, chars={len(fetched_text)})"
+            f"(is_error={fetched.is_error}, chars={len(fetched_text)})"
         )
     print(
         f"PASS health={health['status']} "
-        f"server={initialized.serverInfo.name} {initialized.serverInfo.version} "
+        f"server={initialized.server_info.name} {initialized.server_info.version} "
         f"tools={len(names)} fetch_chars={len(fetched_text)} "
         f"oauth={'skipped' if oauth_status is None else oauth_status}"
     )

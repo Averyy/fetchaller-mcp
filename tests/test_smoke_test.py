@@ -355,7 +355,7 @@ async def test_live_gate_retries_a_failed_call_once_and_says_so(monkeypatch, ans
             answer = answers[len(made) - 1]
             text = "Error: HTTP 403" if answer == "refused" else "# Example Domain\n\nA complete example page."
             return SimpleNamespace(
-                isError=answer == "refused",
+                is_error=answer == "refused",
                 content=[SimpleNamespace(type="text", text=text)],
             )
 
@@ -371,7 +371,7 @@ async def test_shared_live_suite_calls_every_tool_and_uses_search_ids() -> None:
     class FakeSession:
         async def initialize(self):
             return SimpleNamespace(
-                serverInfo=SimpleNamespace(
+                server_info=SimpleNamespace(
                     name="fetchaller",
                     version=smoke_test.__version__,
                 )
@@ -455,7 +455,7 @@ async def test_shared_live_suite_does_not_guess_product_ids_after_failed_search(
     class FakeSession:
         async def initialize(self):
             return SimpleNamespace(
-                serverInfo=SimpleNamespace(
+                server_info=SimpleNamespace(
                     name="fetchaller",
                     version=smoke_test.__version__,
                 )
@@ -493,7 +493,7 @@ async def test_shared_live_suite_can_omit_credentialed_reddit_calls() -> None:
     class FakeSession:
         async def initialize(self):
             return SimpleNamespace(
-                serverInfo=SimpleNamespace(
+                server_info=SimpleNamespace(
                     name="fetchaller",
                     version=smoke_test.__version__,
                 )
@@ -652,7 +652,7 @@ async def test_live_suite_can_waive_the_brave_gate() -> None:
     class FakeSession:
         async def initialize(self):
             return SimpleNamespace(
-                serverInfo=SimpleNamespace(name="fetchaller", version=smoke_test.__version__)
+                server_info=SimpleNamespace(name="fetchaller", version=smoke_test.__version__)
             )
 
         async def list_tools(self):
@@ -692,7 +692,7 @@ async def test_live_suite_opens_one_cloaked_brave_link() -> None:
     class FakeSession:
         async def initialize(self):
             return SimpleNamespace(
-                serverInfo=SimpleNamespace(name="fetchaller", version=smoke_test.__version__)
+                server_info=SimpleNamespace(name="fetchaller", version=smoke_test.__version__)
             )
 
         async def list_tools(self):

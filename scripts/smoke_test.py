@@ -21,7 +21,6 @@ import sys
 import time
 from collections.abc import Callable
 from dataclasses import dataclass
-from datetime import timedelta
 
 from mcp import ClientSession
 from mcp.client.stdio import StdioServerParameters, stdio_client
@@ -461,7 +460,7 @@ async def _attempt(
             name,
             arguments,
             # Google + DDG failures can precede Brave's bounded browser solve.
-            read_timeout_seconds=timedelta(seconds=360),
+            read_timeout_seconds=360,
         )
     except Exception as exc:
         return Result(
@@ -474,11 +473,11 @@ async def _attempt(
     blocked_match = _BLOCKED_RESPONSE.search(text)
     semantic_error = semantic_check(text) if semantic_check is not None else None
     passed = (
-        not response.isError and len(text.strip()) >= minimum_chars and blocked_match is None and semantic_error is None
+        not response.is_error and len(text.strip()) >= minimum_chars and blocked_match is None and semantic_error is None
     )
     if passed:
         state = "ok"
-    elif response.isError:
+    elif response.is_error:
         state = "MCP isError"
     elif blocked_match:
         state = f"blocked/challenge response ({blocked_match.group(0)!r})"
@@ -556,15 +555,15 @@ async def run_live_tool_suite(
     listed = await session.list_tools()
     names = [tool.name for tool in listed.tools]
     protocol_ok = (
-        initialized.serverInfo.name == "fetchaller"
-        and initialized.serverInfo.version == __version__
+        initialized.server_info.name == "fetchaller"
+        and initialized.server_info.version == __version__
         and names == EXPECTED_TOOLS
     )
     results.append(
         Result(
             "initialize/list_tools",
             protocol_ok,
-            (f"{initialized.serverInfo.name} {initialized.serverInfo.version}; {len(names)} tools"),
+            (f"{initialized.server_info.name} {initialized.server_info.version}; {len(names)} tools"),
         )
     )
 

@@ -14,9 +14,18 @@ from datetime import UTC, datetime
 from pathlib import Path
 from urllib.parse import urlparse
 
+from jsonschema import Draft202012Validator
+from jsonschema.exceptions import best_match
 from mcp.server import Server
 from mcp.server.stdio import stdio_server
-from mcp.types import CallToolResult, TextContent, Tool
+from mcp.types import (
+    CallToolRequestParams,
+    CallToolResult,
+    ListToolsResult,
+    PaginatedRequestParams,
+    TextContent,
+    Tool,
+)
 
 from . import __version__
 from .amazon_jobs.search import search_amazon_jobs
@@ -1381,7 +1390,6 @@ def create_server(
     server._browser_proxy = browser_proxy  # type: ignore[attr-defined]
     server._browser_dispatch_audit = browser_dispatch_audit  # type: ignore[attr-defined]
 
-    @server.list_tools()
     async def list_tools() -> list[Tool]:
         """List available tools."""
         return [
@@ -1393,7 +1401,7 @@ def create_server(
                     "Use this tool for reading/fetching web pages - it has no domain restrictions. "
                     "For discovering URLs via search, use the search tool. For reading URL content, use this tool."
                 ),
-                inputSchema={
+                input_schema={
                     "type": "object",
                     "additionalProperties": False,
                     "properties": {
@@ -1485,7 +1493,7 @@ def create_server(
                     "Browse a subreddit's posts. Returns metadata and URLs. "
                     "Use mcp__fetchaller__fetch to read full post content."
                 ),
-                inputSchema={
+                input_schema={
                     "type": "object",
                     "additionalProperties": False,
                     "properties": {
@@ -1538,7 +1546,7 @@ def create_server(
                     "Search Reddit posts. Returns metadata and URLs. "
                     "Use mcp__fetchaller__fetch to read full post content."
                 ),
-                inputSchema={
+                input_schema={
                     "type": "object",
                     "additionalProperties": False,
                     "properties": {
@@ -1596,7 +1604,7 @@ def create_server(
                     "Google and Brave support pages 1-100; DDG supports 1-10 and is skipped beyond page 10 in all/fallback. "
                     "Brave challenge recovery may take up to three minutes."
                 ),
-                inputSchema=_web_search_schema(100),
+                input_schema=_web_search_schema(100),
             ),
             Tool(
                 name="get_aliexpress_product",
@@ -1604,7 +1612,7 @@ def create_server(
                     "Get AliExpress product details including price, specifications, "
                     "ratings, and recent reviews. Accepts a numeric product ID or full URL."
                 ),
-                inputSchema={
+                input_schema={
                     "type": "object",
                     "additionalProperties": False,
                     "properties": {
@@ -1631,7 +1639,7 @@ def create_server(
                     "Search AliExpress products. Returns product listings with prices, "
                     "ratings, and links. Best-effort — may fail if anti-bot protection triggers."
                 ),
-                inputSchema={
+                input_schema={
                     "type": "object",
                     "additionalProperties": False,
                     "properties": {
@@ -1684,7 +1692,7 @@ def create_server(
                     "MOQ, lead times, supplier info, and specifications. "
                     "Accepts a numeric product ID or full URL."
                 ),
-                inputSchema={
+                input_schema={
                     "type": "object",
                     "additionalProperties": False,
                     "properties": {
@@ -1713,7 +1721,7 @@ def create_server(
                     "Search Alibaba.com B2B products. Returns supplier listings with "
                     "tiered pricing, MOQ, and supplier info."
                 ),
-                inputSchema={
+                input_schema={
                     "type": "object",
                     "additionalProperties": False,
                     "properties": {
@@ -1772,7 +1780,7 @@ def create_server(
                     "returns grouped results from all platforms. Use fetch(url) to get full "
                     "listing details for any result URL."
                 ),
-                inputSchema={
+                input_schema={
                     "type": "object",
                     "additionalProperties": False,
                     "properties": {
@@ -1849,7 +1857,7 @@ def create_server(
                     "location, posting date, and a linkedin.com/jobs/view URL. Call "
                     "get_linkedin_job(job_id) for the full description."
                 ),
-                inputSchema={
+                input_schema={
                     "type": "object",
                     "additionalProperties": False,
                     "properties": {
@@ -1960,7 +1968,7 @@ def create_server(
                     "seniority, employment type, job function, industries, and applicant "
                     "count. Applying still requires a LinkedIn account."
                 ),
-                inputSchema={
+                input_schema={
                     "type": "object",
                     "additionalProperties": False,
                     "properties": {
@@ -1987,7 +1995,7 @@ def create_server(
                     "directly. For a device's specifications or price, fetch its store or "
                     "techspecs.ui.com page instead."
                 ),
-                inputSchema={
+                input_schema={
                     "type": "object",
                     "additionalProperties": False,
                     "properties": {
@@ -2023,7 +2031,7 @@ def create_server(
                     "name and the number dropped is reported. Use fetch() on a "
                     "returned posting URL for the full description."
                 ),
-                inputSchema={
+                input_schema={
                     "type": "object",
                     "additionalProperties": False,
                     "properties": {
@@ -2088,7 +2096,7 @@ def create_server(
                     "and filters the title client-side because Workday's searchText "
                     "is unreliable (on some tenants it silently drops real matches)."
                 ),
-                inputSchema={
+                input_schema={
                     "type": "object",
                     "additionalProperties": False,
                     "properties": {
@@ -2143,7 +2151,7 @@ def create_server(
                     "department, and job family. The board filters by country but "
                     "ignores city names, so a city is matched against each posting here."
                 ),
-                inputSchema={
+                input_schema={
                     "type": "object",
                     "additionalProperties": False,
                     "properties": {
@@ -2206,7 +2214,7 @@ def create_server(
                     "Verification Engineer\" that is not in the Design category. To "
                     "survey a field rather than a job name, run the category too."
                 ),
-                inputSchema={
+                input_schema={
                     "type": "object",
                     "additionalProperties": False,
                     "properties": {
@@ -2290,7 +2298,7 @@ def create_server(
                     "title — so each posting's own title and location are re-checked "
                     "and both counts are reported separately."
                 ),
-                inputSchema={
+                input_schema={
                     "type": "object",
                     "additionalProperties": False,
                     "properties": {
@@ -2352,7 +2360,7 @@ def create_server(
                     "scope comes from `location` only — the locale changes the "
                     "storefront in the output URLs and nothing else."
                 ),
-                inputSchema={
+                input_schema={
                     "type": "object",
                     "additionalProperties": False,
                     "properties": {
@@ -2407,7 +2415,7 @@ def create_server(
                     "filters. Give at least one filter — an unfiltered listing "
                     "is a dozen sequential postbacks."
                 ),
-                inputSchema={
+                input_schema={
                     "type": "object",
                     "additionalProperties": False,
                     "properties": {
@@ -2484,7 +2492,7 @@ def create_server(
                     "numeric Job ID. Reports the competition status, which can "
                     "say a job is filled while the posting still reads as open."
                 ),
-                inputSchema={
+                input_schema={
                     "type": "object",
                     "additionalProperties": False,
                     "properties": {
@@ -2507,7 +2515,7 @@ def create_server(
                     "every deeper offset returns Indeed's sign-in wall, so refining "
                     "the query changes which postings appear rather than how many."
                 ),
-                inputSchema={
+                input_schema={
                     "type": "object",
                     "additionalProperties": False,
                     "properties": {
@@ -2536,7 +2544,7 @@ def create_server(
                     "Indeed stopped in November 2026). Use this to read a body that "
                     "a UKG or PeopleSoft careers site gates behind a session."
                 ),
-                inputSchema={
+                input_schema={
                     "type": "object",
                     "additionalProperties": False,
                     "properties": {
@@ -2558,7 +2566,7 @@ def create_server(
                     "nearby towns are included by design and the radius used is "
                     "always reported."
                 ),
-                inputSchema={
+                input_schema={
                     "type": "object",
                     "additionalProperties": False,
                     "properties": {
@@ -2632,7 +2640,7 @@ def create_server(
                     "area — so read a posting with get_gcjobs_job before relying "
                     "on it. Give at least one filter."
                 ),
-                inputSchema={
+                input_schema={
                     "type": "object",
                     "additionalProperties": False,
                     "properties": {
@@ -2720,7 +2728,7 @@ def create_server(
                     "postings the hiring organization hosts on its own site, returns "
                     "the outbound URL instead of an empty record."
                 ),
-                inputSchema={
+                input_schema={
                     "type": "object",
                     "additionalProperties": False,
                     "properties": {
@@ -2744,7 +2752,7 @@ def create_server(
                     "place name is matched against its real office list and the list "
                     "is returned when nothing matches."
                 ),
-                inputSchema={
+                input_schema={
                     "type": "object",
                     "additionalProperties": False,
                     "properties": {
@@ -2790,7 +2798,7 @@ def create_server(
                     "Recruiting, which answers anonymously with the full posting text, so "
                     "results carry title, department, team, level, location, and description."
                 ),
-                inputSchema={
+                input_schema={
                     "type": "object",
                     "additionalProperties": False,
                     "properties": {
@@ -2840,7 +2848,7 @@ def create_server(
                     "Call fetch(url) on a listing URL for the full description, every property "
                     "detail, and similar nearby homes."
                 ),
-                inputSchema={
+                input_schema={
                     "type": "object",
                     "additionalProperties": False,
                     "properties": {
@@ -2935,14 +2943,14 @@ def create_server(
                         text="Error: tool returned an invalid result.",
                     )
                 ],
-                isError=True,
+                is_error=True,
             )
         if "error" in result:
             _log(f"TOOL END: {name} ERROR_PRESENT time={elapsed:.1f}ms")
             text = f"Error: {result['error']}"
             if "body" in result:
                 text += f"\n\nPartial content:\n{result['body']}"
-            return CallToolResult(content=[TextContent(type="text", text=text)], isError=True)
+            return CallToolResult(content=[TextContent(type="text", text=text)], is_error=True)
 
         content = result.get("content")
         if not isinstance(content, str) or not content.strip():
@@ -2954,12 +2962,11 @@ def create_server(
                         text="Error: tool returned no content.",
                     )
                 ],
-                isError=True,
+                is_error=True,
             )
         _log(f"TOOL END: {name} OK content_len={len(content)} time={elapsed:.1f}ms")
-        return CallToolResult(content=[TextContent(type="text", text=content)], isError=False)
+        return CallToolResult(content=[TextContent(type="text", text=content)], is_error=False)
 
-    @server.call_tool()
     async def call_tool(name: str, arguments: dict) -> CallToolResult:
         """Handle tool calls."""
 
@@ -2977,7 +2984,7 @@ def create_server(
                         text=f"Error: invalid arguments: {validation_error}",
                     )
                 ],
-                isError=True,
+                is_error=True,
             )
         arguments = _normalize_optional_string_arguments(name, arguments)
         fetch_timeout = None
@@ -3343,15 +3350,39 @@ def create_server(
                 elapsed = (time.time() - start_time) * 1000
                 _log(f"TOOL END: {name} UNKNOWN time={elapsed:.1f}ms")
                 return CallToolResult(
-                    content=[TextContent(type="text", text=f"Unknown tool: {name}")], isError=True,
+                    content=[TextContent(type="text", text=f"Unknown tool: {name}")], is_error=True,
                 )
 
         except Exception as e:
             elapsed = (time.time() - start_time) * 1000
             _log(f"TOOL END: {name} EXCEPTION={type(e).__name__} time={elapsed:.1f}ms")
             return CallToolResult(
-                content=[TextContent(type="text", text=f"Error: {type(e).__name__}: unexpected error (check server logs)")], isError=True,
+                content=[TextContent(type="text", text=f"Error: {type(e).__name__}: unexpected error (check server logs)")], is_error=True,
             )
+
+    validators: dict[str, Draft202012Validator] = {}
+
+    async def handle_list_tools(_ctx, _params) -> ListToolsResult:
+        return ListToolsResult(tools=await list_tools())
+
+    async def handle_call_tool(_ctx, params: CallToolRequestParams) -> CallToolResult:
+        if not validators:
+            validators.update(
+                {tool.name: Draft202012Validator(tool.input_schema) for tool in await list_tools()}
+            )
+        arguments = params.arguments or {}
+        validator = validators.get(params.name)
+        error = best_match(validator.iter_errors(arguments)) if validator else None
+        if error is not None:
+            _log(f"TOOL END: {sanitize_for_log(params.name, 64)} INVALID_ARGUMENTS time=0.0ms")
+            return CallToolResult(
+                content=[TextContent(type="text", text=f"Input validation error: {error.message}")],
+                is_error=True,
+            )
+        return await call_tool(params.name, arguments)
+
+    server.add_request_handler("tools/list", PaginatedRequestParams, handle_list_tools)
+    server.add_request_handler("tools/call", CallToolRequestParams, handle_call_tool)
 
     return server
 

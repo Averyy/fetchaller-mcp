@@ -16,6 +16,9 @@ from ..config import Config
 T = TypeVar("T")
 MAX_RETRY_AFTER_SECONDS = 3600.0
 BUDGET_WINDOW_MINUTES = 10
+_WINDOW_SECONDS = 60.0 * BUDGET_WINDOW_MINUTES
+# The most units one read was charged, by whether it is GraphQL (2026-12-21).
+_READ_COST = {False: 3, True: 1}
 _QUEUE_STOP_GRACE_SECONDS = 1.0
 
 
@@ -77,6 +80,15 @@ class QueueConfig:
 
 
 @dataclass
+class _Window:
+    """Reddit's own account of one budget (JSON or GraphQL reads)."""
+
+    used: float = 0
+    remaining: float = 0
+    ends: float = 0
+
+
+@dataclass
 class QueueItem:
     """An item in the request queue."""
 
@@ -84,6 +96,7 @@ class QueueItem:
     args: tuple
     kwargs: dict
     max_wait: float
+    graphql: bool
     # Note: future is created in enqueue() using the running loop, not here
     future: asyncio.Future = field(default=None)  # type: ignore[assignment]
     enqueued_at: float = 0.0
@@ -94,7 +107,8 @@ class RedditRequestQueue:
     Request queue for Reddit API with proactive rate limiting.
 
     Features:
-    - Counts requests over ten minutes, as Reddit does (max 100, bursts allowed)
+    - Holds reads on Reddit's own ten-minute budgets, one for JSON reads and one
+      for GraphQL, once a response names them; until then on our own count of 100
     - Spaces requests at the average rate (6s) from 80 of 100
     - Refuses at once, with the reason, a read whose turn falls after its timeout
     - Exponential backoff on 429 (60s) or 403 (300s)
@@ -108,6 +122,7 @@ class RedditRequestQueue:
         self._running = False
         self._task: asyncio.Task | None = None
         self._backoff_until: float = 0
+        self._windows = {False: _Window(), True: _Window()}
 
     def start(self) -> None:
         """Start the queue processor."""
@@ -138,10 +153,40 @@ class RedditRequestQueue:
             if not pending.future.done():
                 pending.future.cancel()
 
+    def note_usage(self, headers: Any, *, graphql: bool = False) -> None:
+        """Take Reddit's own budget from a response's ``x-ratelimit-*`` headers.
+
+        The app route's budget belongs to its token, which every fetchaller
+        process on the same cache directory shares, and its ten-minute window
+        is fixed, not rolling: only Reddit knows how much of it is left. JSON
+        and GraphQL reads have separate budgets, and a read may cost more than
+        one unit (measured 2026-12-21: JSON 100 units at three a read, GraphQL
+        550 at one). A response without the headers (the web route) changes
+        nothing.
+        """
+
+        try:
+            used, remaining, reset = (
+                float(headers.get(f"x-ratelimit-{name}")) for name in ("used", "remaining", "reset")
+            )
+        except (AttributeError, TypeError, ValueError):
+            return
+        if not (0 <= used < math.inf and 0 <= remaining < math.inf and 0 < reset <= _WINDOW_SECONDS):
+            return
+        window = self._windows[graphql]
+        window.used = used
+        window.remaining = remaining
+        window.ends = time.monotonic() + reset
+
+    def seconds_to_json_reset(self) -> float | None:
+        """When Reddit's current JSON budget resets, if a response has said."""
+
+        left = self._windows[False].ends - time.monotonic()
+        return left + 1.0 if left > 0 else None
+
     def _count_recent_requests(self) -> int:
-        """Count requests in the last ten minutes."""
-        now = time.monotonic()
-        cutoff = now - 60 * BUDGET_WINDOW_MINUTES
+        """Count our own requests in the last ten minutes."""
+        cutoff = time.monotonic() - _WINDOW_SECONDS
 
         # Remove old entries
         while self._request_times and self._request_times[0] < cutoff:
@@ -149,7 +194,7 @@ class RedditRequestQueue:
 
         return len(self._request_times)
 
-    def _calculate_delay(self) -> float:
+    def _calculate_delay(self, graphql: bool = False) -> float:
         """Calculate delay before next request."""
         now = time.monotonic()
 
@@ -158,22 +203,45 @@ class RedditRequestQueue:
             return self._backoff_until - now
 
         recent = self._count_recent_requests()
+        spacing = 60 / self.config.max_requests_per_minute
+        window = self._windows[graphql]
+        if window.ends > now:
+            if window.remaining < _READ_COST[graphql]:
+                return window.ends - now + 1.0  # Small buffer
+            spaced = window.remaining <= (window.used + window.remaining) * (
+                1 - self.config.proactive_threshold / self.config.max_requests_per_minute
+            )
+            if self.config.max_requests_per_minute >= QueueConfig.max_requests_per_minute:
+                return self._until_spaced(now, spacing) if spaced else 0.0
 
         budget = self.config.max_requests_per_minute * BUDGET_WINDOW_MINUTES
         if recent >= budget:
             # Wait for oldest request to expire
             oldest = self._request_times[recent - budget]
-            return oldest + 60 * BUDGET_WINDOW_MINUTES - now + 0.1  # Small buffer
+            return oldest + _WINDOW_SECONDS - now + 0.1  # Small buffer
 
         if recent >= self.config.proactive_threshold * BUDGET_WINDOW_MINUTES:
-            next_turn = self._request_times[-1] + 60 / self.config.max_requests_per_minute
-            return max(0.0, next_turn - now)
+            return self._until_spaced(now, spacing)
 
         return 0.0
 
-    def _held_message(self, wait: float) -> str:
-        if self._backoff_until > time.monotonic():
+    def _until_spaced(self, now: float, spacing: float) -> float:
+        if not self._request_times:
+            return 0.0
+        return max(0.0, self._request_times[-1] + spacing - now)
+
+    def _held_message(self, wait: float, graphql: bool = False) -> str:
+        now = time.monotonic()
+        window = self._windows[graphql]
+        if self._backoff_until > now:
             why = "reads are on hold after Reddit refused or rate-limited one"
+        elif window.ends > now:
+            kind = "threads, profiles and post searches" if graphql else "listings and other JSON reads"
+            why = (
+                f"Reddit's {BUDGET_WINDOW_MINUTES}-minute allowance for {kind} is nearly used up "
+                f"({window.used:g} of {window.used + window.remaining:g} units, shared by every "
+                "fetchaller session on this computer)"
+            )
         else:
             budget = self.config.max_requests_per_minute * BUDGET_WINDOW_MINUTES
             why = (
@@ -258,11 +326,11 @@ class RedditRequestQueue:
                 # once a read whose turn falls after its timeout: time already
                 # spent in queue PLUS this delay. Sleeping it out instead hangs
                 # the caller, then answers nobody.
-                delay = self._calculate_delay()
+                delay = self._calculate_delay(item.graphql)
                 total_wait = (time.monotonic() - item.enqueued_at) + delay
                 if total_wait > item.max_wait:
                     if not item.future.done():
-                        item.future.set_exception(RedditReadHeldError(self._held_message(delay)))
+                        item.future.set_exception(RedditReadHeldError(self._held_message(delay, item.graphql)))
                     item = None
                     continue
 
@@ -339,6 +407,7 @@ class RedditRequestQueue:
         callback: Callable[..., Awaitable[T]],
         *args: Any,
         _queue_timeout: float | None = None,
+        _graphql: bool = False,
         **kwargs: Any,
     ) -> T:
         """
@@ -351,6 +420,8 @@ class RedditRequestQueue:
                 Bounds the caller's wait so a long rate-limit backoff can't hang it
                 past its own request timeout. With None, the read is refused
                 when its turn is more than max_queue_wait away.
+            _graphql: The read is an app GraphQL one, which has a budget of
+                its own.
             **kwargs: Keyword arguments for callback
 
         Returns:
@@ -370,6 +441,7 @@ class RedditRequestQueue:
             args=args,
             kwargs=kwargs,
             max_wait=self.config.max_queue_wait if _queue_timeout is None else _queue_timeout,
+            graphql=_graphql,
             enqueued_at=time.monotonic(),
             future=loop.create_future(),
         )

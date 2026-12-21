@@ -19,7 +19,6 @@ import re
 import sys
 import tempfile
 import time
-from datetime import timedelta
 from pathlib import Path
 
 from mcp import ClientSession
@@ -158,7 +157,7 @@ async def verify(args):
         params = StdioServerParameters(command=command, args=argv, env=env, cwd=str(root))
         with (output / "server.log").open("w+") as diagnostic:
             async with stdio_client(params, errlog=diagnostic) as streams:
-                async with ClientSession(*streams, read_timeout_seconds=timedelta(seconds=180)) as client:
+                async with ClientSession(*streams, read_timeout_seconds=180) as client:
                     await client.initialize()
                     started = time.monotonic()
                     response = await client.call_tool("fetch", {"url": PRODUCT_URL, "timeout": 90})
@@ -184,7 +183,7 @@ async def verify(args):
         "browser_product_200": any(e["event"] == "browser_document" and e["status"] == 200 and e["url"].endswith("/204279858") for e in events),
         "solver_cookies": any(e["event"] == "solve_end" and e["cookie_count"] > 0 and not e["passthrough"] for e in events),
         "http_product_200": any(e["event"] == "post_end" and e["status"] == 200 and e["server"] == "envoy" and e["item_id"] == "204279858" and e["model"] == "DCD771C2" for e in events),
-        "rendered_product": not response.isError and "DCD771C2" in content and "204279858" in content,
+        "rendered_product": not response.is_error and "DCD771C2" in content and "204279858" in content,
         "audited_dispatch": bool(re.search(r"BROWSER_DISPATCH_SUMMARY total=1 reddit=0", logs)),
         # Rejected third-party destinations mean the guard is enforcing its
         # policy, not a failed recovery. Never loosen it to get zero denials.

@@ -1673,6 +1673,9 @@ class TestRedditTransportAndTools:
         self,
     ):
         class ImmediateQueue:
+            def note_usage(self, headers, **_kwargs):
+                del headers
+
             def __init__(self):
                 self.backoffs = []
 
@@ -1724,6 +1727,9 @@ class TestRedditTransportAndTools:
         """Only Reddit's structured answer is exempt; an opaque 403 keeps the backoff."""
 
         class ImmediateQueue:
+            def note_usage(self, headers, **_kwargs):
+                del headers
+
             def __init__(self):
                 self.backoffs = []
 
@@ -2382,8 +2388,7 @@ class TestRedditTransportAndTools:
 
         assert result == {
             "error": (
-                "Rate limited. Reddit allows ~10 requests/min. "
-                "Retry after 137s."
+                "Rate limited. Retry after 137s."
             )
         }
         queue.set_backoff.assert_called_once_with(429, retry_after=137.0)

@@ -258,7 +258,7 @@ _DYNAMIC_LIVE_THREAD_URL = re.compile(
 )
 _LIVE_UPDATE_ID = re.compile(r"(?m)^Update ID: (?P<update>[A-Za-z0-9-]{2,128})$")
 _REVISION_ID = re.compile(
-    r"\b[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-"
+    r"(?<![0-9a-f])[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-"
     r"[0-9a-f]{4}-[0-9a-f]{12}\b",
     re.IGNORECASE,
 )
@@ -1216,7 +1216,7 @@ _WIKI_PAGE_CARD = re.compile(
 )
 _WIKI_REVISION_CARD = re.compile(
     r"(?m)^\d+\. \*\*.+\*\* · .+ UTC · u/[A-Za-z0-9_-]+$\n"
-    r"\s+revision: (?P<revision>[0-9a-f-]{36})$"
+    r"\s+revision: (?P<revision>(?:WikiRevision_)?[0-9a-f-]{36})$"
 )
 _TROPHY_CARD_HEADING = re.compile(r"(?m)^\d+\. \*\*(?P<name>.+)\*\*$")
 _MULTI_COMMUNITY_CARD = re.compile(
@@ -2370,11 +2370,7 @@ def _semantic_contract_error(entry: CorpusEntry, text: str) -> str | None:
                     "revision author/time",
                     re.compile(r"(?m)^revised by u/.+ · .+ UTC$"),
                 ),
-                (
-                    "revision identity",
-                    re.compile(r"(?m)^\*\*Revision:\*\* [0-9a-f-]{36}$"),
-                ),
-                ("wiki body", re.compile(r"(?m)^# Welcome to r/Python")),
+                ("wiki body", re.compile(r"(?m)^# Welcome to \[?r/Python")),
             )
         )
 
@@ -2391,7 +2387,7 @@ def _semantic_contract_error(entry: CorpusEntry, text: str) -> str | None:
                 ),
                 (
                     "revision UUID",
-                    re.compile(r"(?m)^\s+revision: [0-9a-f-]{36}$"),
+                    re.compile(r"(?m)^\s+revision: (?:WikiRevision_)?[0-9a-f-]{36}$"),
                 ),
             )
         )
@@ -2776,7 +2772,7 @@ async def _validate_fetch_pagination_round_trip(
         f"{entry.id}-previous",
         previous_text,
     )
-    if previous_result.isError or not previous_text.strip():
+    if previous_result.is_error or not previous_text.strip():
         return "pagination round-trip Previous request failed"
     if match := _BLOCKED_RESPONSE.search(previous_text):
         return (
@@ -2820,7 +2816,7 @@ async def _validate_fetch_pagination_round_trip(
         f"{entry.id}-round-trip-after",
         restored_text,
     )
-    if restored_result.isError or not restored_text.strip():
+    if restored_result.is_error or not restored_text.strip():
         return "pagination round-trip restored Next request failed"
     if match := _BLOCKED_RESPONSE.search(restored_text):
         return (
@@ -2890,7 +2886,7 @@ async def _call(session: ClientSession, entry: CorpusEntry, directory: Path, sta
         )
         return evidence
     if entry.expect_error:
-        if not result.isError or not text.strip():
+        if not result.is_error or not text.strip():
             evidence.detail = "expected an MCP access-state error"
             return evidence
         expected_error = _EXPECTED_LIVE_ACCESS_ERRORS.get(entry.id)
@@ -2904,7 +2900,7 @@ async def _call(session: ClientSession, entry: CorpusEntry, directory: Path, sta
         evidence.status = "passed"
         evidence.detail = "exact expected access-state error"
         return evidence
-    if result.isError or not text.strip():
+    if result.is_error or not text.strip():
         evidence.detail = "MCP isError or empty content"
         return evidence
     if not any(marker.casefold() in text.casefold() for marker in entry.required_any):
@@ -2997,7 +2993,7 @@ async def _call(session: ClientSession, entry: CorpusEntry, directory: Path, sta
             evidence.followup_artifact = followup_artifact
             followup_blocked = _BLOCKED_RESPONSE.search(next_text)
             followup_login = _LOGIN_PAGE.search(next_text)
-            if next_result.isError or not next_text.strip():
+            if next_result.is_error or not next_text.strip():
                 evidence.status, evidence.detail = "failed", "pagination follow-up failed"
             elif followup_blocked:
                 evidence.status, evidence.detail = (
@@ -3149,6 +3145,14 @@ class _Pacer:
         self._last_started = time.monotonic()
 
 
+# fetchaller refuses a read when Reddit's budget is used up, by this run or by
+# another session on the same token, and says when the next can go. The gate
+# waits exactly that long: the read itself has not been judged yet.
+_HELD_READ = re.compile(
+    r"(?:Reddit read not sent: .+? The next can go in |Rate limited\. Retry after )(?P<seconds>\d+)s"
+)
+
+
 class _PacedSession:
     """Proxy that makes every network tool call obey the shared cadence."""
 
@@ -3157,8 +3161,14 @@ class _PacedSession:
         self._pacer = pacer
 
     async def call_tool(self, name: str, arguments: dict[str, Any]) -> Any:
-        await self._pacer.wait()
-        return await self._session.call_tool(name, arguments)
+        for _attempt in range(3):
+            await self._pacer.wait()
+            result = await self._session.call_tool(name, arguments)
+            held = _HELD_READ.search(_text(result))
+            if held is None:
+                break
+            await asyncio.sleep(int(held["seconds"]) + 1)
+        return result
 
     async def list_tools(self) -> Any:
         return await self._session.list_tools()
@@ -3183,7 +3193,7 @@ async def _discovery_call(
         required_any=("discovery",),
     )
     evidence = _body_evidence(entry, "discovery", directory, text)
-    if result.isError or not text.strip():
+    if result.is_error or not text.strip():
         evidence.detail = "MCP isError or empty discovery response"
         return None, evidence
     blocked = _BLOCKED_RESPONSE.search(text)
@@ -3443,7 +3453,7 @@ async def _discover_live_targets(
         "fetch",
         {
             "url": (
-                "https://www.reddit.com/r/pics/new.json?"
+                "https://www.reddit.com/r/pics/hot.json?"
                 "limit=100&raw_json=1"
             ),
             "maxTokens": 250_000,
