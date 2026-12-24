@@ -37,12 +37,15 @@ _NEXT_FORM_FIELDS = {"q", "s", "dc", "vqd"}
 _ENDPOINT = "https://html.duckduckgo.com/html/"
 _BLOCK_HEADERS = {"content-type", "content-length", "server", "cache-control", "location"}
 # DDG's bot check ("anomaly" page): see tests/fixtures/search/ddg_anomaly_202.html.
-_BLOCK_MARKERS = ("anomaly-modal", "challenge-form", "anomaly.js", "bots use duckduckgo too", "cc=botnet")
+_BLOCK_MARKERS = ("anomaly-modal", "challenge-form", "anomaly.js", "bots use duckduckgo too")
+_BLOCK_REASON_RE = re.compile(r"anomaly\.js\?[^\"'\s]*?[&;](cc=[a-z]{1,16})\b")
 
 
 def _block_markers(html: str) -> list[str]:
     body_lower = html.lower()
-    return [marker for marker in _BLOCK_MARKERS if marker in body_lower]
+    markers = [marker for marker in _BLOCK_MARKERS if marker in body_lower]
+    reason = _BLOCK_REASON_RE.search(body_lower)
+    return [*markers, reason.group(1)] if reason else markers
 
 
 Pace = Callable[[], Awaitable[None]]
@@ -247,12 +250,11 @@ async def _fetch_page(
         if pace is not None:
             await pace()
         await ddg_search_limiter.wait()
-        headers = {"Accept": "text/html"}
         try:
             if form is None:
-                response = await session.get(_ENDPOINT, params={"q": query, "kp": "-2"}, headers=headers, timeout=10)
+                response = await session.get(_ENDPOINT, params={"q": query, "kp": "-2"}, timeout=10)
             else:
-                response = await session.post(_ENDPOINT, form={**form, "kp": "-2"}, headers=headers, timeout=10)
+                response = await session.post(_ENDPOINT, form={**form, "kp": "-2"}, timeout=10)
         except wafer.RateLimited as e:
             duration = max(float(e.retry_after or 0.0), 60.0)
             _backoff_until = time.monotonic() + duration

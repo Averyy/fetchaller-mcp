@@ -141,7 +141,7 @@ class TestDDGBlockDiagnostics:
         assert "WARNING ddg HTTP 202; backing off 300s" in warning
         assert (
             f"ddg block status=202 body_chars={len(anomaly.text)} "
-            "markers=anomaly-modal,challenge-form,anomaly.js,bots use duckduckgo too title='DuckDuckGo' "
+            "markers=anomaly-modal,challenge-form,anomaly.js,bots use duckduckgo too,cc=sre title='DuckDuckGo' "
             "headers={server='nginx', content-type='text/html; charset=UTF-8', x-frame-options='SAMEORIGIN'"
         ) in diagnostic
         # Its cookie, and the query the page echoes in its forms, stay out of the log.
@@ -257,6 +257,18 @@ class TestDDGBlockDiagnostics:
         assert "[query]" in diagnostic and "headers={x-long=" in diagnostic
         assert len(diagnostic.split("] ", 1)[1]) <= 500
         assert all(value not in captured.err for value in ("private", "body-only-secret", "\r", "\x1b"))
+
+
+class TestDDGRequestIdentity:
+    async def test_requests_keep_the_browser_identitys_own_headers(self):
+        session = SimpleNamespace(
+            get=AsyncMock(return_value=answer(recorded("ddg_page1.html"))),
+            post=AsyncMock(return_value=answer(recorded("ddg_page2.html"))),
+        )
+        results, error = await ddg_search(session, QUERY, 2)
+        assert results and error is None
+        for call in (session.get.await_args, session.post.await_args):
+            assert "accept" not in {name.lower() for name in call.kwargs.get("headers") or {}}
 
 
 class TestDDGPaging:
