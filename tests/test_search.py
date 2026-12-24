@@ -128,8 +128,7 @@ class TestDDGBlockDiagnostics:
         meta = json.loads(recorded("ddg_anomaly_202.headers.json"))
         anomaly = answer(recorded("ddg_anomaly_202.html"), meta["status"], meta["headers"])
         session = SimpleNamespace(
-            get=AsyncMock(return_value=answer(recorded("ddg_example_com_page1.html"))),
-            post=AsyncMock(return_value=anomaly),
+            post=AsyncMock(side_effect=[answer(recorded("ddg_example_com_page1.html")), anomaly]),
         )
         results, error = await ddg_search(session, "site:example.com", 2)
         assert results == []
@@ -147,7 +146,7 @@ class TestDDGBlockDiagnostics:
         # Its cookie, and the query the page echoes in its forms, stay out of the log.
         assert "cookie" not in diagnostic.lower() and "kl=wt-wt" not in diagnostic
         assert "example.com" not in diagnostic
-        session.post.assert_awaited_once()
+        assert session.post.await_count == 2
 
     # Hostile pages: what a block answer echoes must never reach the log.
 
@@ -166,7 +165,7 @@ class TestDDGBlockDiagnostics:
             f"<html><title>{echoed} at DuckDuckGo / {echoed}</title>"
             f'<form><input name="q" value="{escape(query)}"><input value="body-only-secret"></form></html>'
         )
-        session = SimpleNamespace(get=AsyncMock(return_value=SimpleNamespace(status_code=202, headers={}, text=body)))
+        session = SimpleNamespace(post=AsyncMock(return_value=SimpleNamespace(status_code=202, headers={}, text=body)))
         results, error = await ddg_search(session, query)
         captured = capsys.readouterr()
         assert captured.out == ""
@@ -182,12 +181,12 @@ class TestDDGBlockDiagnostics:
             "HTTP 202 (DuckDuckGo served its homepage instead of results); "
             "DuckDuckGo rate-limit/block backoff (300s)"
         )
-        session.get.assert_awaited_once()
+        session.post.assert_awaited_once()
 
     @pytest.mark.parametrize(("status", "delay"), [(202, 300), (403, 300), (429, 60)])
     async def test_status_only_block_logs_no_markers_and_preserves_backoff(self, status, delay, provider_clock, capsys):
         clock, _ = provider_clock
-        session = SimpleNamespace(get=AsyncMock(return_value=answer(status=status)))
+        session = SimpleNamespace(post=AsyncMock(return_value=answer(status=status)))
         pace = AsyncMock()
         rows, error = await ddg_search(session, "private query", pace=pace)
         diagnostic = capsys.readouterr().err.splitlines()[1]
@@ -199,7 +198,7 @@ class TestDDGBlockDiagnostics:
             [], "DuckDuckGo rate-limit/block backoff (1s remaining)"
         )
         assert capsys.readouterr().err == ""
-        session.get.assert_awaited_once()
+        session.post.assert_awaited_once()
         pace.assert_awaited_once()
 
     async def test_header_allowlist_excludes_cookies_and_redacts_echoes(self, capsys):
@@ -219,7 +218,7 @@ class TestDDGBlockDiagnostics:
             "X-DuckDuckGo": query,
             "x-secret": "token=secret-value",
         }
-        await ddg_search(SimpleNamespace(get=AsyncMock(return_value=answer(status=202, headers=headers))), query)
+        await ddg_search(SimpleNamespace(post=AsyncMock(return_value=answer(status=202, headers=headers))), query)
         log = capsys.readouterr().err
         assert "ddg block status=202" in log
         for field in (
@@ -235,7 +234,7 @@ class TestDDGBlockDiagnostics:
         body = "<title>private secretword at DuckDuckGo</title>"
         headers = {"Location": "/html/?q=private+secretw"}
         response = SimpleNamespace(status_code=202, headers=headers, text=body)
-        await ddg_search(SimpleNamespace(get=AsyncMock(return_value=response)), query)
+        await ddg_search(SimpleNamespace(post=AsyncMock(return_value=response)), query)
         log = capsys.readouterr().err
         assert "title='[query] [query] at DuckDuckGo'" in log
         assert "private" not in log
@@ -248,7 +247,7 @@ class TestDDGBlockDiagnostics:
             status_code=202, text=body,
             headers={"X-Long": "v" * 70 + query + "\r\n" + "v" * 2000, **{f"x-{i}": "v" * 100 for i in range(30)}},
         )
-        await ddg_search(SimpleNamespace(get=AsyncMock(return_value=response)), query)
+        await ddg_search(SimpleNamespace(post=AsyncMock(return_value=response)), query)
         captured = capsys.readouterr()
         assert captured.out == ""
         warning, diagnostic = captured.err.splitlines()
@@ -260,21 +259,22 @@ class TestDDGBlockDiagnostics:
 
 
 class TestDDGRequestIdentity:
-    async def test_requests_keep_the_browser_identitys_own_headers(self):
-        session = SimpleNamespace(
-            get=AsyncMock(return_value=answer(recorded("ddg_page1.html"))),
-            post=AsyncMock(return_value=answer(recorded("ddg_page2.html"))),
-        )
+    async def test_a_search_submits_the_sites_own_form_as_a_browser_does(self):
+        session = MagicMock()
+        session.post = AsyncMock(side_effect=[answer(recorded("ddg_page1.html")), answer(recorded("ddg_page2.html"))])
         results, error = await ddg_search(session, QUERY, 2)
         assert results and error is None
-        for call in (session.get.await_args, session.post.await_args):
-            assert "accept" not in {name.lower() for name in call.kwargs.get("headers") or {}}
+        first, second = session.post.await_args_list
+        assert first.kwargs["form"] == {"q": QUERY, "b": "", "kl": "", "df": "", "kp": "-2"}
+        for call in (first, second):
+            assert call.kwargs["headers"] == {"Referer": "https://html.duckduckgo.com/"}
+        session.get.assert_not_called()
 
 
 class TestDDGPaging:
     """DDG has no page parameter: page N is the previous page's "Next" form, POSTed.
 
-    The pages are one real walk of QUERY (2026-12-10): page 1 a GET, then each
+    The pages are one real walk of QUERY (2026-12-10): page 1, then each
     page's own Next form.
     """
 
@@ -290,10 +290,9 @@ class TestDDGPaging:
 
     @staticmethod
     def _session(*pages):
-        """GET answers the first captured page; each POST answers the next."""
+        """Each POST answers the next captured page."""
         session = MagicMock()
-        session.get = AsyncMock(return_value=answer(recorded(pages[0])))
-        session.post = AsyncMock(side_effect=[answer(recorded(page)) for page in pages[1:]])
+        session.post = AsyncMock(side_effect=[answer(recorded(page)) for page in pages])
         return session
 
     @staticmethod
@@ -305,7 +304,7 @@ class TestDDGPaging:
         results, error = await ddg_search(session, QUERY, 2)
         assert error is None
         assert results[0].url == "https://docs.python.org/3/library/asyncio-threading.html"
-        session.get.assert_awaited_once()
+        assert session.post.await_count == 2
         form = session.post.await_args.kwargs["form"]
         assert (form["q"], form["s"], form["dc"], form["vqd"], form["kp"]) == (QUERY, "10", "11", self.VQD, "-2")
 
@@ -324,15 +323,14 @@ class TestDDGPaging:
         results, error = await ddg_search(session, QUERY, 3)
         assert error is None
         assert [r.url for r in results] == self._urls("ddg_page3.html")
-        assert session.get.await_count == 1
-        assert session.post.await_count == 2
+        assert session.post.await_count == 3
 
     async def test_cold_page_three_walks_page_two(self):
         session = self._session("ddg_page1.html", "ddg_page2.html", "ddg_page3.html")
         results, error = await ddg_search(session, QUERY, 3)
         assert error is None
         assert [r.url for r in results] == self._urls("ddg_page3.html")
-        assert session.post.await_count == 2
+        assert session.post.await_count == 3
 
     async def test_previous_form_is_never_followed(self):
         """From page 2 DDG lists "Previous" (s=0) before "Next"; page 3 is Next's offset."""
@@ -340,7 +338,7 @@ class TestDDGPaging:
         results, error = await ddg_search(session, QUERY, 3)
         assert error is None
         assert [r.url for r in results] == self._urls("ddg_page3.html")
-        offsets = [call.kwargs["form"]["s"] for call in session.post.await_args_list]
+        offsets = [call.kwargs["form"]["s"] for call in session.post.await_args_list[1:]]
         assert offsets == ["10", "25"]
 
     async def test_every_request_in_a_walk_is_paced(self):
@@ -358,12 +356,12 @@ class TestDDGPaging:
         results, error = await ddg_search(session, QUERY, MAX_DDG_PAGE + 1)
         assert results == []
         assert error
-        session.get.assert_not_awaited()
+        session.post.assert_not_awaited()
 
     async def test_two_no_results_answers_are_a_failure_not_an_empty_result(self):
         # On 2026-11-05 DDG answered every query this way for minutes, GET and
         # its own form's POST alike; an empty result would have read as an answer.
-        session = self._session("ddg_no_results.html")
+        session = self._session("ddg_no_results.html", "ddg_no_results.html")
         calls = []
 
         async def pace():
@@ -372,14 +370,14 @@ class TestDDGPaging:
         results, error = await ddg_search(session, self.NOTHING, 1, pace=pace)
         assert results == []
         assert error == NO_RESULTS_TWICE
-        assert session.get.await_count == 2  # asked twice, never more
+        assert session.post.await_count == 2  # asked twice, never more
         assert len(calls) == 2  # the second ask is paced like the first
 
     async def test_a_walk_from_two_empty_first_pages_reports_the_failure(self):
-        session = self._session("ddg_no_results.html")
+        session = self._session("ddg_no_results.html", "ddg_no_results.html")
         results, error = await ddg_search(session, self.NOTHING, 2)
         assert (results, error) == ([], NO_RESULTS_TWICE)
-        session.post.assert_not_awaited()
+        assert session.post.await_count == 2
 
 
 class TestBrave:
@@ -1133,7 +1131,8 @@ async def test_paced_http_transport_does_not_retry_or_bunch_requests(provider, s
     arrivals = []
 
     class Handler(BaseHTTPRequestHandler):
-        def do_GET(self):
+        def _answer(self):
+            self.rfile.read(int(self.headers.get("Content-Length") or 0))
             arrivals.append(time.monotonic())  # virtual seconds
             body = b"" if len(arrivals) == 1 else page
             self.send_response(503 if len(arrivals) == 1 else 200)
@@ -1145,6 +1144,7 @@ async def test_paced_http_transport_does_not_retry_or_bunch_requests(provider, s
         def log_message(self, *_args):
             pass
 
+    setattr(Handler, "do_GET" if provider == "brave" else "do_POST", Handler._answer)
     server = ThreadingHTTPServer(("127.0.0.1", 0), Handler)
     thread = threading.Thread(target=server.serve_forever, daemon=True)
     thread.start()
@@ -1217,12 +1217,12 @@ async def test_block_response_stops_queued_queries_and_recovers(provider, status
     module = brave_mod if provider == "brave" else ddg_mod
     page = (FIXTURES / "brave_page1.html").read_text() if provider == "brave" else recorded("ddg_page1.html")
 
-    async def get(*_args, **_kwargs):
+    async def send(*_args, **_kwargs):
         calls.append(clock[0])
         await yield_once(0)
         return answer(status=status) if len(calls) == 1 else answer(page)
 
-    session = SimpleNamespace(get=get)
+    session = SimpleNamespace(**{"get" if provider == "brave" else "post": send})
     function = fetch_brave if provider == "brave" else ddg_search
     results = await asyncio.gather(function(session, "first query"), function(session, "second query"))
     assert len(calls) == 1
@@ -1237,11 +1237,12 @@ async def test_block_response_stops_queued_queries_and_recovers(provider, status
 async def test_provider_retry_after_extends_cooldown(provider, provider_clock):
     clock, _ = provider_clock
     function = fetch_brave if provider == "brave" else ddg_search
-    session = SimpleNamespace(get=AsyncMock(return_value=answer(status=429, headers={"retry-after": "600"})))
+    send = AsyncMock(return_value=answer(status=429, headers={"retry-after": "600"}))
+    session = SimpleNamespace(**{"get" if provider == "brave" else "post": send})
     assert "600s" in (await function(session, "query"))[1]
     clock[0] += 301
     assert "backoff" in (await function(session, "another query"))[1]
-    assert session.get.await_count == 1
+    assert send.await_count == 1
 
 
 def _link_response(status, location=None):
@@ -1551,11 +1552,11 @@ async def test_google_raised_rate_limit_sets_global_backoff(google_state):
 async def test_ddg_raised_rate_limit_sets_backoff_not_a_generic_error():
     import wafer
 
-    session = SimpleNamespace(get=AsyncMock(side_effect=wafer.RateLimited("https://html.duckduckgo.com/", retry_after=200.0)))
+    session = SimpleNamespace(post=AsyncMock(side_effect=wafer.RateLimited("https://html.duckduckgo.com/", retry_after=200.0)))
     results, error = await ddg_search(session, "query")
     assert results == [] and "HTTP 429" in error and "200s" in error
     assert ddg_mod._backoff_until > 0.0
-    assert session.get.await_count == 1
+    assert session.post.await_count == 1
 
 
 async def test_brave_raised_rate_limit_sets_backoff_not_a_generic_error():

@@ -35,6 +35,7 @@ _PAGE_STATE_TTL = 300.0
 _PAGE_STATE_MAX = 64
 _NEXT_FORM_FIELDS = {"q", "s", "dc", "vqd"}
 _ENDPOINT = "https://html.duckduckgo.com/html/"
+_REFERER = "https://html.duckduckgo.com/"
 _BLOCK_HEADERS = {"content-type", "content-length", "server", "cache-control", "location"}
 # DDG's bot check ("anomaly" page): see tests/fixtures/search/ddg_anomaly_202.html.
 _BLOCK_MARKERS = ("anomaly-modal", "challenge-form", "anomaly.js", "bots use duckduckgo too")
@@ -235,7 +236,11 @@ async def _fetch_page(
     form: dict[str, str] | None,
     pace: Pace | None,
 ) -> tuple[list[SearchResult], dict[str, str] | None, str | None]:
-    """Fetch one page: a GET for page 1, the previous page's "Next" form after that.
+    """Fetch one page: the site's search form for page 1, the previous page's "Next" form after that.
+
+    Page 1 is never a GET of the search URL: from GitHub's runners DDG answered
+    that with its bot check (cc=sre) and the submitted form with results, both
+    as Chrome (2026-12-24).
 
     Returns (results, next_form, error). ``error`` is set for a transport/HTTP
     failure or an unrecognized 200, never for a genuinely empty page.
@@ -251,10 +256,10 @@ async def _fetch_page(
             await pace()
         await ddg_search_limiter.wait()
         try:
-            if form is None:
-                response = await session.get(_ENDPOINT, params={"q": query, "kp": "-2"}, timeout=10)
-            else:
-                response = await session.post(_ENDPOINT, form={**form, "kp": "-2"}, timeout=10)
+            fields = {"q": query, "b": "", "kl": "", "df": ""} if form is None else form
+            response = await session.post(
+                _ENDPOINT, form={**fields, "kp": "-2"}, headers={"Referer": _REFERER}, timeout=10
+            )
         except wafer.RateLimited as e:
             duration = max(float(e.retry_after or 0.0), 60.0)
             _backoff_until = time.monotonic() + duration
@@ -374,7 +379,7 @@ async def search_ddg(
     """
     Search DuckDuckGo via the HTML endpoint, any page up to ``MAX_DDG_PAGE``.
 
-    Page 1 is a GET. Every later page is the previous page's "Next" form POSTed
+    Page 1 is the site's search form. Every later page is the previous page's "Next" form POSTed
     back, so a page whose predecessors are not remembered is reached by walking
     them (each request goes through ``pace``). DDG re-ranks between requests and
     a page repeats URLs from the ones before it; those are dropped here, so a

@@ -9,9 +9,10 @@
 - A HEAD request to `/mcp` advertises the SDK's latest protocol version, not
   2025-06-18.
 - A version tag now publishes its GitHub release from this file.
-- DuckDuckGo searches send Chrome's own `Accept` header. They sent a bare
-  `text/html`, which no Chrome page load does. A block's log line now names
-  DuckDuckGo's reason code.
+- DuckDuckGo searches submit the site's search form, as a browser does, instead
+  of opening the search URL, which DuckDuckGo had begun to answer with its bot
+  check on some networks. They also send Chrome's own `Accept` header. A block's
+  log line now names DuckDuckGo's reason code.
 
 ## 3.9.4 (2026-12-21)
 

@@ -55,6 +55,11 @@ jobs:
                                        capture_output=True, text=True, timeout=30).stdout
                   text, _, status = out.rpartition("\n")
                   return report(name, status, text)
+              if name.startswith("shipped"):
+                  from fetchaller.search import search
+                  r = await search(Q, 1, "ddg")
+                  text = str(r.get("content") or r.get("error") or r)
+                  return print(f"PROBE {name}: {text[:260]!r}")
               browser, method, region = name.split("-")
               options = {"max_retries": 0, "max_rotations": 0}
               if browser == "firefox":
