@@ -119,6 +119,7 @@ async def _run_started_process[T](
         )
         task_send_connection.close()
         while True:
+            exited = not process.is_alive()
             if receive_connection.poll():
                 try:
                     kind, payload = receive_connection.recv()
@@ -127,7 +128,7 @@ async def _run_started_process[T](
                 if kind == "result":
                     return payload
                 break
-            if not process.is_alive():
+            if exited:
                 break
             await asyncio.sleep(_PROCESS_POLL_INTERVAL)
     finally:

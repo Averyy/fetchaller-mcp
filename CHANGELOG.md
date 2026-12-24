@@ -13,6 +13,8 @@
   of opening the search URL, which DuckDuckGo had begun to answer with its bot
   check on some networks. They also send Chrome's own `Accept` header. A block's
   log line now names DuckDuckGo's reason code.
+- A page, PDF or search answer is no longer dropped when its parser process exits
+  right after sending it, which failed the read now and then on a busy machine.
 
 ## 3.9.4 (2026-12-21)
 

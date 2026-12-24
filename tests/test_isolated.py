@@ -191,6 +191,43 @@ async def test_a_cancelled_start_gives_its_slot_back_once_no_child_can_run(bound
         gate.set()
 
 
+def _exits_during_the_liveness_check(context):
+    """``context``, its processes finishing their work just as the parent asks whether they are alive."""
+
+    class _Context:
+        def __getattr__(self, name):
+            return getattr(context, name)
+
+        def Process(self, *args, **kwargs):  # noqa: N802 - multiprocessing's name
+            process = context.Process(*args, **kwargs)
+
+            def start() -> None:
+                del process.start  # the process object is pickled to the child
+                process.start()
+
+                def is_alive() -> bool:
+                    process.join(60)
+                    return type(process).is_alive(process)
+
+                process.is_alive = is_alive
+
+            process.start = start
+            return process
+
+    return _Context()
+
+
+@pytest.mark.parametrize("boundary", sorted(_BOUNDARIES))
+async def test_an_answer_sent_just_before_the_parser_exits_is_returned(boundary, monkeypatch) -> None:
+    """A parser that answered and exited between the parent's look at the pipe and its liveness check had
+    its answer dropped and was reported as having died (seen on a loaded Mac, 2026-12-24)."""
+    module, _, _, start_one, _ = _BOUNDARIES[boundary]
+    expected = await start_one()
+    racing = _exits_during_the_liveness_check(module._process_context())
+    monkeypatch.setattr(module, "_process_context", lambda: racing)
+    assert await start_one() == expected
+
+
 class TestSlotHandleOwnership:
     """A cancelled parser must keep its slot until the child is really gone.
 
