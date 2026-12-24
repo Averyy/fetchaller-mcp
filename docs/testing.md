@@ -2,7 +2,7 @@
 
 ## Home Depot gateway recovery
 
-Fetchaller 3.9.4 pins published wafer 0.8.3. Omit `--wafer-path` to test
+Fetchaller 3.9.5 pins published wafer 0.8.3. Omit `--wafer-path` to test
 the installed release; the override below is only for wafer development.
 
 ```bash
@@ -198,6 +198,12 @@ the corpus and lists every offline entry and reason separately.
   image the version number, so `3.9.4` and its commit's tag share one digest. It
   fails if main's build failed or never ran (`[skip ci]`): re-run main's build,
   then the release job.
+- Once the image has its version, `release.yml` publishes the version's
+  `CHANGELOG.md` section as the GitHub release (`scripts/release_notes.py`) and
+  lists `server.json` in the MCP registry, signed in as this repo's workflow.
+  Bump `server.json` with `pyproject.toml` (`tests/test_registry_listing.py`
+  checks): the registry never lets a published version change. Either job can be
+  re-run alone.
 - A live gate that fails is called once more after 65 s, which outlasts the 60 s
   hold a search provider gets after a 429 (a 403's or DDG's 300 s hold still
   fails the build). `fetch` caches pages, so its retry helps after an error, not
@@ -506,7 +512,7 @@ copied into the docs as a constant, only as a dated measurement.
 
 ## Brave search with local wafer
 
-Fetchaller 3.9.4 pins published wafer 0.8.3; its lockfile pins the PyPI
+Fetchaller 3.9.5 pins published wafer 0.8.3; its lockfile pins the PyPI
 artifact. Test the released package with normal environment synchronization:
 
 ```bash

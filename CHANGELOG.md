@@ -1,5 +1,15 @@
 # Changelog
 
+## 3.9.5 (2026-12-24)
+
+- Listed in the official MCP registry as `io.github.Averyy/fetchaller-mcp`,
+  which runs the Docker image over stdio.
+- Moves to MCP Python SDK 2.4.1, which rejects overly nested JSON on the
+  2026-07-28 protocol.
+- A HEAD request to `/mcp` advertises the SDK's latest protocol version, not
+  2025-06-18.
+- A version tag now publishes its GitHub release from this file.
+
 ## 3.9.4 (2026-12-21)
 
 - Moves to version 2 of the official MCP Python SDK (`mcp` 2.4.0). Clients on

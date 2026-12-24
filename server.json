@@ -1,0 +1,80 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.Averyy/fetchaller-mcp",
+  "title": "fetchaller",
+  "description": "Fetch any URL as clean markdown, plus web search, Reddit, shopping and job search. No API keys.",
+  "version": "3.9.5",
+  "websiteUrl": "https://www.fetchaller.com/",
+  "repository": {
+    "url": "https://github.com/Averyy/fetchaller-mcp",
+    "source": "github"
+  },
+  "icons": [
+    {
+      "src": "https://www.fetchaller.com/web-app-manifest-512x512.png",
+      "mimeType": "image/png",
+      "sizes": ["512x512"]
+    }
+  ],
+  "packages": [
+    {
+      "registryType": "oci",
+      "identifier": "ghcr.io/averyy/fetchaller-mcp:3.9.5",
+      "transport": {
+        "type": "stdio"
+      },
+      "runtimeHint": "docker",
+      "runtimeArguments": [
+        {
+          "type": "named",
+          "name": "--platform",
+          "value": "linux/amd64",
+          "description": "The image is published for linux/amd64 only"
+        },
+        {
+          "type": "named",
+          "name": "-v",
+          "value": "fetchaller-data:/app/data",
+          "description": "Keeps site cookies between runs"
+        }
+      ],
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "python"
+        },
+        {
+          "type": "named",
+          "name": "-m",
+          "value": "fetchaller.main"
+        }
+      ],
+      "environmentVariables": [
+        {
+          "name": "SHOPPING_COUNTRY",
+          "description": "Ship-to country for international shops (ISO 3166-1 alpha-2). Set with SHOPPING_CURRENCY.",
+          "placeholder": "US"
+        },
+        {
+          "name": "SHOPPING_CURRENCY",
+          "description": "Currency for international shops (ISO 4217). Set with SHOPPING_COUNTRY.",
+          "placeholder": "USD"
+        },
+        {
+          "name": "MOUSER_API_KEY",
+          "description": "Mouser Search API key, for Mouser part pages",
+          "isSecret": true
+        },
+        {
+          "name": "DIGIKEY_CLIENT_ID",
+          "description": "DigiKey API client ID, for DigiKey part pages"
+        },
+        {
+          "name": "DIGIKEY_CLIENT_SECRET",
+          "description": "DigiKey API client secret",
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}

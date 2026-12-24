@@ -12,6 +12,7 @@ from urllib.parse import parse_qsl, urlencode, urlparse, urlunparse
 
 from fastapi import APIRouter, Query, Request, Response
 from fastapi.responses import HTMLResponse, JSONResponse
+from mcp.types import LATEST_PROTOCOL_VERSION
 
 from ..config import Config, _canonical_server_origin
 from ..security.crypto import hash_api_key, timing_safe_compare
@@ -1417,7 +1418,7 @@ def create_router(
         return Response(
             status_code=200,
             headers={
-                "MCP-Protocol-Version": "2025-06-18",
+                "MCP-Protocol-Version": LATEST_PROTOCOL_VERSION,
                 "Allow": "POST, HEAD",
             },
         )

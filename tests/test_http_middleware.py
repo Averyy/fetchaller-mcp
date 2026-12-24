@@ -4,6 +4,7 @@ from unittest.mock import MagicMock
 
 import pytest
 from fastapi.testclient import TestClient
+from mcp.types import LATEST_PROTOCOL_VERSION
 from starlette.requests import Request
 
 from fetchaller.config import Config
@@ -149,6 +150,18 @@ def test_mcp_transport_accepts_clients_that_omit_explicit_default_port(
 
     assert config.effective_server_url == client_url
     assert response.status_code == 200
+
+
+def test_mcp_head_advertises_the_sdks_latest_protocol():
+    app = create_app(
+        Config(api_key=None, data_dir=None, browser_preflight=False),
+        mcp_server=MagicMock(),
+    )
+
+    response = TestClient(app).head("/mcp")
+
+    assert response.status_code == 200
+    assert response.headers["mcp-protocol-version"] == LATEST_PROTOCOL_VERSION
 
 
 @pytest.mark.asyncio

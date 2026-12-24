@@ -127,6 +127,8 @@ ENV DATA_DIR=/app/data
 ENV WAFER_CACHE_DIR=/app/data/wafer
 ENV HF_HUB_OFFLINE=1
 
+LABEL io.modelcontextprotocol.server.name="io.github.Averyy/fetchaller-mcp"
+
 # Default port; override with HTTP_PORT env var
 EXPOSE 6000
 

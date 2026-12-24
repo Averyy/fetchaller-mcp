@@ -86,6 +86,18 @@ Add permissions to `~/.claude/settings.json`:
 
 Restart Claude Code.
 
+### Docker (stdio mode)
+
+The same image runs locally over stdio. It is listed in the
+[MCP registry](https://registry.modelcontextprotocol.io) as
+`io.github.Averyy/fetchaller-mcp`.
+
+```bash
+claude mcp add fetchaller -- docker run --rm -i --platform linux/amd64 \
+  -v fetchaller-data:/app/data ghcr.io/averyy/fetchaller-mcp:latest \
+  python -m fetchaller.main
+```
+
 ## Recommended CLAUDE.md Addition
 
 Add this to your project's `CLAUDE.md` (or global `~/.claude/CLAUDE.md`) to instruct Claude to prefer fetchaller:

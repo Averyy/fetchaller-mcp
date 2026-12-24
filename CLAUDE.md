@@ -45,7 +45,7 @@ Brave receives the
 server's existing guarded, audited BrowserSolver (default solve budget 120s);
 its wafer request is bounded to 150s including solving, with a 180s provider
 budget for queueing, pacing and parsing. Google and DDG remain browser-free.
-Only wafer handles Brave PoW/blind tokens. Fetchaller 3.9.4 pins published
+Only wafer handles Brave PoW/blind tokens. Fetchaller 3.9.5 pins published
 wafer 0.8.3 (presents Chrome 159, which the image's Chrome-for-Testing pin
 must match: 3.9.2 moved it from 158; 0.8.3 sends the primed page as Referer to its host; 0.8.2 answers eBay's splash puzzle without
 a browser, rotates an identity Akamai refuses to Safari, and brings a
