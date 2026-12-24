@@ -1,5 +1,10 @@
 # Changelog
 
+## 3.9.6 (2026-12-24)
+
+- Brave searches, opened Brave links and Reddit wiki pages send Chrome's own
+  `Accept` header. They sent a shortened one, which no Chrome page load does.
+
 ## 3.9.5 (2026-12-24)
 
 - Listed in the official MCP registry as `io.github.Averyy/fetchaller-mcp`,

@@ -1485,8 +1485,12 @@ async def _fetch_reddit_html(
     deadline: float,
     *,
     auth_required_on_403: bool = False,
+    accept: str | None = None,
 ) -> dict:
-    """Fetch one fixed-origin New Reddit HTML document under the shared budget."""
+    """Fetch one fixed-origin New Reddit HTML document under the shared budget.
+
+    A page keeps the browser identity's own Accept; ``accept`` is for a partial.
+    """
 
     if not _is_fixed_new_reddit_html_url(url):
         return {"error": "Invalid New Reddit HTML URL."}
@@ -1497,10 +1501,7 @@ async def _fetch_reddit_html(
             raise wafer.WaferTimeout(url, 0)
         return await session.get(
             url,
-            headers={
-                "Accept": "text/html, application/xhtml+xml",
-                "Referer": "https://www.reddit.com/",
-            },
+            headers={"Referer": "https://www.reddit.com/", **({"Accept": accept} if accept else {})},
             timeout=remaining,
         )
 
@@ -3088,6 +3089,7 @@ async def fetch_mapped_reddit(
                 session,
                 queue,
                 deadline,
+                accept="text/html, application/xhtml+xml",
             )
             if "error" in partial:
                 payloads.append({"_fetch_error": partial["error"]})

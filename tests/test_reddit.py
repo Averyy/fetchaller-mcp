@@ -2154,7 +2154,7 @@ class TestRedditTransportAndTools:
         # anonymous HTML read.
         page_method, _page_url, page_kwargs = session.request_details[0]
         assert page_method == "GET"
-        assert page_kwargs["headers"]["Accept"].startswith("text/html")
+        assert page_kwargs["headers"] == {"Referer": "https://www.reddit.com/"}
         assert "Authorization" not in page_kwargs["headers"]
         assert "Cookie" not in page_kwargs["headers"]
 

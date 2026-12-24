@@ -512,6 +512,26 @@ class TestBrave:
         assert results == [] and "RuntimeError" in error and "dns failure" in error
 
 
+class TestBraveRequestIdentity:
+    async def test_requests_keep_the_browsers_own_accept_header(self, search_state):
+        captured = json.loads(recorded("brave_link_302.json"))
+        session = SimpleNamespace(
+            get=AsyncMock(
+                side_effect=[
+                    answer(recorded("brave_cloaked_page1.html")),
+                    answer(captured["body"], captured["status"], captured["headers"]),
+                ]
+            )
+        )
+        with patch.object(brave_mod.brave_search_limiter, "wait", AsyncMock()):
+            rows, error = await fetch_brave(session, QUERY, 1)
+            assert rows and error is None
+            token = brave_mod.result_link_token(rows[0].url)
+            assert (await brave_mod.resolve_result_link(session, token))[1] is None
+        for call in session.get.await_args_list:
+            assert "accept" not in {name.lower() for name in call.kwargs.get("headers") or {}}
+
+
 class TestDedupKey:
     """Test URL dedup key generation."""
 

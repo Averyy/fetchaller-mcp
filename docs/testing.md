@@ -2,7 +2,7 @@
 
 ## Home Depot gateway recovery
 
-Fetchaller 3.9.5 pins published wafer 0.8.3. Omit `--wafer-path` to test
+Fetchaller 3.9.6 pins published wafer 0.8.3. Omit `--wafer-path` to test
 the installed release; the override below is only for wafer development.
 
 ```bash
@@ -512,7 +512,7 @@ copied into the docs as a constant, only as a dated measurement.
 
 ## Brave search with local wafer
 
-Fetchaller 3.9.5 pins published wafer 0.8.3; its lockfile pins the PyPI
+Fetchaller 3.9.6 pins published wafer 0.8.3; its lockfile pins the PyPI
 artifact. Test the released package with normal environment synchronization:
 
 ```bash

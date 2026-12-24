@@ -202,7 +202,6 @@ async def fetch_brave(
                 session.get(
                     _ENDPOINT,
                     params=params,
-                    headers={"Accept": "text/html"},
                     timeout=REQUEST_TIMEOUT,
                     max_response_size=_MAX_SEARCH_HTML_CHARS,
                 ),
@@ -319,7 +318,6 @@ async def resolve_result_link(session, token: str) -> tuple[str | None, str | No
             request = asyncio.create_task(
                 session.get(
                     f"{LINK_PREFIX}{token}?r=1",
-                    headers={"Accept": "text/html"},
                     timeout=_LINK_TIMEOUT,
                     max_response_size=_MAX_LINK_RESPONSE_BYTES,
                 ),
