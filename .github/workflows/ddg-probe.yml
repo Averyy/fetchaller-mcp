@@ -1,0 +1,77 @@
+name: Temporary DuckDuckGo probe
+
+on:
+  workflow_dispatch:
+    inputs:
+      variants:
+        description: JSON list of request variants, one per runner
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      matrix:
+        variant: ${{ fromJSON(inputs.variants) }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@c771a70e6277c0a99b617c7a806ffedaca235ff9 # v9.0.0
+      - run: uv sync --frozen
+      - name: Probe
+        env:
+          VARIANT: ${{ matrix.variant }}
+        run: |
+          cat > "$RUNNER_TEMP/probe.py" <<'PROBE'
+          import asyncio
+          import re
+          import subprocess
+          import sys
+
+          import wafer
+          from wreq import Emulation
+
+          Q = "Python asyncio documentation"
+          BASE = sys.argv[2] if len(sys.argv) > 2 else "https://html.duckduckgo.com"
+          URL = f"{BASE}/html/"
+
+
+          def report(name, status, text):
+              reason = re.search(r"anomaly\.js\?[^\"'\s]*?[&;](cc=[a-z]+)", text)
+              print(f"PROBE {name}: status={status} results={text.count('result__a')} "
+                    f"reason={reason.group(1) if reason else '-'} chars={len(text)}")
+
+
+          async def main(name):
+              if name == "curl":
+                  out = subprocess.run(["curl", "-s", "-G", "-w", "\n%{http_code}", "--data-urlencode", f"q={Q}", URL],
+                                       capture_output=True, text=True, timeout=30).stdout
+                  text, _, status = out.rpartition("\n")
+                  return report(name, status, text)
+              browser, method, region = name.split("-")
+              options = {"max_retries": 0, "max_rotations": 0}
+              if browser == "firefox":
+                  options["emulation"] = Emulation.Firefox152
+              async with wafer.AsyncSession(**options) as s:
+                  extra = {"kl": "us-en"} if region == "us" else {}
+                  if method == "get":
+                      r = await s.get(URL, params={"q": Q, "kp": "-2", **extra}, timeout=15)
+                  else:
+                      if region == "us":
+                          s.add_cookie("kl=us-en; Path=/", URL)
+                      r = await s.post(URL, form={"q": Q, "b": "", **extra},
+                                       headers={"Referer": f"{BASE}/"}, timeout=15)
+                  report(name, r.status_code, r.text)
+
+
+          if __name__ == "__main__":
+              asyncio.run(main(sys.argv[1]))
+          PROBE
+          uv run --no-sync python "$RUNNER_TEMP/probe.py" "$VARIANT"
