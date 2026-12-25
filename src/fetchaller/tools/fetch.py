@@ -1,6 +1,7 @@
 """Fetch tool - main URL fetching functionality."""
 
 import asyncio
+import itertools
 import json
 import os
 import re
@@ -10,13 +11,14 @@ import time
 from contextlib import suppress
 from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
-from functools import cached_property
+from functools import cached_property, partial
 from typing import NamedTuple
 from urllib.parse import urljoin, urlparse
 
 import wafer
 
 from ..aartech.api import is_aartech_catalogue_url as _is_aartech_catalogue
+from ..cache.part_store import PartStore, document_check
 from ..cache.response_cache import ResponseCache
 from ..config import Config, get_wafer_cache_dir
 from ..content import js_render
@@ -484,7 +486,10 @@ def default_timeout(url: str, configured: int) -> int:
         host = (urlparse(url).hostname or "").lower()
     except ValueError:
         return configured
-    solve = is_ebay(url) or host in _HOMEDEPOT_COM_HOSTS or host in ("www.costco.com", "costco.com")
+    solve = (
+        is_ebay(url) or _is_digikey(url) or _is_mouser(url)
+        or host in _HOMEDEPOT_COM_HOSTS or host in ("www.costco.com", "costco.com")
+    )
     if not solve:
         try:
             from ..food.page import needs_cold_solve
@@ -618,6 +623,19 @@ def _reject_nonstandard_json_constant(_value: str) -> object:
     raise ValueError("non-standard JSON constant")
 
 
+class _JsonNumber(str):
+    """A number's own text, kept where Python would write it differently (``1.10``, ``1E5``, ``1e400``)."""
+
+
+def _parse_json_float(text: str) -> float | _JsonNumber:
+    value = float(text)
+    return value if repr(value) == text else _JsonNumber(text)
+
+
+def _json_scalar(value: object) -> str:
+    return str(value) if isinstance(value, _JsonNumber) else _compact_json(value)
+
+
 _JSON_TRUNCATION_KEY = "_fetchaller_truncated"
 _JSON_BUDGET_ERROR = "JSON exceeds maxTokens; increase maxTokens to return a useful whole-value prefix."
 
@@ -631,49 +649,30 @@ _JSON_BUDGET_ERROR = "JSON exceeds maxTokens; increase maxTokens to return a use
 _MAX_TRUNCATION_PATH_CHARS = 120
 
 # Re-encode attempts allowed while the reserve converges on the real marker
-# width. Two suffice for every shape tested; the extras are slack, and running
+# width. Each pass reserves more than the last, so it settles; running
 # out means falling back to the budget error rather than overrunning max_chars.
-_MAX_TRUNCATION_MARKER_PASSES = 4
+_MAX_TRUNCATION_MARKER_PASSES = 32
 
 
-class _TruncationPoint(NamedTuple):
-    """Where a structural prefix stopped, and how much of that container it kept.
+class _Cut(NamedTuple):
+    """One container the prefix had to cut.
 
-    ``path`` is addressed from the document root outward; ``included``/``total``
-    count the immediate children of the container that was cut, not leaves.
+    ``segment`` and ``index`` name its first child that was not delivered whole,
+    ``partial`` says that child was delivered in part, and ``included`` and
+    ``skipped`` count the immediate children in this part and before it.
     """
 
-    path: tuple[str | int, ...]
+    segment: str | int
+    index: int
+    partial: bool
+    skipped: int
     included: int
     total: int
 
     @property
     def dropped(self) -> int:
         """Immediate children the prefix could not reach."""
-        return self.total - self.included
-
-    def under(self, segment: str | int) -> "_TruncationPoint":
-        """Re-root this point one level up, beneath ``segment``."""
-        return self._replace(path=(segment, *self.path))
-
-
-def _worst_truncation(
-    own: _TruncationPoint,
-    child: _TruncationPoint | None,
-) -> _TruncationPoint:
-    """Pick the container whose loss a caller most needs to hear about.
-
-    Neither the innermost nor the outermost container is the right answer.
-    Cutting a 734-job board mid-record leaves three candidates: the root dict
-    (kept its 1 key of 1), the ``jobs`` array (112 of 734), and the half-written
-    record at ``jobs[111]`` (1 field of 4). Only the middle one answers the
-    question the caller is actually asking, and it is distinguished by having
-    dropped the most children — so that, not depth, is the ranking. Ties go to
-    the outer container, whose path is the more general description of the loss.
-    """
-    if child is None or child.dropped <= own.dropped:
-        return own
-    return child
+        return self.total - self.skipped - self.included
 
 
 # A key safe to render bare after a dot. Anything else gets bracket-quoted, so
@@ -710,100 +709,175 @@ class _JsonProcessingError(ValueError):
     pass
 
 
+class _JsonOffsetError(ValueError):
+    """An offset that cannot be served, or one value too large for the budget."""
+
+
+def _json_pointer(path: list[str | int] | tuple[str | int, ...]) -> str:
+    return "".join("/" + str(segment).replace("~", "~0").replace("/", "~1") for segment in path)
+
+
+MAX_OFFSET_CHARS = 8192
+_OFFSET_CHECK_RE = re.compile(r"#([0-9A-Fa-f]{8})\Z")
+_DOCUMENT_CHANGED_NOTE = " The document has changed since that next_offset was issued."
+
+
+def _issued_offset(path: list[str | int], check: str) -> str | None:
+    """The ``next_offset`` for ``path``, None when a key in it is too long to be passed back."""
+    offset = f"{_json_pointer(path)}#{check}"
+    return offset if len(offset) <= MAX_OFFSET_CHARS else None
+
+
+def _short(text: str) -> str:
+    return text if len(text) <= _MAX_TRUNCATION_PATH_CHARS else text[: _MAX_TRUNCATION_PATH_CHARS - 3] + "..."
+
+
+def _trim_position(position: list[int]) -> tuple[int, ...]:
+    """Child indexes without trailing zeros: a first child starts where its container does."""
+    end = len(position)
+    while end and not position[end - 1]:
+        end -= 1
+    return tuple(position[:end])
+
+
+def _resolve_json_offset(value: object, offset: str) -> tuple[tuple[int, ...], tuple[str | int, ...]]:
+    """The child index and key at each level of an RFC 6901 pointer into ``value``."""
+    if not offset.startswith("/"):
+        raise _JsonOffsetError("offset must be a JSON Pointer starting with /.")
+    indexes: list[int] = []
+    path: list[str | int] = []
+    for token in offset[1:].split("/"):
+        key = token.replace("~1", "/").replace("~0", "~")
+        where = _short(_json_pointer(path)) or "the document root"
+        segment: str | int
+        if isinstance(value, dict):
+            if key not in value:
+                raise _JsonOffsetError(
+                    f"offset {_short(offset)} no longer exists: {where} has {len(value)} children now, "
+                    f"none named {_short(key)!r}."
+                )
+            segment = key
+            indexes.append(list(value).index(key))
+        elif isinstance(value, list):
+            if not re.fullmatch(r"0|[1-9][0-9]{0,11}", key) or int(key) >= len(value):
+                raise _JsonOffsetError(
+                    f"offset {_short(offset)} no longer exists: {where} has {len(value)} children now."
+                )
+            segment = int(key)
+            indexes.append(segment)
+        else:
+            raise _JsonOffsetError(f"offset {_short(offset)} no longer exists: {where} has no children now.")
+        path.append(segment)
+        value = value[segment]
+    start = _trim_position(indexes)
+    return start, tuple(path[: len(start)])
+
+
+def _oversized_value_message(value: object, start: tuple[int, ...], check: str) -> tuple[str, int]:
+    """Name the first value at ``start``, its size, and where to carry on without it."""
+    path: list[str | int] = []
+    following: list[str | int] | None = None
+    depth = 0
+    while isinstance(value, (dict, list)) and value:
+        index = start[depth] if depth < len(start) else 0
+        segments = list(value) if isinstance(value, dict) else range(len(value))
+        if index + 1 < len(value):
+            following = [*path, segments[index + 1]]
+        path.append(segments[index])
+        value = value[segments[index]]
+        depth += 1
+    size = len(_json_scalar(value))
+    if following is None:
+        advice = "Raise maxTokens; nothing follows it."
+    elif offset := _issued_offset(following, check):
+        advice = f"Raise maxTokens, or pass offset={offset} to skip it."
+    else:
+        advice = "Raise maxTokens; the key of what follows is too long for an offset."
+    return (
+        f"The value at {_short(_json_pointer(path))} is {size:,} characters of JSON and does not fit in maxTokens. "
+        f"{advice}",
+        size,
+    )
+
+
 def _encode_json_prefix(
     value: object,
     max_chars: int,
-) -> tuple[str, bool, bool, _TruncationPoint | None]:
-    """Encode one structural prefix in one pass.
+    start: tuple[int, ...] = (),
+) -> tuple[str, bool, bool, tuple[_Cut, ...]]:
+    """Encode one structural prefix in one pass, beginning at ``start``.
 
-    Returns ``(encoded, complete, contains_source_value, truncation_point)``.
-    Each scalar/key is serialized once; unlike the old candidate-dump loop, a
-    flat array is linear rather than quadratic.
+    Returns ``(encoded, complete, contains_source_value, cuts)``. Each
+    scalar/key is serialized once; unlike the old candidate-dump loop, a flat
+    array is linear rather than quadratic.
 
-    ``truncation_point`` is None when ``complete``. Otherwise it names the
-    innermost container the encoder had to cut, which for the listing APIs this
-    mostly meets is the array a caller is actually counting. An ancestor that
-    stopped only because its child did defers to that child's point rather than
-    reporting itself, so the path leads to the array rather than to the wrapper.
+    ``start`` is a child index per level: the children before it are left out
+    and the enclosing containers are kept. ``cuts`` is empty when ``complete``,
+    otherwise the containers the encoder had to cut, outermost first.
     """
 
-    if isinstance(value, dict):
-        if max_chars < 2:
-            return "", False, False, None
-        pieces = ["{"]
-        length = 1
-        included = 0
-        complete = True
-        point: _TruncationPoint | None = None
-        for key, child in value.items():
-            key_text = _compact_json(key)
-            separator = "" if length == 1 else ","
-            fixed_cost = len(separator) + len(key_text) + 1
-            child_budget = max_chars - length - fixed_cost - 1
-            if child_budget < 0:
-                complete = False
-                break
-            child_text, child_complete, child_included, child_point = _encode_json_prefix(
-                child,
-                child_budget,
-            )
-            if not child_text or (not child_complete and not child_included):
-                complete = False
-                break
-            pieces.extend((separator, key_text, ":", child_text))
-            length += fixed_cost + len(child_text)
-            included += 1
-            if not child_complete:
-                complete = False
-                point = child_point.under(key) if child_point is not None else None
-                break
-        pieces.append("}")
-        if not complete:
-            point = _worst_truncation(_TruncationPoint((), included, len(value)), point)
-        return "".join(pieces), complete, bool(included) or not value, point
+    if not isinstance(value, (dict, list)):
+        encoded = _json_scalar(value)
+        if len(encoded) > max_chars:
+            return "", False, False, ()
+        return encoded, True, True, ()
 
-    if isinstance(value, list):
-        if max_chars < 2:
-            return "", False, False, None
-        pieces = ["["]
-        length = 1
-        included = 0
-        complete = True
-        point = None
-        for index, child in enumerate(value):
-            separator = "" if length == 1 else ","
-            child_budget = max_chars - length - len(separator) - 1
-            if child_budget < 0:
-                complete = False
-                break
-            child_text, child_complete, child_included, child_point = _encode_json_prefix(
-                child,
-                child_budget,
-            )
-            if not child_text or (not child_complete and not child_included):
-                complete = False
-                break
-            pieces.extend((separator, child_text))
-            length += len(separator) + len(child_text)
-            included += 1
-            if not child_complete:
-                complete = False
-                point = child_point.under(index) if child_point is not None else None
-                break
-        pieces.append("]")
-        if not complete:
-            point = _worst_truncation(_TruncationPoint((), included, len(value)), point)
-        return "".join(pieces), complete, bool(included) or not value, point
-
-    encoded = _compact_json(value)
-    if len(encoded) > max_chars:
-        return "", False, False, None
-    return encoded, True, True, None
+    if max_chars < 2:
+        return "", False, False, ()
+    is_dict = isinstance(value, dict)
+    children = value.items() if is_dict else enumerate(value)
+    skipped = start[0] if start else 0
+    if start:
+        children = itertools.islice(children, skipped, None)
+    pieces: list[str] = []
+    length = 1
+    included = 0
+    complete = True
+    partial = False
+    deeper: tuple[_Cut, ...] = ()
+    cut_segment: str | int = 0
+    for key, child in children:
+        prefix = _compact_json(key) + ":" if is_dict else ""
+        separator = "," if included else ""
+        fixed_cost = len(separator) + len(prefix)
+        child_budget = max_chars - length - fixed_cost - 1
+        cut_segment = key
+        if child_budget < 0:
+            complete = False
+            break
+        child_text, child_complete, child_included, child_cuts = _encode_json_prefix(
+            child,
+            child_budget,
+            start[1:] if start and not included else (),
+        )
+        if not child_text or (not child_complete and not child_included):
+            complete = False
+            break
+        pieces.extend((separator, prefix, child_text))
+        length += fixed_cost + len(child_text)
+        included += 1
+        if not child_complete:
+            complete = False
+            partial = True
+            deeper = child_cuts
+            break
+    opening, closing = ("{", "}") if is_dict else ("[", "]")
+    encoded = opening + "".join(pieces) + closing
+    cuts: tuple[_Cut, ...] = ()
+    if not complete:
+        index = skipped + included - (1 if partial else 0)
+        cuts = (_Cut(cut_segment, index, partial, skipped, included, len(value)), *deeper)
+    return encoded, complete, bool(included) or not value, cuts
 
 
 def _truncation_marker_value(
-    point: _TruncationPoint | None,
+    value: object,
+    cuts: tuple[_Cut, ...],
+    start: tuple[int, ...],
+    start_path: tuple[str | int, ...],
     source_bytes: int,
+    check: str,
+    changed: bool,
 ) -> object:
     """The value stored under ``_JSON_TRUNCATION_KEY``.
 
@@ -812,21 +886,62 @@ def _truncation_marker_value(
     ``if data.get(_fetchaller_truncated)`` checks keep working unchanged.
 
     ``path`` is the cut container, empty for the document root. ``included`` and
-    ``total`` count that container's immediate children. ``bytes_total`` is the
-    UTF-8 size of the whole source document — a size indication, deliberately
-    NOT a budget calculation: ``maxTokens`` is spent in characters, and for
-    non-Latin or emoji-heavy bodies (much of Reddit) the byte count runs ahead
-    of the character count by up to 4x. Compare it against ``included``/``total``
-    for scale, not against ``maxTokens`` for arithmetic.
+    ``total`` count that container's immediate children. ``offset`` counts the
+    ones before this part and ``next_offset`` is the JSON Pointer a caller
+    passes back for the rest. ``bytes_total`` is the UTF-8 size of the whole
+    source document — a size indication, deliberately NOT a budget calculation:
+    ``maxTokens`` is spent in characters, and for non-Latin or emoji-heavy
+    bodies (much of Reddit) the byte count runs ahead of the character count by
+    up to 4x. Compare it against ``included``/``total`` for scale, not against
+    ``maxTokens`` for arithmetic.
+
+    ``next_offset`` ends in ``#`` and the CRC-32 of the source document, so a
+    later read can tell that it is looking at another one and say
+    ``document_changed``. ``last_partial`` says that the value it points at is
+    already here in part. It is left out when a key on its path is too long to
+    be passed back.
+
+    Neither the innermost nor the outermost cut container is the right one to
+    report: cutting a 734-job board mid-record leaves the root (kept 1 key of
+    1), ``jobs`` (112 of 734) and the half-written ``jobs[111]``. The one that
+    dropped the most children answers the caller's question; ties go to the
+    outer one.
     """
-    if point is None:
+    next_offset = None
+    partial = False
+    if cuts:
+        depth = max(range(len(cuts)), key=lambda at: cuts[at].dropped)
+        path = [cut.segment for cut in cuts[:depth]]
+        skipped, included, total = cuts[depth].skipped, cuts[depth].included, cuts[depth].total
+        for at in range(depth, len(cuts)):
+            if _trim_position([cut.index for cut in cuts[: at + 1]]) > start:
+                next_offset = _issued_offset([cut.segment for cut in cuts[: at + 1]], check)
+                partial = cuts[at].partial
+                break
+    elif start or changed:
+        depth = max(range(len(start)), key=start.__getitem__, default=0)
+        path = list(start_path[:depth])
+        for segment in path:
+            value = value[segment]
+        skipped, total = start[depth] if start else 0, len(value)
+        included = total - skipped
+    else:
         return True
-    return {
-        "path": _render_truncation_path(point.path),
-        "included": point.included,
-        "total": point.total,
-        "bytes_total": source_bytes,
+    marker: dict[str, object] = {
+        "path": _render_truncation_path(tuple(path)),
+        "included": included,
+        "total": total,
     }
+    if skipped:
+        marker["offset"] = skipped
+    marker["bytes_total"] = source_bytes
+    if next_offset is not None:
+        marker["next_offset"] = next_offset
+        if partial:
+            marker["last_partial"] = True
+    if changed:
+        marker["document_changed"] = True
+    return marker
 
 
 def _truncation_marker_cost(marker_value: object, container_is_dict: bool) -> int:
@@ -1025,25 +1140,55 @@ async def _dispatch_job_board(
     return {"error": f"No client for job board kind '{kind}'."}
 
 
-def truncate_json(text: str, max_tokens: int, chars_per_token: int = 4) -> str | None:
+def truncate_json(
+    text: str | bytes,
+    max_tokens: int,
+    chars_per_token: int = 4,
+    offset: str | None = None,
+) -> str | None:
     """Fit JSON to a budget without ever returning syntactically broken JSON.
 
     Explicit Reddit ``.json`` is a representation contract, not Markdown. A
     byte/character slice therefore turns an otherwise successful response into
     an unusable document. Parse before returning it, compact where possible,
     then retain only a valid structural prefix if it still exceeds the budget.
+
+    ``offset`` is the ``next_offset`` of an earlier answer: the result begins
+    there, and is marked as a part even when it reaches the end. Its trailing
+    check value, when present, is compared with this document's.
     """
 
+    document = text if isinstance(text, bytes) else None
+    if document is not None:
+        text = document.decode("utf-8", "surrogatepass")
     try:
-        value = json.loads(text, parse_constant=_reject_nonstandard_json_constant)
+        value = json.loads(
+            text,
+            parse_float=_parse_json_float,
+            parse_constant=_reject_nonstandard_json_constant,
+        )
     except (TypeError, ValueError, json.JSONDecodeError):
         return None
     max_chars = max(0, max_tokens * chars_per_token)
-    if len(text) <= max_chars:
-        return text
-    compact, complete, _, _ = _encode_json_prefix(value, max_chars)
-    if complete:
-        return compact
+    start: tuple[int, ...] = ()
+    start_path: tuple[str | int, ...] = ()
+    changed = False
+    if offset is not None:
+        issued = _OFFSET_CHECK_RE.search(offset)
+        if issued:
+            offset = offset[: issued.start()]
+            document = document or text.encode("utf-8", "surrogatepass")
+            changed = issued.group(1).lower() != document_check(document)
+        try:
+            start, start_path = _resolve_json_offset(value, offset)
+        except _JsonOffsetError as exc:
+            raise _JsonOffsetError(f"{exc}{_DOCUMENT_CHANGED_NOTE if changed else ''}") from None
+    if not start and not changed:
+        if len(text) <= max_chars:
+            return text
+        compact, complete, _, _ = _encode_json_prefix(value, max_chars)
+        if complete:
+            return compact
     is_dict = isinstance(value, dict)
     if is_dict:
         if _JSON_TRUNCATION_KEY in value:
@@ -1055,7 +1200,14 @@ def truncate_json(text: str, max_tokens: int, chars_per_token: int = 4) -> str |
         # A top-level scalar cannot be shortened without changing its value.
         raise _JsonBudgetExceededError
 
-    source_bytes = len(text.encode("utf-8", "surrogatepass"))
+    document = document or text.encode("utf-8", "surrogatepass")
+    source_bytes, check = len(document), document_check(document)
+
+    def over_budget() -> ValueError:
+        message, size = _oversized_value_message(value, start, check)
+        if start or changed or size > max_chars:
+            return _JsonOffsetError(f"{message}{_DOCUMENT_CHANGED_NOTE if changed else ''}")
+        return _JsonBudgetExceededError()
 
     # The marker names the container it cut, so its own width is not known until
     # the encode has run — but the encode needs the width reserved up front.
@@ -1068,20 +1220,21 @@ def truncate_json(text: str, max_tokens: int, chars_per_token: int = 4) -> str |
     reserve_cost = _truncation_marker_cost(True, is_dict)
     for _ in range(_MAX_TRUNCATION_MARKER_PASSES):
         if max_chars < reserve_cost + 2:
-            raise _JsonBudgetExceededError
-        bounded, _, included, point = _encode_json_prefix(
+            raise over_budget()
+        bounded, _, included, cuts = _encode_json_prefix(
             value,
             max_chars - reserve_cost,
+            start,
         )
         if not bounded or not included:
-            raise _JsonBudgetExceededError
-        marker_value = _truncation_marker_value(point, source_bytes)
+            raise over_budget()
+        marker_value = _truncation_marker_value(value, cuts, start, start_path, source_bytes, check, changed)
         marker_cost = _truncation_marker_cost(marker_value, is_dict)
         if marker_cost <= reserve_cost:
             break
         reserve_cost = marker_cost
     else:
-        raise _JsonBudgetExceededError
+        raise over_budget()
 
     marker = _compact_json({_JSON_TRUNCATION_KEY: marker_value})[1:-1]
     inner = bounded[1:-1]
@@ -1090,29 +1243,33 @@ def truncate_json(text: str, max_tokens: int, chars_per_token: int = 4) -> str |
     else:
         bounded = "[" + inner + ("," if inner else "") + "{" + marker + "}" + "]"
     if len(bounded) > max_chars:
-        raise _JsonBudgetExceededError
+        raise over_budget()
     return bounded
 
 
 def _truncate_json_worker(
-    text: str,
+    text: str | bytes,
     max_tokens: int,
     chars_per_token: int,
+    offset: str | None = None,
 ) -> tuple[str, str | None]:
     """Preserve the expected budget outcome across the process boundary."""
 
     try:
-        return "result", truncate_json(text, max_tokens, chars_per_token)
+        return "result", truncate_json(text, max_tokens, chars_per_token, offset)
     except _JsonBudgetExceededError:
         return "budget", None
+    except _JsonOffsetError as exc:
+        return "offset", str(exc)
 
 
 async def _truncate_json_isolated(
-    text: str,
+    text: str | bytes,
     max_tokens: int,
     chars_per_token: int = 4,
     *,
     timeout: float = 20.0,
+    offset: str | None = None,
 ) -> str | None:
     """Parse and structurally bound untrusted JSON outside the event loop."""
 
@@ -1122,12 +1279,15 @@ async def _truncate_json_isolated(
             text,
             max_tokens,
             chars_per_token,
+            offset,
             timeout=timeout,
         )
     except IsolatedProcessingError as exc:
         raise _JsonProcessingError from exc
     if kind == "budget":
         raise _JsonBudgetExceededError
+    if kind == "offset":
+        raise _JsonOffsetError(result)
     return result
 
 
@@ -1323,10 +1483,13 @@ async def _fetch_url_impl(
     body: str | None = None,
     reddit_comments: str = "fast",
     reddit_sort: str | None = None,
+    offset: str | None = None,
+    parts: PartStore | None = None,
     _skip_aliexpress_intercept: bool = False,
     _skip_alibaba_intercept: bool = False,
     _skip_craigslist_intercept: bool = False,
     _skip_vacuumwars_route: bool = False,
+    _skip_parts_api: bool = False,
     _deadline: float | None = None,
 ) -> dict:
     """
@@ -1344,6 +1507,7 @@ async def _fetch_url_impl(
         method: HTTP method (see ALLOWED_METHODS; default GET)
         headers: Extra request headers to send
         body: Request body, POST only
+        offset: JSON Pointer from an earlier answer's ``next_offset``; JSON only
 
     Returns:
         Dict with:
@@ -1423,6 +1587,10 @@ async def _fetch_url_impl(
             "Or fetch individual product pages directly (e.g. amazon.ca/dp/ASIN)."
         }
 
+    def _time_left() -> float:
+        """The caller's remaining time less half a second, so a site reader's own error beats fetch's "timed out"."""
+        return max((_deadline if _deadline is not None else start + timeout) - time.monotonic() - 0.5, 1.0)
+
     # Structured-intercept caching helpers. The site interceptors below return
     # pre-rendered text (product/search/listing pages fetched via API). They
     # historically wrote the cache but never read it back — and stored the
@@ -1437,7 +1605,7 @@ async def _fetch_url_impl(
     # that generic fallback back as if it were a structured result and keep
     # serving it (suppressing a retry of the real API) until the TTL expires.
     def _intercept_cache_key(u: str) -> str:
-        return "\x00intercept\x00" + normalize_url(u)
+        return "\x00intercept\x00" + normalize_url(u) + "#" + urlparse(u).fragment
 
     def _intercept_cache_get(u: str) -> dict | None:
         if not (cache and structured):
@@ -1607,7 +1775,7 @@ async def _fetch_url_impl(
         return result  # Error dict
 
     # Mouser product/search pages — use API when key is configured
-    if _is_mouser(url) and structured:
+    if _is_mouser(url) and structured and not _skip_parts_api:
         mouser_key = os.environ.get("MOUSER_API_KEY")
         if mouser_key:
             _hit = _intercept_cache_get(url)
@@ -1628,7 +1796,7 @@ async def _fetch_url_impl(
             _log(f"FETCH {url} -> Mouser API key absent, falling through to HTML")
 
     # DigiKey product/search pages — use API when credentials are configured
-    if _is_digikey(url) and structured:
+    if _is_digikey(url) and structured and not _skip_parts_api:
         dk_client_id = os.environ.get("DIGIKEY_CLIENT_ID")
         dk_client_secret = os.environ.get("DIGIKEY_CLIENT_SECRET")
         if dk_client_id and dk_client_secret:
@@ -1729,6 +1897,24 @@ async def _fetch_url_impl(
                 _intercept_cache_set(url, result["content"])
                 content = truncate(result["content"], max_tokens)
                 _log(f"FETCH {url} -> LinkedIn job ({len(content)} chars, {time.monotonic() - start:.1f}s)")
+                return {"content": content, "content_type": "markdown", "url": url}
+            return result
+
+    if structured:
+        from ..indeed.url import extract_indeed_job_key
+
+        _indeed_key = extract_indeed_job_key(url)
+        if _indeed_key:
+            _hit = _intercept_cache_get(url)
+            if _hit:
+                return _hit
+            from ..indeed.search import get_indeed_job
+
+            result = await get_indeed_job(_indeed_key, timeout=_time_left(), browser_solver=browser_solver)
+            if "content" in result:
+                _intercept_cache_set(url, result["content"])
+                content = truncate(result["content"], max_tokens)
+                _log(f"FETCH {url} -> Indeed posting ({len(content)} chars, {time.monotonic() - start:.1f}s)")
                 return {"content": content, "content_type": "markdown", "url": url}
             return result
 
@@ -1836,13 +2022,10 @@ async def _fetch_url_impl(
             _hit = _intercept_cache_get(url) if cacheable else None
             if _hit:
                 return _hit
-            # The handler's deadline is what is left of the caller's timeout, so its own named error
-            # arrives before fetch's bare "timed out".
-            left = max(float(timeout) - (time.monotonic() - start) - 0.5, 1.0)
-            result = await get_grocery(url, timeout=left, browser_solver=browser_solver)
+            result = await get_grocery(url, timeout=_time_left(), browser_solver=browser_solver)
             if result is not None:
                 if "content" in result:
-                    if cacheable:
+                    if cacheable and not result.get("partial"):
                         _intercept_cache_set(url, result["content"], "markdown")
                     content = truncate(result["content"], max_tokens)
                     _log(
@@ -2513,6 +2696,35 @@ async def _fetch_url_impl(
     # A paged read bypasses the cache (keys drop fragments, so pages would conflate).
     cache_key = normalize_url(fetch_url_str) if cache and structured and sitemap_page is None and sitemap_start is None else None
 
+    parts_key = normalize_url(fetch_url_str) if parts is not None and structured else None
+    held = None
+    if parts_key and offset is not None:
+        issued = _OFFSET_CHECK_RE.search(offset)
+        held = parts.get(parts_key, issued.group(1).lower() if issued else None)
+    if held is not None:
+        try:
+            content = await _truncate_json_isolated(
+                held,
+                max_tokens,
+                config.chars_per_token if config else 4,
+                timeout=float(timeout),
+                offset=offset,
+            )
+        except _JsonOffsetError as exc:
+            return {"error": str(exc), "url": fetch_url_str, "cached": True}
+        except _JsonBudgetExceededError:
+            return {"error": _JSON_BUDGET_ERROR, "url": fetch_url_str, "cached": True}
+        except _JsonProcessingError:
+            return {"error": "JSON processing failed within its safety limits.", "url": fetch_url_str, "cached": True}
+        _log(f"FETCH {url} -> CACHED part ({time.monotonic() - start:.1f}s)")
+        return {
+            "content": content,
+            "content_type": "json",
+            "url": fetch_url_str,
+            "cached": True,
+            "_json_budget_applied": True,
+        }
+
     # Check cache (structured mode only: raw and non-GET requests bypass it)
     if cache and structured and cache_key:
         cached = cache.get(cache_key)
@@ -2532,10 +2744,13 @@ async def _fetch_url_impl(
                         max_tokens,
                         config.chars_per_token if config else 4,
                         timeout=float(timeout),
+                        offset=offset,
                     )
                     if is_cached_json
                     else truncate(cached.content, max_tokens)
                 )
+            except _JsonOffsetError as exc:
+                return {"error": str(exc), "url": fetch_url_str, "cached": True}
             except _JsonBudgetExceededError:
                 return {
                     "error": _JSON_BUDGET_ERROR,
@@ -2952,8 +3167,10 @@ async def _fetch_url_impl(
             # Reddit refuses some JSON reads (a thread's .json among them) to
             # every logged-out client; wafer reports that as a block, which a
             # browser render cannot change. Reddit reads never use the browser.
-            from .browse_reddit import REDDIT_REFUSED_MESSAGE
+            from .browse_reddit import REDDIT_REFUSED_MESSAGE, _read_without_app_token, _token_withheld
 
+            if urlparse(current_url).path.rstrip("/").endswith(".json") and _read_without_app_token(session):
+                return _token_withheld("This Reddit read")
             return {"error": REDDIT_REFUSED_MESSAGE}
         # wafer solves WAF interstitials two different ways, and they do not
         # have the same reach. `get()` runs the inline/solver path; `render()`
@@ -3154,25 +3371,43 @@ async def _fetch_url_impl(
     # JSON
     if mime == "application/json" or mime.endswith("+json"):
         text = result.text
+
+        def _keep_for_parts() -> None:
+            if parts_key:
+                parts.put(
+                    parts_key,
+                    text.encode("utf-8", "surrogatepass"),
+                    result.headers.get("cache-control"),
+                )
+
         try:
             content = await _truncate_json_isolated(
                 text,
                 max_tokens,
                 config.chars_per_token if config else 4,
                 timeout=float(timeout),
+                offset=offset,
             )
+        except _JsonOffsetError as exc:
+            _keep_for_parts()
+            return {"error": str(exc)}
         except _JsonBudgetExceededError:
             return {"error": _JSON_BUDGET_ERROR}
         except _JsonProcessingError:
             return {"error": "JSON processing failed within its safety limits."}
         if content is None:
             return {"error": "Received invalid JSON response."}
+        if _JSON_TRUNCATION_KEY in content:
+            _keep_for_parts()
         return {
             "content": content,
             "content_type": "json",
             "url": result.final_url,
             "_json_budget_applied": True,
         }
+
+    if offset is not None:
+        return {"error": f"offset reads on in a JSON answer only; {url} answered with {mime or 'no content type'}."}
 
     # Plain text
     if "text/plain" in content_type:
@@ -3773,6 +4008,8 @@ async def fetch_url(
     body: str | None = None,
     reddit_comments: str = "fast",
     reddit_sort: str | None = None,
+    offset: str | None = None,
+    parts: PartStore | None = None,
     _skip_aliexpress_intercept: bool = False,
     _skip_alibaba_intercept: bool = False,
     _skip_craigslist_intercept: bool = False,
@@ -3786,6 +4023,7 @@ async def fetch_url(
             "error": "redditSort must be one of: " + ", ".join(REDDIT_SORT_OPTIONS) + "."
         }
     deadline = time.monotonic() + float(timeout)
+    api_refusal = ""
     try:
         async with asyncio.timeout(float(timeout)):
             brave_link = None
@@ -3814,7 +4052,8 @@ async def fetch_url(
             # cut below never takes the end of a page (a sitemap, JSON) that was fitted to the whole budget.
             brave_note = f"[Brave result link resolved to {url}]\n\n" if brave_link is not None else ""
             fallback_note = ""
-            result = await _fetch_url_impl(
+            read = partial(
+                _fetch_url_impl,
                 url=url,
                 max_tokens=max_tokens,
                 timeout=timeout,
@@ -3829,11 +4068,20 @@ async def fetch_url(
                 body=body,
                 reddit_comments=reddit_comments,
                 reddit_sort=reddit_sort,
+                offset=offset,
+                parts=parts,
                 _skip_aliexpress_intercept=_skip_aliexpress_intercept,
                 _skip_alibaba_intercept=_skip_alibaba_intercept,
                 _skip_craigslist_intercept=_skip_craigslist_intercept,
                 _skip_vacuumwars_route=_skip_vacuumwars_route,
             )
+            result = await read()
+            if result.get("unavailable"):
+                _log(f"FETCH {url} -> {result['error']} Reading the page instead")
+                api_refusal = f"{result['error']} The page could not be read either: "
+                result = await read(_skip_parts_api=True)
+                if "error" in result:
+                    result["error"] = api_refusal + result["error"]
             # The tool's own host is a single point of failure. If it did not
             # answer with the dataset, read the page the caller actually named
             # -- but say so, and lead with it. A silent fall-back here would
@@ -3842,6 +4090,7 @@ async def fetch_url(
             if (
                 "error" in result
                 and not _skip_vacuumwars_route
+                and offset is None
                 and _vw_route_compare_url(url)
             ):
                 first_error = result["error"]
@@ -3872,6 +4121,8 @@ async def fetch_url(
                 result_mime = str(result.get("content_type") or "").lower().partition(";")[0].strip()
                 is_result_json = result_mime in {"json", "application/json"} or result_mime.endswith("+json")
                 json_budget_applied = bool(result.pop("_json_budget_applied", False))
+                if offset is not None and not is_result_json:
+                    return {"error": f"offset reads on in a JSON answer only; {url} answered with {result_mime}."}
                 if is_result_json and not json_budget_applied:
                     try:
                         content = await _truncate_json_isolated(
@@ -3879,7 +4130,10 @@ async def fetch_url(
                             max_tokens,
                             chars_per_token,
                             timeout=float(timeout),
+                            offset=offset,
                         )
+                    except _JsonOffsetError as exc:
+                        return {"error": str(exc)}
                     except _JsonBudgetExceededError:
                         return {"error": _JSON_BUDGET_ERROR}
                     except _JsonProcessingError:
@@ -3914,5 +4168,8 @@ async def fetch_url(
                 )
             }
         return {
-            "error": (f"Request timed out after {timeout}s. Try increasing the timeout parameter for slow servers.")
+            "error": (
+                f"{api_refusal}Request timed out after {timeout}s. "
+                "Try increasing the timeout parameter for slow servers."
+            )
         }

@@ -1,0 +1,78 @@
+{
+ "totalCount": 622,
+ "results": [
+  {
+   "title": "Lager Premium Czechvar",
+   "clickUri": "https://www.lcbo.com/fr/czechvar-premium-lager-148007",
+   "raw": {
+    "permanentid": "148007",
+    "upc_number": "815833002417",
+    "ec_final_price": 2.85,
+    "ec_price": 3.2,
+    "ec_overall_price": 76.8,
+    "lcbo_unit_volume": "500",
+    "lcbo_selling_package_name": "canette",
+    "ec_brand": "Czechvar",
+    "lcbo_alcohol_percent": 5.0,
+    "lcbo_current_offer": [
+     "En solde"
+    ],
+    "stores_inventory": "0",
+    "online_inventory": 118,
+    "country_of_manufacture": "Tchéquie",
+    "ec_rating": 4.7,
+    "avg_reviews": 26,
+    "is_buyable": "true"
+   }
+  },
+  {
+   "title": "Cerveza Especial Modelo",
+   "clickUri": "https://www.lcbo.com/fr/modelo-especial-418590",
+   "raw": {
+    "permanentid": "418590",
+    "upc_number": "7501064196331",
+    "ec_final_price": 17.95,
+    "ec_price": 18.95,
+    "ec_overall_price": 75.8,
+    "lcbo_unit_volume": "6 x 355",
+    "lcbo_selling_package_name": "bouteille",
+    "ec_brand": "Modelo",
+    "lcbo_alcohol_percent": 4.5,
+    "lcbo_sugar_gm_per_ltr": 0.0,
+    "lcbo_current_offer": [
+     "En solde"
+    ],
+    "stores_inventory": "53",
+    "online_inventory": 42,
+    "country_of_manufacture": "Mexique",
+    "ec_rating": 4.4,
+    "avg_reviews": 14,
+    "is_buyable": "true"
+   }
+  },
+  {
+   "title": "Pilsner Urquell",
+   "clickUri": "https://www.lcbo.com/fr/pilsner-urquell-255380",
+   "raw": {
+    "permanentid": "255380",
+    "upc_number": "8594404115115",
+    "ec_final_price": 3.3,
+    "ec_price": 3.55,
+    "ec_overall_price": 85.2,
+    "lcbo_unit_volume": "500",
+    "lcbo_selling_package_name": "canette",
+    "ec_brand": "Pilsner Urquell",
+    "lcbo_alcohol_percent": 4.4,
+    "lcbo_current_offer": [
+     "En solde"
+    ],
+    "stores_inventory": "58",
+    "online_inventory": 186,
+    "country_of_manufacture": "Tchéquie",
+    "ec_rating": 4.7,
+    "avg_reviews": 17,
+    "is_buyable": "true"
+   }
+  }
+ ]
+}

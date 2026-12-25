@@ -1,0 +1,79 @@
+{
+ "totalCount": 620,
+ "results": [
+  {
+   "title": "Warka",
+   "clickUri": "https://www.lcbo.com/en/warka-beer-676080",
+   "raw": {
+    "permanentid": "676080",
+    "upc_number": "5902746640241",
+    "ec_final_price": 2.95,
+    "ec_price": 3.15,
+    "ec_overall_price": 63.0,
+    "lcbo_unit_volume": "500",
+    "lcbo_selling_package_name": "bottle",
+    "ec_brand": "Warka",
+    "lcbo_alcohol_percent": 6.5,
+    "lcbo_sugar_gm_per_ltr": 0.0,
+    "lcbo_current_offer": [
+     "On Sale"
+    ],
+    "stores_inventory": "23",
+    "online_inventory": 177,
+    "country_of_manufacture": "Poland",
+    "ec_rating": 4.7,
+    "avg_reviews": 14,
+    "is_buyable": "true"
+   }
+  },
+  {
+   "title": "Modelo Especial",
+   "clickUri": "https://www.lcbo.com/en/modelo-especial-418590",
+   "raw": {
+    "permanentid": "418590",
+    "upc_number": "7501064196331",
+    "ec_final_price": 17.95,
+    "ec_price": 18.95,
+    "ec_overall_price": 75.8,
+    "lcbo_unit_volume": "6 x 355",
+    "lcbo_selling_package_name": "bottle",
+    "ec_brand": "Modelo",
+    "lcbo_alcohol_percent": 4.5,
+    "lcbo_sugar_gm_per_ltr": 0.0,
+    "lcbo_current_offer": [
+     "On Sale"
+    ],
+    "stores_inventory": "53",
+    "online_inventory": 50,
+    "country_of_manufacture": "Mexico",
+    "ec_rating": 4.4,
+    "avg_reviews": 14,
+    "is_buyable": "true"
+   }
+  },
+  {
+   "title": "Stella Artois",
+   "clickUri": "https://www.lcbo.com/en/stella-artois-17852",
+   "raw": {
+    "permanentid": "17852",
+    "upc_number": "062067382239",
+    "ec_final_price": 30.5,
+    "ec_price": 32.5,
+    "ec_overall_price": 32.5,
+    "lcbo_unit_volume": "12 x 330",
+    "lcbo_selling_package_name": "bottle",
+    "ec_brand": "Stella Artois",
+    "lcbo_alcohol_percent": 5.0,
+    "lcbo_current_offer": [
+     "On Sale"
+    ],
+    "stores_inventory": "6",
+    "online_inventory": 3,
+    "country_of_manufacture": "Canada",
+    "ec_rating": 2.3,
+    "avg_reviews": 7,
+    "is_buyable": "true"
+   }
+  }
+ ]
+}

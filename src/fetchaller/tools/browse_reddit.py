@@ -171,24 +171,31 @@ def _rate_limited(
     }
 
 
-def _app_ratelimit_fallbacks(session: object) -> int | None:
-    """How many reads wafer's app route has handed to the web route, when the
-    last was for a spent rate-limit window; None otherwise.
+def _token_withheld(read: str, status: int | None = None) -> dict:
+    """The error for a read only wafer's anonymous app token can make."""
 
-    The web route refuses most logged-out reads, so its 403 for such a read
-    says nothing about the read itself: it is a rate limit.
+    code = f" (HTTP {status})" if status is not None else ""
+    return {
+        "error": (
+            f"{read} needs wafer's anonymous Reddit app token, which Reddit "
+            f"did not grant{code}; retry later."
+        ),
+        "token_withheld": True,
+    }
+
+
+def _read_without_app_token(session: object) -> bool:
+    """Whether Reddit had refused wafer the app token, which sends JSON reads
+    to the web route: its 403 then says nothing about the read itself.
     """
 
     state = getattr(session, "reddit_bootstrap_state", None)
     if not callable(state):
-        return None
+        return False
     try:
-        stats = state()
-        if stats["app_last_outcome"] != "ratelimit":
-            return None
-        return int(stats["app_fallbacks"])
-    except (KeyError, TypeError, ValueError):
-        return None
+        return state()["app_last_outcome"] == "token"
+    except (KeyError, TypeError):
+        return False
 
 
 def _is_refused_response(resp: object) -> bool:
@@ -496,15 +503,12 @@ async def fetch_reddit_json(
         return {"error": "Invalid Reddit JSON URL."}
 
     async def _do_get(request_url: str) -> dict:
-        before = _app_ratelimit_fallbacks(session)
         fetched = await _send_get(request_url)
         response = fetched.get("response")
         if response is not None and queue:
             queue.note_usage(response.headers)
-        if fetched.get("reddit_refused") or getattr(response, "status_code", None) == 403:
-            after = _app_ratelimit_fallbacks(session)
-            if after is not None and after != before:
-                return {"rate_limited": True, "retry_after": None}
+        if fetched.get("reddit_refused") and _read_without_app_token(session):
+            return _token_withheld("This Reddit read")
         return fetched
 
     async def _send_get(request_url: str) -> dict:
@@ -543,6 +547,10 @@ async def fetch_reddit_json(
             if exc.challenge_type == "reddit" and exc.response is not None:
                 return {"response": exc.response}
             return {"error": f"Fetch failed: {exc}"}
+        except wafer.TokenMintFailed as exc:
+            return _token_withheld("This Reddit read", exc.status_code)
+        except wafer.ConnectionFailed:
+            return {"error": "Could not connect to Reddit; retry later."}
         except Exception as e:
             return {"error": f"Fetch failed: {e}"}
 
@@ -774,17 +782,7 @@ async def fetch_reddit_graphql(
                 return {"error": REDDIT_REFUSED_MESSAGE, "reddit_refused": True}
             return {"error": f"Fetch failed: {exc}"}
         except wafer.TokenMintFailed as exc:
-            # The app route is held after Reddit refused wafer's anonymous
-            # token, and only that token can make this read.
-            status = (
-                f" (HTTP {exc.status_code})" if exc.status_code is not None else ""
-            )
-            return {
-                "error": (
-                    f"Reddit's {operation} read needs wafer's anonymous Reddit "
-                    f"app token, which Reddit did not grant{status}; retry later."
-                )
-            }
+            return _token_withheld(f"Reddit's {operation} read", exc.status_code)
         except wafer.ConnectionFailed:
             return {
                 "error": (

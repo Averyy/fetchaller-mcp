@@ -1,0 +1,154 @@
+{
+ "data": {
+  "marketplace_search": {
+   "feed_units": {
+    "edges": [
+     {
+      "node": {
+       "__typename": "MarketplaceFeedListingStoryObject",
+       "story_type": "POST",
+       "story_key": "29127762133592961",
+       "listing": {
+        "__typename": "GroupCommerceProductItem",
+        "id": "1162510526758990",
+        "__isMarketplaceListingRenderable": "GroupCommerceProductItem",
+        "listing_price": {
+         "formatted_amount": "CA$50",
+         "amount_with_offset_in_currency": "3469"
+        },
+        "strikethrough_price": null,
+        "location": {
+         "reverse_geocode": {
+          "city": "Kitchener",
+          "state": "ON",
+          "city_page": {
+           "display_name": "Kitchener, Ontario",
+           "id": "104045032964460"
+          }
+         }
+        },
+        "is_hidden": false,
+        "is_live": true,
+        "is_pending": false,
+        "is_sold": false,
+        "is_viewer_seller": false,
+        "min_listing_price": null,
+        "max_listing_price": null,
+        "marketplace_listing_category_id": "1583634935226685",
+        "marketplace_listing_title": "Computer table",
+        "custom_title": null,
+        "custom_sub_titles_with_rendering_flags": [],
+        "origin_group": null,
+        "pre_recorded_videos": [],
+        "__isMarketplaceListingWithChildListings": "GroupCommerceProductItem",
+        "parent_listing": null,
+        "__isMarketplaceListingWithDeliveryOptions": "GroupCommerceProductItem",
+        "delivery_types": [
+         "IN_PERSON"
+        ]
+       },
+       "id": "29127762133592961:IN_MEMORY_MARKETPLACE_FEED_STORY_ENT:MarketplaceFeedStoryBase:503"
+      },
+      "cursor": null
+     },
+     {
+      "node": {
+       "__typename": "MarketplaceFeedListingStoryObject",
+       "story_type": "POST",
+       "story_key": "40945035505111708",
+       "listing": {
+        "__typename": "GroupCommerceProductItem",
+        "id": "1495462741944896",
+        "__isMarketplaceListingRenderable": "GroupCommerceProductItem",
+        "listing_price": {
+         "formatted_amount": "CA$40",
+         "amount_with_offset_in_currency": "2775"
+        },
+        "strikethrough_price": null,
+        "location": {
+         "reverse_geocode": {
+          "city": "Kitchener",
+          "state": "ON",
+          "city_page": {
+           "display_name": "Kitchener, Ontario",
+           "id": "104045032964460"
+          }
+         }
+        },
+        "is_hidden": false,
+        "is_live": true,
+        "is_pending": false,
+        "is_sold": false,
+        "is_viewer_seller": false,
+        "min_listing_price": null,
+        "max_listing_price": null,
+        "marketplace_listing_category_id": "1670493229902393",
+        "marketplace_listing_title": "IKEA Desk",
+        "custom_title": null,
+        "custom_sub_titles_with_rendering_flags": [],
+        "origin_group": null,
+        "pre_recorded_videos": [],
+        "__isMarketplaceListingWithChildListings": "GroupCommerceProductItem",
+        "parent_listing": null,
+        "__isMarketplaceListingWithDeliveryOptions": "GroupCommerceProductItem",
+        "delivery_types": [
+         "IN_PERSON"
+        ]
+       },
+       "id": "40945035505111708:IN_MEMORY_MARKETPLACE_FEED_STORY_ENT:MarketplaceFeedStoryBase:503"
+      },
+      "cursor": null
+     },
+     {
+      "node": {
+       "__typename": "MarketplaceFeedListingStoryObject",
+       "story_type": "POST",
+       "story_key": "28574999595509505",
+       "listing": {
+        "__typename": "GroupCommerceProductItem",
+        "id": "2678304945915046",
+        "__isMarketplaceListingRenderable": "GroupCommerceProductItem",
+        "listing_price": {
+         "formatted_amount": "CA$100",
+         "amount_with_offset_in_currency": "6938"
+        },
+        "strikethrough_price": null,
+        "location": {
+         "reverse_geocode": {
+          "city": "Kitchener",
+          "state": "ON",
+          "city_page": {
+           "display_name": "Kitchener, Ontario",
+           "id": "104045032964460"
+          }
+         }
+        },
+        "is_hidden": false,
+        "is_live": true,
+        "is_pending": false,
+        "is_sold": false,
+        "is_viewer_seller": false,
+        "min_listing_price": null,
+        "max_listing_price": null,
+        "marketplace_listing_category_id": "1583634935226685",
+        "marketplace_listing_title": "Executive Desk",
+        "custom_title": null,
+        "custom_sub_titles_with_rendering_flags": [],
+        "origin_group": null,
+        "pre_recorded_videos": [],
+        "__isMarketplaceListingWithChildListings": "GroupCommerceProductItem",
+        "parent_listing": null,
+        "__isMarketplaceListingWithDeliveryOptions": "GroupCommerceProductItem",
+        "delivery_types": [
+         "IN_PERSON"
+        ]
+       },
+       "id": "28574999595509505:IN_MEMORY_MARKETPLACE_FEED_STORY_ENT:MarketplaceFeedStoryBase:503"
+      },
+      "cursor": null
+     }
+    ]
+   }
+  }
+ }
+}

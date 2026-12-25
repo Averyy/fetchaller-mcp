@@ -705,10 +705,12 @@ class TestGuardedBrowserLifecycle:
             egress_guard_proxy=None,
             executable_path=None,
             solve_timeout=30,
+            platform=None,
         ):
             self.egress_guard_proxy = egress_guard_proxy
             self.executable_path = executable_path
             self.solve_timeout = solve_timeout
+            self.platform = platform
             self.closed = False
             self.preflighted = False
             self.runtime_ready = False
@@ -1427,6 +1429,27 @@ class TestLinkedInLocationRecheck:
         assert _validate_tool_arguments(
             "search_linkedin_jobs", {"keywords": "x", "strict_location": False}
         ) is None
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("host,presented", [("linux", "chromeos"), ("darwin", None)])
+async def test_a_linux_server_presents_its_browser_as_chrome_os(host, presented, monkeypatch):
+    """From server addresses Cloudflare refuses a browser that says Linux after each solve (realtor.ca, since
+    2026-12-21). wafer reads the platform off the solver its sessions are given, so it must show through."""
+    from fetchaller import server as srv
+
+    monkeypatch.setattr(srv.sys, "platform", host)
+    with (
+        patch.object(srv, "BrowserEgressProxy", return_value=TestGuardedBrowserLifecycle.FakeProxy()),
+        patch.object(srv, "_browser_solver_ready", return_value=(True, "/chrome")),
+        patch.object(srv, "search_web", AsyncMock(return_value={"content": "ok"})) as search_web,
+    ):
+        instance = create_server(Config(data_dir=None, browser_preflight=False))
+        try:
+            await _call_tool(instance, "search", {"query": "asyncio", "provider": "brave"})
+            assert search_web.await_args.kwargs["browser_solver"].platform == presented
+        finally:
+            srv.close_browser_runtime(instance)
 
 
 @pytest.mark.asyncio

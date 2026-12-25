@@ -1,0 +1,5 @@
+{
+  "statusCode" : 401,
+  "message" : "Invalid token",
+  "type" : "InvalidTokenException"
+}

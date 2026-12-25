@@ -3,14 +3,17 @@
 import importlib
 import pkgutil
 import re
+import subprocess
+import sys
 from pathlib import Path
 from urllib.parse import urlsplit, urlunsplit
 
 import pytest
 
+from fetchaller.cache.response_cache import ResponseCache
 from fetchaller.food import page
 from fetchaller.food.page import SiteHandler, get_grocery
-from fetchaller.tools.fetch import _fetch_url_impl, default_timeout
+from fetchaller.tools.fetch import _fetch_url_impl, default_timeout, fetch_url
 
 
 async def _allow_host(hostname):
@@ -83,6 +86,28 @@ async def test_fetch_integration_error_has_no_site_key(sites):
     sites.append(make("fake", "fakegrocer.test", {"error": "nope"}))
     out = await _fetch_url_impl("https://fakegrocer.test/p/2", timeout=5)
     assert out == {"error": "nope"}
+
+
+@pytest.mark.parametrize(("partial", "reads"), [(True, 2), (False, 1)])
+async def test_only_a_complete_answer_is_served_from_the_cache(sites, partial, reads):
+    calls = []
+    sites.append(make("fake", "fakegrocer.test", {"content": "# Hi", "partial": partial}, calls))
+    cache = ResponseCache()
+    for _ in range(2):
+        out = await fetch_url("https://fakegrocer.test/p/4", timeout=5, cache=cache)
+        assert out["content"].startswith("# Hi")
+    assert len(calls) == reads
+
+
+def test_a_fresh_process_claims_shop_addresses():
+    code = (
+        "import sys\n"
+        "from fetchaller.food import page\n"
+        "print([url for url in sys.argv[1:] if not page.is_grocery(url)])"
+    )
+    urls = ["https://www.bestbuy.ca/en-ca/product/17881227", "https://www.staples.ca/search?query=stapler"]
+    done = subprocess.run([sys.executable, "-c", code, *urls], capture_output=True, text=True)
+    assert done.stdout.strip() == "[]", done.stdout + done.stderr
 
 
 async def test_fetch_integration_raw_skips_handler(sites, monkeypatch):
@@ -165,10 +190,11 @@ async def test_only_the_handlers_on_the_urls_host_are_asked(sites):
 
 
 def _urls() -> set[str]:
-    """Every URL in the grocery tests and their recorded pages."""
+    """Every URL in the site readers' tests and their recorded pages."""
     here = Path(__file__).parent
-    texts = [p.read_text() for p in here.glob("test_food_*.py")]
-    texts += [p.read_text(errors="replace") for p in (here / "fixtures" / "food").iterdir() if p.is_file()]
+    texts = [p.read_text() for area in ("food", "shop") for p in here.glob(f"test_{area}_*.py")]
+    texts += [p.read_text(errors="replace") for area in ("food", "shops")
+              for p in (here / "fixtures" / area).rglob("*") if p.is_file()]
     return {url for text in texts for url in re.findall(r"https?://[^\s\"'<>()\\{}|^`]+", text)}
 
 

@@ -1,5 +1,58 @@
 # Changelog
 
+## 3.9.7 (2026-12-24)
+
+New sites, all read without a browser:
+- Best Buy Canada searches, categories and products: online stock, the seller of
+  each row, sale prices and their end date.
+- Staples Canada searches and collections, with stock across the country.
+- LCBO and The Beer Store products, categories and searches. Every price names
+  its store.
+
+Large JSON answers:
+- `fetch` takes an `offset`. A cut JSON answer names where to read on from
+  (`next_offset`), and its parts come from one copy of the answer, kept for five
+  minutes after each part. If the site had to be asked again and answered
+  differently, the part says so.
+- Numbers in a shortened answer keep the site's own digits. `1.10` came back as
+  `1.1`, and long decimals lost their last digits.
+
+Fixes:
+- A page that arrives without its main content says so. An empty results area
+  or a lone "Loading" message used to read as an answer.
+- On Linux servers the browser presents itself as Chrome OS. DigiKey, Indeed,
+  eBay and costco.com pages that failed there now read, and London Drugs is asked
+  that way from the first request.
+- Shoppers Drug Mart products are read without a browser, and work from Linux
+  servers.
+- `get_indeed_job` reads postings again. Indeed now answers a posting's page with
+  a sign-in, so the data its own results page opens is read. `fetch` reads Indeed
+  posting links the same way.
+- When the DigiKey or Mouser API is rate limited or down, `fetch` tries the
+  product page before it returns the API's error. Both now wait up to 45 seconds
+  by default: a DigiKey page takes up to 20, and the old 10 cut it short.
+- French searches on shop sites no longer mark a row as lacking a word it spells
+  with accents ("televiseur" and "Téléviseur") or after an article ("eau" and
+  "Bouteille d'eau").
+- Facebook Marketplace searches say that Facebook also lists items from beyond the
+  radius.
+- Amazon pages no longer print the deal countdown's template text, Workday
+  postings name places instead of printing their JSON, and GitHub repositories
+  show "About" once.
+- Two realtor.ca map searches that differ only after the `#` no longer share one
+  cached answer.
+- In-store codes starting with 4 are no longer shown as UPCs.
+- A Reddit read that failed because Reddit gave no access token, or could not be
+  reached, says so instead of reporting that Reddit refused it.
+- Reddit's "other discussions" pages (`/duplicates/<id>`), which Reddit now
+  refuses to logged-out readers, list the posts its search finds with the same
+  link, and count the results left out for having another one. A text post has no
+  link, so there only Reddit's count of its crossposts is given.
+- The server starts and keeps reading pages when the folder it was started in is
+  deleted. Every page, PDF and JSON answer failed, and so did a restart there.
+- Moves to wafer 0.8.5: LinkedIn's guest rate limit is answered without a
+  browser, and macOS no longer keeps a 1.5 GB copy of Chrome.
+
 ## 3.9.6 (2026-12-24)
 
 - Brave searches, opened Brave links and Reddit wiki pages send Chrome's own

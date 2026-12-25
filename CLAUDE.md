@@ -45,9 +45,12 @@ Brave receives the
 server's existing guarded, audited BrowserSolver (default solve budget 120s);
 its wafer request is bounded to 150s including solving, with a 180s provider
 budget for queueing, pacing and parsing. Google and DDG remain browser-free.
-Only wafer handles Brave PoW/blind tokens. Fetchaller 3.9.6 pins published
-wafer 0.8.3 (presents Chrome 159, which the image's Chrome-for-Testing pin
-must match: 3.9.2 moved it from 158; 0.8.3 sends the primed page as Referer to its host; 0.8.2 answers eBay's splash puzzle without
+Only wafer handles Brave PoW/blind tokens. Fetchaller 3.9.7 pins published
+wafer 0.8.5 (presents Chrome 159, which the image's Chrome-for-Testing pin
+must match: 3.9.2 moved it from 158; 0.8.5 raises `RateLimited`,
+`TokenMintFailed` or `ConnectionFailed` for a Reddit JSON read the app API could
+not serve, and answers LinkedIn's guest 429 without a browser; 0.8.4 starts a Cloudflare solve again in
+a fresh context when the clearance it earned is refused; 0.8.3 sends the primed page as Referer to its host; 0.8.2 answers eBay's splash puzzle without
 a browser, rotates an identity Akamai refuses to Safari, and brings a
 `cache_dir` session back as the identity that earned its cookies; 0.8.1 raises Akamai's "Access Denied" 403
 as an `akamai` challenge on a session holding Akamai's cookies and clears an
@@ -107,8 +110,8 @@ no login, no OAuth user token, no client ID or secret in this repo -- and must
 never gain one; the anonymous app token is a transport detail of wafer's, like
 the web route's anonymous cookies. Never put a `Cookie` or `Authorization`
 header on the Reddit session: wafer reads either as an account request and
-skips the app route. Explicit `.json` URLs take the generic fetch path, whose
-SSRF pins cover only the validated host, so they stay on the web route.
+skips the app route. Explicit `.json` URLs take the generic fetch path on that
+same session, so they use the app route too.
 Neither route may ever need the browser; the strict parity gate audits that
 (`REDDIT_SESSION_AUDIT`, `BROWSER_DISPATCH_SUMMARY`). Routes Reddit serves only to a
 logged-in account (exact moderator rosters, account-private vote activity)
@@ -153,7 +156,10 @@ endpoints. `/r/<sub>/new` and `/rising` are `SubredditFeedSdui` post ids
 hydrated by `PostsByIds` (never render its cells). Wiki pages are the rendered
 New Reddit page; revisions are `WikiPageRevisionsV2`. A subreddit's
 `randomrising`, `r/a+b`, wiki discussions and old revisions have no logged-out
-source: report the refusal.
+source: report the refusal. `/duplicates/<id>` (refused, 2026-12-24) is
+Reddit's search for the post's link, `url:"..."` with the quotes; say so in the
+output, count the results left out for having another link, and report the
+refusal for a text post with crossposts, which has no link.
 **Gilded listings** (`/gilded/`,
 `/comments/gilded/`, `/r/<sub>[/comments]/gilded/`, `/user/<name>/gilded/`)
 were retired by Reddit, which answers them with 400, a structured 403, 404, or
@@ -747,7 +753,7 @@ Do NOT test against the production version (Docker image from GHCR).
 ## Docs Reference
 
 - `docs/architecture.md` — System design: fetchaller vs wafer boundary, content modules, search, HTTP transport
-- `docs/site-apis.md` — Site-specific API clients: AliExpress MTop, Mouser/DigiKey, Kijiji GraphQL, Craigslist SAPI, Facebook Marketplace GraphQL, eBay search extraction, realtor.ca (api2 home search + SSR listings + `search_realtor` tool), aartech.ca (React listing API + embedded product blob; no prices in HTML), vacuumwars.com (robot-vacuum comparison tool: the full lab dataset inline as `window.vwProducts`, client-side pagination, tested vs listed-only, colour-variant collapsing), ui.com (UniFi store/techspecs `__NEXT_DATA__` spec tree, and installation guides rebuilt from their JS page assets), The Home Depot (homedepot.com via its federation-gateway GraphQL: products, search/category listings, pooled variant reviews, stores; homedepot.ca via `hdca-state` page data, the search API with its keyword redirects, and the localized price service that must follow a page), wellfound.com (Next.js/Apollo startup jobs). Job-board APIs and embed/white-label detection for Ashby, Greenhouse, Lever, Gem, Dayforce, Cornerstone, Workday, BambooHR, JazzHR, Teamtailor (JSON Feed + RSS joined on the posting UUID; filtered vs unfiltered paging). Big-tech career boards: Eightfold (Microsoft/Netflix/PayPal, two API generations), Workday search filtering, amazon.jobs (incl. inline pay bands), Apple SSR hydration, Meta persisted GraphQL, Uber. gojobs.gov.on.ca (Ontario Public Service: ASP.NET WebForms postback listing, JSON-array facets, no keyword search). jobbank.gc.ca (federal Job Bank: city_id-gated location, keyword silently dropped for some terms, radius search). emploisfp-psjobs.cfp-psc.gc.ca (GC Jobs: two-flag second-part listing, session-stored search and paging, criteria echo, external/legacy posting shapes). ca.indeed.com (embedded Mosaic job-card JSON; postings from `window._rootProps.preloadedVJData` since Indeed dropped their JSON-LD and expiry date; one stable anonymous result page).
+- `docs/site-apis.md` — Site-specific API clients: AliExpress MTop, Mouser/DigiKey, Kijiji GraphQL, Craigslist SAPI, Facebook Marketplace GraphQL, eBay search extraction, realtor.ca (api2 home search + SSR listings + `search_realtor` tool), aartech.ca (React listing API + embedded product blob; no prices in HTML), vacuumwars.com (robot-vacuum comparison tool: the full lab dataset inline as `window.vwProducts`, client-side pagination, tested vs listed-only, colour-variant collapsing), ui.com (UniFi store/techspecs `__NEXT_DATA__` spec tree, and installation guides rebuilt from their JS page assets), The Home Depot (homedepot.com via its federation-gateway GraphQL: products, search/category listings, pooled variant reviews, stores; homedepot.ca via `hdca-state` page data, the search API with its keyword redirects, and the localized price service that must follow a page), Best Buy Canada and Staples Canada (`shops/`: the sites' own JSON feeds and search index, no browser), wellfound.com (Next.js/Apollo startup jobs). Job-board APIs and embed/white-label detection for Ashby, Greenhouse, Lever, Gem, Dayforce, Cornerstone, Workday, BambooHR, JazzHR, Teamtailor (JSON Feed + RSS joined on the posting UUID; filtered vs unfiltered paging). Big-tech career boards: Eightfold (Microsoft/Netflix/PayPal, two API generations), Workday search filtering, amazon.jobs (incl. inline pay bands), Apple SSR hydration, Meta persisted GraphQL, Uber. gojobs.gov.on.ca (Ontario Public Service: ASP.NET WebForms postback listing, JSON-array facets, no keyword search). jobbank.gc.ca (federal Job Bank: city_id-gated location, keyword silently dropped for some terms, radius search). emploisfp-psjobs.cfp-psc.gc.ca (GC Jobs: two-flag second-part listing, session-stored search and paging, criteria echo, external/legacy posting shapes). ca.indeed.com (embedded Mosaic job-card JSON; postings from the JSON its results page opens, since the posting page answers 401; one stable anonymous result page).
 - `docs/spa-discovery.md` — SPA API discovery (`src/fetchaller/discovery/`): observing a page in a browser and replaying what it made, so an endpoint's shape never needs bundle archaeology again. Ranking (why coverage and record count are directly opposed), the oracle (why a 200 that means "malformed" is the core problem), minimization, mint steps, and the measured per-board results
 - `docs/food-sources.md` — Grocery and manufacturer clients, all wired into `fetch` (`food/page.py` dispatcher, `food/sites/`; readers in `src/fetchaller/food/`): per site the URLs served, data source, the store or region prices are for, what it lacks (UPC, label, price) and the traps that change behaviour.
 - `docs/testing.md` — Test organization, writing tests, live testing rules, test URLs

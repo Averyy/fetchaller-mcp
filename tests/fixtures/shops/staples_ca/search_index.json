@@ -1,0 +1,599 @@
+{
+ "nbHits": 11493,
+ "nbPages": 313,
+ "page": 0,
+ "hitsPerPage": 32,
+ "exhaustiveNbHits": false,
+ "query": "macbook pro 64gb",
+ "userData": [
+  {
+   "defaultListView": "false",
+   "mobileFilterPLP": "true",
+   "newMobilePLP": "true",
+   "popularFilters": "true",
+   "priceRangeHybrid": "true",
+   "relatedSearches": "true",
+   "relatedToYourSearch": "true"
+  }
+ ],
+ "hits": [
+  {
+   "title": "Apple MacBook Pro 14\" - M5 Pro - 15‑core CPU - 1 TB SSD - 24 GB Memory - Space Black",
+   "handle": "3166321-en-apple-macbook-pro-14-m5-pro-15-core-cpu-1-tb-ssd-24-gb-memory-space-black",
+   "price": 3499.99,
+   "compare_at_price": 3499.99,
+   "sku": "3166321",
+   "objectID": "40654640054401",
+   "vendor": "apple",
+   "variants_count": 1,
+   "variant_title": "keyboard_language_22808:English|memory_size_gb_8231:24 GB|computer_colour_1000837:Space Black|computer_storage_capacity:1 TB|processor_type_ss:Apple M5 Pro",
+   "named_tags": {
+    "brand": "Apple",
+    "product_type": "Product",
+    "bopis_eligible": "True",
+    "clearance_sku": 0,
+    "model_num": "MGDR4LL/A"
+   },
+   "fc": [
+    {
+     "fc_id": 99,
+     "inv": 44
+    },
+    {
+     "fc_id": 101,
+     "inv": 1
+    },
+    {
+     "fc_id": 218,
+     "inv": 1
+    },
+    {
+     "fc_id": 251,
+     "inv": 1
+    },
+    {
+     "fc_id": 317,
+     "inv": 2
+    },
+    {
+     "fc_id": 351,
+     "inv": 2
+    },
+    {
+     "fc_id": 361,
+     "inv": 2
+    },
+    {
+     "fc_id": 371,
+     "inv": 18
+    },
+    {
+     "fc_id": 381,
+     "inv": 1
+    }
+   ],
+   "store_inventory": [
+    {
+     "store_2": 1
+    },
+    {
+     "store_3": 1
+    },
+    {
+     "store_4": 4
+    },
+    {
+     "store_5": 2
+    },
+    {
+     "store_7": 2
+    },
+    {
+     "store_9": 1
+    },
+    {
+     "store_14": 1
+    },
+    {
+     "store_15": 2
+    },
+    {
+     "store_16": 1
+    },
+    {
+     "store_17": 1
+    },
+    {
+     "store_19": 2
+    },
+    {
+     "store_23": 1
+    },
+    {
+     "store_25": 5
+    },
+    {
+     "store_30": 1
+    },
+    {
+     "store_32": 1
+    },
+    {
+     "store_36": 4
+    },
+    {
+     "store_41": 2
+    },
+    {
+     "store_45": 2
+    },
+    {
+     "store_50": 3
+    },
+    {
+     "store_51": 3
+    },
+    {
+     "store_52": 2
+    },
+    {
+     "store_53": 2
+    },
+    {
+     "store_56": 2
+    },
+    {
+     "store_59": 3
+    },
+    {
+     "store_62": 2
+    },
+    {
+     "store_63": 1
+    },
+    {
+     "store_65": 1
+    },
+    {
+     "store_66": 1
+    },
+    {
+     "store_67": 1
+    },
+    {
+     "store_68": 1
+    },
+    {
+     "store_69": 2
+    },
+    {
+     "store_70": 2
+    },
+    {
+     "store_71": 2
+    },
+    {
+     "store_72": 1
+    },
+    {
+     "store_79": 2
+    },
+    {
+     "store_81": 1
+    },
+    {
+     "store_82": 2
+    },
+    {
+     "store_84": 3
+    },
+    {
+     "store_87": 3
+    },
+    {
+     "store_89": 2
+    },
+    {
+     "store_90": 3
+    },
+    {
+     "store_92": 1
+    },
+    {
+     "store_93": 3
+    },
+    {
+     "store_94": 1
+    },
+    {
+     "store_95": 1
+    },
+    {
+     "store_96": 2
+    },
+    {
+     "store_100": 5
+    },
+    {
+     "store_101": 1
+    },
+    {
+     "store_102": 1
+    },
+    {
+     "store_103": 1
+    },
+    {
+     "store_106": 1
+    },
+    {
+     "store_109": 1
+    },
+    {
+     "store_110": 2
+    },
+    {
+     "store_111": 1
+    },
+    {
+     "store_112": 2
+    },
+    {
+     "store_113": 1
+    },
+    {
+     "store_115": 1
+    },
+    {
+     "store_116": 1
+    },
+    {
+     "store_117": 1
+    },
+    {
+     "store_118": 1
+    },
+    {
+     "store_119": 3
+    },
+    {
+     "store_120": 1
+    },
+    {
+     "store_121": 1
+    },
+    {
+     "store_125": 1
+    },
+    {
+     "store_127": 2
+    },
+    {
+     "store_129": 1
+    },
+    {
+     "store_130": 2
+    },
+    {
+     "store_131": 1
+    },
+    {
+     "store_132": 3
+    },
+    {
+     "store_133": 1
+    },
+    {
+     "store_134": 3
+    },
+    {
+     "store_135": 2
+    },
+    {
+     "store_137": 1
+    },
+    {
+     "store_140": 2
+    },
+    {
+     "store_141": 1
+    },
+    {
+     "store_145": 1
+    },
+    {
+     "store_146": 1
+    },
+    {
+     "store_148": 1
+    },
+    {
+     "store_149": 1
+    },
+    {
+     "store_150": 2
+    },
+    {
+     "store_151": 1
+    },
+    {
+     "store_152": 3
+    },
+    {
+     "store_154": 1
+    },
+    {
+     "store_158": 2
+    },
+    {
+     "store_159": 1
+    },
+    {
+     "store_165": 2
+    },
+    {
+     "store_167": 1
+    },
+    {
+     "store_168": 1
+    },
+    {
+     "store_169": 2
+    },
+    {
+     "store_176": 2
+    },
+    {
+     "store_201": 1
+    },
+    {
+     "store_205": 1
+    },
+    {
+     "store_210": 1
+    },
+    {
+     "store_212": 1
+    },
+    {
+     "store_218": 1
+    },
+    {
+     "store_227": 2
+    },
+    {
+     "store_229": 1
+    },
+    {
+     "store_231": 2
+    },
+    {
+     "store_233": 1
+    },
+    {
+     "store_235": 1
+    },
+    {
+     "store_237": 1
+    },
+    {
+     "store_238": 1
+    },
+    {
+     "store_239": 1
+    },
+    {
+     "store_240": 1
+    },
+    {
+     "store_241": 1
+    },
+    {
+     "store_243": 3
+    },
+    {
+     "store_244": 1
+    },
+    {
+     "store_249": 2
+    },
+    {
+     "store_251": 1
+    },
+    {
+     "store_252": 1
+    },
+    {
+     "store_256": 1
+    },
+    {
+     "store_257": 1
+    },
+    {
+     "store_258": 2
+    },
+    {
+     "store_259": 2
+    },
+    {
+     "store_260": 1
+    },
+    {
+     "store_261": 1
+    },
+    {
+     "store_264": 2
+    },
+    {
+     "store_265": 2
+    },
+    {
+     "store_266": 2
+    },
+    {
+     "store_269": 2
+    },
+    {
+     "store_273": 1
+    },
+    {
+     "store_274": 1
+    },
+    {
+     "store_276": 1
+    },
+    {
+     "store_279": 1
+    },
+    {
+     "store_281": 1
+    },
+    {
+     "store_284": 1
+    },
+    {
+     "store_287": 2
+    },
+    {
+     "store_290": 1
+    },
+    {
+     "store_293": 1
+    },
+    {
+     "store_295": 1
+    },
+    {
+     "store_303": 3
+    },
+    {
+     "store_310": 1
+    },
+    {
+     "store_312": 2
+    },
+    {
+     "store_314": 1
+    },
+    {
+     "store_317": 2
+    },
+    {
+     "store_320": 1
+    },
+    {
+     "store_322": 2
+    },
+    {
+     "store_323": 2
+    },
+    {
+     "store_324": 2
+    },
+    {
+     "store_330": 2
+    },
+    {
+     "store_332": 1
+    },
+    {
+     "store_334": 1
+    },
+    {
+     "store_338": 1
+    },
+    {
+     "store_340": 1
+    },
+    {
+     "store_420": 1
+    },
+    {
+     "store_423": 1
+    },
+    {
+     "store_426": 1
+    },
+    {
+     "store_430": 1
+    },
+    {
+     "store_433": 1
+    },
+    {
+     "store_434": 1
+    },
+    {
+     "store_435": 3
+    },
+    {
+     "store_436": 1
+    },
+    {
+     "store_439": 2
+    },
+    {
+     "store_441": 1
+    },
+    {
+     "store_442": 1
+    },
+    {
+     "store_444": 1
+    },
+    {
+     "store_445": 1
+    },
+    {
+     "store_448": 2
+    },
+    {
+     "store_449": 1
+    },
+    {
+     "store_453": 1
+    },
+    {
+     "store_454": 1
+    },
+    {
+     "store_458": 2
+    },
+    {
+     "store_459": 1
+    },
+    {
+     "store_460": 1
+    },
+    {
+     "store_462": 3
+    }
+   ]
+  },
+  {
+   "title": "Apple 14\" MacBook Pro - M5 Chip - 10-core GPU - 1 TB SSD - 16 GB Unified Memory - Silver - English",
+   "handle": "3143519-en-apple-14-macbook-pro-m5-chip-10-core-gpu-1-tb-ssd-16-gb-unified-memory-silver-english",
+   "price": 2789.99,
+   "compare_at_price": 2789.99,
+   "sku": "3143519",
+   "objectID": "40524929433729",
+   "vendor": "apple",
+   "variants_count": 1,
+   "variant_title": "keyboard_language_22808:English|memory_size_gb_8231:16 GB|computer_colour_1000837:Silver|computer_storage_capacity:1 TB|processor_type_ss:Apple M5",
+   "named_tags": {
+    "brand": "Apple",
+    "product_type": "Product",
+    "bopis_eligible": "False",
+    "clearance_sku": 0,
+    "model_num": "MDE54LL/A"
+   },
+   "fc": [
+    {
+     "fc_id": 0,
+     "inv": 0
+    }
+   ],
+   "store_inventory": []
+  }
+ ]
+}

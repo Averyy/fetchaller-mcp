@@ -589,10 +589,6 @@ class TestRedditRouting:
         hot = route_reddit_url(
             "https://www.reddit.com/hot/?g=CA&limit=4&sr_detail=true"
         )
-        duplicates = route_reddit_url(
-            "https://www.reddit.com/duplicates/abc123/"
-            "?sort=num_comments&crossposts_only=true&sr=Python&limit=3"
-        )
         search = route_reddit_url(
             "https://www.reddit.com/r/Python/search/"
             "?q=asyncio&restrict_sr=false&category=dev"
@@ -610,18 +606,12 @@ class TestRedditRouting:
 
         assert (
             hot is not None
-            and duplicates is not None
             and search is not None
             and activity is not None
             and directory is not None
         )
         assert parse_qs(urlparse(hot.requests[0]).query)["g"] == ["CA"]
         assert parse_qs(urlparse(hot.requests[0]).query)["sr_detail"] == ["true"]
-        duplicate_params = parse_qs(urlparse(duplicates.requests[0]).query)
-        assert duplicate_params["sort"] == ["num_comments"]
-        assert duplicate_params["crossposts_only"] == ["true"]
-        assert duplicate_params["sr"] == ["Python"]
-        assert duplicate_params["limit"] == ["3"]
         # Post search is SearchPosts (REST /search.json is refused logged
         # out): restrict_sr=false leaves it sitewide, and type=link,user is
         # one read per kind. REST's category/include_facets/sr_detail have no
@@ -872,11 +862,11 @@ class TestRedditRouting:
                 "multi_profile",
                 "/api/multi/user/alice/m/public.json",
             ),
-            ("https://www.reddit.com/duplicates/abc123/", "duplicates", "/duplicates/abc123.json"),
+            ("https://www.reddit.com/duplicates/abc123/", "duplicates", "/by_id/t3_abc123.json"),
             (
                 "https://www.reddit.com/r/Python/duplicates/abc123/title/",
                 "duplicates",
-                "/duplicates/abc123.json",
+                "/by_id/t3_abc123.json",
             ),
             ("https://www.reddit.com/related/abc123/", "related", "/by_id/t3_abc123.json"),
             (
@@ -4089,7 +4079,6 @@ class TestRedditTransportAndTools:
         [
             ("listing", 0),
             ("thread", 0),
-            ("duplicates", 0),
             ("user_profile", 0),
             ("user_profile", 1),
             ("user_profile", 2),

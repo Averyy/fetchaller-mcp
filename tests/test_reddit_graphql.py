@@ -11,12 +11,14 @@ it (its post, then 40 comments at depth 4, then the top-level continuation of
 250), u/spez's profile and u/Unidan's, which has no profile document and is
 dated by its cake day. Two ``PostsByIds`` answers were recorded on
 2026-12-11: a gallery and two link posts, and a batch naming one id that has
-never existed. Status-only answers and wafer exceptions stand in for
+never existed; a post's other discussions, with the search for its link, on
+2026-12-24. Status-only answers and wafer exceptions stand in for
 refusals; malformed and substituted answers are hand-built attack inputs.
 """
 
 from __future__ import annotations
 
+import re
 import time
 from unittest.mock import AsyncMock, MagicMock, patch
 from urllib.parse import parse_qs, quote, urlparse
@@ -24,7 +26,7 @@ from urllib.parse import parse_qs, quote, urlparse
 import pytest
 import wafer
 
-from fetchaller.content.reddit import COMMENT_STREAM_REFUSED, route_reddit_url
+from fetchaller.content.reddit import COMMENT_STREAM_REFUSED, post_link_key, route_reddit_url
 from fetchaller.content.reddit_graphql import (
     account_cake_day,
     comment_forest_listing,
@@ -90,6 +92,13 @@ class _Session:
 
     async def post(self, url, **kwargs):
         return await self._next("POST", url, kwargs)
+
+
+class _NoToken(_Session):
+    """wafer after Reddit refused it the app token: JSON reads go by the web route."""
+
+    def reddit_bootstrap_state(self):
+        return {"app_last_outcome": "token", "app_last_status": 403}
 
 
 def _tree(node=None, *, depth=0, parent=None, more=None):
@@ -296,30 +305,14 @@ class TestRefusedReadsAreFinal:
         assert len(session.calls) == 1  # no gate retry
         defer.assert_not_called()
 
-    async def test_a_block_after_the_app_window_ran_out_is_a_rate_limit(self, no_limiter):
-        # With the app token's window spent, wafer sends the read by the web
-        # route, whose 403 is not Reddit's answer about the read.
-        class _SpentWindow(_Session):
-            fallbacks = 0
-
-            def reddit_bootstrap_state(self):
-                outcome = "ratelimit" if self.fallbacks else "served"
-                return {"app_last_outcome": outcome, "app_fallbacks": self.fallbacks}
-
-            async def get(self, *args, **kwargs):
-                self.fallbacks += 1
-                return await super().get(*args, **kwargs)
-
+    async def test_a_block_without_an_app_token_is_not_reddits_answer_about_the_read(self, no_limiter):
         url = "https://www.reddit.com/r/Python/hot.json"
-        queue = MagicMock(spec=RedditRequestQueue)
-        queue.enqueue.side_effect = _run_now
-        queue.seconds_to_json_reset.return_value = 235.7
         result = await fetch_reddit_json(
-            url, _SpentWindow([wafer.RequestBlocked("reddit", url, 403)]), queue, timeout=10
+            url, _NoToken([wafer.RequestBlocked("reddit", url, 403)]), timeout=10
         )
 
-        assert result == {"error": "Rate limited. Retry after 236s."}
-        queue.set_backoff.assert_called_once_with(429, retry_after=235.7)
+        assert "reddit_refused" not in result
+        assert "app token, which Reddit did not grant" in result["error"]
 
     async def test_returned_block_under_zero_rotations_is_treated_the_same(
         self, no_limiter
@@ -339,11 +332,10 @@ class TestRefusedReadsAreFinal:
         assert result["reddit_refused"] is True
         queue.set_backoff.assert_not_called()
 
-    async def test_comment_stream_refusal_is_reported_as_reddits_answer(self, no_limiter):
+    @pytest.mark.parametrize("answers", [_Session, _NoToken])
+    async def test_comment_stream_refusal_is_reported_as_reddits_answer(self, no_limiter, answers):
         route = route_reddit_url("https://www.reddit.com/r/Python/comments/?limit=5")
-        session = _Session(
-            [wafer.RequestBlocked("reddit", "https://www.reddit.com/", 403)]
-        )
+        session = answers([wafer.RequestBlocked("reddit", "https://www.reddit.com/", 403)])
         with _patched_session(session):
             result = await fetch_mapped_reddit(route, max_tokens=2000, timeout=10)
 
@@ -416,6 +408,16 @@ class TestGraphQLTransport:
             (429,),
         ]
 
+    async def test_a_listing_read_names_a_failed_token_or_connection(self, no_limiter):
+        url = "https://www.reddit.com/r/Python/hot.json"
+        failures = [
+            (wafer.TokenMintFailed("no token", stage="reddit_app", status_code=503), "app token, which Reddit did not grant (HTTP 503)"),
+            (wafer.ConnectionFailed(url, "no answer"), "Could not connect to Reddit"),
+        ]
+        for failure, said in failures:
+            result = await fetch_reddit_json(url, _Session([failure]), timeout=10)
+            assert said in result["error"]
+
     async def test_token_the_app_route_was_refused_is_named(self, no_limiter):
         session = _Session(
             [wafer.TokenMintFailed("no token", stage="reddit_app", status_code=403)]
@@ -426,7 +428,8 @@ class TestGraphQLTransport:
             "error": (
                 "Reddit's UserProfile read needs wafer's anonymous Reddit app "
                 "token, which Reddit did not grant (HTTP 403); retry later."
-            )
+            ),
+            "token_withheld": True,
         }
 
     async def test_blocked_graphql_is_a_refusal(self, no_limiter):
@@ -503,6 +506,115 @@ class TestThreadOverGraphQL:
 
         assert result["error"] == f"Reddit thread comments: {REDDIT_REFUSED_MESSAGE}"
         assert len(session.calls) == 2
+
+
+class TestOtherDiscussions:
+    """Reddit refuses ``/duplicates/<id>`` logged out (2026-12-24); its search finds the posts of a link."""
+
+    async def test_the_posts_of_the_same_link_are_listed_without_the_post_itself(self, no_limiter):
+        route = route_reddit_url("https://www.reddit.com/duplicates/1ys38c1/?limit=5")
+        session = _Session([Recorded("post_1ys38c1_by_id"), Recorded("search_url_1ys38c1")])
+        with _patched_session(session):
+            result = await fetch_mapped_reddit(route, max_tokens=5000, timeout=10)
+
+        post, others = result["content"].split("## Other discussions")
+        assert "https://www.reddit.com/r/worldnews/comments/1ys38c1/" in post
+        assert "4 items returned" in others
+        assert re.findall(r"/comments/(\w+)/", others) == ["1yr9mbn", "1yr78pd", "1yrfei8", "1yre7es"]
+        assert "Reddit refuses its own list of these to logged-out clients." in others
+        assert "[Next page: https://www.reddit.com/duplicates/1ys38c1/?limit=5&after=NA%3D%3D&count=5]" in others
+
+    async def test_the_url_options_reach_the_search(self, no_limiter):
+        route = route_reddit_url(
+            "https://www.reddit.com/r/worldnews/duplicates/1ys38c1/title/?sort=new&sr=Python&limit=3"
+        )
+        session = _Session([Recorded("post_1ys38c1_by_id"), wafer.RequestBlocked("reddit", GQL_URL, 403)])
+        with _patched_session(session):
+            result = await fetch_mapped_reddit(route, max_tokens=5000, timeout=10)
+
+        variables = session.calls[1][2]["json"]["variables"]
+        assert (variables["sort"], variables["pageSize"]) == ("NEW", 3)
+        assert {"key": "subreddit_names", "value": "Python"} in variables["filters"]
+        assert result["error"] == f"Reddit post search: {REDDIT_REFUSED_MESSAGE}"
+
+    async def test_results_with_another_link_are_counted_not_listed(self, no_limiter):
+        """The repository's search also finds its issue pages."""
+        route = route_reddit_url("https://www.reddit.com/duplicates/pc8aqs/?limit=8")
+        session = _Session([Recorded("post_pc8aqs_by_id"), Recorded("search_url_pc8aqs")])
+        with _patched_session(session):
+            result = await fetch_mapped_reddit(route, max_tokens=5000, timeout=10)
+
+        others = result["content"].split("## Other discussions")[1]
+        assert re.findall(r"/comments/(\w+)/", others) == ["pdxp5t"]
+        assert "Left out on this page because their link differs: 6" in others
+        assert "https://www.reddit.com/search/?q=url%3A%22github.com%2Fyt-dlp%2Fyt-dlp%22" in others
+
+    async def test_crossposts_only_applies_to_the_page_asked_for(self, no_limiter):
+        route = route_reddit_url(
+            "https://www.reddit.com/duplicates/1ys38c1/?limit=5&after=NA%3D%3D&crossposts_only=true"
+        )
+        session = _Session([Recorded("post_1ys38c1_by_id"), Recorded("search_url_1ys38c1_page2")])
+        with _patched_session(session):
+            result = await fetch_mapped_reddit(route, max_tokens=5000, timeout=10)
+
+        assert session.calls[1][2]["json"]["variables"]["afterCursor"] == "NA=="
+        others = result["content"].split("## Other discussions")[1]
+        assert re.findall(r"/comments/(\w+)/", others) == ["1yrfels"]
+        assert "Left out because they are not crossposts: 4." in others
+
+    async def test_a_text_post_gives_reddits_count_of_its_crossposts(self, no_limiter):
+        async def read(post_id):
+            route = route_reddit_url(f"https://www.reddit.com/duplicates/{post_id}/")
+            with _patched_session(_Session([Recorded(f"post_{post_id}_by_id")])):
+                return await fetch_mapped_reddit(route, max_tokens=5000, timeout=10)
+
+        assert "Reddit counts no crossposts of this text post" in (await read("1yhxdhi"))["content"]
+        assert "Reddit counts 2 crossposts of this text post" in (await read("1ym9i8v"))["error"]
+
+    @pytest.mark.parametrize(
+        ("post_id", "answer"),
+        [("4uxdbn", "Post not found."), ("zzzzzzz", "Reddit content not found.")],
+        ids=["of a banned community", "that never existed"],
+    )
+    async def test_a_post_reddit_does_not_show_is_reported_as_missing(self, no_limiter, post_id, answer):
+        route = route_reddit_url(f"https://www.reddit.com/duplicates/{post_id}/")
+        with _patched_session(_Session([Recorded(f"post_{post_id}_by_id")])):
+            result = await fetch_mapped_reddit(route, max_tokens=5000, timeout=10)
+
+        assert result["content"].endswith(answer)
+
+    async def test_an_unstructured_answer_is_an_error_not_a_missing_post(self, no_limiter):
+        route = route_reddit_url("https://www.reddit.com/duplicates/1ys38c1/")
+        with _patched_session(_Session([_gql({})])):
+            result = await fetch_mapped_reddit(route, max_tokens=5000, timeout=10)
+
+        assert "invalid" in result["error"]
+
+    @pytest.mark.parametrize(
+        ("url", "link"),
+        [
+            (
+                "https://www.nytimes.com/2026/12/22/us/politics/us-cuba-strike-planning.html?smid=url-share#x",
+                "nytimes.com/2026/12/22/us/politics/us-cuba-strike-planning.html",
+            ),
+            ("https://www.youtube.com/watch?app=desktop&v=qDrpfULNNTM&t=30s", "youtube.com/watch?v=qDrpfULNNTM"),
+            ("https://youtu.be/qDrpfULNNTM?si=x_-1", "youtu.be/qDrpfULNNTM"),
+            ("https://news.ycombinator.com/item?id=46370000", "news.ycombinator.com/item?id=46370000"),
+            ("https://example.com/page-view?id=5&v=2", "example.com/page-view?id=5&v=2"),
+            ("https://en.wikipedia.org/wiki/Mount_Everest?wprov=sfti1#Name", "en.wikipedia.org/wiki/Mount_Everest"),
+            ("https://www.youtube.com/shorts/qDrpfULNNTM?si=x_-1", "youtube.com/shorts/qDrpfULNNTM"),
+            ("https://www.youtube.com/playlist?list=PLx&si=x_-1", "youtube.com/playlist?list=PLx"),
+            (
+                "https://podcasts.apple.com/us/podcast/the-daily/id1200361736?i=1000123456789&l=fr",
+                "podcasts.apple.com/us/podcast/the-daily/id1200361736?i=1000123456789",
+            ),
+            ("https://mega.nz/#!abc!def", "mega.nz#!abc!def"),
+            ("https://[removed]/x", ""),
+            ("/r/x/comments/1orig0/title/", ""),
+        ],
+    )
+    def test_a_link_drops_share_codes_and_keeps_what_names_the_page(self, url, link):
+        assert post_link_key(url) == link
 
 
 class TestProfilesOverGraphQL:

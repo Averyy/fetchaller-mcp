@@ -1,0 +1,111 @@
+{
+ "results": [
+  {
+   "nbHits": 4435,
+   "nbPages": 139,
+   "page": 1,
+   "hitsPerPage": 32,
+   "index": "shopify_products",
+   "exhaustiveNbHits": true,
+   "query": "macbook pro 64gb",
+   "userData": [
+    {
+     "defaultListView": "false",
+     "mobileFilterPLP": "true",
+     "newMobilePLP": "true",
+     "popularFilters": "true",
+     "priceRangeHybrid": "true",
+     "relatedSearches": "true",
+     "relatedToYourSearch": "true"
+    }
+   ],
+   "hits": [
+    {
+     "title": "Apple 14\" MacBook Pro - M4 Chip - 512 GB SSD - 16 GB Unified Memory - Space Black - English",
+     "handle": "3095076-en-apple-14-macbook-pro-m4-chip-512-gb-ssd-16-gb-unified-memory-space-black-english",
+     "price": 1599.97,
+     "compare_at_price": 2099.99,
+     "sku": "3095076",
+     "objectID": "40175034597505",
+     "vendor": "apple",
+     "variants_count": 1,
+     "variant_title": "keyboard_language_22808:English|memory_size_gb_8231:16 GB|computer_colour_1000837:Space Black|computer_storage_capacity:512 GB|processor_type_ss:Apple M4",
+     "named_tags": {
+      "brand": "Apple",
+      "product_type": "Product",
+      "bopis_eligible": "True",
+      "clearance_sku": 1,
+      "model_num": "MW2U3LL/AB"
+     },
+     "fc": [
+      {
+       "fc_id": 99,
+       "inv": 0
+      },
+      {
+       "fc_id": 101,
+       "inv": 0
+      },
+      {
+       "fc_id": 218,
+       "inv": 0
+      },
+      {
+       "fc_id": 251,
+       "inv": 0
+      },
+      {
+       "fc_id": 317,
+       "inv": 0
+      },
+      {
+       "fc_id": 351,
+       "inv": 0
+      },
+      {
+       "fc_id": 361,
+       "inv": 0
+      },
+      {
+       "fc_id": 371,
+       "inv": 0
+      },
+      {
+       "fc_id": 381,
+       "inv": 0
+      }
+     ],
+     "store_inventory": [
+      {
+       "store_142": 1
+      },
+      {
+       "store_223": 1
+      },
+      {
+       "store_291": 1
+      }
+     ]
+    },
+    {
+     "title": "MSI Stealth 18 HX AI 18\" UHD+ Gaming Laptop - Intel Ultra 9-275HX - RTX5090 - 2TB SSD - 64GB RAM - Win11 Pro - Midnight Black",
+     "handle": "3115743-en-msi-stealth-18-hx-ai-18-uhd-gaming-laptop-intel-ultra-9-275hx-rtx5090-2tb-ssd-64gb-ram-win11-pro-midnight-black",
+     "price": 6299.99,
+     "compare_at_price": 6299.99,
+     "sku": "3115743",
+     "objectID": "40244285800577",
+     "vendor": "msi",
+     "variants_count": 1,
+     "variant_title": "Default",
+     "named_tags": {
+      "brand": "MSI",
+      "product_type": "Product",
+      "bopis_eligible": "False",
+      "clearance_sku": 0,
+      "model_num": "ST18HAA2XWJG025"
+     }
+    }
+   ]
+  }
+ ]
+}

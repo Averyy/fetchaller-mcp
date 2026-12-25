@@ -22,8 +22,9 @@ from __future__ import annotations
 
 import json
 import re
+from typing import NamedTuple
 
-from bs4 import BeautifulSoup, Tag
+from bs4 import BeautifulSoup, NavigableString, Tag
 
 # Containers a framework mounts into. Empty in the served HTML, filled on
 # hydration — the single clearest signal that the real page never shipped.
@@ -114,6 +115,37 @@ RATIO_MIN_HTML_BYTES = 20_000
 
 _MAX_ELEMENTS_SCANNED = 4000
 
+_CHROME_TAGS = frozenset({"header", "footer", "nav", "aside"})
+_SECTIONING_TAGS = frozenset({"article", "section"})
+_PROSE_TAGS = frozenset({"h1", "h2", "h3", "h4", "h5", "h6", "p"})
+_CELL_TAGS = frozenset({"td", "th", "dd"})
+_CHROME_ROLES = frozenset({"navigation", "banner", "contentinfo"})
+_UNREAD_TAGS = frozenset({"script", "style", "template", "noscript", "svg"})
+_MEDIA_TAGS = frozenset(
+    {"img", "video", "audio", "canvas", "iframe", "object", "embed", "input", "textarea", "select"}
+)
+_LAZY_SOURCE_ATTRIBUTES = ("data-src", "data-srcset", "data-lazy", "data-lazy-src", "data-original")
+_LOADING_PHRASE = re.compile(
+    r"(?:loading(?: (?:content|results|products|page|data))?(?: please (?:wait|hold on|stand by))?"
+    r"|please wait(?: while (?:we |the |this )?(?:\w+ ){0,3}(?:loads?|loading))?)"
+)
+_LOADER_ALT = re.compile(r"(?:loading )?(?:loader|loading|spinner)(?: (?:icon|image|animation|gif))?")
+_LOADER_FILE_WORDS = frozenset({"loader", "loading", "spinner"})
+_LOADER_FILE_TYPES = (".gif", ".svg")
+_NOT_LETTERS = re.compile(r"[^a-z]+")
+_MARKDOWN_IMAGE = re.compile(r"!\[[^\[\]\n]*\]\([^()\n]*\)")
+_MARKDOWN_TARGET = re.compile(r"\]\([^()\n]*\)")
+
+MISSING_CONTENT_CHARS = 200
+MISSING_CONTENT_EXTRACTED_CHARS = 1000
+_MISSING_MARKERS = ("empty-main", "loading-message")
+
+
+def _length_without_addresses(extracted_text: str) -> int:
+    """Length of the extracted text with images and link addresses left out."""
+    text = _MARKDOWN_TARGET.sub("]", _MARKDOWN_IMAGE.sub("", extracted_text))
+    return len(text.strip())
+
 
 def needs_dom_scan(html: str, extracted_text: str) -> bool:
     """Whether :func:`collect_markers` could possibly change the outcome.
@@ -131,7 +163,11 @@ def needs_dom_scan(html: str, extracted_text: str) -> bool:
     if text_length < max(SHELL_TEXT_CHARS, html_bytes * SHELL_TEXT_RATIO):
         return True
     lowered = html.lower()
-    return any(hint in lowered for hint in _LOADING_CLASS_HINTS)
+    if any(hint in lowered for hint in _LOADING_CLASS_HINTS):
+        return True
+    return _length_without_addresses(extracted_text) < MISSING_CONTENT_EXTRACTED_CHARS and (
+        "<main" in lowered or "role=\"main\"" in lowered or "please wait" in lowered
+    )
 
 
 def _hidden_by_class(classes: str) -> bool:
@@ -139,6 +175,20 @@ def _hidden_by_class(classes: str) -> bool:
     if not any(token in _HIDING_CLASSES or _NAMESPACED_HIDING_CLASS.fullmatch(token) for token in tokens):
         return False
     return not any(_BREAKPOINT_DISPLAY_CLASS.fullmatch(token) for token in tokens)
+
+
+def _hides(node: Tag) -> bool:
+    """Whether this one element is out of view, a closed ``<details>`` aside."""
+    if node.get("hidden") is not None or node.get("aria-hidden") == "true":
+        return True
+    style = str(node.get("style") or "").replace(" ", "").lower()
+    if "display:none" in style or "visibility:hidden" in style:
+        return True
+    if node.name == "template" or node.get("popover") is not None:
+        return True
+    if node.name == "dialog" and node.get("open") is None:
+        return True
+    return _hidden_by_class(_classes(node))
 
 
 def _is_hidden(element: Tag) -> bool:
@@ -156,40 +206,195 @@ def _is_hidden(element: Tag) -> bool:
     node: Tag | None = element
     child: Tag | None = None
     while node is not None and node.name not in ("body", "html", "[document]"):
-        if node.get("hidden") is not None or node.get("aria-hidden") == "true":
+        if _hides(node):
             return True
-        style = str(node.get("style") or "").replace(" ", "").lower()
-        if "display:none" in style or "visibility:hidden" in style:
-            return True
-        if node.name == "template" or node.get("popover") is not None:
-            return True
-        if node.name == "dialog" and node.get("open") is None:
-            return True
-        if (
-            node.name == "details"
-            and node.get("open") is None
-            and (child is None or child.name != "summary")
-        ):
-            return True
-        if _hidden_by_class(_classes(node)):
+        if node.name == "details" and node.get("open") is None and (child is None or child.name != "summary"):
             return True
         child, node = node, node.parent
     return False
+
+
+def _in_control_or_overlay_here(node: Tag) -> bool:
+    if node.name in _INLINE_OR_CONTROL_TAGS:
+        return True
+    if node.get("role") in _OVERLAY_ROLES or node.get("aria-modal") == "true":
+        return True
+    identifiers = f"{node.name} {node.get('id') or ''} {_class_text(node)}"
+    return any(word.lower() in _OVERLAY_WORDS for word in _IDENTIFIER_WORD.findall(identifiers))
 
 
 def _in_control_or_overlay(element: Tag) -> bool:
     """Whether the placeholder shows a control's or an overlay's state rather than a section's."""
     node: Tag | None = element
     while node is not None and node.name not in ("body", "html", "[document]"):
-        if node.name in _INLINE_OR_CONTROL_TAGS:
-            return True
-        if node.get("role") in _OVERLAY_ROLES or node.get("aria-modal") == "true":
-            return True
-        identifiers = f"{node.name} {node.get('id') or ''} {_class_text(node)}"
-        if any(word.lower() in _OVERLAY_WORDS for word in _IDENTIFIER_WORD.findall(identifiers)):
+        if _in_control_or_overlay_here(node):
             return True
         node = node.parent
     return False
+
+
+def _phrase(text: str) -> str:
+    return " ".join(_NOT_LETTERS.sub(" ", text.lower()).split())
+
+
+def _is_loader_image(element: Tag) -> bool:
+    """A picture that stands for waiting, by its alt text or its file name.
+
+    A lazy image carries a loader as ``src`` and the real address beside it, so
+    it is a picture still to be shown, not a section still to be filled.
+    """
+    if element.name != "img" or any(element.get(name) for name in _LAZY_SOURCE_ATTRIBUTES):
+        return False
+    alt = _phrase(str(element.get("alt") or ""))
+    if _LOADER_ALT.fullmatch(alt) or _LOADING_PHRASE.fullmatch(alt):
+        return True
+    name = str(element.get("src") or "").partition("?")[0].rpartition("/")[2]
+    if not name.lower().endswith(_LOADER_FILE_TYPES):
+        return False
+    words = _IDENTIFIER_WORD.findall(name.rpartition(".")[0])
+    return any(word.lower() in _LOADER_FILE_WORDS for word in words)
+
+
+def _is_chrome(element: Tag, in_section: bool) -> bool:
+    if element.get("role") in _CHROME_ROLES:
+        return True
+    if in_section and element.name in ("header", "footer"):
+        return False
+    return element.name in _CHROME_TAGS
+
+
+def _is_main(element: Tag) -> bool:
+    return element.name == "main" or element.get("role") == "main"
+
+
+def _is_breadcrumbs(element: Tag) -> bool:
+    """A trail back to the page, which a main region holds before its content arrives."""
+    label = f"{element.get('id') or ''} {element.get('aria-label') or ''} {_class_text(element)}"
+    return "breadcrumb" in label.lower()
+
+
+def _is_media(element: Tag) -> bool:
+    if element.name in _MEDIA_TAGS:
+        return element.get("type") != "hidden"
+    if element.name == "svg":
+        return element.get("role") == "img"
+    return "background-image" in str(element.get("style") or "")
+
+
+def _is_empty(element: Tag) -> bool:
+    return not any(
+        isinstance(child, Tag) or (type(child) is NavigableString and child.strip()) for child in element.children
+    )
+
+
+class _Place(NamedTuple):
+    """What a node inherits from the elements around it."""
+
+    main: bool = False
+    section: bool = False
+    control: bool = False
+    cell: bool = False
+    trail: bool = False
+    unseen: bool = False
+
+
+def _content_evidence(body: Tag) -> tuple[int, bool, bool, bool]:
+    """What a visitor would see outside navigation, in one pass over the page.
+
+    The pass stops once there is enough text for the page to have content.
+
+    Returns the characters of text (loading messages left out), whether the
+    page has a main region with nothing in it, whether a loading message stands
+    in the content, and whether any media does. A main region is not empty if
+    it holds media, a drawing, or text that is only out of view. An element with
+    nothing at all inside is a link target, not a main region. A short
+    breadcrumb trail is not text, its headings and paragraphs aside.
+    """
+    text = trail_text = 0
+    has_main = main_filled = False
+    loading_in_main = loading_outside = media = False
+    stack: list[tuple[object, _Place]] = [(child, _Place()) for child in body.children]
+    while stack and max(text, trail_text) < MISSING_CONTENT_CHARS:
+        node, place = stack.pop()
+        if isinstance(node, Tag):
+            main, section, control, cell, trail, unseen = place
+            if _is_breadcrumbs(node):
+                trail = True
+            elif node.name in _PROSE_TAGS:
+                trail = False
+            if _hides(node):
+                if not main:
+                    continue
+                unseen = True
+            if not main and _is_chrome(node, section):
+                continue
+            if _is_main(node) and not unseen and not _is_empty(node):
+                has_main = main = True
+                trail = False
+            control = control or (node.name != "span" and _in_control_or_overlay_here(node))
+            if not (trail or unseen):
+                if main and node.name == "svg":
+                    main_filled = True
+                if _is_media(node):
+                    if _is_loader_image(node):
+                        if not control:
+                            loading_in_main |= main
+                            loading_outside = True
+                        continue
+                    media = True
+                    main_filled |= main
+            if node.name in _UNREAD_TAGS:
+                continue
+            inner = _Place(
+                main,
+                section or node.name in _SECTIONING_TAGS,
+                control,
+                cell or node.name in _CELL_TAGS,
+                trail,
+                unseen,
+            )
+            if node.name == "details" and node.get("open") is None:
+                for child in node.children:
+                    if getattr(child, "name", None) == "summary":
+                        stack.append((child, inner))
+                    elif main:
+                        stack.append((child, inner._replace(unseen=True)))
+            else:
+                stack.extend((child, inner) for child in node.children)
+        elif type(node) is NavigableString:
+            words = " ".join(node.split())
+            if not words:
+                continue
+            message = (
+                not place.cell
+                and not any(character.isdigit() for character in words)
+                and _LOADING_PHRASE.fullmatch(_phrase(words))
+            )
+            if place.trail:
+                if not place.unseen:
+                    trail_text += len(words)
+            elif place.unseen:
+                main_filled |= not message and any(character.isalnum() for character in words)
+            elif message and not place.control:
+                loading_in_main |= place.main
+                loading_outside = True
+            else:
+                text += len(words)
+                main_filled |= place.main
+    loading = loading_in_main if has_main else loading_outside
+    return max(text, trail_text), has_main and not main_filled, loading, media
+
+
+def _missing_content_markers(body: Tag) -> list[str]:
+    text, empty_main, loading, media = _content_evidence(body)
+    if text >= MISSING_CONTENT_CHARS:
+        return []
+    markers = []
+    if empty_main:
+        markers.append("empty-main")
+    if loading and not media:
+        markers.append("loading-message")
+    return markers
 
 
 def _class_text(element: Tag) -> str:
@@ -329,6 +534,7 @@ def collect_shell_evidence(html: str) -> tuple[tuple[str, ...], dict[str, object
         if "mount-point" in markers and "loading-placeholder" in markers:
             break
 
+    markers.extend(_missing_content_markers(body))
     return tuple(markers), extract_shell_metadata(soup)
 
 
@@ -402,6 +608,20 @@ def describe(
             f"JavaScript in the browser, which fetchaller does not execute, so what follows is "
             f"the un-hydrated shell rather than the page a visitor sees. Treat 'no content' as "
             f"unknown, not as absent — look for the underlying API or feed the page calls.]"
+        ) + _salvaged_section(metadata)
+
+    missing = [marker for marker in markers if marker in _MISSING_MARKERS]
+    if missing and html_bytes >= MIN_HTML_BYTES and _length_without_addresses(extracted_text) < MISSING_CONTENT_EXTRACTED_CHARS:
+        what = (
+            "it showed only a loading message where the main content belongs"
+            if "loading-message" in missing
+            else "its main content region was empty"
+        )
+        return (
+            f"[possibly_js_rendered: this page came back without its main content: {what} when the "
+            "server sent it. The text below is real, but it is not the main content a visitor sees, "
+            "which JavaScript fills in after load and fetchaller does not run. Treat 'no results' or "
+            "a missing product, listing or article as unknown, not as absent.]"
         ) + _salvaged_section(metadata)
 
     if "loading-placeholder" in markers and text_length >= SHELL_TEXT_CHARS:

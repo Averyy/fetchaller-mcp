@@ -244,6 +244,8 @@ SELECTORS_LIST = [
     '[data-component-type="sp-detail-2"]',
     '[data-ad-details]',
 
+    '[id^="deals_countdown_timer_from_"]',
+
     # --- Amabot merchandising slots ---
     AMABOT_SLOT_SELECTOR,
 ]

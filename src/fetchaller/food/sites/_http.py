@@ -54,10 +54,12 @@ def browser_referer(url: str, page: str | None) -> str:
 class Transport:
     def __init__(self, label: str, limiter: ratelimit.DomainRateLimiter, *, timeout: float = 30,
                  max_size: int = 8 * 1024 * 1024, challenge_statuses: tuple[int, ...] = (),
-                 challenge_check=None, on_close=None, solver_first: bool = False):
+                 challenge_check=None, on_close=None, solver_first: bool = False, max_rotations: int = 0):
         self.label = label
-        # A site that refuses every plain request: given a solver, go straight to it. A plain try first would
-        # spend a request and a pacing wait out of the caller's time before the solve that has to come anyway.
+        self.max_rotations = max_rotations
+        # A site that refuses every plain request, or weighs the identity a visit starts with: given a solver, its
+        # session sends the first request too (a browser runs only when that is challenged). A plain try first would
+        # spend a request and a pacing wait out of the caller's time, and on Linux says another platform.
         self.solver_first = solver_first
         # A site's own challenge answer wafer does not recognise: ``challenge_check(resp)`` names it (or
         # returns None). Like wafer's own flag, it is read before the 429 hold, so a challenge sent as a 429 is
@@ -87,7 +89,7 @@ class Transport:
         if session is None:
             kwargs = {"browser_solver": solver} if solver is not None else {}
             session = self.sessions[solver] = wafer.AsyncSession(
-                max_retries=0, max_rotations=0, timeout=self.timeout, max_response_size=self.max_size,
+                max_retries=0, max_rotations=self.max_rotations, timeout=self.timeout, max_response_size=self.max_size,
                 follow_redirects=False, **kwargs,
             )
         return session
@@ -203,7 +205,9 @@ class Transport:
                     self.solver_until[browser_solver] = time.monotonic() + SOLVER_STICKY_SECONDS
                 return resp
             if solver is not None or browser_solver is None:
-                if browser_solver is None:
+                if browser_solver is None and self.max_rotations:
+                    why = " after a change of identity, on a request sent without the browser solver"
+                elif browser_solver is None:
                     why = " and no browser solver is available to clear it"
                 elif named_by_wafer:
                     why = " that the browser solver did not clear"

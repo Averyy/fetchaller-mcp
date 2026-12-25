@@ -1,0 +1,78 @@
+{
+ "nbHits": 34,
+ "nbPages": 2,
+ "page": 1,
+ "hitsPerPage": 32,
+ "exhaustiveNbHits": true,
+ "query": "",
+ "userData": [
+  {
+   "categorySearchBar": "true",
+   "collapsibleFilters": "true",
+   "popularFilters": "true",
+   "priceRangeHybrid": "true",
+   "ratingCheckboxes": "true"
+  },
+  {
+   "defaultListView": "false",
+   "mobileFilterPLP": "true",
+   "newMobilePLP": "true",
+   "popularFilters": "true",
+   "priceRangeHybrid": "true",
+   "relatedSearches": "true",
+   "relatedToYourSearch": "false"
+  }
+ ],
+ "hits": [
+  {
+   "title": "Apple MacBook Pro 14\" - M5 Max - 18-core CPU - 2 TB SSD - 36 GB Memory - Silver",
+   "handle": "3166423-en-apple-macbook-pro-14-m5-max-18-core-cpu-2-tb-ssd-36-gb-memory-silver",
+   "price": 5799,
+   "compare_at_price": 5799,
+   "sku": "3166423",
+   "objectID": "40670812242049",
+   "vendor": "apple",
+   "variants_count": 1,
+   "variant_title": "keyboard_language_22808:English|memory_size_gb_8231:36 GB|computer_colour_1000837:Silver|computer_storage_capacity:2 TB|processor_type_ss:Apple M5 Max",
+   "named_tags": {
+    "brand": "Apple",
+    "product_type": "Product",
+    "bopis_eligible": "False",
+    "clearance_sku": 0,
+    "model_num": "MGDQ4LL/A"
+   },
+   "fc": [
+    {
+     "fc_id": 0,
+     "inv": 0
+    }
+   ],
+   "store_inventory": []
+  },
+  {
+   "title": "Apple MacBook Pro 16\" - M5 Max - 18-core CPU - 2 TB SSD - 36 GB Memory - Space Black",
+   "handle": "3166422-en-apple-macbook-pro-16-m5-max-18-core-cpu-2-tb-ssd-36-gb-memory-space-black",
+   "price": 5999,
+   "compare_at_price": 5999,
+   "sku": "3166422",
+   "objectID": "40670812438657",
+   "vendor": "apple",
+   "variants_count": 1,
+   "variant_title": "Default",
+   "named_tags": {
+    "brand": "Apple",
+    "product_type": "Product",
+    "bopis_eligible": "False",
+    "clearance_sku": 0,
+    "model_num": "MGED4LL/A"
+   },
+   "fc": [
+    {
+     "fc_id": 0,
+     "inv": 0
+    }
+   ],
+   "store_inventory": []
+  }
+ ]
+}

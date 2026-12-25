@@ -89,6 +89,13 @@ class TestRepositoryAndRelease:
         for chrome in ("Skip to content", "notification settings", "[Branches]", "Go to file", "camo.githubusercontent.com"):
             assert chrome not in md, chrome
 
+    def test_repository_about_sidebar_appears_once(self):
+        md = _render("repo_psf_requests.html")
+
+        assert md.count("## About\n") == 1
+        assert "A simple, yet elegant, HTTP library." in md
+        assert "**54.9k** stars" in md
+
     def test_release_page_keeps_the_changelog_and_drops_compare_assets_and_reactions(self):
         md = _render("release_psf_requests_v2.32.3.html")
 

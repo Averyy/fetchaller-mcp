@@ -10,20 +10,18 @@
 >   The marker names whichever container dropped the most children, so it
 >   reports the `jobs` array rather than the half-written record inside it or
 >   the one-key root wrapper. It stays truthy, so presence checks still work.
-> - **Fix 2 (continuation / `offset`) — NOT DONE.** Paging a large array through
->   this tool is still not possible. For Ashby specifically the structured route
->   makes it moot: `https://jobs.ashbyhq.com/openai` renders all 747 postings
->   grouped by team. The raw `api.ashbyhq.com` URL is the unstructured path.
+> - **Fix 2 (continuation / `offset`) — DONE in 3.9.7.** The marker carries
+>   `next_offset`, and `fetch` takes it back as `offset`. On 2026-12-24 the board
+>   (878 jobs, 14.5 MB) read in 15 parts at `maxTokens` 250000 from one request,
+>   every id once and in order. `https://jobs.ashbyhq.com/openai` still lists the
+>   postings by team in one read.
 > - **Fix 3 (skip truncation when the host spills to a file) — NOT DONE.** The
 >   spill is the MCP host's, not this server's; nothing here can see it.
 > - **Fix 4 (error instead of truncating) — NOT DONE**, and deliberately: with
 >   counts in the marker, a truncated array is now loud enough to act on, so
 >   refusing to answer would lose data for no gain.
-> - **The cache-collision lead (last section) — UNRESOLVED, no mechanism found.**
->   Checked and ruled out: `normalize_url` discriminates fully on
->   scheme/host/port/path/query; each `run_isolated` call gets its own process
->   and pipes, so there is no shared pool to cross payloads in; `ashby.py` holds
->   no module-level mutable state. Left open rather than closed.
+> - **The cache-collision lead (last section) — CLOSED 2026-12-24, not
+>   fetchaller's.** The note in that section names the likely cause.
 >
 > The operational rule at the bottom of this report can be relaxed but not
 > dropped: element counts are now self-reporting, so "check the returned count
@@ -144,6 +142,13 @@ If the payload is going to end up in a file regardless, truncating it beforehand
    consistent with it. A hard error is recoverable. A quiet wrong answer is not.
 
 ## Second, separate defect: large-output cache collision across parallel callers
+
+> **CLOSED 2026-12-24: not fetchaller's. The most likely cause is known, but not confirmed against that
+> day's session.** Claude Code before 2.1.326 saved a long MCP result as
+> `tool-results/mcp-<server>-<tool>-<milliseconds>.txt`, so two results from parallel agents in one session
+> that landed in the same millisecond shared one file, and the second agent was pointed at the first one's
+> payload (anthropics/claude-code#105138, fixed 2026-11-16). At 3.5.2 fetchaller stored no JSON answer and
+> built a session per fetch, and a stress test crossed none of 379 concurrent answers.
 
 Observed the same day, in the same sweep, and I believe it is unrelated to the truncation issue
 above.

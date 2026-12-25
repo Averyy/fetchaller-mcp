@@ -9,6 +9,8 @@ map position.
   (doc_id 29067770479589887, its own variables), sent as the page sends it.
 - ``listing_28591161730557064.json`` / ``..._images.json``: the listing detail and photo queries for
   https://www.facebook.com/marketplace/item/28591161730557064/.
+- ``search_replay_toronto_desk_radius5.json`` (2026-12-24): "desk", newest first, radius 5 km around
+  43.6532,-79.3832 (central Toronto); three listings, without sellers, photos and tracking.
 """
 
 import json
@@ -33,6 +35,7 @@ from fetchaller.facebook_marketplace.graphql import (
     parse_search_response,
 )
 from fetchaller.facebook_marketplace.search import format_search_results
+from fetchaller.marketplace.search import search_marketplace as unified_search
 
 _FIXTURES = Path(__file__).parent / "fixtures" / "facebook_marketplace"
 SEARCH_ANSWER = g.decode_graphql_body((_FIXTURES / "search_replay_ottawa_kayak.json").read_text())
@@ -266,7 +269,7 @@ class TestFormatSearchResults:
     def test_recorded_search(self):
         result = format_search_results(parse_search_response(SEARCH_ANSWER), "kayak", "Ottawa", 65)
         assert result.startswith(
-            'Facebook Marketplace: "kayak" | Ottawa | 65km\n\n'
+            'Facebook Marketplace: "kayak" | Ottawa | 65km radius (Facebook also lists items from farther away)\n\n'
             "1. **Kayak**\n"
             "   CA$225 (was CA$275) | Gatineau, Quebec\n"
             f"   https://www.facebook.com/marketplace/item/{LISTING_ID}/\n\n"
@@ -356,3 +359,22 @@ class TestGetListing:
             "## Photos (2)\n\n- [Photo 1](https://scontent.xx.fbcdn.net/"
         )
         assert content.endswith(f"**Link:** https://www.facebook.com/marketplace/item/{LISTING_ID}/")
+
+
+class TestRadiusHeader:
+    async def test_the_header_says_listings_from_outside_the_radius_are_included(self, monkeypatch):
+        answer = json.loads((_FIXTURES / "search_replay_toronto_desk_radius5.json").read_text())
+
+        async def geocode(location):
+            return {"latitude": 43.6532, "longitude": -79.3832, "name": "Toronto, Ontario"}
+
+        async def request(doc_id, variables):
+            return answer
+
+        monkeypatch.setattr(g, "geocode_location", geocode)
+        monkeypatch.setattr(g, "graphql_request", request)
+
+        out = await unified_search("desk", "toronto", platforms=["facebook"])
+
+        assert "Toronto, Ontario | 50km radius (Facebook also lists items from farther away)" in out["content"]
+        assert "Kitchener, Ontario" in out["content"]

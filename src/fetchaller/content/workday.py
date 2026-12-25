@@ -183,8 +183,31 @@ def _stringify(value) -> str:
                 rendered.append(s)
         return "; ".join(rendered)
     if isinstance(value, dict):
-        return json.dumps(value, ensure_ascii=False)
+        return _named_value(value) or json.dumps(value, ensure_ascii=False)
     return str(value)
+
+
+_REFERENCE_CODE_KEYS = frozenset({"id", "alpha2Code"})
+
+
+def _named_value(value: dict) -> str:
+    """A Workday reference (``descriptor`` plus ids) as the names it holds.
+
+    Empty when the object holds anything else, so the caller keeps all of it.
+    """
+    name = value.get("descriptor")
+    if not isinstance(name, str) or not name.strip():
+        return ""
+    also: list[str] = []
+    for key, inner in value.items():
+        if key == "descriptor" or key in _REFERENCE_CODE_KEYS:
+            continue
+        inner_name = _named_value(inner) if isinstance(inner, dict) else ""
+        if not inner_name:
+            return ""
+        if inner_name not in name:
+            also.append(inner_name)
+    return f"{name} ({'; '.join(also)})" if also else name
 
 
 _POSTING_SKIP = frozenset({

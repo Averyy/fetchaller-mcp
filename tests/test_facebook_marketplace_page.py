@@ -186,7 +186,7 @@ class TestSearchMarketplaceUrl:
         out = await fb_search.search_marketplace(KAYAK_URL)
 
         assert out["content"].startswith(
-            'Facebook Marketplace: "kayak" | Ottawa | 65km\n\n'
+            'Facebook Marketplace: "kayak" | Ottawa | 65km radius (Facebook also lists items from farther away)\n\n'
             "1. **Kayak**\n"
             "   CA$225 (was CA$275) | Gatineau, Quebec\n"
         )

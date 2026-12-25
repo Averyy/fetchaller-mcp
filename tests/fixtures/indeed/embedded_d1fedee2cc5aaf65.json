@@ -1,0 +1,53 @@
+{
+ "status": "success",
+ "body": {
+  "jobKey": "d1fedee2cc5aaf65",
+  "datePublished": null,
+  "salaryInfoModel": {
+   "salaryMin": 74000,
+   "salaryMax": 95000,
+   "salaryType": "YEARLY",
+   "salaryCurrency": "CAD"
+  },
+  "hiringInsightsModel": {
+   "age": "30+ days ago"
+  },
+  "jobMetadataFooterModel": {
+   "age": "30+ days ago"
+  },
+  "jobInfoWrapperModel": {
+   "jobInfoModel": {
+    "jobInfoHeaderModel": {
+     "jobTitle": "Software Engineer I (entry level)",
+     "companyName": "Identity Digital",
+     "formattedLocation": "Toronto, ON M2N 6L4",
+     "salaryMin": null,
+     "salaryMax": null,
+     "salaryType": null,
+     "salaryCurrency": null
+    },
+    "jobMetadataHeaderModel": {
+     "jobType": "Full-time"
+    },
+    "showExpiredHeader": false,
+    "expiredJobMetadataModel": null,
+    "structuredDataJobSummaryModel": {
+     "jobTypeAndShiftSectionApp": {
+      "jobType": [
+       "Full-time"
+      ],
+      "shiftAndSchedule": [
+       "On call"
+      ]
+     }
+    },
+    "jobDescriptionSectionModel": {
+     "jobDetailsSection": {
+      "isJobExpired": false
+     }
+    },
+    "sanitizedJobDescription": "<div>\n <p><b>Summary / Objective</b></p>\n <p>As a Software Engineer I, you will contribute to building and delivering production features for Identity Digital's Top Level Domain (TLD) Registry Platform. Demonstrating strong self-motivation and initiative, you will collaborate with experienced engineers to design, build, and test scalable, reliable software systems by converting complex technical challenges into robust, production-ready solutions.</p>\n <p>This role reports to the Sr. Director, Software Engineering.</p>\n <p><b>What You'll Do</b></p>\n <p>Our team is leveraging many of the AWS cloud technologies like AWS aurora Postgresql, ECS (elastic containers), lambda, API-gateway, dynamodb, glue, and step functions just to highlight a few. We continue to expand our use of cloud technologies.</p>\n <ul>\n  <li>Develop, implement, and support technical solutions that align with business requirements throughout the software development lifecycle</li>\n  <li>Troubleshoot issues, identify root causes, and recommend improvements to enhance system performance and maintainability</li>\n  <li>Provide on-call system support to ensure reliability and stability of business operations</li>\n  <li>Demonstrate a strong commitment to continuous improvement and system efficiency</li>\n  <li>Actively models and promotes Identity Digital’s core values through day-to-day interactions, behaviors, and decision-making</li>\n  <li>Other duties as assigned</li>\n </ul>\n <p><b>Who You Are / What You Bring:</b></p>\n <ul>\n  <li>0+ years of relevant experience developing enterprise software with object-oriented programming languages like C# .NET, Java, or other major languages.</li>\n  <li>Bachelor’s degree in Computer Science or Software Engineering. Master’s degree preferred. or combination of education and experience</li>\n  <li>Experience working with cloud technologies, service-oriented architecture (SOA), service bus, and queuing technologies are strong assets</li>\n  <li>Experience writing web applications and services, background services, and class libraries</li>\n  <li>Experience with SQL (MS-SQL / MySQL / PostgreSQL), SQL query language, NoSQL</li>\n  <li>Proficient in troubleshooting technical problems</li>\n  <li>Strong verbal and written communication skills</li>\n  <li>Ability to work across time zones as part of a global organization as needed</li>\n  <li>Reliable transportation to the workplace</li>\n </ul>\n <p><b>Physical Requirements</b></p>\n <ul>\n  <li>Prolonged periods of sitting at a desk and working on a computer</li>\n  <li>Must be able to lift up to 15 pounds at times</li>\n </ul>\n <p><b>Salary Range</b></p>\n <p>The base salary range for this full-time position is CAD $74,000 - $95,000 (flexibility based on experience) plus additional benefits. In addition, the successful candidate will be eligible to receive other compensation from time to time in the form of discretionary and/or nondiscretionary bonuses and long-term incentive plan. Actual compensation will be influenced by a candidate’s qualifications, internal employee equity considerations, and location. We will not ask for information about a candidate's current or past compensation for purposes of developing an offer of employment.</p>\n <p>Note: Benefits programs are subject to eligibility requirements and may vary in certain locations.</p>\n <p><b>A few things to know about us</b></p>\n <p>Identity Digital is an Equal Opportunity Employer and does not discriminate based on race, color, religion, sex, age, national origin, veteran status, marital status, sexual orientation, gender identity, disability or any other category prohibited by local, state or federal law. This policy applies to all aspects of employment, including recruitment, placement, promotion, transfer, demotion, compensation, benefits, social and recreational activities, and termination.</p>\n <p><b>Background Check Statement</b></p>\n <p>At the time of an offer, you will be required to complete a background check. Any offer is contingent upon a satisfactory background check.</p>\n <p><b>Sponsorship Statement</b></p>\n <p>Please note that work sponsorship for this position may not be available now or in the future. While we strive to support our candidates, not all roles will qualify. Eligibility will be reviewed on a case-by-case basis.</p>\n <p><b>Accommodation Statement</b></p>\n <p>We are committed to the full inclusion of all qualified individuals. As part of this commitment, Identity Digital will ensure that persons with disabilities are provided reasonable accommodations. If reasonable accommodation is needed to participate in the job application or interview process, please contact our Recruiting Team at careers@identity.digital.</p>\n</div>"
+   }
+  }
+ }
+}

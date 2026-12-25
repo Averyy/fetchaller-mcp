@@ -1101,6 +1101,10 @@ def post_data(node: dict) -> dict | None:
     domain = _string(node.get("domain"), 255)
     if domain:
         data["domain"] = domain
+    root = node.get("crosspostRoot")
+    original = root.get("post") if isinstance(root, dict) else None
+    if isinstance(original, dict) and _string(original.get("id"), 32):
+        data["crosspost_parent"] = original["id"]
     content = node.get("content")
     markdown = content.get("markdown") if isinstance(content, dict) else None
     if is_self and isinstance(markdown, str):

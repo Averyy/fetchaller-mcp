@@ -13,9 +13,11 @@ import asyncio
 import json
 import math
 import multiprocessing
+import os
 import re
 import sys
 import threading
+from contextlib import suppress
 from multiprocessing.connection import Connection
 from urllib.parse import urljoin, urlsplit
 
@@ -116,6 +118,18 @@ def _process_context() -> multiprocessing.context.BaseContext:
     return multiprocessing.get_context("spawn")
 
 
+def _leave_deleted_folder() -> None:
+    """Move to ``/`` when the folder the server was started in is gone.
+
+    Starting a process reads the working folder, so once a client deleted it
+    (a removed git worktree) every parse failed, and so did a restart there.
+    """
+    try:
+        os.getcwd()
+    except OSError:
+        os.chdir("/")
+
+
 def _html_runtime_probe() -> None:
     """No-op clean child used to initialize the production start runtime."""
 
@@ -132,6 +146,7 @@ def _warm_html_process_runtime_sync() -> None:
             name="fetchaller-parser-runtime-probe",
             daemon=True,
         )
+        _leave_deleted_folder()
         process.start()
         process.join(timeout=30)
         if process.is_alive():
@@ -1261,8 +1276,9 @@ class _ParserStart:
             self._close_stop_and_release()
             return False
         try:
+            _leave_deleted_folder()
             self._process.start()
-        except BaseException:
+        except BaseException as exc:
             release_slot = False
             try:
                 self._close_and_stop()
@@ -1272,6 +1288,8 @@ class _ParserStart:
                     release_slot = self._claim_cleanup()
                 if release_slot:
                     self._handle.release_from_thread()
+            with suppress(OSError, ValueError):
+                print(f"An isolated parser could not be started: {type(exc).__name__}: {exc}", file=sys.stderr)
             raise
         with self._lock:
             self._started = self._finished = True

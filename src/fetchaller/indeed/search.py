@@ -180,30 +180,31 @@ async def get_indeed_job(
 
     This is the mirror: several ATS platforms serve a list fine and gate the
     posting body behind a session or an "unsupported browser" check. Indeed
-    carries the same body in plain HTML, with a structured salary band and a
-    validThrough date no other indexed board publishes.
+    carries the same body, with a structured salary band.
     """
     key = " ".join(str(job_key or "").split())
     if not key.isalnum():
         return {"error": "job_key must be the alphanumeric Indeed key from a ?jk= URL."}
 
+    failures: list[str] = []
     try:
         async with asyncio.timeout(timeout):
             session = await api._get_session(browser_solver)
-            job = await api.fetch_job(key, session=session)
+            job = await api.fetch_job(key, session=session, failures=failures)
             if job is None:
                 return {
                     "error": (
-                        f"Indeed posting {key} carried no JobPosting data. The key "
-                        "may be wrong, or the posting may have been removed."
+                        f"Indeed has no posting {key} (404). The key may be "
+                        "wrong, or the posting may have been removed."
                     )
                 }
             return {"content": render_job(job), "content_type": "markdown"}
     except TimeoutError as exc:
-        return {"error": timeout_error("Indeed fetch", timeout, exc)}
-    except api.IndeedBlockedError:
-        return {"error": "Indeed declined the request or served a challenge. Retry shortly."}
-    except api.IndeedUnavailableError:
-        return {"error": "Indeed is not responding correctly. Try again shortly."}
+        answered = f" Before that, {'; '.join(failures)}." if failures else ""
+        return {"error": timeout_error("Indeed fetch", timeout, exc) + answered}
+    except api.IndeedBlockedError as exc:
+        return {"error": f"Indeed declined posting {key} or served a challenge ({exc}). Retry shortly."}
+    except api.IndeedUnavailableError as exc:
+        return {"error": f"Indeed did not return posting {key} ({exc}). Try again shortly."}
     except Exception as exc:  # noqa: BLE001 - surfaced as a tool error
         return {"error": f"Indeed fetch failed ({type(exc).__name__})."}

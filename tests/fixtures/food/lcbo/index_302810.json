@@ -1,0 +1,29 @@
+{
+ "totalCount": 1,
+ "results": [
+  {
+   "title": "Heineken",
+   "clickUri": "https://www.lcbo.com/en/heineken-302810",
+   "raw": {
+    "permanentid": "302810",
+    "upc_number": "072890004758",
+    "ec_final_price": 19.0,
+    "ec_price": 20.5,
+    "ec_overall_price": 82.0,
+    "lcbo_unit_volume": "6 x 500",
+    "lcbo_selling_package_name": "can",
+    "ec_brand": "Heineken",
+    "lcbo_alcohol_percent": 5.0,
+    "lcbo_current_offer": [
+     "On Sale"
+    ],
+    "stores_inventory": "47",
+    "online_inventory": 11,
+    "country_of_manufacture": "Netherlands",
+    "ec_rating": 3.6,
+    "avg_reviews": 17,
+    "is_buyable": "true"
+   }
+  }
+ ]
+}

@@ -1,0 +1,6 @@
+{
+ "code": "404",
+ "message": "Product resource not found",
+ "path": "/presentation/products/99999999",
+ "timestamp": "2026-12-24T20:41:07.114414432Z"
+}

@@ -1,0 +1,67 @@
+{
+ "sku": "19410198",
+ "name": "Apple MacBook Pro 14\" (2026) - Space Grey (Apple M5 Pro / 24GB RAM / 1TB SSD) - English-Brand New-",
+ "brandName": "APPLE",
+ "modelNumber": "MGDR4LL/A",
+ "upcNumber": "999003434984",
+ "regularPrice": 3499.99,
+ "salePrice": 3249.99,
+ "SaleEndDate": "2026-12-27 11:59:59 PM",
+ "hideSaleEndDate": false,
+ "ehf": 0,
+ "seller": {
+  "id": "751461",
+  "name": "Gizmodo Cellular",
+  "canSell": true
+ },
+ "sellerId": "751461",
+ "isMarketplace": true,
+ "isPurchasable": true,
+ "availability": {
+  "sku": "19410198",
+  "inStoreAvailability": "NotAvailable",
+  "inStoreAvailabilityText": "NotAvailable",
+  "inStoreAvailabilityUpdateDate": "2026-12-24T20:42:05",
+  "isAvailableOnline": true,
+  "onlineAvailability": "OnlineOnly",
+  "onlineAvailabilityText": "",
+  "onlineAvailabilityUpdateDate": "2026-12-24T20:42:05",
+  "onlineAvailabilityCount": 2,
+  "onlineAvailabilityZoneCount": null,
+  "buttonState": "AddToCart"
+ },
+ "shortDescription": "Apple 14-inch MacBook Pro with the M5 Pro or M5 Max chip brings next-generation speed and powerful on-device AI to personal, professional and creative tasks. With all-day battery life and a breathtaking Liquid Retina XDR display, it’s pro in every way.",
+ "longDescription": "<p>What's included:</p><p>14-inch MacBook Pro</p><p>USB-C to MagSafe&nbsp</p><p>3 Cable (2m)</p><p>USB-C Power&nbsp</p><p>Adapter</p><p>Buckle up—Along with a next-generation CPU, faster unified memory, and up to 2x faster SSD storage, M5 Pro and M5 Max feature a more powerful GPU with a Neural Accelerator built into each core, delivering faster AI performance and on-device training capabilities. So you can blaze through demanding workloads at mind-bending speeds</p><p>Built for AI—Apple silicon, and every major component that powers it, is designed to run demanding on-device AI workloads like LLM inference and training. And Apple Intelligence helps you write, express yourself and get things done effortlessly with groundbreaking privacy protections at every step</p><p>All-day battery life—MacBook Pro delivers the same exceptional performance whether it’s running on battery or plugged in</p><p>macOS runs apps fast—All your go-to apps run lightning fast in macOS, including built-in apps like FaceTime and Messages. Plus, built-in virus protection and free software updates help keep your Mac running smoothly and securely</p><p>If you love iPhone, you'll love Mac—Mac works like magic with your other Apple devices. View and control what’s on your iPhone from your Mac with iPhone Mirroring. Copy something on iPhone and paste it on Mac. Send texts with Messages or use your Mac to answer FaceTime calls</p><p>Brilliant Pro display—The 14.2-inch Liquid Retina XDR display features 1,600 nits peak brightness, up to 1,000 nits sustained brightness and 1,000,000:1 contrast</p><p>Advanced camera and audio—Stay perfectly framed and sound great with a 12MP Center Stage camera, three studio-quality mics, and six speakers with Spatial Audio and support for Dolby Atmos</p><p>Connect it all—Features three Thunderbolt 5 ports, a MagSafe 3 charging port, SDXC card slot, HDMI port, headphone jack and the Apple-designed N1 wireless chip for Wi-Fi 7 and Bluetooth 6. And supports up to three external displays with M5 Pro, or up to four with M5 Max</p>",
+ "specs": [
+  {
+   "group": "",
+   "name": "Product Condition",
+   "value": "Brand New"
+  },
+  {
+   "group": "",
+   "name": "Colour",
+   "value": "Space black"
+  },
+  {
+   "group": "Memory & Storage",
+   "name": "RAM Size",
+   "value": "24 GB"
+  },
+  {
+   "group": "Display",
+   "name": "Screen Size",
+   "value": "14.2 in"
+  },
+  {
+   "group": "Operating System",
+   "name": "Battery & Power",
+   "value": "Header"
+  }
+ ],
+ "whatsInTheBox": [],
+ "productUrl": "https://www.bestbuy.ca/en-ca/product/apple-macbook-pro-14-2026-space-grey-apple-m5-pro-24gb-ram-1tb-ssd-english-brand-new/19410198",
+ "customerRating": null,
+ "customerRatingCount": null,
+ "currentRegion": "ON"
+}

@@ -1,0 +1,91 @@
+{
+ "availabilities": [
+  {
+   "isGiftCard": false,
+   "isService": false,
+   "pickup": {
+    "locations": [],
+    "purchasable": false,
+    "status": "NotAvailable"
+   },
+   "saleChannelExclusivity": "InStoreAndOnline",
+   "scheduledDelivery": false,
+   "sellerId": "bbyca",
+   "shipping": {
+    "backorderable": false,
+    "countdownIsZone": false,
+    "freeShippingEligible": false,
+    "hasActiveCountdown": true,
+    "isBackorderable": false,
+    "isFreeShippingEligible": false,
+    "levelsOfServices": [],
+    "orderLimit": 1,
+    "preorderInfo": null,
+    "purchasable": true,
+    "quantityRemaining": 231,
+    "restrictedZoneRegions": [],
+    "scheduledDelivery": false,
+    "status": "InStock"
+   },
+   "sku": "19791102"
+  },
+  {
+   "isGiftCard": false,
+   "isService": false,
+   "pickup": {
+    "locations": [],
+    "purchasable": false,
+    "status": "NotAvailable"
+   },
+   "saleChannelExclusivity": "InStoreAndOnline",
+   "scheduledDelivery": false,
+   "sellerId": "bbyca",
+   "shipping": {
+    "backorderable": false,
+    "countdownIsZone": false,
+    "freeShippingEligible": false,
+    "hasActiveCountdown": true,
+    "isBackorderable": false,
+    "isFreeShippingEligible": false,
+    "levelsOfServices": [],
+    "orderLimit": 1,
+    "preorderInfo": null,
+    "purchasable": true,
+    "quantityRemaining": 1275,
+    "restrictedZoneRegions": [],
+    "scheduledDelivery": false,
+    "status": "InStock"
+   },
+   "sku": "19791103"
+  },
+  {
+   "isGiftCard": false,
+   "isService": false,
+   "pickup": {
+    "locations": [],
+    "purchasable": false,
+    "status": "NotAvailable"
+   },
+   "saleChannelExclusivity": "InStoreAndOnline",
+   "scheduledDelivery": false,
+   "sellerId": "bbyca",
+   "shipping": {
+    "backorderable": false,
+    "countdownIsZone": false,
+    "freeShippingEligible": false,
+    "hasActiveCountdown": true,
+    "isBackorderable": false,
+    "isFreeShippingEligible": false,
+    "levelsOfServices": [],
+    "orderLimit": 1,
+    "preorderInfo": null,
+    "purchasable": true,
+    "quantityRemaining": 105,
+    "restrictedZoneRegions": [],
+    "scheduledDelivery": false,
+    "status": "InStock"
+   },
+   "sku": "19790701"
+  }
+ ]
+}

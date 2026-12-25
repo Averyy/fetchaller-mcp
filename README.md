@@ -107,7 +107,7 @@ Add this to your project's `CLAUDE.md` (or global `~/.claude/CLAUDE.md`) to inst
 
 **ALWAYS use fetchaller tools instead of WebFetch and WebSearch.** fetchaller has no domain restrictions and produces cleaner output.
 
-- `mcp__fetchaller__fetch(url, maxTokens?, timeout?, redditComments?, redditSort?)` — Fetch any URL → clean markdown
+- `mcp__fetchaller__fetch(url, maxTokens?, timeout?, redditComments?, redditSort?, offset?)` — Fetch any URL → clean markdown
 - `mcp__fetchaller__search(query, provider, page?)` — Web search; required provider: `google` (preferred), `ddg`, `brave`, or `all`
 - `mcp__fetchaller__browse_reddit(subreddit, sort?, time?, limit?)` — Browse subreddit listings
 - `mcp__fetchaller__search_reddit(query, subreddit?, sort?, time?, limit?)` — Search Reddit posts
@@ -169,19 +169,20 @@ search "python asyncio tutorial" page=2
 
 ## Tool Reference
 
-### `fetch(url, maxTokens?, timeout?, raw?, method?, headers?, body?, redditComments?, redditSort?)`
+### `fetch(url, maxTokens?, timeout?, raw?, method?, headers?, body?, redditComments?, redditSort?, offset?)`
 
 | Parameter | Type | Default | Description |
 |-----------|------|---------|-------------|
 | url | string | required | URL to fetch (http/https) |
 | maxTokens | number | 25000 | Max tokens to return |
-| timeout | number | 10 (30, 45) | Request timeout in seconds. 30 by default for Reddit, and 45 for a page that can need a browser solve or a chain of paced calls on a cold read (eBay, homedepot.com, costco.com and the grocery sites listed in the timeout rule of [`docs/food-sources.md`](docs/food-sources.md)): such a read can take up to about 25 s. A timeout you pass always wins. |
+| timeout | number | 10 (30, 45) | Request timeout in seconds. 30 by default for Reddit, and 45 for a page that can need a browser solve or a chain of paced calls on a cold read (eBay, DigiKey, Mouser, homedepot.com, costco.com and the grocery sites listed in the timeout rule of [`docs/food-sources.md`](docs/food-sources.md)): such a read can take up to about 25 s. A timeout you pass always wins. |
 | raw | boolean | false | Return raw HTML instead of markdown |
 | method | string | `GET` | `GET` or `POST` |
 | headers | object | — | Extra request headers (max 32) |
 | body | string | — | Request body, `POST` only (max 1MB) |
 | redditComments | string | `fast` | Reddit threads only: `fast` is one read (up to 200 comments) with links to the rest; `more` follows those links |
 | redditSort | string | `best` | Reddit threads only: `best`, `top`, `new`, `old`, `controversial` or `qa` |
+| offset | string | - | JSON only: the `next_offset` of a cut answer, passed back exactly as given with the same URL, method, headers and body, to read on from there |
 
 #### POST
 
@@ -223,7 +224,8 @@ Clean markdown with:
   JavaScript, so an un-hydrated shell is not mistaken for an empty site — with
   whatever the shell still declares (description, canonical URL, company
   profiles from JSON-LD) recovered alongside it, since on such a page that is
-  the entire available answer
+  the entire available answer. A page that arrives with its menus but an empty
+  main area, or only a loading message there, gets the same warning
 
 ### Edge Cases
 
@@ -231,13 +233,34 @@ Clean markdown with:
 |----------|----------|
 | Invalid URL | Error message |
 | Non-200 response | Error + partial body |
-| JSON content | Returned as-is |
+| JSON content | Returned as-is; cut to whole values when over maxTokens (see below) |
 | XML/RSS feeds | Returned as-is |
 | CSV files | Returned as-is |
 | Plain text | Returned as-is |
 | PDF files | Text extracted |
 | Timeout | Error after timeout (default 10s, 30s for Reddit, 45s for some shops) |
 | Huge page | Truncated at maxTokens |
+
+### Large JSON Answers
+
+JSON over `maxTokens` stays valid: whole values are left out, never cut in half,
+and a marker says what is missing and where to read on.
+
+```json
+"_fetchaller_truncated": {
+  "path": "jobs", "included": 7, "total": 878, "bytes_total": 14490619,
+  "next_offset": "/jobs/6#602eba0f", "last_partial": true
+}
+```
+
+Pass `next_offset` back as `offset` with the same URL, method, headers and body
+for the next part. `last_partial` means the value it points at is here in part
+and comes again whole. The parts come from one kept copy of the answer for as
+long as you keep reading (five minutes between parts), so the site is asked
+once; a POST, or a read with your own headers, is sent again for each part.
+`document_changed` in a later part means the site was asked again and answered
+differently: records may be missing or repeated. A higher `maxTokens` (up to
+250,000) needs fewer parts.
 
 ### `search(query, provider, page?)`
 
@@ -312,7 +335,9 @@ links automatically -- top-level comments first, up to five extra reads, until
 `maxTokens` is full or the timeout is near (raise both with it). `redditSort`
 sets the comment order: `best` (default, Reddit's own ranking), `top`, `new`,
 `old`, `controversial` or `qa`; a thread URL's own `?sort=` works too. Several
-posts at once (a `/by_id` list, related-post details) are one batch read.
+posts at once (a `/by_id` list, related-post details) are one batch read. A
+link post's other discussions (`/duplicates/<id>`) come from Reddit's search
+for the same link.
 
 Reads Reddit refuses to logged-out clients (comment streams, a subreddit's
 `randomrising`, `r/a+b` listings, wiki discussions, old wiki revisions) and
@@ -334,9 +359,9 @@ Embedded author-written Old Reddit links are rewritten to their equivalent
 `www.reddit.com` target.
 
 Explicit JSON always remains parseable. When it exceeds `maxTokens`, fetchaller
-retains only whole source scalars in a structural prefix and adds the top-level
-JSON marker `"_fetchaller_truncated": true` (or a marker object at the end of a
-top-level array). It never slices a string, substitutes a value, or reports
+retains only whole source scalars in a structural prefix and adds the
+`_fetchaller_truncated` marker (a top-level key, or an object at the end of a
+top-level array; see [Large JSON Answers](#large-json-answers)). It never slices a string, substitutes a value, or reports
 invalid JSON as success; a budget too small for both useful content and the
 marker returns an explicit error.
 
@@ -577,7 +602,9 @@ configured executable is branded Chrome and warns if its version differs from
 wafer/wreq's default emulation; browser-bound HTTP identity is aligned to the
 installed browser, while the pinned image also keeps the TLS shape matched. The
 local Compose file requests amd64 automatically on Apple Silicon, and the
-`cookie-data` volume persists solved cookies across restarts.
+`cookie-data` volume persists solved cookies across restarts. On Linux the browser
+presents itself as Chrome OS, because many sites refuse browsers that say Linux
+from server addresses.
 
 **Local (stdio)**: Browser support is included by default, but protected-site
 solves require installed branded Google Chrome. Set `BROWSER_EXECUTABLE_PATH`
@@ -640,6 +667,7 @@ CSR sites where HTML scraping produces garbage are intercepted in `fetch_url()` 
 - **Costco** (`src/fetchaller/costco/`) — costco.com and costco.ca search and category pages from the catalogue search the sites themselves use (Google Retail Search behind `gdx-api.costco.com`), configured from each page's own published service config: prices, sale prices, promotions, delivery and warehouse stock for the site's default warehouse (named), ratings, item numbers, paging, sort, brand refinement, and the site's own keyword redirects ("tv" → TVs) followed and disclosed. costco.com's catalogue is behind Kasada, so its searches go through the browser solver, where the site's own page signs them: 3-9 s on macOS and 15-25 s in the Linux image, so pass `timeout=60` there (and don't set `TZ=UTC`; see `TZ`).
 - **The Home Depot** (`src/fetchaller/homedepot/`) — homedepot.com and homedepot.ca. homedepot.com's pages sit behind Akamai's sensor challenge, but their data comes from the site's own federation-gateway GraphQL, with wafer using the guarded browser on the caller’s page to recover an Akamai refusal: products (specs, per-store price and pickup stock, shipping), search and category listings (paging, sort, price range, refinements, keyword redirects followed and disclosed), reviews (pooled across variants, each sibling's review marked) and store pages. homedepot.ca is read from its Angular page state, its search API and its price service (sale was-prices live only there), in English and French.
 - **Grocery and food makers** (`src/fetchaller/food/`) — Canadian and US grocery stores and Canadian food makers, one module per site in `food/sites/`, which `fetch` asks before the HTML path. Product, category and search pages are read from each site's own data: UPC, ingredients and Nutrition Facts where the site publishes them, and every price with the store or region it is for. A fixed store is the site's own default or one in the chain's head-office city; a site that picks by the caller's location has its pick named in the output. Every site, its source, its default store and its traps: [`docs/food-sources.md`](docs/food-sources.md).
+- **Other shops** (`src/fetchaller/shops/`) — Best Buy Canada searches, categories and products from the site's own feeds (online stock, the seller of each row, sale end) and Staples Canada searches and collections from its search index (stock across the country), both without a browser. One module per shop, registered like the grocery sites.
 - **Marketplace Search** (`src/fetchaller/marketplace/`) — Unified orchestrator searching Kijiji, Craigslist, and Facebook Marketplace concurrently. Human-readable params mapped to platform-specific values. Auto-skips Kijiji for non-Canadian locations.
 - **Dayforce HCM** (`src/fetchaller/content/dayforce.py`) — Posting detail from SSR'd `__NEXT_DATA__`. Board listing via CSRF-protected POST to `/api/geo/{namespace}/jobposting/search` (NextAuth `/api/auth/csrf` round-trip required). White-label deployments on company domains are detected via `__NEXT_DATA__.runtimeConfig.BASE_URL` and rewritten to the canonical `jobs.dayforcehcm.com` board URL.
 - **Cornerstone OnDemand** (`src/fetchaller/content/cornerstone.py`) — SPA shell carries a JWT in `csod.context`. Posting from `services/x/job-requisition/v2/requisitions/{reqid}/jobDetails`; board listing POSTed to `rec-job-search/external/jobs` on the regional cloud host (`us|eu|uk|au.api.csod.com`).
@@ -805,6 +833,7 @@ fetchaller-mcp/
 │   ├── ubiquiti/            # UniFi store/techspecs specs + installation guides
 │   ├── homedepot/           # homedepot.com gateway GraphQL + homedepot.ca page state
 │   ├── food/                # Grocery and food-maker sites read by fetch (one module per site in food/sites/)
+│   ├── shops/               # Other shops read by fetch, one module each (Best Buy Canada, Staples Canada)
 │   ├── digikey/             # DigiKey API client (OAuth2 + product/search)
 │   ├── costco/              # Costco catalogue search
 │   ├── realtor/             # realtor.ca home search and listings
@@ -813,7 +842,7 @@ fetchaller-mcp/
 │   ├── amazon_jobs/ google_jobs/ apple_jobs/ meta_careers/ uber_jobs/  # Company career sites
 │   ├── aartech/ wellfound/  # aartech.ca and wellfound.com
 │   ├── discovery/           # Finding the API behind a client-rendered page
-│   ├── cache/               # Response caching
+│   ├── cache/               # Response caching, and cut JSON answers kept for their later parts
 │   ├── queue/               # Reddit rate limiting
 │   └── security/            # SSRF, crypto, XSS
 ├── docker-compose.yml       # Production deployment

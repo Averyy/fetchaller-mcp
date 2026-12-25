@@ -13,6 +13,9 @@ def visible(text: str | None) -> str:
 
 
 def _forms(word: str) -> set[str]:
+    article, elided, rest = word.partition("'")
+    if elided:
+        return _forms(article + rest) | _forms(rest)
     forms = {word}
     if len(word) > 3 and word.endswith("s"):
         forms.add(word[:-1])
@@ -23,9 +26,20 @@ def _forms(word: str) -> set[str]:
     return forms
 
 
+def _plain(text: str) -> str:
+    """``text`` in lower case without accents or ligatures: "Téléviseur" is "televiseur", "œufs" is "oeufs"."""
+    text = text.casefold().replace("œ", "oe").replace("æ", "ae")
+    return "".join(c for c in unicodedata.normalize("NFD", text) if not unicodedata.combining(c))
+
+
+_APOSTROPHE = re.compile(r"\b([cdjlmnst]|qu)['’](?=\w{2})|['’]")
+
+
 def _tokens(text: str) -> list[str]:
-    """Lower-case words; an apostrophe joins rather than splits ("Reese's" is "reeses", singular "reese")."""
-    return re.findall(r"[a-z0-9]+", re.sub(r"['’]", "", (text or "").lower()))
+    """Plain words. An apostrophe joins rather than splits ("Reese's" is "reeses", singular "reese"), except that one
+    after a French article stays ("d'ecran"), so that the word counts with the article and without it."""
+    joined = _APOSTROPHE.sub(lambda found: f"{found[1]}'" if found[1] else "", _plain(text or ""))
+    return re.findall(r"[a-z0-9]+(?:'[a-z0-9]+)?", joined)
 
 
 def query_words(query: str) -> list[str]:

@@ -447,8 +447,22 @@ SELECTORS_LIST = [
 # ---------------------------------------------------------------------------
 
 
+def _drop_narrow_screen_copies(soup: BeautifulSoup) -> None:
+    """Drop a narrow-screen block (the repo "About") the wide layout repeats exactly."""
+
+    def said(el):
+        return list(el.stripped_strings), [a.get("href") for a in el.find_all("a")]
+
+    wide = [said(el) for el in soup.select('[class*="HideWhenNarrow"]')]
+    for el in soup.select('[class*="NarrowOnly"]'):
+        if said(el) in wide:
+            el.decompose()
+
+
 def strip_github_junk(soup: BeautifulSoup) -> None:
     """Remove GitHub-specific junk that CSS selectors can't easily catch."""
+    _drop_narrow_screen_copies(soup)
+
     # Remove login links (sign in to fork/star/watch)
     for tag in list(soup.find_all("a", href=True)):
         href = tag["href"].strip()

@@ -4,3 +4,6 @@ Real Amazon product pages, captured live through fetchaller's fetch path
 comments, `<link>` and `<meta>` tags, which renders the same Markdown. The
 visitor's delivery location (the "Deliver to" / "Delivering to" lines) and IP
 address are replaced with `[scrubbed]`. Nothing else is edited.
+
+`amazon_ca_dp_B09B8V1LZ3_deal.trimmed.html` (2026-12-24) keeps only the title and price column of a page on a
+limited-time deal, without scripts, styles, SVG, comments, `<link>` and `<meta>`.

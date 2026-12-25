@@ -1,0 +1,89 @@
+{
+ "currentPage": 1,
+ "total": 807194,
+ "totalPages": 33634,
+ "pageSize": 24,
+ "redirectUrl": null,
+ "products": [
+  {
+   "sku": "19949772",
+   "name": "Grand Theft Auto VI (PS5) - Code in Box",
+   "customerRating": 4.79,
+   "customerRatingCount": 1065,
+   "regularPrice": 109.99,
+   "salePrice": 109.99,
+   "saleEndDate": null,
+   "hideSaleEndDate": true,
+   "seller": null,
+   "sellerId": null,
+   "ehf": 0.0,
+   "isMarketplace": false,
+   "isClearance": false,
+   "isInStoreOnly": false,
+   "isPreorderable": false,
+   "categoryIds": [
+    "26516",
+    "621715",
+    "17582853",
+    "17583386"
+   ],
+   "categoryName": "PS5 Games",
+   "primaryParentCategoryId": "17583386",
+   "productUrl": "/en-ca/product/grand-theft-auto-vi-ps5-code-in-box/19949772",
+   "currentRegion": "ON"
+  },
+  {
+   "sku": "19206091",
+   "name": "Meta Quest 3S 128GB VR Headset with 3-Month Trial of Meta Horizon+",
+   "customerRating": 4.76,
+   "customerRatingCount": 3009,
+   "regularPrice": 479.99,
+   "salePrice": 431.99,
+   "saleEndDate": 1798182000000,
+   "hideSaleEndDate": false,
+   "seller": null,
+   "sellerId": null,
+   "ehf": 0.0,
+   "isMarketplace": false,
+   "isClearance": false,
+   "isInStoreOnly": false,
+   "isPreorderable": false,
+   "categoryIds": [
+    "26516",
+    "1269307",
+    "36783"
+   ],
+   "categoryName": "Virtual Reality Headsets",
+   "primaryParentCategoryId": "36783",
+   "productUrl": "/en-ca/product/meta-quest-3s-128gb-vr-headset-with-3-month-trial-of-meta-horizon/19206091",
+   "currentRegion": "ON"
+  },
+  {
+   "sku": "19451577",
+   "name": "Apple AirPods Pro 3 Noise Cancelling True Wireless Earbuds with MagSafe Charging Case",
+   "customerRating": 4.21,
+   "customerRatingCount": 286,
+   "regularPrice": 299.99,
+   "salePrice": 259.99,
+   "saleEndDate": 1798441200000,
+   "hideSaleEndDate": false,
+   "seller": null,
+   "sellerId": null,
+   "ehf": 0.0,
+   "isMarketplace": false,
+   "isClearance": false,
+   "isInStoreOnly": false,
+   "isPreorderable": false,
+   "categoryIds": [
+    "659699",
+    "21268",
+    "24921",
+    "22457277"
+   ],
+   "categoryName": "Wireless Earbuds & Earphones",
+   "primaryParentCategoryId": "22457277",
+   "productUrl": "/en-ca/product/apple-airpods-pro-3-noise-cancelling-true-wireless-earbuds-with-magsafe-charging-case/19451577",
+   "currentRegion": "ON"
+  }
+ ]
+}

@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Authenticating...</title>
+  <style>html{visibility: hidden; background:#fff;}</style>
+  <script>
+    (function() {
+      var targetBase = "https://www.indeed.com/account/login?branding=login-required&from=bot-detection-anonymous-scrubbed&continue=";
+      function go(rayId) {
+        var finalUrl = targetBase + encodeURIComponent(window.location.href);
+        if (rayId) finalUrl += "&rayid=" + encodeURIComponent(rayId);
+        window.location.replace(finalUrl);
+      }
+
+      fetch(window.location.href, { method: 'HEAD', cache: 'no-store' })
+        .then(res => go(res.headers.get('cf-ray')))
+        .catch(() => go(''));
+    })();
+  </script>
+</head>
+<body>Redirecting to login...<script>window.__CF$cv$params={r:'scrubbed',t:'scrubbed',u:'scrubbed',ut:'scrubbed',i:60};(function(){if(!document.body)return;var l=window.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/precursor/main.js?ray=scrubbed',s=document.createElement('script');s.src=o?new URL(u,o).href:u;document.head.appendChild(s);})();</script></body>
+</html>

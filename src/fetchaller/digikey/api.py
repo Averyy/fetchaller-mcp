@@ -356,7 +356,8 @@ async def get_product(
         client_secret: DigiKey client secret. Falls back to DIGIKEY_CLIENT_SECRET env var.
 
     Returns:
-        {"content": markdown_string} on success, {"error": message} on failure.
+        {"content": markdown_string} on success, {"error": message} on failure, with ``"unavailable": True`` when the
+        API itself could not answer (rate limit, HTTP error, timeout) and the page may still be read.
     """
     client_id = client_id or os.environ.get("DIGIKEY_CLIENT_ID", "")
     client_secret = client_secret or os.environ.get("DIGIKEY_CLIENT_SECRET", "")
@@ -408,10 +409,12 @@ async def get_product(
             token_manager._token_expires = 0.0
             return {"error": "DigiKey API authentication failed. Check DIGIKEY_CLIENT_ID and DIGIKEY_CLIENT_SECRET."}
         if e.response.status_code == 429:
-            return {"error": "DigiKey API rate limit exceeded. Try again in a moment."}
-        return {"error": f"DigiKey API error: HTTP {e.response.status_code}"}
+            return {"error": "DigiKey API rate limit exceeded. Try again in a moment.", "unavailable": True}
+        return {"error": f"DigiKey API error: HTTP {e.response.status_code}", "unavailable": True}
     except httpx.TimeoutException:
-        return {"error": "DigiKey API request timed out."}
+        return {"error": "DigiKey API request timed out.", "unavailable": True}
+    except httpx.TransportError as e:
+        return {"error": f"DigiKey API could not be reached ({type(e).__name__}).", "unavailable": True}
     except Exception as e:
         _log(f"Unexpected error: {e}")
         return {"error": f"DigiKey API error: {e}"}

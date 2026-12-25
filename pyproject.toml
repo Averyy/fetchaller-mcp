@@ -1,6 +1,6 @@
 [project]
 name = "fetchaller-mcp"
-version = "3.9.6"
+version = "3.9.7"
 description = "MCP server that fetches any URL and returns clean markdown - no domain restrictions. Uses wafer for TLS fingerprint impersonation to bypass bot protection."
 license = "MIT"
 requires-python = ">=3.12"
@@ -8,7 +8,7 @@ keywords = ["mcp", "claude", "fetch", "web", "markdown", "wafer"]
 dependencies = [
     "mcp>=2.4.1,<3",
     "jsonschema>=4.20.0",
-    "wafer-py[browser]==0.8.3",
+    "wafer-py[browser]==0.8.5",
     "fastapi>=0.136.1",
     "uvicorn>=0.46.0",
     "pydantic>=2.13.4",

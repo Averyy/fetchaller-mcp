@@ -16,6 +16,9 @@ behind DataDome. Measured 2026-12-07 with plain wafer, no challenge, from the ma
   (``_discover_*``) when the site answers an action with its page instead of a result.
 - DataDome gates a cold POST (403 challenge) but not a GET: any GET in the session (``/robots.txt``
   is the cheapest) issues the cookie a POST then rides on.
+- Given a solver, its session sends every request, the first included, so the site meets one identity. On a Linux
+  server that identity is Chrome OS, which DataDome passed in the browser 29 of 29 times, and Linux 8 of 14 (wafer's
+  measurement, 2026-12-24).
 
 Traps, each of which fails by rendering something plausible:
 
@@ -63,7 +66,7 @@ limiter = ratelimit.DomainRateLimiter(min_interval=2.0, jitter=(0.2, 0.6))
 # dropped with the sessions.
 _scanned_chunks: OrderedDict[str, str] = OrderedDict()
 MAX_CHUNKS = 6
-transport = Transport("London Drugs", limiter, on_close=_scanned_chunks.clear)
+transport = Transport("London Drugs", limiter, on_close=_scanned_chunks.clear, solver_first=True)
 
 # Next server-action ids of the 2026-12-07 build (W4Io9A_swmLHWapghyco7); refreshed when stale.
 _actions = {

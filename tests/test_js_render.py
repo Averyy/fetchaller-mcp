@@ -13,9 +13,11 @@ from pathlib import Path
 
 import pytest
 
+from fetchaller.content.html import html_to_markdown
 from fetchaller.content.js_render import (
     SHELL_TEXT_CHARS,
     collect_markers,
+    collect_shell_evidence,
     describe,
     needs_dom_scan,
 )
@@ -426,3 +428,70 @@ def test_describe_connection_failure_passes_a_certificate_mismatch_reason_throug
     out = describe_connection_failure("the server's certificate does not cover shop.example.org")
     assert "certificate does not cover shop.example.org" in out
     assert out.startswith("Connection error:")
+
+
+async def _note_for(path: str) -> str | None:
+    """The note a saved page gets, by the steps ``fetch`` takes with the generic HTML path."""
+    html = (FIXTURES / path).read_text(encoding="utf-8")
+    markdown, _ = await html_to_markdown(html, timeout=120)
+    if not needs_dom_scan(html, markdown):
+        return None
+    markers, metadata = collect_shell_evidence(html)
+    return describe(markers, len(html), markdown, metadata)
+
+
+class TestMainContentMissing:
+    """Real captures: pages that answer 200 with their chrome and none of their content."""
+
+    @pytest.mark.parametrize(
+        ("path", "reason"),
+        [
+            ("js_render/beerstore_product_loading.html", "a loading message"),
+            ("js_render/staples_search_empty_main.html", "main content region was empty"),
+            ("js_render/staples_collection_empty_main.html", "main content region was empty"),
+        ],
+    )
+    async def test_the_page_is_reported(self, path, reason):
+        note = await _note_for(path)
+
+        assert note is not None
+        assert "possibly_js_rendered" in note
+        assert reason in note
+
+    @pytest.mark.parametrize(
+        "path",
+        [
+            pytest.param("food/mapleleaf_product_nolabel.html", id="product inside an unclosed header"),
+            pytest.param("craigslist/search_ottawa_bicycle.html", id="listings outside an empty main"),
+            pytest.param("food/pusateris_search_empty.html", id="search with no results"),
+            pytest.param("github/release_psf_requests_v2.32.3.html", id="loading messages in a complete page"),
+        ],
+    )
+    async def test_a_page_with_its_content_is_not_reported(self, path):
+        assert await _note_for(path) is None
+
+
+_HOURS = "Our workshop closes at noon on Friday and opens again on Monday morning. " * 6
+
+
+@pytest.mark.parametrize(
+    "body",
+    [
+        pytest.param(f'<main><div class="page has-breadcrumbs"><h1>Hours</h1><p>{_HOURS}</p></div></main>', id="has-breadcrumbs"),
+        pytest.param(f'<main><article class="no-breadcrumbs"><div>{_HOURS}</div></article></main>', id="no-breadcrumbs"),
+        pytest.param(f'<main><section id="breadcrumb-and-title"><h1>Shipped</h1><p>{_HOURS}</p></section></main>', id="breadcrumb-and-title"),
+        pytest.param(f'<main><div style="visibility:hidden"><p>{_HOURS}</p></div></main>', id="fades in by style"),
+        pytest.param(f'<main><div class="invisible"><p>{_HOURS}</p></div></main>', id="fades in by class"),
+        pytest.param(f"<main><details><summary></summary><p>{_HOURS}</p></details></main>", id="closed details"),
+        pytest.param("<main><h1>Shipment 118</h1><table><tr><th>Stage</th><td>Loading</td></tr></table></main>", id="loading in a table"),
+        pytest.param("<main><h1>Dock 4</h1><p>Loading: 45%</p></main>", id="loading progress"),
+        pytest.param('<main id="content" tabindex="-1"></main><div><h1>Hours</h1><p>Open 9 to 5.</p></div>', id="skip-link target"),
+        pytest.param('<main><svg viewBox="0 0 9 9"><path d="M0 0L9 9"/></svg></main>', id="inline drawing"),
+    ],
+)
+async def test_a_complete_short_page_is_not_reported(body):
+    html = f"<html><head><title>Depot</title><!--{'x' * 500}--></head><body>{body}</body></html>"
+    markdown, _ = await html_to_markdown(html, timeout=120)
+    markers, metadata = collect_shell_evidence(html)
+
+    assert describe(markers, len(html), markdown, metadata) is None

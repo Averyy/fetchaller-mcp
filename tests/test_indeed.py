@@ -6,10 +6,16 @@ trimmed to the parts the parsers read: a search for nurses in Toronto (15 cards 
 postings, and the 404 for a key that does not exist. Indeed's visitor tracking keys
 and the visitor's IP-derived country and city are scrubbed, as is the serving
 datacentre label in the postings' ``jobResultTrackingKey`` ("5-scrubbed-3-...").
+
+Recorded on 2026-12-24: the JSON the results page opens a posting with, for a live
+posting and an expired one, cut to the fields the parser reads, and the HTTP 401
+sign-in page Indeed now answers a posting page with (its request ids scrubbed). The
+404 for an unknown key is the same "Not found" page at both addresses.
 """
 
 from __future__ import annotations
 
+import asyncio
 import json
 from pathlib import Path
 from types import SimpleNamespace
@@ -19,6 +25,9 @@ import wafer
 
 from fetchaller import server
 from fetchaller.indeed import api, render, search
+from fetchaller.indeed.url import extract_indeed_job_key
+from fetchaller.tools.fetch import fetch_url
+from tests.test_fetch_integration import _PATCH_SSRF
 
 FIXTURES = Path(__file__).parent / "fixtures" / "indeed"
 
@@ -33,11 +42,20 @@ NO_RESULTS = _fixture("search_zzqxjvqq.html")
 POSTING_HOURLY = _fixture("viewjob_5251771128bda164.html")
 POSTING = _fixture("viewjob_d1fedee2cc5aaf65.html")
 NOT_FOUND = _fixture("viewjob_0000000000000000_404.html")
+EMBEDDED = _fixture("embedded_d1fedee2cc5aaf65.json")
+EMBEDDED_EXPIRED = _fixture("embedded_d6e7885e8f3efead_expired.json")
+LOGIN = _fixture("viewjob_login_401.html")
+
+
+def _data_url(key: str) -> str:
+    return f"https://ca.indeed.com/viewjob?viewtype=embedded&jk={key}&spa=1"
+
 
 RECORDED = {
     "https://ca.indeed.com/jobs?q=nurse&l=Toronto": (200, SEARCH),
-    "https://ca.indeed.com/viewjob?jk=d1fedee2cc5aaf65": (200, POSTING),
-    "https://ca.indeed.com/viewjob?jk=0000000000000000": (404, NOT_FOUND),
+    _data_url("d1fedee2cc5aaf65"): (200, EMBEDDED),
+    _data_url("d6e7885e8f3efead"): (200, EMBEDDED_EXPIRED),
+    _data_url("0000000000000000"): (404, NOT_FOUND),
 }
 
 
@@ -329,14 +347,73 @@ class TestPostingPageData:
 
 
 class TestGetJob:
-    async def test_a_posting_is_read(self, monkeypatch):
-        _on(monkeypatch, Replay())
+    async def test_a_posting_is_read_from_its_json(self, monkeypatch):
+        session = _on(monkeypatch, Replay())
         content = (await search.get_indeed_job("d1fedee2cc5aaf65"))["content"]
         assert content.startswith("# Software Engineer I \\(entry level\\)")
+        assert "- **Salary:** $74,000 - $95,000 annually CAD" in content
+        assert "- **URL:** https://ca.indeed.com/viewjob?jk=d1fedee2cc5aaf65" in content
+        assert session.urls == [_data_url("d1fedee2cc5aaf65")]
+
+    async def test_an_expired_posting_is_marked(self, monkeypatch):
+        _on(monkeypatch, Replay())
+        content = (await search.get_indeed_job("d6e7885e8f3efead"))["content"]
+        assert content.startswith("# AD HEOR")
+        assert "Indeed marks this posting expired" in content
 
     async def test_an_unknown_key_is_not_found_rather_than_declined(self, monkeypatch):
-        # Indeed answers a key it does not have with a 404 "Not found" page.
-        _on(monkeypatch, Replay())
+        session = _on(monkeypatch, Replay())
         error = (await search.get_indeed_job("0000000000000000"))["error"]
         assert "may have been removed" in error
         assert "declined" not in error
+        assert session.urls == [_data_url("0000000000000000")]
+
+    async def test_a_refused_json_read_falls_back_to_the_posting_page(self, monkeypatch):
+        session = _on(monkeypatch, Replay({
+            _data_url("d1fedee2cc5aaf65"): (401, LOGIN),
+            "https://ca.indeed.com/viewjob?jk=d1fedee2cc5aaf65": (200, POSTING),
+        }))
+        content = (await search.get_indeed_job("d1fedee2cc5aaf65"))["content"]
+        assert content.startswith("# Software Engineer I")
+        assert session.urls == [_data_url("d1fedee2cc5aaf65"), "https://ca.indeed.com/viewjob?jk=d1fedee2cc5aaf65"]
+
+    async def test_when_both_are_refused_the_error_says_what_each_answered(self, monkeypatch):
+        challenge = wafer.ChallengeDetected("cloudflare", _data_url("d1fedee2cc5aaf65"), 403)
+        _on(monkeypatch, Replay({
+            _data_url("d1fedee2cc5aaf65"): challenge,
+            "https://ca.indeed.com/viewjob?jk=d1fedee2cc5aaf65": (401, LOGIN),
+        }))
+        error = (await search.get_indeed_job("d1fedee2cc5aaf65"))["error"]
+        assert "cloudflare" in error and "401" in error
+        assert "may have been removed" not in error
+
+    @pytest.mark.parametrize("host", ["ca.indeed.com", "www.indeed.com"])
+    async def test_fetch_reads_a_posting_link(self, monkeypatch, host):
+        """fetch returned the sign-in page's HTTP 401 for the link this tool prints."""
+        session = _on(monkeypatch, Replay())
+        with _PATCH_SSRF:
+            result = await fetch_url(f"https://{host}/viewjob?jk=d1fedee2cc5aaf65&from=serp", max_tokens=10_000)
+        assert result["content"].startswith("# Software Engineer I")
+        assert session.urls == [_data_url("d1fedee2cc5aaf65")]
+
+    async def test_fetch_keeps_the_first_answer_when_the_page_runs_out_of_time(self, monkeypatch, virtual_clock):
+        """fetch's own timer went off first, and "timed out" replaced what Indeed had answered."""
+        class SilentPage(Replay):
+            async def get(self, url, **kwargs):
+                if url not in self.answers:
+                    await asyncio.sleep(3600)
+                return await super().get(url, **kwargs)
+
+        _on(monkeypatch, SilentPage({_data_url("d1fedee2cc5aaf65"): (401, LOGIN)}))
+        with _PATCH_SSRF:
+            result = await fetch_url("https://ca.indeed.com/viewjob?jk=d1fedee2cc5aaf65", timeout=20)
+        assert "Indeed returned 401" in result["error"]
+
+    @pytest.mark.parametrize("url", [
+        "https://ca.indeed.com/jobs?q=nurse&l=Toronto&vjk=d1fedee2cc5aaf65",
+        "https://ca.indeed.com/viewjob",
+        "https://indeed.com.evil.example/viewjob?jk=d1fedee2cc5aaf65",
+        "https://notindeed.com/viewjob?jk=d1fedee2cc5aaf65",
+    ])
+    def test_other_addresses_are_no_posting_link(self, url):
+        assert extract_indeed_job_key(url) is None

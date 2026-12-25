@@ -471,3 +471,28 @@ class TestOriginClearance:
         api._origin_cleared = True
         await api.close_session()
         assert api._origin_cleared is False
+
+
+@pytest.mark.asyncio
+async def test_two_map_searches_do_not_share_a_cached_answer():
+    """A /map URL carries its whole search in the fragment."""
+    from fetchaller.cache.response_cache import ResponseCache
+    from fetchaller.security.ssrf import HostVerdict
+    from fetchaller.tools.fetch import fetch_url
+
+    async def public(host):
+        return HostVerdict(host, False, ["93.184.216.34"])
+
+    async def read(url, **kwargs):
+        return {"content": f"results for {url}"}
+
+    cache = ResponseCache()
+    first = "https://www.realtor.ca/map#ZoomLevel=10&GeoIds=g30_dpz89rm7&Sort=6-D"
+    second = "https://www.realtor.ca/map#ZoomLevel=10&GeoIds=g30_c2b2nq00&Sort=6-D"
+    with (
+        patch("fetchaller.tools.fetch.check_host", public),
+        patch("fetchaller.realtor.search.get_realtor", read),
+    ):
+        answers = [(await fetch_url(u, cache=cache))["content"] for u in (first, second, first)]
+
+    assert answers == [f"results for {u}" for u in (first, second, first)]

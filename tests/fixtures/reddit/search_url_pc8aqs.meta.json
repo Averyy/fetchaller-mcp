@@ -1,0 +1,39 @@
+{
+ "captured": "2026-12-24",
+ "request": {
+  "method": "POST",
+  "url": "https://gql-fed.reddit.com/",
+  "json": {
+   "operationName": "SearchPosts",
+   "variables": {
+    "filters": [
+     {
+      "key": "time_range",
+      "value": "all"
+     },
+     {
+      "key": "nsfw",
+      "value": "0"
+     }
+    ],
+    "pageSize": 8,
+    "productSurface": "android",
+    "query": "url:\"github.com/yt-dlp/yt-dlp\"",
+    "sort": "COMMENTS"
+   },
+   "extensions": {
+    "persistedQuery": {
+     "version": 1,
+     "sha256Hash": "615b36e7dfafab21d903a94d16cb5fd5404c36efa765fd4ab8cca2f8c42f7476"
+    }
+   }
+  }
+ },
+ "status": 200,
+ "headers": {
+  "content-type": "application/graphql-response+json"
+ },
+ "url": "https://gql-fed.reddit.com/",
+ "emulation": "reddit_app",
+ "body_file": "search_url_pc8aqs.json"
+}

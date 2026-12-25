@@ -64,6 +64,22 @@ async def test_timeout_does_not_block_loop_and_next_worker_recovers(monkeypatch)
 
 
 @pytest.mark.asyncio
+async def test_a_server_whose_working_folder_was_deleted_starts_and_parses(tmp_path, monkeypatch) -> None:
+    folder = tmp_path / "worktree"
+
+    def lose_the_working_folder():
+        folder.mkdir()
+        monkeypatch.chdir(folder)
+        folder.rmdir()
+
+    lose_the_working_folder()
+    monkeypatch.setattr(html, "_PROCESS_RUNTIME_WARM", False)
+    await html.warm_html_process_runtime()
+    lose_the_working_folder()
+    assert await run_isolated(_identity, "parsed", timeout=_PARSER_BUDGET) == "parsed"
+
+
+@pytest.mark.asyncio
 async def test_hostile_marker_html_is_inspected_off_event_loop() -> None:
     html = '<html><body><div id="grnhse_app">' + ("<div>" * 180_000) + ("</div>" * 180_000) + "</body></html>"
     stop = asyncio.Event()

@@ -24,6 +24,8 @@ from fetchaller.mouser.api import (
     search_by_keyword,
     search_by_part_number,
 )
+from fetchaller.tools.fetch import fetch_url
+from tests.test_fetch_integration import _PARSER_BUDGET, _PATCH_SSRF, MockResponse, MockWaferSession, _patch_wafer
 
 FIXTURES = Path(__file__).parent / "fixtures" / "mouser"
 INVALID_KEY = "fetchaller-test-invalid-key"
@@ -39,8 +41,9 @@ def _recorded(name: str, endpoint: str) -> httpx.Response:
     )
 
 
-def _status(code: int) -> httpx.Response:
-    return httpx.Response(code, request=httpx.Request("POST", "https://api.mouser.com/api/v2/search/partnumber"))
+def _status(code: int, **body) -> httpx.Response:
+    request = httpx.Request("POST", "https://api.mouser.com/api/v2/search/partnumber")
+    return httpx.Response(code, request=request, **body)
 
 
 def _client(*answers):
@@ -197,3 +200,35 @@ class TestGetProduct:
             result = await get_product("https://www.mouser.com/ProductDetail/TI/LM358P", api_key="test-key")
         assert "error" in result
         assert "timed out" in result["error"].lower()
+
+    @pytest.mark.asyncio
+    async def test_the_page_is_read_when_the_api_is_rate_limited(self, monkeypatch):
+        """fetch returned the API's HTTP 429 as its answer, though the product page itself could be read."""
+        monkeypatch.setenv("MOUSER_API_KEY", "test-key")
+        url = "https://www.mouser.com/ProductDetail/Texas-Instruments/LM358P"
+        client = _client(_status(429))
+        page = MockResponse((FIXTURES / "lm358p.html").read_bytes(), "text/html", 200, url)
+        with (
+            _PATCH_SSRF,
+            _patch_wafer(MockWaferSession({url: page})),
+            patch("fetchaller.mouser.api.httpx.AsyncClient", return_value=client),
+        ):
+            result = await fetch_url(url, timeout=_PARSER_BUDGET, max_tokens=10_000)
+        assert client.post.call_count == 1
+        assert "LM358P" in result["content"]
+
+    @pytest.mark.asyncio
+    @pytest.mark.parametrize("status", [403, 200])
+    async def test_the_error_names_the_daily_limit_when_the_page_fails_too(self, monkeypatch, status):
+        """Mouser puts its limit in the body of an HTTP 403, and only "HTTP 403" was reported."""
+        monkeypatch.setenv("MOUSER_API_KEY", "test-key")
+        url = "https://www.mouser.com/ProductDetail/Texas-Instruments/LM358P"
+        limit = {"Code": "TooManyRequests", "Message": "Maximum calls per day exceeded.", "ResourceKey": "MaxCallPerDay"}
+        with (
+            _PATCH_SSRF,
+            _patch_wafer(MockWaferSession({url: MockResponse(b"", "text/html", 503, url)})),
+            patch("fetchaller.mouser.api.httpx.AsyncClient", return_value=_client(_status(status, json={"Errors": [limit]}))),
+        ):
+            result = await fetch_url(url, timeout=_PARSER_BUDGET)
+        assert "Maximum calls per day exceeded." in result["error"]
+        assert "HTTP 503" in result["error"]

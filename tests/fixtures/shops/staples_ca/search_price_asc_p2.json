@@ -1,0 +1,979 @@
+{
+ "nbHits": 1976,
+ "nbPages": 62,
+ "page": 1,
+ "hitsPerPage": 32,
+ "exhaustiveNbHits": false,
+ "query": "office chair",
+ "userData": [
+  {
+   "categorySearchBar": "true",
+   "collapsibleFilters": "true",
+   "popularFilters": "true",
+   "priceRangeHybrid": "true",
+   "ratingCheckboxes": "true"
+  },
+  {
+   "defaultListView": "false",
+   "mobileFilterPLP": "true",
+   "newMobilePLP": "true",
+   "popularFilters": "true",
+   "priceRangeHybrid": "true",
+   "relatedSearches": "true",
+   "relatedToYourSearch": "false"
+  }
+ ],
+ "hits": [
+  {
+   "title": "Office Star Soft Wheel Casters, 5 Pack",
+   "handle": "1479722-en-office-star-soft-wheel-casters-5-pack",
+   "price": 29.49,
+   "compare_at_price": 29.49,
+   "sku": "1479722",
+   "objectID": "19666739068997",
+   "vendor": "office_star",
+   "variants_count": 1,
+   "variant_title": "Default",
+   "named_tags": {
+    "brand": "Office Star",
+    "product_type": "Product",
+    "bopis_eligible": "False",
+    "clearance_sku": 0,
+    "model_num": "SW70"
+   },
+   "fc": [
+    {
+     "fc_id": 0,
+     "inv": 119
+    }
+   ],
+   "store_inventory": [
+    {
+     "store_275": 1
+    }
+   ]
+  },
+  {
+   "title": "Fellowes Adjustable Footrest (48121)",
+   "handle": "437243-en-fellowes-adjustable-footrest-48121",
+   "price": 34.99,
+   "compare_at_price": 42.99,
+   "sku": "437243",
+   "objectID": "19666877448261",
+   "vendor": "fellowes",
+   "variants_count": 1,
+   "variant_title": "Default",
+   "named_tags": {
+    "brand": "Fellowes",
+    "product_type": "Product",
+    "bopis_eligible": "True",
+    "clearance_sku": 0,
+    "model_num": "48121"
+   },
+   "fc": [
+    {
+     "fc_id": 99,
+     "inv": 29
+    },
+    {
+     "fc_id": 101,
+     "inv": 9
+    },
+    {
+     "fc_id": 218,
+     "inv": 4
+    },
+    {
+     "fc_id": 251,
+     "inv": 3
+    },
+    {
+     "fc_id": 317,
+     "inv": 1
+    },
+    {
+     "fc_id": 351,
+     "inv": 32
+    },
+    {
+     "fc_id": 361,
+     "inv": 0
+    },
+    {
+     "fc_id": 371,
+     "inv": 64
+    },
+    {
+     "fc_id": 381,
+     "inv": 15
+    }
+   ],
+   "store_inventory": [
+    {
+     "store_2": 3
+    },
+    {
+     "store_3": 2
+    },
+    {
+     "store_4": 3
+    },
+    {
+     "store_5": 2
+    },
+    {
+     "store_7": 2
+    },
+    {
+     "store_8": 3
+    },
+    {
+     "store_9": 2
+    },
+    {
+     "store_10": 3
+    },
+    {
+     "store_11": 3
+    },
+    {
+     "store_12": 3
+    },
+    {
+     "store_14": 3
+    },
+    {
+     "store_15": 4
+    },
+    {
+     "store_16": 7
+    },
+    {
+     "store_18": 1
+    },
+    {
+     "store_19": 3
+    },
+    {
+     "store_21": 4
+    },
+    {
+     "store_23": 3
+    },
+    {
+     "store_25": 1
+    },
+    {
+     "store_26": 3
+    },
+    {
+     "store_27": 1
+    },
+    {
+     "store_30": 3
+    },
+    {
+     "store_31": 3
+    },
+    {
+     "store_32": 3
+    },
+    {
+     "store_34": 2
+    },
+    {
+     "store_36": 2
+    },
+    {
+     "store_37": 1
+    },
+    {
+     "store_38": 5
+    },
+    {
+     "store_39": 3
+    },
+    {
+     "store_40": 2
+    },
+    {
+     "store_41": 3
+    },
+    {
+     "store_42": 2
+    },
+    {
+     "store_45": 3
+    },
+    {
+     "store_46": 3
+    },
+    {
+     "store_48": 2
+    },
+    {
+     "store_49": 2
+    },
+    {
+     "store_50": 3
+    },
+    {
+     "store_51": 4
+    },
+    {
+     "store_52": 4
+    },
+    {
+     "store_53": 2
+    },
+    {
+     "store_56": 2
+    },
+    {
+     "store_57": 2
+    },
+    {
+     "store_58": 2
+    },
+    {
+     "store_59": 2
+    },
+    {
+     "store_60": 4
+    },
+    {
+     "store_61": 4
+    },
+    {
+     "store_62": 4
+    },
+    {
+     "store_63": 1
+    },
+    {
+     "store_64": 4
+    },
+    {
+     "store_65": 1
+    },
+    {
+     "store_66": 2
+    },
+    {
+     "store_67": 1
+    },
+    {
+     "store_68": 1
+    },
+    {
+     "store_69": 2
+    },
+    {
+     "store_70": 1
+    },
+    {
+     "store_71": 2
+    },
+    {
+     "store_72": 3
+    },
+    {
+     "store_73": 4
+    },
+    {
+     "store_74": 3
+    },
+    {
+     "store_75": 2
+    },
+    {
+     "store_76": 2
+    },
+    {
+     "store_78": 2
+    },
+    {
+     "store_79": 4
+    },
+    {
+     "store_80": 3
+    },
+    {
+     "store_81": 2
+    },
+    {
+     "store_82": 2
+    },
+    {
+     "store_84": 2
+    },
+    {
+     "store_85": 1
+    },
+    {
+     "store_86": 2
+    },
+    {
+     "store_87": 2
+    },
+    {
+     "store_88": 2
+    },
+    {
+     "store_89": 3
+    },
+    {
+     "store_90": 3
+    },
+    {
+     "store_92": 1
+    },
+    {
+     "store_93": 4
+    },
+    {
+     "store_94": 2
+    },
+    {
+     "store_95": 3
+    },
+    {
+     "store_96": 2
+    },
+    {
+     "store_98": 4
+    },
+    {
+     "store_100": 4
+    },
+    {
+     "store_101": 9
+    },
+    {
+     "store_102": 4
+    },
+    {
+     "store_103": 2
+    },
+    {
+     "store_104": 5
+    },
+    {
+     "store_105": 4
+    },
+    {
+     "store_106": 2
+    },
+    {
+     "store_107": 1
+    },
+    {
+     "store_109": 4
+    },
+    {
+     "store_110": 1
+    },
+    {
+     "store_111": 2
+    },
+    {
+     "store_113": 2
+    },
+    {
+     "store_115": 3
+    },
+    {
+     "store_116": 3
+    },
+    {
+     "store_117": 2
+    },
+    {
+     "store_118": 2
+    },
+    {
+     "store_119": 1
+    },
+    {
+     "store_120": 2
+    },
+    {
+     "store_121": 2
+    },
+    {
+     "store_122": 2
+    },
+    {
+     "store_123": 1
+    },
+    {
+     "store_124": 4
+    },
+    {
+     "store_125": 2
+    },
+    {
+     "store_126": 2
+    },
+    {
+     "store_127": 3
+    },
+    {
+     "store_128": 3
+    },
+    {
+     "store_129": 2
+    },
+    {
+     "store_130": 2
+    },
+    {
+     "store_132": 3
+    },
+    {
+     "store_133": 3
+    },
+    {
+     "store_134": 3
+    },
+    {
+     "store_135": 2
+    },
+    {
+     "store_136": 4
+    },
+    {
+     "store_137": 2
+    },
+    {
+     "store_138": 4
+    },
+    {
+     "store_139": 5
+    },
+    {
+     "store_140": 2
+    },
+    {
+     "store_141": 2
+    },
+    {
+     "store_142": 2
+    },
+    {
+     "store_143": 3
+    },
+    {
+     "store_144": 1
+    },
+    {
+     "store_145": 2
+    },
+    {
+     "store_146": 3
+    },
+    {
+     "store_147": 3
+    },
+    {
+     "store_148": 1
+    },
+    {
+     "store_149": 1
+    },
+    {
+     "store_150": 3
+    },
+    {
+     "store_151": 3
+    },
+    {
+     "store_152": 3
+    },
+    {
+     "store_154": 2
+    },
+    {
+     "store_155": 2
+    },
+    {
+     "store_156": 4
+    },
+    {
+     "store_157": 3
+    },
+    {
+     "store_158": 4
+    },
+    {
+     "store_159": 3
+    },
+    {
+     "store_160": 1
+    },
+    {
+     "store_161": 2
+    },
+    {
+     "store_163": 1
+    },
+    {
+     "store_164": 3
+    },
+    {
+     "store_165": 3
+    },
+    {
+     "store_166": 2
+    },
+    {
+     "store_167": 2
+    },
+    {
+     "store_168": 2
+    },
+    {
+     "store_169": 1
+    },
+    {
+     "store_170": 3
+    },
+    {
+     "store_171": 1
+    },
+    {
+     "store_172": 1
+    },
+    {
+     "store_173": 2
+    },
+    {
+     "store_176": 3
+    },
+    {
+     "store_201": 5
+    },
+    {
+     "store_203": 2
+    },
+    {
+     "store_204": 4
+    },
+    {
+     "store_205": 3
+    },
+    {
+     "store_206": 1
+    },
+    {
+     "store_207": 2
+    },
+    {
+     "store_208": 2
+    },
+    {
+     "store_209": 3
+    },
+    {
+     "store_210": 2
+    },
+    {
+     "store_211": 3
+    },
+    {
+     "store_212": 4
+    },
+    {
+     "store_215": 2
+    },
+    {
+     "store_217": 1
+    },
+    {
+     "store_218": 4
+    },
+    {
+     "store_219": 3
+    },
+    {
+     "store_220": 4
+    },
+    {
+     "store_221": 4
+    },
+    {
+     "store_222": 3
+    },
+    {
+     "store_223": 2
+    },
+    {
+     "store_224": 3
+    },
+    {
+     "store_225": 7
+    },
+    {
+     "store_226": 2
+    },
+    {
+     "store_227": 2
+    },
+    {
+     "store_229": 2
+    },
+    {
+     "store_231": 2
+    },
+    {
+     "store_232": 4
+    },
+    {
+     "store_233": 2
+    },
+    {
+     "store_235": 2
+    },
+    {
+     "store_236": 2
+    },
+    {
+     "store_237": 4
+    },
+    {
+     "store_238": 2
+    },
+    {
+     "store_239": 2
+    },
+    {
+     "store_240": 3
+    },
+    {
+     "store_241": 3
+    },
+    {
+     "store_242": 3
+    },
+    {
+     "store_243": 2
+    },
+    {
+     "store_244": 3
+    },
+    {
+     "store_245": 1
+    },
+    {
+     "store_246": 2
+    },
+    {
+     "store_247": 2
+    },
+    {
+     "store_248": 2
+    },
+    {
+     "store_249": 3
+    },
+    {
+     "store_250": 1
+    },
+    {
+     "store_251": 3
+    },
+    {
+     "store_252": 2
+    },
+    {
+     "store_253": 2
+    },
+    {
+     "store_254": 2
+    },
+    {
+     "store_257": 3
+    },
+    {
+     "store_258": 1
+    },
+    {
+     "store_259": 3
+    },
+    {
+     "store_260": 2
+    },
+    {
+     "store_261": 2
+    },
+    {
+     "store_262": 3
+    },
+    {
+     "store_264": 2
+    },
+    {
+     "store_265": 3
+    },
+    {
+     "store_266": 4
+    },
+    {
+     "store_269": 4
+    },
+    {
+     "store_270": 5
+    },
+    {
+     "store_271": 3
+    },
+    {
+     "store_272": 3
+    },
+    {
+     "store_273": 5
+    },
+    {
+     "store_274": 3
+    },
+    {
+     "store_275": 5
+    },
+    {
+     "store_276": 2
+    },
+    {
+     "store_279": 2
+    },
+    {
+     "store_280": 2
+    },
+    {
+     "store_281": 4
+    },
+    {
+     "store_282": 2
+    },
+    {
+     "store_283": 3
+    },
+    {
+     "store_284": 3
+    },
+    {
+     "store_285": 2
+    },
+    {
+     "store_286": 2
+    },
+    {
+     "store_287": 2
+    },
+    {
+     "store_289": 4
+    },
+    {
+     "store_290": 2
+    },
+    {
+     "store_291": 4
+    },
+    {
+     "store_292": 3
+    },
+    {
+     "store_293": 2
+    },
+    {
+     "store_295": 3
+    },
+    {
+     "store_303": 1
+    },
+    {
+     "store_305": 4
+    },
+    {
+     "store_306": 3
+    },
+    {
+     "store_307": 3
+    },
+    {
+     "store_308": 5
+    },
+    {
+     "store_309": 3
+    },
+    {
+     "store_310": 2
+    },
+    {
+     "store_312": 2
+    },
+    {
+     "store_314": 2
+    },
+    {
+     "store_316": 2
+    },
+    {
+     "store_317": 1
+    },
+    {
+     "store_318": 3
+    },
+    {
+     "store_320": 3
+    },
+    {
+     "store_321": 3
+    },
+    {
+     "store_322": 3
+    },
+    {
+     "store_323": 2
+    },
+    {
+     "store_324": 2
+    },
+    {
+     "store_325": 4
+    },
+    {
+     "store_326": 4
+    },
+    {
+     "store_330": 3
+    },
+    {
+     "store_332": 4
+    },
+    {
+     "store_333": 3
+    },
+    {
+     "store_334": 3
+    },
+    {
+     "store_337": 3
+    },
+    {
+     "store_338": 3
+    },
+    {
+     "store_339": 3
+    },
+    {
+     "store_340": 3
+    },
+    {
+     "store_420": 3
+    },
+    {
+     "store_422": 4
+    },
+    {
+     "store_423": 3
+    },
+    {
+     "store_426": 4
+    },
+    {
+     "store_427": 4
+    },
+    {
+     "store_428": 2
+    },
+    {
+     "store_429": 3
+    },
+    {
+     "store_430": 3
+    },
+    {
+     "store_431": 2
+    },
+    {
+     "store_432": 2
+    },
+    {
+     "store_433": 2
+    },
+    {
+     "store_434": 2
+    },
+    {
+     "store_435": 3
+    },
+    {
+     "store_436": 5
+    },
+    {
+     "store_437": 4
+    },
+    {
+     "store_439": 1
+    },
+    {
+     "store_440": 12
+    },
+    {
+     "store_441": 3
+    },
+    {
+     "store_442": 4
+    },
+    {
+     "store_443": 4
+    },
+    {
+     "store_444": 2
+    },
+    {
+     "store_445": 3
+    },
+    {
+     "store_446": 2
+    },
+    {
+     "store_448": 2
+    },
+    {
+     "store_449": 4
+    },
+    {
+     "store_450": 2
+    },
+    {
+     "store_451": 4
+    },
+    {
+     "store_453": 2
+    },
+    {
+     "store_454": 2
+    },
+    {
+     "store_455": 3
+    },
+    {
+     "store_456": 3
+    },
+    {
+     "store_458": 4
+    },
+    {
+     "store_459": 2
+    },
+    {
+     "store_460": 3
+    },
+    {
+     "store_462": 3
+    }
+   ]
+  }
+ ]
+}

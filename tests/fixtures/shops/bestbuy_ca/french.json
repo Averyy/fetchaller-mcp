@@ -1,0 +1,90 @@
+{
+ "currentPage": 1,
+ "total": 2480,
+ "totalPages": 104,
+ "pageSize": 24,
+ "redirectUrl": null,
+ "products": [
+  {
+   "sku": "19791102",
+   "name": "MacBook Air de 13,6 po avec Touch ID d'Apple (2026) - Minuit (M5 d'Apple/RAM 16 Go/SSD 512 Go) - Français",
+   "customerRating": 5.0,
+   "customerRatingCount": 2,
+   "regularPrice": 1789.99,
+   "salePrice": 1589.99,
+   "saleEndDate": 1798786800000,
+   "hideSaleEndDate": false,
+   "seller": null,
+   "sellerId": null,
+   "ehf": 0.0,
+   "isMarketplace": false,
+   "isClearance": false,
+   "isInStoreOnly": false,
+   "isPreorderable": false,
+   "categoryIds": [
+    "20001",
+    "20352",
+    "12746015",
+    "12746017"
+   ],
+   "categoryName": "MacBook Air d'Apple",
+   "primaryParentCategoryId": "12746017",
+   "productUrl": "/fr-ca/produit/macbook-air-de-13-6-po-avec-touch-id-d-apple-2026-minuit-m5-d-apple-ram-16-go-ssd-512-go-francais/19791102",
+   "currentRegion": "ON"
+  },
+  {
+   "sku": "19791103",
+   "name": "MacBook Air de 13,6 po avec Touch ID d'Apple (2026) - Minuit (M5 d'Apple/RAM 16 Go/SSD 512 Go) - Anglais",
+   "customerRating": 4.91,
+   "customerRatingCount": 1238,
+   "regularPrice": 1789.99,
+   "salePrice": 1589.99,
+   "saleEndDate": 1798786800000,
+   "hideSaleEndDate": false,
+   "seller": null,
+   "sellerId": null,
+   "ehf": 0.0,
+   "isMarketplace": false,
+   "isClearance": false,
+   "isInStoreOnly": false,
+   "isPreorderable": false,
+   "categoryIds": [
+    "20001",
+    "20352",
+    "12746015",
+    "12746017"
+   ],
+   "categoryName": "MacBook Air d'Apple",
+   "primaryParentCategoryId": "12746017",
+   "productUrl": "/fr-ca/produit/macbook-air-de-13-6-po-avec-touch-id-d-apple-2026-minuit-m5-d-apple-ram-16-go-ssd-512-go-anglais/19791103",
+   "currentRegion": "ON"
+  },
+  {
+   "sku": "19790701",
+   "name": "MacBook Air de 15,3 po avec Touch ID d'Apple (2026) - Minuit (M5 d'Apple/RAM 16 Go/SSD 512 Go) - Français",
+   "customerRating": 4.5,
+   "customerRatingCount": 4,
+   "regularPrice": 2089.99,
+   "salePrice": 1839.99,
+   "saleEndDate": 1798786800000,
+   "hideSaleEndDate": false,
+   "seller": null,
+   "sellerId": null,
+   "ehf": 0.0,
+   "isMarketplace": false,
+   "isClearance": false,
+   "isInStoreOnly": false,
+   "isPreorderable": false,
+   "categoryIds": [
+    "20001",
+    "20352",
+    "12746015",
+    "12746017"
+   ],
+   "categoryName": "MacBook Air d'Apple",
+   "primaryParentCategoryId": "12746017",
+   "productUrl": "/fr-ca/produit/macbook-air-de-15-3-po-avec-touch-id-d-apple-2026-minuit-m5-d-apple-ram-16-go-ssd-512-go-francais/19790701",
+   "currentRegion": "ON"
+  }
+ ]
+}

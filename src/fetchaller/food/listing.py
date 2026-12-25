@@ -7,6 +7,7 @@ site. A row outside the site's count (a sponsored placement, an "other option") 
 
 from __future__ import annotations
 
+from collections.abc import Callable
 from dataclasses import dataclass, field
 from typing import Literal
 
@@ -33,6 +34,8 @@ class ListingRow:
     notes: list[str] = field(default_factory=list)
     aside: str | None = None  # why the row is outside the site's count ("other option"): labelled, not numbered
     query_text: str | None = None  # the row's text in the listing's ``query_fields``, for the query-word check
+    sku: str | None = None
+    seller: str | None = None
 
 
 @dataclass
@@ -55,6 +58,7 @@ class Listing:
     query_fields: tuple[str, ...] = ()  # fields the site also searches beyond name and brand (``row.query_text``)
     query_count_exact: bool = False  # the site's search total counts matches (it filters), so it is not a ranking
     priced: bool = True  # False: the site sells nothing, so no price columns are drawn
+    shop: bool = False
 
 
 def _cell(value: str | None) -> str:
@@ -166,6 +170,19 @@ def _query_marks(listing: Listing) -> tuple[list[str], dict[int, str]]:
     return notes, marks
 
 
+def _columns(listing: Listing) -> list[tuple[str, Callable[[ListingRow], str | None]]]:
+    """The columns between a row's name and its link, each with the value it draws."""
+    prices = [("Price", lambda r: r.price), ("Was", lambda r: r.was_price)]
+    stock = ("Availability", lambda r: r.availability)
+    if listing.shop:
+        return [("Brand", lambda r: r.brand), *prices, ("SKU", lambda r: r.sku), ("Seller", lambda r: r.seller), stock]
+    columns = [("Brand", lambda r: r.brand), ("Size", lambda r: r.size)]
+    if listing.priced:
+        columns += [*prices, ("Unit price", lambda r: r.unit_price)]
+    columns.append(("UPC", lambda r: r.upc))
+    return [*columns, stock] if listing.priced else columns
+
+
 def render_listing(listing: Listing) -> str:
     """The page as markdown. EmptyListingError when it has no rows but the site counts some, or it is past
     page 1: that is a page past the end or a listing the site does not serve, never an empty shelf."""
@@ -189,9 +206,8 @@ def render_listing(listing: Listing) -> str:
         lines += ["", "## Notes", ""] + [f"- {n}" for n in notes]
     lines += ["", '"-" means the site gives no value.', ""]
     if listing.rows:
-        priced = ("Price", "Was", "Unit price") if listing.priced else ()
-        heads = ["#", "Product", "Brand", "Size", *priced, "UPC", *(("Availability",) if listing.priced else ()),
-                 "Link", "Notes"]
+        columns = _columns(listing)
+        heads = ["#", "Product", *(head for head, _ in columns), "Link", "Notes"]
         lines += ["| " + " | ".join(heads) + " |", "| " + " | ".join("---" for _ in heads) + " |"]
         number = _first_row(listing) or 1
         unnumbered = listing.page is None and listing.first_row is None
@@ -209,9 +225,7 @@ def render_listing(listing: Listing) -> str:
                 row_notes.append("no URL given for this row")
             if i in marks:
                 row_notes.append(marks[i])
-            prices = [_cell(row.price), _cell(row.was_price), _cell(row.unit_price)] if listing.priced else []
-            cells = [label, name, _cell(row.brand), _cell(row.size), *prices, _cell(row.upc),
-                     *([_cell(row.availability)] if listing.priced else []), _link_cell(row.url),
+            cells = [label, name, *(_cell(value(row)) for _, value in columns), _link_cell(row.url),
                      _cell("; ".join(row_notes))]
             lines.append("| " + " | ".join(cells) + " |")
     else:

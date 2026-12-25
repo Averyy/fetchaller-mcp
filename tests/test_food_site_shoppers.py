@@ -1,11 +1,14 @@
 """Shoppers Drug Mart (www.shoppersdrugmart.ca): URL matching, product pages (with and without ingredients, sale,
-variant fallback, API miss), category / collection / brand / search listings with totals and paging, and error paths.
+variant choice, API first and the page fallback,
+API miss), category / collection / brand / search listings with totals and paging, and error paths.
 
 Fixtures tests/fixtures/food/shoppers_*: real pages and API answers captured through the browser solver. A page
 is its own ``__NEXT_DATA__`` script element, whose JSON keeps pageProps' view definition(s) only, images and
 tracking dropped; a listing's view keeps its heading, sort, filter and grid components with the grid's first few
 tiles (the counts are the site's own), and a modernized product page's ``hybridViewDefinition`` keeps its layout
-without its carousels. API answers are whole. Captured 2026-12-07: the Candy & Chocolates pages 1, 2 and 99 (206 on
+without its carousels. API answers are whole.
+2026-12-24, the API with no browser: Ricola's variantProduct answer, and the ``productNotFound`` 404s of
+variantProduct/099999999999 and baseProduct/BB_099999999999. A refusal is a status-only fake. Captured 2026-12-07: the Candy & Chocolates pages 1, 2 and 99 (206 on
 6 pages), Dyson (79), Thoughtful Choices (1184), the searches "reese's" (26), "chocolate" (499) and "zzqxjv" (500),
 an unknown category and an unknown product (both HTTP 200), and the older Reese product page with its baseProduct
 answer. 2026-12-09: Candy page 6, Ricola's pages and answers, the modernized Reese page with its variantProduct
@@ -40,8 +43,10 @@ def fx(name: str) -> str:
 @pytest.fixture(autouse=True)
 def _fresh():
     shoppers.transport.reset(_fast())
+    shoppers.direct.reset(shoppers.transport.limiter)
     yield
     shoppers.transport.reset()
+    shoppers.direct.reset()
 
 
 def _resp(status=200, text="", challenge_type=None):
@@ -54,15 +59,19 @@ class _Session(FakeSession):
 
 
 async def run(url, *responses, timeout=60, solver=SOLVER):
+    """The API's browser-free session and the solver's are both this fake, never a real session."""
     session = _Session(*responses)
-    # The transport tries a plain session first, then the solver's: both are this fake, never a real session.
-    shoppers.transport.sessions[None] = shoppers.transport.sessions[solver] = session
+    shoppers.direct.sessions[None] = shoppers.transport.sessions[solver] = session
     result = await shoppers.handle(url, timeout=timeout, browser_solver=solver)
     return result, session
 
 
 def page(name):
     return _resp(200, fx(name))
+
+
+def refused():
+    return _resp(403)
 
 
 # ------------------------------------------------------------------ URL matching
@@ -133,9 +142,12 @@ async def test_search_without_a_query_and_unserved_shop_paths_are_errors():
     assert session.urls() == []
 
 
-async def test_no_solver_is_an_explicit_error():
-    result = await shoppers.handle(PEEK, timeout=60, browser_solver=None)
-    assert "browser solver" in result["error"] and "Akamai" in result["error"]
+async def test_no_solver_is_an_explicit_error_for_what_needs_one():
+    listing, session = await run(CANDY, solver=None)
+    assert "browser solver" in listing["error"] and session.urls() == []
+    product, session = await run(PEEK, refused(), solver=None)
+    assert "HTTP 403" in product["error"] and "No browser solver" in product["error"]
+    assert session.urls() == [f"{shoppers.API}/product/variantProduct/065987000092/details?province=ON"]
 
 
 class _Solving:
@@ -177,8 +189,8 @@ def test_registered_and_dispatched():
 
 
 def peek_answers():
-    """2026-12-10, PEEK through the solver: the modernized page, its variantProduct and baseProduct answers."""
-    return page("product_peekfreans.html"), page("variant_peekfreans.json"), page("base_peekfreans.json")
+    """2026-12-10, PEEK through the solver: its variantProduct and baseProduct answers."""
+    return page("variant_peekfreans.json"), page("base_peekfreans.json")
 
 
 async def test_product_with_ingredients_sale_and_no_nutrition_text():
@@ -199,15 +211,14 @@ async def test_product_with_ingredients_sale_and_no_nutrition_text():
             "Nutrition Facts as text for no item; any label is one of its 4 product photos") in text
     assert "Photo 4: https://digital.loblaws.ca/" in text
     assert "Out of stock online (stock level 0, no store selected)" in text
-    assert session.urls()[0] == PEEK
-    assert session.urls()[1] == f"{shoppers.API}/product/variantProduct/065987000092/details?province=ON"
-    assert session.urls()[2].endswith("/product/baseProduct/BB_065987000092/details")
-    assert session.headers(1)["x-apikey"] == session.headers(2)["x-apikey"] == shoppers.API_KEY
+    assert session.urls() == [f"{shoppers.API}/product/variantProduct/065987000092/details?province=ON",
+                              f"{shoppers.API}/product/baseProduct/BB_065987000092/details"]
+    assert session.headers(0)["x-apikey"] == session.headers(1)["x-apikey"] == shoppers.API_KEY
 
 
 async def test_product_without_ingredients_says_so():
     url = f"{SITE}/reese-peanut-butter-cups-candy/p/BB_056600793217?variantCode=056600793217"
-    result, _ = await run(url, page("product_reese.html"), page("base_reese.json"))
+    result, _ = await run(url, page("variant_reese.json"), page("base_reese.json"))
     text = result["content"]
     # said once, as text only: the label may be the one product photo (live 2026-12-09 said it twice, once as absent)
     assert ("## Ingredients and Nutrition Facts\n\nShoppers Drug Mart gives no ingredients or Nutrition Facts as text "
@@ -218,24 +229,30 @@ async def test_product_without_ingredients_says_so():
     assert "- **Price:** $2.59 (CAD)" in text and "Was:" not in text
 
 
-async def test_a_modernized_page_reads_its_product_from_the_api_the_page_draws_it_from():
-    # Live 2026-12-09 22:41 and 22:45: the page's viewDefinition held only name, brand and url (the site's
-    # "modernized" product page fetches the product in the browser) and the read said the product did not exist.
+async def test_a_refused_api_falls_back_to_the_page_and_its_solved_session():
+    """The page is the 2026-12-09 modernized one, whose record the API gives in the solved session."""
     url = f"{SITE}/reese-peanut-butter-cups-candy/p/BB_056600793217?variantCode=056600793217"
-    result, session = await run(url, page("product_reese_modern.html"), page("variant_reese.json"),
+    result, session = await run(url, refused(), page("product_reese_modern.html"), page("variant_reese.json"),
                                 page("base_reese.json"))
     text = result["content"]
     assert "# Peanut Butter Cups Candy" in text and "- **UPC:** 056600793217" in text
     assert "- **Price:** $2.59 (CAD)" in text and "- **Size:** 46 g" in text
-    assert session.urls()[1] == f"{shoppers.API}/product/variantProduct/056600793217/details?province=ON"
-    assert session.headers(1)["x-apikey"] == shoppers.API_KEY
+    api = f"{shoppers.API}/product/variantProduct/056600793217/details?province=ON"
+    assert session.urls()[:3] == [api, url, api]
+
+
+async def test_when_the_page_fails_too_the_error_says_what_each_step_did():
+    url = f"{SITE}/nothing-here/p/BB_099999999999?variantCode=099999999999"  # 2026-12-07: HTTP 200, no record
+    result, _ = await run(url, refused(), page("product_unknown.html"))
+    assert "product API answered HTTP 403" in result["error"]
+    assert "Then the product page" in result["error"] and "HTTP 200 with no product record" in result["error"]
 
 
 async def test_double_encoded_ingredient_text_is_repaired():
     """2026-12-10, /president-s-choice-the-decadent-chocolate-chunk-cookie/p/BB_060383049690?variantCode=060383049690
     through the solver: the variantProduct answer's ingredients carry the mojibake "â€" for "†"."""
     url = f"{SITE}/president-s-choice-the-decadent-chocolate-chunk-cookie/p/BB_060383049690?variantCode=060383049690"
-    result, _ = await run(url, page("product_pccookie.html"), page("variant_pccookie.json"), page("base_pccookie.json"))
+    result, _ = await run(url, page("variant_pccookie.json"), page("base_pccookie.json"))
     text = result["content"]
     assert "â€" not in text
     assert "unsweetened chocolate††" in text
@@ -245,7 +262,7 @@ async def test_directions_warnings_and_special_price():
     """2026-12-10, /kinder-bueno-mini-pack-of-27-individually-wrapped-chocola/p/BB_062020023766?variantCode=062020023766
     through the solver (page, variantProduct and baseProduct answers)."""
     url = f"{SITE}/kinder-bueno-mini-pack-of-27-individually-wrapped-chocola/p/BB_062020023766?variantCode=062020023766"
-    result, _ = await run(url, page("product_kinder.html"), page("variant_kinder.json"), page("base_kinder.json"))
+    result, _ = await run(url, page("variant_kinder.json"), page("base_kinder.json"))
     text = result["content"]
     assert "## Features and benefits" in text and "crispy wafer" in text
     assert "## Directions and warnings" in text and "Contains: milk, hazelnuts, soy." in text
@@ -254,38 +271,61 @@ async def test_directions_warnings_and_special_price():
 
 
 async def test_url_without_variant_reads_the_first_listed_variant():
-    # live 2026-12-09: /ricola/p/R179 answered an empty view definition; the base record lists one variant
-    result, session = await run(
-        f"{SITE}/ricola/p/R179", page("product_ricola_novariant.html"), page("base_ricola.json"),
-        page("product_ricola.html"),
-    )
+    result, session = await run(f"{SITE}/ricola/p/R179", page("base_ricola.json"), page("variant_ricola.json"))
     text = result["content"]
     assert "The URL names no variantCode; this is the first of 1 variant(s)" in text
     assert "- **Size:** 19 Count" in text and "- **UPC:** 036602833685" in text
+    assert session.urls() == [f"{shoppers.API}/product/baseProduct/R179/details",
+                              f"{shoppers.API}/product/variantProduct/036602833685/details?province=ON"]
+
+
+async def test_url_without_variant_and_a_refused_api_reads_the_variant_from_the_page():
+    # live 2026-12-09: /ricola/p/R179 answered an empty view definition; the base record lists one variant
+    result, session = await run(
+        f"{SITE}/ricola/p/R179", refused(), page("product_ricola_novariant.html"), page("base_ricola.json"),
+        page("product_ricola.html"),
+    )
+    text = result["content"]
+    assert "this is the first of 1 variant(s)" in text and "- **UPC:** 036602833685" in text
     assert "In stock online (stock level 237, no store selected)" in text
-    assert session.urls()[1].endswith("/product/baseProduct/R179/details")
-    assert session.urls()[2].endswith("/p/R179?variantCode=036602833685")
+    assert session.urls()[3].endswith("/p/R179?variantCode=036602833685")
 
 
 async def test_api_miss_is_disclosed_not_hidden():
-    page_answer, variant_answer, _ = peek_answers()
-    result, _ = await run(PEEK, page_answer, variant_answer, _resp(404, ""))  # the base API's status only
+    variant_answer, _ = peek_answers()
+    result, _ = await run(PEEK, variant_answer, _resp(404, ""))  # the base API's status only
     text = result["content"]
     assert "the product API answered HTTP 404" in text
     assert "- **Size:** 300 (unit not given)" in text
     assert "- **Category:** -" in text
 
 
-async def test_unknown_product_is_an_error():
-    url = f"{SITE}/nothing-here/p/BB_099999999999?variantCode=099999999999"  # 2026-12-07: HTTP 200, no record
-    result, _ = await run(url, page("product_unknown.html"))
-    assert "has no product BB_099999999999 variant 099999999999" in result["error"]
-    assert "HTTP 200" in result["error"]
+@pytest.mark.parametrize(
+    ("url", "answer", "named"),
+    [
+        (f"{SITE}/nothing-here/p/BB_099999999999?variantCode=099999999999", "variant_unknown.json",
+         "BB_099999999999 variant 099999999999"),
+        (f"{SITE}/nothing-here/p/BB_099999999999", "base_unknown.json", "BB_099999999999"),
+    ],
+)
+async def test_unknown_product_is_an_error(url, answer, named):
+    """The API's own "not found" is an answer, not a refusal: no page is read."""
+    result, session = await run(url, _resp(404, fx(answer)))
+    assert f"has no product {named}" in result["error"]
+    assert len(session.urls()) == 1
+
+
+@pytest.mark.parametrize("status", [400, 404])
+async def test_another_400_or_404_goes_to_the_page_instead_of_denying_the_product(status):
+    url = f"{SITE}/reese-peanut-butter-cups-candy/p/BB_056600793217?variantCode=056600793217"
+    result, _ = await run(url, _resp(status), page("product_reese_modern.html"), page("variant_reese.json"),
+                          page("base_reese.json"))
+    assert "# Peanut Butter Cups Candy" in result.get("content", ""), result
 
 
 async def test_ean13_item_code_is_kept_as_the_barcode():
     url = f"{SITE}/byoma-barrier-repair-eye-cream/p/BB_5060489799494?variantCode=5060489799494"
-    result, _ = await run(url, page("product_byoma.html"), page("base_byoma.json"))
+    result, _ = await run(url, refused(), page("product_byoma.html"), page("base_byoma.json"))
     assert "- **UPC:** 5060489799494" in result["content"]
     assert "not a valid barcode" not in result["content"]
 
@@ -318,7 +358,7 @@ async def test_the_sort_the_page_echoes_is_reported_and_kept_in_next_links():
 async def test_counts_take_their_plural_and_tile_prices_their_cents():
     # live 2026-12-09: "one of its 1 product photo", tile prices "$6", "rated 5 (1 reviews)"
     url = f"{SITE}/reese-peanut-butter-cups-candy/p/BB_056600793217?variantCode=056600793217"
-    product, _ = await run(url, page("product_reese.html"), page("base_reese.json"))
+    product, _ = await run(url, page("variant_reese.json"), page("base_reese.json"))
     assert "any label is its one product photo, listed" in product["content"]
     listing, _ = await run(CANDY, page("category_candy.html"))
     almonds = next(line for line in listing["content"].splitlines() if "Milk Chocolate Covered Almonds" in line)
@@ -392,7 +432,7 @@ async def test_an_item_code_that_is_not_a_barcode_is_not_shown_as_a_upc():
     """2026-12-10, /shoppers-drug-mart-sdm-service-fee/p/BB_28156?variantCode=28156 through the solver, and its
     baseProduct/BB_28156 API answer: the item code 28156 is the store's own, five digits."""
     url = f"{SITE}/shoppers-drug-mart-sdm-service-fee/p/BB_28156?variantCode=28156"
-    result, _ = await run(url, page("product_service_fee.html"), page("base_service_fee.json"))
+    result, _ = await run(url, refused(), page("product_service_fee.html"), page("base_service_fee.json"))
     content = result["content"]
     assert ("- **UPC:** - (the site's item code is 28156: The site's code 28156 is the store's own item code, "
             "not a UPC.)") in content
@@ -413,7 +453,8 @@ async def test_page_past_the_end_is_an_error():
 
 
 async def test_status_errors_name_their_status():
-    assert "HTTP 404" in (await run(PEEK, _resp(404, "")))[0]["error"]
+    assert "the product page, through the browser solver: Shoppers Drug Mart has no page" in (
+        await run(PEEK, refused(), _resp(404, "")))[0]["error"]
     assert "HTTP 503" in (await run(CANDY, _resp(503, "")))[0]["error"]
 
 

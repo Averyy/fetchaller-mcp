@@ -1,6 +1,6 @@
 """Transport and parsing for ca.indeed.com.
 
-Two structured surfaces, both in the served HTML — no browser, no API key.
+Structured data only: no API key, and no browser unless Indeed challenges.
 
 **One request per search, because the second one stopped paying.** A probe run
 found the default page was 100% sponsored while ``start=1`` returned a disjoint
@@ -24,16 +24,14 @@ session, so it is the parameter, not reputation or rate.
 carries the salary band as numbers (``extractedSalary: {min, max, type}``), so a
 search does not need to open 25 postings to report pay.
 
-**A posting** used to carry ``schema.org/JobPosting`` JSON-LD: the full
-description, the band again, and ``validThrough``, an expiry date no other
-board here publishes. By 2026-11-02 ``/viewjob`` shipped no JSON-LD at all and
-sat behind a Cloudflare challenge (wafer's browser solver clears it). The same
-posting is in the page's own ``window._rootProps.preloadedVJData``: title,
-company, location, pay band, job type, description, an expired flag and a
-relative age, but **no posting date and no expiry**. So the JSON-LD is still
-read first, and the page data otherwise, and the expiry is reported only when
-the page publishes one. Never parse the visible markup: a posting page renders
-to 0.7% readable text, the rest is chrome.
+**A posting** is read as the JSON the results page opens it with
+(``/viewjob?viewtype=embedded&jk=<key>&spa=1``), which answers a plain request:
+title, company, location, pay band, job type, description, an expired flag and
+a relative age, but **no posting date and no expiry**. An unknown key is a 404;
+an expired posting answers 200 with the flag set. The posting page itself
+(``/viewjob?jk=<key>``, HTTP 401 to a sign-in on 2026-12-24) is the fallback: its
+JSON-LD when it has any (the one source of ``validThrough``), else the same data
+in ``window._rootProps.preloadedVJData``. Never parse the visible markup.
 """
 
 from __future__ import annotations
@@ -126,7 +124,9 @@ async def _get(session, url: str) -> str:
         raise IndeedBlockedError(f"Indeed returned {resp.status_code}")
     body = resp.text or ""
     lowered = body[:200_000].lower()
-    if any(marker in lowered for marker in _CHALLENGE_MARKERS):
+    if not lowered.lstrip().startswith("{") and any(
+        marker in lowered for marker in _CHALLENGE_MARKERS
+    ):
         raise IndeedBlockedError("Indeed served a bot challenge")
     return body
 
@@ -349,12 +349,6 @@ def _plain(fragment: str) -> str:
     return _WS_RE.sub(" ", html.unescape(strip_markup(fragment or ""))).strip()
 
 
-# The posting page's own data (``window._rootProps.preloadedVJData``), read
-# when the page carries no JobPosting JSON-LD. Indeed stopped shipping the
-# JSON-LD on ``/viewjob`` by 2026-11-02 (0 ld+json blocks on three fresh keys,
-# each page a real posting); the same posting is in this blob. It has no
-# posting date and no expiry, only a relative age ("19 days ago") and an
-# expired flag, so neither date is reported from it.
 _ROOT_PROPS_RE = re.compile(r"window\._rootProps\s*=\s*(?=\{)")
 _MAX_ROOT_PROPS_CHARS = 4_000_000
 _PAY_UNITS = {"YEARLY": "YEAR", "HOURLY": "HOUR", "MONTHLY": "MONTH", "WEEKLY": "WEEK", "DAILY": "DAY"}
@@ -375,7 +369,28 @@ def _parse_page_data(body: str) -> dict | None:
     match = _ROOT_PROPS_RE.search(body)
     if match is None:
         return None
-    data = _as_dict(_as_dict(extract_json_object(body, match.end(), _MAX_ROOT_PROPS_CHARS)).get("preloadedVJData"))
+    root = _as_dict(extract_json_object(body, match.end(), _MAX_ROOT_PROPS_CHARS))
+    return _posting_fields(_as_dict(root.get("preloadedVJData")))
+
+
+def parse_job_answer(body: str) -> dict | None:
+    """The posting from the JSON answer. None when the answer is not a posting."""
+    try:
+        answer = _as_dict(json.loads(body))
+    except (ValueError, RecursionError):
+        return None
+    if answer.get("status") != "success":
+        return None
+    return _posting_fields(_as_dict(answer.get("body")))
+
+
+def _posting_fields(data: dict) -> dict | None:
+    """The posting, flattened. None without a title.
+
+    ``data`` is the ``body`` of the JSON answer, or a posting page's
+    ``window._rootProps.preloadedVJData``. It has no posting date and no expiry,
+    only a relative age and an expired flag, so neither date is reported from it.
+    """
     info = _as_dict(_as_dict(data.get("jobInfoWrapperModel")).get("jobInfoModel"))
     header = _as_dict(info.get("jobInfoHeaderModel"))
     title = _short_text(header.get("jobTitle"))
@@ -471,20 +486,33 @@ def parse_job(body: str) -> dict | None:
     return _parse_page_data(body)
 
 
-async def fetch_job(job_key: str, *, session) -> dict | None:
-    """One posting, from its JSON-LD or, failing that, the page's own data.
+async def fetch_job(job_key: str, *, session, failures: list[str] | None = None) -> dict | None:
+    """One posting. None when Indeed has no posting under this key (404).
 
-    This is the mirror the whole client exists for: UKG and PeopleSoft serve a
-    list fine and gate the posting body, and the same body is here in plain
-    HTML with a salary band and an expiry attached.
+    The JSON address is asked first and the posting page only when that fails.
+    What each one answered is added to ``failures``, which the caller can pass
+    to keep it through a timeout, and is in the exception raised when both fail.
     """
-    try:
-        body = await _get(session, f"{VIEWJOB_URL}?jk={job_key}")
-    except IndeedNotFoundError:
-        return None
-    job = parse_job(body)
-    if job is None:
-        return None
-    job["job_key"] = job_key
-    job["url"] = f"{VIEWJOB_URL}?jk={job_key}"
-    return job
+    url = f"{VIEWJOB_URL}?jk={job_key}"
+    failures = [] if failures is None else failures
+    refused = False
+    for source, address, parse in (
+        ("JSON address", f"{VIEWJOB_URL}?viewtype=embedded&jk={job_key}&spa=1", parse_job_answer),
+        ("posting page", url, parse_job),
+    ):
+        try:
+            job = parse(await _get(session, address))
+        except IndeedNotFoundError:
+            return None
+        except (IndeedBlockedError, IndeedUnavailableError, wafer.WaferError) as exc:
+            refused = refused or isinstance(exc, (IndeedBlockedError, wafer.RateLimited))
+            failures.append(f"its {source}: {exc}")
+        else:
+            if job is not None:
+                job["job_key"] = job_key
+                job["url"] = url
+                return job
+            failures.append(f"its {source}: answered without a posting")
+        logger.warning("Indeed posting %s, %s", job_key, failures[-1])
+    error = IndeedBlockedError if refused else IndeedUnavailableError
+    raise error("; ".join(failures))

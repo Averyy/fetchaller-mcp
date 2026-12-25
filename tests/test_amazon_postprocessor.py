@@ -124,6 +124,15 @@ class TestProductPage:
         assert "Reviewed in the United States on December 3, 2024" in out
 
 
+class TestDealBadge:
+    def test_the_hidden_countdown_templates_are_dropped_and_the_badge_stays(self):
+        out = _render("amazon_ca_dp_B09B8V1LZ3_deal.trimmed.html", "https://www.amazon.ca/dp/B09B8V1LZ3")
+
+        assert "NO_OF_" not in out
+        assert "Limited-time deal" in out
+        assert "$44.99" in out
+
+
 class TestPrices:
     def test_a_carousel_price_missing_its_decimal_is_rebuilt_from_its_parts(self):
         # amazon.com ships "$4999" as the screen-reader text of $49.99, with an

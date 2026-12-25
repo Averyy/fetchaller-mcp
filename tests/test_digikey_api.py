@@ -23,6 +23,8 @@ from fetchaller.digikey.api import (
     extract_search_keyword,
     get_product,
 )
+from fetchaller.tools.fetch import default_timeout, fetch_url
+from tests.test_fetch_integration import _PARSER_BUDGET, _PATCH_SSRF, MockResponse, MockWaferSession, _patch_wafer
 
 FIXTURES = Path(__file__).parent / "fixtures" / "digikey"
 TOKEN_URL = "https://api.digikey.com/v1/oauth2/token"
@@ -222,3 +224,37 @@ class TestGetProduct:
             result = await get_product(PRODUCT_URL, client_id="test-id", client_secret="test-secret")
         assert "error" in result
         assert "timed out" in result["error"].lower()
+
+    @pytest.mark.asyncio
+    async def test_the_page_is_read_when_the_api_is_rate_limited(self, monkeypatch):
+        """fetch returned the API's HTTP 429 as its answer, though the product page itself could be read."""
+        monkeypatch.setenv("DIGIKEY_CLIENT_ID", "test-id")
+        monkeypatch.setenv("DIGIKEY_CLIENT_SECRET", "test-secret")
+        client = _client(httpx.Response(429, request=httpx.Request("POST", TOKEN_URL)))
+        page = MockResponse((FIXTURES / "lm358p.html").read_bytes(), "text/html", 200, PRODUCT_URL)
+        with (
+            _PATCH_SSRF,
+            _patch_wafer(MockWaferSession({PRODUCT_URL: page})),
+            patch("fetchaller.digikey.api.httpx.AsyncClient", return_value=client),
+        ):
+            result = await fetch_url(PRODUCT_URL, timeout=_PARSER_BUDGET, max_tokens=10_000)
+        assert client.post.call_count == 1
+        assert "LM358P" in result["content"]
+
+    @pytest.mark.asyncio
+    async def test_when_the_page_fails_too_the_error_names_both(self, monkeypatch):
+        monkeypatch.setenv("DIGIKEY_CLIENT_ID", "test-id")
+        monkeypatch.setenv("DIGIKEY_CLIENT_SECRET", "test-secret")
+        client = _client(httpx.Response(429, request=httpx.Request("POST", TOKEN_URL)))
+        page = MockResponse(b"", "text/html", 503, PRODUCT_URL)
+        with (
+            _PATCH_SSRF,
+            _patch_wafer(MockWaferSession({PRODUCT_URL: page})),
+            patch("fetchaller.digikey.api.httpx.AsyncClient", return_value=client),
+        ):
+            result = await fetch_url(PRODUCT_URL, timeout=_PARSER_BUDGET, max_tokens=10_000)
+        assert "rate limit" in result["error"] and "503" in result["error"]
+
+    def test_the_page_gets_time_for_its_browser_solve(self):
+        """A cold product page took 16 to 19 s, and fetch's default of 10 s cut it short."""
+        assert default_timeout(PRODUCT_URL, 10) >= 30

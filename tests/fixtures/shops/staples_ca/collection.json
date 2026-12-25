@@ -1,0 +1,943 @@
+{
+ "results": [
+  {
+   "nbHits": 34,
+   "nbPages": 2,
+   "page": 0,
+   "hitsPerPage": 32,
+   "index": "shopify_products",
+   "exhaustiveNbHits": true,
+   "query": "",
+   "userData": [
+    {
+     "defaultListView": "false",
+     "mobileFilterPLP": "true",
+     "newMobilePLP": "true",
+     "popularFilters": "true",
+     "priceRangeHybrid": "true",
+     "relatedSearches": "true",
+     "relatedToYourSearch": "true"
+    }
+   ],
+   "hits": [
+    {
+     "title": "Apple 14\" MacBook Pro - M6 Chip - 12-Core GPU - 1 TB SSD - 16 GB Unified Memory - Space Black - English",
+     "handle": "3166939-en-apple-14-macbook-pro-m6-chip-12-core-gpu-1-tb-ssd-16-gb-unified-memory-space-black-english",
+     "price": 2799.99,
+     "compare_at_price": 2799.99,
+     "sku": "3166939",
+     "objectID": "41013066399873",
+     "vendor": "apple",
+     "variants_count": 1,
+     "variant_title": "keyboard_language_22808:English|memory_size_gb_8231:16 GB|computer_colour_1000837:Space Black|computer_storage_capacity:1 TB|processor_type_ss:Apple M6",
+     "named_tags": {
+      "brand": "Apple",
+      "product_type": "Product",
+      "bopis_eligible": "True",
+      "clearance_sku": 0,
+      "model_num": "MHWT4LL/A"
+     },
+     "fc": [
+      {
+       "fc_id": 99,
+       "inv": 2
+      },
+      {
+       "fc_id": 101,
+       "inv": 1
+      },
+      {
+       "fc_id": 218,
+       "inv": 1
+      },
+      {
+       "fc_id": 251,
+       "inv": 0
+      },
+      {
+       "fc_id": 317,
+       "inv": 1
+      },
+      {
+       "fc_id": 351,
+       "inv": 0
+      },
+      {
+       "fc_id": 361,
+       "inv": 3
+      },
+      {
+       "fc_id": 371,
+       "inv": 0
+      },
+      {
+       "fc_id": 381,
+       "inv": 0
+      }
+     ],
+     "store_inventory": [
+      {
+       "store_2": 2
+      },
+      {
+       "store_3": 1
+      },
+      {
+       "store_4": 2
+      },
+      {
+       "store_5": 2
+      },
+      {
+       "store_7": 1
+      },
+      {
+       "store_8": 2
+      },
+      {
+       "store_9": 2
+      },
+      {
+       "store_10": 2
+      },
+      {
+       "store_11": 1
+      },
+      {
+       "store_12": 2
+      },
+      {
+       "store_14": 2
+      },
+      {
+       "store_15": 2
+      },
+      {
+       "store_16": 2
+      },
+      {
+       "store_17": 2
+      },
+      {
+       "store_19": 2
+      },
+      {
+       "store_23": 2
+      },
+      {
+       "store_25": 2
+      },
+      {
+       "store_26": 3
+      },
+      {
+       "store_30": 1
+      },
+      {
+       "store_32": 1
+      },
+      {
+       "store_36": 2
+      },
+      {
+       "store_37": 8
+      },
+      {
+       "store_38": 2
+      },
+      {
+       "store_39": 2
+      },
+      {
+       "store_41": 2
+      },
+      {
+       "store_45": 2
+      },
+      {
+       "store_46": 2
+      },
+      {
+       "store_48": 2
+      },
+      {
+       "store_50": 2
+      },
+      {
+       "store_51": 2
+      },
+      {
+       "store_52": 2
+      },
+      {
+       "store_53": 2
+      },
+      {
+       "store_56": 2
+      },
+      {
+       "store_57": 3
+      },
+      {
+       "store_58": 1
+      },
+      {
+       "store_59": 3
+      },
+      {
+       "store_60": 2
+      },
+      {
+       "store_62": 1
+      },
+      {
+       "store_63": 2
+      },
+      {
+       "store_64": 2
+      },
+      {
+       "store_65": 1
+      },
+      {
+       "store_66": 2
+      },
+      {
+       "store_67": 3
+      },
+      {
+       "store_68": 2
+      },
+      {
+       "store_69": 2
+      },
+      {
+       "store_70": 2
+      },
+      {
+       "store_71": 2
+      },
+      {
+       "store_72": 2
+      },
+      {
+       "store_78": 1
+      },
+      {
+       "store_79": 2
+      },
+      {
+       "store_81": 2
+      },
+      {
+       "store_82": 1
+      },
+      {
+       "store_84": 2
+      },
+      {
+       "store_86": 2
+      },
+      {
+       "store_87": 2
+      },
+      {
+       "store_88": 1
+      },
+      {
+       "store_89": 2
+      },
+      {
+       "store_90": 1
+      },
+      {
+       "store_91": 1
+      },
+      {
+       "store_92": 2
+      },
+      {
+       "store_93": 1
+      },
+      {
+       "store_94": 2
+      },
+      {
+       "store_95": 1
+      },
+      {
+       "store_96": 2
+      },
+      {
+       "store_100": 2
+      },
+      {
+       "store_101": 2
+      },
+      {
+       "store_102": 2
+      },
+      {
+       "store_103": 2
+      },
+      {
+       "store_104": 3
+      },
+      {
+       "store_106": 1
+      },
+      {
+       "store_109": 2
+      },
+      {
+       "store_110": 2
+      },
+      {
+       "store_111": 2
+      },
+      {
+       "store_112": 1
+      },
+      {
+       "store_113": 2
+      },
+      {
+       "store_115": 7
+      },
+      {
+       "store_116": 2
+      },
+      {
+       "store_117": 6
+      },
+      {
+       "store_118": 2
+      },
+      {
+       "store_119": 2
+      },
+      {
+       "store_120": 2
+      },
+      {
+       "store_121": 2
+      },
+      {
+       "store_125": 2
+      },
+      {
+       "store_126": 6
+      },
+      {
+       "store_127": 2
+      },
+      {
+       "store_129": 1
+      },
+      {
+       "store_131": 2
+      },
+      {
+       "store_132": 1
+      },
+      {
+       "store_133": 2
+      },
+      {
+       "store_134": 2
+      },
+      {
+       "store_135": 2
+      },
+      {
+       "store_137": 2
+      },
+      {
+       "store_138": 1
+      },
+      {
+       "store_140": 2
+      },
+      {
+       "store_141": 1
+      },
+      {
+       "store_142": 2
+      },
+      {
+       "store_143": 2
+      },
+      {
+       "store_145": 5
+      },
+      {
+       "store_146": 1
+      },
+      {
+       "store_148": 2
+      },
+      {
+       "store_149": 6
+      },
+      {
+       "store_150": 1
+      },
+      {
+       "store_151": 3
+      },
+      {
+       "store_152": 2
+      },
+      {
+       "store_154": 1
+      },
+      {
+       "store_155": 1
+      },
+      {
+       "store_156": 2
+      },
+      {
+       "store_157": 1
+      },
+      {
+       "store_158": 2
+      },
+      {
+       "store_159": 2
+      },
+      {
+       "store_160": 2
+      },
+      {
+       "store_165": 1
+      },
+      {
+       "store_166": 2
+      },
+      {
+       "store_167": 2
+      },
+      {
+       "store_168": 2
+      },
+      {
+       "store_169": 2
+      },
+      {
+       "store_170": 1
+      },
+      {
+       "store_171": 2
+      },
+      {
+       "store_172": 2
+      },
+      {
+       "store_176": 2
+      },
+      {
+       "store_201": 2
+      },
+      {
+       "store_203": 2
+      },
+      {
+       "store_204": 2
+      },
+      {
+       "store_205": 2
+      },
+      {
+       "store_208": 1
+      },
+      {
+       "store_210": 1
+      },
+      {
+       "store_211": 1
+      },
+      {
+       "store_212": 1
+      },
+      {
+       "store_217": 2
+      },
+      {
+       "store_218": 1
+      },
+      {
+       "store_219": 1
+      },
+      {
+       "store_222": 2
+      },
+      {
+       "store_223": 2
+      },
+      {
+       "store_225": 2
+      },
+      {
+       "store_227": 2
+      },
+      {
+       "store_229": 1
+      },
+      {
+       "store_231": 2
+      },
+      {
+       "store_233": 2
+      },
+      {
+       "store_235": 1
+      },
+      {
+       "store_237": 2
+      },
+      {
+       "store_238": 2
+      },
+      {
+       "store_239": 2
+      },
+      {
+       "store_240": 1
+      },
+      {
+       "store_241": 6
+      },
+      {
+       "store_242": 2
+      },
+      {
+       "store_243": 2
+      },
+      {
+       "store_244": 2
+      },
+      {
+       "store_248": 1
+      },
+      {
+       "store_249": 1
+      },
+      {
+       "store_250": 1
+      },
+      {
+       "store_251": 1
+      },
+      {
+       "store_252": 1
+      },
+      {
+       "store_253": 1
+      },
+      {
+       "store_254": 1
+      },
+      {
+       "store_256": 2
+      },
+      {
+       "store_257": 2
+      },
+      {
+       "store_258": 2
+      },
+      {
+       "store_259": 1
+      },
+      {
+       "store_260": 2
+      },
+      {
+       "store_261": 2
+      },
+      {
+       "store_262": 2
+      },
+      {
+       "store_264": 1
+      },
+      {
+       "store_265": 2
+      },
+      {
+       "store_266": 2
+      },
+      {
+       "store_269": 6
+      },
+      {
+       "store_270": 1
+      },
+      {
+       "store_273": 1
+      },
+      {
+       "store_274": 1
+      },
+      {
+       "store_275": 2
+      },
+      {
+       "store_276": 1
+      },
+      {
+       "store_279": 1
+      },
+      {
+       "store_280": 1
+      },
+      {
+       "store_281": 1
+      },
+      {
+       "store_283": 1
+      },
+      {
+       "store_284": 2
+      },
+      {
+       "store_285": 1
+      },
+      {
+       "store_286": 2
+      },
+      {
+       "store_287": 1
+      },
+      {
+       "store_290": 2
+      },
+      {
+       "store_291": 1
+      },
+      {
+       "store_293": 1
+      },
+      {
+       "store_295": 2
+      },
+      {
+       "store_303": 1
+      },
+      {
+       "store_305": 2
+      },
+      {
+       "store_307": 1
+      },
+      {
+       "store_309": 1
+      },
+      {
+       "store_310": 1
+      },
+      {
+       "store_312": 2
+      },
+      {
+       "store_314": 1
+      },
+      {
+       "store_317": 1
+      },
+      {
+       "store_318": 1
+      },
+      {
+       "store_320": 1
+      },
+      {
+       "store_321": 1
+      },
+      {
+       "store_322": 2
+      },
+      {
+       "store_323": 1
+      },
+      {
+       "store_324": 2
+      },
+      {
+       "store_326": 1
+      },
+      {
+       "store_330": 2
+      },
+      {
+       "store_332": 1
+      },
+      {
+       "store_337": 2
+      },
+      {
+       "store_338": 1
+      },
+      {
+       "store_420": 2
+      },
+      {
+       "store_423": 2
+      },
+      {
+       "store_426": 2
+      },
+      {
+       "store_428": 1
+      },
+      {
+       "store_429": 1
+      },
+      {
+       "store_430": 2
+      },
+      {
+       "store_431": 2
+      },
+      {
+       "store_432": 2
+      },
+      {
+       "store_433": 2
+      },
+      {
+       "store_434": 2
+      },
+      {
+       "store_435": 1
+      },
+      {
+       "store_436": 2
+      },
+      {
+       "store_437": 1
+      },
+      {
+       "store_439": 2
+      },
+      {
+       "store_441": 1
+      },
+      {
+       "store_442": 2
+      },
+      {
+       "store_444": 2
+      },
+      {
+       "store_445": 2
+      },
+      {
+       "store_446": 1
+      },
+      {
+       "store_448": 2
+      },
+      {
+       "store_449": 2
+      },
+      {
+       "store_450": 2
+      },
+      {
+       "store_453": 1
+      },
+      {
+       "store_454": 1
+      },
+      {
+       "store_456": 2
+      },
+      {
+       "store_458": 1
+      },
+      {
+       "store_459": 1
+      },
+      {
+       "store_460": 1
+      },
+      {
+       "store_462": 1
+      }
+     ]
+    },
+    {
+     "title": "Apple 14\" MacBook Pro - M4 Chip - 512 GB SSD - 16 GB Unified Memory - Space Black - English",
+     "handle": "3095076-en-apple-14-macbook-pro-m4-chip-512-gb-ssd-16-gb-unified-memory-space-black-english",
+     "price": 1599.97,
+     "compare_at_price": 2099.99,
+     "sku": "3095076",
+     "objectID": "40175034597505",
+     "vendor": "apple",
+     "variants_count": 1,
+     "variant_title": "keyboard_language_22808:English|memory_size_gb_8231:16 GB|computer_colour_1000837:Space Black|computer_storage_capacity:512 GB|processor_type_ss:Apple M4",
+     "named_tags": {
+      "brand": "Apple",
+      "product_type": "Product",
+      "bopis_eligible": "True",
+      "clearance_sku": 1,
+      "model_num": "MW2U3LL/AB"
+     },
+     "fc": [
+      {
+       "fc_id": 99,
+       "inv": 0
+      },
+      {
+       "fc_id": 101,
+       "inv": 0
+      },
+      {
+       "fc_id": 218,
+       "inv": 0
+      },
+      {
+       "fc_id": 251,
+       "inv": 0
+      },
+      {
+       "fc_id": 317,
+       "inv": 0
+      },
+      {
+       "fc_id": 351,
+       "inv": 0
+      },
+      {
+       "fc_id": 361,
+       "inv": 0
+      },
+      {
+       "fc_id": 371,
+       "inv": 0
+      },
+      {
+       "fc_id": 381,
+       "inv": 0
+      }
+     ],
+     "store_inventory": [
+      {
+       "store_142": 1
+      },
+      {
+       "store_223": 1
+      },
+      {
+       "store_291": 1
+      }
+     ]
+    },
+    {
+     "title": "Apple MUHN2C/A MacBook Pro 13.3\" with Touch Bar, 1.4 GHz Intel Core i5, 128 GB SSD, 8GB RAM, macOS Mojave, Space Grey, French",
+     "handle": "2955722-en-apple-muhn2ca-macbook-pro-133-with-touch-bar-14-ghz-intel-core-i5-128-gb-ssd-8gb-ram-macos-mojave-space-grey-french",
+     "price": 289.97,
+     "compare_at_price": 1299.97,
+     "sku": "2955722",
+     "objectID": "19740167078017",
+     "vendor": "apple",
+     "variants_count": 1,
+     "variant_title": "Default",
+     "named_tags": {
+      "brand": "Apple",
+      "product_type": "Retail Sku",
+      "bopis_eligible": "False",
+      "clearance_sku": 1,
+      "model_num": "MUHN2C/A"
+     },
+     "fc": [
+      {
+       "fc_id": 99,
+       "inv": 0
+      },
+      {
+       "fc_id": 351,
+       "inv": 0
+      },
+      {
+       "fc_id": 361,
+       "inv": 0
+      },
+      {
+       "fc_id": 371,
+       "inv": 0
+      },
+      {
+       "fc_id": 381,
+       "inv": 0
+      }
+     ],
+     "store_inventory": [
+      {
+       "store_61": 1
+      }
+     ]
+    },
+    {
+     "title": "Apple MacBook Pro 16.2\" - M4 Max - 48 GB - 1 TB SSD - Space Black - English",
+     "handle": "3109714-en-apple-macbook-pro-162-m4-max-48-gb-1-tb-ssd-space-black-english",
+     "price": 5499.99,
+     "compare_at_price": 5499.99,
+     "sku": "3109714",
+     "objectID": "40195603595393",
+     "vendor": "apple",
+     "variants_count": 1,
+     "variant_title": "Default",
+     "named_tags": {
+      "brand": "Apple",
+      "product_type": "Product",
+      "bopis_eligible": "False",
+      "clearance_sku": 0,
+      "model_num": "MX313LL/A"
+     },
+     "fc": [
+      {
+       "fc_id": 99,
+       "inv": 0
+      },
+      {
+       "fc_id": 101,
+       "inv": 0
+      },
+      {
+       "fc_id": 218,
+       "inv": 0
+      },
+      {
+       "fc_id": 251,
+       "inv": 0
+      },
+      {
+       "fc_id": 317,
+       "inv": 0
+      },
+      {
+       "fc_id": 351,
+       "inv": 0
+      },
+      {
+       "fc_id": 361,
+       "inv": 0
+      },
+      {
+       "fc_id": 371,
+       "inv": 0
+      },
+      {
+       "fc_id": 381,
+       "inv": 0
+      }
+     ],
+     "store_inventory": []
+    }
+   ]
+  }
+ ]
+}

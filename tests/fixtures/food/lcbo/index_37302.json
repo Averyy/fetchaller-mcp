@@ -1,0 +1,26 @@
+{
+ "totalCount": 1,
+ "results": [
+  {
+   "title": "Heineken Silver",
+   "clickUri": "https://www.lcbo.com/en/heineken-silver-37302",
+   "raw": {
+    "permanentid": "37302",
+    "upc_number": "072890006882",
+    "ec_final_price": 18.5,
+    "ec_price": 18.5,
+    "ec_overall_price": 74.0,
+    "lcbo_unit_volume": "6 x 330",
+    "lcbo_selling_package_name": "bottle",
+    "ec_brand": "Heineken",
+    "lcbo_alcohol_percent": 4.0,
+    "stores_inventory": "27",
+    "online_inventory": 4,
+    "country_of_manufacture": "Netherlands",
+    "ec_rating": 4.0,
+    "avg_reviews": 6,
+    "is_buyable": "true"
+   }
+  }
+ ]
+}

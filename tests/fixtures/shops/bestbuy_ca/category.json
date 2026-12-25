@@ -1,0 +1,105 @@
+{
+ "currentPage": 2,
+ "total": 1522,
+ "totalPages": 64,
+ "pageSize": 24,
+ "redirectUrl": null,
+ "products": [
+  {
+   "sku": "19866971",
+   "name": "(Refurbished Excellent) - Apple MacBook Pro 13.3\" (2017, A1708) - Intel Core i5 2.3GHz 8GB RAM 512GB SSD - Silver - 1 Year Warranty",
+   "customerRating": 0.0,
+   "customerRatingCount": 0,
+   "regularPrice": 849.99,
+   "salePrice": 448.77,
+   "saleEndDate": 1798268399000,
+   "hideSaleEndDate": false,
+   "seller": {
+    "canSell": true,
+    "id": "525332",
+    "name": "SaveOnMacs",
+    "isPremierSeller": null
+   },
+   "sellerId": null,
+   "ehf": 0.0,
+   "isMarketplace": true,
+   "isClearance": false,
+   "isInStoreOnly": false,
+   "isPreorderable": false,
+   "categoryIds": [
+    "20001",
+    "20352",
+    "12746015",
+    "12746019"
+   ],
+   "categoryName": "Apple MacBook Pro",
+   "primaryParentCategoryId": "12746019",
+   "productUrl": "/en-ca/product/refurbished-excellent-apple-macbook-pro-13-3-2017-a1708-intel-core-i5-2-3ghz-8gb-ram-512gb-ssd-silver-1-year-warranty/19866971",
+   "currentRegion": "ON"
+  },
+  {
+   "sku": "17144675",
+   "name": "Refurbished (Good) - Apple MacBook Pro (2017) 13.3\" Laptop - Space Grey (i5 2.3GHz/128GB SSD/8GB RAM)- English",
+   "customerRating": 0.0,
+   "customerRatingCount": 0,
+   "regularPrice": 599.0,
+   "salePrice": 449.0,
+   "saleEndDate": 1798786799000,
+   "hideSaleEndDate": false,
+   "seller": {
+    "canSell": true,
+    "id": "896516",
+    "name": "Smart Gadget Choice",
+    "isPremierSeller": null
+   },
+   "sellerId": null,
+   "ehf": 0.0,
+   "isMarketplace": true,
+   "isClearance": false,
+   "isInStoreOnly": false,
+   "isPreorderable": false,
+   "categoryIds": [
+    "20001",
+    "20352",
+    "12746015",
+    "12746019"
+   ],
+   "categoryName": "Apple MacBook Pro",
+   "primaryParentCategoryId": "12746019",
+   "productUrl": "/en-ca/product/refurbished-good-apple-macbook-pro-2017-13-3-laptop-space-grey-i5-2-3ghz-128gb-ssd-8gb-ram-english/17144675",
+   "currentRegion": "ON"
+  },
+  {
+   "sku": "13875215",
+   "name": "Refurbished (Good) - Apple MacBook Pro 13.3\" Laptop (Intel Core i5 2GHz/256GB SSD/8GB RAM) - Space Grey - EN (2016 Model)",
+   "customerRating": 4.74,
+   "customerRatingCount": 2467,
+   "regularPrice": 1199.99,
+   "salePrice": 449.77,
+   "saleEndDate": 1798268399000,
+   "hideSaleEndDate": false,
+   "seller": {
+    "canSell": true,
+    "id": "525332",
+    "name": "SaveOnMacs",
+    "isPremierSeller": null
+   },
+   "sellerId": null,
+   "ehf": 0.0,
+   "isMarketplace": true,
+   "isClearance": false,
+   "isInStoreOnly": false,
+   "isPreorderable": false,
+   "categoryIds": [
+    "20001",
+    "20352",
+    "12746015",
+    "12746019"
+   ],
+   "categoryName": "Apple MacBook Pro",
+   "primaryParentCategoryId": "12746019",
+   "productUrl": "/en-ca/product/refurbished-good-apple-macbook-pro-13-3-laptop-intel-core-i5-2ghz-256gb-ssd-8gb-ram-space-grey-en-2016-model/13875215",
+   "currentRegion": "ON"
+  }
+ ]
+}

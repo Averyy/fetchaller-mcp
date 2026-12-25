@@ -1,0 +1,51 @@
+{
+ "status": "success",
+ "body": {
+  "jobKey": "d6e7885e8f3efead",
+  "datePublished": null,
+  "salaryInfoModel": {
+   "salaryMin": 100000,
+   "salaryMax": 140000,
+   "salaryType": "YEARLY",
+   "salaryCurrency": "CAD"
+  },
+  "hiringInsightsModel": {
+   "age": "30+ days ago"
+  },
+  "jobMetadataFooterModel": {
+   "age": "30+ days ago"
+  },
+  "jobInfoWrapperModel": {
+   "jobInfoModel": {
+    "jobInfoHeaderModel": {
+     "jobTitle": "AD HEOR",
+     "companyName": "EPM Scientific",
+     "formattedLocation": "British Columbia",
+     "salaryMin": null,
+     "salaryMax": null,
+     "salaryType": null,
+     "salaryCurrency": null
+    },
+    "jobMetadataHeaderModel": {
+     "jobType": "Permanent"
+    },
+    "showExpiredHeader": true,
+    "expiredJobMetadataModel": null,
+    "structuredDataJobSummaryModel": {
+     "jobTypeAndShiftSectionApp": {
+      "jobType": [
+       "Permanent"
+      ],
+      "shiftAndSchedule": null
+     }
+    },
+    "jobDescriptionSectionModel": {
+     "jobDetailsSection": {
+      "isJobExpired": true
+     }
+    },
+    "sanitizedJobDescription": "<p></p>\n<div>\n <h2><b>Job Description: Associate Director, HEOR</b></h2>\n <p><b> Position Title:</b> Associate Director, HEOR <br><b>Location:</b> Remote or Hybrid (as applicable)<br><b>Employment Type:</b> Full-Time<br><b>Department:</b> HEOR / Evidence Synthesis</p>\n <h3><b>About the Role</b></h3>\n <p>We are working with a small, growing consultancy seeking an experienced <b>Associate Director of HEOR</b> to lead the design, execution, and delivery of systematic reviews, meta-analyses, and related evidence-generation activities. This individual will play a strategic role in shaping methodological approaches, guiding project teams, and ensuring the delivery of high-quality, scientifically rigorous work that informs product value, clinical decision-making, and payer evidence needs for pharmaceutical clients.</p>\n <p>The ideal candidate brings deep expertise in evidence synthesis methods, strong leadership skills, and a passion for generating meaningful insights that influence healthcare decision-making.</p>\n</div>\n<p></p>"
+   }
+  }
+ }
+}

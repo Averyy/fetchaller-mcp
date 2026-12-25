@@ -1,0 +1,62 @@
+{
+ "availabilities": [
+  {
+   "isGiftCard": false,
+   "isService": false,
+   "pickup": {
+    "locations": [],
+    "purchasable": false,
+    "status": "NotAvailable"
+   },
+   "saleChannelExclusivity": "InStoreAndOnline",
+   "scheduledDelivery": false,
+   "sellerId": "bbyca",
+   "shipping": {
+    "backorderable": false,
+    "countdownIsZone": false,
+    "freeShippingEligible": false,
+    "hasActiveCountdown": true,
+    "isBackorderable": false,
+    "isFreeShippingEligible": false,
+    "levelsOfServices": [],
+    "orderLimit": 1,
+    "preorderInfo": null,
+    "purchasable": true,
+    "quantityRemaining": 276,
+    "restrictedZoneRegions": [],
+    "scheduledDelivery": false,
+    "status": "InStock"
+   },
+   "sku": "19495792"
+  },
+  {
+   "isGiftCard": false,
+   "isService": false,
+   "pickup": {
+    "locations": [],
+    "purchasable": false,
+    "status": "OnlineOnly"
+   },
+   "saleChannelExclusivity": "OnlineOnly",
+   "scheduledDelivery": false,
+   "sellerId": "751461",
+   "shipping": {
+    "backorderable": false,
+    "countdownIsZone": false,
+    "freeShippingEligible": false,
+    "hasActiveCountdown": true,
+    "isBackorderable": false,
+    "isFreeShippingEligible": false,
+    "levelsOfServices": [],
+    "orderLimit": null,
+    "preorderInfo": null,
+    "purchasable": true,
+    "quantityRemaining": 2,
+    "restrictedZoneRegions": [],
+    "scheduledDelivery": false,
+    "status": "InStockOnlineOnly"
+   },
+   "sku": "19410198"
+  }
+ ]
+}

@@ -142,7 +142,7 @@ def read_result(source: AlgoliaSource, resp) -> dict:
         raise SourceError(
             f"{source.label} search refused the request (HTTP 403{message}). Its public search key "
             f"only answers requests from {source.site}, so a 403 means the key has rotated or its "
-            "referer rule changed; the key in fetchaller's food/algolia.py needs re-reading from "
+            "referer rule changed; the key built into fetchaller needs re-reading from "
             "the site's own search request"
         )
     if status == 429:

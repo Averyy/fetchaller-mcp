@@ -240,7 +240,8 @@ async def get_product(url: str, api_key: str | None = None) -> dict:
         api_key: Mouser API key. Falls back to MOUSER_API_KEY env var.
 
     Returns:
-        {"content": markdown_string} on success, {"error": message} on failure.
+        {"content": markdown_string} on success, {"error": message} on failure, with ``"unavailable": True`` when the
+        API itself could not answer (rate limit, HTTP error, timeout) and the page may still be read.
     """
     api_key = api_key or os.environ.get("MOUSER_API_KEY", "")
     if not api_key:
@@ -289,10 +290,16 @@ async def get_product(url: str, api_key: str | None = None) -> dict:
         if e.response.status_code == 401:
             return {"error": "Invalid Mouser API key. Check MOUSER_API_KEY."}
         if e.response.status_code == 429:
-            return {"error": "Mouser API rate limit exceeded (30 req/min). Try again in a moment."}
-        return {"error": f"Mouser API error: HTTP {e.response.status_code}"}
+            return {"error": "Mouser API rate limit exceeded (30 req/min). Try again in a moment.", "unavailable": True}
+        try:
+            refusal = _refusal(e.response.json())
+        except ValueError:
+            refusal = None
+        return {**(refusal or {"error": f"Mouser API error: HTTP {e.response.status_code}"}), "unavailable": True}
     except httpx.TimeoutException:
-        return {"error": "Mouser API request timed out."}
+        return {"error": "Mouser API request timed out.", "unavailable": True}
+    except httpx.TransportError as e:
+        return {"error": f"Mouser API could not be reached ({type(e).__name__}).", "unavailable": True}
     except Exception as e:
         _log(f"Unexpected error: {e}")
         return {"error": f"Mouser API error: {e}"}
@@ -313,7 +320,8 @@ def _refusal(data: dict) -> dict | None:
     messages = "; ".join(
         dict.fromkeys(str(e.get("Message") or e.get("Code") or "unknown error") for e in errors)
     )
-    return {"error": f"Mouser API error: {messages}"}
+    limited = any(e.get("Code") == "TooManyRequests" for e in errors)
+    return {"error": f"Mouser API error: {messages}", **({"unavailable": True} if limited else {})}
 
 
 def _extract_parts(data: dict) -> list[dict]:

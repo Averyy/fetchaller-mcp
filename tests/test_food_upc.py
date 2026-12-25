@@ -122,6 +122,8 @@ def test_invalid_barcodes_are_rejected_with_the_reason(raw, message):
         ("00000000004011", None, "produce PLU"),
         ("204053000004", None, "assigned by the store"),  # variable-measure UPC-A
         ("00000023799301", None, "assigned by the store"),  # store EAN-8 padded to a GTIN-14
+        ("499993811043", None, "assigned by the store"),
+        ("4001982097763", "4001982097763", "EAN-13"),
         ("6038300005", None, "fails the GS1 check digit"),
         ("065633134653", None, "fails the GS1 check digit"),
         # no barcode has these lengths: the reason is the length, never the check digit

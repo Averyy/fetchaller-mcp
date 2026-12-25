@@ -1,7 +1,8 @@
-"""Dispatcher for grocery sites: the URL's host picks the handlers, and the first of them that matches wins.
+"""Dispatcher for store sites: the URL's host picks the handlers, and the first of them that matches wins.
 
-A site adds a module (``food/sites/<site>.py``) that registers a ``SiteHandler`` naming the hosts it serves;
-every module in ``food/sites`` whose name does not start with ``_`` is imported automatically. A handler
+A site adds a module (``food/sites/<site>.py``, or ``shops/<site>.py`` for a shop that is not a grocer) that
+registers a ``SiteHandler`` naming the hosts it serves; every module in either package whose name does not start
+with ``_`` is imported automatically. A handler
 returns ``{"content": markdown}``, an ``{"error": ...}``, or None to fall through to the ordinary HTML path.
 """
 
@@ -58,22 +59,24 @@ _loaded = False
 
 
 def load_sites() -> None:
-    """Import every site module in ``food/sites`` once; each registers itself. A module that fails to import is
-    logged and left out, so its URLs take the ordinary HTML path and every other site still works."""
+    """Import every site module in ``food/sites`` and ``shops`` once; each registers itself. A module that fails to
+    import is logged and left out, so its URLs take the ordinary HTML path and every other site still works."""
     global _loaded
     if _loaded:
         return
     _loaded = True
+    from .. import shops
     from . import sites
 
-    for info in pkgutil.iter_modules(sites.__path__):
-        if info.name.startswith("_"):
-            continue
-        try:
-            importlib.import_module(f"{sites.__name__}.{info.name}")
-        except Exception as exc:  # noqa: BLE001 - one broken site module must not take the others down
-            log(f"site module {info.name} failed to import ({type(exc).__name__}: {exc}); its URLs take the "
-                "HTML path")
+    for package in (sites, shops):
+        for info in pkgutil.iter_modules(package.__path__):
+            if info.name.startswith("_"):
+                continue
+            try:
+                importlib.import_module(f"{package.__name__}.{info.name}")
+            except Exception as exc:  # noqa: BLE001 - one broken site module must not take the others down
+                log(f"site module {info.name} failed to import ({type(exc).__name__}: {exc}); its URLs take the "
+                    "HTML path")
 
 
 def _host(url: str) -> str:

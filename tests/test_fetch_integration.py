@@ -1660,6 +1660,25 @@ class TestErrorHandling:
         render.assert_not_awaited()
 
     @_PATCH_SSRF
+    async def test_explicit_reddit_json_names_a_withheld_app_token(self, _mock_ssrf):
+        """It said Reddit refuses the listing to everyone, which a new token puts right."""
+        import wafer
+
+        from fetchaller.tools.fetch import fetch_url
+
+        url = "https://www.reddit.com/r/Python/hot.json"
+        session = MockWaferSession()
+        session.get = AsyncMock(side_effect=wafer.RequestBlocked("reddit", url, 403))
+        session.reddit_bootstrap_state = lambda: {"app_last_outcome": "token", "app_last_status": 403}
+        with (
+            patch("fetchaller.tools.browse_reddit._get_session", AsyncMock(return_value=session)),
+            _patch_wafer(session),
+        ):
+            result = await fetch_url(url, reddit_queue=PassthroughRedditQueue())
+
+        assert "app token, which Reddit did not grant" in result["error"]
+
+    @_PATCH_SSRF
     async def test_a_failed_homedepot_solve_holds_its_pages(self, _mock_ssrf):
         """One failed homedepot.com solve; the next page read sends nothing.
 

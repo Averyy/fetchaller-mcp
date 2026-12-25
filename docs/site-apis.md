@@ -86,7 +86,7 @@ as written.
 
 ## Mouser/DigiKey APIs
 
-Both block HTML scraping. When API keys are configured, `fetch_url()` intercepts their URLs and routes to dedicated API modules. Without keys, falls through to HTML pipeline (wafer handles Akamai challenges).
+When API keys are configured, `fetch_url()` intercepts their URLs and routes to dedicated API modules. Without keys, or when the API itself could not answer (`"unavailable"`: rate limit, HTTP error, timeout), the page is read through the HTML pipeline, and if that fails too the error names both. A DigiKey page needs a browser solve (11 to 19 s cold). Mouser's product pages were refused in the browser as well on 2026-12-24 (wafer's `akamai_denied`), so without a key they may not read. A refused key stays an error: it needs its owner.
 
 - **`src/fetchaller/mouser/api.py`** — Mouser Search API client. Simple API key auth (`?apiKey=KEY`). Keyword search + part number lookup. Extracts MPN from URL path. Rate limited (30 req/min).
 - **`src/fetchaller/digikey/api.py`** — DigiKey API client with OAuth2 `client_credentials` token manager. Keyword search + product details lookup. Extracts part info from URL path. Rate limited (120 req/min burst).
@@ -213,6 +213,28 @@ Not blocked: every page answers plain wafer. But it is an Angular app whose data
 - **Sequence**: the JSON services answer only after a page. Measured 2026-10-04: `products-localized-basic` cold → Akamai 403; same request after its product page in the same session → 200. So `ca._service()` loads the page first (once per 30 min per process), sends it as `Referer`, and on a challenge reloads it and retries once. A search loads its own search page first for this reason.
 - **Store**: no store selected means store 7274, which `/api/storesvc/v1/stores/7274` names "Online" / "CANADA ECOMMERCE". `storeStock` there is always out of stock and is not reported.
 - Redirects are followed by hand and only while they stay on `homedepot.ca`; the shared session runs with `follow_redirects=False`.
+
+## Best Buy Canada (bestbuy.ca)
+
+`src/fetchaller/shops/bestbuy_ca.py`: search, category and product pages in English and French, from the site's own JSON feeds. No browser: on 2026-12-24 the feeds answered plain wafer while the search page drew an Akamai challenge.
+
+- **Addresses**: `/en-ca/search?search=`, `/en-ca/category/<slug>/<id>`, `/en-ca/product/[<slug>/]<sku>` and their `/fr-ca/` forms. `page` (24 rows, as on the site), `path` (the site's facet filter) and `sort` (`bestMatch`, `priceLowToHigh`, `priceHighToLow`, `highestRated`) are applied, anything else is named as not applied.
+- **Feeds**: `/api/v2/json/search`; one `/ecomm-api/availability/products?skus=a|b` per page for online stock and the `sellerId` that search rows lack; `/api/v2/json/product/<sku>` plus a search for the SKU, because the product feed's rating is null. If stock or the rating cannot be read, the output says so and is not cached.
+- **Region**: Ontario, the site's own default. Prices matched in British Columbia on two products; the environmental handling fee did not.
+- **Redirects**: a redirected keyword answers `redirectUrl` and no products. A search, category or product target is read and disclosed (untested: no capture), anything else is an error naming it ("flyer").
+- **Traps**: an unknown category id is ignored and the whole catalogue answers, so every row must carry the id. A sold-out item keeps its sale price and `isPurchasable: true`; `availability.onlineAvailability` decides. Matching is loose ("64gb" returns 24 GB models first). The ranking and total move between requests, so pages can repeat rows. The product feed's `SaleEndDate` is a UTC-7 clock. The "Weight" spec can be the shipping weight.
+- **Not read**: store pickup stock, review text.
+
+## Staples Canada (staples.ca)
+
+`src/fetchaller/shops/staples_ca.py`: `/search` and `/collections/<handle>` in English. The pages sit behind a Cloudflare challenge and draw their products in the browser from Algolia, which answers plain wafer with the public key every page carries, so no browser is used. Product pages take the HTML path; `/fr/` listings are an error naming the English address.
+
+- **Asked as the site asks**: Best Match through its Algolia composition (the plain index, said, if that is refused), the other sorts through their replica indexes, with the filters of a signed-out visitor. 32 rows a page. Searches page and sort with `indices[shopify_products][page]` and `[sortBy]`, collections with `page` and `sortBy`; both forms are read.
+- **Search**: an all-digit search is matched as item numbers first. A search the site redirects to a collection is followed and disclosed (untested: no capture).
+- **Stock**: warehouses, supplier and number of stores holding the item, for all of Canada. It agreed with two product pages (2026-12-24). A record without stock lists prints `-`, never "none".
+- **Traps**: `inventory_available` is true on every record and `inventory_quantity` goes negative on stocked items; neither is read. An unknown collection and an empty one both count 0, so both are an error. The total moves by a few between pages.
+- **Not read**: delivery and pickup for a postal code; the data names no seller.
+- A rotated key, app or composition id is read again from a loaded page's `window.ENV.algolia_API`.
 
 ## ui.com (UniFi store, tech specs, installation guides)
 
@@ -1147,32 +1169,41 @@ the parser requires the closing-date heading or the facts box.
 
 ## ca.indeed.com (`src/fetchaller/indeed/`)
 
-Two structured surfaces, both in the served HTML, no API key.
-Search embeds its results as JSON in
+No API key. Search embeds its results as JSON in the served HTML,
 `window.mosaic.providerData["mosaic-provider-jobcards"]`, with the salary band
 as numbers (`extractedSalary: {min, max, type}`).
 
-**A posting no longer carries JSON-LD (2026-11-02).** It used to carry
-`schema.org/JobPosting` JSON-LD with the description, the band and
-`validThrough`, an expiry no other board indexed here publishes. On 2026-11-02
-three fresh keys from a search each returned the real posting page (~390 KB,
-titled with the posting) with **0** `ld+json` blocks, and `get_indeed_job`
-answered "carried no JobPosting data" for every key; it had passed on
-2026-10-08. `/viewjob` also sat behind a Cloudflare challenge (403 without a
-browser; wafer's solver clears it), where it had answered plainly in ~0.5 s.
-The posting is in the page's own `window._rootProps.preloadedVJData`:
-`jobInfoWrapperModel.jobInfoModel` has `jobInfoHeaderModel` (`jobTitle`,
-`companyName`, `formattedLocation`, header `salary*`), `jobMetadataHeaderModel.jobType`,
-`sanitizedJobDescription` and the expired signals (`jobDetailsSection.isJobExpired`,
-`showExpiredHeader`, `expiredJobMetadataModel`); the band is
-`preloadedVJData.salaryInfoModel` (`salaryMin`/`salaryMax`/`salaryCurrency`,
-`salaryType` `YEARLY`/`HOURLY`/...) and the age `hiringInsightsModel.age`
-("19 days ago"). It has **no posting date and no expiry**, so the client reads
-JSON-LD first (should it come back) and this blob otherwise, reports the age as
-the posted value, says "Indeed marks this posting expired" when it does, and
-never shows an expiry the page did not publish. (`window._initialData` is a JS
-literal that only points at this blob.) Never parse the visible markup: a
-posting page renders to 0.7% readable text, the rest is chrome.
+**A posting is read as JSON (2026-12-24).** `GET /viewjob?viewtype=embedded&jk=<key>&spa=1`,
+what the results page opens a posting with, answers
+`{"status": "success", "body": {...}}` to plain wafer: no browser, cookie,
+Referer or earlier search. The posting page `/viewjob?jk=<key>` answered the
+same day HTTP 401, an "Authenticating..." page that sends the visitor to a
+login. It is kept as the fallback; when both fail, the error says what each
+answered. `fetch` sends a posting link (`/viewjob?jk=<key>`) to this reader from
+any country's site: a key names the same posting on all of them (checked on
+`www.` and `uk.`).
+
+| key | JSON address |
+|---|---|
+| live | 200, posting |
+| expired | 200, posting with `isJobExpired` and `showExpiredHeader` true |
+| unknown | 404, the "Not found" HTML page |
+
+`body` is the page's `window._rootProps.preloadedVJData` shape, and one reader
+serves both: `jobInfoWrapperModel.jobInfoModel` has `jobInfoHeaderModel`
+(`jobTitle`, `companyName`, `formattedLocation`, header `salary*`),
+`jobMetadataHeaderModel.jobType`, `sanitizedJobDescription` and the expired
+signals (`jobDetailsSection.isJobExpired`, `showExpiredHeader`,
+`expiredJobMetadataModel`); the band is `salaryInfoModel`
+(`salaryMin`/`salaryMax`/`salaryCurrency`, `salaryType` `YEARLY`/`HOURLY`/...)
+and the age `hiringInsightsModel.age` ("2 days ago"). There is **no posting date
+and no expiry** (`datePublished` was null on all four postings seen), so the age
+is reported as the posted value. Not rendered:
+`structuredDataJobSummaryModel.benefits` (a list, often null) and the apply
+button's `href`, which is Indeed's `/applystart` redirect, not the employer's
+address. A page that still carries `schema.org/JobPosting` JSON-LD (none since
+2026-11-02) is read from that first, the one source of `validThrough`. Never
+parse the visible markup.
 
 **A search costs one request, after the two-request version stopped working.**
 A probe run found the default page was 100% sponsored while `start=1` returned a

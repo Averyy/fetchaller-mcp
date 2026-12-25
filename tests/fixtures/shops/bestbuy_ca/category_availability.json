@@ -1,0 +1,91 @@
+{
+ "availabilities": [
+  {
+   "isGiftCard": false,
+   "isService": false,
+   "pickup": {
+    "locations": [],
+    "purchasable": false,
+    "status": "OnlineOnly"
+   },
+   "saleChannelExclusivity": "OnlineOnly",
+   "scheduledDelivery": false,
+   "sellerId": "525332",
+   "shipping": {
+    "backorderable": false,
+    "countdownIsZone": false,
+    "freeShippingEligible": false,
+    "hasActiveCountdown": true,
+    "isBackorderable": false,
+    "isFreeShippingEligible": false,
+    "levelsOfServices": [],
+    "orderLimit": null,
+    "preorderInfo": null,
+    "purchasable": true,
+    "quantityRemaining": 4,
+    "restrictedZoneRegions": [],
+    "scheduledDelivery": false,
+    "status": "InStockOnlineOnly"
+   },
+   "sku": "19866971"
+  },
+  {
+   "isGiftCard": false,
+   "isService": false,
+   "pickup": {
+    "locations": [],
+    "purchasable": false,
+    "status": "OnlineOnly"
+   },
+   "saleChannelExclusivity": "OnlineOnly",
+   "scheduledDelivery": false,
+   "sellerId": "896516",
+   "shipping": {
+    "backorderable": false,
+    "countdownIsZone": false,
+    "freeShippingEligible": false,
+    "hasActiveCountdown": true,
+    "isBackorderable": false,
+    "isFreeShippingEligible": false,
+    "levelsOfServices": [],
+    "orderLimit": null,
+    "preorderInfo": null,
+    "purchasable": true,
+    "quantityRemaining": 1,
+    "restrictedZoneRegions": [],
+    "scheduledDelivery": false,
+    "status": "InStockOnlineOnly"
+   },
+   "sku": "17144675"
+  },
+  {
+   "isGiftCard": false,
+   "isService": false,
+   "pickup": {
+    "locations": [],
+    "purchasable": false,
+    "status": "OnlineOnly"
+   },
+   "saleChannelExclusivity": "OnlineOnly",
+   "scheduledDelivery": false,
+   "sellerId": "525332",
+   "shipping": {
+    "backorderable": false,
+    "countdownIsZone": false,
+    "freeShippingEligible": false,
+    "hasActiveCountdown": true,
+    "isBackorderable": false,
+    "isFreeShippingEligible": false,
+    "levelsOfServices": [],
+    "orderLimit": null,
+    "preorderInfo": null,
+    "purchasable": true,
+    "quantityRemaining": 16,
+    "restrictedZoneRegions": [],
+    "scheduledDelivery": false,
+    "status": "InStockOnlineOnly"
+   },
+   "sku": "13875215"
+  }
+ ]
+}

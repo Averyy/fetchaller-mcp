@@ -1,0 +1,27 @@
+{
+ "totalCount": 1,
+ "results": [
+  {
+   "title": "Dab Original",
+   "clickUri": "https://www.lcbo.com/en/dab-original-254946",
+   "raw": {
+    "permanentid": "254946",
+    "upc_number": "4001982097763",
+    "ec_final_price": 2.85,
+    "ec_price": 2.85,
+    "ec_overall_price": 68.4,
+    "lcbo_unit_volume": "500",
+    "lcbo_selling_package_name": "can",
+    "ec_brand": "Dab",
+    "lcbo_alcohol_percent": 5.0,
+    "lcbo_sugar_gm_per_ltr": 0.0,
+    "stores_inventory": "15",
+    "online_inventory": 203,
+    "country_of_manufacture": "Germany",
+    "ec_rating": 4.7,
+    "avg_reviews": 16,
+    "is_buyable": "true"
+   }
+  }
+ ]
+}

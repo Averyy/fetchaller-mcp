@@ -1,0 +1,34 @@
+{
+ "currentPage": 1,
+ "total": 1,
+ "totalPages": 1,
+ "pageSize": 8,
+ "redirectUrl": null,
+ "products": [
+  {
+   "sku": "19791095",
+   "name": "Apple MacBook Pro 16.2\" (2026) - Space Black (Apple M5 Max / 48GB RAM / 2TB SSD) - English",
+   "customerRating": 4.87,
+   "customerRatingCount": 47,
+   "regularPrice": 6999.97,
+   "salePrice": 4999.97,
+   "saleEndDate": 1799132400000,
+   "seller": null,
+   "ehf": 0.0,
+   "isMarketplace": false,
+   "isClearance": false,
+   "isInStoreOnly": false,
+   "isPreorderable": false,
+   "categoryIds": [
+    "20001",
+    "20352",
+    "12746015",
+    "12746019"
+   ],
+   "categoryName": "Apple MacBook Pro",
+   "primaryParentCategoryId": "12746019",
+   "productUrl": "/en-ca/product/apple-macbook-pro-16-2-2026-space-black-apple-m5-max-48gb-ram-2tb-ssd-english/19791095",
+   "currentRegion": "ON"
+  }
+ ]
+}

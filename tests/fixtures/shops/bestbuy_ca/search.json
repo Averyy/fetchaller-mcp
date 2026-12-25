@@ -1,0 +1,68 @@
+{
+ "currentPage": 1,
+ "total": 100,
+ "totalPages": 5,
+ "pageSize": 24,
+ "redirectUrl": null,
+ "products": [
+  {
+   "sku": "19495792",
+   "name": "Apple MacBook Pro 14\" (Fall 2025) - Space Black (Apple M5 / 24GB RAM / 1TB SSD) - English",
+   "customerRating": 4.92,
+   "customerRatingCount": 493,
+   "regularPrice": 3089.99,
+   "salePrice": 2699.99,
+   "saleEndDate": 1798786800000,
+   "hideSaleEndDate": false,
+   "seller": null,
+   "sellerId": null,
+   "ehf": 0.0,
+   "isMarketplace": false,
+   "isClearance": false,
+   "isInStoreOnly": false,
+   "isPreorderable": false,
+   "categoryIds": [
+    "20001",
+    "20352",
+    "12746015",
+    "12746019"
+   ],
+   "categoryName": "Apple MacBook Pro",
+   "primaryParentCategoryId": "12746019",
+   "productUrl": "/en-ca/product/apple-macbook-pro-14-fall-2025-space-black-apple-m5-24gb-ram-1tb-ssd-english/19495792",
+   "currentRegion": "ON"
+  },
+  {
+   "sku": "19410198",
+   "name": "Apple MacBook Pro 14\" (2026) - Space Grey (Apple M5 Pro / 24GB RAM / 1TB SSD) - English-Brand New-",
+   "customerRating": 5.0,
+   "customerRatingCount": 1,
+   "regularPrice": 3499.99,
+   "salePrice": 3249.99,
+   "saleEndDate": 1798441199000,
+   "hideSaleEndDate": false,
+   "seller": {
+    "canSell": true,
+    "id": "751461",
+    "name": "Gizmodo Cellular",
+    "isPremierSeller": null
+   },
+   "sellerId": null,
+   "ehf": 0.0,
+   "isMarketplace": true,
+   "isClearance": false,
+   "isInStoreOnly": false,
+   "isPreorderable": false,
+   "categoryIds": [
+    "20001",
+    "20352",
+    "12746015",
+    "22156"
+   ],
+   "categoryName": "Apple MacBook",
+   "primaryParentCategoryId": "22156",
+   "productUrl": "/en-ca/product/apple-macbook-pro-14-2026-space-grey-apple-m5-pro-24gb-ram-1tb-ssd-english-brand-new/19410198",
+   "currentRegion": "ON"
+  }
+ ]
+}

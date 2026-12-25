@@ -62,6 +62,22 @@ async def test_every_redirect_hop_carries_the_same_referer():
     assert _referers(session) == _referers(session2) == ["https://x.test/c", "https://x.test/c"]
 
 
+async def test_only_a_transport_that_asks_for_it_lets_wafer_change_identity(monkeypatch):
+    """Undoing the patches drops the no-real-sessions guard; the session built here is a fake."""
+    built = []
+
+    def session(**kwargs):
+        built.append(kwargs["max_rotations"])
+        return SimpleNamespace(request=AsyncMock(return_value=_resp()))
+
+    monkeypatch.undo()
+    monkeypatch.setattr(wafer, "AsyncSession", session)
+    for options in ({}, {"max_rotations": 1}):
+        transport = Transport("Test", ratelimit.DomainRateLimiter(min_interval=0.0, jitter=(0.0, 0.0)), **options)
+        await transport.request("GET", URL, deadline=time.monotonic() + 30)
+    assert built == [0, 1]
+
+
 async def test_closing_a_transport_drops_its_sessions_without_calling_close():
     transport, session = _transport()
     await transport.close()

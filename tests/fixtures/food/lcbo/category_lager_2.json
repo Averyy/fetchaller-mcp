@@ -1,0 +1,118 @@
+{
+ "totalCount": 620,
+ "results": [
+  {
+   "title": "Carlsberg Pilsner",
+   "clickUri": "https://www.lcbo.com/en/carlsberg-33105",
+   "raw": {
+    "permanentid": "33105",
+    "upc_number": "675325922117",
+    "ec_final_price": 2.65,
+    "ec_price": 3.15,
+    "ec_overall_price": 75.6,
+    "lcbo_unit_volume": "473",
+    "lcbo_selling_package_name": "can",
+    "ec_brand": "Carlsberg",
+    "lcbo_alcohol_percent": 5.0,
+    "lcbo_current_offer": [
+     "On Sale"
+    ],
+    "stores_inventory": "11",
+    "online_inventory": 0,
+    "country_of_manufacture": "Canada",
+    "ec_rating": 3.0,
+    "avg_reviews": 13,
+    "is_buyable": "true"
+   }
+  },
+  {
+   "title": "Heineken",
+   "clickUri": "https://www.lcbo.com/en/heineken-415240",
+   "raw": {
+    "permanentid": "415240",
+    "upc_number": "072890005359",
+    "ec_final_price": 39.95,
+    "ec_price": 39.95,
+    "ec_overall_price": 79.9,
+    "lcbo_unit_volume": "12 x 500",
+    "lcbo_selling_package_name": "can",
+    "ec_brand": "Heineken",
+    "lcbo_alcohol_percent": 5.0,
+    "lcbo_sugar_gm_per_ltr": 0.0,
+    "stores_inventory": "4",
+    "online_inventory": 63,
+    "country_of_manufacture": "Netherlands",
+    "ec_rating": 5.0,
+    "avg_reviews": 1,
+    "is_buyable": "true"
+   }
+  },
+  {
+   "title": "Madri Excepcional",
+   "clickUri": "https://www.lcbo.com/en/madri-excepcional-37301",
+   "raw": {
+    "permanentid": "37301",
+    "upc_number": "056327023963",
+    "ec_final_price": 17.95,
+    "ec_price": 18.95,
+    "ec_overall_price": 75.8,
+    "lcbo_unit_volume": "6 x 473",
+    "lcbo_selling_package_name": "can",
+    "ec_brand": "Madri",
+    "lcbo_alcohol_percent": 4.6,
+    "lcbo_current_offer": [
+     "On Sale"
+    ],
+    "stores_inventory": "7",
+    "online_inventory": 0,
+    "country_of_manufacture": "Canada",
+    "ec_rating": 3.6,
+    "avg_reviews": 18,
+    "is_buyable": "true"
+   }
+  },
+  {
+   "title": "Blackburn Local Light Lager",
+   "clickUri": "https://www.lcbo.com/en/blackburn-local-light-lager-33139",
+   "raw": {
+    "permanentid": "33139",
+    "upc_number": "6.28635E+11",
+    "ec_final_price": 2.75,
+    "ec_price": 2.75,
+    "ec_overall_price": 66.0,
+    "lcbo_unit_volume": "473",
+    "lcbo_selling_package_name": "can",
+    "ec_brand": "Blackburn",
+    "lcbo_alcohol_percent": 3.9,
+    "lcbo_sugar_gm_per_ltr": 0.0,
+    "stores_inventory": "0",
+    "online_inventory": 62,
+    "country_of_manufacture": "Canada",
+    "ec_rating": 5.0,
+    "avg_reviews": 1,
+    "is_buyable": "true"
+   }
+  },
+  {
+   "title": "Bobcaygeon Brewing Cottage Lager",
+   "clickUri": "https://www.lcbo.com/en/bobcaygeon-brewing-cottage-lager-34148",
+   "raw": {
+    "permanentid": "34148",
+    "upc_number": "6.28505E+11",
+    "ec_final_price": 3.65,
+    "ec_price": 3.65,
+    "ec_overall_price": 87.6,
+    "lcbo_unit_volume": "473",
+    "lcbo_selling_package_name": "can",
+    "ec_brand": "Bobcaygeon",
+    "lcbo_alcohol_percent": 5.0,
+    "stores_inventory": "0",
+    "online_inventory": 22,
+    "country_of_manufacture": "Canada",
+    "ec_rating": 4.0,
+    "avg_reviews": 3,
+    "is_buyable": "true"
+   }
+  }
+ ]
+}

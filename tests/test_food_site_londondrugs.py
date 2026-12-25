@@ -411,6 +411,12 @@ async def test_cold_post_challenge_is_reported():
     assert "answered with datadome challenge" in result["error"]
 
 
+async def test_with_a_solver_no_request_goes_out_without_it():
+    plain = londondrugs.transport.sessions[None] = _Session()
+    out = await run(PRODUCT, _Session(page("product.html")), solver=object())
+    assert "Kettle" in out["content"] and plain.urls() == []
+
+
 async def test_429_holds_the_site():
     first = await run(PRODUCT, _Session(_resp(429, "")))
     assert "HTTP 429" in first["error"]

@@ -3,7 +3,7 @@
   "name": "io.github.Averyy/fetchaller-mcp",
   "title": "fetchaller",
   "description": "Fetch any URL as clean markdown, plus web search, Reddit, shopping and job search. No API keys.",
-  "version": "3.9.6",
+  "version": "3.9.7",
   "websiteUrl": "https://www.fetchaller.com/",
   "repository": {
     "url": "https://github.com/Averyy/fetchaller-mcp",
@@ -19,7 +19,7 @@
   "packages": [
     {
       "registryType": "oci",
-      "identifier": "ghcr.io/averyy/fetchaller-mcp:3.9.6",
+      "identifier": "ghcr.io/averyy/fetchaller-mcp:3.9.7",
       "transport": {
         "type": "stdio"
       },

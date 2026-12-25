@@ -2,17 +2,24 @@
 
 A Loblaw company, but not on the PC Express BFF the grocery banners share: ``api.pcexpress.ca`` answers a
 shoppers ``Site-Banner`` with "Invalid banner value" (measured 2026-12-07). The site is its own Next.js app
-(SSR, ``__NEXT_DATA__``) over ``api.shoppersdrugmart.ca/beauty/v2``, and Akamai gates both hosts: plain wafer
-gets "Access Denied" on the page and the API alike, so every read goes through the server's browser solver.
-The solved session's cookies then clear the API, so one session serves a page and an API call.
+(SSR, ``__NEXT_DATA__``) over ``api.shoppersdrugmart.ca/beauty/v2``, and Akamai gates both hosts.
+
+The two hosts are read differently. The **product API** needs no browser: it serves wafer on macOS at once, and
+refuses a session that says Linux once, after which wafer's one identity change (to Safari) is served (wafer's
+measurement, 2026-12-24). So products are read there first (``direct``, ``max_rotations=1``), and only a refusal
+there goes to the page. That read's timeout is short (10 s) to leave the page its share of the caller's time.
+**Pages** (listings, and that product fallback) go through the server's browser solver, whose solved session's
+cookies also clear an API call. The server's ``sdui`` listing calls are not served by the public API (HTTP 404
+``UnknownResource``, 2026-12-24), so listings have no browser-free route.
 
 - **Product** ``/<slug>/p/<base code>?variantCode=<UPC>``: the page's ``viewDefinition`` is the answer of
   ``GET /beauty/v2/shoppersdrugmart/product/variantProduct/<UPC>/details?province=ON``: price, sale,
   description, ``ingredients`` and ``featuresBenefit``/``howToApply`` (text, on some items), stock level, images.
   ``GET .../product/baseProduct/<base code>/details`` adds breadcrumbs, the size unit and promotions. The API
-  needs the public client key the site's bundle sends (``x-apikey``). The site's "modernized" product page
-  (``hybridViewDefinition``, served from 2026-12-09) carries only the product's name, brand and url and the
-  browser fetches the record, so then that API is read in the same solved session. **Nutrition Facts are never
+  needs the public client key the site's bundle sends (``x-apikey``). Without ``variantCode``, the base record
+  names the variants and the first is read. The older page's ``viewDefinition`` is that answer, key for key; the
+  "modernized" page (``hybridViewDefinition``, served from 2026-12-09) carries only the product's name, brand and
+  url, so on the fallback route the API is then read in the solved session. **Nutrition Facts are never
   text**: they are, at best, one of the gallery photos, so the page says so and lists the photos.
 - **Category** ``/shop/categories/.../c/<id>``, **collection** ``/shop/collections/<slug>/c/<id>`` and **brand**
   ``/shop/<brand>/c/<CODE>``: the page's SSR of ``sdui/category|brands/<id>``, 36 tiles a page, ``?page=N``,
@@ -25,6 +32,8 @@ Traps, each of which fails by rendering something plausible:
 
 - Search ranks, never filters: "zzqxjv" answers "500 results" (ZzzQuil and the like), and a common word counts
   499-500, the search's cap. Rows with none of the query words are marked and a count of 499+ is "at least".
+- Only the API's own ``productNotFound`` means there is no such product; any other 400 or 404 is a refusal or a
+  moved path, and goes to the page.
 - A past-the-end ``page`` and an unknown category answer 200 with "No products available"; a missing product
   answers 200 with a null ``viewDefinition``. All three are errors here, never an empty result.
 - The page's ``isLast``/``hasMore`` flags contradict each other; the page count is ``ceil(total / 36)``.
@@ -71,6 +80,7 @@ STORE_TZ = "America/Toronto"  # the prices are Ontario's: sale dates are Ontario
 
 limiter = ratelimit.DomainRateLimiter(min_interval=2.0, jitter=(0.2, 0.6))
 transport = Transport("Shoppers Drug Mart", limiter, timeout=30, solver_first=True)  # Akamai refuses plain reads
+direct = Transport("Shoppers Drug Mart", limiter, timeout=10, max_rotations=1)
 
 _PRODUCT = re.compile(r"^/(?P<slug>[^/]+)/p/(?P<base>[A-Za-z0-9_-]+)/?$")
 _LISTING = re.compile(r"^/shop/(?:[^?#]+/)?c/(?P<code>[^/?#]+)/?$")
@@ -393,10 +403,10 @@ async def _variant(variant: str, *, deadline: float, browser_solver) -> dict | N
     return parsed if isinstance(parsed, dict) else None
 
 
-async def _base(code: str, *, deadline: float, browser_solver) -> tuple[dict | None, str | None]:
+async def _base(code: str, *, deadline: float, browser_solver, via: Transport) -> tuple[dict | None, str | None]:
     """The base-product record (breadcrumbs, size unit, variants, promotions), or why it was not read."""
     try:
-        resp = await transport.get(
+        resp = await via.get(
             f"{API}/product/baseProduct/{quote(code)}/details", deadline=deadline,
             browser_solver=browser_solver, where="Shoppers Drug Mart product API", headers=API_HEADERS,
         )
@@ -414,48 +424,50 @@ async def _base(code: str, *, deadline: float, browser_solver) -> tuple[dict | N
     return parsed, None
 
 
-async def read_product(target: Target, *, deadline: float, browser_solver) -> dict:
-    def page_url(variant: str) -> str:
-        query = f"?variantCode={quote(variant)}" if variant else ""
-        return f"{ORIGIN}/{quote(target.slug)}/p/{quote(target.code)}{query}"
+async def _direct(path: str, code: str, *, deadline: float) -> dict | None:
+    """One product record from the API with no browser; None when the API says it has no such product. Any other
+    answer is a SourceError, which sends the read to the page."""
+    resp = await direct.get(
+        f"{API}/product/{path}", deadline=deadline, where="Shoppers Drug Mart product API", headers=API_HEADERS,
+    )
+    if resp.status_code == 200:
+        try:
+            parsed = json.loads(resp.text or "")
+        except ValueError:
+            parsed = None
+        if isinstance(parsed, dict):
+            return parsed
+        raise SourceError(f"Shoppers Drug Mart's product API answered {code} with something other than a JSON record")
+    log(f"shoppers product API: HTTP {resp.status_code} for {code}: {(resp.text or '')[:200]!r}")
+    if resp.status_code in (400, 404) and '"productNotFound"' in (resp.text or ""):
+        return None
+    raise SourceError(f"Shoppers Drug Mart's product API answered HTTP {resp.status_code} for {code}")
 
-    url = page_url(target.variant)
-    data = await _page(url, deadline=deadline, browser_solver=browser_solver, where="Shoppers Drug Mart product page")
-    props = _page_props(data)
-    item, modernized = props.get("viewDefinition"), _modernized(props)
-    base, base_note, notice = None, None, None
-    if not _has_record(item) and not target.variant:
-        # Without ?variantCode= the page names no product. The base record lists the variants; read the first.
-        base, base_note = await _base(target.code, deadline=deadline, browser_solver=browser_solver)
-        options = [o for o in ((base or {}).get("variantsSummary") or {}).get("variantOptions") or []
-                   if isinstance(o, dict) and o.get("code")]
-        if options:
-            variant = str(options[0]["code"])
-            url = page_url(variant)
-            notice = (
-                f"The URL names no variantCode; this is the first of {len(options)} variant(s) the site lists "
-                f"({variant})."
-            )
-            if modernized:
-                item = await _variant(variant, deadline=deadline, browser_solver=browser_solver)
-            else:
-                data = await _page(url, deadline=deadline, browser_solver=browser_solver,
-                                   where="Shoppers Drug Mart product page")
-                item = _page_props(data).get("viewDefinition")
-    elif not _has_record(item) and modernized:
-        item = await _variant(target.variant, deadline=deadline, browser_solver=browser_solver)
-    if not _has_record(item):
-        return {"error": (
-            f"Shoppers Drug Mart has no product {target.code}"
-            + (f" variant {target.variant}" if target.variant else "")
-            + (" (its product API has no record of it)" if modernized
-               else " (its page answers HTTP 200 with no product record)")
-        )}
+
+def _product_url(target: Target, variant: str) -> str:
+    query = f"?variantCode={quote(variant)}" if variant else ""
+    return f"{ORIGIN}/{quote(target.slug)}/p/{quote(target.code)}{query}"
+
+
+def _variant_codes(base: dict | None) -> list[str]:
+    options = ((base or {}).get("variantsSummary") or {}).get("variantOptions") or []
+    return [str(o["code"]) for o in options if isinstance(o, dict) and o.get("code")]
+
+
+def _first_variant_notice(codes: list[str]) -> str:
+    return f"The URL names no variantCode; this is the first of {len(codes)} variant(s) the site lists ({codes[0]})."
+
+
+def _no_product(target: Target, why: str) -> dict:
+    variant = f" variant {target.variant}" if target.variant else ""
+    return {"error": f"Shoppers Drug Mart has no product {target.code}{variant} ({why})"}
+
+
+def _product_result(item: dict, base: dict | None, base_note: str | None, notice: str | None,
+                    target: Target, url: str) -> dict:
     code = str(item["code"]).removeprefix("SDM_")
     if target.variant and code != target.variant:
         return {"error": f"Shoppers Drug Mart answered variant {code} for the requested variant {target.variant}"}
-    if base is None:
-        base, base_note = await _base(target.code, deadline=deadline, browser_solver=browser_solver)
     try:
         content = render_product_page(item, base, base_note, target, url)
     except SourceError as exc:
@@ -464,6 +476,73 @@ async def read_product(target: Target, *, deadline: float, browser_solver) -> di
         head, _, rest = content.partition("\n\n")
         content = f"{head}\n\n> {notice}\n\n{rest}"
     return {"content": content}
+
+
+async def _product_from_api(target: Target, *, deadline: float) -> dict:
+    """The product from the API alone. SourceError when the API does not give it and the page might."""
+    variant, base, base_note, notice = target.variant, None, None, None
+    missing = "its product API has no record of it"
+    if not variant:
+        base = await _direct(f"baseProduct/{quote(target.code)}/details", target.code, deadline=deadline)
+        if base is None:
+            return _no_product(target, missing)
+        codes = _variant_codes(base)
+        if not codes:
+            raise SourceError(f"Shoppers Drug Mart's product API lists no variant for {target.code}")
+        variant, notice = codes[0], _first_variant_notice(codes)
+    item = await _direct(f"variantProduct/{quote(variant)}/details?province=ON", variant, deadline=deadline)
+    if item is None:
+        return _no_product(target, missing)
+    if not _has_record(item):
+        raise SourceError(f"Shoppers Drug Mart's product API answered {variant} with no product record")
+    if base is None:
+        base, base_note = await _base(target.code, deadline=deadline, browser_solver=None, via=direct)
+    return _product_result(item, base, base_note, notice, target, _product_url(target, variant))
+
+
+async def _product_from_page(target: Target, *, deadline: float, browser_solver) -> dict:
+    url = _product_url(target, target.variant)
+    data = await _page(url, deadline=deadline, browser_solver=browser_solver, where="Shoppers Drug Mart product page")
+    props = _page_props(data)
+    item, modernized = props.get("viewDefinition"), _modernized(props)
+    base, base_note, notice = None, None, None
+    if not _has_record(item) and not target.variant:
+        # Without ?variantCode= the page names no product. The base record lists the variants; read the first.
+        base, base_note = await _base(target.code, deadline=deadline, browser_solver=browser_solver, via=transport)
+        codes = _variant_codes(base)
+        if codes:
+            url, notice = _product_url(target, codes[0]), _first_variant_notice(codes)
+            if modernized:
+                item = await _variant(codes[0], deadline=deadline, browser_solver=browser_solver)
+            else:
+                data = await _page(url, deadline=deadline, browser_solver=browser_solver,
+                                   where="Shoppers Drug Mart product page")
+                item = _page_props(data).get("viewDefinition")
+    elif not _has_record(item) and modernized:
+        item = await _variant(target.variant, deadline=deadline, browser_solver=browser_solver)
+    if not _has_record(item):
+        return _no_product(target, "its product API has no record of it" if modernized
+                           else "its page answers HTTP 200 with no product record")
+    if base is None:
+        base, base_note = await _base(target.code, deadline=deadline, browser_solver=browser_solver, via=transport)
+    return _product_result(item, base, base_note, notice, target, url)
+
+
+async def read_product(target: Target, *, deadline: float, browser_solver) -> dict:
+    try:
+        return await _product_from_api(target, deadline=deadline)
+    except SourceError as exc:
+        first = str(exc)
+    log(f"shoppers product: the API without a browser did not give it: {first}")
+    if browser_solver is None:
+        raise SourceError(f"{first}. No browser solver is configured, so the product page was not tried")
+    try:
+        result = await _product_from_page(target, deadline=deadline, browser_solver=browser_solver)
+    except SourceError as exc:
+        result = {"error": str(exc)}
+    if "error" in result:
+        raise SourceError(f"{first}. Then the product page, through the browser solver: {result['error']}")
+    return result
 
 
 # ---------------------------------------------------------------- listing pages
@@ -642,10 +721,10 @@ async def handle(url: str, *, timeout: float, browser_solver=None) -> dict | Non
         return {"error": "Shoppers Drug Mart: the timeout leaves no time for a request"}
     if target.kind == "unserved":
         return {"error": f"Shoppers Drug Mart: {target.problem}"}
-    if browser_solver is None:
+    if browser_solver is None and target.kind != "product":
         return {"error": (
-            "Shoppers Drug Mart sits behind Akamai, which refuses a plain request on the page and the API alike; "
-            "it is read through the server's browser solver, and none is configured"
+            "Shoppers Drug Mart sits behind Akamai, which refuses a plain request on its pages; a listing is read "
+            "through the server's browser solver, and none is configured"
         )}
     try:
         if target.kind == "product":

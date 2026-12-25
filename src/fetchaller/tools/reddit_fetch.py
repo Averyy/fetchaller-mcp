@@ -29,6 +29,7 @@ from ..content.reddit import (
     parse_reddit_wiki_page_tree,
     parse_reddit_wiki_pages_html,
     parse_reddit_wiki_revisions,
+    post_link_key,
     render_reddit_route,
     route_reddit_url,
     valid_wiki_revision_cursor,
@@ -44,10 +45,12 @@ from ..content.reddit_graphql import (
     posts_by_ids_request,
     posts_by_ids_things,
     search_posts_listing,
+    search_posts_request,
     search_scope,
     user_profile_about,
     user_profile_request,
     valid_comment_cursor,
+    valid_search_cursor,
 )
 from ..queue.reddit_queue import RedditReadHeldError, RedditRequestQueue, parse_retry_after
 from ..ratelimit import reddit_limiter
@@ -960,20 +963,6 @@ def _payload_schema_error(
                 require_nonempty=True,
             )
             and _is_comment_listing_payload(payload[1])
-        )
-    elif kind == "duplicates":
-        valid = (
-            isinstance(payload, list)
-            and len(payload) >= 2
-            and _is_listing_payload(
-                payload[0],
-                allowed_kinds=frozenset({"t3"}),
-                require_nonempty=True,
-            )
-            and _is_listing_payload(
-                payload[1],
-                allowed_kinds=frozenset({"t3"}),
-            )
         )
     elif kind == "wiki_revisions":
         valid = _is_wiki_revision_listing_payload(payload)
@@ -2399,6 +2388,128 @@ async def _fetch_search(
 _FEED_DEFAULT_POSTS = 25
 
 
+async def _fetch_duplicates(
+    route: RedditRoute,
+    *,
+    session: wafer.AsyncSession,
+    queue: RedditRequestQueue | None,
+    deadline: float,
+    timeout: float,
+    max_tokens: int,
+    chars_per_token: int,
+) -> dict:
+    """A post's other discussions, from Reddit's search for its link.
+
+    ``/duplicates/<id>`` is refused to logged-out clients (2026-12-24). A
+    crosspost carries the link of the post it came from, so the search finds
+    crossposts as well as separate posts of the link; a text post, or a
+    crosspost of one, has none, and only Reddit's count of its crossposts is
+    known. The search matches words, so it also returns longer links.
+    """
+
+    def rendered(listing: dict) -> dict:
+        return _markdown(
+            route,
+            render_reddit_route(
+                route,
+                [[source, listing]],
+                max_tokens=max_tokens,
+                chars_per_token=chars_per_token,
+            ),
+        )
+
+    query = parse_qs(urlparse(route.canonical_url).query)
+    after = (query.get("after") or [None])[0]
+    if query.get("before") or (after and not valid_search_cursor(after)):
+        return {
+            "error": (
+                "Reddit serves a post's other discussions to logged-out clients "
+                "only through its search, which pages forward with its own "
+                "cursor (opaque base64, e.g. OQ==, from a previous fetchaller "
+                "page)."
+            )
+        }
+    remaining = deadline - time.monotonic()
+    if remaining <= 0:
+        return {"error": f"Request timed out ({timeout:g}s limit)"}
+    result = await fetch_reddit_json(route.requests[0], session, queue, remaining)
+    if "error" in result:
+        return _refused_detail(result, "The post")
+    source = result["data"]
+    if isinstance(source, dict) and source.get("_reddit_content_state"):
+        return _markdown(route, f"# Reddit\n\n{source['_reddit_content_state']}")
+    if not _is_listing_payload(source, allowed_kinds=frozenset({"t3"})):
+        return {"error": "Reddit returned an invalid post response."}
+    if not source["data"]["children"]:
+        return _markdown(route, "# Reddit post\n\nPost not found.")
+    post = source["data"]["children"][0]["data"]
+    original = (post.get("crosspost_parent_list") or [post])[0]
+    is_text = post.get("is_self") or original.get("is_self")
+    link = "" if is_text else post_link_key(str(post.get("url") or ""))
+    if not link:
+        named = f"{'this' if original is post else 'the original'} {'text ' if is_text else ''}post"
+        count = None if original is post and post.get("crosspost_parent") else original.get("num_crossposts")
+        if count == 0:
+            notice = f"Reddit counts no crossposts of {named}."
+            return rendered({"kind": "Listing", "data": {"children": [], "_fetchaller_notice": notice}})
+        counted = f"{count} crosspost{'' if count == 1 else 's'}" if isinstance(count, int) else "the crossposts"
+        return {
+            "error": (
+                f"Reddit counts {counted} of {named} but refuses their list to logged-out clients, and "
+                "without a link its search cannot look for them. The post is "
+                f"https://www.reddit.com/comments/{post.get('id')}/."
+            )
+        }
+    phrase = link.replace('"', "%22")
+    phrase = f'url:"{phrase if len(phrase) <= 500 else phrase.partition("?")[0][:500]}"'
+    requested = (query.get("limit") or [""])[0]
+    try:
+        request = search_posts_request(
+            phrase,
+            sort="new" if query.get("sort") == ["new"] else "comments",
+            subreddits=query.get("sr") or (),
+            limit=min(100, int(requested)) if requested.isdigit() and int(requested) else _FEED_DEFAULT_POSTS,
+            after=after,
+        )
+    except ValueError as exc:
+        return {"error": f"Reddit's search cannot list this post's other discussions: {exc}."}
+    remaining = deadline - time.monotonic()
+    if remaining <= 0:
+        return {"error": f"Request timed out ({timeout:g}s limit)"}
+    result = await fetch_reddit_graphql(request, session, queue, remaining)
+    if "error" in result:
+        return _refused_detail(result, "Reddit post search")
+    converted = search_posts_listing(result["data"], subreddits=search_scope(request))
+    if "error" in converted:
+        return converted
+    found = converted["listing"]["data"]
+    others = [child for child in found["children"] if child["data"].get("id") != post.get("id")]
+    same = [
+        child
+        for child in others
+        if unquote(post_link_key(str(child["data"].get("url") or ""))) == unquote(link)
+    ]
+    crossposts_only = (query.get("crossposts_only") or [""])[0].casefold() in {"1", "true"}
+    listed = [child for child in same if not crossposts_only or child["data"].get("crosspost_parent")]
+    notice = (
+        "Reddit refuses its own list of these to logged-out clients. They are "
+        "the posts its search finds with the same link, NSFW ones left out."
+    )
+    if len(listed) < len(same):
+        notice += f" Left out because they are not crossposts: {len(same) - len(listed)}."
+    if len(same) < len(others):
+        notice += (
+            f" Left out on this page because their link differs: {len(others) - len(same)}. The search: "
+            f"https://www.reddit.com/search/?{urlencode({'q': phrase, 'sort': 'comments'})}"
+        )
+    whole = not (after or found["after"] or query.get("sr") or post.get("over_18"))
+    if whole and len(others) == len(found["children"]):
+        notice += " The search did not find this post itself, so the list may be incomplete."
+    found["children"] = listed
+    found["_fetchaller_notice"] = notice
+    return rendered(converted["listing"])
+
+
 async def _fetch_subreddit_feed_listing(
     route: RedditRoute,
     *,
@@ -2816,6 +2927,7 @@ async def fetch_mapped_reddit(
         "thread": _fetch_reddit_thread,
         "morechildren": _fetch_morechildren,
         "search": _fetch_search,
+        "duplicates": _fetch_duplicates,
     }
     if route.kind in graphql_fetchers or (
         route.kind == "listing"
@@ -2889,7 +3001,7 @@ async def fetch_mapped_reddit(
         if result.get("auth_required"):
             return {"error": _MODERATOR_AUTH_REQUIRED}
         if "error" in result:
-            if route.kind == "comment_listing" and result.get("reddit_refused"):
+            if route.kind == "comment_listing" and (result.get("reddit_refused") or result.get("token_withheld")):
                 return {"error": COMMENT_STREAM_REFUSED}
             if result.get("reddit_refused") and (hint := _refusal_hint(route)):
                 return {"error": f"{result['error']} {hint}", "reddit_refused": True}

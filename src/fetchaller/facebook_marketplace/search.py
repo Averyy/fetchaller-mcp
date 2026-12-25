@@ -97,7 +97,10 @@ def format_search_results(
         header_parts.append(f'"{query}"')
     if location_name:
         header_parts.append(location_name)
-    header_parts.append(f"{radius_km}km")
+    radius = f"{radius_km}km"
+    if listings:
+        radius += " radius (Facebook also lists items from farther away)"
+    header_parts.append(radius)
 
     header = f"Facebook Marketplace: {' | '.join(header_parts)}"
 

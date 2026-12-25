@@ -16,6 +16,10 @@ A city browse page (`/marketplace/{slug}/`) runs `MarketplaceCometBrowseFeedLigh
 
 Only when the page gives neither (login wall, failed GET) is the search rebuilt: coordinates from the page if it had them, else the slug geocoded as text — the path that put `vancouver` in Washington — and the URL's `minPrice`/`maxPrice`, which are **whole units**, sent as cents.
 
+## Radius
+
+`filter_radius_km` is the field the page itself sends, but it is not a hard limit: newest first, a 5 km search around central Toronto returned listings in Kitchener and farther, as a 50 km one did (2026-12-24, in-person listings, shipping on or off). Search results with listings say so in the header. No row is filtered by distance.
+
 ## Doc IDs
 
 Discovered from Relay preloader data embedded in page source HTML (`preloaderID`/`queryID`/`queryName` triples).

@@ -30,6 +30,7 @@ from urllib.parse import (
 from bs4 import BeautifulSoup
 from markdownify import markdownify
 
+from ..config import TRACKING_PARAMS
 from ._bounded import bounded
 from .reddit_graphql import (
     FEED_SORTS,
@@ -383,21 +384,52 @@ def _randomrising_params(query: dict[str, list[str]]) -> dict[str, str]:
     return params
 
 
-def _duplicates_params(
-    query: dict[str, list[str]],
-    limit: int,
-) -> dict[str, str]:
-    params = _listing_params(query, limit)
-    duplicate_sort = _first_query(query, "sort")
-    if duplicate_sort in {"num_comments", "new"}:
-        params["sort"] = duplicate_sort
-    crossposts_only = _boolean_query(query, "crossposts_only")
-    if crossposts_only is not None:
-        params["crossposts_only"] = crossposts_only
-    subreddit = _first_query(query, "sr")
-    if subreddit and _safe_part(subreddit, _SUBREDDIT_RE):
-        params["sr"] = subreddit
-    return params
+_SHARE_PARAMETERS = TRACKING_PARAMS | frozenset(
+    """
+    accesstoken cmp cmpid context cvid ei embedded-checkout emc feature gift giftid igsh igshid itid leadsource
+    mibextid mod ncid ocid pwapi_token rdid rdt ref referringsource reflink searchresultposition share_id share_url
+    sharetoken si smid smtyp sref srnd st tab trk unlocked_article_code wpisrc wprov
+    """.split()
+)
+_PAGE_PARAMETERS = {
+    "facebook.com": ("v", "fbid", "story_fbid", "multi_permalinks"),
+    "m.facebook.com": ("v", "fbid", "story_fbid", "multi_permalinks"),
+    "podcasts.apple.com": ("i",),
+    "youtube.com": ("v",),
+    "m.youtube.com": ("v",),
+    "music.youtube.com": ("v",),
+}
+
+
+def post_link_key(url: str) -> str:
+    """A post's link as Reddit's ``url:`` search matches it, "" when it has none.
+
+    No scheme, ``www.``, trailing slash or section anchor; ``#!`` and ``#/``
+    name a page and stay. On a site where one parameter names the page
+    (``youtube.com/watch?v=...``) that one is kept. Otherwise share codes go,
+    and the whole query goes when the path ends in a headline or an ID (three
+    digits or hyphens): one article read as many links by its share codes.
+    """
+
+    try:
+        parsed = urlparse(url)
+        host = (parsed.hostname or "").removeprefix("www.")
+    except ValueError:
+        return ""
+    if not host:
+        return ""
+    path = parsed.path.rstrip("/")
+    parts = [(part.partition("=")[0].lower(), part) for part in parsed.query.split("&") if part]
+    page = [part for wanted in _PAGE_PARAMETERS.get(host, ()) for name, part in parts if name == wanted][:1]
+    if not page and host != "youtu.be" and len(re.findall(r"[\d-]", path.rsplit("/", 1)[-1])) < 3:
+        page = [
+            part
+            for name, part in parts
+            if name not in _SHARE_PARAMETERS and not name.startswith(("utm_", "at_", "guce_"))
+        ]
+    query = "?" + "&".join(page) if page else ""
+    fragment = f"#{parsed.fragment}" if parsed.fragment.startswith(("!", "/")) else ""
+    return host + path + query + fragment
 
 
 def _live_listing_params(query: dict[str, list[str]], limit: int) -> dict[str, str]:
@@ -830,12 +862,7 @@ def route_reddit_url(url: str, max_tokens: int = 25000) -> RedditRoute | None:
                 return RedditRoute(
                     transformed.url,
                     "duplicates",
-                    (
-                        _json_url(
-                            f"/duplicates/{quote(post_id)}.json",
-                            _duplicates_params(query, limit),
-                        ),
-                    ),
+                    (_json_url(f"/by_id/t3_{quote(post_id)}.json"),),
                     subreddit=subreddit,
                 )
             if (
@@ -1358,12 +1385,7 @@ def route_reddit_url(url: str, max_tokens: int = 25000) -> RedditRoute | None:
             return RedditRoute(
                 transformed.url,
                 "duplicates",
-                (
-                    _json_url(
-                        f"/duplicates/{quote(post_id)}.json",
-                        _duplicates_params(query, limit),
-                    ),
-                ),
+                (_json_url(f"/by_id/t3_{quote(post_id)}.json"),),
             )
     if len(parts) in {2, 3} and parts[0].lower() == "related":
         post_id = _safe_part(parts[1], _THING_ID_RE)
@@ -4026,12 +4048,20 @@ def _render_duplicates(payload: object, route: RedditRoute, max_chars: int) -> s
         for index, child in enumerate(unique_duplicates, 1)
     ]
     pagination = (
-        _pagination_sections(payload[1], route.canonical_url)
+        _pagination_sections(
+            payload[1],
+            route.canonical_url,
+            cursor_pattern=_SEARCH_PAGE_CURSOR_RE,
+        )
         if len(payload) > 1
         else []
     )
+    prefix = f"{post}\n\n## Other discussions\n\n{len(unique_duplicates)} items returned"
+    notice = (payload[1].get("data") or {}).get("_fetchaller_notice") if len(payload) > 1 else None
+    if notice:
+        prefix += f"\n\n{notice}"
     return _fit_sections(
-        f"{post}\n\n## Other discussions\n\n{len(unique_duplicates)} items returned",
+        prefix,
         sections,
         max_chars,
         omission_label="duplicate discussions",

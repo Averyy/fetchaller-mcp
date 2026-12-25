@@ -1,0 +1,25 @@
+{
+ "results": [
+  {
+   "nbHits": 4430,
+   "nbPages": 139,
+   "page": 199,
+   "hitsPerPage": 32,
+   "index": "shopify_products",
+   "exhaustiveNbHits": true,
+   "query": "macbook pro 64gb",
+   "userData": [
+    {
+     "defaultListView": "false",
+     "mobileFilterPLP": "true",
+     "newMobilePLP": "true",
+     "popularFilters": "true",
+     "priceRangeHybrid": "true",
+     "relatedSearches": "true",
+     "relatedToYourSearch": "true"
+    }
+   ],
+   "hits": []
+  }
+ ]
+}

@@ -140,9 +140,10 @@ def short_code_note(code: str, who: str = "The site's code") -> str:
 
 
 def is_store_code(full: str) -> bool:
-    """A code the store assigns, not a manufacturer: UPC-A starting 2 (variable measure), EAN-13 prefixes
-    20-29 (in-store numbers) and EAN-8 starting 2 (restricted distribution)."""
-    return len(full) in (8, 12, 13) and full.startswith("2")
+    """A code the store assigns, not a manufacturer: UPC-A starting 2 (variable measure) or 4 (numbers used
+    inside one company, GS1 prefixes 040-049), EAN-13 prefixes 20-29 (in-store numbers) and EAN-8 starting 2
+    (restricted distribution)."""
+    return (len(full) in (8, 12, 13) and full.startswith("2")) or (len(full) == 12 and full.startswith("4"))
 
 
 @dataclass(frozen=True)

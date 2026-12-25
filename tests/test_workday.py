@@ -101,6 +101,17 @@ class TestRender:
         assert "- **CAE Vision:** Our vision is to be the worldwide partner of choice" in out
         assert f"**sourceUrl**: {url}" in out
 
+    def test_render_posting_names_places_instead_of_printing_their_objects(self):
+        out = workday.render_workday_job(_posting("cae_job_124247.json"))
+        assert "- **country**: Australia\n" in out
+        assert "- **jobRequisitionLocation**: Sydney, Australia\n" in out
+        assert "descriptor" not in out
+
+        out = workday.render_workday_job(_posting("cae_job_124857.json"))
+        assert (
+            "- **jobRequisitionLocation**: USA-TX-Arlington-2200 Arlington Downs Rd (United States of America)\n"
+        ) in out
+
     def test_render_strips_wkq0_layout_spans(self):
         # CAE's description carries a <span class="WKQ0"> of ~100 no-break spaces.
         payload = _posting("cae_job_124857.json")

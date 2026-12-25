@@ -1,0 +1,160 @@
+{
+ "sku": "19791095",
+ "name": "Apple MacBook Pro 16.2\" (2026) - Space Black (Apple M5 Max / 48GB RAM / 2TB SSD) - English",
+ "brandName": "APPLE",
+ "modelNumber": "MGEE4LL/A",
+ "upcNumber": "195950716153",
+ "regularPrice": 6999.97,
+ "salePrice": 4999.97,
+ "SaleEndDate": "2027-01-05 12:00:00 AM",
+ "hideSaleEndDate": false,
+ "ehf": 0,
+ "seller": null,
+ "sellerId": "bbyca",
+ "isMarketplace": false,
+ "isPurchasable": true,
+ "availability": {
+  "sku": "19791095",
+  "inStoreAvailability": "NotAvailableAtThisLocation",
+  "inStoreAvailabilityText": "NotAvailableAtThisLocation",
+  "inStoreAvailabilityUpdateDate": "2026-12-24T20:34:49",
+  "isAvailableOnline": false,
+  "onlineAvailability": "SoldOut",
+  "onlineAvailabilityText": "",
+  "onlineAvailabilityUpdateDate": "2026-12-24T20:34:49",
+  "onlineAvailabilityCount": 0,
+  "onlineAvailabilityZoneCount": null,
+  "buttonState": "SoldOut"
+ },
+ "shortDescription": "Apple 16-inch MacBook Pro with the M5 Pro or M5 Max chip brings next-generation speed and powerful on-device AI to personal, professional and creative tasks. With all-day battery life and a breathtaking Liquid Retina XDR display, it’s pro in every way.",
+ "longDescription": "<ul><li>Buckle up—Along with a next-generation CPU, faster unified memory and up to 2x faster SSD storage, M5 Pro and M5 Max feature a more powerful GPU with a Neural Accelerator built into each core, delivering faster AI performance and on-device training capabilities. So you can blaze through demanding workloads at mind-bending speeds</li><li>Built for AI—Apple silicon, and every major component that powers it, is designed to run demanding on-device AI workloads like LLM inference and training. And Apple Intelligence helps you write, express yourself and get things done effortlessly with groundbreaking privacy protections at every step</li><li>All-day battery life—MacBook Pro delivers the same exceptional performance whether it’s running on battery or plugged in</li><li>macOS runs apps fast—All your go-to apps run lightning fast in macOS, including built-in apps like FaceTime and Messages. Plus, built-in virus protection and free software updates help keep your Mac running smoothly and securely</li><li>If you love iPhone, you'll love Mac—Mac works like magic with your other Apple devices. View and control what’s on your iPhone from your Mac with iPhone Mirroring. Copy something on iPhone and paste it on Mac. Send texts with Messages or use your Mac to answer FaceTime calls</li><li>Brilliant Pro display—16.2-inch Liquid Retina XDR display features 1,600 nits peak brightness, up to 1,000 nits sustained brightness and 1,000,000:1 contrast</li><li>Advanced camera and audio—Stay perfectly framed and sound great with a 12MP Center Stage camera, three studio-quality mics, and six speakers with Spatial Audio and support for Dolby Atmos</li><li>Connect it all—Features three Thunderbolt 5 ports, a MagSafe 3 charging port, SDXC card slot, HDMI port, headphone jack and the Apple-designed N1 wireless chip for Wi-Fi 7 and Bluetooth 6. And supports up to three external displays with M5 Pro, or up to four with M5 Max</li></ul>",
+ "specs": [
+  {
+   "group": "",
+   "name": "Product Condition",
+   "value": "Brand New"
+  },
+  {
+   "group": "",
+   "name": "Year of Original Release",
+   "value": "2026"
+  },
+  {
+   "group": "",
+   "name": "Colour",
+   "value": "Space Black"
+  },
+  {
+   "group": "Processor",
+   "name": "Processor Type",
+   "value": "Apple M5 Max"
+  },
+  {
+   "group": "Processor",
+   "name": "Processor Cores",
+   "value": "18"
+  },
+  {
+   "group": "Processor",
+   "name": "RAM Size",
+   "value": "48 GB"
+  },
+  {
+   "group": "Processor",
+   "name": "RAM Type",
+   "value": "Unified Memory"
+  },
+  {
+   "group": "Processor",
+   "name": "Solid-State Drive Capacity",
+   "value": "2 TB"
+  },
+  {
+   "group": "Display",
+   "name": "Screen Size",
+   "value": "16.2 in"
+  },
+  {
+   "group": "Display",
+   "name": "Retina Display",
+   "value": "Yes"
+  },
+  {
+   "group": "Display",
+   "name": "Pre-loaded Operating System",
+   "value": "macOS"
+  },
+  {
+   "group": "Display",
+   "name": "Operating System Language",
+   "value": "Bilingual"
+  },
+  {
+   "group": "Display",
+   "name": "Battery Life",
+   "value": "99.6 h"
+  },
+  {
+   "group": "Display",
+   "name": "Battery Type",
+   "value": "Lithium Ion"
+  },
+  {
+   "group": "Display",
+   "name": "Battery - Number of Cells",
+   "value": "1"
+  },
+  {
+   "group": "Display",
+   "name": "USB Ports",
+   "value": "3 x Thunderbolt 5 (USB-C) ports; SDXC card slot, HDMI port; 3.5 mm headphone jack; MagSafe 3 port"
+  },
+  {
+   "group": "Display",
+   "name": "Display Ports",
+   "value": "3 x Thunderbolt 5 (USB-C) ports; SDXC card slot, HDMI port; 3.5 mm headphone jack; MagSafe 3 port"
+  },
+  {
+   "group": "Display",
+   "name": "Integrated Wi-Fi",
+   "value": "Wi-Fi 7 (802.11be)"
+  },
+  {
+   "group": "Display",
+   "name": "Integrated Bluetooth",
+   "value": "Bluetooth 6"
+  },
+  {
+   "group": "Display",
+   "name": "Keyboard Language",
+   "value": "English"
+  },
+  {
+   "group": "Software",
+   "name": "Dimensions (cm)",
+   "value": "8.2 (W) x 33.5 (H) x 44.8 (D) cm"
+  },
+  {
+   "group": "Software",
+   "name": "Dimensions (in)",
+   "value": "3.23 (W) x 13.19 (H) x 17.64 (D) in"
+  },
+  {
+   "group": "Software",
+   "name": "Weight",
+   "value": "3.79 kg"
+  },
+  {
+   "group": "Software",
+   "name": "Weight (lbs)",
+   "value": "8.36 lb"
+  }
+ ],
+ "whatsInTheBox": [
+  "16-inch MacBook Pro"
+ ],
+ "productUrl": "https://www.bestbuy.ca/en-ca/product/apple-macbook-pro-16-2-2026-space-black-apple-m5-max-48gb-ram-2tb-ssd-english/19791095",
+ "customerRating": null,
+ "customerRatingCount": null,
+ "currentRegion": "ON"
+}

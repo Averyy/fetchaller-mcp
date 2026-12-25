@@ -1,0 +1,25 @@
+{
+ "results": [
+  {
+   "nbHits": 0,
+   "nbPages": 0,
+   "page": 0,
+   "hitsPerPage": 32,
+   "index": "shopify_products",
+   "exhaustiveNbHits": true,
+   "query": "",
+   "userData": [
+    {
+     "defaultListView": "false",
+     "mobileFilterPLP": "true",
+     "newMobilePLP": "true",
+     "popularFilters": "true",
+     "priceRangeHybrid": "true",
+     "relatedSearches": "true",
+     "relatedToYourSearch": "true"
+    }
+   ],
+   "hits": []
+  }
+ ]
+}

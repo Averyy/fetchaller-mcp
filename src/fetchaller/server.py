@@ -30,6 +30,7 @@ from mcp.types import (
 from . import __version__
 from .amazon_jobs.search import search_amazon_jobs
 from .apple_jobs.search import search_apple_jobs
+from .cache.part_store import PartStore
 from .cache.response_cache import ResponseCache
 from .config import Config, load_config, set_wafer_cache_dir
 from .content.reddit import REDDIT_SORT_OPTIONS
@@ -53,6 +54,7 @@ from .security.xss import redact_secrets_for_log, sanitize_for_log
 from .tools.browse_reddit import browse_reddit
 from .tools.fetch import (
     ALLOWED_METHODS,
+    MAX_OFFSET_CHARS,
     REDDIT_TIMEOUT,
     fetch_url,
     validate_request_headers,
@@ -633,6 +635,7 @@ _TOOL_ARGUMENTS: dict[str, set[str]] = {
         "body",
         "redditComments",
         "redditSort",
+        "offset",
     },
     "browse_reddit": {"subreddit", "sort", "time", "limit", "after", "timeout"},
     "search_reddit": {
@@ -1174,6 +1177,10 @@ def _validate_tool_arguments(tool_name: str, arguments: object) -> str | None:
             header_error = validate_request_headers(value)[1]
             if header_error:
                 return header_error
+        if name == "offset" and not (
+            isinstance(value, str) and (value.startswith("/") or not value.strip()) and len(value) <= MAX_OFFSET_CHARS
+        ):
+            return f"offset must be a JSON Pointer starting with / and at most {MAX_OFFSET_CHARS} characters"
         if name == "body" and not isinstance(value, str):
             return "body must be a string"
         if name == "job_id":
@@ -1241,7 +1248,7 @@ def _normalize_optional_string_arguments(
     for name, value in arguments.items():
         if name in mandatory or not isinstance(value, str) or value.strip():
             continue
-        if (tool_name, name) in _TOOL_STRING_LIMITS or name in _STRING_LIMITS:
+        if (tool_name, name) in _TOOL_STRING_LIMITS or name in _STRING_LIMITS or name == "offset":
             normalized[name] = ""
     return normalized
 
@@ -1272,6 +1279,7 @@ def create_server(
 
     if cache is None:
         cache = ResponseCache.from_config(config)
+    parts = PartStore() if config.cache_default_ttl > 0 else None
 
     if reddit_queue is None:
         reddit_queue = RedditRequestQueue(QueueConfig.from_config(config))
@@ -1301,6 +1309,8 @@ def create_server(
                     solver_kwargs["executable_path"] = (
                         config.browser_executable_path
                     )
+                if sys.platform.startswith("linux"):
+                    solver_kwargs["platform"] = "chromeos"
                 browser_solver = BrowserSolver(**solver_kwargs)
             else:
                 configure_guard = getattr(
@@ -1423,7 +1433,7 @@ def create_server(
                             "maximum": 300,
                             "description": (
                                 "Request timeout in seconds (default: 10, 30 for Reddit, or 45 for a page that can need a "
-                                "browser solve on a cold read: eBay, homedepot.com, costco.com and the grocery "
+                                "browser solve on a cold read: eBay, DigiKey, Mouser, homedepot.com, costco.com and the grocery "
                                 "sites that do; such a read can take up to about 25 s)."
                             ),
                         },
@@ -1481,6 +1491,17 @@ def create_server(
                                 "(comments the poster answered first, for AMAs). "
                                 "Same as ?sort= on the thread URL, and wins over "
                                 "it; load-more links keep it."
+                            ),
+                        },
+                        "offset": {
+                            "type": "string",
+                            "maxLength": MAX_OFFSET_CHARS,
+                            "pattern": "^(/|\\s*$)",
+                            "description": (
+                                "Reads the rest of a JSON answer that was cut to fit maxTokens: pass the "
+                                "next_offset from its _fetchaller_truncated note back exactly as given, with the "
+                                "same url, method, headers and body. The part starts at that JSON Pointer and "
+                                "keeps the enclosing structure."
                             ),
                         },
                     },
@@ -3010,6 +3031,8 @@ def create_server(
                     body=arguments.get("body"),
                     reddit_comments=arguments.get("redditComments", "fast"),
                     reddit_sort=arguments.get("redditSort"),
+                    offset=arguments.get("offset") or None,
+                    parts=parts,
                 )
                 return _format_result(name, result, start_time)
 
