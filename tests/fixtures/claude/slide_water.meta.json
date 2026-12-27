@@ -1,0 +1,15 @@
+{
+ "captured": "2026-12-26",
+ "request": {
+  "method": "GET",
+  "url": "https://74dcd9cd-34aa-4274-841b-58d46567be6c.frame.claudeusercontent.com/_f/1798328801-ade3/project/slides/water.html",
+  "json": null
+ },
+ "status": 200,
+ "headers": {
+  "content-type": "text/html; charset=utf-8"
+ },
+ "url": "https://74dcd9cd-34aa-4274-841b-58d46567be6c.frame.claudeusercontent.com/_f/1798328801-ade3/project/slides/water.html",
+ "emulation": null,
+ "body_file": "slide_water.html"
+}

@@ -38,6 +38,11 @@ jobs:
             exit 1
           fi
 
+      - name: Verify this version has dated release notes
+        env:
+          RELEASE_TAG: ${{ github.ref_name }}
+        run: python3 scripts/release_notes.py "$RELEASE_TAG" > /dev/null
+
       - name: Wait for main to test and publish this commit
         env:
           GH_TOKEN: ${{ github.token }}

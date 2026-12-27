@@ -866,11 +866,11 @@ def www_closure_message(url: str, how: str) -> str:
     )
 
 
-async def read_www(url: str, *, deadline: float, browser_solver) -> dict | None:
+async def read_www(url: str, *, deadline: float, browser_solver) -> dict:
     """Ask the www URL itself, once and never followed. 404 or any redirect is the retired shop; a plain
-    200 that is not a redirect falls through to the ordinary page path."""
+    200 that is not a redirect goes to the ordinary page path as it was read."""
     status, resp = await _send(
-        "GET", url.split("#")[0], deadline=deadline, browser_solver=browser_solver, where="Dollarama (www)", www=True,
+        "GET", url, deadline=deadline, browser_solver=browser_solver, where="Dollarama (www)", www=True,
     )
     if status == 404:
         return {"error": www_closure_message(url, "answers HTTP 404")}
@@ -880,7 +880,7 @@ async def read_www(url: str, *, deadline: float, browser_solver) -> dict | None:
         return {"error": www_closure_message(url, f"redirects (HTTP {status}) to {where or 'another page'}")}
     if status >= 400:
         return {"error": f"Dollarama (www) answered HTTP {status} for {url}"}
-    return None
+    return {"page": resp}
 
 
 # ---------------------------------------------------------------- entry point

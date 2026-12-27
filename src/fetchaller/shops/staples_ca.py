@@ -394,6 +394,7 @@ async def read_listing(target: Target, *, deadline: float, lead: tuple[str, ...]
         next_url=page_url(target, target.page + 1) if target.page < pages else None,
         unreachable_reason=f"its search serves only the first {reachable}" if total > reachable else None,
         notes=[*head, *target.notes], query=target.query or None, shop=True, query_fields=("sku", "model_num"),
+        price_order=found[1] if (found := re.search(r"_price_(asc|desc)$", target.sort)) else None,
     )
     return {"content": render_listing(listing)}
 

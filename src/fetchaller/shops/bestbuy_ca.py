@@ -5,8 +5,8 @@ products read ``/api/v2/json/product/<sku>``. Prices are for Ontario, the region
 none is chosen. Traps: the feed ignores an unknown category id and answers the whole catalogue, so every row must
 carry the id; a redirected keyword answers ``redirectUrl`` and no products; search rows have no stock status and no
 ``sellerId`` (the availability service gives it); the product feed's ``isPurchasable`` stays true on a sold-out item,
-its rating is null (so the rating comes from a search for the SKU) and its ``SaleEndDate`` is a UTC-7 clock;
-matching is loose; marketplace sellers are mixed in; spec labels and groups are the site's own (its "Weight" can be
+its rating is null (so the rating comes from a search for the SKU) and its ``SaleEndDate`` is a UTC-7 clock; the
+feed puts a few products above the rows of a price sort, unflagged; matching is loose; marketplace sellers are mixed in; spec labels and groups are the site's own (its "Weight" can be
 a shipping weight).
 """
 
@@ -35,7 +35,7 @@ PRODUCT_FEED = f"{SITE}/api/v2/json/product/"
 AVAILABILITY = f"{SITE}/ecomm-api/availability/products"
 AVAILABILITY_TYPE = "application/vnd.bestbuy.standardproduct.v1+json"
 REGION = "ON"
-STORE = "Ontario (ON), the region the site uses when none is chosen"
+STORE = "Ontario (ON), the region the site uses when none is chosen; prices in Canadian dollars"
 PAGE_SIZE = 24
 OWN_SELLER = "bbyca"
 ZONE = "America/Toronto"
@@ -243,10 +243,8 @@ def _row(item: dict, french: bool, stock: dict[str, str], sellers: dict[str, str
 
 
 def _next_url(target: Target) -> str:
-    parts = urlsplit(target.url)
-    params = [(k, v) for k, v in parse_qsl(parts.query) if k in ("search", "path", "sort")]
-    params.append(("page", str(target.page + 1)))
-    return f"{SITE}{parts.path}?{urlencode(params)}"
+    given = {"search": target.query, "path": target.path, "sort": target.sort, "page": str(target.page + 1)}
+    return f"{SITE}{urlsplit(target.url).path}?{urlencode({k: v for k, v in given.items() if v})}"
 
 
 async def _follow(target: Target, location: str, *, deadline: float, browser_solver) -> tuple[str, bool]:
@@ -258,8 +256,11 @@ async def _follow(target: Target, location: str, *, deadline: float, browser_sol
     if led.kind == "product":
         content, partial = await read_product(led, deadline=deadline, browser_solver=browser_solver)
         return f"{said}; that product is shown.\n\n{content}", partial
-    led = replace(led, page=target.page, sort=target.sort or led.sort, followed=True,
-                  notes=(*target.notes, f"{said}; that page is shown."))
+    notes = [*target.notes, f"{said}; that page is shown."]
+    if target.path:
+        notes.append(f"The search's own filter was not applied to it (path={target.path}); add it to that address.")
+    notes += [note.replace("URL parameters", "Parameters of that address") for note in led.notes]
+    led = replace(led, page=target.page, sort=target.sort or led.sort, followed=True, notes=tuple(notes))
     return await read_listing(led, deadline=deadline, browser_solver=browser_solver)
 
 
@@ -336,6 +337,7 @@ async def read_listing(target: Target, *, deadline: float, browser_solver) -> tu
         rows=[_row(p, target.french, stock, sellers) for p in items], total=total, page=target.page, page_size=PAGE_SIZE,
         next_url=_next_url(target) if items and target.page < (data.get("totalPages") or 0) else None,
         notes=notes, query=target.query or None, query_every=True, query_fields=("SKU",), shop=True,
+        price_order=order[1] if order and order[0] == "price" else None,
     ))
     return content, partial
 

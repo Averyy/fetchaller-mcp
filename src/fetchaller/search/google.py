@@ -16,7 +16,7 @@ from urllib.parse import urlsplit
 import wafer
 from bs4 import BeautifulSoup
 
-from ..content._isolated import IsolatedProcessingError, run_isolated
+from ..content._isolated import IsolatedProcessingError, IsolatedTimeoutError, run_isolated
 from ..security.xss import redact_secrets_for_log, sanitize_for_log
 from .models import SearchResult
 from .pacing import retry_after_seconds as _retry_after
@@ -295,12 +295,12 @@ async def search_google(
             try:
                 results, next_cursor = await run_isolated(parse_response, response.text, timeout=10)
             except (IsolatedProcessingError, ValueError, TypeError) as exc:
-                # The type tells a parser worker that ran out of time from a
-                # response Google really shaped differently.
                 _log(
                     f"WARNING Google protocol error; HTTP 200; response_chars={len(response.text)}; "
                     f"{type(exc).__name__}: {str(exc)[:120]}"
                 )
+                if isinstance(exc, IsolatedTimeoutError):
+                    return [], False, "Google response parsing timed out after 10s"
                 return [], False, "Unexpected Google response structure (HTTP 200)"
             _document_unavailable.pop(document, None)
             _document_resting.pop(document, None)

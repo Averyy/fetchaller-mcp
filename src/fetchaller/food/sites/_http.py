@@ -36,7 +36,7 @@ from .._base import (
     wait_for_slot,
 )
 
-MAX_HOPS = 3
+MAX_HOPS = 5
 SOLVER_STICKY_SECONDS = 300.0
 SOLVE_TIMEOUT = 90.0  # a request through the browser solver: the solve and the read after it
 

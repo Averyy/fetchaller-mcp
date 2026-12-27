@@ -1,0 +1,17 @@
+{
+ "post": {
+  "id": "task_c2c1b07c8e8c8191bf702a389780d346",
+  "posted_at": 1796943916.7794
+ },
+ "automation": {
+  "title": "1951DEN Progress Report",
+  "prompt": "จัดทำรายงานปิดวัน 1951 D.E.N. เป็นภาษาไทย โดยใช้เวลา Asia/Bangkok และใช้เฉพาะข้อมูลที่ยืนยันได้จากบทสนทนาที่เข้าถึงได้ บริบทโครงการ และ Connected Sources ที่เชื่อมต่อและใช้งานได้จริง เปรียบเทียบกับ Roadmap และ Morning Daily Work Plan ของวันนั้นเมื่อเข้าถึงได้\n\nรายงานต้องมี: (1) ระยะโครงการปัจจุบัน (2) งานที่ยืนยันว่าเสร็จวันนี้ (3) งานที่กำลังดำเนินการ (4) blockers/ข้อมูลขาด/การตัดสินใจที่ต้องการ (5) Product Pipeline ครบทุกสถานะ IDEA, IN DEVELOPMENT, QA & VALIDATION, READY TO LIST, LISTED, PROMOTION, SALES & FEEDBACK, BLOCKED (6) ความพร้อมช่องทาง Gumroad.com, Social Media Promotions, LinkedIn, Quora, X, Online Web Page และ GrokPack โดย GrokPack เป็น UNVERIFIED จนกว่าจะยืนยันความหมายและปลายทาง (7) ลิงก์เผยแพร่และตัวชี้วัดเฉพาะเมื่อมีหลักฐาน (8) priority วันพรุ่งนี้และ first action ที่ชัดเจน\n\nแยก DRAFTED / READY / PUBLISHED / GENERATING SALES ให้ชัดเจน ห้ามแต่งข้อมูลหรือถือว่ามีการทำงานในแอปอื่นโดยไม่มีหลักฐาน หากไม่มีรายงานกิจกรรมและไม่มี Connected Source ยืนยัน ให้ระบุ 'ยังไม่มีข้อมูลยืนยัน' และขอให้ผู้ใช้ส่งสรุปสั้น ๆ ในแชท ห้ามตีความว่าไม่มีข้อมูลเท่ากับไม่มีการทำงาน\n\nGoogle Drive เป็น Primary Repository ตามการตั้งค่าของผู้ก่อตั้ง แต่ขณะนี้ให้ถือว่าเข้าถึงได้เฉพาะเมื่อมี Connector ที่ทำงานจริงและผลการอ่านยืนยันเท่านั้น; OneDrive เป็นข้อมูลอ้างอิงเดิม ไม่ใช่แหล่งหลัก ห้ามกล่าวว่า Sync หรือ Auto-feed ทำงานแล้วหากยังไม่ได้ติดตั้งและทดสอบ\n\nห้ามเผยแพร่ ใช้จ่าย สร้างบัญชี เปลี่ยนสิทธิ์ เขียนทับ/ลบข้อมูล หรือทำข้อผูกพันภายนอกโดยไม่มีอนุมัติ ส่งรายงานทุกครั้งที่รัน แม้สถานะไม่เปลี่ยนแปลง",
+  "schedule": "BEGIN:VEVENT\nDTSTART;TZID=Asia/Bangkok:20261207T190000\nRRULE:FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR\nEND:VEVENT",
+  "timing_mode": "flexible_schedule",
+  "source_timezone": "Asia/Bangkok",
+  "model_selection": {
+   "model_slug": "gpt-6-mini",
+   "thinking_effort": null
+  }
+ }
+}

@@ -3,7 +3,7 @@
   "name": "io.github.Averyy/fetchaller-mcp",
   "title": "fetchaller",
   "description": "Fetch any URL as clean markdown, plus web search, Reddit, shopping and job search. No API keys.",
-  "version": "3.9.7",
+  "version": "3.9.8",
   "websiteUrl": "https://www.fetchaller.com/",
   "repository": {
     "url": "https://github.com/Averyy/fetchaller-mcp",
@@ -19,7 +19,7 @@
   "packages": [
     {
       "registryType": "oci",
-      "identifier": "ghcr.io/averyy/fetchaller-mcp:3.9.7",
+      "identifier": "ghcr.io/averyy/fetchaller-mcp:3.9.8",
       "transport": {
         "type": "stdio"
       },
@@ -61,6 +61,10 @@
           "placeholder": "USD"
         },
         {
+          "name": "SHOPPING_POSTAL_CODE",
+          "description": "Your postal code in SHOPPING_COUNTRY, for eBay delivery costs. Needs the eBay key."
+        },
+        {
           "name": "MOUSER_API_KEY",
           "description": "Mouser Search API key, for Mouser part pages",
           "isSecret": true
@@ -72,6 +76,15 @@
         {
           "name": "DIGIKEY_CLIENT_SECRET",
           "description": "DigiKey API client secret",
+          "isSecret": true
+        },
+        {
+          "name": "EBAY_CLIENT_ID",
+          "description": "App ID of your own eBay developer key, to read eBay from its official API"
+        },
+        {
+          "name": "EBAY_CLIENT_SECRET",
+          "description": "Cert ID of your own eBay developer key",
           "isSecret": true
         }
       ]

@@ -1,0 +1,73 @@
+{
+ "totalCount": 103,
+ "results": [
+  {
+   "title": "Maotai Chun Astrology Edition Baijiu",
+   "clickUri": "https://www.lcbo.com/en/maotai-chun-astrology-edition-20670",
+   "raw": {
+    "permanentid": "20670",
+    "upc_number": "6931699847277",
+    "ec_final_price": 114.95,
+    "ec_price": 143.95,
+    "ec_overall_price": 863.7,
+    "lcbo_unit_volume": "375",
+    "lcbo_selling_package_name": "bottle",
+    "ec_brand": "Vintages Front Line Release",
+    "lcbo_alcohol_percent": 53.0,
+    "lcbo_current_offer": [
+     "Clearance"
+    ],
+    "stores_inventory": "17",
+    "online_inventory": 7,
+    "country_of_manufacture": "China",
+    "is_buyable": "true"
+   }
+  },
+  {
+   "title": "Les Tattoo Maison Fontan 2022",
+   "clickUri": "https://www.lcbo.com/en/fontan-les-tattoo-43894",
+   "raw": {
+    "permanentid": "43894",
+    "upc_number": "3420152035045",
+    "ec_final_price": 16.25,
+    "ec_price": 18.95,
+    "ec_overall_price": 227.4,
+    "lcbo_unit_volume": "750",
+    "lcbo_selling_package_name": "bottle",
+    "lcbo_alcohol_percent": 12.5,
+    "lcbo_sugar_gm_per_ltr": 9.0,
+    "lcbo_current_offer": [
+     "Clearance"
+    ],
+    "stores_inventory": "13",
+    "online_inventory": 0,
+    "country_of_manufacture": "France",
+    "ec_rating": 4.0,
+    "avg_reviews": 2,
+    "is_buyable": "true"
+   }
+  },
+  {
+   "title": "Clos Teddi Patrimonio Tradition 2023",
+   "clickUri": "https://www.lcbo.com/en/clos-teddi-patrimonio-tradition-2011-365304",
+   "raw": {
+    "permanentid": "365304",
+    "upc_number": "3.76004E+12",
+    "ec_final_price": 30.75,
+    "ec_price": 37.95,
+    "ec_overall_price": 455.4,
+    "lcbo_unit_volume": "750",
+    "lcbo_selling_package_name": "bottle",
+    "lcbo_alcohol_percent": 13.5,
+    "lcbo_sugar_gm_per_ltr": 2.0,
+    "lcbo_current_offer": [
+     "Clearance"
+    ],
+    "stores_inventory": "7",
+    "online_inventory": 0,
+    "country_of_manufacture": "France",
+    "is_buyable": "true"
+   }
+  }
+ ]
+}

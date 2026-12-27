@@ -1,0 +1,15 @@
+{
+ "captured": "2026-12-26",
+ "request": {
+  "method": "GET",
+  "url": "https://e9300689-204e-40dd-b229-2bda5efcbf7a.frame.claudeusercontent.com/_blob/381440be2483c60130345cff6de989c6",
+  "json": null
+ },
+ "status": 200,
+ "headers": {
+  "content-type": "text/csv; charset=utf-8"
+ },
+ "url": "https://e9300689-204e-40dd-b229-2bda5efcbf7a.frame.claudeusercontent.com/_blob/381440be2483c60130345cff6de989c6",
+ "emulation": null,
+ "body_file": "uploaded_file.csv"
+}

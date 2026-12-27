@@ -1,0 +1,15 @@
+{
+ "captured": "2026-12-26",
+ "request": {
+  "method": "GET",
+  "url": "https://chatgpt.com/backend-anon/share/post/t_6b07348b28bc8191b4976683ac485ff7",
+  "json": null
+ },
+ "status": 200,
+ "headers": {
+  "content-type": "application/json"
+ },
+ "url": "https://chatgpt.com/backend-anon/share/post/t_6b07348b28bc8191b4976683ac485ff7",
+ "emulation": null,
+ "body_file": "answer_with_layout.json"
+}

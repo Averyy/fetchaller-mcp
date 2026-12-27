@@ -1,0 +1,15 @@
+{
+ "captured": "2026-12-26",
+ "request": {
+  "method": "GET",
+  "url": "https://claude.ai/api/chat_snapshots/f8e5a434-1146-4f9e-aaab-e59531fae476?rendering_mode=messages&render_all_tools=true",
+  "json": null
+ },
+ "status": 200,
+ "headers": {
+  "content-type": "application/json"
+ },
+ "url": "https://claude.ai/api/chat_snapshots/f8e5a434-1146-4f9e-aaab-e59531fae476?rendering_mode=messages&render_all_tools=true",
+ "emulation": null,
+ "body_file": "chat_sources.json"
+}

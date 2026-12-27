@@ -1,0 +1,158 @@
+{
+ "title": "Conversation start",
+ "create_time": 1783541412.580888,
+ "linear_conversation": [
+  {
+   "id": "1bfe855f-44bd-495a-9226-331c680eab58"
+  },
+  {
+   "id": "5386dfa3-d6fc-4cf6-8c76-4d6ebef7d665",
+   "message": {
+    "author": {
+     "role": "user"
+    },
+    "create_time": 1783541028.287708,
+    "content": {
+     "content_type": "multimodal_text",
+     "parts": [
+      {
+       "content_type": "audio_transcription",
+       "text": " Hi"
+      }
+     ]
+    },
+    "recipient": "all",
+    "metadata": {
+     "model_slug": "bidi",
+     "voice_mode_message": true
+    }
+   }
+  },
+  {
+   "id": "9a5bf4a7-885f-429f-840c-7ecf2b323d85",
+   "message": {
+    "author": {
+     "role": "assistant"
+    },
+    "create_time": 1783541028.508758,
+    "content": {
+     "content_type": "model_editable_context",
+     "model_set_context": ""
+    },
+    "recipient": "all",
+    "metadata": {
+     "is_visually_hidden_from_conversation": true
+    }
+   }
+  },
+  {
+   "id": "792cee6d-da6b-45eb-9691-deaea302786c",
+   "message": {
+    "author": {
+     "role": "system"
+    },
+    "create_time": 1783541028.510094,
+    "content": {
+     "content_type": "text",
+     "parts": [
+      ""
+     ]
+    },
+    "recipient": "all",
+    "metadata": {
+     "is_visually_hidden_from_conversation": true,
+     "model_slug": "bidi"
+    }
+   }
+  },
+  {
+   "id": "e7a44add-25bd-4eca-bbcb-cf14cc907dff",
+   "message": {
+    "author": {
+     "role": "system"
+    },
+    "create_time": 1783541028.510643,
+    "content": {
+     "content_type": "text",
+     "parts": [
+      ""
+     ]
+    },
+    "recipient": "all",
+    "metadata": {
+     "is_visually_hidden_from_conversation": true,
+     "model_slug": "bidi"
+    }
+   }
+  },
+  {
+   "id": "a0e38ff8-9540-49f1-861c-c27e786a391b",
+   "message": {
+    "author": {
+     "role": "assistant"
+    },
+    "create_time": 1783541028.511242,
+    "content": {
+     "content_type": "multimodal_text",
+     "parts": [
+      {
+       "content_type": "audio_transcription",
+       "text": " Hej! Hvad tænker du på lige nu?"
+      }
+     ]
+    },
+    "recipient": "all",
+    "metadata": {
+     "model_slug": "bidi",
+     "voice_mode_message": true
+    }
+   }
+  },
+  {
+   "id": "81e49d0e-deb0-46cc-8532-6217a6daa930",
+   "message": {
+    "author": {
+     "role": "user"
+    },
+    "create_time": 1783541027.8491344,
+    "content": {
+     "content_type": "multimodal_text",
+     "parts": [
+      {
+       "content_type": "audio_transcription",
+       "text": " Det er meget terapi, samtaleagtigt"
+      }
+     ]
+    },
+    "recipient": "all",
+    "metadata": {
+     "model_slug": "bidi",
+     "voice_mode_message": true
+    }
+   }
+  },
+  {
+   "id": "1ed56719-3633-4f7c-9c32-452a4c05d90b",
+   "message": {
+    "author": {
+     "role": "assistant"
+    },
+    "create_time": 1783541038.054027,
+    "content": {
+     "content_type": "multimodal_text",
+     "parts": [
+      {
+       "content_type": "audio_transcription",
+       "text": " Nå ja, det, ja, det kan godt være, jeg- ja, jeg åbner lidt bredt, men nogle gange, så er der jo net op et eller andet, der-d-der-d fylder, ikke?"
+      }
+     ]
+    },
+    "recipient": "all",
+    "metadata": {
+     "model_slug": "bidi",
+     "voice_mode_message": true
+    }
+   }
+  }
+ ]
+}

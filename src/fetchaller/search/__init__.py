@@ -217,7 +217,7 @@ async def _run_engine(
         timeout = _BRAVE_TIMEOUT
     if provider == "ddg":
         # One walk step per earlier page, and one for page 1's second ask when
-        # DuckDuckGo first says it found nothing (see ddg._fetch_first_page):
+        # DuckDuckGo first says it found nothing (see ddg._fetch_page_twice):
         # each ask waits out the limiter's 6 s spacing and jitter.
         timeout += page * _DDG_WALK_BUDGET
     try:

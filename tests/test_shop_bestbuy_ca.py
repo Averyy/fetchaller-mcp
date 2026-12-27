@@ -6,7 +6,9 @@ dropped, no value changed. Recorded from the reader's own requests: search.json 
 french_availability.json (/fr-ca/chercher "macbook" filtered to brandName:APPLE, three rows), search_redirect.json
 (query "flyer"), product_sold_out.json (19791095), product_marketplace.json (19410198), rating_search.json (query
 19791095), not_found.json (the 404 for SKU 99999999), category_ignored.json (categoryid 99999999, which the feed ignores,
-three rows), search_empty.json (query "zzqxvkwjplorf") and search_past_end.json (page 9 of 5).
+three rows), search_empty.json (query "zzqxvkwjplorf") and search_past_end.json (page 9 of 5). From 2026-12-25:
+search_pinned.json (query "tv" by price, the first nine rows), search_redirect_category.json (query "ps5" by price) and
+category_redirected.json (the category it names, by price, three rows).
 """
 
 from pathlib import Path
@@ -118,6 +120,21 @@ async def test_a_redirected_keyword_says_where_the_site_sends_it():
     result = await run(f"{SITE}/en-ca/search?search=flyer", session)
     assert f"{SITE}/en-ca/collection/shop-all-deals/16074" in result["error"] and "content" not in result
     assert len(session.urls()) == 1
+
+
+async def test_a_search_sent_to_a_category_keeps_its_sort_on_the_next_page():
+    session = FakeSession(recorded("search_redirect_category.json"), recorded("category_redirected.json"), resp(503, ""))
+    content = (await run(f"{SITE}/en-ca/search?search=ps5&sort=priceLowToHigh", session))["content"]
+    assert 'redirects the search "ps5"' in content
+    assert f"**Next page:** {SITE}/en-ca/category/playstation-5/17582853?sort=priceLowToHigh&page=2\n" in content
+
+
+async def test_products_the_site_puts_above_a_price_sort_are_marked():
+    session = FakeSession(recorded("search_pinned.json"), resp(503, ""))
+    content = (await run(f"{SITE}/en-ca/search?search=tv&sort=priceLowToHigh", session))["content"]
+    assert "6 rows are out of that order" in content
+    assert "out of price order" in row(content, "19997813")[-1]
+    assert "out of price order" not in row(content, "15630651")[-1]
 
 
 async def test_an_unknown_category_is_not_answered_with_the_whole_catalogue():

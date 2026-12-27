@@ -1,0 +1,90 @@
+{
+ "currentPage": 1,
+ "total": 1729,
+ "totalPages": 73,
+ "pageSize": 24,
+ "redirectUrl": null,
+ "products": [
+  {
+   "sku": "17039161",
+   "name": "LEGO 2K Drive (PS5)",
+   "customerRating": 0.0,
+   "customerRatingCount": 0,
+   "regularPrice": 6.97,
+   "salePrice": 3.97,
+   "saleEndDate": 1799391600000,
+   "hideSaleEndDate": false,
+   "seller": null,
+   "sellerId": null,
+   "ehf": 0.0,
+   "isMarketplace": false,
+   "isClearance": false,
+   "isInStoreOnly": false,
+   "isPreorderable": false,
+   "categoryIds": [
+    "26516",
+    "621715",
+    "17582853",
+    "17583386"
+   ],
+   "categoryName": "PS5 Games",
+   "primaryParentCategoryId": "17583386",
+   "productUrl": "/en-ca/product/lego-2k-drive-ps5/17039161",
+   "currentRegion": "ON"
+  },
+  {
+   "sku": "18165634",
+   "name": "NBA 2K25 (PS5)",
+   "customerRating": 5.0,
+   "customerRatingCount": 2,
+   "regularPrice": 5.97,
+   "salePrice": 3.97,
+   "saleEndDate": 1799391600000,
+   "hideSaleEndDate": false,
+   "seller": null,
+   "sellerId": null,
+   "ehf": 0.0,
+   "isMarketplace": false,
+   "isClearance": false,
+   "isInStoreOnly": false,
+   "isPreorderable": false,
+   "categoryIds": [
+    "26516",
+    "621715",
+    "17582853",
+    "17583386"
+   ],
+   "categoryName": "PS5 Games",
+   "primaryParentCategoryId": "17583386",
+   "productUrl": "/en-ca/product/nba-2k25-ps5/18165634",
+   "currentRegion": "ON"
+  },
+  {
+   "sku": "17168897",
+   "name": "NBA 2K24 Kobe Bryant Edition (PS5)",
+   "customerRating": 5.0,
+   "customerRatingCount": 1,
+   "regularPrice": 3.97,
+   "salePrice": 3.97,
+   "saleEndDate": null,
+   "hideSaleEndDate": true,
+   "seller": null,
+   "sellerId": null,
+   "ehf": 0.0,
+   "isMarketplace": false,
+   "isClearance": true,
+   "isInStoreOnly": false,
+   "isPreorderable": false,
+   "categoryIds": [
+    "26516",
+    "621715",
+    "17582853",
+    "17583386"
+   ],
+   "categoryName": "PS5 Games",
+   "primaryParentCategoryId": "17583386",
+   "productUrl": "/en-ca/product/nba-2k24-kobe-bryant-edition-ps5/17168897",
+   "currentRegion": "ON"
+  }
+ ]
+}

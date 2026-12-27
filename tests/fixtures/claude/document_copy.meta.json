@@ -1,0 +1,15 @@
+{
+ "captured": "2026-12-26",
+ "request": {
+  "method": "GET",
+  "url": "https://claude.ai/api/frame/public/docs/c2816771-dea0-4afb-9f5e-a5a8111288c6",
+  "json": null
+ },
+ "status": 200,
+ "headers": {
+  "content-type": "application/json"
+ },
+ "url": "https://claude.ai/api/frame/public/docs/c2816771-dea0-4afb-9f5e-a5a8111288c6",
+ "emulation": null,
+ "body_file": "document_copy.json"
+}

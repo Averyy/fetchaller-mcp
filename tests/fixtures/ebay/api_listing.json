@@ -1,0 +1,92 @@
+{
+ "warnings": [
+  {
+   "errorId": 11510,
+   "domain": "API_BROWSE",
+   "category": "APPLICATION",
+   "message": "There was a problem calculating the shipping cost. Please try again."
+  }
+ ],
+ "itemId": "v1|257914691975|0",
+ "title": "Raspberry Pi 5 8GB RAM Board - Brand New Sealed In Box",
+ "price": {
+  "value": "169.99",
+  "currency": "USD"
+ },
+ "categoryPath": "Computers/Tablets & Networking|Desktops & All-In-Ones|PC Desktops & All-In-Ones",
+ "condition": "New",
+ "conditionId": "1000",
+ "itemLocation": {
+  "city": "Marietta",
+  "stateOrProvince": "Georgia",
+  "postalCode": "300**",
+  "country": "US"
+ },
+ "itemCreationDate": "2026-12-24T17:21:59.000Z",
+ "seller": {
+  "username": "payne317",
+  "feedbackPercentage": "100.0",
+  "feedbackScore": 455
+ },
+ "estimatedAvailabilities": [
+  {
+   "estimatedAvailabilityStatus": "IN_STOCK",
+   "estimatedAvailableQuantity": 8,
+   "estimatedSoldQuantity": 12,
+   "estimatedRemainingQuantity": 8
+  }
+ ],
+ "shipToLocations": {
+  "regionIncluded": [
+   {
+    "regionName": "United States",
+    "regionType": "COUNTRY",
+    "regionId": "US"
+   }
+  ]
+ },
+ "returnTerms": {
+  "returnsAccepted": false
+ },
+ "localizedAspects": [
+  {
+   "type": "STRING",
+   "name": "Brand",
+   "value": "Raspberry Pi"
+  },
+  {
+   "type": "STRING",
+   "name": "Type",
+   "value": "Desktop"
+  },
+  {
+   "type": "STRING",
+   "name": "RAM Size",
+   "value": "8 GB"
+  },
+  {
+   "type": "STRING",
+   "name": "FCC ID",
+   "value": "2ABCB-RPI5"
+  },
+  {
+   "type": "STRING",
+   "name": "Hard Drive Capacity",
+   "value": "8 GB"
+  },
+  {
+   "type": "STRING",
+   "name": "Country of Origin",
+   "value": "United Kingdom"
+  }
+ ],
+ "buyingOptions": [
+  "FIXED_PRICE",
+  "BEST_OFFER"
+ ],
+ "itemWebUrl": "https://www.ebay.com/itm/257914691975",
+ "description": "Like the description says.  Brand new, sealed boxes.",
+ "legacyItemId": "257914691975",
+ "priorityListing": false,
+ "listingMarketplaceId": "EBAY_US"
+}

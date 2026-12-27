@@ -3,14 +3,16 @@
 Exports the standard site interface (SELECTORS_LIST, is_ebay,
 extract_ebay_jsonld, strip_ebay_junk, postprocess_ebay).
 
-Covers all eBay TLDs (.com, .ca, .co.uk, .de, .fr, .it, .es, .com.au).
+Covers all eBay TLDs (.com, .ca, .co.uk, .de, .fr, .it, .es, .com.au), the
+mobile and second-language sites (m., cafr., befr., benl.), and ebay.us and
+ebay.io, whose links eBay's app shares and which redirect to one of the others.
 Product pages include JSON-LD with structured data (price, condition,
 availability, seller, brand) which we extract before scripts are removed.
 """
 
 import json
 import re
-from urllib.parse import urlparse
+from urllib.parse import parse_qs, urlparse
 
 from bs4 import BeautifulSoup
 
@@ -19,8 +21,8 @@ from bs4 import BeautifulSoup
 # ---------------------------------------------------------------------------
 
 _EBAY_HOST_RE = re.compile(
-    r"^(?:www\.)?ebay\."
-    r"(?:com|ca|co\.uk|de|fr|it|es|com\.au|at|ch|ie|nl|be|pl|ph|com\.sg|com\.my)$"
+    r"^(?:www\.)?(?:(?:m|cafr|befr|benl)\.)?ebay\."
+    r"(?:com|ca|co\.uk|de|fr|it|es|com\.au|at|ch|ie|nl|be|pl|ph|com\.sg|com\.my|us|io)$"
 )
 
 
@@ -28,6 +30,11 @@ def is_ebay(url: str) -> bool:
     """Check if URL is an eBay page."""
     hostname = (urlparse(url).hostname or "").lower()
     return bool(_EBAY_HOST_RE.match(hostname))
+
+
+def is_description_page(url: str) -> bool:
+    """Check if URL is the page eBay keeps a seller's own description on."""
+    return (urlparse(url).hostname or "").lower().endswith(".ebaydesc.com")
 
 
 def sign_in_redirect_error(current_url: str, next_url: str) -> str | None:
@@ -209,7 +216,9 @@ def extract_ebay_jsonld(soup: BeautifulSoup) -> None:
                     price = offer.get("price")
                     currency = offer.get("priceCurrency", "")
                     if price:
-                        lines.append(f"**Price:** {currency} {price}")
+                        amount = _two_decimals(price)
+                        label, bids = _price_label(soup, amount, str(offer.get("availability")).endswith("OutOfStock"))
+                        lines.append(f"**{label}:** {currency} {amount}{bids}")
 
                     # itemCondition/availability are usually schema.org URL
                     # strings but can arrive as nested objects — guard the type
@@ -240,65 +249,213 @@ def extract_ebay_jsonld(soup: BeautifulSoup) -> None:
                 return  # Only process the first Product
 
 
+def _two_decimals(price: object) -> str:
+    """eBay's 112.5 as its page shows it, 112.50."""
+    try:
+        return f"{float(str(price)):.2f}"
+    except ValueError:
+        return str(price)
+
+
+def _price_label(soup: BeautifulSoup, amount: str, over: bool) -> tuple[str, str]:
+    """``("Current bid", " (1 bid, Ends in 3d)")`` when ``amount`` is what an auction stands at, else ``("Price", "")``.
+
+    ``amount`` is in the site's currency, which the page shows as approximate for an auction in another one. An
+    auction that is ``over`` still says "Ends in", without a time; its end stands in a timer of its own.
+    """
+    bids = soup.select_one(".x-bid-price .x-bid-count")
+    shown = soup.select(".x-bid-price .x-price-primary, .x-bid-price .x-price-approx__price")
+    if not bids or re.sub(r"\D", "", amount) not in {re.sub(r"\D", "", _visible_text(el)) for el in shown}:
+        return "Price", ""
+    count, ends = _visible_text(bids), soup.select_one(".x-timer-module" if over else ".x-bid-price .x-end-time")
+    label = "Starting bid" if count.startswith("0 ") else "Final bid" if over else "Current bid"
+    return label, f" ({', '.join(filter(None, (count, _visible_text(ends) if ends else '')))})"
+
+
+_DESCRIPTION_NOTE = "The seller's description is on a page of its own: "
+_DESCRIPTION_NOTE_RE = re.compile(
+    re.escape(_DESCRIPTION_NOTE) + r"(?P<address>https://(?:[\w-]+\.)+ebaydesc\.com/itmdesc/(?P<item>\d+))(?!\S)"
+)
+
+
+def name_description_page(soup: BeautifulSoup) -> None:
+    """Name the page a listing embeds for the seller's description, which reads as an empty section without it."""
+    frame = soup.select_one("iframe#desc_ifr[src]")
+    if frame is None:
+        return
+    note = soup.new_tag("p")
+    note.string = _DESCRIPTION_NOTE + str(frame["src"]).split("?")[0]
+    frame.replace_with(note)
+
+
+def description_page(markdown: str, listing_url: str) -> str | None:
+    """The address of the seller's description named in the converted listing at ``listing_url``, or None.
+
+    Only that listing's own page: the sentence naming it is one a seller can type into another field.
+    """
+    items = re.findall(r"\d+", urlparse(listing_url).path)
+    for note in _DESCRIPTION_NOTE_RE.finditer(markdown):
+        if note["item"] in items:
+            return note["address"]
+    return None
+
+
+def quoted_description(description: str) -> str:
+    """The seller's converted description as a quotation, so that nothing in it reads as a section of eBay's."""
+    text = re.sub(r"\A# eBay(?:\n|\Z)", "", description).strip()
+    return "\n".join(f"> {line}".rstrip() for line in text.splitlines())
+
+
+def with_description(markdown: str, address: str, description: str) -> str:
+    """A converted listing with the seller's description where it named the page at ``address``."""
+    text = quoted_description(description) or f"The seller's description page has no text: {address}"
+    return markdown.replace(_DESCRIPTION_NOTE + address, text, 1)
+
+
 # ---------------------------------------------------------------------------
 # Search result extraction (runs BEFORE CSS selectors fire)
 # ---------------------------------------------------------------------------
 
 _SEARCH_MARKER = "__EBAY_SEARCH__"
+_NOTICE_PREFIX = "## "
+_NEXT_PAGE_PREFIX = "[Next page: "
+
+_NOTICE_CLASS = "srp-river-answer--REWRITE_START"
+# A carousel below the results, sent empty with a spinner and filled after load.
+LATE_CAROUSEL_SELECTOR = ".srp-bos-items"
+_CARD_ROWS = ".su-card-container__attributes__primary"
+_CARD_PRICE = ".s-card__price, .su-item-card__price"
+_RESULT_COUNT_RE = re.compile(r"\d[\d.,\s]*\+?")
+
+
+def _names_a_category(url: str) -> bool:
+    parsed = urlparse(url)
+    named = re.findall(r"/sch/(?:[^/]+/)?(\d+)/", parsed.path) + parse_qs(parsed.query).get("_sacat", [])
+    return any(category.strip("0") for category in named)
 
 
 def extract_ebay_search_results(soup: BeautifulSoup, url: str) -> None:
     """Extract structured search results from eBay search page DOM.
 
-    Uses a class-agnostic approach: finds ``<li>`` elements inside
-    ``ul.srp-results`` that contain ``/itm/`` links (the stable eBay URL
-    pattern), then extracts title/price/condition/shipping using both
-    class-based selectors and content heuristics. This survives eBay's
-    frequent CSS class renames.
+    Lists the result cards in page order, under the notices eBay puts among
+    them ("Including results for ...", "Results matching fewer words"): what
+    follows one does not match the search as typed. Carousels and other
+    ``srp-river-answer`` blocks are promotions, not results. For many keywords
+    eBay shows only one category, and its link to all of them carries ``_oac=1``.
 
     Called from clean_html() before CSS selectors fire.
     """
-    # Find result items: li elements inside srp-results with /itm/ links
-    srp = soup.select_one("ul.srp-results")
-    if not srp:
+    if not soup.select_one("ul.srp-results"):
         return
 
-    listing_items = []
-    for li in srp.find_all("li", recursive=False):
-        if li.find("a", href=lambda h: h and "/itm/" in h):
-            listing_items.append(li)
+    blocks: list[str] = []
+    found = 0
+    for el in soup.select(f".{_NOTICE_CLASS}, ul.srp-results > li"):
+        classes = el.get("class") or []
+        if _NOTICE_CLASS in classes:
+            if notice := _visible_text(el):
+                blocks.append(_NOTICE_PREFIX + re.sub(r" \.(?!\S)", ".", notice))
+            continue
+        if "srp-river-answer" in classes:
+            continue
+        if result := _extract_result(el):
+            found += 1
+            title, item_url, details = result
+            blocks.append(result_block(found, title, details, item_url))
 
-    if not listing_items:
-        return
-
-    results = _extract_generic_results(listing_items)
-
-    if not results:
-        return
-
-    # Get total result count from page heading
-    total_str = ""
+    header, count = "eBay Search Results", ""
     for sel in (".srp-controls__count-heading", "h1.srp-controls__count-heading", "h2"):
         count_el = soup.select_one(sel)
-        if count_el:
-            text = count_el.get_text(strip=True)
-            m = re.match(r"([\d,]+)", text)
-            if m:
-                total_str = m.group(1)
-                break
+        if count_el and (m := _RESULT_COUNT_RE.match(count_el.get_text(strip=True))):
+            count = m.group().strip()
+            header += f" | {count} results"
+            break
+    if not found and count != "0":
+        return
+    everything = soup.select_one("a[href*='_oac=1']")
+    if count and everything and not _names_a_category(url):
+        header += f" in one category that eBay chose; in all categories: {everything['href']}"
 
-    # Build header
-    header = "eBay Search Results"
-    if total_str:
-        header += f" | {total_str} results"
-
-    content = f"{header}\n\n" + "\n\n".join(results)
+    next_link = soup.select_one("a.pagination__next[href*='/sch/']")
+    if next_link and next_link.get("aria-disabled") != "true":
+        blocks.append(f"{_NEXT_PAGE_PREFIX}{next_link['href']}]")
 
     body = soup.find("body")
     if body is not None:
         marker = soup.new_tag("div", id="ebay-search-marker")
-        marker.string = _SEARCH_MARKER + content + _SEARCH_MARKER
+        results = "\n\n".join([header, *blocks]).replace(_SEARCH_MARKER, "")
+        marker.string = _SEARCH_MARKER + results + _SEARCH_MARKER
         body.insert(0, marker)
+
+
+def result_block(number: int, title: str, details: list[str], url: str) -> str:
+    """One numbered search result: its title, its details on a line, its link."""
+    return "\n   ".join(filter(None, (f"{number}. {title}", " | ".join(details), url)))
+
+
+def _visible_text(el) -> str:
+    """The text of ``el`` on one line."""
+    return " ".join(el.get_text(" ").split())
+
+
+def _extract_result(item) -> tuple[str, str, list[str]] | None:
+    """A result card as ``(title, link, details)``; None for anything else in the list.
+
+    An auction's price is its current bid, so its bids and time left stand beside it.
+    """
+    if not item.select_one(_CARD_ROWS):
+        return _extract_generic_result(item)
+    link = item.find("a", href=lambda h: h and "/itm/" in h)
+    title_el = item.select_one(".s-card__title, .su-item-card__title")
+    if not link or not title_el:
+        return _extract_generic_result(item)
+
+    stars = item.select_one(".x-star-rating .clipped")
+    rating = _visible_text(stars) if stars else ""
+    for hidden in item.select(".clipped"):
+        hidden.decompose()
+    title = _NEW_LISTING_RE.sub("", _visible_text(title_el)).strip()
+    if not title or title.lower() in _SKIP_TITLES:
+        return None
+
+    details = [_card_price(item)]
+    details += [_visible_text(row) for row in item.select(".s-card__subtitle-row, .su-item-card__subtitle")]
+    for row in item.select_one(_CARD_ROWS).find_all(True, recursive=False):
+        if row.select_one(_CARD_PRICE):
+            continue
+        text = _visible_text(row)
+        if row.select_one(".s-card__time-left"):
+            details.insert(1, text)
+        elif row_stars := row.select_one(".star-rating[aria-label]"):
+            details.append(_rating(row_stars["aria-label"], text))
+        else:
+            details.append(text)
+    if reviews := item.select_one(".s-card__reviews"):
+        details.append(_rating(rating, _visible_text(reviews)))
+    for row in item.select(".su-card-container__attributes__secondary > *"):
+        text = _visible_text(row)
+        details.append(f"seller {text}" if "%" in text else text)
+    details += [_visible_text(signal) for signal in item.select(".signal")]
+    return title, link["href"].split("?")[0], [detail for detail in details if detail]
+
+
+def _card_price(item) -> str:
+    """A card's price: its whole range, the earlier price it strikes through, and a unit price that differs."""
+    prices = item.select(_CARD_PRICE)
+    shown = [_visible_text(el) for el in prices]
+    price = " ".join(shown)
+    if was := item.select_one(".strikethrough"):
+        price += f" (was {_visible_text(was)})"
+    for el in prices[-1].find_next_siblings("span") if prices else ():
+        unit = _visible_text(el)
+        if "strikethrough" in (el.get("class") or []) or unit.strip("()").split("/")[0] in ("", *shown):
+            continue
+        price += f" {unit}"
+    return price
+
+
+def _rating(stars: str, count: str) -> str:
+    return f"{stars.rstrip('.')} ({count.strip('()')})" if stars else count
 
 
 # Price pattern: a currency symbol/code followed by digits.
@@ -376,123 +533,104 @@ def _is_leaf_element(el) -> bool:
     return not el.find(["div", "ul", "ol", "table", "section", "article"])
 
 
-def _extract_generic_results(items: list) -> list[str]:
-    """Extract results from eBay search items using class-agnostic heuristics.
+def _extract_generic_result(item) -> tuple[str, str, list[str]] | None:
+    """A result in a card design this module does not know, by heuristics.
 
-    For each ``<li>`` item, extracts:
+    From the ``<li>``, extracts:
     - **URL**: from the ``a[href*='/itm/']`` link (most stable anchor)
     - **Title**: link text or first heading, with accessibility noise stripped
     - **Price**: element whose text matches ``$NNN.NN`` pattern, or class-based
     - **Condition**: element matching known condition labels, or class-based
     - **Shipping**: element containing delivery/shipping keywords
     """
-    results: list[str] = []
-    for item in items:
-        # URL — the /itm/ link is the most stable eBay pattern
-        link_el = item.find("a", href=lambda h: h and "/itm/" in h)
-        if not link_el:
-            continue
-        item_url = link_el.get("href", "")
-        if "?" in item_url:
-            item_url = item_url.split("?")[0]
+    # URL — the /itm/ link is the most stable eBay pattern
+    link_el = item.find("a", href=lambda h: h and "/itm/" in h)
+    if not link_el:
+        return None
+    item_url = link_el.get("href", "")
+    if "?" in item_url:
+        item_url = item_url.split("?")[0]
 
-        # Title — try class-based selectors first, fall back to link text
-        title = ""
-        for sel in (".s-card__title", ".s-item__title"):
-            title_el = item.select_one(sel)
-            if title_el:
-                title = title_el.get_text(strip=True)
+    # Title — try class-based selectors first, fall back to link text
+    title = ""
+    for sel in (".s-card__title", ".s-item__title"):
+        title_el = item.select_one(sel)
+        if title_el:
+            title = title_el.get_text(strip=True)
+            break
+    if not title:
+        # Fall back to the text of a link to the item. The first one is not
+        # always it: eBay's 2026 cards (li.su-item-card) open with an image
+        # link that has no text, and the title is a later link to the item.
+        for item_link in item.find_all("a", href=lambda h: h and "/itm/" in h):
+            title = _ACCESSIBILITY_RE.sub("", item_link.get_text(strip=True)).strip()
+            if title:
                 break
-        if not title:
-            # Fall back to the text of a link to the item. The first one is not
-            # always it: eBay's 2026 cards (li.su-item-card) open with an image
-            # link that has no text, and the title is a later link to the item.
-            for item_link in item.find_all("a", href=lambda h: h and "/itm/" in h):
-                title = _ACCESSIBILITY_RE.sub("", item_link.get_text(strip=True)).strip()
-                if title:
-                    break
-        # Strip accessibility noise (all eBay locales)
-        title = _ACCESSIBILITY_RE.sub("", title).strip()
-        # Strip "New Listing" / "Neues Angebot" etc. prefix
-        title = _NEW_LISTING_RE.sub("", title).strip()
-        if not title or title.lower() in _SKIP_TITLES:
-            continue
+    # Strip accessibility noise (all eBay locales)
+    title = _ACCESSIBILITY_RE.sub("", title).strip()
+    # Strip "New Listing" / "Neues Angebot" etc. prefix
+    title = _NEW_LISTING_RE.sub("", title).strip()
+    if not title or title.lower() in _SKIP_TITLES:
+        return None
 
-        # Price — try class-based, fall back to $-pattern heuristic
-        price = ""
-        for sel in (".s-card__price", ".s-item__price"):
-            price_el = item.select_one(sel)
-            if price_el:
-                price = price_el.get_text(strip=True)
-                break
-        if not price:
-            for el in item.find_all(["span", "div"]):
-                if not _is_leaf_element(el):
-                    continue
-                text = el.get_text(strip=True)
-                if _PRICE_RE.match(text):
-                    price = text
-                    break
-
-        # Condition — try class-based, fall back to known labels
-        condition = ""
-        for sel in (".s-card__subtitle", ".SECONDARY_INFO"):
-            cond_el = item.select_one(sel)
-            if cond_el:
-                condition = cond_el.get_text(strip=True)
-                break
-        if not condition:
-            for el in item.find_all(["span", "div"]):
-                if not _is_leaf_element(el):
-                    continue
-                text = el.get_text(strip=True)
-                if text.lower() in _CONDITIONS:
-                    condition = text
-                    break
-
-        # Shipping — try class-based, fall back to keyword heuristic
-        shipping = ""
-        for sel in (".s-item__shipping", ".s-item__freeXDays"):
-            ship_el = item.select_one(sel)
-            if ship_el:
-                shipping = ship_el.get_text(strip=True)
-                break
-        if not shipping:
-            for el in item.find_all(["span", "div"]):
-                if not _is_leaf_element(el):
-                    continue
-                text = el.get_text(strip=True)
-                if text == title or len(text) >= 80 or not _SHIPPING_RE.search(text):
-                    continue
-                # The innermost match: a row of inline spans (2026 cards put
-                # "Buy It Now", "+$10.95 delivery", "Located in ..." side by
-                # side) reads as one run-together string at the row level.
-                if any(
-                    _SHIPPING_RE.search(child.get_text(strip=True))
-                    for child in el.find_all(["span", "div"])
-                ):
-                    continue
-                shipping = text
+    # Price — try class-based, fall back to $-pattern heuristic
+    price = ""
+    for sel in (".s-card__price", ".s-item__price"):
+        price_el = item.select_one(sel)
+        if price_el:
+            price = price_el.get_text(strip=True)
+            break
+    if not price:
+        for el in item.find_all(["span", "div"]):
+            if not _is_leaf_element(el):
+                continue
+            text = el.get_text(strip=True)
+            if _PRICE_RE.match(text):
+                price = text
                 break
 
-        # Build formatted line
-        idx = len(results) + 1
-        parts: list[str] = []
-        if price:
-            parts.append(price)
-        if condition:
-            parts.append(condition)
-        if shipping:
-            parts.append(shipping)
+    # Condition — try class-based, fall back to known labels
+    condition = ""
+    for sel in (".s-card__subtitle", ".SECONDARY_INFO"):
+        cond_el = item.select_one(sel)
+        if cond_el:
+            condition = cond_el.get_text(strip=True)
+            break
+    if not condition:
+        for el in item.find_all(["span", "div"]):
+            if not _is_leaf_element(el):
+                continue
+            text = el.get_text(strip=True)
+            if text.lower() in _CONDITIONS:
+                condition = text
+                break
 
-        line = f"{idx}. {title}"
-        if parts:
-            line += f"\n   {' | '.join(parts)}"
-        if item_url:
-            line += f"\n   {item_url}"
-        results.append(line)
+    # Shipping — try class-based, fall back to keyword heuristic
+    shipping = ""
+    for sel in (".s-item__shipping", ".s-item__freeXDays"):
+        ship_el = item.select_one(sel)
+        if ship_el:
+            shipping = ship_el.get_text(strip=True)
+            break
+    if not shipping:
+        for el in item.find_all(["span", "div"]):
+            if not _is_leaf_element(el):
+                continue
+            text = el.get_text(strip=True)
+            if text == title or len(text) >= 80 or not _SHIPPING_RE.search(text):
+                continue
+            # The innermost match: a row of inline spans (2026 cards put
+            # "Buy It Now", "+$10.95 delivery", "Located in ..." side by
+            # side) reads as one run-together string at the row level.
+            if any(
+                _SHIPPING_RE.search(child.get_text(strip=True))
+                for child in el.find_all(["span", "div"])
+            ):
+                continue
+            shipping = text
+            break
 
-    return results
+    return title, item_url, [detail for detail in (price, condition, shipping) if detail]
 
 
 # ---------------------------------------------------------------------------
@@ -505,6 +643,9 @@ def strip_ebay_junk(soup: BeautifulSoup) -> None:
     # Remove all <input> elements (hidden form fields, CSRF tokens)
     for el in list(soup.find_all("input")):
         el.decompose()
+
+    for stock in soup.select(".x-quantity__availability"):
+        stock.string = ", ".join(" ".join(part.split()) for part in stock.stripped_strings)
 
     # Remove tracking pixels (1x1 images)
     for img in list(soup.find_all("img")):
@@ -576,8 +717,6 @@ _POSTPROCESS_PATTERNS: list[tuple[re.Pattern, str]] = [
     (re.compile(r"(?:^|\n)(?:People are checking this out\.\s*)?[\d,]+ have added this to their watchlist\.?(?=\n|$)"), "\n"),
     # "N sold" standalone
     (re.compile(r"(?:^|\n)\d+ sold(?=\n|$)"), "\n"),
-    # "N available N sold" (missing space — eBay concatenates)
-    (re.compile(r"(?:^|\n)\d+ available\d+ sold(?=\n|$)"), "\n"),
     # "Quantity:" followed by availability lines
     (re.compile(r"(?:^|\n)Quantity:(?=\n|$)"), "\n"),
 
@@ -602,8 +741,6 @@ _POSTPROCESS_PATTERNS: list[tuple[re.Pattern, str]] = [
     # -----------------------------------------------------------------------
     # Sold listing noise
     # -----------------------------------------------------------------------
-    # "This listing sold on..." / "This listing has ended"
-    (re.compile(r"(?:^|\n)This listing (?:sold on|has ended)[^\n]*(?=\n|$)"), "\n"),
     # "See original listing" link
     (re.compile(r"(?:^|\n)\[?See original listing\]?(?:\([^\)]*\))?(?=\n|$)"), "\n"),
     # "SOLD" standalone
@@ -735,7 +872,7 @@ _POSTPROCESS_PATTERNS: list[tuple[re.Pattern, str]] = [
     ), "\n"),
     # Standalone "New" after sold block (sell prompt, not "New" condition).
     # A live listing prints its condition the same way under "Condition".
-    (re.compile(r"(?<!Condition\n)(?:^|\n)New(?=\n\n)"), "\n"),
+    (re.compile(r"(?<!Condition\n)(?<!Condition:\n)(?:^|\n)New(?=\n\n)"), "\n"),
 
     # -----------------------------------------------------------------------
     # "More to explore" / "Shop Top Sellers" / "Related searches" sections
@@ -890,12 +1027,13 @@ def _relayout_search_results(block: str) -> str:
 
     markdownify folds the marker's blank lines and indentation away, which ran
     every result into the next. The header is the first line, each "N. title"
-    starts a result, and every other line belongs to the result above it.
+    starts a result, eBay's notices and the next page stand alone, and every
+    other line belongs to the result above it.
     """
     lines = [line.strip() for line in block.splitlines() if line.strip()]
     out = lines[:1]
     for line in lines[1:]:
-        if _SEARCH_ITEM_START_RE.match(line):
+        if _SEARCH_ITEM_START_RE.match(line) or line.startswith((_NOTICE_PREFIX, _NEXT_PAGE_PREFIX)):
             out.extend(("", line))
         else:
             out.append(f"   {line}")
@@ -909,15 +1047,6 @@ def _dedup_reviews(markdown: str) -> str:
     as a hidden expanded block). After markdownify both end up concatenated.
     Detect and remove the duplicate half.
     """
-    # Pattern: a block of text followed by an exact repeat
-    # We look for lines within review list items (indented with 2+ spaces)
-    def _dedup_block(m: re.Match) -> str:
-        text = m.group(1)
-        half = len(text) // 2
-        if half > 20 and text[:half] == text[half:]:
-            return text[:half]
-        return text
-
     return re.sub(
         r"(  (?:[A-Z]|[a-z]).{40,})\1",
         lambda m: m.group(1),

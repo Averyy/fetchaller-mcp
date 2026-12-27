@@ -3,15 +3,19 @@
 Every row prints every field; a value the site does not give prints "-". A search names its ``query``: the render
 marks the rows that carry none of its words and says the site ranks rather than filters, the same way for every
 site. A row outside the site's count (a sponsored placement, an "other option") is labelled and not numbered.
+A price sort names its ``price_order``: a site pins products above its sorted rows without flagging them, so the
+rows out of order are marked. A page where no row has a price says so.
 """
 
 from __future__ import annotations
 
+import re
+from bisect import bisect_right
 from collections.abc import Callable
 from dataclasses import dataclass, field
 from typing import Literal
 
-from ._base import SourceError
+from ._base import SourceError, log
 from .words import has_query_word, query_words, visible
 
 
@@ -59,6 +63,7 @@ class Listing:
     query_count_exact: bool = False  # the site's search total counts matches (it filters), so it is not a ranking
     priced: bool = True  # False: the site sells nothing, so no price columns are drawn
     shop: bool = False
+    price_order: Literal["asc", "desc"] | None = None  # the price sort the site was asked for
 
 
 def _cell(value: str | None) -> str:
@@ -170,6 +175,52 @@ def _query_marks(listing: Listing) -> tuple[list[str], dict[int, str]]:
     return notes, marks
 
 
+def _amount(price: str | None) -> float | None:
+    found = re.search(r"\d[\d,]*(?:\.\d+)?", price or "")
+    return float(found.group().replace(",", "")) if found else None
+
+
+def _in_order(values: list[float]) -> set[int]:
+    """The positions of the longest run through ``values`` that never falls and ends at the last of them: the products
+    a site pins stand above its sorted rows, so the end of a page is where its order shows."""
+    tails: list[float] = []
+    ends: list[int] = []
+    before: list[int | None] = []
+    for i, value in enumerate(values):
+        at = bisect_right(tails, value) if value <= values[-1] else None
+        before.append(ends[at - 1] if at else None)
+        if at is not None:
+            tails[at:at + 1], ends[at:at + 1] = [value], [i]
+    kept: set[int] = set()
+    step = ends[-1] if ends else None
+    while step is not None:
+        kept.add(step)
+        step = before[step]
+    return kept
+
+
+def _price_marks(listing: Listing) -> tuple[list[str], dict[int, str]]:
+    """(header notes, row note by row index) for a page without a price and for rows a price sort left out of order."""
+    if not listing.priced or not listing.rows:
+        return [], {}
+    amounts = [_amount(r.price) for r in listing.rows]
+    if not any(r.price for r in listing.rows):
+        log(f"{listing.source}: none of the {len(listing.rows)} rows of {listing.kind} page {listing.page} has a price")
+        return ["No row on this page has a price: the site gives none here, or sends it in a form fetchaller does not "
+                "read. A product's own page may have it."], {}
+    if listing.price_order is None:
+        return [], {}
+    sign = -1 if listing.price_order == "desc" else 1
+    priced = [(i, sign * amount) for i, amount in enumerate(amounts) if amount is not None]
+    kept = _in_order([amount for _, amount in priced])
+    marks = {i: "out of price order" for at, (i, _) in enumerate(priced) if at not in kept}
+    if not marks:
+        return [], {}
+    count = f"{len(marks)} row{'s are' if len(marks) != 1 else ' is'} out of that order and marked"
+    return [f"The site was asked for {'the highest' if sign < 0 else 'the lowest'} price first, but {count}: it places "
+            "some products itself whatever the sort, and does not flag them."], marks
+
+
 def _columns(listing: Listing) -> list[tuple[str, Callable[[ListingRow], str | None]]]:
     """The columns between a row's name and its link, each with the value it draws."""
     prices = [("Price", lambda r: r.price), ("Was", lambda r: r.was_price)]
@@ -201,7 +252,8 @@ def render_listing(listing: Listing) -> str:
     lines.append(f"- {_count_line(listing)}")
     lines += ["", _paging_line(listing)]
     query_notes, marks = _query_marks(listing)
-    notes = [*listing.notes, *query_notes]
+    price_notes, price_marks = _price_marks(listing)
+    notes = [*listing.notes, *price_notes, *query_notes]
     if notes:
         lines += ["", "## Notes", ""] + [f"- {n}" for n in notes]
     lines += ["", '"-" means the site gives no value.', ""]
@@ -223,8 +275,7 @@ def render_listing(listing: Listing) -> str:
             row_notes = list(row.notes)
             if not row.url:
                 row_notes.append("no URL given for this row")
-            if i in marks:
-                row_notes.append(marks[i])
+            row_notes += [found[i] for found in (price_marks, marks) if i in found]
             cells = [label, name, *(_cell(value(row)) for _, value in columns), _link_cell(row.url),
                      _cell("; ".join(row_notes))]
             lines.append("| " + " | ".join(cells) + " |")

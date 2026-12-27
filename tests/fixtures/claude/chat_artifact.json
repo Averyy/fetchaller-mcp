@@ -1,0 +1,102 @@
+{
+ "snapshot_name": "Detecting Invisible PDF Text with PyMuPDF",
+ "chat_messages": [
+  {
+   "sender": "human",
+   "created_at": "2025-07-05T04:21:41.960736Z",
+   "stop_reason": null,
+   "file_count": 0,
+   "image_count": 0,
+   "content": [
+    {
+     "type": "text",
+     "text": "Can I use *PyMuPDF in Python to write code that can detect if a PDF has any invisible text in it?*",
+     "citations": []
+    }
+   ]
+  },
+  {
+   "sender": "assistant",
+   "created_at": "2025-07-05T04:22:41.170637Z",
+   "stop_reason": "stop_sequence",
+   "file_count": 0,
+   "image_count": 0,
+   "content": [
+    {
+     "type": "text",
+     "text": "Yes, PyMuPDF is excellent for detecting invisible text in PDFs! Here are several approaches you can use to identify different types of invisible text:",
+     "citations": []
+    },
+    {
+     "type": "tool_use",
+     "name": "artifacts",
+     "input": {
+      "command": "create",
+      "content": "import fitz  # PyMuPDF\nimport re\nfrom typing import List, Dict, Tuple\n\ndef detect_invisible_text(pdf_path: str) -> Dict[str, List]:\n    \"\"\"\n    Detect various types of invisible text in a PDF using PyMuPDF.\n    \n    Returns a dictionary with different categories of invisible text found.\n    \"\"\"\n    doc = fitz.open(pdf_path)\n    results = {\n        'transparent_text': [],\n        'off_page_text': [],\n        'zero_size_text': [],\n        'white_text_on_white': [],\n        'hidden_text': [],\n        'summary': {}\n    }\n    \n    for page_num in range(len(doc)):\n        page = doc[page_num]\n        page_rect = page.rect\n        \n        # Get all text with detailed formatting information\n        text_dict = page.get_text(\"dict\")\n        \n        # Method 1: Check for transparent or nearly transparent text\n        transparent_text = check_transparent_text(text_dict, page_num)\n        results['transparent_text'].extend(transparent_text)\n        \n        # Method 2: Check for text positioned outside visible page area\n        off_page_text = check_off_page_text(text_dict, page_rect, page_num)\n        results['off_page_text'].extend(off_page_text)\n        \n        # Method 3: Check for zero or very small font sizes\n        zero_size_text = check_zero_size_text(text_dict, page_num)\n        results['zero_size_text'].extend(zero_size_text)\n        \n        # Method 4: Check for white text (often invisible on white backgrounds)\n        white_text = check_white_text(text_dict, page_num)\n        results['white_text_on_white'].extend(white_text)\n        \n        # Method 5: Compare extracted text vs visible text\n        hidden_text = check_hidden_text(page, page_num)\n        results['hidden_text'].extend(hidden_text)\n    \n    doc.close()\n    \n    # Generate summary\n    total_invisible = sum(len(category) for category in results.values() if isinstance(category, list))\n    results['summary'] = {\n        'total_invisible_text_instances': total_invisible,\n        'pages_with_invisible_text': len(set(item['page'] for category in results.values() \n                                              if isinstance(category, list) for item in category)),\n        'types_found': [key for key, value in results.items() \n                       if isinstance(value, list) and len(value) > 0]\n    }\n    \n    return results\n\ndef check_transparent_text(text_dict: Dict, page_num: int) -> List[Dict]:\n    \"\"\"Check for transparent or nearly transparent text.\"\"\"\n    transparent_texts = []\n    \n    for block in text_dict.get(\"blocks\", []):\n        if \"lines\" in block:\n            for line in block[\"lines\"]:\n                for span in line.get(\"spans\", []):\n                    # Check text color for transparency\n                    color = span.get(\"color\", 0)\n                    if color is not None:\n                        # Extract RGB values (PyMuPDF uses integer color values)\n                        r = (color >> 16) & 255\n                        g = (color >> 8) & 255\n                        b = color & 255\n                        \n                        # Check for very light colors (near white) or specific transparency indicators\n                        if (r > 250 and g > 250 and b > 250) or color == 0xFFFFFF:\n                            text_content = span.get(\"text\", \"\").strip()\n                            if text_content:\n                                transparent_texts.append({\n                                    'page': page_num,\n                                    'text': text_content,\n                                    'color': f\"RGB({r}, {g}, {b})\",\n                                    'bbox': span.get(\"bbox\"),\n                                    'reason': 'Very light/white text color'\n                                })\n    \n    return transparent_texts\n\ndef check_off_page_text(text_dict: Dict, page_rect: fitz.Rect, page_num: int) -> List[Dict]:\n    \"\"\"Check for text positioned outside the visible page area.\"\"\"\n    off_page_texts = []\n    \n    for block in text_dict.get(\"blocks\", []):\n        if \"lines\" in block:\n            for line in block[\"lines\"]:\n                for span in line.get(\"spans\", []):\n                    bbox = span.get(\"bbox\")\n                    if bbox:\n                        span_rect = fitz.Rect(bbox)\n                        # Check if text is completely outside page boundaries\n                        if not span_rect.intersects(page_rect):\n                            text_content = span.get(\"text\", \"\").strip()\n                            if text_content:\n                                off_page_texts.append({\n                                    'page': page_num,\n                                    'text': text_content,\n                                    'bbox': bbox,\n                                    'page_rect': tuple(page_rect),\n                                    'reason': 'Text positioned outside page boundaries'\n                                })\n    \n    return off_page_texts\n\ndef check_zero_size_text(text_dict: Dict, page_num: int) -> List[Dict]:\n    \"\"\"Check for text with zero or very small font sizes.\"\"\"\n    zero_size_texts = []\n    \n    for block in text_dict.get(\"blocks\", []):\n        if \"lines\" in block:\n            for line in block[\"lines\"]:\n                for span in line.get(\"spans\", []):\n                    font_size = span.get(\"size\", 0)\n                    # Check for zero or very small font sizes\n                    if font_size <= 0.5:  # Practically invisible\n                        text_content = span.get(\"text\", \"\").strip()\n                        if text_content:\n                            zero_size_texts.append({\n                                'page': page_num,\n                                'text': text_content,\n                                'font_size': font_size,\n                                'bbox': span.get(\"bbox\"),\n                                'reason': f'Font size too small: {font_size}'\n                            })\n    \n    return zero_size_texts\n\ndef check_white_text(text_dict: Dict, page_num: int) -> List[Dict]:\n    \"\"\"Check for white text that might be invisible on white backgrounds.\"\"\"\n    white_texts = []\n    \n    for block in text_dict.get(\"blocks\", []):\n        if \"lines\" in block:\n            for line in block[\"lines\"]:\n                for span in line.get(\"spans\", []):\n                    color = span.get(\"color\", 0)\n                    if color == 0xFFFFFF or color == 16777215:  # Pure white\n                        text_content = span.get(\"text\", \"\").strip()\n                        if text_content:\n                            white_texts.append({\n                                'page': page_num,\n                                'text': text_content,\n                                'color': 'White (RGB(255, 255, 255))',\n                                'bbox': span.get(\"bbox\"),\n                                'reason': 'White text (invisible on white background)'\n                            })\n    \n    return white_texts\n\ndef check_hidden_text(page: fitz.Page, page_num: int) -> List[Dict]:\n    \"\"\"Compare all extractable text vs visually rendered text to find hidden content.\"\"\"\n    hidden_texts = []\n    \n    # Extract all text (including hidden)\n    all_text = page.get_text()\n    \n    # Get visible text by rendering the page and using OCR-like extraction\n    # This is a simplified approach - in practice, you might want more sophisticated methods\n    visible_text_blocks = page.get_text(\"blocks\")\n    visible_text = \"\"\n    \n    for block in visible_text_blocks:\n        if isinstance(block, tuple) and len(block) >= 5:\n            visible_text += block[4]  # Text content is at index 4\n    \n    # Simple comparison - look for significant differences\n    all_text_clean = re.sub(r'\\s+', ' ', all_text.strip())\n    visible_text_clean = re.sub(r'\\s+', ' ', visible_text.strip())\n    \n    if len(all_text_clean) > len(visible_text_clean) * 1.1:  # 10% threshold\n        hidden_texts.append({\n            'page': page_num,\n            'all_text_length': len(all_text_clean),\n            'visible_text_length': len(visible_text_clean),\n            'potential_hidden_chars': len(all_text_clean) - len(visible_text_clean),\n            'reason': 'Significant difference between extractable and visible text'\n        })\n    \n    return hidden_texts\n\ndef print_results(results: Dict):\n    \"\"\"Print the results in a readable format.\"\"\"\n    print(\"=\" * 60)\n    print(\"INVISIBLE TEXT DETECTION RESULTS\")\n    print(\"=\" * 60)\n    \n    summary = results['summary']\n    print(f\"Total invisible text instances found: {summary['total_invisible_text_instances']}\")\n    print(f\"Pages with invisible text: {summary['pages_with_invisible_text']}\")\n    print(f\"Types of invisible text found: {', '.join(summary['types_found'])}\")\n    print()\n    \n    for category, items in results.items():\n        if category == 'summary' or not items:\n            continue\n            \n        print(f\"\\n{category.upper().replace('_', ' ')}:\")\n        print(\"-\" * 40)\n        \n        for item in items:\n            print(f\"Page {item['page']}: {item.get('reason', 'Unknown')}\")\n            if 'text' in item:\n                text_preview = item['text'][:100] + \"...\" if len(item['text']) > 100 else item['text']\n                print(f\"  Text: '{text_preview}'\")\n            if 'bbox' in item and item['bbox']:\n                print(f\"  Position: {item['bbox']}\")\n            if 'color' in item:\n                print(f\"  Color: {item['color']}\")\n            if 'font_size' in item:\n                print(f\"  Font size: {item['font_size']}\")\n            print()\n\n# Example usage\nif __name__ == \"__main__\":\n    # Replace with your PDF path\n    pdf_path = \"your_document.pdf\"\n    \n    try:\n        results = detect_invisible_text(pdf_path)\n        print_results(results)\n        \n        # Save results to file if needed\n        import json\n        with open(\"invisible_text_report.json\", \"w\") as f:\n            json.dump(results, f, indent=2, default=str)\n        \n    except Exception as e:\n        print(f\"Error analyzing PDF: {e}\")\n",
+      "id": "pdf_invisible_text_detector",
+      "language": "python",
+      "title": "PDF Invisible Text Detection with PyMuPDF",
+      "type": "application/vnd.ant.code",
+      "version_uuid": "e67412ba-81c8-444a-8506-f88b3c79e1e4"
+     },
+     "is_mcp_app": null
+    },
+    {
+     "type": "tool_result",
+     "name": "artifacts",
+     "content": []
+    },
+    {
+     "type": "text",
+     "text": "This code provides multiple methods for detecting invisible text in PDFs:\n\n## Key Detection Methods:\n\n1. **Transparent Text**: Detects text with very light colors or white text that would be invisible on white backgrounds\n2. **Off-Page Text**: Finds text positioned outside the visible page boundaries\n3. **Zero-Size Text**: Identifies text with font sizes of 0 or extremely small sizes\n4. **White Text**: Specifically looks for pure white text\n5. **Hidden Text**: Compares extractable text length with visible text to find discrepancies\n\n## Installation and Setup:\n\n```bash\npip install PyMuPDF\n```\n\n## Usage Tips:\n\n- **False Positives**: The code might flag legitimate white text used for design purposes. Review results manually for context.\n- **Performance**: For large PDFs, consider processing pages in batches or adding progress indicators.\n- **Advanced Detection**: You can extend this by checking for:\n  - Text with rendering modes that make it invisible\n  - Text masked by overlaying images or shapes\n  - Text in layers that are set to invisible\n\n## Common Use Cases:\n\n- **Security Analysis**: Detecting hidden malicious content\n- **Document Integrity**: Ensuring no hidden metadata or text\n- **Accessibility**: Finding text that might not be visible to users\n- **Digital Forensics**: Uncovering concealed information\n\nThe code returns a detailed report with page numbers, text content, positioning, and reasons for why text was flagged as invisible. You can customize the detection thresholds based on your specific needs.",
+     "citations": []
+    }
+   ]
+  },
+  {
+   "sender": "human",
+   "created_at": "2025-07-05T04:23:26.384776Z",
+   "stop_reason": null,
+   "file_count": 0,
+   "image_count": 0,
+   "content": [
+    {
+     "type": "text",
+     "text": "modify that script to take the PDF as an argument, it should always output results to stduout",
+     "citations": []
+    }
+   ]
+  },
+  {
+   "sender": "assistant",
+   "created_at": "2025-07-05T04:23:45.008165Z",
+   "stop_reason": "stop_sequence",
+   "file_count": 0,
+   "image_count": 0,
+   "content": [
+    {
+     "type": "tool_use",
+     "name": "artifacts",
+     "input": {
+      "command": "update",
+      "id": "pdf_invisible_text_detector",
+      "new_str": "# Example usage\nif __name__ == \"__main__\":\n    import sys\n    \n    if len(sys.argv) != 2:\n        print(\"Usage: python script.py <pdf_path>\", file=sys.stderr)\n        sys.exit(1)\n    \n    pdf_path = sys.argv[1]\n    \n    try:\n        results = detect_invisible_text(pdf_path)\n        print_results(results)\n        \n    except FileNotFoundError:\n        print(f\"Error: PDF file '{pdf_path}' not found\", file=sys.stderr)\n        sys.exit(1)\n    except Exception as e:\n        print(f\"Error analyzing PDF: {e}\", file=sys.stderr)\n        sys.exit(1)",
+      "old_str": "# Example usage\nif __name__ == \"__main__\":\n    # Replace with your PDF path\n    pdf_path = \"your_document.pdf\"\n    \n    try:\n        results = detect_invisible_text(pdf_path)\n        print_results(results)\n        \n        # Save results to file if needed\n        import json\n        with open(\"invisible_text_report.json\", \"w\") as f:\n            json.dump(results, f, indent=2, default=str)\n        \n    except Exception as e:\n        print(f\"Error analyzing PDF: {e}\")",
+      "version_uuid": "79becc2d-dacf-4c2c-8c19-8d28763bb6ba"
+     },
+     "is_mcp_app": null
+    },
+    {
+     "type": "tool_result",
+     "name": "artifacts",
+     "content": []
+    },
+    {
+     "type": "text",
+     "text": "Perfect! The script now works as a command-line tool. Here's how to use it:\n\n## Usage:\n\n```bash\npython invisible_text_detector.py document.pdf\n```\n\n## Key Changes Made:\n\n1. **Command Line Arguments**: Uses `sys.argv` to accept the PDF path as an argument\n2. **Error Handling**: Proper error messages for missing files and invalid usage\n3. **Stdout Output**: All results are printed to standard output\n4. **Error Routing**: Error messages go to stderr, results to stdout\n\n## Example Commands:\n\n```bash\n# Analyze a PDF and view results\npython invisible_text_detector.py suspicious_document.pdf\n\n# Save results to a file\npython invisible_text_detector.py document.pdf > results.txt\n\n# Analyze multiple PDFs\nfor pdf in *.pdf; do\n    echo \"Analyzing $pdf:\"\n    python invisible_text_detector.py \"$pdf\"\n    echo \"------------------------\"\ndone\n```\n\n## Error Handling:\n\n- Shows usage instructions if no PDF path is provided\n- Handles missing files gracefully\n- Reports any analysis errors to stderr while keeping stdout clean for results\n\nThe script will now output a detailed report to stdout showing all detected invisible text, making it easy to integrate into automated workflows or pipe the results to other tools.",
+     "citations": []
+    }
+   ]
+  }
+ ]
+}

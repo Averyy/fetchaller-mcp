@@ -1,0 +1,425 @@
+{
+ "title": "Create Skull Pancake Image",
+ "create_time": 1793847344.624495,
+ "linear_conversation": [
+  {
+   "id": "e11c3eac-a47c-4db8-9807-84c18714ab66"
+  },
+  {
+   "id": "8a144012-8ee7-4fb5-928c-9a14bebb9a6b",
+   "message": {
+    "author": {
+     "role": "user"
+    },
+    "create_time": 1793846801.891,
+    "content": {
+     "content_type": "text",
+     "parts": [
+      "Create an image of a three-dimensional pancake in the shape of a skull, garnished on top with blueberries and maple syrup."
+     ]
+    },
+    "recipient": "all",
+    "metadata": {}
+   }
+  },
+  {
+   "id": "e2c2ae2b-c666-4e4f-a20f-9acf59ab85a3",
+   "message": {
+    "author": {
+     "role": "system"
+    },
+    "create_time": 1793846802.829883,
+    "content": {
+     "content_type": "text",
+     "parts": [
+      ""
+     ]
+    },
+    "recipient": "all",
+    "metadata": {
+     "is_visually_hidden_from_conversation": true,
+     "model_slug": "gpt-6-thinking"
+    }
+   }
+  },
+  {
+   "id": "0ba7d421-66e3-40b6-a89a-0b7619afdb5c",
+   "message": {
+    "author": {
+     "role": "system"
+    },
+    "create_time": 1793846802.856569,
+    "content": {
+     "content_type": "text",
+     "parts": [
+      ""
+     ]
+    },
+    "recipient": "all",
+    "metadata": {
+     "is_visually_hidden_from_conversation": true,
+     "model_slug": "gpt-6-thinking"
+    }
+   }
+  },
+  {
+   "id": "941a385d-f7ad-4126-8027-0815bbdb3228",
+   "message": {
+    "author": {
+     "role": "system"
+    },
+    "create_time": 1793846802.990548,
+    "content": {
+     "content_type": "text",
+     "parts": [
+      ""
+     ]
+    },
+    "recipient": "all",
+    "metadata": {
+     "is_visually_hidden_from_conversation": true,
+     "model_slug": "gpt-6-thinking"
+    }
+   }
+  },
+  {
+   "id": "bc99f5a0-1526-4e15-a502-d06b77880ae5",
+   "message": {
+    "author": {
+     "role": "system"
+    },
+    "create_time": 1793846803.076874,
+    "content": {
+     "content_type": "text",
+     "parts": [
+      ""
+     ]
+    },
+    "recipient": "all",
+    "metadata": {
+     "is_visually_hidden_from_conversation": true
+    }
+   }
+  },
+  {
+   "id": "53a895f2-09ad-45fd-bf4b-5e376983ee31",
+   "message": {
+    "author": {
+     "role": "assistant"
+    },
+    "create_time": 1793846803.172967,
+    "content": {
+     "content_type": "model_editable_context",
+     "model_set_context": ""
+    },
+    "recipient": "all",
+    "metadata": {
+     "is_visually_hidden_from_conversation": true
+    }
+   }
+  },
+  {
+   "id": "a887f8c7-a2b2-4c46-9cdf-8b5a331d9eab",
+   "message": {
+    "author": {
+     "role": "system"
+    },
+    "create_time": 1793846803.275488,
+    "content": {
+     "content_type": "text",
+     "parts": [
+      ""
+     ]
+    },
+    "recipient": "all",
+    "metadata": {
+     "is_visually_hidden_from_conversation": true,
+     "model_slug": "gpt-6-thinking"
+    }
+   }
+  },
+  {
+   "id": "dfac2dd8-caba-401a-9f81-57903305ef14",
+   "message": {
+    "author": {
+     "role": "system"
+    },
+    "create_time": 1793846803.376856,
+    "content": {
+     "content_type": "text",
+     "parts": [
+      ""
+     ]
+    },
+    "recipient": "all",
+    "metadata": {
+     "is_visually_hidden_from_conversation": true,
+     "model_slug": "gpt-6-thinking"
+    }
+   }
+  },
+  {
+   "id": "1dd1cbbd-657a-41d7-bce4-140413a80d53",
+   "message": {
+    "author": {
+     "role": "system"
+    },
+    "create_time": 1793846803.479929,
+    "content": {
+     "content_type": "text",
+     "parts": [
+      ""
+     ]
+    },
+    "recipient": "all",
+    "metadata": {
+     "is_visually_hidden_from_conversation": true,
+     "model_slug": "gpt-6-thinking"
+    }
+   }
+  },
+  {
+   "id": "69f87777-df61-4a24-a5df-c1828bd80bd5",
+   "message": {
+    "author": {
+     "role": "system"
+    },
+    "create_time": 1793846804.188041,
+    "content": {
+     "content_type": "text",
+     "parts": [
+      ""
+     ]
+    },
+    "recipient": "all",
+    "metadata": {
+     "is_visually_hidden_from_conversation": true,
+     "model_slug": "gpt-6-thinking"
+    }
+   }
+  },
+  {
+   "id": "ce8d9a5c-3929-4121-8f54-6e2e13475dcc",
+   "message": {
+    "author": {
+     "role": "assistant"
+    },
+    "create_time": 1793846804.293521,
+    "content": {
+     "content_type": "code",
+     "language": "json",
+     "text": "{\"size\":\"1024x1024\",\"n\":1,\"transparent_background\":false}"
+    },
+    "recipient": "t2uay3k.sj1i4kz",
+    "channel": "commentary",
+    "metadata": {
+     "model_slug": "gpt-6-thinking",
+     "content_references": []
+    }
+   }
+  },
+  {
+   "id": "66b30033-c8c1-4c70-8f99-e4e93cd478e5",
+   "message": {
+    "author": {
+     "role": "tool",
+     "name": "t2uay3k.sj1i4kz"
+    },
+    "create_time": 1793846821.923745,
+    "content": {
+     "content_type": "multimodal_text",
+     "parts": [
+      {
+       "content_type": "image_asset_pointer",
+       "asset_pointer": "sediment://file_00000000db4481f5a65bc5a1bcf0c16e?shared_conversation_id=6aebf030-9d38-83e8-a103-350988390590",
+       "width": 1536,
+       "height": 1024,
+       "metadata": {
+        "generation": {
+         "gen_size": "smimage",
+         "height": 1024,
+         "width": 1536,
+         "orientation": "landscape"
+        }
+       }
+      }
+     ]
+    },
+    "recipient": "all",
+    "channel": "commentary",
+    "metadata": {
+     "model_slug": "gpt-6-thinking",
+     "image_gen_title": "Syrup-Glazed Blueberry Skull Pancake",
+     "content_references": []
+    }
+   }
+  },
+  {
+   "id": "2a353ba7-bcbf-40ed-b339-721a2c9dc80f",
+   "message": {
+    "author": {
+     "role": "assistant"
+    },
+    "create_time": 1793846823.549835,
+    "content": {
+     "content_type": "reasoning_recap",
+     "content": "Worked for 20s"
+    },
+    "recipient": "all",
+    "metadata": {
+     "model_slug": "gpt-6-thinking"
+    }
+   }
+  },
+  {
+   "id": "5536d06b-82f5-4d1d-836f-f1d37dc71be6",
+   "message": {
+    "author": {
+     "role": "assistant"
+    },
+    "create_time": 1793846823.553466,
+    "content": {
+     "content_type": "text",
+     "parts": [
+      ""
+     ]
+    },
+    "recipient": "all",
+    "channel": "final",
+    "metadata": {
+     "is_visually_hidden_from_conversation": true
+    }
+   }
+  },
+  {
+   "id": "ce3bfe90-503a-4a2f-8a59-e0b6bdf71db5",
+   "message": {
+    "author": {
+     "role": "user"
+    },
+    "create_time": 1793846854.452,
+    "content": {
+     "content_type": "text",
+     "parts": [
+      "Make ALL of the following edits to the image:\n- Put a strawberry in the left eye socket.\n- Put a blackberry in the right eye socket.\n- Put a mint garnish on top of the pancake.\n- Change the plate to a plate-shaped chocolate-chip cookie.\n- Add happy people to the background."
+     ]
+    },
+    "recipient": "all",
+    "metadata": {}
+   }
+  },
+  {
+   "id": "0828d24a-79bd-4499-8e73-82bb2db3b85b",
+   "message": {
+    "author": {
+     "role": "system"
+    },
+    "create_time": 1793846856.731079,
+    "content": {
+     "content_type": "text",
+     "parts": [
+      ""
+     ]
+    },
+    "recipient": "all",
+    "metadata": {
+     "is_visually_hidden_from_conversation": true,
+     "model_slug": "gpt-6-thinking"
+    }
+   }
+  },
+  {
+   "id": "559f3e20-4f9f-4ec2-b9a3-76cee6d392f7",
+   "message": {
+    "author": {
+     "role": "assistant"
+    },
+    "create_time": 1793846857.639757,
+    "content": {
+     "content_type": "code",
+     "language": "json",
+     "text": "{\"prompt\":null}"
+    },
+    "recipient": "t2uay3k.sj1i4kz",
+    "channel": "commentary",
+    "metadata": {
+     "model_slug": "gpt-6-thinking",
+     "content_references": []
+    }
+   }
+  },
+  {
+   "id": "1f4a0268-630d-4185-bd66-167e69b59b4b",
+   "message": {
+    "author": {
+     "role": "tool",
+     "name": "t2uay3k.sj1i4kz"
+    },
+    "create_time": 1793846885.97129,
+    "content": {
+     "content_type": "multimodal_text",
+     "parts": [
+      {
+       "content_type": "image_asset_pointer",
+       "asset_pointer": "sediment://file_00000000331481f8bbee9e7f2c3c752d?shared_conversation_id=6aebf030-9d38-83e8-a103-350988390590",
+       "width": 1536,
+       "height": 1024,
+       "metadata": {
+        "generation": {
+         "gen_size": "smimage",
+         "height": 1024,
+         "width": 1536,
+         "orientation": "landscape"
+        }
+       }
+      }
+     ]
+    },
+    "recipient": "all",
+    "channel": "commentary",
+    "metadata": {
+     "model_slug": "gpt-6-thinking",
+     "image_gen_title": "Maple Skull Pancake Cookie Feast",
+     "content_references": []
+    }
+   }
+  },
+  {
+   "id": "a287ca77-f594-4734-b431-de6484e01b0f",
+   "message": {
+    "author": {
+     "role": "assistant"
+    },
+    "create_time": 1793846887.463114,
+    "content": {
+     "content_type": "reasoning_recap",
+     "content": "Worked for 31s"
+    },
+    "recipient": "all",
+    "metadata": {
+     "model_slug": "gpt-6-thinking"
+    }
+   }
+  },
+  {
+   "id": "626f5be3-2ec9-4dd9-a48d-4cd1aae21fc4",
+   "message": {
+    "author": {
+     "role": "assistant"
+    },
+    "create_time": 1793846887.466604,
+    "content": {
+     "content_type": "text",
+     "parts": [
+      ""
+     ]
+    },
+    "recipient": "all",
+    "channel": "final",
+    "metadata": {
+     "is_visually_hidden_from_conversation": true
+    }
+   }
+  }
+ ]
+}

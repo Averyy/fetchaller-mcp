@@ -19,6 +19,7 @@ from urllib.parse import quote, quote_plus
 import pytest
 
 import src.fetchaller.search as search_mod
+from src.fetchaller.content._isolated import IsolatedTimeoutError
 from src.fetchaller.ratelimit import DomainRateLimiter
 from src.fetchaller.search import _MAX_RESULTS_OUTPUT_CHARS, _cache, _dedup_key, _format_results, google, search
 from src.fetchaller.search import brave as brave_mod
@@ -372,6 +373,11 @@ class TestDDGPaging:
         assert error == NO_RESULTS_TWICE
         assert session.post.await_count == 2  # asked twice, never more
         assert len(calls) == 2  # the second ask is paced like the first
+
+    async def test_a_later_page_ddg_offered_is_not_empty_either(self):
+        session = self._session("ddg_page1.html", "ddg_no_results.html", "ddg_no_results.html")
+        assert await ddg_search(session, QUERY, 2) == ([], NO_RESULTS_TWICE)
+        assert session.post.await_count == 3
 
     async def test_a_walk_from_two_empty_first_pages_reports_the_failure(self):
         session = self._session("ddg_no_results.html", "ddg_no_results.html")
@@ -778,6 +784,12 @@ class TestGoogleDocs:
         result = await google.search_google(session, "query")
         assert "Unexpected Google response" in result[2]
         assert session.post.await_count == 1
+
+    async def test_an_answer_there_was_no_time_to_read_is_not_called_unexpected(self, google_state, monkeypatch):
+        """2026-12-26: on a busy computer the parser ran out of time and the search blamed Google's answer."""
+        monkeypatch.setattr(google, "run_isolated", AsyncMock(side_effect=IsolatedTimeoutError("timed out")))
+        session = SimpleNamespace(post=AsyncMock(return_value=captured_response()))
+        assert await google.search_google(session, QUERY) == ([], False, "Google response parsing timed out after 10s")
 
     async def test_valid_empty_stops_and_ends_pagination(self, google_state):
         # Google's own answer (no next cursor) wins over the offset page 2 would synthesize.

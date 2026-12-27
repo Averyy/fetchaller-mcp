@@ -1,0 +1,33 @@
+{
+ "kind": "public",
+ "ver": "1797900568-584d",
+ "title": "Inspo archive",
+ "description": "A visual mood board you can browse as a map of connected tags, a grid, or a calendar, and rearrange by typing a word",
+ "files": [
+  {
+   "path": "data-canvas.js",
+   "size": 513,
+   "contentType": "text/javascript"
+  },
+  {
+   "path": "data.js",
+   "size": 39202,
+   "contentType": "text/javascript"
+  },
+  {
+   "path": "img/chelsea-rabbit-tureen.jpg",
+   "size": 114025,
+   "contentType": "image/jpeg"
+  },
+  {
+   "path": "img/enamel-jar-painted-bow.jpg",
+   "size": 161451,
+   "contentType": "image/jpeg"
+  },
+  {
+   "path": "index.html",
+   "size": 41051,
+   "contentType": "text/html"
+  }
+ ]
+}

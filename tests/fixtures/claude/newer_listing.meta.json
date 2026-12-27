@@ -1,0 +1,15 @@
+{
+ "captured": "2026-12-26",
+ "request": {
+  "method": "GET",
+  "url": "https://claude.ai/api/frame/45f68709-22ca-45ca-ad46-16793c154ce4?signed_out_doc=1",
+  "json": null
+ },
+ "status": 200,
+ "headers": {
+  "content-type": "application/json"
+ },
+ "url": "https://claude.ai/api/frame/45f68709-22ca-45ca-ad46-16793c154ce4?signed_out_doc=1",
+ "emulation": null,
+ "body_file": "newer_listing.json"
+}

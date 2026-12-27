@@ -175,7 +175,7 @@ search "python asyncio tutorial" page=2
 |-----------|------|---------|-------------|
 | url | string | required | URL to fetch (http/https) |
 | maxTokens | number | 25000 | Max tokens to return |
-| timeout | number | 10 (30, 45) | Request timeout in seconds. 30 by default for Reddit, and 45 for a page that can need a browser solve or a chain of paced calls on a cold read (eBay, DigiKey, Mouser, homedepot.com, costco.com and the grocery sites listed in the timeout rule of [`docs/food-sources.md`](docs/food-sources.md)): such a read can take up to about 25 s. A timeout you pass always wins. |
+| timeout | number | 10 (30, 45, 90) | Request timeout in seconds. 30 by default for Reddit, 90 for Mouser, whose first page can take about a minute, and 45 for a page that can need a browser solve or a chain of paced calls on a cold read (eBay, DigiKey, homedepot.com, costco.com, staples.ca and the grocery sites listed in the timeout rule of [`docs/food-sources.md`](docs/food-sources.md)): such a read can take up to about 25 s. A timeout you pass always wins. |
 | raw | boolean | false | Return raw HTML instead of markdown |
 | method | string | `GET` | `GET` or `POST` |
 | headers | object | — | Extra request headers (max 32) |
@@ -236,9 +236,12 @@ Clean markdown with:
 | JSON content | Returned as-is; cut to whole values when over maxTokens (see below) |
 | XML/RSS feeds | Returned as-is |
 | CSV files | Returned as-is |
+| Excel `.xlsx`/`.xlsm` | Returned as JSON: sheets in order, rows by their own row number, exact numbers, dates in ISO form, durations, percentages and digit masks (ZIP codes) as text, the column or cells each currency sign or unit applies to, which rows and columns are hidden, and how many notes, pictures, charts and link addresses are not given; long workbooks read on with `offset`. `.xls`, `.xlsb`, `.ods` and password-protected files are refused by name; a CSV file sent under an Excel type is returned as text |
 | Plain text | Returned as-is |
 | PDF files | Text extracted |
-| Timeout | Error after timeout (default 10s, 30s for Reddit, 45s for some shops) |
+| ChatGPT share link | The whole conversation with its sources (a chat from Codex also gives the files it changed), or the shared answer, research report, picture, canvas or scheduled task. A conversation over `maxTokens` ends with a whole message and gives the address of its next page (`#start=N`). The private address of a conversation (`chatgpt.com/c/...`) gives an error that says to use Share |
+| Claude artifact or share link | An artifact as text: the page, document, slides, design or code that was shared, with the names of its other files. Speaker notes, sections and footnotes are kept. Whiteboards, dashboards and sheets open only after signing in to Claude, and the error says so. `raw=true` gives its source, which helps when a script draws most of it. A shared conversation comes whole, with its sources and the artifacts made in it, and is paged like ChatGPT's. A private artifact or address gives an error that says how its owner can share it |
+| Timeout | Error after timeout (default 10s, 30s for Reddit, 45s for some shops and for `.xlsx`/`.xlsm` addresses, 90s for Mouser) |
 | Huge page | Truncated at maxTokens |
 
 ### Large JSON Answers
@@ -317,6 +320,9 @@ search_reddit({
 ```
 
 Returns matching posts with metadata. Use `fetch` to read full discussions.
+Any sort but `relevance` asks for every word of the query, since Reddit
+otherwise matches any of them. A query in Reddit's own search syntax (`AND`,
+`OR`, `NOT`, `author:name`) is sent as typed.
 A search limited to a subreddit is confirmed by Reddit or reported as an
 error. Page with the returned `after` cursor (an opaque string such as `OQ==`).
 
@@ -448,14 +454,12 @@ evidence.
 
 ### Rate Limits
 
-`browse_reddit` and `search_reddit` each use one JSON call. A normal `fetch`
-uses one bounded JSON call for most URLs; a profile root uses five independent
-public sources for metadata, activity, trophies, multireddits, and moderated
-communities. Mapped `fetch` calls and both dedicated tools share the server's
-request queue. Anonymous reads share a durable wafer session; configured API
-reads share a separate cookie-isolated application session. Caller-selected
-raw representations use the generic fetch path and its Reddit domain limiter.
-Token refreshes and every API request use the same bounded request budget.
+A search or a listing is one read (`new` and `rising` a few), a thread two, and
+a profile root up to five. Reddit counts JSON reads (listings) and app reads
+(threads, profiles, searches, `new` and `rising`) apart, for ten minutes at a
+time, and so does the server's request queue, which `fetch` and both Reddit tools
+share: when one allowance is used up, the others go on. A read whose turn falls
+after its timeout fails at once and says when the next can go.
 
 ## AliExpress & Alibaba Tools
 
@@ -555,9 +559,9 @@ Call `fetch(url)` on any listing URL for the full description, every property de
 3. Fetches with browser-like TLS fingerprints via wafer (Rust/BoringSSL) — rotates Chrome versions automatically
 4. If bot challenge detected: solves automatically (see Bot Challenge Bypass below)
 5. Detects content type
-6. For HTML: removes junk elements (nav, footer, ads, cookie banners), applies site-specific cleanup (25+ sites including GitHub, Reddit, HN, Wikipedia, Medium, Stack Overflow, Amazon, eBay, AliExpress, Alibaba, DigiKey, Mouser, realtor.ca, wellfound.com, vacuumwars.com, The Home Depot (homedepot.com + homedepot.ca), plus Ashby/Greenhouse/Lever/Gem/Dayforce/Cornerstone/Workday/BambooHR/JazzHR/Work-at-a-Startup job boards with embed + white-label detection, and more), converts to markdown
+6. For HTML: removes junk elements (nav, footer, ads, cookie banners), applies site-specific cleanup (25+ sites including GitHub, Reddit, HN, Wikipedia, Medium, Stack Overflow, Amazon, eBay, AliExpress, Alibaba, DigiKey, Mouser, realtor.ca, wellfound.com, vacuumwars.com, ChatGPT and Claude share links, The Home Depot (homedepot.com + homedepot.ca), plus Ashby/Greenhouse/Lever/Gem/Dayforce/Cornerstone/Workday/BambooHR/JazzHR/Work-at-a-Startup job boards with embed + white-label detection, and more), converts to markdown
 7. For JSON/XML/CSV/text: returns raw, except a sitemap (gzipped or not), which is listed as its URLs, paged with `#page=N` or `#start=N`
-8. For PDF: extracts text
+8. For PDF: extracts text; for an Excel `.xlsx`/`.xlsm` workbook: converts it to JSON
 9. Truncates to token limit
 
 ## Bot Challenge Bypass
@@ -633,13 +637,15 @@ reference version and archive checksum are the `CHROME_VERSION` and
 - **`redflagdeals.py`** — RFD-specific CSS selectors, soup cleanup, regex post-processors.
 - **`forums.py`** — Generic forum support (XenForo, vBulletin, phpBB, Discourse). RSS/Atom feed autodiscovery.
 - **`wikipedia.py`** — CSS selectors for edit buttons, navboxes, TOC, reference lists.
+- **`chatgpt.py`** — ChatGPT share links (`chatgpt.com/share/...`, `/s/...`, `/canvas/shared/...`): the whole conversation, also one from Codex, a single answer, a research report, a picture, a canvas or a scheduled task, read from the site's own JSON without a login or a browser. Sources are numbered footnotes, code runs come with their output, and what the link does not hold (attached files, canvases made in the chat) is named.
+- **`claude.py`** — Claude links (`claude.ai/public/artifacts/...`, `/artifact/...`, `/code/artifact/...`, `/share/...`): an artifact as text or, with `raw=true`, as its source, and a shared conversation with its sources and artifacts, read without a login or a browser. `claude_types.py` writes documents, slides and designs as Markdown.
 - **`vacuumwars.py`** — Vacuum Wars (vacuumwars.com, compare.vacuumwars.com, robotvacs.com). Reads the robot-vacuum comparison tool's inline dataset (`window.vwProducts`), which the client-side app otherwise renders as an empty board; routes comparison reads to the tool's own uncached host rather than the cached WordPress copy, disclosing the swap and falling back loudly if it fails; separates lab-tested models from listed-only ones, collapses colour variants only where every printed figure agrees, and de-duplicates the leaderboard card that prints each product twice.
 - **`alibaba.py`** — Embedded JSON extraction (`window.detailData`, `window.__page__data_sse10`), soup cleanup.
 - **`aliexpress.py`** — CSS selectors, soup cleanup, regex post-processors.
 - **`craigslist.py`** — All city subdomains. CSS selectors, regex post-processors. Search URL detection for SAPI intercept.
 - **`facebook_marketplace.py`** — URL detection only. GraphQL client in `facebook_marketplace/` package.
 - **`digikey.py`** — All TLDs. CSS selectors, soup cleanup. Behind Akamai (wafer handles). HTML fallback without API key.
-- **`ebay.py`** — All TLDs. JSON-LD product extraction, search result card extraction, regex post-processors.
+- **`ebay.py`** — All TLDs. JSON-LD product extraction, the seller's description page, search result card extraction, regex post-processors.
 - **`molex.py`** — JSON-LD Product extraction (additionalProperty specs). CSR site — specs only in structured data.
 - **`mouser.py`** — All TLDs. CSS selectors, soup cleanup. Behind Akamai. HTML fallback without API key.
 - **`soylent.py`** — Shopify store cleanup, inventory extraction from `gsf_conversion_data`.
@@ -660,7 +666,7 @@ CSR sites where HTML scraping produces garbage are intercepted in `fetch_url()` 
 - **Facebook Marketplace** (`src/fetchaller/facebook_marketplace/`) — GraphQL (`facebook.com/api/graphql/`) sent in the logged-out Comet form (`__a`, `__comet_req`; without them search silently serves nothing). A search or city URL is read from the page's own preloaded query and results, so location and filters match facebook.com; listing detail with photos.
 - **AliExpress** (`src/fetchaller/aliexpress/`) — MTop API for products (token bootstrap + MD5 signing). SSR HTML for search. Reviews from `feedback.aliexpress.com`.
 - **Alibaba.com** (`src/fetchaller/alibaba/`) — SSR HTML with embedded JSON. No MTop API for international site.
-- **eBay** — SSR search results extracted from the result cards, formatted as numbered list.
+- **eBay** (`src/fetchaller/ebay/`) — With your own [eBay developer key](#ebay-developer-key), listings and searches come from eBay's Browse API. Without one, or for what the API cannot answer, the page is read: SSR search results extracted from the result cards, formatted as numbered list: price or current bid, condition, buying format, delivery, location and seller.
 - **Mouser** (`src/fetchaller/mouser/`) — Search API client. Requires `MOUSER_API_KEY`.
 - **DigiKey** (`src/fetchaller/digikey/`) — OAuth2 client_credentials API. Requires `DIGIKEY_CLIENT_ID` + `DIGIKEY_CLIENT_SECRET`.
 - **Ubiquiti / UniFi** (`src/fetchaller/ubiquiti/`) — `*.store.ui.com`, `techspecs.ui.com`, and `ui.com/qig/<slug>` installation guides. Store pages carry the price in their HTML but none of the technical specifications, which render client-side from `__NEXT_DATA__`; dispatch is by Next.js route, not URL shape. Guides are JS page assets of outlined vector art with no readable text, rebuilt into a PDF/PNG by `get_unifi_manual`.
@@ -770,9 +776,47 @@ For Claude.ai web/mobile with cross-platform sync:
 | `TRUSTED_PROXY_IPS` | — | Comma-separated addresses/CIDRs of reverse proxies whose rightmost `X-Forwarded-For` value is trusted |
 | `TZ` | `UTC` (container default) | Timezone of the challenge-solving browser. Set it to your server's public IP's zone (e.g. `America/Toronto`): some sites compare the browser's clock with the IP's location. With `TZ` unset on a UTC clock, wafer runs the browser on `Europe/London`, since a person's browser seldom reports UTC. A `TZ` naming UTC is kept, with a warning in the log; don't set one: costco.com's Kasada protection refused the site's own signed request from a browser on UTC, on a Canadian IP, and accepted it on `America/Toronto` and on `Europe/London`. |
 | `SHOPPING_COUNTRY`, `SHOPPING_CURRENCY` | `US`, `USD` | Ship-to country (ISO 3166-1 alpha-2, e.g. `GB`) and currency (ISO 4217, e.g. `GBP`) for international shops that serve every country from one domain: AliExpress (search and product details) and Alibaba product pages. Set both; one alone, or a malformed value, falls back to `US`/`USD`. They are never taken from the server's IP, so a VPN exit cannot change the currency or VAT. AliExpress also answers whether an item is sold to that country. Shops with a domain per country are read in that domain's own currency whatever these say: Amazon (amazon.co.uk in GBP, amazon.com in USD) and DigiKey (digikey.co.uk in GBP, digikey.com in USD). Alibaba search results are always in USD. |
+| `SHOPPING_POSTAL_CODE` | — | Your postal code in `SHOPPING_COUNTRY`, in full. With an [eBay developer key](#ebay-developer-key), eBay delivery costs are for this address. It is sent only to eBay. |
 | `MOUSER_API_KEY` | — | Mouser Search API key ([free registration](https://www.mouser.com/MyMouser/MouserSearchApplication.aspx)) |
 | `DIGIKEY_CLIENT_ID` | — | DigiKey API client ID ([free registration](https://developer.digikey.com)) |
 | `DIGIKEY_CLIENT_SECRET` | — | DigiKey API client secret |
+| `EBAY_CLIENT_ID` | — | App ID of your [eBay developer key](#ebay-developer-key) |
+| `EBAY_CLIENT_SECRET` | — | Cert ID of your eBay developer key |
+
+### eBay Developer Key
+
+To read eBay, apply for your own eBay developer key. With it, `fetch` answers eBay
+searches and listings from eBay's official API, which has no bot check to pass.
+
+1. [Register](https://developer.ebay.com/signin?tab=register) with the eBay Developers
+   Program. It is free. eBay asks for a business email address, and approval takes
+   about one business day.
+2. Open [Application Keys](https://developer.ebay.com/my/keys) and choose **Create a
+   keyset** under Production.
+3. If eBay says "Your Keyset is currently disabled", follow the link in that message.
+   Turn on **Not persisting eBay data** and submit the form, or subscribe to eBay's
+   account-deletion notices.
+4. Set `EBAY_CLIENT_ID` to the App ID and `EBAY_CLIENT_SECRET` to the Cert ID, then
+   restart fetchaller:
+   - Local install: in a `.env` file in the repository.
+   - Docker Compose: in a `.env` file beside `docker-compose.yml`.
+   - `docker run`: pass each with `-e`.
+   - Unraid or another template: as container variables.
+
+The key is optional. Without one, `fetch` reads eBay's pages. It does the same when
+eBay refuses the key (the first line of the result then says why), when the API does
+not answer or finds nothing, and for searches with a filter it does not cover, such as
+a brand. Lists of sold items cannot be read either way, because eBay shows them only to
+signed-in accounts. The API allows 5,000 calls a day.
+
+Without an address, about three in ten search results have no delivery cost. Set
+`SHOPPING_POSTAL_CODE` to get them for yours, with `SHOPPING_COUNTRY` and
+`SHOPPING_CURRENCY` if you are not in the US.
+
+eBay's guide says its Buy APIs, which include this one, are for approved partners. A new
+key worked without that approval in December 2026. If the first line says that eBay
+accepted the key but refused it the Browse API,
+[apply for access](https://developer.ebay.com/develop/get-started/get-started-on-a-buying-application).
 
 ### JWT_SECRET (required for persistent deployments)
 
@@ -835,6 +879,7 @@ fetchaller-mcp/
 │   ├── food/                # Grocery and food-maker sites read by fetch (one module per site in food/sites/)
 │   ├── shops/               # Other shops read by fetch, one module each (Best Buy Canada, Staples Canada)
 │   ├── digikey/             # DigiKey API client (OAuth2 + product/search)
+│   ├── ebay/                # eBay Browse API client (your own key)
 │   ├── costco/              # Costco catalogue search
 │   ├── realtor/             # realtor.ca home search and listings
 │   ├── linkedin/ indeed/ jobbank/ gojobs/ gcjobs/  # Public job boards

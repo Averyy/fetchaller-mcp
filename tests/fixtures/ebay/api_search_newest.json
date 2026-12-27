@@ -1,0 +1,185 @@
+{
+ "href": "https://api.ebay.com/buy/browse/v1/item_summary/search?q=raspberry+pi+5&limit=50&filter=buyingOptions%3A%7BFIXED_PRICE%7CAUCTION%7CBEST_OFFER%7CCLASSIFIED_AD%7D&sort=newlyListed&offset=0",
+ "total": 9629,
+ "next": "https://api.ebay.com/buy/browse/v1/item_summary/search?q=raspberry+pi+5&limit=50&filter=buyingOptions%3A%7BFIXED_PRICE%7CAUCTION%7CBEST_OFFER%7CCLASSIFIED_AD%7D&sort=newlyListed&offset=50",
+ "limit": 50,
+ "offset": 0,
+ "itemSummaries": [
+  {
+   "itemId": "v1|147744524783|0",
+   "title": "Automatic 5V 8-Channel Relay Interface Board for Raspberry Pi & Arduino Projects",
+   "price": {
+    "value": "14.99",
+    "currency": "USD"
+   },
+   "marketingPrice": {
+    "originalPrice": {
+     "value": "19.99",
+     "currency": "USD"
+    },
+    "discountPercentage": "25",
+    "discountAmount": {
+     "value": "5.00",
+     "currency": "USD"
+    },
+    "priceTreatment": "MARKDOWN"
+   },
+   "buyingOptions": [
+    "FIXED_PRICE",
+    "BEST_OFFER"
+   ],
+   "condition": "New",
+   "shippingOptions": [
+    {
+     "shippingCostType": "FIXED",
+     "shippingCost": {
+      "value": "0.00",
+      "currency": "USD"
+     },
+     "minEstimatedDeliveryDate": "2026-12-30T08:00:00.000Z",
+     "maxEstimatedDeliveryDate": "2027-01-04T08:00:00.000Z"
+    }
+   ],
+   "itemLocation": {
+    "postalCode": "594**",
+    "country": "US"
+   },
+   "seller": {
+    "username": "clicknmarket",
+    "feedbackPercentage": "99.4",
+    "feedbackScore": 523
+   },
+   "priorityListing": false,
+   "availableCoupons": false,
+   "itemOriginDate": "2026-12-26T06:52:07.000Z",
+   "legacyItemId": "147744524783"
+  },
+  {
+   "itemId": "v1|900198459624|0",
+   "title": "7 Inch Touchscreen Monitor IPS, 5-Point Capacitive, Raspberry Pi PC, Mini Display",
+   "price": {
+    "value": "91.04",
+    "currency": "USD",
+    "convertedFromValue": "84.99",
+    "convertedFromCurrency": "EUR"
+   },
+   "buyingOptions": [
+    "FIXED_PRICE"
+   ],
+   "condition": "Neu",
+   "itemLocation": {
+    "postalCode": "22***",
+    "country": "DE"
+   },
+   "seller": {
+    "username": "traumpreisde",
+    "feedbackPercentage": "100.0",
+    "feedbackScore": 16
+   },
+   "priorityListing": false,
+   "availableCoupons": false,
+   "itemOriginDate": "2026-12-26T06:04:33.000Z",
+   "legacyItemId": "900198459624"
+  },
+  {
+   "itemId": "v1|206791449218|0",
+   "title": "raspberry pi 5 8gb with 128 gb micro sd with 10.1- screen- complete set",
+   "buyingOptions": [
+    "AUCTION"
+   ],
+   "currentBidPrice": {
+    "value": "82.00",
+    "currency": "USD"
+   },
+   "bidCount": 13,
+   "itemEndDate": "2026-12-29T02:00:44.000Z",
+   "condition": "Used",
+   "shippingOptions": [
+    {
+     "shippingCostType": "CALCULATED"
+    }
+   ],
+   "itemLocation": {
+    "postalCode": "193**",
+    "country": "US"
+   },
+   "seller": {
+    "username": "luburk84",
+    "feedbackPercentage": "100.0",
+    "feedbackScore": 12
+   },
+   "priorityListing": false,
+   "availableCoupons": false,
+   "itemOriginDate": "2026-12-26T02:00:44.000Z",
+   "legacyItemId": "206791449218"
+  },
+  {
+   "itemId": "v1|287817312432|0",
+   "title": "Waveshare CSI FPC Flexible Cable For Raspberry Pi 5 22PIN To 15PIN 200m",
+   "buyingOptions": [
+    "AUCTION"
+   ],
+   "currentBidPrice": {
+    "value": "5.00",
+    "currency": "USD"
+   },
+   "bidCount": 0,
+   "itemEndDate": "2026-12-31T01:44:32.000Z",
+   "condition": "New",
+   "shippingOptions": [
+    {
+     "shippingCostType": "FIXED",
+     "shippingCost": {
+      "value": "8.00",
+      "currency": "USD"
+     },
+     "minEstimatedDeliveryDate": "2027-01-20T08:00:00.000Z",
+     "maxEstimatedDeliveryDate": "2027-02-03T08:00:00.000Z"
+    }
+   ],
+   "itemLocation": {
+    "country": "CN"
+   },
+   "seller": {
+    "username": "core-craft-hub",
+    "feedbackPercentage": "0.0",
+    "feedbackScore": 0
+   },
+   "priorityListing": false,
+   "availableCoupons": false,
+   "itemOriginDate": "2026-12-26T01:44:32.000Z",
+   "legacyItemId": "287817312432"
+  },
+  {
+   "itemId": "v1|147744250242|445951762942",
+   "title": "Raspberry Pi 3, 4, 5 19\" 1U Rack Mount (Modular)",
+   "price": {
+    "value": "29.99",
+    "currency": "USD"
+   },
+   "buyingOptions": [
+    "FIXED_PRICE"
+   ],
+   "condition": "New",
+   "pickupOptions": [
+    {
+     "pickupLocationType": "ARRANGED_LOCATION"
+    }
+   ],
+   "itemLocation": {
+    "postalCode": "322**",
+    "country": "US"
+   },
+   "seller": {
+    "username": "techmix6425",
+    "feedbackPercentage": "100.0",
+    "feedbackScore": 1105
+   },
+   "itemGroupType": "SELLER_DEFINED_VARIATIONS",
+   "priorityListing": false,
+   "availableCoupons": false,
+   "itemOriginDate": "2026-12-26T00:59:56.000Z",
+   "legacyItemId": "147744250242"
+  }
+ ]
+}

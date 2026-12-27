@@ -1,0 +1,15 @@
+{
+ "captured": "2026-12-26",
+ "request": {
+  "method": "GET",
+  "url": "https://b38f99ed-7362-4c26-b95b-97706b661687.frame.claudeusercontent.com/_f/1797902106-21ab/_files.json",
+  "json": null
+ },
+ "status": 200,
+ "headers": {
+  "content-type": "application/json; charset=utf-8"
+ },
+ "url": "https://b38f99ed-7362-4c26-b95b-97706b661687.frame.claudeusercontent.com/_f/1797902106-21ab/_files.json",
+ "emulation": null,
+ "body_file": "model_files.json"
+}

@@ -315,12 +315,13 @@ async def _fetch_page(
     return results, next_form, None
 
 
-async def _fetch_first_page(
+async def _fetch_page_twice(
     session,
     query: str,
+    form: dict[str, str] | None,
     pace: Pace | None,
 ) -> tuple[list[SearchResult], dict[str, str] | None, str | None]:
-    """Page 1, asked a second time when DuckDuckGo says it found nothing.
+    """A page, asked for a second time when DuckDuckGo says it found nothing.
 
     DuckDuckGo's HTML endpoint sometimes answers an ordinary query with its own
     "No results found for ..." block: "python asyncio tutorial" drew it 2 times
@@ -335,12 +336,14 @@ async def _fetch_first_page(
     query. A genuinely empty query is rare there: the day before, it returned
     ten results for "zxqvjw plorkfinnet qqzrtx". Reported, the miss reaches the
     caller as a failure and Google's fallback goes on to Brave, where an empty
-    answer would have stopped the chain at "No results found".
+    answer would have stopped the chain at "No results found". A later page is
+    only asked for with the form DuckDuckGo offered for it, so the block says as
+    little there.
     """
-    results, next_form, error = await _fetch_page(session, query, None, pace)
+    results, next_form, error = await _fetch_page(session, query, form, pace)
     if error is None and not results:
-        _log("ddg explicit zero results on page 1; asking once more")
-        results, next_form, error = await _fetch_page(session, query, None, pace)
+        _log("ddg explicit zero results; asking once more")
+        results, next_form, error = await _fetch_page(session, query, form, pace)
         if error is None and not results:
             _log("ddg explicit zero results twice; reported as a failure, not an empty result")
             return [], None, NO_RESULTS_TWICE
@@ -395,7 +398,7 @@ async def search_ddg(
         return [], f"DuckDuckGo paging is limited to {MAX_DDG_PAGE} pages"
 
     if page == 1:
-        results, next_form, error = await _fetch_first_page(session, query, pace)
+        results, next_form, error = await _fetch_page_twice(session, query, None, pace)
         if error is None:
             state = _QueryPages()
             _remember(state, 1, results, next_form)
@@ -405,7 +408,7 @@ async def search_ddg(
     async with _pages_lock:
         state = _live_state(query)
         if state is None or 1 not in state.urls:
-            results, next_form, error = await _fetch_first_page(session, query, pace)
+            results, next_form, error = await _fetch_page_twice(session, query, None, pace)
             if error is not None:
                 return [], error
             state = _QueryPages()
@@ -419,12 +422,12 @@ async def search_ddg(
             if form is None:
                 _log(f"ddg offers no page {last + 1}")
                 return [], None
-            results, next_form, error = await _fetch_page(session, query, form, pace)
+            results, next_form, error = await _fetch_page_twice(session, query, form, pace)
             if error is not None:
                 return [], error
             _remember(state, last + 1, results, next_form)
 
-        results, next_form, error = await _fetch_page(session, query, state.forms[page], pace)
+        results, next_form, error = await _fetch_page_twice(session, query, state.forms[page], pace)
         if error is not None:
             return [], error
         _remember(state, page, results, next_form)

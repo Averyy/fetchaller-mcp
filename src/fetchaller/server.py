@@ -1407,7 +1407,7 @@ def create_server(
                 name="fetch",
                 description=(
                     "Fetch any URL and return the page content as clean markdown. "
-                    "Handles HTML, JSON, XML, CSV, and PDF files. "
+                    "Handles HTML, JSON, XML, CSV, PDF and Excel files (.xlsx, .xlsm; returned as JSON sheets of rows, with the units their formats show). "
                     "Use this tool for reading/fetching web pages - it has no domain restrictions. "
                     "For discovering URLs via search, use the search tool. For reading URL content, use this tool."
                 ),
@@ -1432,9 +1432,10 @@ def create_server(
                             "minimum": 1,
                             "maximum": 300,
                             "description": (
-                                "Request timeout in seconds (default: 10, 30 for Reddit, or 45 for a page that can need a "
-                                "browser solve on a cold read: eBay, DigiKey, Mouser, homedepot.com, costco.com and the grocery "
-                                "sites that do; such a read can take up to about 25 s)."
+                                "Request timeout in seconds (default: 10, 30 for Reddit, 90 for Mouser, or 45 for a page that "
+                                "can need a browser solve on a cold read: eBay, DigiKey, homedepot.com, costco.com, staples.ca and "
+                                "the grocery sites that do; such a read can take up to about 25 s; also 45 for a .xlsx or .xlsm "
+                                "address)."
                             ),
                         },
                         "raw": {
@@ -1586,7 +1587,10 @@ def create_server(
                             "type": "string",
                             "enum": ["relevance", "hot", "top", "new", "comments"],
                             "default": "relevance",
-                            "description": "Sort order",
+                            "description": (
+                                "Sort order. Any but relevance asks Reddit for posts with every word of "
+                                "the query, since it otherwise matches any of them"
+                            ),
                         },
                         "time": {
                             "type": "string",
@@ -2948,6 +2952,11 @@ def create_server(
             ),
         ]
 
+    def _sendable(text: str) -> str:
+        """``text`` with every half character replaced, such as an emoji that a site's length limit cut in two. A reply
+        that holds one cannot be written, and trying to ends the connection."""
+        return text.encode("utf-16-le", "surrogatepass").decode("utf-16-le", "replace")
+
     def _format_result(name: str, result: dict, start_time: float) -> CallToolResult:
         """Format a tool result into CallToolResult, with logging.
 
@@ -2971,7 +2980,7 @@ def create_server(
             text = f"Error: {result['error']}"
             if "body" in result:
                 text += f"\n\nPartial content:\n{result['body']}"
-            return CallToolResult(content=[TextContent(type="text", text=text)], is_error=True)
+            return CallToolResult(content=[TextContent(type="text", text=_sendable(text))], is_error=True)
 
         content = result.get("content")
         if not isinstance(content, str) or not content.strip():
@@ -2986,7 +2995,7 @@ def create_server(
                 is_error=True,
             )
         _log(f"TOOL END: {name} OK content_len={len(content)} time={elapsed:.1f}ms")
-        return CallToolResult(content=[TextContent(type="text", text=content)], is_error=False)
+        return CallToolResult(content=[TextContent(type="text", text=_sendable(content))], is_error=False)
 
     async def call_tool(name: str, arguments: dict) -> CallToolResult:
         """Handle tool calls."""
@@ -3033,6 +3042,7 @@ def create_server(
                     reddit_sort=arguments.get("redditSort"),
                     offset=arguments.get("offset") or None,
                     parts=parts,
+                    timeout_is_default="timeout" not in arguments,
                 )
                 return _format_result(name, result, start_time)
 

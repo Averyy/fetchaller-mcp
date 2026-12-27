@@ -6,12 +6,14 @@ import asyncio
 import math
 import threading
 from collections.abc import Callable
+from contextlib import suppress
 from multiprocessing.connection import Connection
 
 from ._slots import SlotHandle
 from .html import _apply_worker_limits, _ParserStart, _process_context, _stop_process
 
 _MAX_CONCURRENT_PROCESSES = 2
+_MAX_CONCURRENT_WORKBOOKS = 1
 _MAX_PROCESSING_TIMEOUT = 120.0
 _PROCESS_POLL_INTERVAL = 0.01
 _SLOT_ATTRIBUTE = "_fetchaller_isolated_process_slots"
@@ -19,6 +21,10 @@ _SLOT_ATTRIBUTE = "_fetchaller_isolated_process_slots"
 
 class IsolatedProcessingError(RuntimeError):
     """An isolated operation could not safely produce a result."""
+
+
+class IsolatedTimeoutError(IsolatedProcessingError):
+    """An isolated operation did not finish in its time."""
 
 
 def stop_process_and_release(process, handle: SlotHandle) -> None:
@@ -29,12 +35,13 @@ def stop_process_and_release(process, handle: SlotHandle) -> None:
         handle.release_from_thread()
 
 
-def _slots() -> asyncio.Semaphore:
+def _slots(pool: str = "page") -> asyncio.Semaphore:
     loop = asyncio.get_running_loop()
-    slots = getattr(loop, _SLOT_ATTRIBUTE, None)
+    attribute = f"{_SLOT_ATTRIBUTE}_{pool}"
+    slots = getattr(loop, attribute, None)
     if slots is None:
-        slots = asyncio.Semaphore(_MAX_CONCURRENT_PROCESSES)
-        setattr(loop, _SLOT_ATTRIBUTE, slots)
+        slots = asyncio.Semaphore(_MAX_CONCURRENT_WORKBOOKS if pool == "workbook" else _MAX_CONCURRENT_PROCESSES)
+        setattr(loop, attribute, slots)
     return slots
 
 
@@ -113,10 +120,11 @@ async def _run_started_process[T](
     task_receive_connection.close()
 
     try:
-        await asyncio.to_thread(
-            task_send_connection.send,
-            (function, args, timeout),
-        )
+        with suppress(OSError):
+            await asyncio.to_thread(
+                task_send_connection.send,
+                (function, args, timeout),
+            )
         task_send_connection.close()
         while True:
             exited = not process.is_alive()
@@ -162,8 +170,13 @@ async def run_isolated[T](
     function: Callable[..., T],
     *args: object,
     timeout: float = 20.0,
+    pool: str = "page",
 ) -> T:
-    """Run a picklable top-level parser with a hard process timeout."""
+    """Run a picklable top-level parser with a hard process timeout.
+
+    ``pool`` names whose slots it takes: a workbook can take two minutes, so
+    workbooks wait for each other and never for, or in front of, a page.
+    """
 
     try:
         timeout_value = float(timeout)
@@ -175,7 +188,7 @@ async def run_isolated[T](
 
     try:
         async with asyncio.timeout(timeout_value):
-            slots = _slots()
+            slots = _slots(pool)
             await slots.acquire()
             handle = SlotHandle(slots, asyncio.get_running_loop())
             try:
@@ -190,4 +203,4 @@ async def run_isolated[T](
                 # releases only after the child is actually gone.
                 handle.release()
     except TimeoutError:
-        raise IsolatedProcessingError(f"Isolated processing timed out after {timeout_value:g}s.") from None
+        raise IsolatedTimeoutError(f"Isolated processing timed out after {timeout_value:g}s.") from None

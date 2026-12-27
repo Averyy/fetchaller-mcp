@@ -53,6 +53,19 @@ def shopping_locale() -> tuple[str, str]:
     return DEFAULT_LOCALE
 
 
+def delivery_address() -> tuple[str, str]:
+    """``(country, postal code)`` to cost deliveries to, or ``("", "")`` unless ``SHOPPING_POSTAL_CODE`` is set. The
+    country counts here without a currency beside it."""
+
+    postal_code = os.environ.get("SHOPPING_POSTAL_CODE", "").strip()
+    country = os.environ.get("SHOPPING_COUNTRY", "").strip().upper()
+    if not postal_code:
+        return "", ""
+    if not re.fullmatch(r"[A-Z]{2}", country):
+        country = shopping_locale()[0]
+    return "GB" if country == "UK" else country, postal_code
+
+
 def amazon_currency(url: str) -> str | None:
     """The currency an Amazon marketplace prices in, from its domain."""
 

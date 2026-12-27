@@ -1,0 +1,15 @@
+{
+ "captured": "2026-12-26",
+ "request": {
+  "method": "GET",
+  "url": "https://chatgpt.com/backend-anon/share/00000000-0000-4000-8000-000000000000",
+  "json": null
+ },
+ "status": 404,
+ "headers": {
+  "content-type": "application/json"
+ },
+ "url": "https://chatgpt.com/backend-anon/share/00000000-0000-4000-8000-000000000000",
+ "emulation": null,
+ "body_file": "missing.json"
+}

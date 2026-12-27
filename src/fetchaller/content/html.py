@@ -21,7 +21,8 @@ from contextlib import suppress
 from multiprocessing.connection import Connection
 from urllib.parse import urljoin, urlsplit
 
-from bs4 import BeautifulSoup
+import markdownify
+from bs4 import BeautifulSoup, NavigableString, Tag
 from markdownify import MarkdownConverter
 
 from . import alibaba as _alibaba
@@ -351,6 +352,7 @@ _JUNK_AND_WIKIPEDIA_SELECTOR = ", ".join(_JUNK_SELECTORS_LIST + _wikipedia.SELEC
 
 # Pre-compiled regex for whitespace cleanup
 _EXCESSIVE_NEWLINES = re.compile(r"\n{3,}")
+_PIPE = re.compile(r"\|")
 
 # Known code language class names (for code_language_callback)
 _CODE_LANGUAGES = frozenset(
@@ -424,6 +426,18 @@ _MD_CONVERTER = MarkdownConverter(
 )
 
 
+def _chomp(text: str) -> tuple[str, str, str]:
+    """``(space before, space after, text)`` for bold, italic, link and code text. markdownify's own (up to 1.2.4) drops
+    a no-break space at the edge, so ``<b>Price:&nbsp;</b>100`` read ``**Price:**100``."""
+    edges = (" ", "\xa0")
+    return " " if text.startswith(edges) else "", " " if text.endswith(edges) else "", text.strip()
+
+
+markdownify.chomp = _chomp
+markdownify.re_newline_whitespace = re.compile(r"(?<![\t \r\n])[\t \r\n]*[\r\n][\t \r\n]*")
+markdownify.re_pre_rstrip = re.compile(r"(?<![ \n])[ \n]*$")
+
+
 _YOUTUBE_EMBED_RE = re.compile(r"https?://(?:www\.)?youtube(?:-nocookie)?\.com/embed/([a-zA-Z0-9_-]{11})")
 
 
@@ -443,6 +457,39 @@ def _convert_youtube_iframes(soup: BeautifulSoup) -> None:
             title = (iframe.get("title") or "").strip()
             link.string = url if title.lower() in _GENERIC_IFRAME_TITLES else title
             iframe.replace_with(link)
+
+
+_WITHIN_A_LINE = {"a", "button", "h1", "h2", "h3", "h4", "h5", "h6", "label", "li", "p", "span", "summary", "td", "th"}
+
+
+def _escape_pipes(body: Tag) -> None:
+    """In a table with headings a ``|`` in a cell would start another column. Layout tables have none and stay as they are."""
+    for table in body.find_all("table"):
+        if table.find("table") or not table.find("th"):
+            continue
+        for words in table.find_all(string=_PIPE):
+            if type(words) is NavigableString:
+                words.replace_with(words.replace("|", r"\|"))
+
+
+def _put_drawings_in_words(soup: BeautifulSoup) -> None:
+    """Leave each inline drawing's own words in its place: its name, its description and its labels."""
+    for drawing in soup.find_all("svg"):
+        around = {element.name for element in drawing.parents}
+        if drawing.decomposed or "svg" in around:
+            continue
+        told = [drawing.get("aria-label") or "", *map(_words_of, drawing.find_all(["title", "desc"], recursive=False))]
+        name = ". ".join(dict.fromkeys(words.strip().rstrip(".") for words in told if words.strip()))
+        labels = " · ".join(filter(None, map(_words_of, drawing.find_all(["text", "foreignobject"]))))
+        if name or labels:
+            drawing.clear(decompose=True)
+            drawing.append("[Drawing" + (f": {name}" if name else "") + (f". Its labels: {labels}" if labels else "") + "]")
+            drawing.name = "span" if around & _WITHIN_A_LINE else "p"
+            drawing.attrs.clear()
+
+
+def _words_of(element: Tag) -> str:
+    return " ".join(element.get_text(" ").split())
 
 
 def _fix_lazy_images(soup: BeautifulSoup) -> None:
@@ -804,6 +851,11 @@ def _postprocess_generic_jsonld(markdown: str) -> str:
 # ---------------------------------------------------------------------------
 
 
+_CLAUDE_ARTIFACT_RE = re.compile(
+    r"https://(?:claude\.ai/public/artifacts/|[a-z0-9.-]+\.frame\.claudeusercontent\.com/_f/)"
+)
+
+
 def _detect_site(url: str | None, is_reddit: bool, soup: BeautifulSoup | None = None) -> str | None:
     """Detect which site a URL belongs to.
 
@@ -833,6 +885,10 @@ def _detect_site(url: str | None, is_reddit: bool, soup: BeautifulSoup | None = 
         return "digikey"
     if url and _ebay.is_ebay(url):
         return "ebay"
+    if url and _ebay.is_description_page(url):
+        return "ebaydesc"
+    if url and _CLAUDE_ARTIFACT_RE.match(url):
+        return "claude"
     if url and _fcc.is_fcc(url):
         return "fcc"
     if url and _molex.is_molex(url):
@@ -884,6 +940,9 @@ _SITE_SELECTORS = {
     "craigslist": _JUNK_AND_CRAIGSLIST_SELECTOR,
     "digikey": _JUNK_AND_DIGIKEY_SELECTOR,
     "ebay": _JUNK_AND_EBAY_SELECTOR,
+    # All of these is their author's own text, whatever its blocks are called.
+    "claude": "script, style, iframe, noscript, svg",
+    "ebaydesc": "script, style, iframe, noscript, svg",
     "fcc": _JUNK_AND_FCC_SELECTOR,
     "molex": _JUNK_AND_MOLEX_SELECTOR,
     "mouser": _JUNK_AND_MOUSER_SELECTOR,
@@ -951,7 +1010,8 @@ def clean_html(html: str, is_reddit: bool = False, url: str | None = None) -> tu
     # eBay: extract structured data before scripts are removed
     if site == "ebay":
         _ebay.extract_ebay_jsonld(soup)
-        # Search pages: extract structured results from .s-item DOM
+        _ebay.name_description_page(soup)
+        # Search pages: extract structured results from the result cards
         if url and _ebay.is_ebay_search_url(url):
             _ebay.extract_ebay_search_results(soup, url)
 
@@ -980,6 +1040,9 @@ def clean_html(html: str, is_reddit: bool = False, url: str | None = None) -> tu
     # Generic: extract JSON-LD Product data for sites without dedicated modules
     if site is None:
         _extract_generic_jsonld(soup)
+
+    if site == "claude":
+        _put_drawings_in_words(soup)
 
     # Convert YouTube iframes to plain links before the generic iframe selector
     # destroys them.  A link is always more useful than a silent removal.
@@ -1089,6 +1152,7 @@ def _html_to_markdown_sync(
 
     # Convert to markdown directly from the already-parsed soup (skips a full
     # serialize + re-parse — see _MD_CONVERTER).
+    _escape_pipes(body)
     markdown = _MD_CONVERTER.convert_soup(body)
 
     # Clean up excessive whitespace
@@ -1381,16 +1445,17 @@ async def _html_to_markdown_in_process(
     task_receive_connection.close()
 
     try:
-        await asyncio.to_thread(
-            task_send_connection.send,
-            (
-                html,
-                is_reddit,
-                url,
-                max_output_chars,
-                timeout,
-            ),
-        )
+        with suppress(OSError):
+            await asyncio.to_thread(
+                task_send_connection.send,
+                (
+                    html,
+                    is_reddit,
+                    url,
+                    max_output_chars,
+                    timeout,
+                ),
+            )
         task_send_connection.close()
         while True:
             exited = not process.is_alive()

@@ -1,0 +1,184 @@
+{
+ "itemId": "v1|860130165783|0",
+ "title": "【Refurbished】Flashforge AD5X Multi-Color 3D Printer MAX 600mm/s Auto Leveling",
+ "price": {
+  "value": "299.00",
+  "currency": "USD"
+ },
+ "categoryPath": "Computers/Tablets & Networking|3D Printers & Supplies|3D Printers",
+ "condition": "Certified - Refurbished",
+ "conditionId": "2000",
+ "conditionDescription": "The item is in pristine, like-new condition. It has been professionally inspected, cleaned, and refurbished by the manufacturer or a manufacturer-approved vendor to meet manufacturer specifications. The item will be in new packaging with original or new accessories. See the seller's listing for full details.",
+ "itemLocation": {
+  "city": "Houston",
+  "stateOrProvince": "Texas",
+  "postalCode": "770**",
+  "country": "US"
+ },
+ "marketingPrice": {
+  "originalPrice": {
+   "value": "499.00",
+   "currency": "USD"
+  },
+  "discountPercentage": "40.0",
+  "discountAmount": {
+   "value": "200.00",
+   "currency": "USD"
+  },
+  "priceTreatment": "MARKDOWN"
+ },
+ "itemCreationDate": "2026-11-10T08:05:52.000Z",
+ "seller": {
+  "username": "flashforge_3d_pro",
+  "feedbackPercentage": "99.9",
+  "feedbackScore": 7200
+ },
+ "estimatedAvailabilities": [
+  {
+   "availabilityThresholdType": "MORE_THAN",
+   "availabilityThreshold": 10,
+   "estimatedAvailabilityStatus": "IN_STOCK",
+   "estimatedSoldQuantity": 319,
+   "estimatedRemainingQuantity": 122
+  }
+ ],
+ "shipToLocations": {
+  "regionIncluded": [
+   {
+    "regionName": "United States",
+    "regionType": "COUNTRY",
+    "regionId": "US"
+   }
+  ],
+  "regionExcluded": [
+   {
+    "regionName": "Canada",
+    "regionType": "COUNTRY",
+    "regionId": "CA"
+   },
+   {
+    "regionName": "Mexico",
+    "regionType": "COUNTRY",
+    "regionId": "MX"
+   }
+  ]
+ },
+ "returnTerms": {
+  "returnsAccepted": false
+ },
+ "localizedAspects": [
+  {
+   "type": "STRING",
+   "name": "3D Technology",
+   "value": "FDM"
+  },
+  {
+   "type": "STRING",
+   "name": "Item Length",
+   "value": "363 MM"
+  },
+  {
+   "type": "STRING",
+   "name": "Maximum Print Size",
+   "value": "220 x 220 x 220 mm (8.6 x 8.6 x 8.6 in)"
+  },
+  {
+   "type": "STRING",
+   "name": "Max. Printing Temperature",
+   "value": "≤ 572°F / 300°C"
+  },
+  {
+   "type": "STRING",
+   "name": "Brand",
+   "value": "Flashforge"
+  },
+  {
+   "type": "STRING",
+   "name": "Nozzle Size",
+   "value": "0.4 mm (default);0.6mm/0.8mm/0.25mm (optional)"
+  },
+  {
+   "type": "STRING",
+   "name": "Unit Type",
+   "value": "Unit"
+  },
+  {
+   "type": "STRING",
+   "name": "3D Software / APP",
+   "value": "Flash Studio Desktop / Mobile"
+  },
+  {
+   "type": "STRING",
+   "name": "Manufacturer Warranty",
+   "value": "3 Months"
+  },
+  {
+   "type": "STRING",
+   "name": "Maximum Resolution",
+   "value": "Print Precision ±0.1 mm"
+  },
+  {
+   "type": "STRING",
+   "name": "Item Height",
+   "value": "448 MM"
+  },
+  {
+   "type": "STRING",
+   "name": "Model",
+   "value": "Flashforge AD5X"
+  },
+  {
+   "type": "STRING",
+   "name": "Operate Screen",
+   "value": "4.3-inch Touch Screen"
+  },
+  {
+   "type": "STRING",
+   "name": "Printing Speed",
+   "value": "10-300mm/s, Max traveling speed: 600mm/s"
+  },
+  {
+   "type": "STRING",
+   "name": "Features",
+   "value": "Heated Build Plate, Resume Print Function, Touchscreen"
+  },
+  {
+   "type": "STRING",
+   "name": "Unit Quantity",
+   "value": "1"
+  },
+  {
+   "type": "STRING",
+   "name": "Country of Origin",
+   "value": "China"
+  },
+  {
+   "type": "STRING",
+   "name": "Interface",
+   "value": "Ethernet, USB 2.0, Wi-Fi"
+  },
+  {
+   "type": "STRING",
+   "name": "Item Width",
+   "value": "402 MM"
+  },
+  {
+   "type": "STRING",
+   "name": "Build Plate",
+   "value": "Flexible Removable PEI Steel Plate"
+  }
+ ],
+ "quantityLimitPerBuyer": 5,
+ "buyingOptions": [
+  "FIXED_PRICE"
+ ],
+ "itemWebUrl": "https://www.ebay.com/itm/860130165783?amdata=enc%3AAQALAAAAoCHNgUiiE%2FjQhlDTaMiAde8ZaGSN6yP%2FMPZfKKqIzGTFhKhqoWXAb5Zd%2BRfq%2BLcxuWVo2pm1l6jfr%2B6wX--1fDMqoZ2SVg6nNAfia4MCNtIuL3uhabWTD%2F5VUZBn1H9JSGdOLDthj49HD0rcwTgL2XvcgvMD6a8S74DdszEOS8Aweb7cos0nB6h0So7398Bs5d6LYZgSWX7X28Xio33Cnyg%3D",
+ "unitPricingMeasure": "Unit",
+ "unitPrice": {
+  "value": "499.00",
+  "currency": "USD"
+ },
+ "legacyItemId": "860130165783",
+ "priorityListing": true,
+ "listingMarketplaceId": "EBAY_US"
+}

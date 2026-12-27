@@ -1,0 +1,117 @@
+{
+ "href": "https://api.ebay.com/buy/browse/v1/item_summary/search?q=thinkpad+t480&limit=120&auto_correct=KEYWORD&filter=buyingOptions%3A%7BFIXED_PRICE%7CAUCTION%7CBEST_OFFER%7CCLASSIFIED_AD%7D&offset=0",
+ "total": 3818,
+ "next": "https://api.ebay.com/buy/browse/v1/item_summary/search?q=thinkpad+t480&limit=120&auto_correct=KEYWORD&filter=buyingOptions%3A%7BFIXED_PRICE%7CAUCTION%7CBEST_OFFER%7CCLASSIFIED_AD%7D&offset=120",
+ "limit": 120,
+ "offset": 0,
+ "itemSummaries": [
+  {
+   "itemId": "v1|407457218552|0",
+   "title": "Lenovo Thinkpad T480s i5 (8th Gen)  8Gb 256Gb FHD 14\" .",
+   "price": {
+    "value": "164.00",
+    "currency": "USD"
+   },
+   "buyingOptions": [
+    "FIXED_PRICE"
+   ],
+   "condition": "Used",
+   "shippingOptions": [
+    {
+     "shippingCostType": "CALCULATED"
+    }
+   ],
+   "itemLocation": {
+    "postalCode": "276**",
+    "country": "US"
+   },
+   "seller": {
+    "username": "electro-laptops",
+    "feedbackPercentage": "99.8",
+    "feedbackScore": 528
+   },
+   "priorityListing": false,
+   "availableCoupons": false,
+   "itemOriginDate": "2026-12-26T03:54:27.000Z",
+   "legacyItemId": "407457218552"
+  },
+  {
+   "itemId": "v1|366866589821|0",
+   "title": "Lenovo ThinkPad T480s i7-8650U 8GB RAM 256GB SSD Windows 11 Pro Laptop",
+   "price": {
+    "value": "236.99",
+    "currency": "USD"
+   },
+   "marketingPrice": {
+    "originalPrice": {
+     "value": "1745.99",
+     "currency": "USD"
+    },
+    "discountPercentage": "86",
+    "discountAmount": {
+     "value": "1509.00",
+     "currency": "USD"
+    },
+    "priceTreatment": "LIST_PRICE"
+   },
+   "buyingOptions": [
+    "FIXED_PRICE"
+   ],
+   "condition": "Very Good - Refurbished",
+   "shippingOptions": [
+    {
+     "shippingCostType": "FIXED",
+     "shippingCost": {
+      "value": "0.00",
+      "currency": "USD"
+     },
+     "minEstimatedDeliveryDate": "2026-12-29T08:00:00.000Z",
+     "maxEstimatedDeliveryDate": "2027-01-02T08:00:00.000Z"
+    }
+   ],
+   "itemLocation": {
+    "postalCode": "461**",
+    "country": "US"
+   },
+   "seller": {
+    "username": "ingrammicrorefurbished",
+    "feedbackPercentage": "99.8",
+    "feedbackScore": 13161
+   },
+   "priorityListing": false,
+   "availableCoupons": false,
+   "itemOriginDate": "2026-11-23T13:47:46.000Z",
+   "legacyItemId": "366866589821"
+  },
+  {
+   "itemId": "v1|327519966493|0",
+   "title": "AS IS! Lenovo ThinkPad T480 i5-7300 NO RAM! NO SSD! - PARTS OR REPAIR! READ!",
+   "price": {
+    "value": "39.99",
+    "currency": "USD"
+   },
+   "buyingOptions": [
+    "FIXED_PRICE"
+   ],
+   "condition": "For parts or not working",
+   "shippingOptions": [
+    {
+     "shippingCostType": "CALCULATED"
+    }
+   ],
+   "itemLocation": {
+    "postalCode": "432**",
+    "country": "US"
+   },
+   "seller": {
+    "username": "mikesstuffforsale",
+    "feedbackPercentage": "100.0",
+    "feedbackScore": 517
+   },
+   "priorityListing": false,
+   "availableCoupons": false,
+   "itemOriginDate": "2026-12-21T23:52:36.000Z",
+   "legacyItemId": "327519966493"
+  }
+ ]
+}

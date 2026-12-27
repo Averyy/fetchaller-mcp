@@ -83,10 +83,14 @@ async def virtual_clock():
 
 
 @pytest.fixture(autouse=True)
-def _no_shopping_locale(monkeypatch):
-    """Tests see each shop's own locale unless they pin one themselves."""
-    monkeypatch.delenv("SHOPPING_COUNTRY", raising=False)
-    monkeypatch.delenv("SHOPPING_CURRENCY", raising=False)
+def _no_settings_of_this_machine(monkeypatch):
+    """Tests see each shop's own locale and no API key unless they set one themselves: with a key, a read of a saved
+    page would ask the real API instead."""
+    for name in (
+        "SHOPPING_COUNTRY", "SHOPPING_CURRENCY", "SHOPPING_POSTAL_CODE", "MOUSER_API_KEY", "DIGIKEY_CLIENT_ID",
+        "DIGIKEY_CLIENT_SECRET", "EBAY_CLIENT_ID", "EBAY_CLIENT_SECRET",
+    ):
+        monkeypatch.delenv(name, raising=False)
 
 
 @pytest.fixture

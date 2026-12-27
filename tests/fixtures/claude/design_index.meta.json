@@ -1,0 +1,15 @@
+{
+ "captured": "2026-12-26",
+ "request": {
+  "method": "GET",
+  "url": "https://3570871d-55d5-4824-a183-b19ace7834c0.frame.claudeusercontent.com/_f/1798328803-4daf/project/canvas.json",
+  "json": null
+ },
+ "status": 200,
+ "headers": {
+  "content-type": "application/json; charset=utf-8"
+ },
+ "url": "https://3570871d-55d5-4824-a183-b19ace7834c0.frame.claudeusercontent.com/_f/1798328803-4daf/project/canvas.json",
+ "emulation": null,
+ "body_file": "design_index.json"
+}

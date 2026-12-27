@@ -1,0 +1,15 @@
+{
+ "captured": "2026-12-26",
+ "request": {
+  "method": "GET",
+  "url": "https://claude.ai/api/frame/038c49f4-3b3e-45bf-98fb-a73486c4d778?signed_out_doc=1",
+  "json": null
+ },
+ "status": 200,
+ "headers": {
+  "content-type": "application/json"
+ },
+ "url": "https://claude.ai/api/frame/038c49f4-3b3e-45bf-98fb-a73486c4d778?signed_out_doc=1",
+ "emulation": null,
+ "body_file": "whiteboard_listing.json"
+}

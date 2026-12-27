@@ -3,6 +3,7 @@
 import asyncio
 import json
 import multiprocessing
+import os
 import threading
 import time
 from pathlib import Path
@@ -22,6 +23,10 @@ from fetchaller.content.html import (
     html_to_markdown,
     validate_html_input_size,
 )
+
+
+def _dies_at_once(send_connection, task_connection) -> None:
+    os._exit(1)
 
 
 def _html_parser_pids() -> set[int]:
@@ -458,6 +463,15 @@ class TestHtmlToMarkdown:
         assert "## H2" in md
         assert "### H3" in md
 
+    async def test_a_no_break_space_at_the_edge_of_bold_or_link_text_is_kept(self):
+        md, _ = await html_to_markdown("<p><b>Price:&nbsp;</b>100 <a href='/2'>Next&nbsp;</a>page</p>")
+        assert md == "**Price:** 100 [Next](/2) page"
+
+    async def test_a_parser_that_dies_before_reading_a_long_page_is_a_processing_error(self):
+        with patch.object(html_module, "_html_worker_from_pipe", _dies_at_once):
+            with pytest.raises(HtmlProcessingError, match="exited unexpectedly"):
+                await html_to_markdown("x" * 300_000)
+
     async def test_links_preserved(self):
         html = '<body><a href="https://example.com">Link</a></body>'
         md, _ = await html_to_markdown(html)
@@ -469,6 +483,34 @@ class TestHtmlToMarkdown:
         md, _ = await html_to_markdown(html)
         assert "def foo():" in md
         assert "return 42" in md
+
+    async def test_a_drawing_in_an_artifact_leaves_its_words(self):
+        page = """<h2>Plan</h2><svg role="img" aria-label="Map of the balcony"><desc>Basil stands behind the wall</desc>
+            <text>Basil</text><g><text>At the <tspan>rail</tspan></text></g></svg>
+            <p>Read on <a href="/next"><svg><path d="M0 0"/></svg>here</a></p>"""
+
+        text, _ = await html_to_markdown(page, url="https://claude.ai/public/artifacts/ce3c9eed-7d4a-473b-a994-c9ccc9fbaffa")
+
+        assert text == (
+            "## Plan\n\n[Drawing: Map of the balcony. Basil stands behind the wall. Its labels: Basil · At the rail]\n\n"
+            "Read on [here](/next)"
+        )
+
+    async def test_a_pipe_in_a_cell_does_not_start_another_column(self):
+        rows = "<tr><td>id</td><td><code>string | null</code></td></tr>"
+
+        text, _ = await html_to_markdown(f"<table><tr><th>Name</th><th>Type</th></tr>{rows}</table><table>{rows}</table>")
+
+        assert "| id | `string \\| null` |" in text
+        assert text.endswith("| id | `string | null` |\n| --- | --- |")
+
+    async def test_a_long_run_of_spaces_does_not_use_up_the_time(self):
+        spaces = " " * 200_000
+
+        text, _ = await html_to_markdown(f"<p>In{spaces}stock</p><pre>a{spaces}b</pre>")
+
+        assert text.startswith("In stock")
+        assert text.endswith("b\n```")
 
     async def test_lists_preserved(self):
         html = "<body><ul><li>One</li><li>Two</li><li>Three</li></ul></body>"

@@ -1,0 +1,29 @@
+{
+ "kind": "public",
+ "ver": "1798328654-fc6e",
+ "title": "Test whiteboard: balcony herbs",
+ "description": "Whiteboards: shared infinite canvases that show ideas as blocks, arrows, sections and marker sketches, which people rearrange together, with live cursors.",
+ "dataSignInRequired": true,
+ "files": [
+  {
+   "path": "SKILL.md",
+   "size": 35908,
+   "contentType": "text/markdown"
+  },
+  {
+   "path": "artifact-type/app.css",
+   "size": 1426288,
+   "contentType": "text/css"
+  },
+  {
+   "path": "artifact-type/app.js",
+   "size": 5077700,
+   "contentType": "text/javascript"
+  },
+  {
+   "path": "index.html",
+   "size": 32215,
+   "contentType": "text/html"
+  }
+ ]
+}

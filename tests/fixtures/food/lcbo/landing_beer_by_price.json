@@ -1,0 +1,70 @@
+{
+ "totalCount": 1923,
+ "results": [
+  {
+   "title": "Cobra Premium Lager",
+   "clickUri": "https://www.lcbo.com/en/cobra-premium-lager-42236",
+   "raw": {
+    "permanentid": "42236",
+    "upc_number": "5010038462423",
+    "ec_final_price": 1.9,
+    "ec_price": 2.95,
+    "ec_overall_price": 70.8,
+    "lcbo_unit_volume": "330",
+    "lcbo_selling_package_name": "bottle",
+    "lcbo_alcohol_percent": 4.5,
+    "lcbo_sugar_gm_per_ltr": 0.0,
+    "lcbo_current_offer": [
+     "Clearance"
+    ],
+    "stores_inventory": "0",
+    "online_inventory": 0,
+    "country_of_manufacture": "United Kingdom",
+    "ec_rating": 4.0,
+    "avg_reviews": 1,
+    "is_buyable": "true"
+   }
+  },
+  {
+   "title": "Buzz Hemp Beer",
+   "clickUri": "https://www.lcbo.com/en/buzz-hemp-beer-330969",
+   "raw": {
+    "permanentid": "330969",
+    "upc_number": "081288500116",
+    "ec_final_price": 1.95,
+    "ec_price": 1.95,
+    "ec_overall_price": 46.8,
+    "lcbo_unit_volume": "355",
+    "lcbo_selling_package_name": "can",
+    "ec_brand": "Cool",
+    "lcbo_alcohol_percent": 5.0,
+    "online_inventory": 0,
+    "country_of_manufacture": "Canada",
+    "ec_rating": 4.2,
+    "avg_reviews": 6,
+    "is_buyable": "true"
+   }
+  },
+  {
+   "title": "Partake Brewing Non-Alcoholic IPA",
+   "clickUri": "https://www.lcbo.com/en/partake-brewing-non-alcoholic-ipa-13654",
+   "raw": {
+    "permanentid": "13654",
+    "upc_number": "628110465016",
+    "ec_final_price": 2.0,
+    "ec_price": 2.0,
+    "ec_overall_price": 48.0,
+    "lcbo_unit_volume": "355",
+    "lcbo_selling_package_name": "can",
+    "ec_brand": "Partake",
+    "lcbo_alcohol_percent": 0.3,
+    "stores_inventory": "0",
+    "online_inventory": 573,
+    "country_of_manufacture": "Canada",
+    "ec_rating": 3.7,
+    "avg_reviews": 28,
+    "is_buyable": "true"
+   }
+  }
+ ]
+}

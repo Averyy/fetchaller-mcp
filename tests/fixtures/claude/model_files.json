@@ -1,0 +1,38 @@
+{
+ "ver": "1797902106-21ab",
+ "files": {
+  "SKILL.md": {
+   "size": 39519,
+   "contentType": "text/markdown"
+  },
+  "artifact-type/app.css": {
+   "size": 707087,
+   "contentType": "text/css"
+  },
+  "artifact-type/app.js": {
+   "size": 5526622,
+   "contentType": "text/javascript"
+  },
+  "index.html": {
+   "size": 31883,
+   "contentType": "text/html"
+  },
+  "project/arm.part.txt": {
+   "size": 408,
+   "contentType": "text/plain"
+  },
+  "project/arm.stl.txt": {
+   "size": 89180,
+   "contentType": "text/plain"
+  },
+  "project/back_motor_screw.part.txt": {
+   "size": 260,
+   "contentType": "text/plain"
+  },
+  "project/back_motor_screw.stl.txt": {
+   "size": 38248,
+   "contentType": "text/plain"
+  }
+ },
+ "narrowed": true
+}

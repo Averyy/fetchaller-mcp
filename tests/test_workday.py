@@ -139,6 +139,20 @@ class TestRender:
         assert "bulletFields: 124015" in out
 
 
+async def test_a_board_past_workdays_count_limit_shows_its_real_size():
+    class _Replay:
+        async def post(self, url, **kwargs):
+            answer = json.loads((FIXTURES / "nvidia_jobs_limit1.json").read_text())
+            return SimpleNamespace(status_code=200, json=lambda: answer)
+
+    board = "https://nvidia.wd5.myworkdayjobs.com/en-US/NVIDIAExternalCareerSite"
+    listing = await workday.fetch_workday_board(board, _Replay())
+    searched = await workday.search_workday_board(board, _Replay())
+
+    assert "2657 open positions" in workday.render_workday_board(listing)
+    assert searched["total"] == 2657
+
+
 def _postings(name: str) -> list[dict]:
     return _posting(name)["jobPostings"]
 

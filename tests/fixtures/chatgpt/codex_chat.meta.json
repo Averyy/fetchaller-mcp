@@ -1,0 +1,15 @@
+{
+ "captured": "2026-12-26",
+ "request": {
+  "method": "GET",
+  "url": "https://chatgpt.com/backend-api/wham/shared_threads/cx_6aeab8561cfc8191b26133e89f99ac11",
+  "json": null
+ },
+ "status": 200,
+ "headers": {
+  "content-type": "application/json"
+ },
+ "url": "https://chatgpt.com/backend-api/wham/shared_threads/cx_6aeab8561cfc8191b26133e89f99ac11",
+ "emulation": null,
+ "body_file": "codex_chat.json"
+}

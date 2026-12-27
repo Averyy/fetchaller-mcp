@@ -1,0 +1,136 @@
+{
+ "itemId": "v1|327502178745|0",
+ "title": "Custom Build Raspberry Pi 5 8GB + Batocera  256GB MicroSD + 14000+ Retro Games",
+ "price": {
+  "value": "359.99",
+  "currency": "USD"
+ },
+ "categoryPath": "Video Games & Consoles|Video Game Consoles",
+ "condition": "New",
+ "conditionId": "1000",
+ "itemLocation": {
+  "city": "Los Angeles",
+  "stateOrProvince": "California",
+  "postalCode": "900**",
+  "country": "US"
+ },
+ "itemCreationDate": "2026-12-10T21:05:42.000Z",
+ "seller": {
+  "username": "shadowspc1",
+  "feedbackPercentage": "100.0",
+  "feedbackScore": 300
+ },
+ "estimatedAvailabilities": [
+  {
+   "deliveryOptions": [
+    "SHIP_TO_HOME",
+    "SELLER_ARRANGED_LOCAL_PICKUP"
+   ],
+   "estimatedAvailabilityStatus": "IN_STOCK",
+   "estimatedAvailableQuantity": 2,
+   "estimatedSoldQuantity": 0,
+   "estimatedRemainingQuantity": 2
+  }
+ ],
+ "shippingOptions": [
+  {
+   "shippingServiceCode": "USPS Ground Advantage",
+   "trademarkSymbol": "®",
+   "shippingCarrierCode": "USPS",
+   "type": "Standard Shipping",
+   "shippingCost": {
+    "value": "10.42",
+    "currency": "USD"
+   },
+   "quantityUsedForEstimate": 1,
+   "minEstimatedDeliveryDate": "2026-12-30T10:00:00.000Z",
+   "maxEstimatedDeliveryDate": "2027-01-05T10:00:00.000Z",
+   "shipToLocationUsedForEstimate": {
+    "postalCode": "10001",
+    "country": "US"
+   },
+   "shippingCostType": "CALCULATED"
+  }
+ ],
+ "shipToLocations": {
+  "regionIncluded": [
+   {
+    "regionName": "United States",
+    "regionType": "COUNTRY",
+    "regionId": "US"
+   },
+   {
+    "regionName": "Puerto Rico",
+    "regionType": "COUNTRY",
+    "regionId": "PR"
+   }
+  ]
+ },
+ "returnTerms": {
+  "returnsAccepted": false
+ },
+ "localizedAspects": [
+  {
+   "type": "STRING",
+   "name": "Brand",
+   "value": "Raspberry"
+  },
+  {
+   "type": "STRING",
+   "name": "Type",
+   "value": "Microconsole"
+  },
+  {
+   "type": "STRING",
+   "name": "Platform",
+   "value": "Batocera v44"
+  },
+  {
+   "type": "STRING",
+   "name": "Color",
+   "value": "White"
+  },
+  {
+   "type": "STRING",
+   "name": "FCC ID",
+   "value": "2ABCB-RPI5"
+  },
+  {
+   "type": "STRING",
+   "name": "Model",
+   "value": "Raspberry Pi 5"
+  },
+  {
+   "type": "STRING",
+   "name": "Connectivity",
+   "value": "HDMI, Headphone Jack"
+  },
+  {
+   "type": "STRING",
+   "name": "Charger Included",
+   "value": "Yes"
+  },
+  {
+   "type": "STRING",
+   "name": "Features",
+   "value": "Wi-Fi Capability, Charger Included"
+  },
+  {
+   "type": "STRING",
+   "name": "Storage Capacity",
+   "value": "256GB"
+  },
+  {
+   "type": "STRING",
+   "name": "Country of Origin",
+   "value": "United States"
+  }
+ ],
+ "buyingOptions": [
+  "FIXED_PRICE"
+ ],
+ "itemWebUrl": "https://www.ebay.com/itm/327502178745",
+ "legacyItemId": "327502178745",
+ "priorityListing": false,
+ "listingMarketplaceId": "EBAY_US"
+}

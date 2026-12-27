@@ -1,0 +1,15 @@
+{
+ "captured": "2026-12-26",
+ "request": {
+  "method": "GET",
+  "url": "https://claude.ai/api/frame/3570871d-55d5-4824-a183-b19ace7834c0?signed_out_doc=1",
+  "json": null
+ },
+ "status": 200,
+ "headers": {
+  "content-type": "application/json"
+ },
+ "url": "https://claude.ai/api/frame/3570871d-55d5-4824-a183-b19ace7834c0?signed_out_doc=1",
+ "emulation": null,
+ "body_file": "design_listing.json"
+}

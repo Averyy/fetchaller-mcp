@@ -9,7 +9,7 @@ import struct
 import sys
 import time
 from contextlib import suppress
-from dataclasses import dataclass
+from dataclasses import asdict, dataclass
 from datetime import UTC, datetime, timedelta
 from functools import cached_property, partial
 from typing import NamedTuple
@@ -23,7 +23,7 @@ from ..cache.response_cache import ResponseCache
 from ..config import Config, get_wafer_cache_dir
 from ..content import js_render
 from ..content import sitemap as _sitemap
-from ..content._isolated import IsolatedProcessingError, run_isolated
+from ..content._isolated import IsolatedProcessingError, IsolatedTimeoutError, run_isolated
 from ..content.alibaba import (
     extract_product_id_from_url as extract_alibaba_product_id,
 )
@@ -31,8 +31,7 @@ from ..content.alibaba import (
     is_alibaba_search_url,
 )
 from ..content.aliexpress import extract_product_id_from_url, is_aliexpress_search_url
-from ..content.amazon import collect_shell_evidence as _amazon_shell_evidence
-from ..content.amazon import is_amazon, is_amazon_store
+from ..content.amazon import AMABOT_SLOT_SELECTOR, is_amazon, is_amazon_store
 from ..content.ashby import (
     BOARD_MAX_RESPONSE_BYTES as ASHBY_BOARD_MAX_RESPONSE_BYTES,
 )
@@ -55,6 +54,8 @@ from ..content.bamboohr import (
     render_bamboohr_board,
     render_bamboohr_job,
 )
+from ..content.chatgpt import is_chatgpt_link, read_chatgpt_link
+from ..content.claude import artifact_file_headers, is_claude_link, read_claude_link
 from ..content.connection_errors import describe_connection_failure
 from ..content.cornerstone import (
     fetch_cornerstone_board,
@@ -77,8 +78,11 @@ from ..content.dayforce import (
     render_dayforce_job,
 )
 from ..content.digikey import is_digikey as _is_digikey
+from ..content.ebay import LATE_CAROUSEL_SELECTOR as EBAY_LATE_CAROUSEL
+from ..content.ebay import description_page as ebay_description_page
 from ..content.ebay import is_ebay
 from ..content.ebay import sign_in_redirect_error as ebay_sign_in_redirect_error
+from ..content.ebay import with_description as with_ebay_description
 from ..content.facebook_marketplace import (
     extract_listing_id as _extract_fb_listing_id,
 )
@@ -149,6 +153,7 @@ from ..content.reddit import (
     route_reddit_url_with_sort,
     transform_reddit_url,
 )
+from ..content.shared_chat import Shared
 from ..content.sitemap import (
     classify_inflated,
     gunzip_worker,
@@ -185,11 +190,12 @@ from ..content.workday import (
     render_workday_board,
     render_workday_job,
 )
+from ..content.xlsx import is_spreadsheet, text_export, workbook_worker
 from ..homedepot.urls import CA_HOSTS as _HOMEDEPOT_CA_HOSTS
 from ..homedepot.urls import COM_HOSTS as _HOMEDEPOT_COM_HOSTS
 from ..homedepot.urls import is_homedepot as _is_homedepot
 from ..kijiji.api import is_kijiji as _is_kijiji
-from ..queue.reddit_queue import RedditReadHeldError, RedditRequestQueue, parse_retry_after
+from ..queue.reddit_queue import RedditBudget, RedditReadHeldError, RedditRequestQueue, parse_retry_after
 from ..realtor.api import is_realtor as _is_realtor
 from ..security.ssrf import check_host
 from ..security.xss import redact_secrets_for_log
@@ -465,6 +471,9 @@ def _canon_host(host: str) -> str:
 # Below this much of the budget a render fallback is not attempted, and a
 # challenge error says the budget, not the site, was the limit.
 _RENDER_MIN_SECONDS = 5
+_EBAY_DESCRIPTION_SECONDS = 15.0
+
+_WHOLE_ANSWER_TOKENS = 250_000
 
 # fetch's default timeout for a page that can need a browser solve on a cold
 # session. Measured cold reads (2026-12-09 to 12-11): eBay's splash 12 s, the
@@ -473,22 +482,29 @@ _RENDER_MIN_SECONDS = 5
 # bot-protection or timeout error; a warm read still returns in about a second.
 COLD_SOLVE_TIMEOUT = 45
 
+MOUSER_TIMEOUT = 90
+
 REDDIT_TIMEOUT = 30
 
 
 def default_timeout(url: str, configured: int) -> int:
     """fetch's timeout when the caller names none: ``configured``, raised to
-    REDDIT_TIMEOUT for Reddit and to COLD_SOLVE_TIMEOUT for a page that can need
-    a browser solve on a cold read."""
+    REDDIT_TIMEOUT for Reddit, to MOUSER_TIMEOUT for Mouser, whose check can take
+    several browser sessions, and to COLD_SOLVE_TIMEOUT for a page that can need
+    a browser solve on a cold read, or an Excel workbook that has to be converted."""
     if _is_reddit_host(url):
         return max(configured, REDDIT_TIMEOUT)
     try:
-        host = (urlparse(url).hostname or "").lower()
+        parts = urlparse(url)
+        host = (parts.hostname or "").lower()
     except ValueError:
         return configured
+    if _is_mouser(url):
+        return max(configured, MOUSER_TIMEOUT)
     solve = (
-        is_ebay(url) or _is_digikey(url) or _is_mouser(url)
-        or host in _HOMEDEPOT_COM_HOSTS or host in ("www.costco.com", "costco.com")
+        parts.path.lower().endswith((".xlsx", ".xlsm"))
+        or is_ebay(url) or _is_digikey(url)
+        or host in _HOMEDEPOT_COM_HOSTS or host in ("www.costco.com", "costco.com", "www.staples.ca", "staples.ca")
     )
     if not solve:
         try:
@@ -498,6 +514,14 @@ def default_timeout(url: str, configured: int) -> int:
         except Exception as exc:  # noqa: BLE001 - a broken site matcher must not fail the fetch before it starts
             _log(f"FETCH grocery matcher failed choosing the timeout ({type(exc).__name__}: {exc}); using {configured}s")
     return max(configured, COLD_SOLVE_TIMEOUT) if solve else configured
+
+
+def _reddit_budget(url: str) -> RedditBudget:
+    """The Reddit allowance a fetched address is charged to: wafer's app route serves ``.json`` and the API hosts."""
+    parts = urlparse(url)
+    if _canon_host(parts.hostname or "") in ("api.reddit.com", "oauth.reddit.com"):
+        return "json"
+    return "json" if parts.path.rstrip("/").endswith(".json") else "web"
 
 
 def _pin_shop_locale(session, url: str) -> None:
@@ -531,7 +555,9 @@ async def _render_after_challenge(
     ``render()`` returns 200 and the article.
 
     Returns None when render is not applicable or does not help, so the caller
-    reports the original challenge rather than a second, less useful error.
+    reports the original challenge rather than a second, less useful error. A
+    page the site refuses to the browser too comes back under its own status; a
+    missing page (404, 410) is an answer.
 
     **GET only, deliberately.** A render is a navigation: it cannot carry the
     caller's method, body or headers, so replaying a POST this way would send
@@ -550,7 +576,7 @@ async def _render_after_challenge(
     except Exception as exc:  # noqa: BLE001 - fall back to the original error
         _log(f"FETCH {url} -> render fallback failed ({type(exc).__name__})")
         return None
-    if not resp.content:
+    if not resp.content or (resp.status_code >= 400 and resp.status_code not in (404, 410)):
         return None
     _log(f"FETCH {url} -> solved via render fallback ({len(resp.content)} bytes)")
     return FetchResult(
@@ -1587,9 +1613,15 @@ async def _fetch_url_impl(
             "Or fetch individual product pages directly (e.g. amazon.ca/dp/ASIN)."
         }
 
+    finish_by = _deadline if _deadline is not None else start + timeout
+
     def _time_left() -> float:
         """The caller's remaining time less half a second, so a site reader's own error beats fetch's "timed out"."""
-        return max((_deadline if _deadline is not None else start + timeout) - time.monotonic() - 0.5, 1.0)
+        return max(finish_by - time.monotonic() - 0.5, 1.0)
+
+    def _reader_timeout() -> float:
+        """What is left of the caller's timeout, for a reader that names it in its errors (hence whole tenths)."""
+        return max(round(finish_by - time.monotonic(), 1), 1.0)
 
     # Structured-intercept caching helpers. The site interceptors below return
     # pre-rendered text (product/search/listing pages fetched via API). They
@@ -1607,7 +1639,7 @@ async def _fetch_url_impl(
     def _intercept_cache_key(u: str) -> str:
         return "\x00intercept\x00" + normalize_url(u) + "#" + urlparse(u).fragment
 
-    def _intercept_cache_get(u: str) -> dict | None:
+    def _intercept_cache_get(u: str, *, whole: bool = False) -> dict | None:
         if not (cache and structured):
             return None
         hit = cache.get(_intercept_cache_key(u))
@@ -1615,7 +1647,7 @@ async def _fetch_url_impl(
             return None
         _log(f"FETCH {u} -> CACHED intercept ({time.monotonic() - start:.1f}s)")
         return {
-            "content": truncate(hit.content, max_tokens),
+            "content": hit.content if whole else truncate(hit.content, max_tokens),
             "content_type": hit.content_type,
             "url": u,
             "cached": True,
@@ -1640,7 +1672,7 @@ async def _fetch_url_impl(
             browser_solver=browser_solver,
             timeout=min(timeout, 180),
             # ends before fetch's own timeout, so what MTop answered is reported rather than cut off by it
-            finish_by=(_deadline if _deadline is not None else start + timeout) - 0.25,
+            finish_by=finish_by - 0.25,
         )
         if "content" in result:
             if not result.get("partial"):  # one missing its reviews is not kept: a retry may get them
@@ -1660,7 +1692,7 @@ async def _fetch_url_impl(
 
         result = await get_alibaba_product(
             alibaba_product_id,
-            timeout=timeout,
+            timeout=_reader_timeout(),
             cache=cache,
             config=config,
             browser_solver=browser_solver,
@@ -1706,7 +1738,7 @@ async def _fetch_url_impl(
             sort=sort,
             min_price=min_price,
             max_price=max_price,
-            timeout=timeout,
+            timeout=_reader_timeout(),
             cache=cache,
             config=config,
             browser_solver=browser_solver,
@@ -1762,7 +1794,7 @@ async def _fetch_url_impl(
             sort=sort,
             min_price=min_price,
             max_price=max_price,
-            timeout=timeout,
+            timeout=_reader_timeout(),
             cache=cache,
             config=config,
             browser_solver=browser_solver,
@@ -1817,6 +1849,65 @@ async def _fetch_url_impl(
         else:
             _log(f"FETCH {url} -> DigiKey credentials absent, falling through to HTML")
 
+    async def _ebay_api_answer(address: str) -> dict | None:
+        """An eBay listing or search from the Browse API, or None without the user's own key or for any other address.
+
+        Asked for ``url`` and for every redirect: a link shared from eBay's app is a redirect to its listing.
+        """
+        if not is_ebay(address) or not structured or _skip_parts_api:
+            return None
+        client_id = os.environ.get("EBAY_CLIENT_ID", "").strip()
+        client_secret = os.environ.get("EBAY_CLIENT_SECRET", "").strip()
+        if not client_id or not client_secret:
+            return None
+        from ..ebay.api import api_request as ebay_api_request
+        from ..ebay.api import read as read_ebay_api
+
+        if not ebay_api_request(address):
+            return None
+        if _hit := _intercept_cache_get(address):
+            return _hit
+        left = (_deadline if _deadline is not None else start + timeout) - time.monotonic()
+        result = await read_ebay_api(address, client_id, client_secret, left)
+        if "content" not in result:
+            return result
+        if not result.get("partial"):
+            _intercept_cache_set(address, result["content"], "markdown")
+        content = truncate(result["content"], max_tokens)
+        _log(f"FETCH {url} -> eBay API ({len(content)} chars, {time.monotonic() - start:.1f}s)")
+        return {"content": content, "content_type": "markdown", "url": address}
+
+    async def _shared_link_answer(address: str) -> dict | None:
+        """What a share link of ChatGPT or Claude holds, or None for any other address. Asked for redirects too: links
+        are posted shortened. A Claude artifact's source is its raw content, not the page around it. The cache keeps
+        what was shared in its parts, so that a later page needs no request."""
+        if structured and is_chatgpt_link(address):
+            read = read_chatgpt_link
+        elif method == "GET" and not request_headers and is_claude_link(address, raw=raw):
+            read = partial(read_claude_link, raw=raw)
+        else:
+            return None
+        link = address.partition("#")[0]
+        if kept := _intercept_cache_get(link, whole=True):
+            shared = Shared(**json.loads(kept["content"]))
+        else:
+            answer = await read(link, timeout=_time_left(), browser_solver=browser_solver)
+            if "error" in answer:
+                return answer
+            _log(f"FETCH {url} -> share link ({time.monotonic() - start:.1f}s)")
+            if raw:
+                return {"content": truncate(answer["source"], max_tokens), "content_type": answer["content_type"], "url": address}
+            shared = answer["shared"]
+            _intercept_cache_set(link, json.dumps(asdict(shared), ensure_ascii=False), "json")
+        page = shared.page(address, max_tokens * (config.chars_per_token if config else 4))
+        if "error" in page:
+            return page
+        return {"content": truncate(page["content"], max_tokens), "content_type": "markdown", "url": address}
+
+    for answer_from in (_ebay_api_answer, _shared_link_answer):
+        if (site_answer := await answer_from(url)) is not None:
+            return site_answer
+
     # Kijiji search/listing pages — use GraphQL API
     if _is_kijiji(url) and structured:
         from ..kijiji.api import get_listing as get_kijiji_listing
@@ -1866,7 +1957,7 @@ async def _fetch_url_impl(
             _hit = _intercept_cache_get(url)
             if _hit:
                 return _hit
-            result = await get_wellfound(url, browser_solver=browser_solver, timeout=float(timeout))
+            result = await get_wellfound(url, browser_solver=browser_solver, timeout=_reader_timeout())
             if "content" in result:
                 _intercept_cache_set(url, result["content"])
                 content = truncate(result["content"], max_tokens)
@@ -1889,8 +1980,8 @@ async def _fetch_url_impl(
 
             result = await get_linkedin_job(
                 _li_job_id,
-                max_tokens=max_tokens,
-                timeout=float(timeout),
+                max_tokens=_WHOLE_ANSWER_TOKENS,
+                timeout=_reader_timeout(),
                 browser_solver=browser_solver,
             )
             if "content" in result:
@@ -1929,7 +2020,7 @@ async def _fetch_url_impl(
             if _hit:
                 return _hit
             _board_result = await _dispatch_job_board(
-                _board, timeout=float(timeout), browser_solver=browser_solver
+                _board, timeout=_reader_timeout(), browser_solver=browser_solver
             )
             if "content" in _board_result:
                 _intercept_cache_set(url, _board_result["content"], "markdown")
@@ -1952,7 +2043,7 @@ async def _fetch_url_impl(
             return _hit
         from ..aartech.search import search_aartech
 
-        result = await search_aartech(url, timeout=float(timeout))
+        result = await search_aartech(url, timeout=_reader_timeout())
         if result is not None:
             if "content" in result:
                 _intercept_cache_set(url, result["content"], "markdown")
@@ -1974,7 +2065,7 @@ async def _fetch_url_impl(
             return _hit
         from ..ubiquiti.page import get_ubiquiti
 
-        result = await get_ubiquiti(url, timeout=float(timeout))
+        result = await get_ubiquiti(url, timeout=_reader_timeout())
         if result is not None:
             if "content" in result:
                 _intercept_cache_set(url, result["content"], "markdown")
@@ -1998,7 +2089,7 @@ async def _fetch_url_impl(
             return _hit
         from ..homedepot.page import get_homedepot
 
-        result = await get_homedepot(url, timeout=float(timeout), browser_solver=browser_solver)
+        result = await get_homedepot(url, timeout=_reader_timeout(), browser_solver=browser_solver)
         if result is not None:
             if "content" in result:
                 _intercept_cache_set(url, result["content"], "markdown")
@@ -2009,6 +2100,7 @@ async def _fetch_url_impl(
 
     # Grocery sites (food/page.py registry). A handler returns None for pages it
     # does not cover, which take the HTML path.
+    page_in_hand = None
     if structured:
         try:
             from ..food.page import caches_output, get_grocery, is_grocery
@@ -2023,7 +2115,9 @@ async def _fetch_url_impl(
             if _hit:
                 return _hit
             result = await get_grocery(url, timeout=_time_left(), browser_solver=browser_solver)
-            if result is not None:
+            if result is not None and "page" in result:
+                page_in_hand = result["page"]
+            elif result is not None:
                 if "content" in result:
                     if cacheable and not result.get("partial"):
                         _intercept_cache_set(url, result["content"], "markdown")
@@ -2047,7 +2141,7 @@ async def _fetch_url_impl(
         from ..costco.search import search_costco
 
         result = await search_costco(
-            url, cache=cache, config=config, browser_solver=browser_solver, timeout=float(timeout)
+            url, cache=cache, config=config, browser_solver=browser_solver, timeout=_reader_timeout()
         )
         if "content" in result:
             content = result["content"]
@@ -2651,7 +2745,7 @@ async def _fetch_url_impl(
             result = await fetch_mapped_reddit(
                 reddit_route,
                 max_tokens=max_tokens,
-                timeout=float(timeout),
+                timeout=_reader_timeout(),
                 chars_per_token=config.chars_per_token if config else 4,
                 config=config,
                 queue=reddit_queue,
@@ -2695,6 +2789,8 @@ async def _fetch_url_impl(
     # so a non-structured request must not have one to write under.
     # A paged read bypasses the cache (keys drop fragments, so pages would conflate).
     cache_key = normalize_url(fetch_url_str) if cache and structured and sitemap_page is None and sitemap_start is None else None
+    if cache_key and page_in_hand is not None and cacheable:
+        cache_key = _intercept_cache_key(url)
 
     parts_key = normalize_url(fetch_url_str) if parts is not None and structured else None
     held = None
@@ -2894,26 +2990,43 @@ async def _fetch_url_impl(
         # render fallback), not here; see _pin_shop_locale.
         return _make_session(target_url)
 
-    async def _safe_feed_get(feed_url: str):
-        """SSRF-guarded GET for an autodiscovered feed URL. Its host comes from the
-        fetched page's ``<link rel="alternate">``, so it was never vetted by the
-        main loop — validate + pin it (fail closed) and fetch with a fresh pinned,
-        no-redirect session. Returns the response, or None if the host is
-        private/unresolvable or the fetch fails.
+    async def _safe_linked_get(linked_url: str):
+        """SSRF-guarded GET for a URL the fetched page names: an autodiscovered
+        feed, or the page an eBay listing embeds. Its host comes from the page, so
+        it was never vetted by the main loop — validate + pin it (fail closed) and
+        fetch with a fresh pinned, no-redirect session. Returns the response, or
+        None if the host is private/unresolvable or the fetch fails.
         """
-        if await _validate_and_pin(feed_url) is not None:
-            return None  # private / unresolvable feed host -> refuse to fetch
-        feed_host = _canon_host(urlparse(feed_url).hostname or "")
+        if await _validate_and_pin(linked_url) is not None:
+            return None  # private / unresolvable host -> refuse to fetch
+        linked_host = _canon_host(urlparse(linked_url).hostname or "")
         try:
-            # No browser_solver: a feed is XML; a challenge-solve navigation could
-            # itself escape to an internal host. Skip the feed if it's challenged.
-            resp = await _make_session(feed_url, solver=None).get(feed_url, timeout=timedelta(seconds=timeout))
+            # No browser_solver: a challenge-solve navigation could itself escape
+            # to an internal host. Skip the page if it's challenged.
+            resp = await _make_session(linked_url, solver=None).get(linked_url, timeout=timedelta(seconds=timeout))
         except Exception:
             return None
-        # Defense in depth: the feed response must come from the validated host.
-        if _canon_host(urlparse(str(resp.url)).hostname or "") != feed_host:
+        # Defense in depth: the response must come from the validated host.
+        if _canon_host(urlparse(str(resp.url)).hostname or "") != linked_host:
             return None
         return resp
+
+    async def _with_seller_description(listing: str, address: str) -> str | None:
+        """An eBay listing with the seller's description, which a page of its own holds. None when that cannot be
+        read in the time left: a slow description never costs the listing, which names its page."""
+        left = finish_by - time.monotonic() - 1.0
+        if left < 2:
+            return None
+        try:
+            async with asyncio.timeout(min(left, _EBAY_DESCRIPTION_SECONDS)):
+                page = await _safe_linked_get(address)
+                if page is None or page.status_code != 200:
+                    return None
+                description, _ = await html_to_markdown(page.text, url=address)
+        except (TimeoutError, HtmlProcessingError):
+            _log(f"FETCH {url} -> eBay description at {address} not read")
+            return None
+        return with_ebay_description(listing, address, description)
 
     err = await _validate_and_pin(fetch_url_str)
     if err:
@@ -2949,10 +3062,15 @@ async def _fetch_url_impl(
             current_host = _canon_host(urlparse(fetch_url_str).hostname or "")
 
     current_url = fetch_url_str
+    if page_in_hand is not None:
+        current_url = str(page_in_hand.url)
+        err = await _validate_and_pin(current_url)
+        if err:
+            return {"error": err}
     # One deadline for the whole fetch (all hops share it) so a redirect chain
     # can't multiply the budget: each hop is a separate session request, each of
     # which would otherwise reset wafer's total-call timer.
-    fetch_deadline = time.monotonic() + timeout
+    fetch_deadline = time.monotonic() + _time_left()
 
     # Mutated as redirects are followed. A 303 — and, matching what every browser
     # and curl actually do, a 301/302 — turns the follow-up into a bodyless GET;
@@ -2960,6 +3078,31 @@ async def _fetch_url_impl(
     current_method = method
     current_body = body
     current_headers = dict(request_headers)
+    cookies_on_the_way: list[tuple[str, str]] = []
+
+    async def _hold_after_refusal(response) -> None:
+        """Hold every Reddit read after a 403, unless it is about one community (private, quarantined, gated), which
+        Reddit says in JSON."""
+        if response.status_code != 403:
+            return
+        payload = None
+        if "json" in (response.headers.get("content-type") or "").lower():
+            try:
+                payload = await run_isolated(json.loads, response.text, timeout=min(float(timeout), 20.0))
+            except (TypeError, ValueError, IsolatedProcessingError):
+                pass
+        from .browse_reddit import format_reddit_http_error
+
+        _, should_backoff = format_reddit_http_error(403, payload)
+        if not should_backoff:
+            return
+        retry_after = parse_retry_after(response.headers.get("retry-after"))
+        if reddit_queue is not None:
+            reddit_queue.set_backoff(403, retry_after=retry_after)
+        else:
+            from ..ratelimit import reddit_limiter
+
+            reddit_limiter.defer(300.0 if retry_after is None else retry_after)
 
     async def _fetch_hop(request_url: str, remaining: float):
         """Fetch one hop, charging Reddit requests to the shared budget."""
@@ -2968,7 +3111,7 @@ async def _fetch_url_impl(
 
         async def _get():
             kwargs: dict = {"timeout": timedelta(seconds=remaining)}
-            hop_headers = dict(current_headers)
+            hop_headers = artifact_file_headers(request_url) | current_headers
             if is_reddit_request:
                 # Wafer's durable browser identity can retain its last
                 # Referer. Pin it to a harmless origin so one caller's path
@@ -2993,10 +3136,19 @@ async def _fetch_url_impl(
         if not is_reddit_request:
             return await _get()
         if reddit_queue is not None:
+            budget = _reddit_budget(request_url)
+
+            async def _get_and_count():
+                response = await _get()
+                reddit_queue.note_usage(response.headers, budget=budget)
+                await _hold_after_refusal(response)
+                return response
+
             try:
                 return await reddit_queue.enqueue(
-                    _get,
+                    _get_and_count,
                     _queue_timeout=min(remaining, float(timeout)),
+                    _budget=budget,
                 )
             except RedditReadHeldError:
                 raise
@@ -3025,10 +3177,13 @@ async def _fetch_url_impl(
         hop_headers["Referer"] = "https://www.reddit.com/"
         kwargs["headers"] = hop_headers
         if current_method == "GET":
-            return await session.get(request_url, **kwargs)
-        if current_body is not None:
-            kwargs["body"] = current_body
-        return await session.request(current_method, request_url, **kwargs)
+            response = await session.get(request_url, **kwargs)
+        else:
+            if current_body is not None:
+                kwargs["body"] = current_body
+            response = await session.request(current_method, request_url, **kwargs)
+        await _hold_after_refusal(response)
+        return response
 
     try:
         for _hop in range(MAX_REDIRECTS + 1):
@@ -3037,9 +3192,14 @@ async def _fetch_url_impl(
                 return {
                     "error": f"Request timed out after {timeout}s. Try increasing the timeout parameter for slow servers."
                 }
-            resp = await _fetch_hop(current_url, remaining)
+            if page_in_hand is not None:
+                resp, page_in_hand = page_in_hand, None
+            else:
+                resp = await _fetch_hop(current_url, remaining)
             location = resp.headers.get("location", "")
             if resp.status_code in _REDIRECT_STATUSES and location:
+                if not is_reddit:
+                    cookies_on_the_way += [(cookie, current_url) for cookie in resp.get_all("set-cookie")]
                 try:
                     # urljoin parses the Location too, so an unclosed "[" host
                     # raises here, not only in urlparse.
@@ -3116,6 +3276,9 @@ async def _fetch_url_impl(
                             browser_solver=browser_solver,
                             reddit_comments=reddit_comments,
                         )
+                for answer_from in (_ebay_api_answer, _shared_link_answer):
+                    if (site_answer := await answer_from(next_url)) is not None:
+                        return site_answer if raw else site_answer | {"redirected_to": next_url}
                 next_host = _canon_host(next_parsed.hostname or "")
                 origin_changed = _origin_of(next_parsed) != _origin_of(urlparse(current_url))
                 if current_method != "GET":
@@ -3145,9 +3308,11 @@ async def _fetch_url_impl(
                         if name in _CROSS_ORIGIN_REDIRECT_SAFE_HEADERS
                     }
                 if next_host != current_host:
-                    # New host: rebuild so the pin covers it. Cookies persist
-                    # via the shared cache_dir.
+                    # New host: rebuild so the pin covers it.
                     session = await _session_for(next_url)
+                    if not is_reddit:
+                        for cookie, set_by in cookies_on_the_way:
+                            session.add_cookie(cookie, set_by)
                     current_host = next_host
                 current_url = next_url
                 continue
@@ -3232,7 +3397,7 @@ async def _fetch_url_impl(
         if is_reddit:
             retry_after = e.retry_after
             if reddit_queue is not None:
-                reddit_queue.set_backoff(429, retry_after=retry_after)
+                reddit_queue.set_backoff(429, retry_after=retry_after, budget=_reddit_budget(current_url))
             else:
                 from ..ratelimit import reddit_limiter
 
@@ -3286,7 +3451,7 @@ async def _fetch_url_impl(
     # secondary fetch that legitimately redirects just yields a non-200 and the
     # caller falls through to the generic HTML path. Valid embed APIs return 200
     # from their canonical HTTPS URLs, so this does not regress them. (Feeds use
-    # _safe_feed_get, which validates+pins its own no-redirect, solver-free session.)
+    # _safe_linked_get, which validates+pins its own no-redirect, solver-free session.)
 
     # Handle rate limiting (wafer passes 429 through when max_rotations=0)
     if result.status_code == 429:
@@ -3294,7 +3459,7 @@ async def _fetch_url_impl(
         retry_after = parse_retry_after(retry_header)
         if is_reddit:
             if reddit_queue is not None:
-                reddit_queue.set_backoff(429, retry_after=retry_after)
+                reddit_queue.set_backoff(429, retry_after=retry_after, budget=_reddit_budget(current_url))
             else:
                 from ..ratelimit import reddit_limiter
 
@@ -3325,40 +3490,41 @@ async def _fetch_url_impl(
     if sniffed:
         _log(f"FETCH {url} -> content-type {mime or '(none)'} sniffed as {sniffed}")
         result.content_type = content_type = mime = sniffed
+    exported = text_export(result.content, result.content_type)
+    if exported is not None:
+        result.content = exported.encode()
+        result.content_type = content_type = mime = "text/plain"
+    if not raw and result.status_code < 400 and is_spreadsheet(result.content, mime):
+        try:
+            book_status, book_payload = await run_isolated(
+                workbook_worker,
+                result.content,
+                mime,
+                result.final_url,
+                MAX_RESPONSE_SIZE,
+                timeout=max(0.1, _time_left() - 0.5),
+                pool="workbook",
+            )
+        except IsolatedTimeoutError:
+            return {
+                "error": (
+                    f"Reading the Excel workbook ran out of the {timeout}s timeout. Retry with a larger "
+                    "timeout; the conversion gets at most 120 seconds."
+                )
+            }
+        except IsolatedProcessingError:
+            return {"error": "Reading the Excel workbook failed within its safety limits."}
+        if book_status == "error":
+            return {"error": str(book_payload)}
+        if book_status == "ok":
+            result.content = book_payload
+            result.content_type = content_type = mime = "application/json"
     if reddit_explicit_json and not (
         mime == "application/json" or mime.endswith("+json")
     ):
         return {
             "error": "Reddit explicit JSON returned a non-JSON representation."
         }
-
-    # The generic path covers caller-selected Reddit representations
-    # (explicit JSON, raw New Reddit HTML, RSS, and unmapped HTML fallback).
-    # Keep its 403 behavior inside the same shared identity budget as mapped
-    # JSON. Structured private/quarantined/gated states are content responses,
-    # not a transport block, and therefore must not poison that budget.
-    if result.status_code == 403 and is_reddit:
-        payload = None
-        if mime == "application/json" or mime.endswith("+json"):
-            try:
-                payload = await run_isolated(
-                    json.loads,
-                    result.text,
-                    timeout=min(float(timeout), 20.0),
-                )
-            except (TypeError, ValueError, IsolatedProcessingError):
-                pass
-        from .browse_reddit import format_reddit_http_error
-
-        _, should_backoff = format_reddit_http_error(403, payload)
-        if should_backoff:
-            retry_after = parse_retry_after(result.headers.get("retry-after"))
-            if reddit_queue is not None:
-                reddit_queue.set_backoff(403, retry_after=retry_after)
-            else:
-                from ..ratelimit import reddit_limiter
-
-                reddit_limiter.defer(300.0 if retry_after is None else retry_after)
 
     # Handle errors
     if result.status_code >= 400:
@@ -3761,32 +3927,26 @@ async def _fetch_url_impl(
 
         # Tier 2: Forum autodiscovery
         if preflight.feed_url:
+            rendered_feed = None
             try:
-                feed_resp = await _safe_feed_get(preflight.feed_url)
-                if feed_resp is not None and feed_resp.status_code < 400:
-                    feed_text = feed_resp.text
-                    try:
-                        rendered_feed = await run_isolated(
-                            parse_and_format_feed,
-                            feed_text,
-                            timeout=min(float(timeout), 20.0),
-                        )
-                    except IsolatedProcessingError:
-                        rendered_feed = None
-                    if rendered_feed:
-                        markdown, feed_item_count = rendered_feed
-                        content = truncate(markdown, max_tokens)
-                        response = {
-                            "content": f"[Feed: {url}]\n\n{content}",
-                            "content_type": "markdown",
-                            "url": result.final_url,
-                        }
-                        _log(
-                            f"FETCH {url} -> autodiscovered feed ({feed_item_count} items, {len(response['content'])} chars, {time.monotonic() - start:.1f}s)"
-                        )
-                        return response
-            except Exception:
-                pass
+                async with asyncio.timeout(_time_left() / 2):
+                    feed_resp = await _safe_linked_get(preflight.feed_url)
+                    if feed_resp is not None and feed_resp.status_code < 400:
+                        rendered_feed = await run_isolated(parse_and_format_feed, feed_resp.text, timeout=20.0)
+            except Exception as exc:
+                _log(f"FETCH {url} -> feed {preflight.feed_url} not read ({type(exc).__name__}); reading the page")
+            if rendered_feed:
+                markdown, feed_item_count = rendered_feed
+                content = truncate(markdown, max_tokens)
+                response = {
+                    "content": f"[Feed: {url}]\n\n{content}",
+                    "content_type": "markdown",
+                    "url": result.final_url,
+                }
+                _log(
+                    f"FETCH {url} -> autodiscovered feed ({feed_item_count} items, {len(response['content'])} chars, {time.monotonic() - start:.1f}s)"
+                )
+                return response
 
         # TI document viewer
         if is_ti_document_viewer(effective_url):
@@ -3853,7 +4013,7 @@ async def _fetch_url_impl(
             # status (seen on /premium/ 2026-09-28, fine on the next request).
             # Rendered, it is a short, plausible page; say what it is instead,
             # before anything caches it.
-            if structured and _REDDIT_SERVER_ERROR_PAGE.search(markdown):
+            if _REDDIT_SERVER_ERROR_PAGE.search(markdown):
                 _log(f"FETCH {url} -> Reddit server-error page, not content")
                 return {
                     "error": (
@@ -3877,21 +4037,31 @@ async def _fetch_url_impl(
         # it pass as a complete answer. The DOM scan is gated (see
         # needs_dom_scan) so ordinary pages never pay for a second parse.
         js_render_note = None
-        if structured and js_render.needs_dom_scan(html, markdown):
-            scan_timeout = min(float(timeout), 20.0)
+        incomplete = False
+        if js_render.needs_dom_scan(html, markdown):
+            left_out = None
+            if is_amazon(effective_url):
+                left_out = AMABOT_SLOT_SELECTOR
+            elif is_ebay(effective_url):
+                left_out = EBAY_LATE_CAROUSEL
             try:
-                if is_amazon(effective_url):
-                    # Read without its Amabot slots, as the page is rendered.
-                    markers, shell_metadata = await run_isolated(
-                        _amazon_shell_evidence, html, timeout=scan_timeout
-                    )
-                else:
-                    markers, shell_metadata = await run_isolated(
-                        js_render.collect_shell_evidence, html, timeout=scan_timeout
-                    )
+                markers, shell_metadata = await run_isolated(
+                    js_render.collect_shell_evidence,
+                    html,
+                    left_out,
+                    timeout=min(finish_by - time.monotonic() - 1.0, 20.0),
+                )
             except IsolatedProcessingError:
-                markers, shell_metadata = (), {}
-            js_render_note = js_render.describe(markers, len(html), markdown, shell_metadata)
+                incomplete = True
+                js_render_note = js_render.UNCHECKED
+            else:
+                js_render_note = js_render.describe(markers, len(html), markdown, shell_metadata)
+
+        # Last of the slow steps, so that all it can use up is time nothing else needs.
+        if structured and is_ebay(effective_url) and (address := ebay_description_page(markdown, effective_url)):
+            described = await _with_seller_description(markdown, address)
+            incomplete = incomplete or described is None
+            markdown = described or markdown
 
         # An HTML document that extracts to nothing is a gap, not a success.
         # Returning "" leaves the caller unable to tell "this page has no
@@ -3915,7 +4085,7 @@ async def _fetch_url_impl(
             markdown = f"{_fallback_note}\n\n{markdown}"
 
         # Cache full content, truncate only for response
-        if cache and cache_key and not _structured_embed_detected:
+        if cache and cache_key and not _structured_embed_detected and not incomplete:
             cache.set(
                 cache_key,
                 markdown,
@@ -4010,12 +4180,17 @@ async def fetch_url(
     reddit_sort: str | None = None,
     offset: str | None = None,
     parts: PartStore | None = None,
+    timeout_is_default: bool = False,
     _skip_aliexpress_intercept: bool = False,
     _skip_alibaba_intercept: bool = False,
     _skip_craigslist_intercept: bool = False,
     _skip_vacuumwars_route: bool = False,
 ) -> dict:
-    """Fetch a URL within the caller's end-to-end timeout budget."""
+    """Fetch a URL within the caller's end-to-end timeout budget.
+
+    ``timeout_is_default`` says the caller named none, so a Brave result link
+    may take its destination's longer default.
+    """
     if timeout <= 0:
         return {"error": "timeout must be greater than zero."}
     if reddit_sort is not None and reddit_sort not in REDDIT_SORT_OPTIONS:
@@ -4025,7 +4200,7 @@ async def fetch_url(
     deadline = time.monotonic() + float(timeout)
     api_refusal = ""
     try:
-        async with asyncio.timeout(float(timeout)):
+        async with asyncio.timeout(float(timeout)) as limit:
             brave_link = None
             if method.upper() == "GET":
                 from ..search import is_brave_result_link, resolve_brave_link
@@ -4038,6 +4213,11 @@ async def fetch_url(
                     if "error" in resolved:
                         return {"error": resolved["error"]}
                     brave_link, url = url, resolved["url"]
+                    if timeout_is_default:
+                        longer = default_timeout(url, timeout) - timeout
+                        timeout += longer
+                        deadline += longer
+                        limit.reschedule(limit.when() + longer)
                     # Brave chose the destination, as a redirect's server does:
                     # keep only the representation headers a cross-origin
                     # redirect keeps, never a credential the caller meant for
@@ -4076,10 +4256,14 @@ async def fetch_url(
                 _skip_vacuumwars_route=_skip_vacuumwars_route,
             )
             result = await read()
+            redirected_to = result.pop("redirected_to", None)
+            redirect_note = f"[Redirected to: {redirected_to}]\n\n" if redirected_to else ""
             if result.get("unavailable"):
                 _log(f"FETCH {url} -> {result['error']} Reading the page instead")
                 api_refusal = f"{result['error']} The page could not be read either: "
-                result = await read(_skip_parts_api=True)
+                if result.get("key_refused"):
+                    fallback_note = f"[{result['error']} Read from eBay's page instead.]\n\n"
+                result = await read(url=redirected_to or url, _skip_parts_api=True)
                 if "error" in result:
                     result["error"] = api_refusal + result["error"]
             # The tool's own host is a single point of failure. If it did not
@@ -4145,7 +4329,7 @@ async def fetch_url(
                     result["content"] = truncate(result["content"], max_tokens, chars_per_token)
                 # A JSON destination stays valid JSON; anything else names where the read went.
                 if not is_result_json:
-                    result["content"] = f"{brave_note}{fallback_note}{result['content']}"
+                    result["content"] = f"{brave_note}{fallback_note}{redirect_note}{result['content']}"
             if isinstance(result.get("body"), str):
                 chars_per_token = config.chars_per_token if config else 4
                 total_chars = max(0, max_tokens * chars_per_token)

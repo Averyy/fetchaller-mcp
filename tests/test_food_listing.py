@@ -267,6 +267,13 @@ def test_an_unpriced_listing_has_no_price_columns():
     assert "| 1 | Oats | - | - | - | https://x.test/p/1 | - |" in out
 
 
+def test_a_page_whose_rows_all_lack_a_price_says_so():
+    said = "No row on this page has a price"
+    assert said in render_listing(listing([row(), row()]))
+    assert said not in render_listing(listing([row(), row(price="$2.00")]))
+    assert said not in render_listing(listing([row()], priced=False))
+
+
 def test_a_search_whose_total_counts_matches_does_not_call_it_a_ranking():
     out = render_listing(listing([row(name="Corn Flakes", query_text="whole grain oats")], kind="search", query="oats",
                                  query_fields=("description",), query_count_exact=True))

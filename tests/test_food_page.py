@@ -14,6 +14,7 @@ from fetchaller.cache.response_cache import ResponseCache
 from fetchaller.food import page
 from fetchaller.food.page import SiteHandler, get_grocery
 from fetchaller.tools.fetch import _fetch_url_impl, default_timeout, fetch_url
+from tests.food_fakes import resp
 
 
 async def _allow_host(hostname):
@@ -53,6 +54,15 @@ async def test_none_falls_through_without_trying_later_sites(sites):
     sites += [make("one", "a.test", None, calls), make("two", "a.test", {"content": "2"}, calls)]
     assert await get_grocery("https://a.test/x", timeout=5) is None
     assert [c[0] for c in calls] == ["one"]
+
+
+async def test_a_page_that_another_site_answered_is_not_handed_over(sites):
+    """A browser that solves a check follows redirects itself, so an answer can come from a host nobody vetted."""
+    ours, other = (resp(200, "<p>x</p>", url=f"https://{host}/x") for host in ("a.test", "other.test"))
+    sites.append(make("one", "a.test", {"page": ours}))
+    assert (await get_grocery("https://a.test/x", timeout=5))["page"] is ours
+    sites[:] = [make("one", "a.test", {"page": other})]
+    assert "other.test" in (await get_grocery("https://a.test/x", timeout=5))["error"]
 
 
 async def test_error_passes_through_and_args_forwarded(sites):

@@ -16,6 +16,7 @@ input on a reserved ``.example`` / ``example.com`` host that claims to be no
 real site's answer.
 """
 
+import asyncio
 import json
 import time
 from pathlib import Path
@@ -47,6 +48,9 @@ class MockResponse:
         hdrs.setdefault("content-type", content_type)
         self.headers = hdrs
         self.text = content.decode("utf-8", errors="replace")
+
+    def get_all(self, key):
+        return [value for name, value in self.headers.items() if name.lower() == key.lower()]
 
     def json(self):
         return json.loads(self.text)
@@ -154,7 +158,7 @@ class PassthroughRedditQueue:
         self.enqueued += 1
         return await callback(*_args)
 
-    def set_backoff(self, status_code: int, retry_after: float | None = None) -> None:
+    def set_backoff(self, status_code: int, retry_after: float | None = None, **_kwargs) -> None:
         self.backoffs.append((status_code, retry_after))
 
 
@@ -429,6 +433,30 @@ class TestForumListingFeedDiscovery:
         assert session.calls == [listing_url, feed_url]
 
     @_PATCH_SSRF
+    async def test_a_feed_that_never_answers_leaves_the_page(self, _mock_ssrf, virtual_clock, monkeypatch):
+        from fetchaller.content.html import _html_to_markdown_sync
+        from fetchaller.tools import fetch
+
+        class SilentFeed(MockWaferSession):
+            async def get(self, url, **kwargs):
+                if url.endswith(".rss"):
+                    await asyncio.sleep(60)
+                return await super().get(url, **kwargs)
+
+        async def inline(function, *args, **_kwargs):
+            return function(*args)
+
+        async def converted(html, is_reddit=False, url=None):
+            return _html_to_markdown_sync(html, is_reddit, url)
+
+        monkeypatch.setattr(fetch, "run_isolated", inline)
+        monkeypatch.setattr(fetch, "html_to_markdown", converted)
+        with _patch_wafer(SilentFeed(answering("fetch_integration/tenforums_home"))):
+            result = await fetch.fetch_url("https://www.tenforums.com/", timeout=10)
+
+        assert "# Windows 10 Forums" in result["content"]
+
+    @_PATCH_SSRF
     async def test_unknown_forum_no_feed_falls_through(self, _mock_ssrf):
         """An unlisted forum listing with no feed → falls through to HTML markdown.
 
@@ -446,6 +474,146 @@ class TestForumListingFeedDiscovery:
         assert "# General BMW X1 and X2 Discussion (U11 / U10) (2023+) - BIMMERPOST" in result["content"]
         assert "Ceramic Brake Pad Option?" in result["content"]
         assert session.calls == [url]
+
+
+# ---------------------------------------------------------------------------
+# eBay: the seller's description is a page of its own
+# ---------------------------------------------------------------------------
+
+
+class TestEbaySellerDescription:
+    """A listing embeds its description from another host, so that section read as empty.
+
+    An auction and its description page, 2026-12-25 (``fixtures/ebay``).
+    """
+
+    _LISTING = "https://www.ebay.com/itm/198883390867"
+    _DESCRIPTION = "https://itm.ebaydesc.com/itmdesc/198883390867"
+
+    @staticmethod
+    def _page(name: str, url: str) -> MockResponse:
+        return MockResponse((_FIXTURES / "ebay" / name).read_bytes(), "text/html", 200, url)
+
+    @_PATCH_SSRF
+    async def test_a_listing_carries_the_sellers_description(self, _mock_ssrf):
+        from fetchaller.tools.fetch import fetch_url
+
+        session = MockWaferSession({
+            self._LISTING: self._page("item_198883390867.html", self._LISTING),
+            self._DESCRIPTION: self._page("itmdesc_198883390867.html", self._DESCRIPTION),
+        })
+        with _patch_wafer(session):
+            result = await fetch_url(self._LISTING, timeout=_PARSER_BUDGET)
+
+        assert (
+            "## Item description from the seller\n\n> The Brand New Raspberry Pi 5 Model B with 4GB RAM is a powerful"
+        ) in result["content"]
+        assert "Box is as pictured, please view carefully for full details" in result["content"]
+        assert session.calls == [self._LISTING, self._DESCRIPTION]
+
+    @_PATCH_SSRF
+    async def test_the_sellers_text_stays_apart_from_ebays_and_whole(self, _mock_ssrf):
+        """Its headings read as eBay's own sections, and blocks named like page clutter were dropped."""
+        from fetchaller.tools.fetch import fetch_url
+
+        written = (
+            '<h1>eBay parts by Joe</h1><h2>Product ratings and reviews</h2><p>4.9 out of 5 stars</p>'
+            '<div class="footer">Untested, sold as is.</div>'
+        )
+        session = MockWaferSession({
+            self._LISTING: self._page("item_198883390867.html", self._LISTING),
+            self._DESCRIPTION: _html_response(
+                f"<html><head><title>eBay</title></head><body>{written}</body></html>", self._DESCRIPTION
+            ),
+        })
+        with _patch_wafer(session):
+            result = await fetch_url(self._LISTING, timeout=_PARSER_BUDGET)
+
+        assert (
+            "## Item description from the seller\n\n> # eBay parts by Joe\n>\n> ## Product ratings and reviews\n>\n"
+            "> 4.9 out of 5 stars\n>\n> Untested, sold as is.\n\n"
+        ) in result["content"]
+
+    @_PATCH_SSRF
+    @pytest.mark.parametrize(
+        "address",
+        ["https://itm.ebaydesc.com.example.net/itmdesc/198883390867", "https://itm.ebaydesc.com/itmdesc/111111111111"],
+        ids=["another host", "another listing"],
+    )
+    async def test_only_this_listings_own_description_page_is_read(self, _mock_ssrf, address):
+        from fetchaller.tools.fetch import fetch_url
+
+        listing = (_FIXTURES / "ebay" / "item_198883390867.html").read_text().replace(self._DESCRIPTION, address)
+        assert address in listing
+        session = MockWaferSession({
+            self._LISTING: _html_response(listing, self._LISTING),
+            address: self._page("itmdesc_198883390867.html", address),
+        })
+        with _patch_wafer(session):
+            result = await fetch_url(self._LISTING, timeout=_PARSER_BUDGET)
+
+        assert session.calls == [self._LISTING]
+        assert f"The seller's description is on a page of its own: {address}" in result["content"]
+
+    @_PATCH_SSRF
+    async def test_a_description_that_never_answers_leaves_the_listing_and_is_asked_for_next_time(
+        self, _mock_ssrf, monkeypatch
+    ):
+        from fetchaller.cache.response_cache import ResponseCache
+        from fetchaller.tools import fetch
+
+        answered = asyncio.Event()
+
+        class Silent(MockWaferSession):
+            async def get(self, url, **kwargs):
+                if url == TestEbaySellerDescription._DESCRIPTION:
+                    await answered.wait()
+                return await super().get(url, **kwargs)
+
+        session = Silent({
+            self._LISTING: self._page("item_198883390867.html", self._LISTING),
+            self._DESCRIPTION: self._page("itmdesc_198883390867.html", self._DESCRIPTION),
+        })
+        cache = ResponseCache()
+        with _patch_wafer(session):
+            with monkeypatch.context() as brief:
+                brief.setattr(fetch, "_EBAY_DESCRIPTION_SECONDS", 0.05)
+                result = await fetch.fetch_url(self._LISTING, timeout=_PARSER_BUDGET, cache=cache)
+            answered.set()
+            again = await fetch.fetch_url(self._LISTING, timeout=_PARSER_BUDGET, cache=cache)
+
+        assert "**Current bid:** USD 130.0" in result["content"]
+        assert f"The seller's description is on a page of its own: {self._DESCRIPTION}" in result["content"]
+        assert "The Brand New Raspberry Pi 5 Model B with 4GB RAM" in again["content"]
+
+    @_PATCH_SSRF
+    async def test_a_description_that_cannot_be_read_is_named(self, _mock_ssrf):
+        from fetchaller.tools.fetch import fetch_url
+
+        session = MockWaferSession({self._LISTING: self._page("item_198883390867.html", self._LISTING)})
+        with _patch_wafer(session):
+            result = await fetch_url(self._LISTING, timeout=_PARSER_BUDGET)
+
+        assert (
+            "## Item description from the seller\n\n"
+            f"The seller's description is on a page of its own: {self._DESCRIPTION}"
+        ) in result["content"]
+
+
+class TestEbaySearch:
+    """A search ships a carousel box empty below its results and fills it after load (2026-12-25)."""
+
+    _URL = "https://www.ebay.com/sch/i.html?_nkw=rasbery+pie+5+8gb+bord"
+
+    @_PATCH_SSRF
+    async def test_the_empty_box_below_the_results_is_no_missing_section(self, _mock_ssrf):
+        from fetchaller.tools.fetch import fetch_url
+
+        page = MockResponse((_FIXTURES / "ebay" / "search_misspelled.html").read_bytes(), "text/html", 200, self._URL)
+        with _patch_wafer(MockWaferSession({self._URL: page})):
+            result = await fetch_url(self._URL, timeout=_PARSER_BUDGET)
+
+        assert result["content"].startswith("# Rasbery Pie 5 8GB Bord for sale")
 
 
 # ---------------------------------------------------------------------------
@@ -1140,6 +1308,28 @@ class TestRedditUrlTransform:
         assert result["error"] == "HTTP 403"
         assert queue.enqueued == 1
         assert queue.backoffs == []
+
+    @_PATCH_SSRF
+    @pytest.mark.parametrize(
+        ("first", "status"), [(_HOT, 429), (_HOT, 403), ("https://api.reddit.com/r/homelab/hot", 429)]
+    )
+    async def test_a_refusal_holds_the_reads_already_waiting(self, _mock_ssrf, first, status):
+        """The next one went out before the hold was set, and the API host's hold was put on web pages."""
+        from fetchaller.queue.reddit_queue import RedditRequestQueue
+        from fetchaller.tools.fetch import fetch_url
+
+        session = MockWaferSession(
+            default=_status_only(status, first, "application/json", headers={"retry-after": "600"})
+        )
+        queue = RedditRequestQueue()
+        with patch("fetchaller.tools.browse_reddit._get_session", AsyncMock(return_value=session)):
+            _refused, *waiting = await asyncio.gather(
+                *(fetch_url(url, reddit_queue=queue, timeout=_PARSER_BUDGET) for url in (first, self._HOT, self._HOT))
+            )
+        await queue.stop()
+
+        assert session.calls == [first]
+        assert all("Reddit read not sent" in read["error"] for read in waiting)
 
     async def test_short_link_redirect_is_reclassified_to_compact_json(self):
         """redd.it's 301 (2026-12-11) into the thread ``fixtures/reddit`` holds.
@@ -2418,9 +2608,9 @@ class TestRenderFallbackOnChallenge:
     could already fetch.
     """
 
-    def _session(self, *, content=b"<html><body>Real page</body></html>", raises=None):
+    def _session(self, *, content=b"<html><body>Real page</body></html>", status=200, raises=None):
         class FakeResponse:
-            status_code = 200
+            status_code = status
             url = "https://support.example.com/article"
             headers = {"content-type": "text/html"}
 
@@ -2468,6 +2658,11 @@ class TestRenderFallbackOnChallenge:
 
     async def test_an_empty_render_is_not_treated_as_success(self):
         assert await self._call(self._session(content=b"")) is None
+
+    async def test_a_page_refused_in_the_browser_too_keeps_the_original_error(self):
+        # wafer after 0.8.5 returns a refusal page under its own status; a missing page is an answer.
+        assert await self._call(self._session(status=403)) is None
+        assert (await self._call(self._session(status=404))).status_code == 404
 
 
 # ---------------------------------------------------------------------------
@@ -2756,6 +2951,43 @@ class TestShopLocaleCookies:
         ]
 
 
+def _failing_check(html, skip=None):
+    raise RuntimeError("the check failed")
+
+
+class TestMissingContentWarning:
+    """A Staples search page as served: its menus around an empty main region."""
+
+    _URL = "https://shop.example/search?q=paper"
+
+    def _session(self):
+        html = (_FIXTURES / "js_render/staples_search_empty_main.html").read_text(encoding="utf-8")
+        return _patch_wafer(MockWaferSession({self._URL: _html_response(html, self._URL)}))
+
+    @_PATCH_SSRF
+    async def test_a_page_asked_for_with_a_header_gets_it_too(self, _mock_ssrf):
+        from fetchaller.tools.fetch import fetch_url
+
+        with self._session():
+            result = await fetch_url(self._URL, headers={"Accept-Language": "fr-CA"}, timeout=_PARSER_BUDGET)
+
+        assert result["content"].startswith("[possibly_js_rendered: this page came back without its main content")
+
+    @_PATCH_SSRF
+    async def test_a_check_that_did_not_finish_is_said_and_the_page_not_kept(self, _mock_ssrf):
+        from fetchaller.cache.response_cache import ResponseCache
+        from fetchaller.tools.fetch import fetch_url
+
+        cache = ResponseCache()
+        with self._session():
+            with patch("fetchaller.tools.fetch.js_render.collect_shell_evidence", _failing_check):
+                unchecked = await fetch_url(self._URL, cache=cache, timeout=_PARSER_BUDGET)
+            checked = await fetch_url(self._URL, cache=cache, timeout=_PARSER_BUDGET)
+
+        assert unchecked["content"].startswith("[Not checked for content that had not loaded")
+        assert checked["content"].startswith("[possibly_js_rendered")
+
+
 class TestBraveResultLinks:
     _LINK = (
         "https://search.brave.com/go/v1/"
@@ -2777,6 +3009,46 @@ class TestBraveResultLinks:
             "[Brave result link resolved to https://docs.python.org/3/library/asyncio.html]"
         )
         assert impl.await_args.kwargs["url"] == "https://docs.python.org/3/library/asyncio.html"
+
+    @pytest.mark.parametrize(("named_none", "timeout"), [(True, 45), (False, 10)])
+    async def test_a_brave_link_takes_its_destinations_default_timeout(self, named_none, timeout):
+        from fetchaller.tools.fetch import fetch_url
+
+        resolved = AsyncMock(return_value={"url": "https://www.ebay.com/itm/198883390867"})
+        impl = AsyncMock(return_value={"content": "# listing", "content_type": "markdown"})
+        with (
+            patch("fetchaller.search.resolve_brave_link", resolved),
+            patch("fetchaller.tools.fetch._fetch_url_impl", impl),
+        ):
+            await fetch_url(self._LINK, timeout=10, timeout_is_default=named_none)
+
+        assert impl.await_args.kwargs["timeout"] == timeout
+
+    @_PATCH_SSRF
+    async def test_a_reader_after_a_brave_link_ends_in_time_to_give_its_reason(
+        self, _mock_ssrf, monkeypatch, virtual_clock
+    ):
+        """Given the whole timeout after a slow link, it was cut off, and a bare "timed out" replaced its reason."""
+        from fetchaller.costco import grs
+        from fetchaller.costco import search as costco_search
+        from fetchaller.tools.fetch import fetch_url
+
+        async def resolved(*_args, **_kwargs):
+            await asyncio.sleep(3)
+            return {"url": "https://www.costco.ca/s?keyword=laptop"}
+
+        async def refused(*_args, **_kwargs):
+            raise grs.GrsError("HTTP 503")
+
+        async def silent(**_kwargs):
+            await asyncio.sleep(3600)
+
+        monkeypatch.setattr("fetchaller.search.resolve_brave_link", resolved)
+        monkeypatch.setattr(grs, "site_config", refused)
+        monkeypatch.setattr(costco_search.api, "search", silent)
+        result = await fetch_url(self._LINK, timeout=10)
+
+        assert "HTTP 503" in result["error"]
 
     async def test_an_unresolved_brave_link_is_an_error_and_fetches_nothing(self):
         from fetchaller.tools.fetch import fetch_url

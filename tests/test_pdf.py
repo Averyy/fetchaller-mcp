@@ -2,6 +2,7 @@
 
 import asyncio
 import multiprocessing
+import os
 import subprocess
 import sys
 import threading
@@ -15,6 +16,10 @@ import pytest
 from fetchaller.config import Config
 from fetchaller.content import pdf as pdf_module
 from fetchaller.content.pdf import _extract_pdf_sync, _postprocess_markdown, extract_pdf
+
+
+def _dies_at_once(send_connection, task_connection) -> None:
+    os._exit(1)
 
 
 def _pdf_parser_pids() -> set[int]:
@@ -295,6 +300,11 @@ class TestExtractPdfAsync:
             child.name == "fetchaller-pdf-parser"
             for child in multiprocessing.active_children()
         )
+
+    async def test_a_parser_that_dies_before_reading_a_long_document_is_named_in_the_error(self):
+        with patch.object(pdf_module, "_pdf_worker_from_pipe", _dies_at_once):
+            result = await extract_pdf(b"%PDF-1.4\n" + b"x" * 300_000, Config())
+        assert result.error == "PDF parsing failed. The parser process exited unexpectedly."
 
     async def test_timeout_releases_capacity_and_reaps_worker(self):
         # The PDF boundary has one slot, released only once its child is reaped: the extraction after the

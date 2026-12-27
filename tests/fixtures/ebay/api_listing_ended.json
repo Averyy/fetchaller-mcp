@@ -1,0 +1,147 @@
+{
+ "itemId": "v1|307343482095|0",
+ "title": "Programming the Raspberry Pi, Second Edition: Getting Started with Python By Si",
+ "price": {
+  "value": "1.26",
+  "currency": "USD",
+  "convertedFromValue": "0.99",
+  "convertedFromCurrency": "GBP"
+ },
+ "categoryPath": "Books, Comics & Magazines|Textbooks, Education & Reference|Adult Learning & University",
+ "condition": "Good",
+ "conditionId": "5000",
+ "itemLocation": {
+  "city": "Andover",
+  "postalCode": "SP11 ***",
+  "country": "GB"
+ },
+ "currentBidPrice": {
+  "value": "1.26",
+  "currency": "USD",
+  "convertedFromValue": "0.99",
+  "convertedFromCurrency": "GBP"
+ },
+ "itemCreationDate": "2026-12-19T13:29:13.000Z",
+ "itemEndDate": "2026-12-26T13:29:13.000Z",
+ "seller": {
+  "username": "jackgreen2",
+  "feedbackPercentage": "93.8",
+  "feedbackScore": 735
+ },
+ "estimatedAvailabilities": [
+  {
+   "deliveryOptions": [
+    "SHIP_TO_HOME"
+   ],
+   "estimatedAvailabilityStatus": "IN_STOCK",
+   "estimatedAvailableQuantity": 1,
+   "estimatedSoldQuantity": 0,
+   "estimatedRemainingQuantity": 1
+  }
+ ],
+ "shippingOptions": [
+  {
+   "shippingServiceCode": "eBay International Shipping",
+   "shippingCarrierCode": "eBaySend",
+   "type": "Expedited Shipping",
+   "shippingCost": {
+    "value": "57.21",
+    "currency": "USD",
+    "convertedFromValue": "44.78",
+    "convertedFromCurrency": "GBP"
+   },
+   "quantityUsedForEstimate": 1,
+   "minEstimatedDeliveryDate": "2027-01-13T10:00:00.000Z",
+   "maxEstimatedDeliveryDate": "2027-01-22T10:00:00.000Z"
+  }
+ ],
+ "shipToLocations": {
+  "regionIncluded": [
+   {
+    "regionName": "United Kingdom",
+    "regionType": "COUNTRY",
+    "regionId": "GB"
+   },
+   {
+    "regionName": "Denmark",
+    "regionType": "COUNTRY",
+    "regionId": "DK"
+   },
+   {
+    "regionName": "Guatemala",
+    "regionType": "COUNTRY",
+    "regionId": "GT"
+   },
+   {
+    "regionName": "New Zealand",
+    "regionType": "COUNTRY",
+    "regionId": "NZ"
+   },
+   {
+    "regionName": "Fiji",
+    "regionType": "COUNTRY",
+    "regionId": "FJ"
+   },
+   {
+    "regionName": "United States",
+    "regionType": "COUNTRY",
+    "regionId": "US"
+   }
+  ]
+ },
+ "returnTerms": {
+  "returnsAccepted": false
+ },
+ "localizedAspects": [
+  {
+   "type": "STRING",
+   "name": "Intended Audience",
+   "value": "Trade"
+  },
+  {
+   "type": "STRING",
+   "name": "Edition Number",
+   "value": "2"
+  },
+  {
+   "type": "STRING",
+   "name": "ISBN-13",
+   "value": "9781259587405"
+  },
+  {
+   "type": "STRING",
+   "name": "ISBN-10",
+   "value": "1259587401"
+  },
+  {
+   "type": "STRING",
+   "name": "Country of Origin",
+   "value": "United States"
+  },
+  {
+   "type": "STRING",
+   "name": "ISBN",
+   "value": "9781259587405"
+  }
+ ],
+ "primaryProductReviewRating": {
+  "reviewCount": 1,
+  "averageRating": "4.0"
+ },
+ "buyingOptions": [
+  "AUCTION"
+ ],
+ "itemWebUrl": "https://www.ebay.com/itm/307343482095",
+ "description": "Programming the Raspberry Pi, Second Edition: Getting Started with Python By Si",
+ "minimumPriceToBid": {
+  "value": "1.26",
+  "currency": "USD",
+  "convertedFromValue": "0.99",
+  "convertedFromCurrency": "GBP"
+ },
+ "endedTime": "2026-12-26T13:29:13.000Z",
+ "uniqueBidderCount": 0,
+ "legacyItemId": "307343482095",
+ "priorityListing": false,
+ "listingMarketplaceId": "EBAY_GB"
+}

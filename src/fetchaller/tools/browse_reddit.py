@@ -23,7 +23,7 @@ from ..content.reddit_graphql import (
 from ..content.reddit_graphql import (
     GRAPHQL_URL as REDDIT_GRAPHQL_URL,
 )
-from ..queue.reddit_queue import RedditReadHeldError, RedditRequestQueue, parse_retry_after
+from ..queue.reddit_queue import RedditBudget, RedditReadHeldError, RedditRequestQueue, parse_retry_after
 from ..ratelimit import reddit_limiter
 
 # Pre-compiled regex for subreddit name validation
@@ -154,14 +154,15 @@ REDDIT_REFUSED_MESSAGE = (
 def _rate_limited(
     queue: RedditRequestQueue | None,
     retry_after: float | None,
+    budget: RedditBudget = "json",
 ) -> dict:
-    """Back off the shared Reddit budget and say when to retry."""
+    """Hold the budget Reddit rate-limited and say when to retry."""
 
     if retry_after is None and queue:
-        retry_after = queue.seconds_to_json_reset()
+        retry_after = queue.seconds_to_reset(budget)
     applied_delay = 60.0 if retry_after is None else retry_after
     if queue:
-        queue.set_backoff(429, retry_after=retry_after)
+        queue.set_backoff(429, retry_after=retry_after, budget=budget)
     else:
         reddit_limiter.defer(applied_delay)
     return {
@@ -523,7 +524,7 @@ async def fetch_reddit_json(
             )
             return {"response": response}
         except wafer.WaferTimeout:
-            return {"error": f"Request timed out ({timeout}s limit)"}
+            return {"error": f"Request timed out ({timeout:g}s limit)"}
         except wafer.ResponseTooLarge:
             return {"error": "Reddit response too large (exceeds 50MB limit)."}
         except wafer.RateLimited as exc:
@@ -793,7 +794,7 @@ async def fetch_reddit_graphql(
         except Exception as exc:
             return {"error": f"Fetch failed: {exc}"}
         if queue:
-            queue.note_usage(response.headers, graphql=True)
+            queue.note_usage(response.headers, budget="graphql")
         return {"response": response}
 
     remaining = deadline - monotonic_time.monotonic()
@@ -801,7 +802,7 @@ async def fetch_reddit_graphql(
         return timed_out
     if queue:
         try:
-            fetched = await queue.enqueue(_do_post, _queue_timeout=remaining, _graphql=True)
+            fetched = await queue.enqueue(_do_post, _queue_timeout=remaining, _budget="graphql")
         except RedditReadHeldError as exc:
             return {"error": str(exc)}
         except TimeoutError:
@@ -813,7 +814,7 @@ async def fetch_reddit_graphql(
             return timed_out
         fetched = await _do_post()
     if fetched.get("rate_limited"):
-        return _rate_limited(queue, fetched.get("retry_after"))
+        return _rate_limited(queue, fetched.get("retry_after"), "graphql")
     if "error" in fetched:
         return fetched
     resp = fetched["response"]
@@ -822,6 +823,7 @@ async def fetch_reddit_graphql(
         return _rate_limited(
             queue,
             parse_retry_after(resp.headers.get("retry-after")),
+            "graphql",
         )
     if _is_refused_response(resp):
         return {"error": REDDIT_REFUSED_MESSAGE, "reddit_refused": True}

@@ -80,7 +80,7 @@ def parse_url(url: str) -> Target | None:
     if parts.scheme not in ("http", "https") or host not in HOSTS:
         return None
     segments = [unquote(s) for s in parts.path.split("/") if s]
-    if not segments or segments[0] != "beers" or len(segments) > 2:
+    if not segments or segments[0].lower() != "beers" or len(segments) > 2:
         return None
     if len(segments) == 2:
         slug, _, package = segments[1].partition("_")
@@ -130,13 +130,13 @@ def _number(value) -> float | None:
 
 def _money(value) -> str | None:
     number = _number(value)
-    return None if number is None else f"${number:.2f}"
+    return f"${number:.2f}" if number and number > 0 else None
 
 
 def _prices(hit: dict) -> tuple[str | None, str | None]:
     """(price, was): the current price, and the regular one only when it is higher."""
     current, regular = _number(hit.get("salePrice")), _number(hit.get("price"))
-    was = _money(regular) if current is not None and regular is not None and regular > current else None
+    was = _money(regular) if current and regular and regular > current > 0 else None
     return _money(current), was
 
 
@@ -316,7 +316,8 @@ async def read_listing(target: Target, *, deadline: float) -> dict:
                               "as the site spells it")
         raise SourceError(f"The Beer Store's index returned no package at all for store {STORE_ID}; this is not an "
                           "empty shelf")
-    notes = [*target.notes, "The site gives no UPC (shown as -). Prices are before HST and deposit."]
+    notes = [*target.notes, "The site gives no UPC (shown as -). Prices are in Canadian dollars, before HST and "
+             "deposit."]
     if chosen:
         notes.append(f"Filtered by {chosen}.")
     if total == 0 and chosen:
@@ -340,6 +341,7 @@ async def read_listing(target: Target, *, deadline: float) -> dict:
         next_url=_listing_url(target, target.page + 1) if more else None,
         notes=notes, query=target.query or None,
         query_fields=("brewery", "country", "category", "style", "package"),
+        price_order=target.sort.partition("_")[2] or None,
     ))
     return {"content": content, "partial": True} if partial else {"content": content}
 

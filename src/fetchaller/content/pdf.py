@@ -7,7 +7,7 @@ import multiprocessing
 import re
 import sys
 import threading
-from contextlib import redirect_stdout
+from contextlib import redirect_stdout, suppress
 from dataclasses import dataclass
 from io import StringIO
 from multiprocessing.connection import Connection
@@ -421,16 +421,17 @@ async def _extract_pdf_in_process(
     task_receive_connection.close()
 
     try:
-        await asyncio.to_thread(
-            task_send_connection.send,
-            (
-                content,
-                max_size,
-                _MAX_PDF_PAGES,
-                _MAX_PDF_OUTPUT_CHARS,
-                timeout,
-            ),
-        )
+        with suppress(OSError):
+            await asyncio.to_thread(
+                task_send_connection.send,
+                (
+                    content,
+                    max_size,
+                    _MAX_PDF_PAGES,
+                    _MAX_PDF_OUTPUT_CHARS,
+                    timeout,
+                ),
+            )
         task_send_connection.close()
         while True:
             exited = not process.is_alive()

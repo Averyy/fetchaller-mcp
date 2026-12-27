@@ -330,13 +330,13 @@ def render_product_page(item: dict, base: dict | None, base_note: str | None, ta
     details = {
         **({} if upc else {"UPC": f"- (the site's item code is {code or '-'}: {code_note or 'not a valid barcode'})"}),
         "Item code": code or "-",
-        "Category": crumbs or "-",
+        "Category": crumbs or ("- (not read)" if base_note else "-"),
     }
     ratings = (base or {}).get("ratings")
     if isinstance(ratings, dict) and ratings.get("averageRating") is not None:
         details["Rating"] = f"{ratings['averageRating']} ({_reviews(ratings.get('reviewCount', 0))})"
     if base_note:
-        details["Category and size unit"] = f"- ({base_note})"
+        details["Not read"] = f"category, size unit, rating, promotions and other variants ({base_note})"
     if len(options) > 1:
         details["Variants"] = ", ".join(
             f"{o.get('code')} ({_variant_size(o)})" if _variant_size(o) else str(o.get("code"))
@@ -475,7 +475,7 @@ def _product_result(item: dict, base: dict | None, base_note: str | None, notice
     if notice:
         head, _, rest = content.partition("\n\n")
         content = f"{head}\n\n> {notice}\n\n{rest}"
-    return {"content": content}
+    return {"content": content, "partial": True} if base_note else {"content": content}
 
 
 async def _product_from_api(target: Target, *, deadline: float) -> dict:

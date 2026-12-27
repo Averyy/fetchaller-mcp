@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Plant label</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&family=Inter:wght@400;600&display=swap">
+<style>
+body{margin:0}
+a{color:#24401F}a:hover{color:#4B7A3F}
+</style>
+</helmet>
+<div style="width: 480px; height: 320px; box-sizing: border-box; padding: 40px; display: flex; flex-direction: column; gap: 12px; background: #24401F; color: #F4F7EE; font-family: 'Inter', Arial, sans-serif">
+<h2 style="margin: 0; font-size: 44px; font-family: 'Space Grotesk', Arial, sans-serif">Thyme</h2>
+<p style="margin: 0; font-size: 20px">Full sun. Water when the top 2 cm are dry.</p>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":480,"height":320}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

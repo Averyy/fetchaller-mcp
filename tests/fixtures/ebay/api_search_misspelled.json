@@ -1,0 +1,64 @@
+{
+ "href": "https://api.ebay.com/buy/browse/v1/item_summary/search?q=rasbery+pie+5+8gb+bord&limit=60&auto_correct=KEYWORD&filter=buyingOptions%3A%7BFIXED_PRICE%7CAUCTION%7CBEST_OFFER%7CCLASSIFIED_AD%7D&fieldgroups=MATCHING_ITEMS%2CASPECT_REFINEMENTS&offset=0",
+ "total": 34,
+ "limit": 60,
+ "offset": 0,
+ "autoCorrections": {
+  "q": "raspberry pi 5 8gb board"
+ },
+ "itemSummaries": [
+  {
+   "itemId": "v1|820512976476|0",
+   "title": "Raspberry Pi 5 8GB RAM Board - Brand New Sealed In Box",
+   "price": {
+    "value": "189.00",
+    "currency": "USD"
+   },
+   "buyingOptions": [
+    "FIXED_PRICE"
+   ],
+   "condition": "New",
+   "shippingOptions": [
+    {
+     "shippingCostType": "FIXED",
+     "shippingCost": {
+      "value": "0.00",
+      "currency": "USD"
+     },
+     "minEstimatedDeliveryDate": "2026-12-30T08:00:00.000Z",
+     "maxEstimatedDeliveryDate": "2027-01-05T08:00:00.000Z"
+    }
+   ],
+   "itemLocation": {
+    "postalCode": "945**",
+    "country": "US"
+   },
+   "seller": {
+    "username": "momsraspberrypie",
+    "feedbackPercentage": "100.0",
+    "feedbackScore": 724
+   },
+   "priorityListing": false,
+   "availableCoupons": false,
+   "itemOriginDate": "2026-12-22T15:28:12.000Z",
+   "legacyItemId": "820512976476",
+   "categories": [
+    {
+     "categoryId": "179",
+     "categoryName": "PC Desktops & All-In-Ones"
+    },
+    {
+     "categoryId": "58058",
+     "categoryName": "Computers/Tablets & Networking"
+    },
+    {
+     "categoryId": "171957",
+     "categoryName": "Desktops & All-In-Ones"
+    }
+   ]
+  }
+ ],
+ "refinement": {
+  "dominantCategoryId": "179"
+ }
+}

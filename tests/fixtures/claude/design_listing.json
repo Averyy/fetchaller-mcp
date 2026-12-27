@@ -1,0 +1,44 @@
+{
+ "kind": "public",
+ "ver": "1798328803-4daf",
+ "title": "Test design: balcony herbs",
+ "description": "Design canvas for websites, landing pages, screens, UI mockups, wireframes, posters, visual social posts, visuals, ads, invites and digital media: live artboards laid out on a canvas.",
+ "dataSignInRequired": true,
+ "files": [
+  {
+   "path": "SKILL.md",
+   "size": 35977,
+   "contentType": "text/markdown"
+  },
+  {
+   "path": "artifact-type/app.css",
+   "size": 801503,
+   "contentType": "text/css"
+  },
+  {
+   "path": "artifact-type/app.js",
+   "size": 6221539,
+   "contentType": "text/javascript"
+  },
+  {
+   "path": "index.html",
+   "size": 41933,
+   "contentType": "text/html"
+  },
+  {
+   "path": "project/Label.dc.html",
+   "size": 970,
+   "contentType": "text/html"
+  },
+  {
+   "path": "project/Main.dc.html",
+   "size": 1598,
+   "contentType": "text/html"
+  },
+  {
+   "path": "project/canvas.json",
+   "size": 564,
+   "contentType": "application/json"
+  }
+ ]
+}

@@ -79,6 +79,13 @@ SELECTORS_LIST = [
     "[class*='environmental']",
     # Print-only
     ".print-only",
+    ".sharePdpTopMargin",
+    "#noQuickViewProductFoundError",
+    "#RestrictedAvailabilityErrorMsg.hidden",
+    "#env-docs-alert[style*='none']",
+    ".specs-info-msg",
+    ".hidden-for-nojs.hidden-for-js",
+    ".image-div.hidden",
 ]
 
 

@@ -65,15 +65,15 @@ class Recorded:
     """A Reddit answer recorded live on 2026-12-10 (``tests/fixtures/reddit``;
     the ten-post ``/new`` feed, the missing wiki page and the two
     ``PostsByIds`` reads -- homelab/worldnews, and one naming a post that never
-    existed -- on 2026-12-11, the r/macapps search on 2026-12-19; each meta file
-    names its date).
+    existed -- on 2026-12-11, the r/macapps search on 2026-12-19, the two
+    every-word searches on 2026-12-25; each meta file names its date).
 
     Bodies are as Reddit sent them, but for per-request ids, which are
-    blanked: GraphQL's ``traceID``, and in the HTML documents (also
-    trimmed of script and style bodies) the anonymous session's ids, render
-    ids, CSP nonces, ad impression tokens and IP-derived country. A session
-    replaying one checks that fetchaller asked
-    exactly the recorded request, so no answer is served for another request.
+    blanked: GraphQL's ``traceID``, a search's conversation id, and in the HTML
+    documents (also trimmed of script and style bodies) the anonymous session's
+    ids, render ids, CSP nonces, ad impression tokens and IP-derived country. A
+    session replaying one checks that fetchaller asked exactly the recorded
+    request, so no answer is served for another request.
     """
 
     def __init__(self, name: str):
@@ -1672,7 +1672,7 @@ class TestRedditTransportAndTools:
             async def enqueue(self, callback, *_args, **_kwargs):
                 return await callback()
 
-            def set_backoff(self, status_code, retry_after=None):
+            def set_backoff(self, status_code, retry_after=None, **_kwargs):
                 self.backoffs.append((status_code, retry_after))
 
         session = _JsonSession([
@@ -1932,7 +1932,7 @@ class TestRedditTransportAndTools:
             "error": "Rate limited by Reddit. Retry after 13s."
         }
         queue.enqueue.assert_awaited_once()
-        queue.set_backoff.assert_called_once_with(429, retry_after=13.0)
+        queue.set_backoff.assert_called_once_with(429, retry_after=13.0, budget="web")
 
     @pytest.mark.parametrize(
         "response",
@@ -2306,7 +2306,7 @@ class TestRedditTransportAndTools:
 
         assert "content" not in result
         assert "HTTP 429" in result["error"]
-        queue.set_backoff.assert_called_once_with(429, retry_after=11.0)
+        queue.set_backoff.assert_called_once_with(429, retry_after=11.0, budget="web")
 
     def test_structured_access_states_do_not_request_backoff(self):
         banned = Recorded("subreddit_banned_about")
@@ -2381,7 +2381,7 @@ class TestRedditTransportAndTools:
                 "Rate limited. Retry after 137s."
             )
         }
-        queue.set_backoff.assert_called_once_with(429, retry_after=137.0)
+        queue.set_backoff.assert_called_once_with(429, retry_after=137.0, budget="json")
 
     async def test_retry_after_is_applied_to_unstructured_403(self):
         session = _JsonSession(
@@ -3216,7 +3216,49 @@ class TestRedditTransportAndTools:
         with patch("fetchaller.tools.search_reddit._get_session", AsyncMock(return_value=session)):
             result = await search_reddit("window manager", subreddit="macapps", limit=3)
 
-        assert result["content"].startswith('Search: "window manager" in r/macapps · relevance · all · 3 results')
+        assert result["content"].startswith('Search: "window manager" in r/macapps · relevance · all · 3 results\n')
+        # A post with a picture or a link can carry text too.
+        assert "> **Problem:** Managing lots of windows on macOS" in result["content"]
+
+    async def test_any_sort_but_relevance_asks_reddit_for_every_word(self):
+        """Reddit matches any of a query's words, so its newest posts for two words were mostly unrelated."""
+
+        session = _JsonSession(
+            [Recorded("search_python_async_database_new"), Recorded("search_every_word_nothing_new")]
+        )
+        with patch("fetchaller.tools.search_reddit._get_session", AsyncMock(return_value=session)):
+            found = await search_reddit("async database", subreddit="Python", sort="new", limit=3)
+            nothing = await search_reddit("zxqvkj eBay wombat", sort="new", limit=3)
+
+        assert found["content"].startswith(
+            'Search: "async database" in r/Python · new · all · 3 results · asked for every word\n'
+        )
+        assert "SQLite in Production" in found["content"]
+        assert nothing["content"] == (
+            'Search: "zxqvkj eBay wombat" · new · all · No results found when asking for every word; '
+            "sort by relevance for posts with some of them"
+        )
+
+    @pytest.mark.parametrize(
+        ("query", "asked"),
+        [
+            ('"Browse API"  eBay & key', '"Browse API" AND eBay AND key'),
+            ("Star Wars: Outlaws (2024)", "Star AND Wars AND Outlaws AND 2024"),
+            ("3:2 monitor", '"3:2" AND monitor'),
+            ("asyncio", "asyncio"),
+            ("rust OR go", "rust OR go"),
+            ("title:rust axum", "title:rust axum"),
+            ("rust -axum", "rust -axum"),
+            ('rust "axum', 'rust "axum'),
+        ],
+    )
+    async def test_a_query_in_reddits_own_syntax_is_sent_as_typed(self, query, asked):
+        session = _JsonSession([_GqlResponse(_search_answer([]))])
+        with patch("fetchaller.tools.search_reddit._get_session", AsyncMock(return_value=session)):
+            result = await search_reddit(query, sort="top")
+
+        assert session.request_details[0][2]["json"]["variables"]["query"] == asked
+        assert ("every word" in result["content"]) is (asked != query)
 
     async def test_search_reddit_rejects_a_post_from_outside_the_community(self):
         answer = _search_answer(

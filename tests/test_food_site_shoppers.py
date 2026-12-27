@@ -295,9 +295,10 @@ async def test_api_miss_is_disclosed_not_hidden():
     variant_answer, _ = peek_answers()
     result, _ = await run(PEEK, variant_answer, _resp(404, ""))  # the base API's status only
     text = result["content"]
-    assert "the product API answered HTTP 404" in text
+    assert "promotions and other variants (the product API answered HTTP 404" in text
     assert "- **Size:** 300 (unit not given)" in text
-    assert "- **Category:** -" in text
+    assert "- **Category:** - (not read)" in text
+    assert result["partial"] is True
 
 
 @pytest.mark.parametrize(

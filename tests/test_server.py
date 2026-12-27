@@ -423,6 +423,16 @@ async def test_reddit_content_states_are_not_mcp_errors(server, message):
 
 
 @pytest.mark.asyncio
+@pytest.mark.parametrize("result_value", [{"content": "cut \ud83d here \U0001f600"}, {"error": "cut \ud83d here \U0001f600"}])
+async def test_a_reply_with_half_a_character_can_be_sent(server, result_value):
+    """A site's length limit can cut an emoji in two. Writing such a reply ended the connection."""
+    with patch("fetchaller.server.fetch_url", new_callable=AsyncMock, return_value=result_value):
+        result = await _call_tool(server, "fetch", {"url": "https://example.com"})
+
+    assert "cut \ufffd here \U0001f600" in result.model_dump_json()
+
+
+@pytest.mark.asyncio
 async def test_content_error_returns_is_error_true(server):
     """Content errors are machine-detectable MCP tool failures."""
     with patch("fetchaller.server.fetch_url", new_callable=AsyncMock) as mock_fetch:

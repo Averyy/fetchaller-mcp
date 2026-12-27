@@ -1,0 +1,71 @@
+{
+ "href": "https://api.ebay.com/buy/browse/v1/item_summary/search?q=thinkpad+t480&limit=120&auto_correct=KEYWORD&filter=buyingOptions%3A%7BFIXED_PRICE%7CAUCTION%7CBEST_OFFER%7CCLASSIFIED_AD%7D&offset=120",
+ "total": 3821,
+ "next": "https://api.ebay.com/buy/browse/v1/item_summary/search?q=thinkpad+t480&limit=120&auto_correct=KEYWORD&filter=buyingOptions%3A%7BFIXED_PRICE%7CAUCTION%7CBEST_OFFER%7CCLASSIFIED_AD%7D&offset=240",
+ "prev": "https://api.ebay.com/buy/browse/v1/item_summary/search?q=thinkpad+t480&limit=120&auto_correct=KEYWORD&filter=buyingOptions%3A%7BFIXED_PRICE%7CAUCTION%7CBEST_OFFER%7CCLASSIFIED_AD%7D&offset=0",
+ "limit": 120,
+ "offset": 120,
+ "itemSummaries": [
+  {
+   "itemId": "v1|327217613399|0",
+   "title": "Lenovo ThinkPad T480s i5-8350U 16GB No HD None Grade B",
+   "price": {
+    "value": "239.99",
+    "currency": "USD"
+   },
+   "buyingOptions": [
+    "FIXED_PRICE",
+    "BEST_OFFER"
+   ],
+   "condition": "Used",
+   "shippingOptions": [
+    {
+     "shippingCostType": "CALCULATED"
+    }
+   ],
+   "itemLocation": {
+    "postalCode": "951**",
+    "country": "US"
+   },
+   "seller": {
+    "username": "resourcecompany",
+    "feedbackPercentage": "99.3",
+    "feedbackScore": 1080
+   },
+   "priorityListing": true,
+   "availableCoupons": false,
+   "itemOriginDate": "2026-06-17T05:31:01.000Z",
+   "legacyItemId": "327217613399"
+  },
+  {
+   "itemId": "v1|327519966493|0",
+   "title": "AS IS! Lenovo ThinkPad T480 i5-7300 NO RAM! NO SSD! - PARTS OR REPAIR! READ!",
+   "price": {
+    "value": "39.99",
+    "currency": "USD"
+   },
+   "buyingOptions": [
+    "FIXED_PRICE"
+   ],
+   "condition": "For parts or not working",
+   "shippingOptions": [
+    {
+     "shippingCostType": "CALCULATED"
+    }
+   ],
+   "itemLocation": {
+    "postalCode": "432**",
+    "country": "US"
+   },
+   "seller": {
+    "username": "mikesstuffforsale",
+    "feedbackPercentage": "100.0",
+    "feedbackScore": 517
+   },
+   "priorityListing": false,
+   "availableCoupons": false,
+   "itemOriginDate": "2026-12-21T23:52:36.000Z",
+   "legacyItemId": "327519966493"
+  }
+ ]
+}

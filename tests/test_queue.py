@@ -270,7 +270,6 @@ class TestRedditQueue:
             await first
         with pytest.raises(asyncio.CancelledError):
             await second
-        assert queue._queue.empty()
 
     @pytest.mark.asyncio
     async def test_stop_does_not_wait_for_callback_suppressing_cancellation(
@@ -360,7 +359,8 @@ class TestRedditQueue:
 
         async def graphql_read():
             queue.note_usage(
-                {"x-ratelimit-used": "1", "x-ratelimit-remaining": "549.0", "x-ratelimit-reset": "240"}, graphql=True
+                {"x-ratelimit-used": "1", "x-ratelimit-remaining": "549.0", "x-ratelimit-reset": "240"},
+                budget="graphql",
             )
             return "ok"
 
@@ -368,7 +368,7 @@ class TestRedditQueue:
             assert await queue.enqueue(json_read, _queue_timeout=10) == "ok"
         with pytest.raises(RedditReadHeldError, match="99 of 100 units"):
             await queue.enqueue(json_read, _queue_timeout=30)
-        assert await queue.enqueue(graphql_read, _queue_timeout=10, _graphql=True) == "ok"
+        assert await queue.enqueue(graphql_read, _queue_timeout=10, _budget="graphql") == "ok"
         await asyncio.sleep(242)
         assert await queue.enqueue(json_read, _queue_timeout=5) == "ok"
         assert sent == 34

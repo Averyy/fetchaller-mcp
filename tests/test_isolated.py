@@ -338,11 +338,12 @@ class TestForkserverPreload:
         "parse_and_format_feed",
         "inspect_html_preflight",
         "js_render.collect_shell_evidence",
-        "_amazon_shell_evidence",
         "_truncate_json_worker",
         "parse_teamtailor_rss",
         "gunzip_worker",
         "render_sitemap_worker",
+        "workbook_worker",
+        "artifact.parser",
     }
     _WORKER_TARGETS = (
         ("fetchaller.content.html", "_html_worker_from_pipe"),
@@ -350,7 +351,6 @@ class TestForkserverPreload:
         ("fetchaller.content.pdf", "_pdf_worker_from_pipe"),
         ("fetchaller.content.html_preflight", "inspect_html_preflight"),
         ("fetchaller.content.js_render", "collect_shell_evidence"),
-        ("fetchaller.content.amazon", "collect_shell_evidence"),
         ("fetchaller.content.forums", "parse_and_format_feed"),
         ("fetchaller.content.teamtailor", "parse_teamtailor_rss"),
         ("fetchaller.search.google", "parse_response"),
@@ -359,6 +359,10 @@ class TestForkserverPreload:
         ("fetchaller.tools.fetch", "_truncate_json_worker"),
         ("fetchaller.content.sitemap", "gunzip_worker"),
         ("fetchaller.content.sitemap", "render_sitemap_worker"),
+        ("fetchaller.content.xlsx", "workbook_worker"),
+        ("fetchaller.content.claude_types", "document_text"),
+        ("fetchaller.content.claude_types", "slides_text"),
+        ("fetchaller.content.claude_types", "design_text"),
     )
 
     def test_every_run_isolated_target_is_known(self):

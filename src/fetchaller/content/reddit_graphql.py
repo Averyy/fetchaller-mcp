@@ -102,6 +102,11 @@ _SEARCH_TIME_RANGES = frozenset({"hour", "day", "week", "month", "year", "all"})
 # 2026-11-22); it round-trips through a URL, so accept only that alphabet.
 _SEARCH_CURSOR_RE = re.compile(r"[A-Za-z0-9+/]{1,256}={0,2}\Z")
 _SUBREDDIT_NAME_RE = re.compile(r"[A-Za-z0-9][A-Za-z0-9_]{0,20}\Z")
+_SEARCH_WORD_RE = re.compile(r'"[^"]*"|[^\s"]+')
+# A colon or a bracket alone is ordinary text ("Star Wars: Outlaws (2024)"): Reddit's filters take no space after it.
+_SEARCH_SYNTAX_RE = re.compile(
+    r"\b(?i:author|flair|nsfw|self|selftext|site|subreddit|title|url):[^\s:]|(?:^|\s)[-+]\w|\b(?:AND|OR|NOT)\b"
+)
 _MAX_SEARCH_PAGE = 100
 
 # REST comment sorts and the app's CommentSort enum (com.reddit.type).
@@ -260,6 +265,28 @@ def valid_search_cursor(value: object) -> bool:
         and all(0x20 <= byte < 0x7F for byte in decoded)
         and base64.b64encode(decoded).decode("ascii") == value
     )
+
+
+def _plain_search_word(word: str) -> str:
+    """A word, or a quoted phrase, with no colon or bracket left that Reddit could read as syntax."""
+    if word.startswith('"'):
+        return word
+    word = word.strip("():")
+    return f'"{word}"' if re.search(r"[():]", word) else word
+
+
+def every_word_query(query: str) -> str:
+    """``query`` asking Reddit for posts with every word, or unchanged.
+
+    Reddit matches any of a query's words unless ``AND`` joins them. One that
+    already uses its search syntax is sent as typed.
+    """
+
+    words = [_plain_search_word(word) for word in _SEARCH_WORD_RE.findall(query) if re.search(r"\w", word)]
+    joined = " AND ".join(words)
+    if len(words) < 2 or len(joined) > 512 or query.count('"') % 2 or _SEARCH_SYNTAX_RE.search(query):
+        return query
+    return joined
 
 
 def search_posts_request(
@@ -1107,7 +1134,7 @@ def post_data(node: dict) -> dict | None:
         data["crosspost_parent"] = original["id"]
     content = node.get("content")
     markdown = content.get("markdown") if isinstance(content, dict) else None
-    if is_self and isinstance(markdown, str):
+    if isinstance(markdown, str):
         data["selftext"] = markdown
     for rest_name, gql_name in (
         ("hide_score", "isScoreHidden"),

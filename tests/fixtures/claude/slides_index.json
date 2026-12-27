@@ -1,0 +1,43 @@
+{
+ "v": 5,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-26T23:44:13Z"
+ },
+ "lists": "css",
+ "format": {
+  "v": 1,
+  "shared": [
+   "project/deck.css"
+  ]
+ },
+ "title": "Test slides: balcony herbs",
+ "order": [
+  "cover",
+  "plan",
+  "water",
+  "spare"
+ ],
+ "cover": "cover",
+ "sections": {
+  "s1": {
+   "description": "What grows on the balcony",
+   "start": "cover"
+  },
+  "s2": {
+   "description": "How much water it takes",
+   "start": "water"
+  }
+ },
+ "faces": {
+  "space-grotesk": {
+   "family": "Space Grotesk",
+   "href": "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&family=Inter:wght@400;600&display=swap"
+  },
+  "inter": {
+   "family": "Inter",
+   "href": "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&family=Inter:wght@400;600&display=swap"
+  }
+ },
+ "designSystems": []
+}

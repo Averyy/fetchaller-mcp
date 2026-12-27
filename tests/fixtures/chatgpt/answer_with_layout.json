@@ -1,0 +1,88 @@
+{
+ "post": {
+  "id": "t_6b07348b28bc8191b4976683ac485ff7",
+  "posted_at": 1795634315.159217,
+  "text": "Historical Cutoff Evidence Review",
+  "attachments": [
+   {
+    "id": "t_6b07348b28bc8191b4976683ac485ff7-attachment-0",
+    "kind": "message_slice",
+    "tags": [],
+    "messages": [
+     {
+      "author": {
+       "role": "assistant",
+       "name": null
+      },
+      "create_time": 1795634159.425332,
+      "content": {
+       "content_type": "text",
+       "parts": [
+        "Correct. I would go a step further: **the existing historical-cutoff experiments are much less diagnostic of the fundamental limits of LLMs than their headlines suggest.**\n\nThey demonstrate that particular models, trained under particular conditions, failed to reproduce particular discoveries. They do not establish that LLMs are inherently incapable of making conceptual breakthroughs.\n\nThere are several major confounders.\n\n## 1. The models are dramatically underpowered\n\nConsider the GPT-1900 experiment:\n\n- 3.3B parameters.\n- 22B training tokens.\n- Roughly 6.7 training tokens per parameter.\n- Limited historical training material.\n\nCompare that with frontier-scale training involving hundreds of billions of parameters and trillions of tokens.\n\nWe're comparing a relatively small experimental model with a fundamentally different generation of systems.\n\nA failure at that scale tells us very little about what a properly scaled historical model could accomplish.\n\n## 2. Insufficient data isn't evidence of insufficient reasoning\n\nThis is probably the most important distinction.\n\nSuppose Einstein had access to:\n- Maxwell's equations.\n- Lorentz transformations.\n- Michelson–Morley experiments.\n- Newtonian mechanics.\n- The mathematics of the nineteenth century.\n\nBut not Einstein's own papers.\n\nCould a sufficiently capable model reconstruct special relativity?\n\nThat's a very different question from whether a 3.3B model trained on a limited historical corpus can spontaneously produce relativity.\n\nThe former tests conceptual synthesis. The latter tests conceptual synthesis *plus* whether the model learned enough of the relevant prerequisites.\n\nWe shouldn't confuse the two.\n\n## 3. Historical corpora have serious quality problems\n\nThere are several potential sources of lost capability:\n\n- OCR errors.\n- Missing scientific journals.\n- Poor coverage of mathematical notation.\n- Missing diagrams and experimental records.\n- Incomplete correspondence and unpublished research.\n- Uneven coverage across languages.\n\nA model cannot synthesize knowledge it never received.\n\nAnd historical text isn't equivalent to the total scientific knowledge available to scientists at the time.\n\n## 4. The evaluation itself is difficult\n\nHow do we determine whether a model has rediscovered a breakthrough?\n\nImagine asking it to rediscover general relativity.\n\nWould we require:\n- The exact Einstein field equations?\n- An equivalent mathematical formulation?\n- An independently derived equivalence principle?\n- A new theory that predicts the same observations?\n- A sequence of intermediate insights?\n\nThese are very different standards.\n\nA model might independently derive an equivalent formulation and still be marked wrong by a narrow benchmark.\n\nConversely, it might reproduce the right equations without understanding why they work.\n\n## 5. The most important missing control: matched modern models\n\nThis is what I think the existing experiments really need.\n\nWe should train two models:\n\n<box border radius=\"lg\" gap={3} padding={3}>\n  <box gap={1}>\n    **Model A: Historical**\n    <badge color=\"info\">Pre-1900 only</badge>\n    - 13B parameters\n    - 260B clean tokens\n    - Identical architecture and training budget\n  </box>\n  <divider color=\"subtle\"/>\n  <box gap={1}>\n    **Model B: Modern**\n    <badge color=\"success\">Modern corpus</badge>\n    - 13B parameters\n    - 260B clean tokens\n    - Identical architecture and training budget\n  </box>\n  <divider color=\"subtle\"/>\n  **Test both on the same withheld conceptual-discovery tasks.**\n</box>\n\nThen repeat at 1B, 7B, 13B, 30B and larger scales, with multiple training runs.\n\nThis would let us separate:\n\n| Variable | What it tells us |\n|---|---|\n| Historical vs. modern corpus | Effect of available knowledge |\n| Model scale | Effect of capacity |\n| Training tokens | Effect of data quantity |\n| Post-training | Effect of reasoning optimization |\n| Discovery performance | Ability to synthesize new concepts |\n\nWe should also ensure that neither model receives modern answers through synthetic training, evaluation feedback, or external tools.\n\n---\n\n## My conclusion\n\nI would rank the conclusions this way:\n\n1. **Strongly supported:** Small models trained on limited data often struggle to generalize beyond their training distribution.\n2. **Reasonably supported:** Predictive competence does not necessarily imply the ability to construct transferable scientific theories.\n3. **Not established:** LLMs cannot independently develop new conceptual frameworks.\n4. **Not established:** Scaling current architectures will never produce that capability.\n\nThe distinction matters enormously.\n\nIn fact, I think the most interesting scientific question is not whether a small historical model can rediscover Einstein.\n\nIt's this:\n\n**If we give a model sufficient capacity, sufficient historical data, and sufficient training, does removing knowledge of subsequent scientific discoveries fundamentally prevent it from reconstructing those discoveries?**\n\nThat is a much more interesting and much more difficult experiment.\n\nAnd until we run something approaching that experiment, I would be very cautious about treating historical-cutoff failures as evidence of a fundamental ceiling on machine intelligence.\n\n---\n\nIf you want, I can:\n\n- Explore designing matched training experiments\n- Discuss metrics for conceptual discovery evaluation\n- Plan scalability studies for discovery potential"
+       ]
+      },
+      "recipient": "all",
+      "channel": "final",
+      "metadata": {
+       "model_slug": "gpt-6-2-thinking",
+       "content_references": [
+        {
+         "type": "followup_a",
+         "matched_text": "Explore designing matched training experiments",
+         "start_idx": 5277,
+         "end_idx": 5323,
+         "alt": "Explore designing matched training experiments",
+         "prompt_text": "Please help me design detailed protocols for training matched historical and modern language models, specifying corpora, parameter scales, token counts, and evaluation criteria to robustly test their conceptual discovery abilities.",
+         "receiver_followup_intent": "tailored_continuation",
+         "receiver_followup_position": 1,
+         "receiver_followup_section_prefix": "\n\n---\n\nIf you want, I can:\n\n- ",
+         "source": "receiver_followups_tailored",
+         "receiver_followup_treatment": "tailored",
+         "receiver_followup_capability_scope": "logged_out",
+         "receiver_followup_prompt_version": "v2_language_match_short_labels_v1",
+         "receiver_followup_dil_answer_code": "DIL.render(__dil.jsx(()=>{const __dilConstants=DIL.useConstants();const __dilModelDataBindings=DIL.useAppData((appData)=>appData.opGenui?.modelDataBindings??{});return __dil.jsx(__dil.Fragment,null,__dil.jsx(\"text\",null,__dilConstants[\"0\"],__dil.jsx(\"bold\",null,__dilConstants[\"1\"])),__dil.jsx(\"text\",null,__dilConstants[\"2\"]),__dil.jsx(\"text\",null,__dilConstants[\"3\"]),__dil.jsx(\"title\",{\"size\":\"lg\"},__dilConstants[\"4\"]),__dil.jsx(\"text\",null,__dilConstants[\"5\"]),__dil.jsx(\"list\",{\"marker\":\"bullet\"},__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dilConstants[\"6\"])),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dilConstants[\"7\"])),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dilConstants[\"8\"])),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dilConstants[\"9\"]))),__dil.jsx(\"text\",null,__dilConstants[\"10\"]),__dil.jsx(\"text\",null,__dilConstants[\"11\"]),__dil.jsx(\"text\",null,__dilConstants[\"12\"]),__dil.jsx(\"title\",{\"size\":\"lg\"},__dilConstants[\"13\"]),__dil.jsx(\"text\",null,__dilConstants[\"14\"]),__dil.jsx(\"text\",null,__dilConstants[\"15\"]),__dil.jsx(\"list\",{\"marker\":\"bullet\"},__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dilConstants[\"16\"])),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dilConstants[\"17\"])),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dilConstants[\"18\"])),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dilConstants[\"19\"])),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dilConstants[\"20\"]))),__dil.jsx(\"text\",null,__dilConstants[\"21\"]),__dil.jsx(\"text\",null,__dilConstants[\"22\"]),__dil.jsx(\"text\",null,__dilConstants[\"23\"]),__dil.jsx(\"text\",null,__dilConstants[\"24\"],__dil.jsx(\"italic\",null,__dilConstants[\"25\"]),__dilConstants[\"26\"]),__dil.jsx(\"text\",null,__dilConstants[\"27\"]),__dil.jsx(\"title\",{\"size\":\"lg\"},__dilConstants[\"28\"]),__dil.jsx(\"text\",null,__dilConstants[\"29\"]),__dil.jsx(\"list\",{\"marker\":\"bullet\"},__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dilConstants[\"30\"])),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dilConstants[\"31\"])),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dilConstants[\"32\"])),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dilConstants[\"33\"])),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dilConstants[\"34\"])),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dilConstants[\"35\"]))),__dil.jsx(\"text\",null,__dilConstants[\"36\"]),__dil.jsx(\"text\",null,__dilConstants[\"37\"]),__dil.jsx(\"title\",{\"size\":\"lg\"},__dilConstants[\"38\"]),__dil.jsx(\"text\",null,__dilConstants[\"39\"]),__dil.jsx(\"text\",null,__dilConstants[\"40\"]),__dil.jsx(\"text\",null,__dilConstants[\"41\"]),__dil.jsx(\"list\",{\"marker\":\"bullet\"},__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dilConstants[\"42\"])),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dilConstants[\"43\"])),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dilConstants[\"44\"])),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dilConstants[\"45\"])),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dilConstants[\"46\"]))),__dil.jsx(\"text\",null,__dilConstants[\"47\"]),__dil.jsx(\"text\",null,__dilConstants[\"48\"]),__dil.jsx(\"text\",null,__dilConstants[\"49\"]),__dil.jsx(\"title\",{\"size\":\"lg\"},__dilConstants[\"50\"]),__dil.jsx(\"text\",null,__dilConstants[\"51\"]),__dil.jsx(\"text\",null,__dilConstants[\"52\"]),__dil.jsx(\"box\",{\"border\":true,\"radius\":\"lg\",\"gap\":3,\"padding\":3},__dil.jsx(\"box\",{\"gap\":1},__dil.jsx(\"text\",null,__dil.jsx(\"bold\",null,__dilConstants[\"53\"])),__dil.jsx(\"badge\",{\"color\":\"info\"},__dilConstants[\"54\"]),__dil.jsx(\"list\",{\"marker\":\"bullet\"},__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dilConstants[\"55\"])),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dilConstants[\"56\"])),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dilConstants[\"57\"])))),__dil.jsx(\"divider\",{\"color\":\"subtle\"}),__dil.jsx(\"box\",{\"gap\":1},__dil.jsx(\"text\",null,__dil.jsx(\"bold\",null,__dilConstants[\"58\"])),__dil.jsx(\"badge\",{\"color\":\"success\"},__dilConstants[\"59\"]),__dil.jsx(\"list\",{\"marker\":\"bullet\"},__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dilConstants[\"60\"])),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dilConstants[\"61\"])),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dilConstants[\"62\"])))),__dil.jsx(\"divider\",{\"color\":\"subtle\"}),__dil.jsx(\"text\",null,__dil.jsx(\"bold\",null,__dilConstants[\"63\"]))),__dil.jsx(\"text\",null,__dilConstants[\"64\"]),__dil.jsx(\"text\",null,__dilConstants[\"65\"]),__dil.jsx(\"table\",null,__dil.jsx(\"table-row\",null,__dil.jsx(\"table-cell\",{\"header\":true},__dil.jsx(\"text\",null,__dilConstants[\"66\"])),__dil.jsx(\"table-cell\",{\"header\":true},__dil.jsx(\"text\",null,__dilConstants[\"67\"]))),__dil.jsx(\"table-row\",null,__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"68\"])),__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"69\"]))),__dil.jsx(\"table-row\",null,__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"70\"])),__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"71\"]))),__dil.jsx(\"table-row\",null,__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"72\"])),__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"73\"]))),__dil.jsx(\"table-row\",null,__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"74\"])),__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"75\"]))),__dil.jsx(\"table-row\",null,__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"76\"])),__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"77\"])))),__dil.jsx(\"text\",null,__dilConstants[\"78\"]),__dil.jsx(\"divider\",null),__dil.jsx(\"title\",{\"size\":\"lg\"},__dilConstants[\"79\"]),__dil.jsx(\"text\",null,__dilConstants[\"80\"]),__dil.jsx(\"list\",{\"marker\":\"number\"},__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dil.jsx(\"bold\",null,__dilConstants[\"81\"]),__dilConstants[\"82\"])),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dil.jsx(\"bold\",null,__dilConstants[\"83\"]),__dilConstants[\"84\"])),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dil.jsx(\"bold\",null,__dilConstants[\"85\"]),__dilConstants[\"86\"])),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dil.jsx(\"bold\",null,__dilConstants[\"87\"]),__dilConstants[\"88\"]))),__dil.jsx(\"text\",null,__dilConstants[\"89\"]),__dil.jsx(\"text\",null,__dilConstants[\"90\"]),__dil.jsx(\"text\",null,__dilConstants[\"91\"]),__dil.jsx(\"text\",null,__dil.jsx(\"bold\",null,__dilConstants[\"92\"])),__dil.jsx(\"text\",null,__dilConstants[\"93\"]),__dil.jsx(\"text\",null,__dilConstants[\"94\"]));},{\"key\":\"body:0\"}));",
+         "receiver_followup_legacy_dil_footer": "suggestions_v1"
+        },
+        {
+         "type": "followup_a",
+         "matched_text": "Discuss metrics for conceptual discovery evaluation",
+         "start_idx": 5326,
+         "end_idx": 5377,
+         "alt": "Discuss metrics for conceptual discovery evaluation",
+         "prompt_text": "Let's develop rigorous metrics and testing standards to evaluate whether language models have truly rediscovered scientific breakthroughs, considering variations in formulations and independent derivations.",
+         "receiver_followup_intent": "tailored_continuation",
+         "receiver_followup_position": 2,
+         "source": "receiver_followups_tailored",
+         "receiver_followup_treatment": "tailored",
+         "receiver_followup_capability_scope": "logged_out",
+         "receiver_followup_prompt_version": "v2_language_match_short_labels_v1"
+        },
+        {
+         "type": "followup_a",
+         "matched_text": "Plan scalability studies for discovery potential",
+         "start_idx": 5380,
+         "end_idx": 5428,
+         "alt": "Plan scalability studies for discovery potential",
+         "prompt_text": "Guide me in planning comprehensive scalability studies that vary model size, data quality, and training resources to understand effects on language models' ability to synthesize new scientific concepts.",
+         "receiver_followup_intent": "tailored_continuation",
+         "receiver_followup_position": 3,
+         "source": "receiver_followups_tailored",
+         "receiver_followup_treatment": "tailored",
+         "receiver_followup_capability_scope": "logged_out",
+         "receiver_followup_prompt_version": "v2_language_match_short_labels_v1"
+        }
+       ],
+       "model_dil_v2": {
+        "appData": {
+         "opGenui": {
+          "componentResults": {}
+         }
+        }
+       }
+      }
+     }
+    ]
+   }
+  ]
+ }
+}

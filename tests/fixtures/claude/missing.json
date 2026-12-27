@@ -1,0 +1,10 @@
+{
+ "type": "error",
+ "error": {
+  "type": "not_found_error",
+  "message": "Artifact not found.",
+  "details": {
+   "error_visibility": "user_facing"
+  }
+ }
+}

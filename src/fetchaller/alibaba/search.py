@@ -579,7 +579,7 @@ async def search_alibaba(
     except TimeoutError:
         return {
             "error": (
-                f"Request timed out after {timeout}s. "
+                f"Request timed out after {timeout:g}s. "
                 "Try increasing the timeout parameter for slow servers."
             )
         }

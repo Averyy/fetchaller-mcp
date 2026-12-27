@@ -18,6 +18,7 @@ refusals; malformed and substituted answers are hand-built attack inputs.
 
 from __future__ import annotations
 
+import asyncio
 import re
 import time
 from unittest.mock import AsyncMock, MagicMock, patch
@@ -381,11 +382,11 @@ class TestGraphQLTransport:
         )
 
         assert result["error"].startswith("Rate limited.")
-        queue.set_backoff.assert_called_once_with(429, retry_after=12.0)
+        queue.set_backoff.assert_called_once_with(429, retry_after=12.0, budget="graphql")
 
     async def test_raised_rate_limit_backs_off_like_a_429(self, no_limiter):
         queue = MagicMock(spec=RedditRequestQueue)
-        queue.seconds_to_json_reset.return_value = None
+        queue.seconds_to_reset.return_value = None
         queue.enqueue.side_effect = _run_now
         graphql = await fetch_reddit_graphql(
             user_profile_request("spez"),
@@ -771,8 +772,10 @@ class TestLiveShapes:
             {"e": "emoji", "u": "https://emoji.redditmedia.com/wgq3jgp6as491_t5_2qh13/verified", "a": ":verified:"},
             {"e": "text", "t": " Ukrainska Pravda"},
         ]
-        # A link post has no body, so none is invented.
-        assert "selftext" not in link and "selftext" not in things["t3_1pshzol"]["data"]
+        # A gallery or link post can carry text; one without any gets none.
+        assert gallery["selftext"].startswith("Life in Ukraine is quite interesting.")
+        assert things["t3_1pshzol"]["data"]["selftext"].startswith("So someone forgot that winter roads")
+        assert "selftext" not in link
 
         # Reddit answers a post it has nothing for with null in its place
         # (recorded 2026-12-11; t3_zzzzzzz has never existed). It is left out
@@ -880,6 +883,80 @@ class TestRedditSortOption:
         assert "redditSort" in server._TOOL_ARGUMENTS["fetch"]
 
 
+class TestAllowances:
+    """Reddit counts listings, GraphQL reads and web pages apart, so one that is used up stops no other."""
+
+    _HOT = "https://www.reddit.com/r/Python/hot.json"
+    _LISTING = {"kind": "Listing", "data": {"children": [], "after": None}}
+
+    def _listing(self, used: int = 3):
+        return _gql(
+            self._LISTING,
+            headers={
+                "x-ratelimit-used": f"{used}",
+                "x-ratelimit-remaining": f"{100 - used}",
+                "x-ratelimit-reset": "280",
+            },
+        )
+
+    @pytest.mark.parametrize("gives_up", [False, True])
+    async def test_a_listing_waiting_for_its_allowance_holds_up_no_profile(self, virtual_clock, gives_up):
+        queue = RedditRequestQueue()
+        session = _Session([self._listing(99), _gql({"data": {}}), self._listing()])
+        await fetch_reddit_json(self._HOT, session, queue, 10)
+        start = time.monotonic()
+        waiting = asyncio.create_task(fetch_reddit_json(self._HOT, session, queue, 300))
+        await asyncio.sleep(1)
+        if gives_up:
+            waiting.cancel()
+
+        profile = await fetch_reddit_graphql(user_profile_request("spez"), session, queue, 10)
+
+        assert profile == {"data": {"data": {}}}
+        assert time.monotonic() - start == 1
+        if not gives_up:
+            assert await waiting == {"data": self._LISTING}
+            assert time.monotonic() - start == 281
+        await queue.stop()
+
+    async def test_a_rate_limited_profile_holds_only_such_reads_and_for_a_minute(self, virtual_clock):
+        queue = RedditRequestQueue()
+        profile = user_profile_request("spez")
+        await fetch_reddit_json(self._HOT, _Session([self._listing()]), queue, 10)
+
+        limited = await fetch_reddit_graphql(
+            profile, _Session([wafer.RateLimited(GQL_URL, retry_after=None)]), queue, 10
+        )
+
+        assert limited == {"error": "Rate limited. Retry after 60s."}
+        assert "data" in await fetch_reddit_json(self._HOT, _Session([self._listing(6)]), queue, 10)
+        held = await fetch_reddit_graphql(profile, _Session([]), queue, 10)
+        assert "post searches are on hold after Reddit rate-limited one. The next can go in 60s" in held["error"]
+        await queue.stop()
+
+    async def test_a_json_address_spends_the_listing_allowance_and_a_page_does_not(self):
+        from fetchaller.security.ssrf import HostVerdict
+        from fetchaller.tools.fetch import fetch_url
+
+        spent = self._listing(99)
+        spent.url, spent.content, spent.text = self._HOT, b"{}", "{}"
+        spent.headers["content-type"] = "application/json"
+        page = _Response(headers={"content-type": "text/html"})
+        page.url, page.content, page.text = "https://www.reddit.com/r/Python/", b"<p>page</p>", "<p>page</p>"
+        queue = RedditRequestQueue()
+        with (
+            patch("fetchaller.tools.browse_reddit._get_session", AsyncMock(return_value=_Session([spent, page]))),
+            patch("fetchaller.tools.fetch.check_host", AsyncMock(return_value=HostVerdict("www.reddit.com", False, []))),
+        ):
+            assert "error" not in await fetch_url(self._HOT, reddit_queue=queue, timeout=120)
+            again = await fetch_url(self._HOT, reddit_queue=queue, timeout=120)
+            read = await fetch_url(page.url, raw=True, reddit_queue=queue, timeout=120)
+
+        assert "allowance for listings and other JSON reads is nearly used up (99 of 100 units" in again["error"]
+        assert read["content"] == "<p>page</p>"
+        await queue.stop()
+
+
 class TestRaisedRateLimitOnHtmlAndWikiReads:
     """wafer raises RateLimited (0.7.21: at once when Retry-After exceeds the time left)."""
 
@@ -893,7 +970,7 @@ class TestRaisedRateLimitOnHtmlAndWikiReads:
             "https://www.reddit.com/r/x/", session, queue, time.monotonic() + 30
         )
         assert "Rate limited by Reddit. Retry after 45s." in result["error"]
-        queue.set_backoff.assert_called_once_with(429, retry_after=45.0)
+        queue.set_backoff.assert_called_once_with(429, retry_after=45.0, budget="web")
 
     async def test_html_read_without_a_queue_defers_the_limiter(self):
         from fetchaller.tools.reddit_fetch import _fetch_reddit_html

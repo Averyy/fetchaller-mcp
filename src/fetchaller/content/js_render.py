@@ -140,6 +140,11 @@ MISSING_CONTENT_CHARS = 200
 MISSING_CONTENT_EXTRACTED_CHARS = 1000
 _MISSING_MARKERS = ("empty-main", "loading-message")
 
+UNCHECKED = (
+    "[Not checked for content that had not loaded: the check did not finish. "
+    "If something seems to be missing, fetch this page again with a larger timeout.]"
+)
+
 
 def _length_without_addresses(extracted_text: str) -> int:
     """Length of the extracted text with images and link addresses left out."""
@@ -492,10 +497,11 @@ def extract_shell_metadata(soup: BeautifulSoup) -> dict[str, object]:
     return metadata
 
 
-def collect_shell_evidence(html: str) -> tuple[tuple[str, ...], dict[str, object]]:
+def collect_shell_evidence(html: str, skip: str | None = None) -> tuple[tuple[str, ...], dict[str, object]]:
     """Markers plus salvaged metadata, from a single parse.
 
-    Runs inside the isolated parser process (see ``html_preflight``); the result
+    ``skip`` selects parts the output leaves out, so one that is still loading
+    is not read as content the page lacks. Runs inside the isolated parser process (see ``html_preflight``); the result
     must stay small and picklable.
     """
     markers: list[str] = []
@@ -508,6 +514,10 @@ def collect_shell_evidence(html: str) -> tuple[tuple[str, ...], dict[str, object
         soup = BeautifulSoup(html, "lxml")
     except Exception:
         return tuple(markers), {}
+
+    if skip:
+        for part in soup.select(skip):
+            part.decompose()
 
     # A truncated scan is safe: the markers found are still valid, and the
     # absence of one is not evidence — describe() only ever acts on markers that

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Poster</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&family=Inter:wght@400;600&display=swap">
+<style>
+body{margin:0}
+a{color:#24401F}a:hover{color:#4B7A3F}
+</style>
+</helmet>
+<div style="width: 880px; height: 620px; box-sizing: border-box; padding: 64px; display: flex; flex-direction: column; gap: 24px; background: #F4F7EE; color: #1E2B1C; font-family: 'Inter', Arial, sans-serif">
+<h1 style="margin: 0; font-size: 56px; line-height: 1.05; font-family: 'Space Grotesk', Arial, sans-serif">Herb swap on the roof</h1>
+<p style="margin: 0; font-size: 22px">{{when}}</p>
+<div style="display: flex; flex-direction: column; gap: 12px">
+<sc-for list="{{herbs}}" as="herb" hint-placeholder-count="3">
+<div style="display: flex; gap: 16px; font-size: 20px"><strong style="width: 120px">{{herb.name}}</strong><span>{{herb.offer}}</span></div>
+</sc-for>
+</div>
+<a href="https://example.com/swap" style="font-size: 20px">Save a place</a>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"when":{"editor":"text","default":"Saturday 12 June, 10 to 12"},"$preview":{"width":880,"height":620}}'>
+class Component extends DCLogic {
+renderVals() {
+return { when: this.props.when ?? 'Saturday 12 June, 10 to 12', herbs: [
+{ name: 'Thyme', offer: 'Six cuttings, rooted' },
+{ name: 'Mint', offer: 'Take as much as you like' },
+{ name: 'Basil', offer: 'Seeds only' }
+] };
+}
+}
+</script>
+</body>
+</html>

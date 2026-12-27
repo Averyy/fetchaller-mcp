@@ -6,7 +6,7 @@ import pytest
 
 import fetchaller.shopping_locale as shopping_locale_mod
 from fetchaller.content.amazon import MARKETPLACE_CURRENCIES, is_amazon
-from fetchaller.shopping_locale import amazon_currency, locale_cookies, shopping_locale
+from fetchaller.shopping_locale import amazon_currency, delivery_address, locale_cookies, shopping_locale
 
 
 def _pin(monkeypatch, country: str, currency: str) -> None:
@@ -30,6 +30,13 @@ class TestShoppingLocale:
         monkeypatch.setattr(shopping_locale_mod, "_warned_invalid", False)
         _pin(monkeypatch, country, currency)
         assert shopping_locale() == ("US", "USD")
+
+    @pytest.mark.parametrize(("country", "read_as"), [("CA", "CA"), ("uk", "GB"), ("Canada", "US")])
+    def test_a_delivery_address_takes_the_country_without_a_currency(self, monkeypatch, country, read_as):
+        monkeypatch.setenv("SHOPPING_COUNTRY", country)
+        assert delivery_address() == ("", "")
+        monkeypatch.setenv("SHOPPING_POSTAL_CODE", "10001")
+        assert delivery_address() == (read_as, "10001")
 
 
 class TestAmazonCurrency:

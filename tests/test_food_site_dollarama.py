@@ -435,8 +435,9 @@ async def test_www_404_is_an_error():
     assert "shop.dollarama.com" in result["error"]
 
 
-async def test_www_200_that_is_not_a_redirect_falls_through():
-    assert await run(WWW, _Session(_resp(200, ""))) is None
+async def test_www_200_that_is_not_a_redirect_goes_to_fetch_as_it_was_read():
+    page = _resp(200, "")
+    assert await run(WWW, _Session(page)) == {"page": page}
 
 
 async def test_www_5xx_is_an_error():

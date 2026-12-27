@@ -9,6 +9,7 @@ from pathlib import Path
 
 from fetchaller.content.html import _html_to_markdown_sync
 from fetchaller.content.mouser import is_mouser
+from fetchaller.tools.fetch import default_timeout
 
 FIXTURES = Path(__file__).parent / "fixtures" / "mouser"
 
@@ -41,12 +42,33 @@ class TestIsMouser:
         assert not is_mouser("https://notmouser.com/page")
 
 
+PRODUCT_URL = "https://www.mouser.com/en/ProductDetail/595-LM358P"
+
+
 class TestProductPage:
+    def _markdown(self):
+        out = _html_to_markdown_sync((FIXTURES / "lm358p.html").read_text(), url=PRODUCT_URL)
+        return out[0] if isinstance(out, tuple) else out
+
+    def test_messages_the_page_keeps_hidden_are_left_out(self):
+        md = self._markdown()
+        for hidden in (
+            "An unexpected error",
+            "The link could not be generated",
+            "we experienced an issue",
+            "select at least one checkbox",
+            "$-.--",
+            "No Image",
+        ):
+            assert hidden.lower() not in md.lower(), hidden
+        assert "## Environmental Documents\n\nThis functionality requires JavaScript to be enabled." in md
+
+    def test_a_first_read_has_time_for_several_browser_sessions(self):
+        assert default_timeout(PRODUCT_URL, 10) == 90
+        assert default_timeout(PRODUCT_URL, 120) == 120
+
     def test_part_details_survive_the_cleanup(self):
-        out = _html_to_markdown_sync(
-            (FIXTURES / "lm358p.html").read_text(), url="https://www.mouser.com/en/ProductDetail/595-LM358P"
-        )
-        md = out[0] if isinstance(out, tuple) else out
+        md = self._markdown()
         assert md.startswith("# LM358P")
         assert "Mouser #:\n\n595-LM358P" in md
         assert "## Description: Operational Amplifiers - Op Amps Dual Op Amp" in md

@@ -1,13 +1,15 @@
-"""LCBO (www.lcbo.com): product, search and category pages, from the page and the site's own Coveo index.
+"""LCBO (www.lcbo.com): product pages, searches and product lists, from the page and the site's own Coveo index.
 
 A product is its HTML page (price, sale and end date, size, the labelled details, description) plus one index
-query for the UPC and the stock; a search is the index alone (the HTML holds no results); a category is the page
-(its breadcrumb names the category path, and it carries the key) then the index. Traps, each of which reads as a
-fact: the page's own stock block is a static placeholder; ``ec_overall_price`` is the price times the packs in a
-case; a sugar of 0.0 in the index stands beside no sugar row on the page; calories are only prose, per a serving
-that can be smaller than the pack; paging, sorting, filters and the search words are in the URL fragment (the
-site ignores ``?q=``); a wrong source name answers 200 with no results. Store stock is that of store 217, the
-site's configured default.
+query for the UPC and the stock; a search is the index alone (the HTML holds no results); a list is any other page
+that carries ``search-interface`` (categories, clearance, Vintages releases, gift guides): its breadcrumb names the
+category path, and it carries the key, then the index gives the rows. A page that is neither goes to ``fetch`` as it
+was read. Traps, each of which reads as a fact: the page's own stock block is a static placeholder;
+``ec_overall_price`` is the price times the packs in a case; a sugar of 0.0 in the index stands beside no sugar row
+on the page; calories are only prose, per a serving that can be smaller than the pack; paging, sorting, filters and
+the search words are in the URL fragment (the site ignores ``?q=``); a wrong source name answers 200 with no
+results, and so does a name with a space in it between single quotes. Store stock is that of store 217, the site's
+configured default.
 """
 
 from __future__ import annotations
@@ -16,8 +18,8 @@ import html as html_lib
 import json
 import re
 import time
-from dataclasses import dataclass
-from urllib.parse import parse_qsl, quote, unquote, urlsplit
+from dataclasses import dataclass, replace
+from urllib.parse import parse_qsl, quote, unquote, urlsplit, urlunsplit
 
 from ... import ratelimit
 from .._base import SourceError, log, store_date, without_query
@@ -43,8 +45,15 @@ limiter = ratelimit.DomainRateLimiter(min_interval=2.0, jitter=(0.2, 0.6))
 transport = Transport("LCBO", limiter, timeout=30)
 
 _PRODUCT = re.compile(r"^/(?P<lang>en|fr)/[^/]+-(?P<number>\d{1,9})/?$")
-_SEARCH = re.compile(r"^/(?P<lang>en|fr)/catalogsearch/result/?$")
+_SEARCH = re.compile(r"^/(?P<lang>en|fr)/catalogsearch/result(?:/index)?/?$")
 _CATEGORY = re.compile(r"^/(?P<lang>en(?=/products)|fr(?=/produits))/(?:products|produits)(?:/[^?#]+?)?/?$")
+_PAGE = re.compile(r"^/(?P<lang>en|fr)/(?!(?:catalogsearch|checkout|customer|food-drink|stores|wishlist)(?:/|$))"
+                   r"[^?#]+?/?$")
+FILTERS = {
+    "ec_category": "category", "lcbo_current_offer": "current offer", "lcbo_program": "product collection",
+    "lcbo_varietal_name": "varietal", "lcbo_designations": "designation", "country_of_manufacture": "country",
+    "lcbo_region_name": "region", "lcbo_subregion_name": "sub-region",
+}
 _CONFIG = re.compile(r'configureCloudV2Endpoint\(\s*"([\w-]+)"\s*,\s*"([\w-]+)"')
 _QUIET = {"t", "layout", "icid", "gclid", "fbclid", "dclid", "cmpid"}
 _ROUNDED = re.compile(r"^\s*\d+(?:\.\d+)?[eE]\+?\d+\s*$")
@@ -63,12 +72,24 @@ class Target:
     kind: str
     lang: str
     path: str
+    address: str
     number: str = ""
     query: str = ""
     first: int = 0
     sort: str = "relevancy"
+    filters: tuple[tuple[str, tuple[str, ...]], ...] = ()
     notes: tuple[str, ...] = ()
     problem: str | None = None
+
+    @property
+    def asks_for_a_list(self) -> bool:
+        return bool(self.first or self.filters or self.sort != "relevancy")
+
+
+def _filter_values(written: str) -> tuple[str, ...]:
+    """The values of ``f:@field=[a,b]``; a comma inside a value is percent-encoded, as the site writes it."""
+    inside = re.sub(r"(?i)^(?:\[|%5B)|(?:\]|%5D)$", "", written)
+    return tuple(value for part in inside.split(",") if (value := " ".join(unquote(part).split())))
 
 
 def parse_url(url: str) -> Target | None:
@@ -79,16 +100,19 @@ def parse_url(url: str) -> Target | None:
     if parts.scheme not in ("http", "https") or (parts.hostname or "").lower() not in HOSTS:
         return None
     path = parts.path
-    if found := _PRODUCT.match(path):
-        return Target("product", found["lang"], path.rstrip("/"), number=found["number"])
-    search = _SEARCH.match(path)
-    found = search or _CATEGORY.match(path)
+    product = _PRODUCT.match(path)
+    search = None if product else _SEARCH.match(path)
+    category = _CATEGORY.match(path)
+    found = product or search or category or _PAGE.match(path)
     if not found:
         return None
     lang = found["lang"]
-    path = path if search else path.rstrip("/")
+    path = f"/{lang}/catalogsearch/result/" if search else path.rstrip("/")
     query_pairs = parse_qsl(parts.query)
-    fragment = [(unquote(k), unquote(v)) for k, _, v in (p.partition("=") for p in parts.fragment.split("&") if p)]
+    written = [(unquote(k), v) for k, _, v in (p.partition("=") for p in parts.fragment.split("&") if p)]
+    filters = tuple((k[3:], values) for k, v in written
+                    if k.startswith("f:@") and k[3:] in FILTERS and (values := _filter_values(v)))
+    fragment = [(k, unquote(v)) for k, v in written]
     asked = dict(fragment)
     query = " ".join((asked.get("q") or dict(query_pairs).get("q") or "").split()) if search else ""
     notes: list[str] = []
@@ -108,14 +132,17 @@ def parse_url(url: str) -> Target | None:
     if sort not in SORTS:
         notes.append(f"Not applied: sort={sort!r}. Only Featured (relevancy) and the two price orders are applied.")
         sort = "relevancy"
-    applied = {"first", "sort"} | ({"q"} if search else set())
+    applied = {"first", "sort", *(f"f:@{field}" for field, _ in filters)} | ({"q"} if search else set())
     in_query = [(k, v) for k, v in query_pairs if not (search and k == "q" and " ".join(v.split()) == query)]
     in_fragment = [(k, v) for k, v in fragment if k not in applied]
     ignored = [f"{k}={v}" for k, v in [*in_query, *in_fragment] if k not in _QUIET and not k.startswith("utm_")]
     if ignored:
         notes.append(f"Not applied, so the rows are not filtered or changed by it: {', '.join(ignored)}.")
-    return Target("search" if search else "category", lang, path, query=query,
-                  first=0 if problem else int(raw_first), sort=sort, notes=tuple(notes), problem=problem)
+    kind = "product" if product else "search" if search else "category" if category else "page"
+    address = urlunsplit(urlsplit(ORIGIN)._replace(path=parts.path, query=parts.query, fragment=parts.fragment))
+    return Target(kind, lang, path, address, number=product["number"] if product else "", query=query,
+                  first=0 if problem else int(raw_first), sort=sort, filters=filters, notes=tuple(notes),
+                  problem=None if product else problem)
 
 
 def matches(url: str) -> bool:
@@ -136,7 +163,7 @@ def _first(pattern: str, text: str) -> str | None:
 
 
 def _money(value) -> str | None:
-    if isinstance(value, bool) or not isinstance(value, (int, float)):
+    if isinstance(value, bool) or not isinstance(value, (int, float)) or value <= 0:
         return None
     return f"${value:,.2f}"
 
@@ -147,7 +174,7 @@ async def _page(url: str, *, deadline: float, browser_solver):
         raise SourceError(f"LCBO has no page {url} (HTTP 404)")
     if resp.status_code != 200:
         raise SourceError(f"LCBO answered HTTP {resp.status_code} for {url}")
-    return resp.text or ""
+    return resp
 
 
 async def _post(body: dict, config: tuple[str, str], *, deadline: float, referer: str):
@@ -165,7 +192,7 @@ async def _index(body: dict, *, deadline: float, referer: str, config: tuple[str
     resp = await _post(body, used, deadline=deadline, referer=referer)
     if resp.status_code in (401, 403) and config is None:
         page = await _page(f"{ORIGIN}/en/catalogsearch/result/", deadline=deadline, browser_solver=None)
-        found = _CONFIG.search(page)
+        found = _CONFIG.search(page.text or "")
         if found and found.groups() != used:
             resp = await _post(body, found.groups(), deadline=deadline, referer=referer)
     if resp.status_code in (401, 403):
@@ -318,16 +345,14 @@ def render_product_page(page: str, target: Target, url: str, raw: dict | None, i
     )
 
 
-async def read_product(target: Target, *, deadline: float, browser_solver) -> dict | None:
+async def read_product(target: Target, page: str, *, deadline: float) -> dict:
     url = ORIGIN + target.path
-    page = await _page(url, deadline=deadline, browser_solver=browser_solver)
     number = _first(r'itemprop="sku">(.*?)</div>', page)
     if number is None:
-        if "catalog-product-view" in page:
-            return {"error": f"LCBO's product page {url} carries no product number (layout changed?)"}
-        return None
-    if number != target.number:
+        return {"error": f"LCBO's product page {url} carries no product number (layout changed?)"}
+    if target.number and number != target.number:
         return {"error": f"LCBO answered product {number} for the address of product {target.number} ({url})"}
+    target = replace(target, number=number)
     found = _CONFIG.search(page)
     raw, index_error, unread_index = None, None, False
     try:
@@ -353,7 +378,7 @@ def _row(result: dict) -> ListingRow:
     raw = _raw(result)
     link = result.get("clickUri")
     price, regular = raw.get("ec_final_price"), raw.get("ec_price")
-    reduced = isinstance(price, (int, float)) and isinstance(regular, (int, float)) and regular > price
+    reduced = isinstance(price, (int, float)) and isinstance(regular, (int, float)) and regular > price > 0
     volume, container = raw.get("lcbo_unit_volume"), raw.get("lcbo_selling_package_name")
     size = " ".join(filter(None, [f"{volume} ml" if volume else None, container])) or None
     if size and _NO_SIZE.match(size):
@@ -383,7 +408,9 @@ def _listing_url(target: Target, first: int) -> str:
     pairs.append(("first", str(first)))
     if target.sort != "relevancy":
         pairs.append(("sort", target.sort))
-    return f"{ORIGIN}{target.path}#" + "&".join(f"{k}={quote(v, safe='')}" for k, v in pairs)
+    parts = [f"{k}={quote(v, safe='')}" for k, v in pairs]
+    parts += [f"f:@{field}=[{','.join(quote(v, safe='') for v in values)}]" for field, values in target.filters]
+    return f"{ORIGIN}{target.path}#" + "&".join(parts)
 
 
 def _category_path(page: str) -> list[str]:
@@ -393,47 +420,99 @@ def _category_path(page: str) -> list[str]:
     return [" ".join(w[:1].upper() + w[1:] for w in name.split()) for name in names[1:]]
 
 
-async def read_listing(target: Target, *, deadline: float, browser_solver) -> dict | None:
+def _is(field: str, *values: str) -> str:
+    """The index's exact match on a field, quoted as the site's own search library quotes it."""
+    quoted = ['"' + value.replace('"', " ") + '"' for value in values]
+    return f"@{field}==" + (quoted[0] if len(quoted) == 1 else f"({','.join(quoted)})")
+
+
+def _narrowed(target: Target, path: list[str]) -> tuple[list[str], list[str], list[str]]:
+    """(category path, index conditions, words for the reader) once the URL's own filters are applied to ``path``."""
+    chosen = dict(target.filters)
+    path = [*path, *chosen.pop("ec_category", ())]
+    return (path, [_is(field, *values) for field, values in chosen.items()],
+            [f"{FILTERS[field]} {' or '.join(values)}" for field, values in chosen.items()])
+
+
+def _landed(target: Target, url: str) -> Target:
+    """What the address the page was redirected to asks for (``target`` if it was not), with the asked fragment, as a
+    browser keeps it. A product number in the asked address still has to be the page's."""
+    final = urlsplit(url)
+    if unquote(final.path).rstrip("/") == unquote(target.path):
+        return target
+    here = parse_url(urlunsplit(final._replace(fragment=final.fragment or urlsplit(target.address).fragment)))
+    return replace(here, number=target.number or here.number) if here else target
+
+
+async def read_page(target: Target, *, deadline: float, browser_solver) -> dict:
+    """A product or a product list, told apart by what the page carries; one that is neither goes to ``fetch``."""
+    resp = await _page(target.address, deadline=deadline, browser_solver=browser_solver)
+    page, here = resp.text or "", _landed(target, str(resp.url))
+    if 'itemprop="sku"' in page or "catalog-product-view" in page:
+        result = await read_product(here, page, deadline=deadline)
+    elif here.problem:
+        result = {"error": here.problem}
+    elif 'id="search-interface"' in page or (here.kind == "category" and here.asks_for_a_list):
+        result = await read_listing(here, page, deadline=deadline)
+    else:
+        return {"page": resp}
+    if here is not target and "content" in result:
+        result["content"] = f"[Redirected to: {here.address}]\n\n{result['content']}"
+    return result
+
+
+async def read_listing(target: Target, page: str, *, deadline: float) -> dict:
+    """The rows of a search (which needs no ``page``) or of the list ``page`` shows, from the index."""
     url = ORIGIN + target.path
-    config, heading = None, target.query
+    config, heading, notes = None, target.query, list(target.notes)
     if target.kind == "search":
         source = f"@source=='Products{target.lang.upper()}' AND @enabled == 'true'"
-        body = _body(target.lang, q=target.query, first=target.first, sort=target.sort,
+        root = "Products" if target.lang == "en" else "Produits"
+        path, conditions, chosen = _narrowed(target, [root])
+        if path != [root]:
+            conditions.insert(0, _is("ec_category", "|".join(path)))
+            chosen.insert(0, f"category {' > '.join(path[1:])}")
+        body = _body(target.lang, q=target.query, first=target.first, sort=target.sort, aq=" ".join(conditions),
                      cq=f"{source}(@ec_visibility==(3,4)) (@cp_browsing_category_deny <>0)")
         body.update(SEARCH_OPTIONS)
     else:
-        page = await _page(url, deadline=deadline, browser_solver=browser_solver)
-        if 'id="search-interface"' not in page:
-            return None
         path, found = _category_path(page), _CONFIG.search(page)
         if not path or not found:
             return {"error": f"LCBO's category page {url} carries no category path or search key (layout changed?)"}
+        if 'id="search-interface"' not in page:
+            notes.append("LCBO's page at this address is a landing page with a few featured products and no list to "
+                         "sort, page or filter; these rows are its category's, from the site's search index.")
+        path, conditions, chosen = _narrowed(target, path)
         config, heading = found.groups(), " > ".join(path)
-        category = "|".join(path).replace("\\", "\\\\").replace("'", "\\'")
         body = _body(
             target.lang, hub="Web_Listing", first=target.first, sort=target.sort, cq=_source(target.lang),
-            aq=f"@ec_category=='{category}' @ec_visibility==(2,4) @cp_browsing_category_deny<>0",
+            aq=" ".join([_is("ec_category", "|".join(path)), *conditions,
+                         "@ec_visibility==(2,4) @cp_browsing_category_deny<>0"]),
         )
     data = await _index(body, deadline=deadline, referer=url, config=config)
     total, results = data["totalCount"], data["results"]
+    narrowed = f" with {'; '.join(chosen)}" if chosen else ""
     if not total:
         if target.kind == "search":
-            return {"error": f"LCBO's search returned no products for {target.query!r}"}
-        return {"error": f"LCBO's search index lists no products in {heading!r}, the category {url} names"}
-    notes = list(target.notes)
+            return {"error": f"LCBO's search returned no products for {target.query!r}{narrowed}"}
+        return {"error": f"LCBO's search index lists no products in {heading!r}, the category {url} names{narrowed}"}
+    if chosen:
+        notes.append(f"Filtered by {'; '.join(chosen)}.")
     if target.sort != "relevancy":
         notes.insert(0, f"Sort applied: {SORTS[target.sort]} (by the price now, sale prices included).")
     else:
         notes.insert(0, "Rows are in the search index's own relevance order, which may differ from the page's.")
-    notes.append("Store stock is that store's; online stock is the site's own figure.")
+    notes.append("Prices are in Canadian dollars. Store stock is that store's; online stock is the site's own figure.")
     next_first = target.first + PAGE_SIZE
+    kind = "search" if target.kind == "search" else "category"
     listing = Listing(
-        title=f"LCBO {target.kind}: {heading}", kind=target.kind, source="LCBO (its Coveo search index)",
+        title=f"LCBO {kind}: {heading}", kind=kind, source="LCBO (its Coveo search index)",
         store=STORE, rows=[_row(r) for r in results], total=total,
         page=target.first // PAGE_SIZE + 1 if target.first % PAGE_SIZE == 0 else None,
         page_size=PAGE_SIZE, first_row=target.first + 1,
         next_url=_listing_url(target, next_first) if results and next_first < total else None,
         notes=notes, query=target.query or None,
+        price_order={"ascending": "asc", "descending": "desc"}.get(target.sort.rpartition(" ")[2]),
     )
     return {"content": render_listing(listing)}
 
@@ -445,9 +524,10 @@ async def handle(url: str, *, timeout: float = 30, browser_solver=None) -> dict 
     if target.problem:
         return {"error": target.problem}
     deadline = time.monotonic() + timeout
-    read = read_product if target.kind == "product" else read_listing
     try:
-        return await read(target, deadline=deadline, browser_solver=browser_solver)
+        if target.kind == "search":
+            return await read_listing(target, "", deadline=deadline)
+        return await read_page(target, deadline=deadline, browser_solver=browser_solver)
     except SourceError as exc:
         log(without_query(str(exc), target.query or None))
         return {"error": str(exc)}

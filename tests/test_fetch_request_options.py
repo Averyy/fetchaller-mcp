@@ -418,6 +418,23 @@ class TestRedirectSemantics:
             )
         ]
 
+    async def test_a_cookie_set_on_the_way_is_there_when_the_redirects_come_back(self, monkeypatch):
+        async def _fake_get(self, url, **kwargs):
+            if url == "https://help.example.com/article":
+                return _Redirect("https://login.example.org/", 302, url, cookies=["return_to=/read; Path=/", "seen=1"])
+            if url == "https://login.example.org/":
+                return _Redirect("https://help.example.com/back", 302, url)
+            if url == "https://help.example.com/back":
+                return _Redirect(self.get_cookie("return_to", url) or "/home", 302, url)
+            return _JsonResponse(url)
+
+        monkeypatch.setattr("wafer.AsyncSession.get", _fake_get)
+        monkeypatch.setattr("fetchaller.tools.fetch.check_host", _allow_host)
+
+        result = await _fetch_url_impl("https://help.example.com/article", timeout=_PARSER_BUDGET)
+
+        assert result["url"] == "https://help.example.com/read"
+
     async def test_unsafe_headers_are_dropped_when_redirect_changes_origin(self, monkeypatch):
         seen = []
 
@@ -485,12 +502,16 @@ class _Status:
 
 
 class _Redirect:
-    def __init__(self, location, status_code, url="https://api.example.com/search"):
+    def __init__(self, location, status_code, url="https://api.example.com/search", cookies=()):
         self.status_code = status_code
         self.url = url
         self.headers = _Headers({"location": location})
         self.text = ""
         self.content = b""
+        self._cookies = list(cookies)
+
+    def get_all(self, name):
+        return self._cookies if name.lower() == "set-cookie" else []
 
 
 class TestCredentialsFollowTheOrigin:

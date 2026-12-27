@@ -1,0 +1,15 @@
+{
+ "captured": "2026-12-26",
+ "request": {
+  "method": "GET",
+  "url": "https://45f68709-22ca-45ca-ad46-16793c154ce4.frame.claudeusercontent.com/_f/1797900568-584d/",
+  "json": null
+ },
+ "status": 200,
+ "headers": {
+  "content-type": "text/html; charset=utf-8"
+ },
+ "url": "https://45f68709-22ca-45ca-ad46-16793c154ce4.frame.claudeusercontent.com/_f/1797900568-584d/",
+ "emulation": null,
+ "body_file": "newer_page.html"
+}

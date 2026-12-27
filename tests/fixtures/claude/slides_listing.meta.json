@@ -1,0 +1,15 @@
+{
+ "captured": "2026-12-26",
+ "request": {
+  "method": "GET",
+  "url": "https://claude.ai/api/frame/74dcd9cd-34aa-4274-841b-58d46567be6c?signed_out_doc=1",
+  "json": null
+ },
+ "status": 200,
+ "headers": {
+  "content-type": "application/json"
+ },
+ "url": "https://claude.ai/api/frame/74dcd9cd-34aa-4274-841b-58d46567be6c?signed_out_doc=1",
+ "emulation": null,
+ "body_file": "slides_listing.json"
+}

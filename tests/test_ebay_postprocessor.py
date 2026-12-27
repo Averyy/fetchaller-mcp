@@ -1,8 +1,9 @@
-"""eBay product pages: URL detection, JSON-LD extraction and the markdown cleanup, on a real listing.
+"""eBay product pages: URL detection, JSON-LD extraction and the markdown cleanup, on real listings.
 
-Fixture: https://www.ebay.com/itm/800995339798, recorded 2026-12-10. Scripts other than JSON-LD, styles,
-inline SVG and comments are trimmed (the pipeline drops them all; its output is unchanged). The visitor's
-IP-derived ship-to postal code and country are scrubbed.
+Fixtures: https://www.ebay.com/itm/800995339798, recorded 2026-12-10, and an auction,
+https://www.ebay.com/itm/198883390867, 2026-12-25. Scripts other than JSON-LD, styles, inline SVG and comments
+are trimmed, and the auction's site header and footer (the pipeline drops them all; its output is unchanged).
+The visitor's IP-derived ship-to postal code and country are scrubbed.
 """
 
 from pathlib import Path
@@ -70,7 +71,7 @@ class TestProductPage:
         assert item_markdown.startswith(
             f"# {TITLE}\n\n"
             "**Brand:** Raspberry Pi\n"
-            "**Price:** USD 85.0\n"
+            "**Price:** USD 85.00\n"
             "**Condition:** New\n"
             "**Availability:** InStock\n\n"
         )
@@ -88,6 +89,7 @@ class TestProductPage:
         ):
             assert noise not in item_markdown, noise
         assert "Share" not in lines and "10" not in lines
+        assert "4 available, 7 sold" in lines
 
         assert "Seller does not accept returns.\n" in item_markdown
         assert "Located in: Glendale, California, United States" in item_markdown
@@ -103,3 +105,38 @@ class TestProductPage:
         # "Payments:" was removed whenever a blank line followed it, which is always: the payment method
         # then read as part of the returns policy.
         assert "Returns:\n\nSeller does not accept returns.\n\nPayments:\n\nMoney Order." in item_markdown
+
+
+class TestAuctionPage:
+    def test_what_an_auction_stands_at_is_not_its_price(self):
+        page = (Path(__file__).parent / "fixtures" / "ebay" / "item_198883390867.html").read_text()
+        markdown = _html_to_markdown_sync(page, url="https://www.ebay.com/itm/198883390867")[0]
+
+        assert "**Brand:** Raspberry Pi\n**Current bid:** USD 130.00 (1 bid, Ends in 3d)\n" in markdown
+        assert "**Price:**" not in markdown
+        # "New" beside "Condition:" was taken for a sold listing's sell prompt, which left the label blank.
+        assert "Condition:\n\nNew\n" in markdown
+
+    @pytest.mark.parametrize(
+        ("address", "top_line", "status"),
+        [
+            (
+                "https://www.ebay.com/itm/407448132862",
+                "**Final bid:** USD 112.50 (37 bids, Ended: Dec 26, 2026 06:58:54 PST)",
+                "Item sold on Sat, Dec 26 at 6:58 AM.",
+            ),
+            (
+                "https://www.ebay.ca/itm/307343482095",
+                "**Starting bid:** CAD 1.82 (0 bids, Ended: Dec 26, 2026 08:29:13 EST)",
+                "Bidding ended on Sat, Dec 26 at 8:29.",
+            ),
+        ],
+        ids=["sold", "no bids, in another currency than the site's"],
+    )
+    def test_an_auction_that_is_over_gives_its_last_bid_and_end(self, address, top_line, status):
+        """Recorded 2026-12-26, hours after each ended, and cut to price, condition and status."""
+        page = (Path(__file__).parent / "fixtures" / "ebay" / f"item_{address.rpartition('/')[2]}.html").read_text()
+        markdown = _html_to_markdown_sync(page, url=address)[0]
+
+        assert f"\n{top_line}\n" in markdown
+        assert f"\n{status}" in markdown

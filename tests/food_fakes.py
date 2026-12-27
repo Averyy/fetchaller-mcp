@@ -7,8 +7,9 @@ from unittest.mock import AsyncMock
 from fetchaller import ratelimit
 
 
-def resp(status=200, text="", headers=None, challenge_type=None):
-    return SimpleNamespace(status_code=status, text=text, headers=headers or {}, challenge_type=challenge_type)
+def resp(status=200, text="", headers=None, challenge_type=None, url=""):
+    return SimpleNamespace(status_code=status, text=text, content=text.encode(), headers=headers or {},
+                           challenge_type=challenge_type, url=url)
 
 
 class FakeSession:

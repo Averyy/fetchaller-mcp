@@ -3,7 +3,9 @@
 A site adds a module (``food/sites/<site>.py``, or ``shops/<site>.py`` for a shop that is not a grocer) that
 registers a ``SiteHandler`` naming the hosts it serves; every module in either package whose name does not start
 with ``_`` is imported automatically. A handler
-returns ``{"content": markdown}``, an ``{"error": ...}``, or None to fall through to the ordinary HTML path.
+returns ``{"content": markdown}``, an ``{"error": ...}``, None for a page it has not asked for, which takes the
+ordinary HTML path, or ``{"page": response}`` for one it read and has no reader for, which fetch converts instead of
+asking the site again.
 """
 
 from __future__ import annotations
@@ -125,5 +127,8 @@ async def get_grocery(url: str, *, timeout: float, browser_solver: Any = None) -
                                "(a site layout change?). The failure is logged."}
         if result is None:
             return None
+        if "page" in result and (host := _host(str(result["page"].url))) not in site.hosts:
+            result = {"error": f"{url} led to another site ({host}) while a bot check was being solved; "
+                               "fetch that site's address directly."}
         return {**result, "site": site.name}
     return None

@@ -1,0 +1,15 @@
+{
+ "captured": "2026-12-26",
+ "request": {
+  "method": "GET",
+  "url": "https://claude.ai/code/frame/74dcd9cd-34aa-4274-841b-58d46567be6c",
+  "json": null
+ },
+ "status": 200,
+ "headers": {
+  "content-type": "text/html"
+ },
+ "url": "https://claude.ai/code/frame/74dcd9cd-34aa-4274-841b-58d46567be6c",
+ "emulation": null,
+ "body_file": "slides_viewer.html"
+}

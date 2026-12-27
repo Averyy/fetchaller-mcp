@@ -111,7 +111,7 @@ class TestStructuredDataDispatch:
         md, _ = _html_to_markdown_sync(html, url="https://www.ebay.com/itm/800995339798")
         assert md.startswith(
             "# Raspberry Pi 5 1GB Cortex A76 Quad Core Processor 1GB LPDDR4X RAM Brand New\n\n"
-            "**Brand:** Raspberry Pi\n**Price:** USD 85.0\n**Condition:** New\n"
+            "**Brand:** Raspberry Pi\n**Price:** USD 85.00\n**Condition:** New\n"
         )
         assert "**Product:**" not in md
 

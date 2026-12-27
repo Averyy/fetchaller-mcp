@@ -1499,7 +1499,7 @@ async def _fetch_reddit_html(
         return {"error": "Request timed out."}
     try:
         if queue is not None:
-            response = await queue.enqueue(_get, _queue_timeout=remaining)
+            response = await queue.enqueue(_get, _queue_timeout=remaining, _budget="web")
         else:
             await asyncio.wait_for(reddit_limiter.wait(), timeout=remaining)
             response = await _get()
@@ -1513,7 +1513,7 @@ async def _fetch_reddit_html(
         # A raised 429 sets the same backoff as a returned one.
         applied_delay = 60.0 if exc.retry_after is None else exc.retry_after
         if queue is not None:
-            queue.set_backoff(429, retry_after=exc.retry_after)
+            queue.set_backoff(429, retry_after=exc.retry_after, budget="web")
         else:
             reddit_limiter.defer(applied_delay)
         return {"error": f"Rate limited by Reddit. Retry after {applied_delay:g}s."}
@@ -1527,7 +1527,7 @@ async def _fetch_reddit_html(
     if response.status_code == 429:
         applied_delay = 60.0 if retry_after is None else retry_after
         if queue is not None:
-            queue.set_backoff(429, retry_after=retry_after)
+            queue.set_backoff(429, retry_after=retry_after, budget="web")
         else:
             reddit_limiter.defer(applied_delay)
         return {
@@ -1646,7 +1646,7 @@ async def _post_wiki_page_revisions(
         return {"error": "Request timed out."}
     try:
         if queue is not None:
-            response = await queue.enqueue(_post, _queue_timeout=remaining)
+            response = await queue.enqueue(_post, _queue_timeout=remaining, _budget="web")
         else:
             await asyncio.wait_for(reddit_limiter.wait(), timeout=remaining)
             response = await _post()
@@ -1659,7 +1659,7 @@ async def _post_wiki_page_revisions(
     except wafer.RateLimited as exc:
         applied_delay = 60.0 if exc.retry_after is None else exc.retry_after
         if queue is not None:
-            queue.set_backoff(429, retry_after=exc.retry_after)
+            queue.set_backoff(429, retry_after=exc.retry_after, budget="web")
         else:
             reddit_limiter.defer(applied_delay)
         return {"error": f"Rate limited by Reddit. Retry after {applied_delay:g}s."}
@@ -1679,7 +1679,7 @@ async def _post_wiki_page_revisions(
             else retry_after
         )
         if queue is not None:
-            queue.set_backoff(response.status_code, retry_after=retry_after)
+            queue.set_backoff(response.status_code, retry_after=retry_after, budget="web")
         else:
             reddit_limiter.defer(applied_delay)
     if response.status_code != 200:

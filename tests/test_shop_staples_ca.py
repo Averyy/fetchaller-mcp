@@ -16,6 +16,7 @@ import pytest
 
 from fetchaller.food import page as food_page
 from fetchaller.shops import staples_ca
+from fetchaller.tools.fetch import default_timeout
 from tests.food_fakes import FakeSession as _Session
 from tests.food_fakes import fast_limiter as _fast
 from tests.food_fakes import resp as _resp
@@ -49,6 +50,10 @@ def sent(session, call: int = 0) -> tuple[str, dict]:
 def row_for(content: str, sku: str) -> list[str]:
     line = next(line for line in content.splitlines() if line.startswith("|") and f"| {sku} |" in line)
     return [cell.strip() for cell in line.strip("|").split("|")]
+
+
+def test_a_product_page_gets_time_for_its_browser_check():
+    assert default_timeout(f"{SITE}/products/3166321-en-hp-laptop", 10) == 45
 
 
 async def test_search_asks_as_the_site_does_and_lists_rows():

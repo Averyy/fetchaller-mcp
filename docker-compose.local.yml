@@ -29,9 +29,12 @@ services:
       # session identity, so there is no user agent to pin here either.
       - SHOPPING_COUNTRY=${SHOPPING_COUNTRY:-}
       - SHOPPING_CURRENCY=${SHOPPING_CURRENCY:-}
+      - SHOPPING_POSTAL_CODE=${SHOPPING_POSTAL_CODE:-}
       - MOUSER_API_KEY=${MOUSER_API_KEY:-}
       - DIGIKEY_CLIENT_ID=${DIGIKEY_CLIENT_ID:-}
       - DIGIKEY_CLIENT_SECRET=${DIGIKEY_CLIENT_SECRET:-}
+      - EBAY_CLIENT_ID=${EBAY_CLIENT_ID:-}
+      - EBAY_CLIENT_SECRET=${EBAY_CLIENT_SECRET:-}
       - PUID=99
       - PGID=100
       # Fixed dev-only secret so OAuth pairings survive local restarts.

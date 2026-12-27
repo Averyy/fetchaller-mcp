@@ -1,0 +1,15 @@
+{
+ "captured": "2026-12-26",
+ "request": {
+  "method": "GET",
+  "url": "https://chatgpt.com/backend-anon/share/post/task_c2c1b07c8e8c8191bf702a389780d346/automation",
+  "json": null
+ },
+ "status": 200,
+ "headers": {
+  "content-type": "application/json"
+ },
+ "url": "https://chatgpt.com/backend-anon/share/post/task_c2c1b07c8e8c8191bf702a389780d346/automation",
+ "emulation": null,
+ "body_file": "task.json"
+}

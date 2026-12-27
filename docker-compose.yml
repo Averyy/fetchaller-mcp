@@ -32,12 +32,16 @@ services:
       # anonymously and has no credential path -- see CLAUDE.md. Wafer owns the
       # session identity, so there is no user agent to pin here either.
       # Ship-to country and currency for AliExpress and Alibaba product pages
-      # (e.g. CA and CAD). Set both or neither; see README.
+      # (e.g. CA and CAD). Set both or neither; see README. The postal code is
+      # for eBay delivery costs and needs the eBay key.
       - SHOPPING_COUNTRY=${SHOPPING_COUNTRY:-}
       - SHOPPING_CURRENCY=${SHOPPING_CURRENCY:-}
+      - SHOPPING_POSTAL_CODE=${SHOPPING_POSTAL_CODE:-}
       - MOUSER_API_KEY=${MOUSER_API_KEY:-}
       - DIGIKEY_CLIENT_ID=${DIGIKEY_CLIENT_ID:-}
       - DIGIKEY_CLIENT_SECRET=${DIGIKEY_CLIENT_SECRET:-}
+      - EBAY_CLIENT_ID=${EBAY_CLIENT_ID:-}
+      - EBAY_CLIENT_SECRET=${EBAY_CLIENT_SECRET:-}
       - PUID=${PUID:-99}
       - PGID=${PGID:-100}
     volumes:

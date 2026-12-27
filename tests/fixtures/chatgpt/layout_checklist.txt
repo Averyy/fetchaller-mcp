@@ -1,0 +1,19 @@
+{@body const [done,setDone] = DIL.useState([])}
+<box border radius="2xl" padding={3} gap={3}>
+  <row align="center" justify="between">
+    **Your 30-day checklist**
+    <badge color="success">{done.length}/16 completed</badge>
+  </row>
+  <box background="surface-tertiary" height="7px" radius="full" clip>
+    <box background="#26976B" height="7px" radius="full" width={`${done.length/16*100}%`}/>
+  </box>
+  {#each tasks as week,i}
+    <box gap={2}>
+      **{week.week}**
+      {#each week.items as item,j}
+        <checkbox key={`${i}-${j}`} checked={done.includes(`${i}-${j}`)} onChange={v=>setDone(old=>v?[...old,`${i}-${j}`]:old.filter(x=>x!==`${i}-${j}`))}>{item}</checkbox>
+      {/each}
+    </box>
+  {/each}
+  <button block color="secondary" variant="outline" onClick={()=>setDone([])}>Reset checklist</button>
+</box>

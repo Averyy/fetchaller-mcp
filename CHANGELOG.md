@@ -1,5 +1,127 @@
 # Changelog
 
+## 3.9.8 (2026-12-27)
+
+ChatGPT:
+- A shared ChatGPT link returns the whole conversation, typed or spoken, with its
+  sources as numbered footnotes and code runs with their output. It returned only
+  the page's menus. Shared answers, research reports, pictures, canvases and
+  scheduled tasks are read too.
+- A chat shared from Codex or the desktop app also gives the files it changed.
+- A conversation longer than `maxTokens` ends with a whole message and gives the
+  address of its next page.
+- Attached files are named, since a shared link does not hold them. The
+  suggestions ChatGPT adds for whoever opens the link are left out, and the cards
+  it draws in an answer read as plain lines.
+- The private address of a conversation says to use Share instead.
+
+Claude:
+- A Claude artifact shared by link reads as text: the page, document or code
+  itself, both for artifacts published from a chat and for the newer ones with
+  their own address. It returned an empty page. The names and labels of its
+  drawings are kept. `raw=true` gives its source, since a script can draw more than
+  the text holds, and other files of an artifact, such as its data, are named and
+  can be fetched.
+- Documents, slides and designs made in Claude are read too: a document's tabs,
+  tables, check lists and footnotes, each slide with its section and speaker
+  notes, and each artboard of a design with the notes on its canvas and its
+  script. Charts that Claude leaves out of a shared document are named.
+  Whiteboards, dashboards and sheets open only after signing in to Claude, even
+  when anyone with the link may see them, and the answer says so.
+- A shared Claude conversation returns every message with its sources, the
+  artifacts and documents made in it and each change to an artifact, says where an
+  answer was stopped, and is paged like ChatGPT's.
+- A private artifact or conversation says how its owner can share it.
+
+Excel workbooks:
+- `fetch` reads `.xlsx` and `.xlsm` files as JSON: each sheet's rows by their own
+  row numbers, numbers kept exact, dates in ISO form, and durations, percentages
+  and digit masks such as ZIP codes as text. What only a cell's format shows, such
+  as a currency sign, a unit or "in thousands", is named with the column or cells
+  it applies to. A formula with no stored result gives its text.
+- Hidden rows and columns are named, and each sheet says how many notes, pictures,
+  charts and link addresses it leaves out.
+- A long workbook lists its sheets with their number of rows and is read on with
+  `offset`.
+- Old `.xls`, `.xlsb`, `.ods` and password-protected workbooks are named as
+  unreadable. A CSV file or an error message sent under an Excel type is returned
+  as text.
+- An `.xlsx` or `.xlsm` address gets a 45-second default timeout.
+
+eBay and Mouser:
+- eBay searches show what each card says: an auction's bids and time left, the
+  condition on every eBay site, the whole price range, an earlier or coupon
+  price, Buy It Now or best offer, delivery, location, sold and watcher counts,
+  and the seller with their feedback. eBay's spelling changes and its "Results
+  matching fewer words" stand above the results they cover, promotional
+  carousels are left out, and the next page is linked. When eBay limits a search
+  to one category, the header says so and links to all of them. A search with no
+  matches says so instead of returning an empty page, and a page with all its
+  results no longer says that part of it was still loading.
+- eBay listings carry the seller's description, quoted, and how many are left and
+  sold. An auction's top line gives the current bid with its bids and time left
+  instead of a price, or the final bid and when it ended.
+- With your own eBay developer key (`EBAY_CLIENT_ID`, `EBAY_CLIENT_SECRET`),
+  `fetch` reads eBay searches and listings from eBay's official API. The README
+  says how to get one. Links shared from eBay's app and mobile addresses work
+  too. Without a key, or when eBay refuses it, eBay's pages are read as before.
+  `SHOPPING_POSTAL_CODE` gives delivery costs for your address.
+- Mouser pages read without a key again (wafer 0.8.6), and several at once share
+  one browser check. They leave out the error messages and blank price boxes the
+  site keeps hidden, and get a 90-second default timeout.
+
+Shops:
+- LCBO categories with a space in their name, such as Red Wine, list their
+  products. They answered that there were none.
+- Every LCBO page with a product list is read, such as clearance and Vintages
+  releases, and the filters in its address are applied. An address that redirects
+  inside the site is read as the page it leads to, and the redirect is named.
+- Products that a shop puts out of order in a price sort are marked, and a page on
+  which nothing has a price says so.
+- The next page of a Best Buy Canada search that the site sends to a category
+  keeps its sort.
+- Staples Canada pages get a 45-second default timeout: a product page has to pass
+  a browser check first.
+
+Reddit:
+- Searches sorted by anything but relevance ask for every word of the query.
+  Reddit otherwise matches any of them, so the newest or top posts were mostly
+  unrelated.
+- Searches and new or rising listings show the text of gallery and link posts.
+- Threads, profiles and searches go on when Reddit's allowance for listings is
+  used up, and the other way round.
+- When Reddit refuses or rate-limits a read, the ones already waiting are held
+  too. The next one still went out.
+
+Fixes:
+- A long JSON answer that holds half an emoji, as a site's length limit can leave
+  it, is returned. It ended the connection to the server, and every request after
+  it failed until the server was started again.
+- A page that redirects through another host and back is read. OpenAI's help
+  articles, which check for a login on the way, came back as the help centre's
+  home page, because cookies set on the way were lost.
+- On Linux servers Chewy pages read, Shoppers Drug Mart searches are refused less
+  often, and heavy pages no longer use up the browser's time.
+- When Chrome crashes or is quit during a read, the read goes on in a new one.
+- Workday boards with more than 2,000 openings show their real number. Workday's
+  own count stops at 2,000.
+- A LinkedIn posting read with a small `maxTokens` is no longer cut short for the
+  next caller.
+- A `|` inside a cell of a table with headings, as in `string | null`, no longer
+  starts another column.
+- A page with a very long run of spaces is read. It used up the time a page has,
+  and nothing of it was returned.
+- A forum whose feed is slow is read from its page instead of timing out.
+- A page that could not be checked for missing content in time says so.
+- A Google search says when the computer was too busy to read the answer, instead
+  of calling Google's answer unexpected.
+- The space between bold or link text and what follows it is kept when the page
+  writes it as a non-breaking one: `**Price:**100` now reads `**Price:** 100`.
+- A shop, job board or Reddit page opened from a Brave result link gives its own
+  reason when it fails, instead of only that the time ran out.
+- A later DuckDuckGo page that comes back as "No results found" is asked for once
+  more, like the first.
+
 ## 3.9.7 (2026-12-24)
 
 New sites, all read without a browser:

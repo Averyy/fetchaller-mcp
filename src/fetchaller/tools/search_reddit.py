@@ -2,6 +2,7 @@
 
 from ..content.reddit import format_reddit_post
 from ..content.reddit_graphql import (
+    every_word_query,
     search_posts_listing,
     search_posts_request,
     valid_search_cursor,
@@ -32,7 +33,8 @@ async def search_reddit(
     Args:
         query: Search query
         subreddit: Optional subreddit to limit search to (without r/)
-        sort: Sort order - relevance, hot, top, new, comments
+        sort: Sort order - relevance, hot, top, new, comments. Any but
+            relevance asks Reddit for posts with every word of the query.
         time: Time filter - hour, day, week, month, year, all
         limit: Number of results (1-25)
         after: Pagination cursor from previous response
@@ -68,8 +70,10 @@ async def search_reddit(
     if after is not None and not valid_search_cursor(after):
         return {"error": "Invalid Reddit search pagination cursor"}
 
+    asked = query if sort == "relevance" else every_word_query(query)
+    every_word = asked != query
     request = search_posts_request(
-        query,
+        asked,
         sort=sort,
         time=time,
         subreddits=(subreddit,) if subreddit else (),
@@ -99,11 +103,15 @@ async def search_reddit(
     after_cursor = listing_data.get("after")
 
     if not posts:
-        return {"content": f'Search: "{query}" · {sort} · {time} · No results found'}
+        nothing = "No results found"
+        if every_word:
+            nothing += " when asking for every word; sort by relevance for posts with some of them"
+        return {"content": f'Search: "{query}" · {sort} · {time} · {nothing}'}
 
     # Format output
     sub_note = f" in r/{subreddit}" if subreddit else ""
-    lines = [f'Search: "{query}"{sub_note} · {sort} · {time} · {len(posts)} results\n']
+    words_note = " · asked for every word" if every_word else ""
+    lines = [f'Search: "{query}"{sub_note} · {sort} · {time} · {len(posts)} results{words_note}\n']
 
     for i, post in enumerate(posts, 1):
         # Include subreddit in search results (unless limited to one)

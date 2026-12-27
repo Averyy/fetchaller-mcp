@@ -251,25 +251,6 @@ SELECTORS_LIST = [
 ]
 
 
-def collect_shell_evidence(html: str) -> tuple[tuple[str, ...], dict[str, object]]:
-    """``js_render.collect_shell_evidence`` for the page fetch renders.
-
-    The JS-render check reads the raw document, and an Amabot slot can ship an
-    empty skeleton spinner (amazon.com's ``#pocdAmabot_feature_div``) that read
-    as a section still loading. The slots are dropped from the output, so they
-    are dropped here too. Runs in the isolated parser process.
-    """
-    from . import js_render
-
-    soup = BeautifulSoup(html, "lxml")
-    slots = soup.select(AMABOT_SLOT_SELECTOR)
-    if not slots:
-        return js_render.collect_shell_evidence(html)
-    for slot in slots:
-        slot.decompose()
-    return js_render.collect_shell_evidence(str(soup))
-
-
 # ---------------------------------------------------------------------------
 # Pre-CSS-selector extraction (runs BEFORE [id^="sims-"] nukes everything)
 # ---------------------------------------------------------------------------

@@ -1,0 +1,15 @@
+{
+ "captured": "2026-12-26",
+ "request": {
+  "method": "GET",
+  "url": "https://claude.ai/code/artifact/00000000-0000-4000-8000-000000000000",
+  "json": null
+ },
+ "status": 200,
+ "headers": {
+  "content-type": "text/html"
+ },
+ "url": "https://claude.ai/code/artifact/00000000-0000-4000-8000-000000000000",
+ "emulation": null,
+ "body_file": "closed_viewer.html"
+}

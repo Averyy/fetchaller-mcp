@@ -1,0 +1,16 @@
+{
+ "errors": [
+  {
+   "errorId": 11006,
+   "domain": "API_BROWSE",
+   "category": "REQUEST",
+   "message": "The legacy Id is invalid. Use https://api.ebay.com/buy/browse/v1/item/get_items_by_item_group?item_group_id=197428162874 to get the item group details.",
+   "parameters": [
+    {
+     "name": "itemGroupHref",
+     "value": "https://api.ebay.com/buy/browse/v1/item/get_items_by_item_group?item_group_id=197428162874"
+    }
+   ]
+  }
+ ]
+}

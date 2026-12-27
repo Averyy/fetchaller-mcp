@@ -306,7 +306,7 @@ wheels = [
 
 [[package]]
 name = "fetchaller-mcp"
-version = "3.9.7"
+version = "3.9.8"
 source = { editable = "." }
 dependencies = [
     { name = "beautifulsoup4" },
@@ -349,7 +349,7 @@ requires-dist = [
     { name = "pytest-cov", marker = "extra == 'dev'", specifier = ">=7.1.0" },
     { name = "ruff", marker = "extra == 'dev'", specifier = ">=0.15.12" },
     { name = "uvicorn", specifier = ">=0.46.0" },
-    { name = "wafer-py", extras = ["browser"], specifier = "==0.8.5" },
+    { name = "wafer-py", extras = ["browser"], specifier = "==0.8.6" },
 ]
 provides-extras = ["dev"]
 
@@ -1800,15 +1800,15 @@ wheels = [
 
 [[package]]
 name = "wafer-py"
-version = "0.8.5"
+version = "0.8.6"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "cryptography" },
     { name = "wreq" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/c6/ba/3317caee3964d6d48f9ad3958c2e746842cb9b3ac0fb8f90c9f78bced9e4/wafer_py-0.8.5.tar.gz", hash = "sha256:6feec0c3b282f7937d5a51c81da3f20795940d08fb7676861dd53e354332bb5a", size = 2406874, upload-time = "2026-12-24T21:19:24.895Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/d0/c4/f66f33c4d17af0b48c4dfd0d8719cabfec433ac6a4fb00f13e1420e37906/wafer_py-0.8.6.tar.gz", hash = "sha256:98a9fd2e629db3265cd8460d621ba28fc30430bd10719bffab856e963da26d2d", size = 2485255, upload-time = "2026-12-26T16:59:55.709Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/b4/1c/4dbacbc2fb45d98c760a26353630b479394e9bd4ef475279cf12459b7ed7/wafer_py-0.8.5-py3-none-any.whl", hash = "sha256:e536833c09e9c9440eccb8914ec12749753e4f8ee9b1effa92389ed1268c98ce", size = 857803, upload-time = "2026-12-24T21:19:23.144Z" },
+    { url = "https://files.pythonhosted.org/packages/73/a5/6cbd8b8a25908fba166a99b31197ac1be0ef293f9b22673eedfdfc0ada12/wafer_py-0.8.6-py3-none-any.whl", hash = "sha256:fd33447252822564160c35a64fe9bdd65f508bb1349a6519977ab6d9f533e0e0", size = 886171, upload-time = "2026-12-26T16:59:53.645Z" },
 ]
 
 [package.optional-dependencies]

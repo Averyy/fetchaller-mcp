@@ -1,0 +1,46 @@
+{
+ "ver": "1798328801-ade3",
+ "files": {
+  "SKILL.md": {
+   "size": 34944,
+   "contentType": "text/markdown"
+  },
+  "artifact-type/app.css": {
+   "size": 868080,
+   "contentType": "text/css"
+  },
+  "artifact-type/app.js": {
+   "size": 1932831,
+   "contentType": "text/javascript"
+  },
+  "index.html": {
+   "size": 51135,
+   "contentType": "text/html"
+  },
+  "project/deck.css": {
+   "size": 774,
+   "contentType": "text/css"
+  },
+  "project/deck.json": {
+   "size": 833,
+   "contentType": "application/json"
+  },
+  "project/slides/cover.html": {
+   "size": 219,
+   "contentType": "text/html"
+  },
+  "project/slides/plan.html": {
+   "size": 437,
+   "contentType": "text/html"
+  },
+  "project/slides/spare.html": {
+   "size": 131,
+   "contentType": "text/html"
+  },
+  "project/slides/water.html": {
+   "size": 710,
+   "contentType": "text/html"
+  }
+ },
+ "narrowed": true
+}

@@ -2,7 +2,7 @@
 
 ## Home Depot gateway recovery
 
-Fetchaller 3.9.7 pins published wafer 0.8.5. Omit `--wafer-path` to test
+Fetchaller 3.9.8 pins published wafer 0.8.6. Omit `--wafer-path` to test
 the installed release; the override below is only for wafer development.
 
 ```bash
@@ -192,12 +192,13 @@ the corpus and lists every offline entry and reason separately.
 
 - A push to main (`docker.yml`) runs the tests, builds the image, runs the live
   gates over stdio and HTTP, then pushes that image as `latest` and the
-  commit's first seven characters.
+  commit's first seven characters. When a newer push to main has already
+  published, `latest` stays with it and the run says so in a warning.
 - A `v*` tag (`release.yml`) builds and tests nothing. It checks the tag against
-  the project version, waits for main's build of the same commit, and gives that
-  image the version number, so `3.9.4` and its commit's tag share one digest. It
-  fails if main's build failed or never ran (`[skip ci]`): re-run main's build,
-  then the release job.
+  the project version and for a dated `CHANGELOG.md` section, waits for main's
+  build of the same commit, and gives that image the version number, so `3.9.4`
+  and its commit's tag share one digest. It fails if main's build failed or never
+  ran (`[skip ci]`): re-run main's build, then the release job.
 - Once the image has its version, `release.yml` publishes the version's
   `CHANGELOG.md` section as the GitHub release (`scripts/release_notes.py`) and
   lists `server.json` in the MCP registry, signed in as this repo's workflow.
@@ -264,7 +265,8 @@ a warm-cache `search_alibaba` returns in ~2s, a real cold solve takes ~55s.
   timeouts and backoff (Retry-After, structured vs unstructured 403, the
   session gate's short pause); strict same-origin JSON redirects and
   nonexistent-community state; the anonymous `WikiPageRevisionsV2` page tree
-  (CSRF, fixed route, identity); post search (`SearchPosts`), directory search,
+  (CSRF, fixed route, identity); post search (`SearchPosts`; any sort but
+  relevance asks for every word, Reddit's own syntax sent as typed), directory search,
   the `SubredditFeedSdui` feed, wiki pages and revisions, and the refusals with
   no logged-out source; a collection's own failure (HTTP 500) reported with one
   read and no archive lookup, and the gold-only directory's redirect named as
@@ -326,12 +328,15 @@ a warm-cache `search_alibaba` returns in ~2s, a real cold solve takes ~55s.
 - `test_craigslist_postprocessor.py` — Craigslist URL detection and regex postprocessor unit tests
 - `test_craigslist_sapi.py` — Craigslist SAPI client: URL detection, area ID extraction/caching, SAPI item parsing (URL construction, title/price/location/posted time), total count, area name extraction, relative time formatting, search result formatting
 - `test_kijiji_api.py` — Kijiji GraphQL API client: URL detection, price formatting (amounts in cents, "Please Contact"), listing/search formatting, error handling
-- `test_ebay_postprocessor.py` — eBay URL detection, JSON-LD extraction, regex postprocessor unit tests
-- `test_ebay_search_extraction.py` — eBay search URL detection; a recorded search page's cards listed with price, condition, delivery and a clean link, and only the results returned
+- `test_ebay_api.py` — eBay Browse API, on eBay's recorded answers: which URLs map to the API and which go to the page, `fetch` without a key, a refused key reading the page with a note, a search (facts per result, the spelling notice, the likely category, a list price, 240 results in two calls), a listing, one with several versions, an auction that ended without a bid, two that do not or may not ship to the buyer, a description that did not convert, a link shared from eBay's app, ten listings at once, the postal code
+- `test_chatgpt.py` — ChatGPT share links through `fetch`, on real answers in `tests/fixtures/chatgpt/`, cut to the fields the reader uses: a conversation with code runs (also from the old host and behind a shortener), spoken answers, product cards and videos, hidden prompts, progress notes and the suggestions for the visitor left out, sources, links and pictures from their markers, pictures ChatGPT made linked, a conversation over `maxTokens` read on from its next message without a second request, a layout as lines and one that computes left as written, a canvas with its device header, a chat from Codex with its answer before the files it changed, a scheduled task, a deleted conversation and a private address
+- `test_claude.py` — Claude links through `fetch`, on real answers in `tests/fixtures/claude/`, cut like ChatGPT's: a published artifact (also embedded and from its first address), a published component as code, a newer artifact with its menus and with the headers its host asks for, the viewer in its place as an error, raw source without Claude's viewer code, a data file and an upload of an artifact, a document with its tabs, footnotes and left-out charts, slides from the address of their newest version with sections, notes and a skipped one, slides with one missing as an error, a design with its script, raw slides and a raw document, a type without a reader as its list of files, a whiteboard as an error that names the login, a conversation with sources and the address of its next page, artifacts made, changed and linked in a conversation, a stopped answer, a missing artifact, a private one and a private address; and that a message's words cannot pass for another message or a source, on pages of ChatGPT's conversations too. Untested, with no capture: a page with more than about 100 files, whose listing leaves them out, and tabs that are stored in another order than they are shown
+- `test_ebay_postprocessor.py` — eBay URL detection, JSON-LD extraction, an auction's current bid and a sold one's final bid, regex postprocessor unit tests
+- `test_ebay_search_extraction.py` — eBay search URL detection; recorded search pages in both card designs (one German, one French): each card's lines and clean link, eBay's notices above the results they cover, unit prices, a search with no matches, an unknown card design, carousels left out, and only the results returned
 - `test_molex_postprocessor.py` — Molex URL detection, JSON-LD extraction (additionalProperty specs), regex postprocessor unit tests
 - `test_digikey_postprocessor.py` — DigiKey URL detection and regex postprocessor unit tests
 - `test_digikey_api.py` — DigiKey API client: URL parsing, token manager (refused credentials, token reuse), an empty search, error handling, and `fetch` reading the recorded page when the API is rate limited
-- `test_mouser_postprocessor.py` — Mouser URL detection and regex postprocessor unit tests
+- `test_mouser_postprocessor.py` — Mouser URL detection, and on the recorded product page: the part details kept, the messages the page keeps hidden left out, and the longer default timeout
 - `test_mouser_api.py` — Mouser API client: URL parsing, the request each search sends (key and keyword; part numbers piped into one request), a refusal or no parts said plainly, error handling, and `fetch` reading the recorded page when the API is rate limited
 - `test_facebook_marketplace_graphql.py` — Facebook Marketplace URL detection (search/listing/browse/reserved paths), price filter extraction, GraphQL variable building (search + listing), response parsing (search + listing detail + images), search result formatting
 - `test_facebook_marketplace_page.py` — Facebook Marketplace request form (every GraphQL call carries `__a`/`__comet_req`), body decoding (one document; a non-object), the withheld-results guard (cursor counts matches but no edges → error; genuine empty and unreadable cursors → no alarm), page reading (search page: resolved coordinates, radius, doc_id and streamed result; browse page: top-picks + streamed feed listings, CAD `amount_with_offset` scaled, a reduced single listing keeping its was-price), and the fetch path end to end (streamed result needs no second request, unstreamed search replayed with the page's own doc_id, empty browse feed is an error, no-page fallback sends whole-unit URL prices as cents)
@@ -354,7 +359,7 @@ a warm-cache `search_alibaba` returns in ~2s, a real cold solve takes ~55s.
 - `test_costco_search.py` / `test_costco_api.py` — Costco URL detection and parameter extraction, the Fusion fallback's formatter, and its client: the API key read from the page, cached and refreshed, and malformed answers skipped. Untested, with no capture: a Fusion answer's items parsed, an unknown category rendered, and a successful disclosed Fusion fallback
 - `test_homedepot_content.py` — homedepot.com HTML-path pages: header and footer removed; one-line breadcrumb without the repeated current page; deduplicated tags; table-of-contents step numbers, slideshow counters and See/Show More gone while slides stay; landing pages rendered from `__APOLLO_STATE__` in slot order (rich text, cards and spotlights keeping their words and links), paid placements and chrome kept out; hostile navigation links and labels cannot escape or run; Contentful rich text (paragraphs and links)
 - `test_homedepot.py` — The Home Depot: URL classification for both storefronts (US product/reviews/store/search/browse incl. `Nao`, `sortby`, `lowerbound`/`upperBound`, unknown sorts, pages left to the HTML path; Canadian product/search/category in English and French), `with_param` paging links, US price lines (`original == value` is not a sale, the was-price of a sale, unit price), fulfilment lines, product render (store named, link bullets kept as links), listing render (filters, store prices, pickup stock, next page, unknown sort, redirect disclosure), pooled variant reviews (statistics from the URL's own `Id`, sibling reviews marked), store services, gateway error paths (the refusal hold that fails reads at once and doubles or releases on its probe, an in-flight burst joining one hold, a refusal wafer raises (`ChallengeDetected`/`RateLimited`, with or without its response) holding the gateway the same way, the page being read as every gateway call's Referer (a followed redirect's target page; www origin, no fragment, root when unprintable), a gateway session built without wafer's solver cookie cache, a gateway error that is not a refusal, zero-padded store ids, keyword redirect followed with the caller's paging), shopper text that cannot become Markdown structure or an unsafe link, Canadian not-found skeleton, price lines (French `chaque`, real units, "no online price"), an unanswered price service said, SEO review title vs author, listing pages from the report, on-site redirect targets, and the page-before-service request sequence (Referer, challenge → reload → retry once, unanswered service is None not empty, off-site redirect refused, a search whose redirect target cannot be read shows the search results). Untested, with no capture: a hidden or "Starting at" price, the sponsored label, an Akamai edge refusal by name, a relocated store, an unknown US item or category, a Canadian sale's was-price, and a status-OU product
-- `test_shop_bestbuy_ca.py` / `test_shop_staples_ca.py` — The shops in `src/fetchaller/shops/`, on recorded answers in `tests/fixtures/shops/`: the request sent for a search, category and page, rows with price, was-price, seller and stock, stock unknown apart from none, filters and parameters that are not applied named, an unknown category and a page past the end as errors. Untested, with no capture: a redirect that is followed, Staples' sponsored and multi-variant rows
+- `test_shop_bestbuy_ca.py` / `test_shop_staples_ca.py` — The shops in `src/fetchaller/shops/`, on recorded answers in `tests/fixtures/shops/`: the request sent for a search, category and page, rows with price, was-price, seller and stock, stock unknown apart from none, filters and parameters that are not applied named, a Best Buy search sent to a category keeping its sort, the products Best Buy pins above a price sort marked, an unknown category and a page past the end as errors. Untested, with no capture: a Staples search sent to a collection, Staples' sponsored and multi-variant rows
 - `test_wellfound.py` — wellfound.com: URL detection (job/company/search, jobs-feed-vs-job), Apollo helpers (deref/entities/connection with arg-qualified keys), format helpers (money/size/date/url-clean, salary with float bounds), search title, job/company/search rendering (Open Jobs total from resolved connection), JobPosting JSON-LD extraction, soft-404 "Page not found" detection and a real 404 reported as not found, wafer errors named
 - `test_jobfilter.py` — Shared job matching (`src/fetchaller/jobfilter.py`): tokenisation, title matching (prefix forms so "designer" matches "Design", exact match required below 4 chars so "ux" cannot match loosely), location matching across board-specific formats (`Canada, Toronto` / `Canada - Toronto` / `Toronto, Ontario, CAN`), query broadening (the "product designer" → "product design" case that recovers postings a literal match drops), country alpha-3 resolution, country-token stripping, and `bounded` (in `content/_bounded.py`, re-exported here), the word-boundary cut with a "(cut: N more characters)" marker every board renderer uses for an over-long field or body
 - `test_eightfold.py` — Eightfold: URL detection (`*.eightfold.ai` + vanity hosts, `/careers/job/{id}` and `?pid=`, lookalike-host and non-HTTP rejection), employer alias resolution, classic→PCS-X field normalisation (incl. `Vancouver,Canada` spacing repair), the board's own count, render (links, reported title-filter drop counts, a position's description, the public URL preferred, markdown escaping), work type (a remote location overrides a contradicting on-site, an absent field stays absent)
@@ -379,6 +384,7 @@ a warm-cache `search_alibaba` returns in ~2s, a real cold solve takes ~55s.
 - `test_json_offset.py` — Reading a cut JSON answer in parts: the parts put together equal the document, pointers with escaped keys, a record larger than the budget, a value that never fits, a vanished pointer, a key too long to point at, numbers as the site wrote them, a changed document flagged, the kept documents' lifetime and size limits and another caller's read beside them, and `offset` on an answer that is not JSON
 - `test_js_render.py` — The client-rendering detector: an empty mount point, loading container or Framer page flagged; placeholders hidden by attribute or inline style ignored; a real amazon.ca product page, whose spinners are hidden by class or parked in popovers, carries no false warning, while a visible placeholder beside a hidden dialog still counts (the other hiding and overlay rules have no test of their own); shell vs partial verdicts, the scan gate, metadata salvaged from a real shell, connection-failure messages; three real pages that answered 200 without their main content reported, and four complete pages that resemble them not
 - `test_sitemap.py` — Gzip sitemaps and indexes through `fetch` (a gzip file labelled `text/plain`, the decompression-bomb guard, truncated or invalid gzip bounded, `raw=true` gives the inflated text, `.tar.gz` not inflated), `#page=N`/`#start=N` paging with the fragment kept out of the request and cache, rows fitted to `maxTokens` with "Next page" at the first row not shown, extension children not rows, other XML unchanged, entities never expanded
+- `test_xlsx.py` — Excel workbooks through `fetch`, on real files in `tests/fixtures/xlsx/`: dates, sheet order, row numbers, the number-format, unit, formula and text rules cell by cell, text cells under a wrong `Content-Type`, a CSV file under an Excel type given as text, hidden rows and what is not given named, the longer default timeout, a long workbook read to the end through `next_offset`, `.xls` and password-protected files named, another zip left unsupported, and hand-built attacks (zip bomb, DOCTYPE, far columns)
 - `test_ratelimit.py` — Per-domain rate limiter (DomainRateLimiter) unit tests on `virtual_clock`, spacing asserted exactly, including `fail_on_backoff` raising `BackoffActive` at once, for a queued caller too when another caller's 429 starts a hold
 - Other `test_*.py` — Unit tests for specific modules (cache, config, oauth, etc.)
 
@@ -476,6 +482,21 @@ copied into the docs as a constant, only as a dated measurement.
   - slug + price filter (must be Vancouver **BC**, every price between $100 and $800): `https://www.facebook.com/marketplace/vancouver/search?query=kayak&minPrice=100&maxPrice=800`
   - city browse page, no search term (must render the feed's first screen, not "No listings found"): `https://www.facebook.com/marketplace/toronto/`
   - listing detail: any `https://www.facebook.com/marketplace/item/{id}/` from the above
+- ChatGPT share links — no browser, each in under a second:
+  - conversation with code runs and their output: `https://chatgpt.com/share/673d7b92-0b4c-8006-a442-c5e6c2713d9c`
+  - spoken conversation (56 messages, both sides), and one with product cards: `https://chatgpt.com/share/6a4eaea4-8fb4-83eb-afac-802bca51d1a9`, `https://chatgpt.com/share/681b7a31-0dbc-8004-9772-424318075d2a`
+  - answer with sources and a picture (must not end in "If you want, I can"): `https://chatgpt.com/s/t_6ae62084ab4081918e5fa21a4ec916a2`
+  - research report, picture: `https://chatgpt.com/s/dr_68b5cbc6410c8191b858927cf40cd81f`, `https://chatgpt.com/s/m_69e7ffafbb048191b96f2c93758e3e40`
+  - chat from Codex with changed files, scheduled task: `https://chatgpt.com/s/cx_6aeab8561cfc8191b26133e89f99ac11`, `https://chatgpt.com/s/task_c2c1b07c8e8c8191bf702a389780d346`
+  - canvas (401 without the device header): `https://chatgpt.com/canvas/shared/6895f722f2708191ac4a6d16454312fe`
+  - no such conversation (must be an error, not an empty page): `https://chatgpt.com/share/00000000-0000-4000-8000-000000000000`
+- Claude links — no browser, each in under two seconds:
+  - published page, React component from its first address: `https://claude.ai/public/artifacts/ce3c9eed-7d4a-473b-a994-c9ccc9fbaffa`, `https://claude.site/artifacts/0ed05ca6-0192-4750-88ea-2ab2e55ac572`
+  - newer artifact with data files (also with `raw=true`: must start with `<!DOCTYPE html>` and hold no `frame-runtime`): `https://claude.ai/artifact/9e5hp17Dxu6Any8GVEXsWB`
+  - conversation with sources, one with an artifact: `https://claude.ai/share/f8e5a434-1146-4f9e-aaab-e59531fae476`, `https://claude.ai/share/0d82324d-d575-40d9-ba85-732ab234197a`
+  - document with two tabs, slides, design (made for these tests): `https://claude.ai/artifact/R24nX6gmX92EEyQLV5Uw5F`, `https://claude.ai/artifact/FRytZTsEyoLc7GWM9szpro`, `https://claude.ai/artifact/7bjrLb48Ck6YCp83uQ1rgP`
+  - whiteboard and sheet open to anyone with the link (must be errors that name the login): `https://claude.ai/artifact/1SQqyZMjymqp2wXcJWbzNs`, `https://claude.ai/artifact/DsrsHsWhJL4HpTYKJoqHMQ`
+  - no such artifact (must be an error, not an empty page): `https://claude.ai/code/artifact/00000000-0000-4000-8000-000000000000`
 - Teamtailor — each exercises a distinct shape (counts drift; assert structure):
   - subdomain board, every posting with a salary band: `https://wagepoint.teamtailor.com/jobs`
   - custom-domain board past the HTML's 20 (must list every posting): `https://careers.oatly.com/jobs`
@@ -519,7 +540,7 @@ copied into the docs as a constant, only as a dated measurement.
 
 ## Brave search with local wafer
 
-Fetchaller 3.9.7 pins published wafer 0.8.5; its lockfile pins the PyPI
+Fetchaller 3.9.8 pins published wafer 0.8.6; its lockfile pins the PyPI
 artifact. Test the released package with normal environment synchronization:
 
 ```bash

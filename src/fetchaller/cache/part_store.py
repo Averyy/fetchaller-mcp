@@ -18,7 +18,7 @@ def document_check(document: bytes) -> str:
 class PartStore:
     """Documents by address and check, bounded per document and in all, dropped when unread."""
 
-    def __init__(self, ttl: float = 300, max_document: int = 32_000_000, max_total: int = 64_000_000):
+    def __init__(self, ttl: float = 300, max_document: int = 50 * 1024 * 1024, max_total: int = 64_000_000):
         self.ttl = ttl
         self.max_document = max_document
         self.max_total = max_total

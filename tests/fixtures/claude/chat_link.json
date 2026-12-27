@@ -1,0 +1,116 @@
+{
+ "snapshot_name": "Battle drones data viewer",
+ "chat_messages": [
+  {
+   "sender": "human",
+   "created_at": "2026-10-11T17:52:17.019956Z",
+   "stop_reason": null,
+   "file_count": 0,
+   "image_count": 0,
+   "content": [
+    {
+     "type": "text",
+     "text": "The builder needs to only consider the JSON and cannot use any code from battledrones itself",
+     "citations": []
+    }
+   ]
+  },
+  {
+   "sender": "assistant",
+   "created_at": "2026-10-11T17:54:24.002631Z",
+   "stop_reason": "user_canceled",
+   "file_count": 0,
+   "image_count": 0,
+   "content": [
+    {
+     "type": "text",
+     "text": "Understood — I'll build the viewer purely from the JSON, without using any of the repo's code. I'll delete the clone so nothing from it leaks in.",
+     "citations": []
+    },
+    {
+     "type": "tool_use",
+     "name": "Bash",
+     "input": {
+      "description": "Remove the cloned repo"
+     },
+     "is_mcp_app": null
+    },
+    {
+     "type": "tool_use",
+     "name": "Skill",
+     "input": {
+      "skill": "artifact-design"
+     },
+     "is_mcp_app": null
+    },
+    {
+     "type": "tool_result",
+     "name": "",
+     "content": []
+    },
+    {
+     "type": "tool_result",
+     "name": "",
+     "content": []
+    }
+   ]
+  },
+  {
+   "sender": "human",
+   "created_at": "2026-10-11T18:02:37.733225Z",
+   "stop_reason": null,
+   "file_count": 0,
+   "image_count": 0,
+   "content": [
+    {
+     "type": "text",
+     "text": "Whole file should pretty print",
+     "citations": []
+    }
+   ]
+  },
+  {
+   "sender": "assistant",
+   "created_at": "2026-10-11T18:02:53.599407Z",
+   "stop_reason": "end_turn",
+   "file_count": 0,
+   "image_count": 0,
+   "content": [
+    {
+     "type": "tool_use",
+     "name": "Bash",
+     "input": {
+      "description": "Pretty-print each entry in whole-file view and rebuild"
+     },
+     "is_mcp_app": null
+    },
+    {
+     "type": "tool_result",
+     "name": "",
+     "content": []
+    },
+    {
+     "type": "tool_use",
+     "name": "Artifact",
+     "input": null,
+     "is_mcp_app": null
+    },
+    {
+     "type": "tool_result",
+     "name": "Artifact",
+     "content": [
+      {
+       "type": "text",
+       "text": "{\"url\":\"https://claude.ai/code/artifact/8f36c61f-7864-488f-9ac1-75c6744ed9f4\"}"
+      }
+     ]
+    },
+    {
+     "type": "text",
+     "text": "The \"Whole file\" view is now pretty-printed: every `turns`, `log`, `radio` and `hashes` entry is spread over indented lines instead of sitting on one line. Short values like `[50.5, 6.5]` still stay on a single line. All lines of an entry in the current round are highlighted, and clicking any of them jumps to that round. I haven't checked the new view in a browser, so give it a look.",
+     "citations": []
+    }
+   ]
+  }
+ ]
+}

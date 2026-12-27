@@ -254,6 +254,21 @@ def render_workday_job(payload: dict, source_url: str | None = None) -> str:
 # when the board is truly huge. 200 covers ~99% of company boards in one call.
 _BOARD_PAGE_SIZE = 20
 _BOARD_MAX_PAGES = 10
+_COUNT_LIMIT = 2000
+
+
+def _open_positions(data: dict, postings: list) -> int:
+    total = data.get("total")
+    if not isinstance(total, int):
+        return len(postings)
+    if total < _COUNT_LIMIT:
+        return total
+    sums = [
+        sum(value.get("count") or 0 for value in facet.get("values") or [])
+        for facet in data.get("facets") or []
+        if facet.get("facetParameter") in ("timeType", "workerSubType")
+    ]
+    return max([total, *sums])
 
 
 async def fetch_workday_board(url: str, session) -> dict | None:
@@ -303,8 +318,7 @@ async def fetch_workday_board(url: str, session) -> dict | None:
         # Some tenants (e.g. salesforce.wd12) only return "total" on the first
         # page and zero it out on subsequent pages, so lock the value in once.
         if total is None:
-            page_total = data.get("total")
-            total = int(page_total) if isinstance(page_total, int) else len(postings)
+            total = _open_positions(data, postings)
         all_jobs.extend(p for p in postings if isinstance(p, dict))
         if len(postings) < _BOARD_PAGE_SIZE or len(all_jobs) >= total:
             break
@@ -481,8 +495,7 @@ async def search_workday_board(
         if not isinstance(postings, list):
             return None
         if total is None:
-            page_total = data.get("total")
-            total = int(page_total) if isinstance(page_total, int) else len(postings)
+            total = _open_positions(data, postings)
         all_jobs.extend(p for p in postings if isinstance(p, dict))
         if len(postings) < _BOARD_PAGE_SIZE or len(all_jobs) >= total:
             break

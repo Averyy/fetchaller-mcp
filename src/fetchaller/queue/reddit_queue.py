@@ -9,7 +9,7 @@ from collections.abc import Awaitable, Callable
 from dataclasses import dataclass, field
 from datetime import UTC, datetime
 from email.utils import parsedate_to_datetime
-from typing import Any, TypeVar
+from typing import Any, Literal, TypeVar
 
 from ..config import Config
 
@@ -17,8 +17,14 @@ T = TypeVar("T")
 MAX_RETRY_AFTER_SECONDS = 3600.0
 BUDGET_WINDOW_MINUTES = 10
 _WINDOW_SECONDS = 60.0 * BUDGET_WINDOW_MINUTES
-# The most units one read was charged, by whether it is GraphQL (2026-12-21).
-_READ_COST = {False: 3, True: 1}
+RedditBudget = Literal["json", "graphql", "web"]
+# The most units one read was charged (2026-12-21).
+_READ_COST: dict[RedditBudget, int] = {"json": 3, "graphql": 1, "web": 1}
+_READS: dict[RedditBudget, str] = {
+    "json": "listings and other JSON reads",
+    "graphql": "threads, profiles and post searches",
+    "web": "web pages",
+}
 _QUEUE_STOP_GRACE_SECONDS = 1.0
 
 
@@ -81,11 +87,12 @@ class QueueConfig:
 
 @dataclass
 class _Window:
-    """Reddit's own account of one budget (JSON or GraphQL reads)."""
+    """Reddit's own account of one budget, and when a 429 on it ends."""
 
     used: float = 0
     remaining: float = 0
     ends: float = 0
+    held_until: float = 0
 
 
 @dataclass
@@ -96,9 +103,10 @@ class QueueItem:
     args: tuple
     kwargs: dict
     max_wait: float
-    graphql: bool
+    budget: RedditBudget
     # Note: future is created in enqueue() using the running loop, not here
     future: asyncio.Future = field(default=None)  # type: ignore[assignment]
+    taken: asyncio.Event = field(default_factory=asyncio.Event)
     enqueued_at: float = 0.0
 
 
@@ -107,53 +115,53 @@ class RedditRequestQueue:
     Request queue for Reddit API with proactive rate limiting.
 
     Features:
-    - Holds reads on Reddit's own ten-minute budgets, one for JSON reads and one
-      for GraphQL, once a response names them; until then on our own count of 100
+    - One line of reads per Reddit allowance (JSON, GraphQL, web pages), so a
+      read waiting for its own allowance never holds up the others; one request
+      at a time is sent, whichever line it comes from
+    - Holds reads on Reddit's own ten-minute budgets once a response names them;
+      until then on our own count of 100
     - Spaces requests at the average rate (6s) from 80 of 100
     - Refuses at once, with the reason, a read whose turn falls after its timeout
-    - Exponential backoff on 429 (60s) or 403 (300s)
-    - Async queue processing
+    - Holds an allowance after its 429 (60s), everything after a 403 (300s)
     """
 
     def __init__(self, config: QueueConfig | None = None):
         self.config = config or QueueConfig()
-        self._request_times: deque[float] = deque()
-        self._queue: asyncio.Queue[QueueItem] = asyncio.Queue()
+        self._request_times: deque[tuple[float, RedditBudget]] = deque()
+        self._queues: dict[RedditBudget, asyncio.Queue[QueueItem]] = {
+            budget: asyncio.Queue() for budget in _READ_COST
+        }
+        self._sending = asyncio.Lock()
         self._running = False
-        self._task: asyncio.Task | None = None
+        self._tasks: list[asyncio.Task] = []
         self._backoff_until: float = 0
-        self._windows = {False: _Window(), True: _Window()}
+        self._windows = {budget: _Window() for budget in _READ_COST}
 
     def start(self) -> None:
-        """Start the queue processor."""
+        """Start the queue processors, one per budget."""
         if not self._running:
             self._running = True
-            self._task = asyncio.create_task(self._process_queue())
+            self._tasks = [asyncio.create_task(self._process_queue(budget)) for budget in self._queues]
 
     async def stop(self) -> None:
-        """Stop the queue processor."""
+        """Stop the queue processors."""
         self._running = False
-        if self._task:
-            processor = self._task
+        processors, self._tasks = self._tasks, []
+        for processor in processors:
             processor.cancel()
-            done, pending = await asyncio.wait(
-                {processor},
-                timeout=_QUEUE_STOP_GRACE_SECONDS,
-            )
-            if pending:
+        if processors:
+            done, pending = await asyncio.wait(processors, timeout=_QUEUE_STOP_GRACE_SECONDS)
+            for processor in pending:
                 processor.add_done_callback(_consume_background_task)
-            elif done:
+            for processor in done:
                 _consume_background_task(processor)
-            self._task = None
-        while True:
-            try:
-                pending = self._queue.get_nowait()
-            except asyncio.QueueEmpty:
-                break
-            if not pending.future.done():
-                pending.future.cancel()
+        for queue in self._queues.values():
+            while not queue.empty():
+                item = queue.get_nowait()
+                if not item.future.done():
+                    item.future.cancel()
 
-    def note_usage(self, headers: Any, *, graphql: bool = False) -> None:
+    def note_usage(self, headers: Any, *, budget: RedditBudget = "json") -> None:
         """Take Reddit's own budget from a response's ``x-ratelimit-*`` headers.
 
         The app route's budget belongs to its token, which every fetchaller
@@ -173,82 +181,68 @@ class RedditRequestQueue:
             return
         if not (0 <= used < math.inf and 0 <= remaining < math.inf and 0 < reset <= _WINDOW_SECONDS):
             return
-        window = self._windows[graphql]
+        window = self._windows[budget]
         window.used = used
         window.remaining = remaining
         window.ends = time.monotonic() + reset
 
-    def seconds_to_json_reset(self) -> float | None:
-        """When Reddit's current JSON budget resets, if a response has said."""
+    def seconds_to_reset(self, budget: RedditBudget) -> float | None:
+        """When a budget Reddit has said is used up comes back, else None."""
 
-        left = self._windows[False].ends - time.monotonic()
-        return left + 1.0 if left > 0 else None
+        window = self._windows[budget]
+        left = window.ends - time.monotonic()
+        return left + 1.0 if left > 0 and window.remaining < _READ_COST[budget] else None
 
-    def _count_recent_requests(self) -> int:
-        """Count our own requests in the last ten minutes."""
+    def _own_reads(self, budget: RedditBudget) -> list[float]:
+        """When our own reads on this budget went out in the last ten minutes.
+
+        Every read counts when the operator set a lower limit than Reddit's.
+        """
         cutoff = time.monotonic() - _WINDOW_SECONDS
-
-        # Remove old entries
-        while self._request_times and self._request_times[0] < cutoff:
+        while self._request_times and self._request_times[0][0] < cutoff:
             self._request_times.popleft()
+        every = self._lowered()
+        return [sent for sent, spent in self._request_times if every or spent == budget]
 
-        return len(self._request_times)
+    def _lowered(self) -> bool:
+        return self.config.max_requests_per_minute < QueueConfig.max_requests_per_minute
 
-    def _calculate_delay(self, graphql: bool = False) -> float:
-        """Calculate delay before next request."""
+    def _turn(self, budget: RedditBudget) -> tuple[float, str]:
+        """How long the next read on this budget has to wait, and what for."""
         now = time.monotonic()
-
-        # Check backoff
-        if self._backoff_until > now:
-            return self._backoff_until - now
-
-        recent = self._count_recent_requests()
-        spacing = 60 / self.config.max_requests_per_minute
-        window = self._windows[graphql]
-        if window.ends > now:
-            if window.remaining < _READ_COST[graphql]:
-                return window.ends - now + 1.0  # Small buffer
-            spaced = window.remaining <= (window.used + window.remaining) * (
-                1 - self.config.proactive_threshold / self.config.max_requests_per_minute
-            )
-            if self.config.max_requests_per_minute >= QueueConfig.max_requests_per_minute:
-                return self._until_spaced(now, spacing) if spaced else 0.0
-
-        budget = self.config.max_requests_per_minute * BUDGET_WINDOW_MINUTES
-        if recent >= budget:
-            # Wait for oldest request to expire
-            oldest = self._request_times[recent - budget]
-            return oldest + _WINDOW_SECONDS - now + 0.1  # Small buffer
-
-        if recent >= self.config.proactive_threshold * BUDGET_WINDOW_MINUTES:
-            return self._until_spaced(now, spacing)
-
-        return 0.0
-
-    def _until_spaced(self, now: float, spacing: float) -> float:
-        if not self._request_times:
-            return 0.0
-        return max(0.0, self._request_times[-1] + spacing - now)
-
-    def _held_message(self, wait: float, graphql: bool = False) -> str:
-        now = time.monotonic()
-        window = self._windows[graphql]
-        if self._backoff_until > now:
-            why = "reads are on hold after Reddit refused or rate-limited one"
-        elif window.ends > now:
-            kind = "threads, profiles and post searches" if graphql else "listings and other JSON reads"
+        window = self._windows[budget]
+        own = self._own_reads(budget)
+        per_minute = self.config.max_requests_per_minute
+        threshold = self.config.proactive_threshold
+        spaced = own[-1] + 60 / per_minute - now if own else 0.0
+        spent = window.remaining < _READ_COST[budget]
+        if window.ends > now and (spent or not self._lowered()):
+            units = window.used + window.remaining
             why = (
-                f"Reddit's {BUDGET_WINDOW_MINUTES}-minute allowance for {kind} is nearly used up "
-                f"({window.used:g} of {window.used + window.remaining:g} units, shared by every "
-                "fetchaller session on this computer)"
+                f"Reddit's {BUDGET_WINDOW_MINUTES}-minute allowance for {_READS[budget]} is nearly used up "
+                f"({window.used:g} of {units:g} units, shared by every fetchaller session on this computer)"
             )
+            if spent:
+                wait = window.ends - now + 1.0  # Small buffer
+            else:
+                wait = spaced if window.remaining <= units * (1 - threshold / per_minute) else 0.0
         else:
-            budget = self.config.max_requests_per_minute * BUDGET_WINDOW_MINUTES
-            why = (
-                f"{self._count_recent_requests()} of {budget} reads per "
-                f"{BUDGET_WINDOW_MINUTES} minutes are used"
-            )
-        return (
+            limit = per_minute * BUDGET_WINDOW_MINUTES
+            why = f"{len(own)} of {limit} reads per {BUDGET_WINDOW_MINUTES} minutes are used"
+            if len(own) >= limit:
+                wait = own[len(own) - limit] + _WINDOW_SECONDS - now + 0.1  # Small buffer
+            else:
+                wait = spaced if len(own) >= threshold * BUDGET_WINDOW_MINUTES else 0.0
+        return max(
+            (0.0, ""),
+            (wait, why),
+            (window.held_until - now, f"{_READS[budget]} are on hold after Reddit rate-limited one"),
+            (self._backoff_until - now, "reads are on hold after Reddit refused or rate-limited one"),
+        )
+
+    @staticmethod
+    def _held(wait: float, why: str) -> RedditReadHeldError:
+        return RedditReadHeldError(
             f"Reddit read not sent: {why}. The next can go in {math.ceil(round(wait, 3))}s: "
             "retry then, or raise timeout past that."
         )
@@ -259,8 +253,12 @@ class RedditRequestQueue:
         retry_after: float | None = None,
         *,
         default_delay: float | None = None,
+        budget: RedditBudget | None = None,
     ) -> None:
         """Set backoff from Retry-After when supplied, otherwise use defaults.
+
+        A 429 that names the ``budget`` it was answered on holds only reads on
+        that one; a 403 holds them all.
 
         ``default_delay`` lets a caller that has identified a *specific*,
         known-transient block substitute a shorter fallback than the blanket
@@ -302,92 +300,39 @@ class RedditRequestQueue:
             return
         # A later response with a shorter Retry-After must not shorten a backoff
         # already imposed by an earlier response.
-        self._backoff_until = max(self._backoff_until, now + delay)
+        if status_code == 429 and budget is not None:
+            window = self._windows[budget]
+            window.held_until = max(window.held_until, now + delay)
+        else:
+            self._backoff_until = max(self._backoff_until, now + delay)
 
-    async def _process_queue(self) -> None:
-        """Process queued requests with rate limiting."""
+    async def _process_queue(self, budget: RedditBudget) -> None:
+        """Send one budget's reads in order, each when its turn comes.
+
+        A read whose caller gave up is dropped at once, whatever it waited for,
+        and the turn is checked again before sending: the read sent meanwhile
+        may have been refused. No line sends another until the caller has its
+        answer in hand, so a hold it sets for a refusal comes first.
+        """
+        queue = self._queues[budget]
         item = None
         while self._running:
             try:
-                # Get next item (with timeout to allow checking _running)
-                try:
-                    item = await asyncio.wait_for(self._queue.get(), timeout=1.0)
-                except TimeoutError:
-                    item = None
-                    continue
-
-                # Skip items whose caller already timed out and abandoned them —
-                # don't spend a rate-limited request on a result nobody awaits.
-                if item.future.done():
-                    item = None
-                    continue
-
-                # Compute the pending rate-limit/backoff delay and refuse at
-                # once a read whose turn falls after its timeout: time already
-                # spent in queue PLUS this delay. Sleeping it out instead hangs
-                # the caller, then answers nobody.
-                delay = self._calculate_delay(item.graphql)
-                total_wait = (time.monotonic() - item.enqueued_at) + delay
-                if total_wait > item.max_wait:
-                    if not item.future.done():
-                        item.future.set_exception(RedditReadHeldError(self._held_message(delay, item.graphql)))
-                    item = None
-                    continue
-
-                if delay > 0:
-                    await asyncio.sleep(delay)
-                    # The caller's _queue_timeout may have fired DURING the sleep,
-                    # cancelling item.future. Re-check before spending a request so
-                    # a timed-out caller doesn't still consume rate-limit quota /
-                    # hit the network for a result nobody will read.
-                    if item.future.done():
-                        item = None
-                        continue
-
-                # Record request time
-                self._request_times.append(time.monotonic())
-
-                # Execute the callback in its own task. If the caller abandons
-                # the future while the request is in flight, cancel the
-                # network operation so it cannot monopolize this serial queue.
-                callback_task = asyncio.create_task(item.callback(*item.args, **item.kwargs))
-                try:
-                    done, _ = await asyncio.wait(
-                        {callback_task, item.future},
-                        return_when=asyncio.FIRST_COMPLETED,
-                    )
-                    if item.future in done and not callback_task.done():
-                        callback_task.cancel()
-                        callback_task.add_done_callback(_consume_background_task)
-                    elif callback_task in done:
-                        if callback_task.cancelled():
-                            # A callback may cancel itself or propagate
-                            # CancelledError from its own dependency. That
-                            # cancels this item, not the long-lived processor.
-                            if not item.future.done():
-                                item.future.cancel()
-                        else:
-                            result = callback_task.result()
-                            if not item.future.done():
-                                item.future.set_result(result)
-                except asyncio.CancelledError:
-                    callback_task.cancel()
-                    callback_task.add_done_callback(_consume_background_task)
-                    raise
-                except Exception as e:
-                    if not item.future.done():
-                        item.future.set_exception(e)
-                finally:
-                    if not callback_task.done():
-                        callback_task.cancel()
-                        callback_task.add_done_callback(_consume_background_task)
-                    if callback_task.done() and not callback_task.cancelled():
-                        # Retrieve a late exception if the caller disappeared
-                        # exactly as the callback completed.
-                        try:
-                            callback_task.exception()
-                        except asyncio.CancelledError:
-                            pass
+                item = await queue.get()
+                while not item.future.done():
+                    # Refuse at once a read whose turn falls after its timeout:
+                    # time already spent in queue PLUS this delay. Sleeping it
+                    # out instead hangs the caller, then answers nobody.
+                    delay, why = self._turn(budget)
+                    if time.monotonic() - item.enqueued_at + delay > item.max_wait:
+                        item.future.set_exception(self._held(delay, why))
+                    elif delay > 0:
+                        await asyncio.wait({item.future}, timeout=delay)
+                    else:
+                        async with self._sending:
+                            if not item.future.done() and self._turn(budget)[0] <= 0:
+                                await self._send(item)
+                                await item.taken.wait()
                 item = None
 
             except asyncio.CancelledError:
@@ -402,12 +347,58 @@ class RedditRequestQueue:
                     item.future.set_exception(e)
                 item = None
 
+    async def _send(self, item: QueueItem) -> None:
+        """Run one read and settle its future."""
+        self._request_times.append((time.monotonic(), item.budget))
+
+        # Execute the callback in its own task. If the caller abandons
+        # the future while the request is in flight, cancel the
+        # network operation so it cannot monopolize this serial queue.
+        callback_task = asyncio.create_task(item.callback(*item.args, **item.kwargs))
+        try:
+            done, _ = await asyncio.wait(
+                {callback_task, item.future},
+                return_when=asyncio.FIRST_COMPLETED,
+            )
+            if item.future in done and not callback_task.done():
+                callback_task.cancel()
+                callback_task.add_done_callback(_consume_background_task)
+            elif callback_task in done:
+                if callback_task.cancelled():
+                    # A callback may cancel itself or propagate
+                    # CancelledError from its own dependency. That
+                    # cancels this item, not the long-lived processor.
+                    if not item.future.done():
+                        item.future.cancel()
+                else:
+                    result = callback_task.result()
+                    if not item.future.done():
+                        item.future.set_result(result)
+        except asyncio.CancelledError:
+            callback_task.cancel()
+            callback_task.add_done_callback(_consume_background_task)
+            raise
+        except Exception as e:
+            if not item.future.done():
+                item.future.set_exception(e)
+        finally:
+            if not callback_task.done():
+                callback_task.cancel()
+                callback_task.add_done_callback(_consume_background_task)
+            if callback_task.done() and not callback_task.cancelled():
+                # Retrieve a late exception if the caller disappeared
+                # exactly as the callback completed.
+                try:
+                    callback_task.exception()
+                except asyncio.CancelledError:
+                    pass
+
     async def enqueue(
         self,
         callback: Callable[..., Awaitable[T]],
         *args: Any,
         _queue_timeout: float | None = None,
-        _graphql: bool = False,
+        _budget: RedditBudget = "json",
         **kwargs: Any,
     ) -> T:
         """
@@ -420,8 +411,7 @@ class RedditRequestQueue:
                 Bounds the caller's wait so a long rate-limit backoff can't hang it
                 past its own request timeout. With None, the read is refused
                 when its turn is more than max_queue_wait away.
-            _graphql: The read is an app GraphQL one, which has a budget of
-                its own.
+            _budget: The Reddit allowance the read is charged to.
             **kwargs: Keyword arguments for callback
 
         Returns:
@@ -435,21 +425,26 @@ class RedditRequestQueue:
         if not self._running:
             self.start()
 
+        max_wait = self.config.max_queue_wait if _queue_timeout is None else _queue_timeout
+        delay, why = self._turn(_budget)
+        if delay > max_wait:
+            raise self._held(delay, why)
+
         loop = asyncio.get_running_loop()
         item = QueueItem(
             callback=callback,
             args=args,
             kwargs=kwargs,
-            max_wait=self.config.max_queue_wait if _queue_timeout is None else _queue_timeout,
-            graphql=_graphql,
+            max_wait=max_wait,
+            budget=_budget,
             enqueued_at=time.monotonic(),
             future=loop.create_future(),
         )
 
-        await self._queue.put(item)
-        if _queue_timeout is None:
-            return await item.future
+        await self._queues[_budget].put(item)
         try:
+            if _queue_timeout is None:
+                return await item.future
             return await asyncio.wait_for(item.future, timeout=_queue_timeout)
         except TimeoutError:
             if not item.future.cancelled():
@@ -458,3 +453,5 @@ class RedditRequestQueue:
                 raise
             # wait_for cancels item.future; the processor skips cancelled items.
             raise TimeoutError(f"Reddit request timed out after {_queue_timeout:.0f}s waiting in queue") from None
+        finally:
+            item.taken.set()

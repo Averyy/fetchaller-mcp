@@ -1,0 +1,298 @@
+{
+ "warnings": [
+  {
+   "errorId": 11510,
+   "domain": "API_BROWSE",
+   "category": "APPLICATION",
+   "message": "There was a problem calculating the shipping cost. Please try again."
+  }
+ ],
+ "items": [
+  {
+   "itemId": "v1|197428162874|496790404998",
+   "title": "Raspberry pie 5 NAS enclosure case.",
+   "price": {
+    "value": "40.00",
+    "currency": "USD"
+   },
+   "categoryPath": "Computers/Tablets & Networking|Computer Components & Parts|Computer Cases & Accessories|Computer Cases",
+   "condition": "New",
+   "conditionId": "1000",
+   "itemLocation": {
+    "city": "Apple Valley",
+    "stateOrProvince": "California",
+    "postalCode": "923**",
+    "country": "US"
+   },
+   "itemCreationDate": "2025-06-12T11:20:05.000Z",
+   "seller": {
+    "username": "3d-print-unlimited",
+    "feedbackPercentage": "100.0",
+    "feedbackScore": 267
+   },
+   "estimatedAvailabilities": [
+    {
+     "estimatedAvailabilityStatus": "IN_STOCK",
+     "estimatedAvailableQuantity": 7,
+     "estimatedSoldQuantity": 35,
+     "estimatedRemainingQuantity": 7
+    }
+   ],
+   "shipToLocations": {
+    "regionIncluded": [
+     {
+      "regionName": "United States",
+      "regionType": "COUNTRY",
+      "regionId": "US"
+     },
+     {
+      "regionName": "Denmark",
+      "regionType": "COUNTRY",
+      "regionId": "DK"
+     },
+     {
+      "regionName": "Guatemala",
+      "regionType": "COUNTRY",
+      "regionId": "GT"
+     },
+     {
+      "regionName": "New Zealand",
+      "regionType": "COUNTRY",
+      "regionId": "NZ"
+     },
+     {
+      "regionName": "Fiji",
+      "regionType": "COUNTRY",
+      "regionId": "FJ"
+     },
+     {
+      "regionName": "Papua New Guinea",
+      "regionType": "COUNTRY",
+      "regionId": "PG"
+     }
+    ]
+   },
+   "returnTerms": {
+    "returnsAccepted": false
+   },
+   "localizedAspects": [
+    {
+     "type": "STRING",
+     "name": "Color",
+     "value": "Black"
+    },
+    {
+     "type": "STRING",
+     "name": "Brand",
+     "value": "Unbranded"
+    },
+    {
+     "type": "STRING",
+     "name": "Country of Origin",
+     "value": "United States"
+    }
+   ],
+   "buyingOptions": [
+    "FIXED_PRICE"
+   ],
+   "itemWebUrl": "https://www.ebay.com/itm/197428162874?var=496790404998&amdata=enc%3AAQALAAAAoCHNgUiiE%2FjQhlDTaMiAde9I0ZfAxpftkDmM2R2nfLd%2Fnw0kw3NI2axynPcBKjJahUysB1%2Fkq35dZY4mTVep610NqO05AsptTIeXtU8%2BearoQkOjF520TuGl%2Bce4Wd9is%2B91w%2FqpUztL1MSBufDGuHRQQO%2BYHoJkfX5FkZwbFRbfevwgkE0lXMs9%2B1Mu6MzlQdyz3ZtSAKhO5%2BGRssmovL0%3D",
+   "legacyItemId": "197428162874",
+   "priorityListing": true,
+   "listingMarketplaceId": "EBAY_US"
+  },
+  {
+   "itemId": "v1|197428162874|496790404999",
+   "title": "Raspberry pie 5 NAS enclosure case.",
+   "price": {
+    "value": "40.00",
+    "currency": "USD"
+   },
+   "categoryPath": "Computers/Tablets & Networking|Computer Components & Parts|Computer Cases & Accessories|Computer Cases",
+   "condition": "New",
+   "conditionId": "1000",
+   "itemLocation": {
+    "city": "Apple Valley",
+    "stateOrProvince": "California",
+    "postalCode": "923**",
+    "country": "US"
+   },
+   "itemCreationDate": "2025-06-12T11:20:05.000Z",
+   "seller": {
+    "username": "3d-print-unlimited",
+    "feedbackPercentage": "100.0",
+    "feedbackScore": 267
+   },
+   "estimatedAvailabilities": [
+    {
+     "estimatedAvailabilityStatus": "IN_STOCK",
+     "estimatedAvailableQuantity": 11,
+     "estimatedSoldQuantity": 11,
+     "estimatedRemainingQuantity": 11
+    }
+   ],
+   "shipToLocations": {
+    "regionIncluded": [
+     {
+      "regionName": "United States",
+      "regionType": "COUNTRY",
+      "regionId": "US"
+     },
+     {
+      "regionName": "Denmark",
+      "regionType": "COUNTRY",
+      "regionId": "DK"
+     },
+     {
+      "regionName": "Guatemala",
+      "regionType": "COUNTRY",
+      "regionId": "GT"
+     },
+     {
+      "regionName": "New Zealand",
+      "regionType": "COUNTRY",
+      "regionId": "NZ"
+     },
+     {
+      "regionName": "Fiji",
+      "regionType": "COUNTRY",
+      "regionId": "FJ"
+     },
+     {
+      "regionName": "Papua New Guinea",
+      "regionType": "COUNTRY",
+      "regionId": "PG"
+     }
+    ]
+   },
+   "returnTerms": {
+    "returnsAccepted": false
+   },
+   "localizedAspects": [
+    {
+     "type": "STRING",
+     "name": "Color",
+     "value": "Blue"
+    },
+    {
+     "type": "STRING",
+     "name": "Brand",
+     "value": "Unbranded"
+    },
+    {
+     "type": "STRING",
+     "name": "Country of Origin",
+     "value": "United States"
+    }
+   ],
+   "buyingOptions": [
+    "FIXED_PRICE"
+   ],
+   "itemWebUrl": "https://www.ebay.com/itm/197428162874?var=496790404999&amdata=enc%3AAQALAAAAoCHNgUiiE%2FjQhlDTaMiAde9I0ZfAxpftkDmM2R2nfLd%2Fnw0kw3NI2axynPcBKjJahUysB1%2Fkq35dZY4mTVep610NqO05AsptTIeXtU8%2BearoQkOjF520TuGl%2Bce4Wd9is%2B91w%2FqpUztL1MSBufDGuHRQQO%2BYHoJkfX5FkZwbFRbfevwgkE0lXMs9%2B1Mu6MzlQdyz3ZtSAKhO5%2BGRssmovL0%3D",
+   "legacyItemId": "197428162874",
+   "priorityListing": true,
+   "listingMarketplaceId": "EBAY_US"
+  },
+  {
+   "itemId": "v1|197428162874|497323521893",
+   "title": "Raspberry pie 5 NAS enclosure case.",
+   "price": {
+    "value": "55.00",
+    "currency": "USD"
+   },
+   "categoryPath": "Computers/Tablets & Networking|Computer Components & Parts|Computer Cases & Accessories|Computer Cases",
+   "condition": "New",
+   "conditionId": "1000",
+   "itemLocation": {
+    "city": "Apple Valley",
+    "stateOrProvince": "California",
+    "postalCode": "923**",
+    "country": "US"
+   },
+   "itemCreationDate": "2025-06-12T11:20:05.000Z",
+   "seller": {
+    "username": "3d-print-unlimited",
+    "feedbackPercentage": "100.0",
+    "feedbackScore": 267
+   },
+   "estimatedAvailabilities": [
+    {
+     "estimatedAvailabilityStatus": "IN_STOCK",
+     "estimatedAvailableQuantity": 13,
+     "estimatedSoldQuantity": 3,
+     "estimatedRemainingQuantity": 13
+    }
+   ],
+   "shipToLocations": {
+    "regionIncluded": [
+     {
+      "regionName": "United States",
+      "regionType": "COUNTRY",
+      "regionId": "US"
+     },
+     {
+      "regionName": "Denmark",
+      "regionType": "COUNTRY",
+      "regionId": "DK"
+     },
+     {
+      "regionName": "Guatemala",
+      "regionType": "COUNTRY",
+      "regionId": "GT"
+     },
+     {
+      "regionName": "New Zealand",
+      "regionType": "COUNTRY",
+      "regionId": "NZ"
+     },
+     {
+      "regionName": "Fiji",
+      "regionType": "COUNTRY",
+      "regionId": "FJ"
+     },
+     {
+      "regionName": "Papua New Guinea",
+      "regionType": "COUNTRY",
+      "regionId": "PG"
+     }
+    ]
+   },
+   "returnTerms": {
+    "returnsAccepted": false
+   },
+   "localizedAspects": [
+    {
+     "type": "STRING",
+     "name": "Color",
+     "value": "Gray + Lime Green"
+    },
+    {
+     "type": "STRING",
+     "name": "Brand",
+     "value": "Unbranded"
+    },
+    {
+     "type": "STRING",
+     "name": "Country of Origin",
+     "value": "United States"
+    }
+   ],
+   "buyingOptions": [
+    "FIXED_PRICE"
+   ],
+   "itemWebUrl": "https://www.ebay.com/itm/197428162874?var=497323521893&amdata=enc%3AAQALAAAAoCHNgUiiE%2FjQhlDTaMiAde9I0ZfAxpftkDmM2R2nfLd%2Fnw0kw3NI2axynPcBKjJahUysB1%2Fkq35dZY4mTVep610NqO05AsptTIeXtU8%2BearoQkOjF520TuGl%2Bce4Wd9is%2B91w%2FqpUztL1MSBufDGuHRQQO%2BYHoJkfX5FkZwbFRbfevwgkE0lXMs9%2B1Mu6MzlQdyz3ZtSAKhO5%2BGRssmovL0%3D",
+   "legacyItemId": "197428162874",
+   "priorityListing": true,
+   "listingMarketplaceId": "EBAY_US"
+  }
+ ],
+ "commonDescriptions": [
+  {
+   "description": "<p><b>This is just the case&nbsp;</b><b>for raspberry high five no electronics no hard drive strictly just the case</b><b>. Case is made from hard plastic.</b></p><h2 class=\"wp-block-heading\" style=\"box-sizing: border-box; color: rgb(23, 40, 66); font-weight: 400; margin: 30px auto 20px; font-size: 27px; line-height: 38px; font-family: Montserrat !important;\">What You Need To Build Your Own 4-Bay NAS</h2><ul class=\"wp-block-list\" style=\"box-sizing: border-box; padding: 0px; margin-bottom: 26px; margin-left: auto; margin-right: auto; color: rgb(23, 40, 66); font-family: Verdana, Geneva, sans-serif; font-size: 17px;\"><li style=\"box-sizing: border-box; line-height: inherit; margin-left: 21px; margin-bottom: 10px;\">Raspberry Pi 5&nbsp;</li><li style=\"box-sizing: border-box; line-height: inherit; margin-left: 21px; margin-bottom: 10px;\">Raspberry Pi 5 Active Cooler&nbsp;</li><li style=\"box-sizing: border-box; line-height: inherit; margin-left: 21px; margin-bottom: 10px;\">Radxa Penta SATA Hat (Pi 5 Kit)&nbsp;</li><li style=\"box-sizing: border-box; line-height: inherit; margin-left: 21px; margin-bottom: 10px;\">Sandisk 32GB MicroSD Card&nbsp;</li><li style=\"box-sizing: border-box; line-height: inherit; margin-left: 21px; margin-bottom: 10px;\">12V 3A Power Supply&nbsp;</li><li style=\"box-sizing: border-box; line-height: inherit; margin-left: 21px; margin-bottom: 10px;\">4 x Crucial 2.5″ BX500 SSDs&nbsp;</li><li style=\"box-sizing: border-box; line-height: inherit; margin-left: 21px; margin-bottom: 10px;\">Noctua 40mm 5V Fan&nbsp;</li><li style=\"box-sizing: border-box; line-height: inherit; margin-left: 21px; margin-bottom: 10px;\">M3 Button Head Screws&nbsp;</li><li style=\"box-sizing: border-box; line-height: inherit; margin-left: 21px; margin-bottom: 0px;\">Wavelink 2.5G Ethernet Adaptor (Optional)&nbsp;</li></ul>",
+   "itemIds": [
+    "v1|197428162874|496790404998",
+    "v1|197428162874|496790404999",
+    "v1|197428162874|497323521893"
+   ]
+  }
+ ]
+}

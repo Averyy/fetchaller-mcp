@@ -294,10 +294,24 @@ jobs:
       - name: Promote the exact tested image
         if: inputs.publish
         env:
+          GH_TOKEN: ${{ github.token }}
           IMAGE_TAGS: ${{ steps.meta.outputs.tags }}
         run: |
+          newest="$(gh run list \
+            --repo "$GITHUB_REPOSITORY" \
+            --workflow docker.yml \
+            --branch main \
+            --event push \
+            --status success \
+            --limit 1 \
+            --json number \
+            --jq '.[0].number // 0')"
           while IFS= read -r tag; do
             [ -n "$tag" ] || continue
+            if [ "${tag##*:}" = latest ] && [ "$newest" -gt "$GITHUB_RUN_NUMBER" ]; then
+              echo "::warning title=latest was not moved::Build ${newest} of main is newer than this one (${GITHUB_RUN_NUMBER}) and has published its image."
+              continue
+            fi
             docker tag fetchaller-mcp:test "$tag"
             docker push "$tag"
           done <<EOF

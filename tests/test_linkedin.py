@@ -532,6 +532,19 @@ class TestSessionPolicy:
         content = (await get_linkedin_job("4471116597"))["content"]
         assert content.startswith("# Software Engineer II\n\n**Braze**")
 
+    async def test_a_short_read_leaves_the_whole_posting_for_the_next(self, linkedin):
+        from fetchaller.cache.response_cache import ResponseCache
+        from fetchaller.linkedin.search import get_linkedin_job
+        from fetchaller.tools.fetch import fetch_url
+
+        url = "https://www.linkedin.com/jobs/view/4471116597"
+        cache = ResponseCache()
+        short = await fetch_url(url, max_tokens=60, cache=cache)
+        whole = await fetch_url(url, cache=cache)
+
+        assert len(short["content"]) < len(whole["content"])
+        assert whole["cached"] and whole["content"] == (await get_linkedin_job("4471116597"))["content"]
+
     async def test_page_without_a_posting_is_logged_by_title(self, linkedin, capsys):
         # LinkedIn answered this posting's guest fragment with its sign-in page.
         from fetchaller.linkedin.search import get_linkedin_job

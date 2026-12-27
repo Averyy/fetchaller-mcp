@@ -294,7 +294,7 @@ async def search_aliexpress(
         return {"error": f"AliExpress search failed: {e}"}
     except TimeoutError:
         return {
-            "error": (f"Request timed out after {timeout}s. Try increasing the timeout parameter for slow servers.")
+            "error": (f"Request timed out after {timeout:g}s. Try increasing the timeout parameter for slow servers.")
         }
 
     _log(f"could not extract substantive product data ({len(html)} chars)")
